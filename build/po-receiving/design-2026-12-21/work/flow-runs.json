@@ -1,0 +1,3446 @@
+[
+ {
+  "id": "M01-order-from-tasks",
+  "name": "Order from Tasks: Auth To Order, tick Radiator, Order on the black bar, part shows on Receive",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "button",
+     "hasText": "^Auth To Order",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M01-order-from-tasks-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Expand All",
+     "exact": false,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M01-order-from-tasks-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "checkbox",
+     "text": "Select Radiator",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M01-order-from-tasks-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Order",
+     "shot": 1
+    },
+    "matches": 10,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M01-order-from-tasks-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 800,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M01-order-from-tasks-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "role": "button",
+     "text": "Expand All",
+     "exact": false,
+     "shot": 1,
+     "expect": "Radiator"
+    },
+    "matches": 1,
+    "disabled": false,
+    "expectFound": true,
+    "ok": true,
+    "shot": "shots/flows/M01-order-from-tasks-07.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:09\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nOrdered 1 part on PO S2-1057 (Northline).\nOpen PO S2-1057\nTasks\nRequested\n3\nAuth To Order\n8\nInventory\n8\nReceive\n22\nSearch\nGroup By\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tStatus\tPO\tPO Created\tCost\n\tSell Price\t\n\n\tInventory · 9 parts\t\n\n\tInventory\tHOS-20\t\nHose\n\t\n1\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-2003\tDec 1, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tOF-51\t\nOil filters\n\t\n10\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n4 remaining\nCancel\n\tI2-2001\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tRAD-100\t\nRadiator\n\t\n2\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n1 remaining\nCancel\n\tI2-2004\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tAF-22\t\nAir filters\n\t\n5\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-1049\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tWB-18\t\nWiper blades\n\t\n6\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\nOverdue 10 days\n\tI2-1048\tNov 20, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tHB-09\t\nHub bolts\n\t\n8\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n5 remaining\nCancel\n\tI2-1046\tNov 16, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tFPR-21\t\nFuel pump relay\n\t\n4\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-1049\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tHB-09\t\nHub bolts\n\t\n12\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-0937\tOct 30, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tWB-18\t\nWiper blades\n\t\n8\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-0930\tNov 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tI2-1059 · No Parts Yet\t\n\t+ Add Part\n\n\tS2-1070 · 2018 Peterbilt 579 · 4 parts\t\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n1\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-1070\tDec 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n1\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-1070\tDec 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n2\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-1070\tDec 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n2\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\n"
+ },
+ {
+  "id": "M02-requested-save",
+  "name": "Requested: type a sell price, row Save moves the part to Auth To Order",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Expand All",
+     "exact": false,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M02-requested-save-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "label": "Sell Price",
+     "nth": 1,
+     "fill": "30",
+     "shot": 1
+    },
+    "matches": 3,
+    "ok": true,
+    "shot": "shots/flows/M02-requested-save-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "wait": 300,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M02-requested-save-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Save",
+     "nth": 1,
+     "shot": 1
+    },
+    "matches": 3,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M02-requested-save-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 800,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M02-requested-save-05.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nQuoted Air dryer cartridge on S2-1093. It is priced on the work order and goes to Auth To Order once the job line is approved.\nOpen S2-1093\nTasks\nRequested\n2\nAuth To Order\n9\nInventory\n8\nReceive\n21\nSearch\nGroup By\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\tSell Price\tMargin\t\n\n\tS2-1042 · 2019 Freightliner Cascadia · 1 part\t\n\n\tS2-1042\t\nPart Number\n\t\nDescription\n\t\nQty\n\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\t\nCost\n$\n\t\nSell Price\n$\n\t—\t\nSave\n\n\t+ Add Part\n\n\tS2-1093 · 2019 Freightliner Cascadia · 1 part\t\n\n\tS2-1093\t\nPart Number\n\t\nDescription\n\t\nQty\n\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\t\nCost\n$\n\t\nSell Price\n$\n\t—\t\nSave\n\n\t+ Add Part"
+ },
+ {
+  "id": "M03-receive-from-tasks",
+  "name": "Receive from Tasks: tick Gasket, Receive, invoice number and date, Receive Parts",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive\\s*\\(?21",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M03-receive-from-tasks-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Expand All",
+     "exact": false
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "checkbox",
+     "text": "Select Gasket",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M03-receive-from-tasks-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Receive",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 22,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M03-receive-from-tasks-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "placeholder": "e.g. 123",
+     "fill": "N-7001",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M03-receive-from-tasks-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "placeholder": "MM/DD/YYYY",
+     "fill": "12/21/2026"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive Parts",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M03-receive-from-tasks-07.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 8,
+    "step": {
+     "wait": 800,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M03-receive-from-tasks-08.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 9,
+    "step": {
+     "role": "link",
+     "text": "Vendor Invoices",
+     "shot": 1,
+     "expect": "N-7001"
+    },
+    "matches": 1,
+    "disabled": false,
+    "expectFound": true,
+    "ok": true,
+    "shot": "shots/flows/M03-receive-from-tasks-09.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:10\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nVendor Invoices\nSearch\nRecord Carrier Invoice\nStatus\nAll\nPending/Held\nUnpaid\nPartial\nPaid\nExport\nAll\nNeeds Export Review\nQB Unexported\nWork Order\tInvoice Number\tOrder Number\tReceived By\tVendor Name\tDate Received\tInvoice Date\tDue Date\tTotal Cost\tNote\tStatus\t\t\nS2-1066\t88150\tS2-1045\tDana Wells\tNapa\tNov 20, 2026\tNov 20, 2026\tDec 20, 2026\t$21.00\t\nNote\nBrake shoes, Napa order of Nov 20\n\t\nUnpaid\n Posted\t\n\t⋮\nS2-1066\t88301\tS2-1045\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$64.00\t\t\nPartial\n Posted\t\n\t⋮\n-\t88290\tI2-1047\tPriya Rao\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$42.00\t\t\nPaid\n Posted\t\n\t⋮\nS2-1051\t41290\tS2-1044\tPriya Rao\tNorthline\tDec 3, 2026\tDec 3, 2026\tDec 18, 2026\t$36.00\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1051\t41301\tS2-1044\tPriya Rao\tNorthline\tDec 3, 2026\tDec 3, 2026\tDec 18, 2026\t$60.00\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1051\t41188\tS2-0958\tPriya Rao\tNorthline\tNov 9, 2026\tNov 9, 2026\tNov 24, 2026\t$25.20\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t41295\tI2-1046\tSam Kerr\tNorthline\tDec 4, 2026\tDec 4, 2026\tDec 19, 2026\t$9.00\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t88433\tI2-1047\tPriya Rao\tNapa\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$12.00\t\nNote\n$12.00 freight line, exports to Freight account: (Expense) Freight and Delivery\n\t\nUnpaid\n Posted\t\n\t⋮\n-\tPUR-5521\t—\tN/A\tPurolator\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$38.50\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1088\t88419\tS2-1088\tSam Kerr\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$10.00\t\nNote\nWiper blades, one box\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88421\tI2-2001\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$97.00\t\nNote\nHose and brake pads, one box short\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88422\tI2-2002\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$50.00\t\nNote\nPads and filters, check the costs\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88310\tI2-2003\tDana Wells\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$260.00\t\nNote\nHose on backorder, ships Friday\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88200\tI2-2004\tDana Wells\tNapa\tDec 4, 2026\tDec 4, 2026\tJan 3, 2027\t$200.00\t\nNote\nSecond radiator ships Monday\n\t\nUnpaid\n Posted\t\n\t⋮\nS2-1057\tN-7001\tS2-1057\tDana Wells\tNapa\tDec 4, 2026\tDec 21, 2026\tJan 20, 2027\t$0.00\t\t\nPending/Held\nNeeds Export Review\nLine cost missing\n\t\n\t⋮"
+ },
+ {
+  "id": "M03b-receive-two-pos",
+  "name": "Receive one vendor invoice across two POs from the Receive tab (Napa parts on two POs)",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive\\s*\\(?21"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Expand All",
+     "exact": false
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "checkbox",
+     "text": "Select Oil filters",
+     "shot": 1
+    },
+    "matches": 3,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M03b-receive-two-pos-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "checkbox",
+     "text": "Select Gasket",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M03b-receive-two-pos-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 300,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M03b-receive-two-pos-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "role": "button",
+     "text": "Receive",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 22,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M03b-receive-two-pos-06.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "placeholder": "e.g. 123",
+     "fill": "N-7002"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 8,
+    "step": {
+     "placeholder": "MM/DD/YYYY",
+     "fill": "12/21/2026",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M03b-receive-two-pos-08.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 9,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive Parts",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M03b-receive-two-pos-09.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 10,
+    "step": {
+     "wait": 800
+    },
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 11,
+    "step": {
+     "role": "link",
+     "text": "Vendor Invoices",
+     "shot": 1,
+     "expect": "N-7002"
+    },
+    "matches": 1,
+    "disabled": false,
+    "expectFound": true,
+    "ok": true,
+    "shot": "shots/flows/M03b-receive-two-pos-11.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:11\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nVendor Invoices\nSearch\nRecord Carrier Invoice\nStatus\nAll\nPending/Held\nUnpaid\nPartial\nPaid\nExport\nAll\nNeeds Export Review\nQB Unexported\nWork Order\tInvoice Number\tOrder Number\tReceived By\tVendor Name\tDate Received\tInvoice Date\tDue Date\tTotal Cost\tNote\tStatus\t\t\nS2-1066\t88150\tS2-1045\tDana Wells\tNapa\tNov 20, 2026\tNov 20, 2026\tDec 20, 2026\t$21.00\t\nNote\nBrake shoes, Napa order of Nov 20\n\t\nUnpaid\n Posted\t\n\t⋮\nS2-1066\t88301\tS2-1045\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$64.00\t\t\nPartial\n Posted\t\n\t⋮\n-\t88290\tI2-1047\tPriya Rao\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$42.00\t\t\nPaid\n Posted\t\n\t⋮\nS2-1051\t41290\tS2-1044\tPriya Rao\tNorthline\tDec 3, 2026\tDec 3, 2026\tDec 18, 2026\t$36.00\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1051\t41301\tS2-1044\tPriya Rao\tNorthline\tDec 3, 2026\tDec 3, 2026\tDec 18, 2026\t$60.00\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1051\t41188\tS2-0958\tPriya Rao\tNorthline\tNov 9, 2026\tNov 9, 2026\tNov 24, 2026\t$25.20\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t41295\tI2-1046\tSam Kerr\tNorthline\tDec 4, 2026\tDec 4, 2026\tDec 19, 2026\t$9.00\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t88433\tI2-1047\tPriya Rao\tNapa\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$12.00\t\nNote\n$12.00 freight line, exports to Freight account: (Expense) Freight and Delivery\n\t\nUnpaid\n Posted\t\n\t⋮\n-\tPUR-5521\t—\tN/A\tPurolator\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$38.50\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1088\t88419\tS2-1088\tSam Kerr\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$10.00\t\nNote\nWiper blades, one box\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88421\tI2-2001\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$97.00\t\nNote\nHose and brake pads, one box short\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88422\tI2-2002\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$50.00\t\nNote\nPads and filters, check the costs\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88310\tI2-2003\tDana Wells\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$260.00\t\nNote\nHose on backorder, ships Friday\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88200\tI2-2004\tDana Wells\tNapa\tDec 4, 2026\tDec 4, 2026\tJan 3, 2027\t$200.00\t\nNote\nSecond radiator ships Monday\n\t\nUnpaid\n Posted\t\n\t⋮\nS2-1057\tN-7002\t\nMultiple orders\nS2-1057, I2-2001\n\tDana Wells\tNapa\tDec 4, 2026\tDec 21, 2026\tJan 20, 2027\t$35.70\t\t\nPending/Held\nNeeds Export Review\nLine cost missing\n\t\n\t⋮"
+ },
+ {
+  "id": "M04-quick-receive",
+  "name": "Quick Receive from Tasks: vendor, invoice, one Inventory part, Receive Parts",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Quick Receive",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M04-quick-receive-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "button",
+     "hasText": "^Napa",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M04-quick-receive-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "field": "e.g. 123",
+     "fill": "QR-501"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "field": "MM/DD/YYYY",
+     "fill": "12/21/2026"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "field": "Part number",
+     "last": 1,
+     "fill": "HH-77"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "field": "Description",
+     "last": 1,
+     "fill": "Heater hose"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "field": "Quantity",
+     "last": 1,
+     "fill": "2"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 8,
+    "step": {
+     "field": "$0.00",
+     "nth": 0,
+     "fill": "25",
+     "shot": 1
+    },
+    "matches": 2,
+    "ok": true,
+    "shot": "shots/flows/M04-quick-receive-08.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 9,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive Parts",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M04-quick-receive-09.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 10,
+    "step": {
+     "wait": 800,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M04-quick-receive-10.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 11,
+    "step": {
+     "role": "link",
+     "text": "Vendor Invoices",
+     "shot": 1,
+     "expect": "QR-501"
+    },
+    "matches": 1,
+    "disabled": false,
+    "expectFound": true,
+    "ok": true,
+    "shot": "shots/flows/M04-quick-receive-11.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:10\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nVendor Invoices\nSearch\nRecord Carrier Invoice\nStatus\nAll\nPending/Held\nUnpaid\nPartial\nPaid\nExport\nAll\nNeeds Export Review\nQB Unexported\nWork Order\tInvoice Number\tOrder Number\tReceived By\tVendor Name\tDate Received\tInvoice Date\tDue Date\tTotal Cost\tNote\tStatus\t\t\nS2-1066\t88150\tS2-1045\tDana Wells\tNapa\tNov 20, 2026\tNov 20, 2026\tDec 20, 2026\t$21.00\t\nNote\nBrake shoes, Napa order of Nov 20\n\t\nUnpaid\n Posted\t\n\t⋮\nS2-1066\t88301\tS2-1045\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$64.00\t\t\nPartial\n Posted\t\n\t⋮\n-\t88290\tI2-1047\tPriya Rao\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$42.00\t\t\nPaid\n Posted\t\n\t⋮\nS2-1051\t41290\tS2-1044\tPriya Rao\tNorthline\tDec 3, 2026\tDec 3, 2026\tDec 18, 2026\t$36.00\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1051\t41301\tS2-1044\tPriya Rao\tNorthline\tDec 3, 2026\tDec 3, 2026\tDec 18, 2026\t$60.00\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1051\t41188\tS2-0958\tPriya Rao\tNorthline\tNov 9, 2026\tNov 9, 2026\tNov 24, 2026\t$25.20\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t41295\tI2-1046\tSam Kerr\tNorthline\tDec 4, 2026\tDec 4, 2026\tDec 19, 2026\t$9.00\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t88433\tI2-1047\tPriya Rao\tNapa\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$12.00\t\nNote\n$12.00 freight line, exports to Freight account: (Expense) Freight and Delivery\n\t\nUnpaid\n Posted\t\n\t⋮\n-\tPUR-5521\t—\tN/A\tPurolator\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$38.50\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1088\t88419\tS2-1088\tSam Kerr\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$10.00\t\nNote\nWiper blades, one box\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88421\tI2-2001\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$97.00\t\nNote\nHose and brake pads, one box short\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88422\tI2-2002\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$50.00\t\nNote\nPads and filters, check the costs\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88310\tI2-2003\tDana Wells\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$260.00\t\nNote\nHose on backorder, ships Friday\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88200\tI2-2004\tDana Wells\tNapa\tDec 4, 2026\tDec 4, 2026\tJan 3, 2027\t$200.00\t\nNote\nSecond radiator ships Monday\n\t\nUnpaid\n Posted\t\n\t⋮\n-\tQR-501\tI2-1101\tDana Wells\tNapa\tDec 4, 2026\tDec 21, 2026\tJan 20, 2027\t$52.50\t\t\nUnpaid\n Posted\t\n\t⋮"
+ },
+ {
+  "id": "M05-new-po-draft",
+  "name": "New PO with no vendor: Save & Close asks to Save as Draft",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "New PO",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M05-new-po-draft-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Save & Close",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M05-new-po-draft-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "dump": 50,
+     "scope": "[role=dialog]"
+    },
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "role": "button",
+     "text": "Save as Draft",
+     "exact": false,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M05-new-po-draft-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "wait": 600,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M05-new-po-draft-06.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nSaved PO I2-1101 as a Draft.\nPurchase Orders\nI2-1101\nPurchase Order I2-1101\nDraft\n⋮\nVendor: Vendor Missing\nDraft\nVendor\nChoose a vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nPhoned in at\nOrder\nChoose a vendor before ordering this PO.\nA PO saved without every detail stays on Tasks until it is placed or discarded.\n\nNo part lines on this PO yet.\n\nAdd Part\nReceive\nDiscard Draft\nHistory\nDec 4, 2026 04:16 · Created Draft (Dana Wells)"
+ },
+ {
+  "id": "M05b-new-po-order",
+  "name": "New PO with vendor and a part: Add, Save & Close",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "New PO"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "select",
+     "hasText": "^\\s*Vendor\\s*Napa",
+     "nth": 0,
+     "select": "Napa",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M05b-new-po-order-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "css": "select",
+     "hasText": "^\\s*Part Number",
+     "nth": 0,
+     "select": "OF-51 · Oil filters"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "field": "Quantity",
+     "last": 1,
+     "fill": "2"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "field": "Cost",
+     "last": 1,
+     "fill": "9.5",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M05b-new-po-order-06.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "role": "button",
+     "text": "Add",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M05b-new-po-order-07.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 8,
+    "step": {
+     "role": "button",
+     "text": "Save & Close",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M05b-new-po-order-08.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 9,
+    "step": {
+     "wait": 800,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M05b-new-po-order-09.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:09\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nSaved PO I2-1101 as ordered with Napa.\nPurchase Orders\nI2-1101\nPurchase Order I2-1101\nOrdered\n⋮\nVendor: Napa\nPart Number\tDescription\tDestination\tOrdered\tReceived\tCancelled\tOutstanding\tState\t\n\n\tOil filters\tInventory\t2\t0\t0\t2\tReceive\tRemove Item\nAdd Part\nReceive\nUndo Placement\nCancel\nHistory\nDec 4, 2026 04:16 · Created inventory PO (Dana Wells)\nDec 4, 2026 04:16 · Ordered with Napa (Dana Wells)"
+ },
+ {
+  "id": "M06-drafts-open-po",
+  "name": "Tasks Drafts window: Open PO on a placed PO with Parts Missing (I2-1059), add a part, Save & Close",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Drafts (10)",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M06-drafts-open-po-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "button",
+     "hasText": "^Open PO",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 10,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M06-drafts-open-po-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "select",
+     "hasText": "^\\s*Part Number",
+     "last": 1,
+     "select": "OF-51 · Oil filters",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M06-drafts-open-po-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "field": "Quantity",
+     "last": 1,
+     "fill": "2"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "field": "Cost",
+     "last": 1,
+     "fill": "9.5"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "role": "button",
+     "text": "Add",
+     "last": 1,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M06-drafts-open-po-06.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "role": "button",
+     "text": "Save & Close",
+     "last": 1,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M06-drafts-open-po-07.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 8,
+    "step": {
+     "wait": 600,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M06-drafts-open-po-08.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:09\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n8\nReceive\n22\nSearch\nGroup By\nAssignee\nDrafts (9)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\tSell Price\tMargin\t\n\n\tS2-1042 · 2019 Freightliner Cascadia · 1 part\t\n\n\tS2-1093 · 2019 Freightliner Cascadia · 2 parts\t"
+ },
+ {
+  "id": "M07-freight",
+  "name": "Freight on Receive (board 4.5 recipe): F-4410, + Add Freight 60, charge to customers, Receive Parts, work order Freight line, Edit Freight",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "S2-1070",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M07-freight-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Receive",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M07-freight-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "placeholder": "e.g. 123",
+     "fill": "F-4410"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "placeholder": "MM/DD/YYYY",
+     "fill": "12/21/2026"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "role": "button",
+     "text": "+ Add Freight",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M07-freight-06.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "label": "Vendor Freight Amount",
+     "fill": "60",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M07-freight-07.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 8,
+    "step": {
+     "wait": 300,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M07-freight-08.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 9,
+    "step": {
+     "text": "Charge freight to customers",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M07-freight-09.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 10,
+    "step": {
+     "role": "button",
+     "text": "Add Freight",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M07-freight-10.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 11,
+    "step": {
+     "clickAt": [
+      790,
+      319
+     ]
+    },
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 12,
+    "step": {
+     "type": "12",
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M07-freight-12.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 13,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive Parts",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M07-freight-13.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 14,
+    "step": {
+     "wait": 800,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M07-freight-14.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 15,
+    "step": {
+     "role": "link",
+     "text": "Work Orders",
+     "nth": 0
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 16,
+    "step": {
+     "role": "link",
+     "text": "S2-1070",
+     "shot": 1,
+     "expect": "Freight"
+    },
+    "matches": 1,
+    "disabled": false,
+    "expectFound": true,
+    "ok": true,
+    "shot": "shots/flows/M07-freight-16.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:13\nCalgary North\nDW\nWork Orders\nWork Order S2-1070\nS2-1070\nIn Progress\nStarted: Dec 3, 2026\nTotal Hours: 0.0 hrs\nProgress\n0%\nLead Technician\nLee Chan\nService Advisor\nSam Kerr\nSales Representative\nUnassigned\nCascade Carriers\nContact\nJaime Johnson\nPhone\n027-922-1665\nAuthorizer\nNone\n2018 Peterbilt 579\nEngine\nCummins ISX15\nVIN/Serial #\n2NPLHZ7X5NM771205\nMileage\n412,300\nEngine Hours\n—\nLicense Plate\nQQO-5121\nLines (1)\nParts (4)\nNotes\nStats\nFinance\nAI\nSHOPCOACH ANALYSIS\n⋮\nNew Line\n ⌃\nName/Description\nActual/Estimate\nProgress\nStatus\nAction\nRate\nMargin\nTotal\n1\nReplace - Alternator\nNot charging\nFixed Labor $200.00\n0.00 / 1.50\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$1,224.69\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$200.00\nParts\n+ Add Part\n(ALT-220) Alternator \nCore OK · returned\nCore NOT OK · charged\n1\nReceived\n$336.37\n45%\n$336.37\n(HOS-20) Hose \n1\nReceived\n$40.00\n70%\n$40.00\n(CMB-14) Cab mount bushing \n2\nReceived\n$51.43\n65%\n$102.86\n−(BP-300) Brake pads \n2\nAwaiting\nReceive\n▾\n$272.73\n45%\n$545.46\nAI\nSHOPCOACH LINE BUILDER\nBuild Lines\n\nLines tab, Action column, left cards and menus are as today. A part with no sell price shows Requested here; once a description, quantity and sell price are in, it moves on, here or on Tasks. Delete Work Order is as today (staging, ⋮ menu). A part's Order and Receive actions follow the same rules and shared data as Tasks."
+ },
+ {
+  "id": "M08-carrier-bill",
+  "name": "Record Carrier Invoice from Vendor Invoices: Purolator PU-9001, subtotal 105, Save",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Vendor Invoices"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Record Carrier Invoice",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M08-carrier-bill-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "button",
+     "hasText": "^Purolator",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M08-carrier-bill-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "label": "Invoice number",
+     "fill": "PU-9001"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "label": "Invoice date",
+     "fill": "12/21/2026"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "label": "Subtotal",
+     "fill": "105",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M08-carrier-bill-06.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "role": "button",
+     "text": "Save Carrier Invoice",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M08-carrier-bill-07.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 8,
+    "step": {
+     "wait": 700,
+     "shot": 1,
+     "expect": "PU-9001"
+    },
+    "expectFound": true,
+    "ok": true,
+    "shot": "shots/flows/M08-carrier-bill-08.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:09\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nCarrier invoice PU-9001 recorded under Purolator: $110.25. It isn’t linked to work orders, part sales or POs.\nVendor Invoices\nSearch\nRecord Carrier Invoice\nStatus\nAll\nPending/Held\nUnpaid\nPartial\nPaid\nExport\nAll\nNeeds Export Review\nQB Unexported\nWork Order\tInvoice Number\tOrder Number\tReceived By\tVendor Name\tDate Received\tInvoice Date\tDue Date\tTotal Cost\tNote\tStatus\t\t\nS2-1066\t88150\tS2-1045\tDana Wells\tNapa\tNov 20, 2026\tNov 20, 2026\tDec 20, 2026\t$21.00\t\nNote\nBrake shoes, Napa order of Nov 20\n\t\nUnpaid\n Posted\t\n\t⋮\nS2-1066\t88301\tS2-1045\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$64.00\t\t\nPartial\n Posted\t\n\t⋮\n-\t88290\tI2-1047\tPriya Rao\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$42.00\t\t\nPaid\n Posted\t\n\t⋮\nS2-1051\t41290\tS2-1044\tPriya Rao\tNorthline\tDec 3, 2026\tDec 3, 2026\tDec 18, 2026\t$36.00\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1051\t41301\tS2-1044\tPriya Rao\tNorthline\tDec 3, 2026\tDec 3, 2026\tDec 18, 2026\t$60.00\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1051\t41188\tS2-0958\tPriya Rao\tNorthline\tNov 9, 2026\tNov 9, 2026\tNov 24, 2026\t$25.20\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t41295\tI2-1046\tSam Kerr\tNorthline\tDec 4, 2026\tDec 4, 2026\tDec 19, 2026\t$9.00\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t88433\tI2-1047\tPriya Rao\tNapa\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$12.00\t\nNote\n$12.00 freight line, exports to Freight account: (Expense) Freight and Delivery\n\t\nUnpaid\n Posted\t\n\t⋮\n-\tPUR-5521\t—\tN/A\tPurolator\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$38.50\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1088\t88419\tS2-1088\tSam Kerr\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$10.00\t\nNote\nWiper blades, one box\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88421\tI2-2001\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$97.00\t\nNote\nHose and brake pads, one box short\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88422\tI2-2002\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$50.00\t\nNote\nPads and filters, check the costs\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88310\tI2-2003\tDana Wells\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$260.00\t\nNote\nHose on backorder, ships Friday\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88200\tI2-2004\tDana Wells\tNapa\tDec 4, 2026\tDec 4, 2026\tJan 3, 2027\t$200.00\t\nNote\nSecond radiator ships Monday\n\t\nUnpaid\n Posted\t\n\t⋮\n-\tPU-9001\t—\tN/A\tPurolator\tDec 4, 2026\tDec 21, 2026\tJan 20, 2027\t$110.25\t\t\nUnpaid\n Posted\t\n\t⋮"
+ },
+ {
+  "id": "M09-undo-placement",
+  "name": "Undo Placement on PO detail S2-1070: reason, confirm",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "S2-1070"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Undo Placement",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M09-undo-placement-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "placeholder": "e.g. Entered by mistake",
+     "fill": "Entered by mistake",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M09-undo-placement-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "css": "label:has-text('No order was given') > *",
+     "nth": 0,
+     "force": true,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M09-undo-placement-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "role": "button",
+     "text": "Undo Placement",
+     "last": 1,
+     "shot": 1
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M09-undo-placement-06.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "wait": 700,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M09-undo-placement-07.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nPurchase Orders\nS2-1070\nPurchase Order S2-1070\nDraft\n⋮\nVendor: Napa\nPart Number\tDescription\tDestination\tOrdered\tReceived\tCancelled\tOutstanding\tState\t\n\nPart number\n\tHose\tS2-1070\t1\t0\t0\t1\tDraft\t\n\nPart number\n\tAlternator\tS2-1070\t1\t0\t0\t1\tDraft\t\n\nPart number\n\tCab mount bushing\tS2-1070\t2\t0\t0\t2\tDraft\t\nAdd Part\nDiscard Draft\nHistory\nDec 4, 2026 04:16 · Undo Placement: reason \"Entered by mistake\" (Dana Wells). Was Ordered, now Draft. No actual supplier order was cancelled."
+ },
+ {
+  "id": "M10-cancel-qty",
+  "name": "Cancel unreceived quantity on PO detail S2-1070, keep 'The job still needs these' ticked",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "S2-1070"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Cancel",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M10-cancel-qty-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "wait": 200,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M10-cancel-qty-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "role": "button",
+     "text": "Cancel",
+     "last": 1,
+     "force": true,
+     "shot": 1
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M10-cancel-qty-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "wait": 700,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M10-cancel-qty-06.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nCancel the 1 Hose, 1 Alternator, 2 Cab mount bushing not yet received?\nThe unreceived 1 of Hose, 1 of Alternator, 2 of Cab mount bushing will be cancelled on the order. What was received stays. It is recorded in the PO history.\nThe job still needs these 4\nKeep on Order\nCancel\nPurchase Orders\nS2-1070\nPurchase Order S2-1070\nOrdered\n⋮\nVendor: Napa\nPart Number\tDescription\tDestination\tOrdered\tReceived\tCancelled\tOutstanding\tState\t\n\nPart number\n\tHose\tS2-1070\t1\t0\t0\t1\tReceive\tRemove Item\n\nPart number\n\tAlternator\tS2-1070\t1\t0\t0\t1\tReceive\tRemove Item\n\nPart number\n\tCab mount bushing\tS2-1070\t2\t0\t0\t2\tReceive\tRemove Item\nAdd Part\nReceive\nUndo Placement\nCancel\nHistory"
+ },
+ {
+  "id": "M11-remove-item",
+  "name": "Remove Item on PO I2-1048: confirm in the row",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "I2-1048",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M11-remove-item-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Remove Item",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M11-remove-item-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Remove Item",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M11-remove-item-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 700,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M11-remove-item-05.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nRemoved Wiper blades from this PO.\nPurchase Orders\nI2-1048\nPurchase Order I2-1048\nOrdered\n⋮\nVendor: Northline\nPart Number\tDescription\tDestination\tOrdered\tReceived\tCancelled\tOutstanding\tState\t\nWB-18\tWiper blades\tInventory\t6\t0\t6\t0\tCancelled\t\nHistory\nNov 20, 2026 10:20 · Created draft inventory PO for Northline (Dana Wells)\nNov 20, 2026 10:41 · Ordered with Northline: phoned in (Dana Wells)\nDec 4, 2026 04:16 · Removed item Wiper blades (Inventory), 6 unreceived. (Dana Wells)"
+ },
+ {
+  "id": "M12-delete-po",
+  "name": "Delete PO from PO detail ⋮",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "S2-1070"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "main button",
+     "hasText": "^⋮$",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M12-delete-po-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Delete PO",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M12-delete-po-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "role": "button",
+     "text": "Delete PO",
+     "last": 1,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M12-delete-po-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "wait": 700,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M12-delete-po-06.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nPO S2-1070 deleted: 3 unreceived lines removed (Hose x1, Alternator x1, Cab mount bushing x2) and returned to Auth To Order. Received lines and their vendor invoices stay.\nPurchase Orders\nSearch\nNew PO\n⋮\n\tWork Order\tPurchase Order Number\tVendor\tOrder Status\tCreated On\tOrdered By\tTotal Cost\tNote\tActions\n\n\tS2-1057\tS2-1057\tNapa +1\t\nOrdered\n\tDec 1, 2026\tSam Kerr\t$70.00\t—\tReceive⋮\n\n\tS2-1088\tS2-1088\tNapa\t\nPartial Delivery\n\tDec 2, 2026\tDana Wells\t$320.00\t—\tReceive⋮\n\n\tInventory\tI2-1049\tNapa\t\nOrdered\n\tDec 2, 2026\tPriya Rao\t$180.00\t—\tReceive⋮\n\n\tInventory\tI2-1048\tNorthline\t\nOrdered\n\tNov 20, 2026\tDana Wells\t$54.00\t—\tReceive⋮\n\n\tInventory\tI2-1046\tNorthline\t\nPartial Delivery\n\tNov 16, 2026\tSam Kerr\t$24.00\t—\tReceive⋮\n\n\tS2-1051\tS2-1044\tNorthline\t\nPartial Delivery\n\tNov 25, 2026\tPriya Rao\t$160.00\t—\tReceive⋮\n\n\tS2-1070\tS2-0951\tNapa\t\nOrdered\n\tOct 22, 2026\tDana Wells\t$300.00\t—\tReceive⋮\n\n\tS2-1051\tS2-0958\tNorthline\t\nPartial Delivery\n\tOct 27, 2026\tPriya Rao\t$72.00\t—\tReceive⋮\n\n\tP2-1058\tP2-0944\tNapa\t\nOrdered\n\tNov 2, 2026\tSam Kerr\t$44.00\t—\tReceive⋮\n\n\tInventory\tI2-0937\tNapa\t\nOrdered\n\tOct 30, 2026\tDana Wells\t$36.00\t—\tReceive⋮\n\n\tInventory\tI2-0930\tNorthline\t\nOrdered\n\tNov 4, 2026\tSam Kerr\t$72.00\t—\tReceive⋮\n\n\tInventory\tI2-2001\tNapa\t\nPartial Delivery\n\tDec 2, 2026\tDana Wells\t$127.00\t—\tReceive⋮\n\n\tInventory\tI2-2003\tNapa\t\nPartial Delivery\n\tDec 1, 2026\tDana Wells\t$300.00\t—\tReceive⋮\n\n\tInventory\tI2-2004\tNapa\t\nPartial Delivery\n\tDec 2, 2026\tDana Wells\t$400.00\t—\tReceive⋮\n\n\tParts Missing\tI2-1050\tVendor Missing\t\nDraft\n\tDec 4, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1051\tVendor Missing\t\nDraft\n\tDec 1, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1052\tVendor Missing\t\nDraft\n\tDec 2, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1053\tVendor Missing\t\nDraft\n\tDec 2, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1054\tVendor Missing\t\nDraft\n\tDec 3, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1055\tVendor Missing\t\nDraft\n\tDec 3, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1056\tVendor Missing\t\nDraft\n\tDec 4, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1057\tVendor Missing\t\nDraft\n\tDec 4, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1058\tVendor Missing\t\nDraft\n\tDec 4, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1059\tNapa\t\nOrdered\n\tDec 4, 2026\tPriya Rao\t—\t—\tReceive⋮"
+ },
+ {
+  "id": "M13-find-po-history",
+  "name": "Find a PO by part number (of-51), open it, History, ⋮ Audit Log",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Search"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "placeholder": "Search PO, part number or work order",
+     "fill": "of-51",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M13-find-po-history-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "wait": 400
+    },
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "role": "link",
+     "text": "I2-2001",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M13-find-po-history-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "css": "main button",
+     "hasText": "^⋮$",
+     "nth": 0
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "role": "button",
+     "text": "Audit Log",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M13-find-po-history-07.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 8,
+    "step": {
+     "wait": 600,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M13-find-po-history-08.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:09\nCalgary North\nDW\nPurchase Orders\nHistory\nPurchase Order History\nSearch\nPurchase order details\nI2-2001\nVendor\nNapa\nWork Order\nInventory\nOrder Status\nPartial Delivery\nWho\tEvent\tDate\tTime\nDana Wells\t\nReceived 7 units\nVendor invoice 88421\n\tDec 3, 2026\t10:30 AM\nDana Wells\t\nOrdered with Napa\n\tDec 2, 2026\t10:00 AM"
+ },
+ {
+  "id": "M13b-po-audit-log",
+  "name": "Purchase Orders ⋮ after New PO: Audit Log (Purchase Order Log)",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "main button",
+     "hasText": "^⋮$",
+     "nth": 0
+    },
+    "matches": 26,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Audit Log",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M13b-po-audit-log-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "wait": 600,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M13b-po-audit-log-04.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nPurchase Orders\nSearch\nNew PO\n⋮\n\tWork Order\tPurchase Order Number\tVendor\tOrder Status\tCreated On\tOrdered By\tTotal Cost\tNote\tActions\n\n\tS2-1070\tS2-1070\tNapa\t\nOrdered\n\tDec 4, 2026\tDana Wells\t$221.00\t—\tReceive⋮\n\n\tS2-1057\tS2-1057\tNapa +1\t\nOrdered\n\tDec 1, 2026\tSam Kerr\t$70.00\t—\tReceive⋮\n\n\tS2-1088\tS2-1088\tNapa\t\nPartial Delivery\n\tDec 2, 2026\tDana Wells\t$320.00\t—\tReceive⋮\n\n\tInventory\tI2-1049\tNapa\t\nOrdered\n\tDec 2, 2026\tPriya Rao\t$180.00\t—\tReceive⋮\n\n\tInventory\tI2-1048\tNorthline\t\nOrdered\n\tNov 20, 2026\tDana Wells\t$54.00\t—\tReceive⋮\n\n\tInventory\tI2-1046\tNorthline\t\nPartial Delivery\n\tNov 16, 2026\tSam Kerr\t$24.00\t—\tReceive⋮\n\n\tS2-1051\tS2-1044\tNorthline\t\nPartial Delivery\n\tNov 25, 2026\tPriya Rao\t$160.00\t—\tReceive⋮\n\n\tS2-1070\tS2-0951\tNapa\t\nOrdered\n\tOct 22, 2026\tDana Wells\t$300.00\t—\tReceive⋮\n\n\tS2-1051\tS2-0958\tNorthline\t\nPartial Delivery\n\tOct 27, 2026\tPriya Rao\t$72.00\t—\tReceive⋮\n\n\tP2-1058\tP2-0944\tNapa\t\nOrdered\n\tNov 2, 2026\tSam Kerr\t$44.00\t—\tReceive⋮\n\n\tInventory\tI2-0937\tNapa\t\nOrdered\n\tOct 30, 2026\tDana Wells\t$36.00\t—\tReceive⋮\n\n\tInventory\tI2-0930\tNorthline\t\nOrdered\n\tNov 4, 2026\tSam Kerr\t$72.00\t—\tReceive⋮\n\n\tInventory\tI2-2001\tNapa\t\nPartial Delivery\n\tDec 2, 2026\tDana Wells\t$127.00\t—\tReceive⋮\n\n\tInventory\tI2-2003\tNapa\t\nPartial Delivery\n\tDec 1, 2026\tDana Wells\t$300.00\t—\tReceive⋮\n\n\tInventory\tI2-2004\tNapa\t\nPartial Delivery\n\tDec 2, 2026\tDana Wells\t$400.00\t—\tReceive⋮\n\n\tParts Missing\tI2-1050\tVendor Missing\t\nDraft\n\tDec 4, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1051\tVendor Missing\t\nDraft\n\tDec 1, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1052\tVendor Missing\t\nDraft\n\tDec 2, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1053\tVendor Missing\t\nDraft\n\tDec 2, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1054\tVendor Missing\t\nDraft\n\tDec 3, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1055\tVendor Missing\t\nDraft\n\tDec 3, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1056\tVendor Missing\t\nDraft\n\tDec 4, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1057\tVendor Missing\t\nDraft\n\tDec 4, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1058\tVendor Missing\t\nDraft\n\tDec 4, 2026\t—\t—\t—\tReceive⋮\n\n\tParts Missing\tI2-1059\tNapa\t\nOrdered\n\tDec 4, 2026\tPriya Rao\t—\t—\tReceive⋮\n\nPurchase Order Log\nSearch\nEvent\tUser\tPO\tDetails\tDate\tTime\nPO placed\tPriya Rao\tI2-1059\tOrdered with Napa\tDec 4, 2026\t04:20 PM\nPO reserved\tPriya Rao\tI2-1059\tReserved PO number\tDec 4, 2026\t04:05 PM\nPO reserved\tSam Kerr\tI2-1058\tReserved PO number\tDec 4, 2026\t03:30 PM\nPO reserved\tDana Wells\tI2-10"
+ },
+ {
+  "id": "M14-edit-vendor-invoice",
+  "name": "Vendor Invoices row ⋮: Edit Vendor Invoice",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Vendor Invoices"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "main button",
+     "hasText": "^⋮$",
+     "nth": 1,
+     "shot": 1
+    },
+    "matches": 14,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M14-edit-vendor-invoice-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Edit Vendor Invoice",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M14-edit-vendor-invoice-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "dump": 50,
+     "scope": "main"
+    },
+    "ok": true,
+    "shot": "shots/flows/M14-edit-vendor-invoice-04.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:06\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nVendor Invoices\nDelivery: 88301\nDelivery: 88301\nCancel\nSave Vendor Invoice\nThis vendor invoice is paid or in a closed period. A change to its total is saved as a linked credit or additional vendor invoice; the original vendor invoice stays as it is.\nSaving sends the updated vendor invoice to QuickBooks.\nVendor Invoice\nInvoice number\nInvoice date\nDue date\nJan 2, 2027\nVendor\nNapa\nS2-1045\nDate received\nDec 3, 2026\nOrdered by\nDana Wells\nReceived by\nDana Wells\nWork Order Number\nS2-1066\nDelivery items\nDescription\nPart Number\nManufacturer\nCategory\nCost\nQty Received\nTotal Cost\nWondee\nFilters\n$20.00\nCorbin\nSeals\n$44.00\nSubtotal\n$64.00\nTax\n$\nTotal\n$64.00"
+ },
+ {
+  "id": "M14b-delete-vendor-invoice",
+  "name": "Vendor Invoices row ⋮: Delete Vendor Invoice",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Vendor Invoices"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "main button",
+     "hasText": "^⋮$",
+     "nth": 4,
+     "shot": 1
+    },
+    "matches": 14,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M14b-delete-vendor-invoice-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Delete Vendor Invoice",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M14b-delete-vendor-invoice-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Delete Vendor Invoice",
+     "last": 1,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M14b-delete-vendor-invoice-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 700,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M14b-delete-vendor-invoice-05.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nVendor Invoice 41301 deleted.\nVendor Invoices\nSearch\nRecord Carrier Invoice\nStatus\nAll\nPending/Held\nUnpaid\nPartial\nPaid\nExport\nAll\nNeeds Export Review\nQB Unexported\nWork Order\tInvoice Number\tOrder Number\tReceived By\tVendor Name\tDate Received\tInvoice Date\tDue Date\tTotal Cost\tNote\tStatus\t\t\nS2-1066\t88150\tS2-1045\tDana Wells\tNapa\tNov 20, 2026\tNov 20, 2026\tDec 20, 2026\t$21.00\t\nNote\nBrake shoes, Napa order of Nov 20\n\t\nUnpaid\n Posted\t\n\t⋮\nS2-1066\t88301\tS2-1045\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$64.00\t\t\nPartial\n Posted\t\n\t⋮\n-\t88290\tI2-1047\tPriya Rao\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$42.00\t\t\nPaid\n Posted\t\n\t⋮\nS2-1051\t41290\tS2-1044\tPriya Rao\tNorthline\tDec 3, 2026\tDec 3, 2026\tDec 18, 2026\t$36.00\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1051\t41188\tS2-0958\tPriya Rao\tNorthline\tNov 9, 2026\tNov 9, 2026\tNov 24, 2026\t$25.20\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t41295\tI2-1046\tSam Kerr\tNorthline\tDec 4, 2026\tDec 4, 2026\tDec 19, 2026\t$9.00\t\t\nUnpaid\n Posted\t\n\t⋮\n-\t88433\tI2-1047\tPriya Rao\tNapa\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$12.00\t\nNote\n$12.00 freight line, exports to Freight account: (Expense) Freight and Delivery\n\t\nUnpaid\n Posted\t\n\t⋮\n-\tPUR-5521\t—\tN/A\tPurolator\tDec 5, 2026\tDec 5, 2026\tJan 4, 2027\t$38.50\t\t\nUnpaid\n Posted\t\n\t⋮\nS2-1088\t88419\tS2-1088\tSam Kerr\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$10.00\t\nNote\nWiper blades, one box\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88421\tI2-2001\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$97.00\t\nNote\nHose and brake pads, one box short\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88422\tI2-2002\tDana Wells\tNapa\tDec 3, 2026\tDec 3, 2026\tJan 2, 2027\t$50.00\t\nNote\nPads and filters, check the costs\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88310\tI2-2003\tDana Wells\tNapa\tDec 2, 2026\tDec 2, 2026\tJan 1, 2027\t$260.00\t\nNote\nHose on backorder, ships Friday\n\t\nUnpaid\n Posted\t\n\t⋮\n-\t88200\tI2-2004\tDana Wells\tNapa\tDec 4, 2026\tDec 4, 2026\tJan 3, 2027\t$200.00\t\nNote\nSecond radiator ships Monday\n\t\nUnpaid\n Posted\t\n\t⋮"
+ },
+ {
+  "id": "M14c-create-return",
+  "name": "Vendor invoice 88421 page: Create Return",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Vendor Invoices"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "88421",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M14c-create-return-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Create Return",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M14c-create-return-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "dump": 50,
+     "scope": "main"
+    },
+    "ok": true,
+    "shot": "shots/flows/M14c-create-return-04.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:06\nCalgary North\nDW\nVendor Invoices\nVendor Invoice 88421\nCreate Return\nCreate Return\nVendor\nNapa\nPackaging Slip\nN/A\nCreate Return\nVendor\nNapa\nNorthline\nPart Number\tDescription\tBin Location\tQty In Stock\tQty To Return\tPrice Per Unit\tRestocking Fee\tTotal\n\nPart Number\nBP-300 Brake pads\nOF-51 Oil filters\n\t\tShelf C 5\t4\t\t\t\t$0.00\n\nPart Number\nBP-300 Brake pads\nOF-51 Oil filters\n\t\tShelf A 0\t11\t\t\t\t$0.00\nTotal restocking fee: $0.00\nTotal: $0.00\nSave Return"
+ },
+ {
+  "id": "M15-new-vendor",
+  "name": "Vendors: New Vendor, Save & Close",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Vendors"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "New Vendor",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M15-new-vendor-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "label": "Name *",
+     "fill": "Prairie Freight Lines",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M15-new-vendor-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Save & Close",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M15-new-vendor-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 600,
+     "shot": 1,
+     "expect": "Prairie Freight Lines"
+    },
+    "expectFound": true,
+    "ok": true,
+    "shot": "shots/flows/M15-new-vendor-05.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nVendor Prairie Freight Lines saved. It is now in every vendor list.\nVendors\nSearch\nNew Vendor\nName ▲\tTelephone\tEmail\tAddress 1\tAddress 2\tCity\tState/Province\tZip/Postal Code\nDay & Ross\t(800) 555-0125\tar@dayross.example\t398 Main Street\t-\tHartland\tNew Brunswick\tE7P 2N2\nKenworth\t(403) 555-0166\tparts@kenworth.example\t4810 Barlow Trail SE\t-\tCalgary\tAlberta\tT2B 3E7\nNapa\t(403) 555-0140\torders@napa.example\t1200 Macleod Trail SE\t-\tCalgary\tAlberta\tT2G 0A1\nNorthline\t(403) 555-0188\tsales@northline.example\t77 Foothills Road\tUnit 4\tCalgary\tAlberta\tT2E 7K3\nPrairie Freight Lines\t-\t-\t-\t-\t-\t-\t-\nPurolator\t(800) 555-0110\tbilling@purolator.example\t5995 Avebury Road\t-\tMississauga\tOntario\tL5R 3T8\nValley Diesel\t(780) 555-0121\tparts@valleydiesel.example\t9120 63 Avenue\t-\tEdmonton\tAlberta\tT6E 0G1"
+ },
+ {
+  "id": "M16-alt-part-numbers",
+  "name": "Inventory OF-51: Part Numbers dialog, Add Number OF-49",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Inventory"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "OF-51",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M16-alt-part-numbers-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "placeholder": "e.g. OF-49",
+     "fill": "OF-49"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Add Number",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M16-alt-part-numbers-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "role": "button",
+     "text": "Save Link",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M16-alt-part-numbers-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "wait": 600,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M16-alt-part-numbers-06.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nInventory\nSearch\nQuick Receive\n\tPart Number\tTags\tCategory\tManufacturer\tVendor\tBin Location / Qty\tTotal Qty\tAvg Cost\tCore\tSell Price\tMin\tMax\tLast Count Date\n\tOF-51\nOil filters\nAlso: OF-50, OF-49\n\t\tFilters\tWondee\tNapa\tShelf A 0\t\n11 Available\n\t$12.09\t$0\t$40.00\t6\t12\t-\n\tBP-300\nBrake pads\n\t\tBrakes\tCorbin\tNapa\tShelf C 5\t\n4 Available\n\t$87.50\t$0\t$272.73\t4\t8\t-\n\tAF-22\nAir filters\n\t\tFilters\tCorbin\tNorthline\tShelf A 1\t\n0 Available\n\t$24.00\t$0\t$68.57\t2\t6\t-\n\tWB-18\nWiper blades\n\t\tWipers\tWondee\tNorthline\tShelf C 2\t\n5 Available\n\t$9.00\t$0\t$36.00\t3\t\t-\n\tGR-05\nGrease cartridge\n\t\tFluids\tWondee\tNapa\tShelf D 3\t\n7 Available\n\t$4.00\t$0\t$16.00\t\t\t-\n\tHB-09\nHub bolts\n\t\tHardware\tCorbin\tNapa\tBin 9 20\t\n20 Available\n\t$3.00\t$0\t$12.00\t10\t20\t-\n\tFF-12\nFuel filters\n\t\tFilters\tCorbin\tValley Diesel\tShelf A 2\t\n4 Available\n\t$18.50\t$0\t$52.86\t4\t10\t-\n\tAD-30\nAir dryer cartridge\n\t\tBrakes\tGatrix\tValley Diesel\tShelf G 1\t\n0 Available\n\t$62.00\t$0\t$137.78\t2\t6\t-\n\tBT-44\nSerpentine belts\n\t\tBelts\tCorbin\tNorthline\tShelf B 7\t\n2 Available\n\t$38.00\t$0\t$95.00\t2\t4\t-\n\tBF-04\nBrake fluid\n\t\tFluids\tWondee\tNorthline\tShelf F 4\t\n3 Available\n\t$11.00\t$0\t$36.67\t6\t12\t-\n\tWSL-12\nWheel seal\n\t\tSeals\tCorbin\tNapa\tShelf C 9\t\n2 Available\n\t$22.00\t$0\t$62.86\t4\t8\t-\n\tHS-22\nHose clamps\n\t\tHardware\tWondee\tNapa\tBin 4 12\t\n12 Available\n\t$1.25\t$0\t$5.00\t20\t60\t-\n\tMFS-02\nMud flap set\n\t\tHardware\tCorbin\t\tShelf D 2\t\n0 Available\n\t$28.00\t$0\t$70.00\t2\t4\t-\nPart Numbers\nOil filters\nCurrent: OF-51 · Last received: OF-51. Every number below finds this same part. Stock stays per location.\nNumber\tStatus\t\nOF-51\tCurrent\t\nOF-50\tAlternate\tSet as Current\nOF-49\tAlternate\tSet as Current\nAlternate or superseded part number\nAdd Number\nOF-49 saved as an alternate number. Both numbers find this part; quantities stay as they are.\nClose\n\nDocumentation boards for this page (not in ShopView): 12 Alternate part numbers\n\nLook up a part at another location\nA confirmed number link applies across the Part Library (S14-R7). Stock, receiving and access stay per location.\nPart number\nLocation\nCalgary North (this location)\nCalgary South\nDana Wells has access to Calgary South\n(prototype simulation)\nPart\tNumbers\tLooked Up At\tTotal Qty\nOil filters\tCurrent OF-51\nAlso: OF-50, OF-49\n\tCalgary South\t8\n\nCalgary North keeps 11 and Calgary South keeps 8. The shared reference does not merge, move or reveal stock beyond the access this user already has."
+ },
+ {
+  "id": "M16b-alt-part-conflict",
+  "name": "Inventory OF-51: Add Number BP-300 (conflict)",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Inventory"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "OF-51"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "placeholder": "e.g. OF-49",
+     "fill": "BP-300"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Add Number",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M16b-alt-part-conflict-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "dump": 50,
+     "scope": "[role=dialog]"
+    },
+    "ok": true,
+    "shot": "shots/flows/M16b-alt-part-conflict-05.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nInventory\nSearch\nQuick Receive\n\tPart Number\tTags\tCategory\tManufacturer\tVendor\tBin Location / Qty\tTotal Qty\tAvg Cost\tCore\tSell Price\tMin\tMax\tLast Count Date\n\tOF-51\nOil filters\nAlso: OF-50\n\t\tFilters\tWondee\tNapa\tShelf A 0\t\n11 Available\n\t$12.09\t$0\t$40.00\t6\t12\t-\n\tBP-300\nBrake pads\n\t\tBrakes\tCorbin\tNapa\tShelf C 5\t\n4 Available\n\t$87.50\t$0\t$272.73\t4\t8\t-\n\tAF-22\nAir filters\n\t\tFilters\tCorbin\tNorthline\tShelf A 1\t\n0 Available\n\t$24.00\t$0\t$68.57\t2\t6\t-\n\tWB-18\nWiper blades\n\t\tWipers\tWondee\tNorthline\tShelf C 2\t\n5 Available\n\t$9.00\t$0\t$36.00\t3\t\t-\n\tGR-05\nGrease cartridge\n\t\tFluids\tWondee\tNapa\tShelf D 3\t\n7 Available\n\t$4.00\t$0\t$16.00\t\t\t-\n\tHB-09\nHub bolts\n\t\tHardware\tCorbin\tNapa\tBin 9 20\t\n20 Available\n\t$3.00\t$0\t$12.00\t10\t20\t-\n\tFF-12\nFuel filters\n\t\tFilters\tCorbin\tValley Diesel\tShelf A 2\t\n4 Available\n\t$18.50\t$0\t$52.86\t4\t10\t-\n\tAD-30\nAir dryer cartridge\n\t\tBrakes\tGatrix\tValley Diesel\tShelf G 1\t\n0 Available\n\t$62.00\t$0\t$137.78\t2\t6\t-\n\tBT-44\nSerpentine belts\n\t\tBelts\tCorbin\tNorthline\tShelf B 7\t\n2 Available\n\t$38.00\t$0\t$95.00\t2\t4\t-\n\tBF-04\nBrake fluid\n\t\tFluids\tWondee\tNorthline\tShelf F 4\t\n3 Available\n\t$11.00\t$0\t$36.67\t6\t12\t-\n\tWSL-12\nWheel seal\n\t\tSeals\tCorbin\tNapa\tShelf C 9\t\n2 Available\n\t$22.00\t$0\t$62.86\t4\t8\t-\n\tHS-22\nHose clamps\n\t\tHardware\tWondee\tNapa\tBin 4 12\t\n12 Available\n\t$1.25\t$0\t$5.00\t20\t60\t-\n\tMFS-02\nMud flap set\n\t\tHardware\tCorbin\t\tShelf D 2\t\n0 Available\n\t$28.00\t$0\t$70.00\t2\t4\t-\nPart Numbers\nOil filters\nCurrent: OF-51 · Last received: OF-51. Every number below finds this same part. Stock stays per location.\nNumber\tStatus\t\nOF-51\tCurrent\t\nOF-50\tAlternate\tSet as Current\nAlternate or superseded part number\nAdd Number\nThis part number already exists.\nClose\n\nDocumentation boards for this page (not in ShopView): 12 Alternate part numbers\n\nLook up a part at another location\nA confirmed number link applies across the Part Library (S14-R7). Stock, receiving and access stay per location.\nPart number\nLocation\nCalgary North (this location)\nCalgary South\nDana Wells has access to Calgary South\n(prototype simulation)\nPart\tNumbers\tLooked Up At\tTotal Qty\nOil filters\tCurrent OF-51\nAlso: OF-50\n\tCalgary South\t8\n\nCalgary North keeps 11 and Calgary South keeps 8. The shared reference does not merge, move or reveal stock beyond the access this user already has."
+ },
+ {
+  "id": "M17-account-menu",
+  "name": "Top-right account menu",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "header button",
+     "hasText": "^DW$",
+     "force": true,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M17-account-menu-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "wait": 400,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M17-account-menu-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "dump": 40,
+     "scope": "[role=menu]"
+    },
+    "ok": true,
+    "shot": "shots/flows/M17-account-menu-03.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:06\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n8\nReceive\n21\nSearch\nGroup By\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\tSell Price\tMargin\t\n\n\tS2-1042 · 2019 Freightliner Cascadia · 1 part\t\n\n\tS2-1093 · 2019 Freightliner Cascadia · 2 parts\t\nDW\nDana Wells\ndana@calgarynorth.example\nEdit Profile\nChange Location:\nCalgary North - 4310\nMy Timesheets\nCustomer Portal\nNew\n↗\nBilling\n↗\nWhat's New\n↗\nSettings\nClock Out & Logout\nLogout\nLight\nDark"
+ },
+ {
+  "id": "M18-add-part",
+  "name": "Tasks Add Part to Inventory: destination Inventory, part, Save",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Add Part"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "button",
+     "hasText": "^Inventory",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M18-add-part-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "field": "Part number",
+     "last": 1,
+     "fill": "ZZ-100"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "field": "Description",
+     "last": 1,
+     "fill": "Test bolt"
+    },
+    "matches": 1,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "field": "Qty",
+     "last": 1,
+     "fill": "3",
+     "shot": 1
+    },
+    "matches": 1,
+    "ok": true,
+    "shot": "shots/flows/M18-add-part-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "role": "button",
+     "text": "Save",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M18-add-part-06.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "wait": 700,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M18-add-part-07.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nAdded Test bolt to Inventory.\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n9\nReceive\n21\nSearch\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\nVendor and Cost here change this order only. The Inventory part is not edited.\n\tPart Number\n\tDescription\n\tVendor\n\tPO\tBin Location\n\tTotal Qty\n\tMin\tMax\tCost\n\tOrder Qty\n\t\n\n\tValley Diesel · 2 parts\t\n\n\tVendor Missing · 2 parts\t\n\n\tMFS-02\tMud flap set\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\tShelf D 2\t0\t2\t4\t\t\tOrder\n\n\tZZ-100\tTest bolt\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\t—\t0\t—\t—\t\t\tOrder⋮\n\t+ Add Part\n\n\tNorthline · 2 parts\t\n\n\tNapa · 3 parts\t"
+ },
+ {
+  "id": "M19-work-order-order",
+  "name": "Work order S2-1057: Order on an Auth To Order part",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Work Orders",
+     "nth": 0
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "S2-1057",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M19-work-order-order-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Order",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M19-work-order-order-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "wait": 700,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M19-work-order-order-04.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nWork Orders\nWork Order S2-1057\nS2-1057\nIn Progress\nStarted: Dec 4, 2026\nTotal Hours: 0.0 hrs\nProgress\n0%\nLead Technician\nLee Chan\nService Advisor\nDana Wells\nSales Representative\nUnassigned\nFoothills Hauling\nContact\nJaime Johnson\nPhone\n027-922-1665\nAuthorizer\nNone\n2017 Kenworth T680\nEngine\nCummins ISX15\nVIN/Serial #\nPV1T2SK1DNUUK7YDE\nMileage\n412,300\nEngine Hours\n—\nLicense Plate\nQQO-5121\nLines (3)\nParts (4)\nNotes\nStats\nFinance\nAI\nSHOPCOACH ANALYSIS\n⋮\nNew Line\n ⌃\nName/Description\nActual/Estimate\nProgress\nStatus\nAction\nRate\nMargin\nTotal\n1\nReplace - Radiator\nOverheating\n0.00 / 2.50\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$374.88\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$374.88\nParts\n+ Add Part\n−(RAD-100) Radiator ⋮\n1\nAwaiting\nReceive\n▾\n—\n—\n-\n−(GSK-11) Gasket \n1\nAwaiting\nReceive\n▾\n—\n—\n-\n2\nReplace - Brake rotors\nWorn beyond spec\n0.00 / 3.00\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$449.85\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$449.85\nParts\n+ Add Part\n−(RTR-410) Brake rotor \n2\nAuth To Order\nOrder\n—\n—\n-\n3\nService - Hydraulic hose\nLeak at fitting\nFixed Line Total $250.00\n0.00 / 1.00\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$250.00\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$75.00\nParts\n+ Add Part\n−(HYD-40) Hydraulic hose \n2\nAwaiting\nReceive\n▾\n$87.50\n60%\n$175.00\nAI\nSHOPCOACH LINE BUILDER\nBuild Lines\n\nLines tab, Action column, left cards and menus are as today. A part with no sell price shows Requested here; once a description, quantity and sell price are in, it moves on, here or on Tasks. Delete Work Order is as today (staging, ⋮ menu). A part's Order and Receive actions follow the same rules and shared data as Tasks."
+ },
+ {
+  "id": "M19b-work-order-receive",
+  "name": "Work order S2-1057: Receive on an Awaiting part opens Receive Parts",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Work Orders",
+     "nth": 0
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "S2-1057"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "button",
+     "text": "Receive",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M19b-work-order-receive-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "dump": 50,
+     "scope": "[role=dialog]"
+    },
+    "ok": true,
+    "shot": "shots/flows/M19b-work-order-receive-04.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:06\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nReceive Parts New\nVendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor Invoice # *\nInvoice Date *\nReceive parts\n\tPart Number\tDescription\tDestination\tPO\tCost\tSell\tQty Ordered\tQty Received\tTotal\n\n\t\nPart number\n\t\nDescription\n\tS2-1057\tS2-1057\t\nCost\n$\nCost missing\n\t\nSell\n$\n\t1\t\nQty Received\n\t$0.00\n+ Add Freight\n+ Record Carrier Invoice\n+ Add Vendor Charge\nNote\nSubtotal\n$0.00\nTax\nTotal\n$0.00\nCheck this against the total on the vendor invoice.\n\nCancel\nReceive Parts (1)\nWork Orders\nWork Order S2-1057\nS2-1057\nIn Progress\nStarted: Dec 4, 2026\nTotal Hours: 0.0 hrs\nProgress\n0%\nLead Technician\nLee Chan\nService Advisor\nDana Wells\nSales Representative\nUnassigned\nFoothills Hauling\nContact\nJaime Johnson\nPhone\n027-922-1665\nAuthorizer\nNone\n2017 Kenworth T680\nEngine\nCummins ISX15\nVIN/Serial #\nPV1T2SK1DNUUK7YDE\nMileage\n412,300\nEngine Hours\n—\nLicense Plate\nQQO-5121\nLines (3)\nParts (4)\nNotes\nStats\nFinance\nAI\nSHOPCOACH ANALYSIS\n⋮\nNew Line\n ⌃\nName/Description\nActual/Estimate\nProgress\nStatus\nAction\nRate\nMargin\nTotal\n1\nReplace - Radiator\nOverheating\n0.00 / 2.50\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$374.88\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$374.88\nParts\n+ Add Part\n−(RAD-100) Radiator \n1\nAuth To Order\nOrder\n—\n—\n-\n−(GSK-11) Gasket \n1\nAwaiting\nReceive\n▾\n—\n—\n-\n2\nReplace - Brake rotors\nWorn beyond spec\n0.00 / 3.00\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$449.85\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$449.85\nParts\n+ Add Part\n−(RTR-410) Brake rotor \n2\nAuth To Order\nOrder\n—\n—\n-\n3\nService - Hydraulic hose\nLeak at fitting\nFixed Line Total $250.00\n0.00 / 1.00\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$250.00\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$75.00\nParts\n+ Add Part\n−(HYD-40) Hydraulic hose \n2\nAwaiting\nReceive\n▾\n$87.50\n60%\n$175.00\nAI\nSHOPCOACH LINE BUILDER\nBuild Lines\n\nLines tab, Action column, left cards and menus are as today. A part with no sell price shows Requested here; once a description, quantity and sell price are in, it moves on, here or on Tasks. Delete Work Order is as today (staging, ⋮ menu). A part's Order and Receive actions follow the same rules and shared data as Tasks."
+ },
+ {
+  "id": "M20-group-by-vendor",
+  "name": "Tasks Group By Vendor, then the x clears it",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "button",
+     "hasText": "^Auth To Order"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Group By",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M20-group-by-vendor-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "dump": 30,
+     "scope": "main"
+    },
+    "ok": true,
+    "shot": "shots/flows/M20-group-by-vendor-03.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:06\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n8\nReceive\n21\nSearch\nGroup By\nWork Order\nVendor\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\t\n\n\tP2-1062 · Walk-in part sale · 1 part\t\n\n\tS2-1057 · 2017 Kenworth T680 · 2 parts\t\n\n\tS2-1042 · 2019 Freightliner Cascadia · 5 parts\t\n\n\tS2-1088 · 2016 Volvo VNL 670 · 1 part\t"
+ },
+ {
+  "id": "M21-assignee-filter",
+  "name": "Tasks Assignee filter",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Assignee",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M21-assignee-filter-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "dump": 30,
+     "scope": "main"
+    },
+    "ok": true,
+    "shot": "shots/flows/M21-assignee-filter-02.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:05\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n8\nReceive\n21\nSearch\nGroup By\nAssignee\nUnassigned\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\tSell Price\tMargin\t\n\n\tS2-1042 · 2019 Freightliner Cascadia · 1 part\t\n\n\tS2-1093 · 2019 Freightliner Cascadia · 2 parts\t"
+ },
+ {
+  "id": "M22-search-tasks",
+  "name": "Tasks Search",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Search",
+     "nth": 0
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "type": "zzzz",
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M22-search-tasks-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "wait": 400,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M22-search-tasks-03.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:06\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nNo parts match your search.\nClear Search\nRequested\n0\nAuth To Order\n0\nInventory\n0\nReceive\n0\nGroup By\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\tSell Price\tMargin\t"
+ },
+ {
+  "id": "M23-receive-sort-po-created",
+  "name": "Receive tab: sort PO Created",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive\\s*\\(?21"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "th button",
+     "hasText": "PO Created",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M23-receive-sort-po-created-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "th button",
+     "hasText": "PO Created",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M23-receive-sort-po-created-03.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:06\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n8\nReceive\n21\nSearch\nGroup By\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tStatus\tPO\tPO Created\tCost\n\tSell Price\t\n\n\tInventory · 9 parts\t\n\n\tI2-1059 · No Parts Yet\t\n\t+ Add Part\n\n\tS2-1070 · 2018 Peterbilt 579 · 4 parts\t\n\n\tS2-1051 · 2016 Volvo VNL 670 · 3 parts\t\n\n\tP2-1058 · Northern Haul Co · 1 part\t\n\n\tS2-1057 · 2017 Kenworth T680 · 2 parts\t\n\n\tS2-1088 · 2016 Volvo VNL 670 · 2 parts\t"
+ },
+ {
+  "id": "M24-unsaved-leave",
+  "name": "Edit a Receive row, then switch tab: unsaved changes dialog",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive\\s*\\(?21"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Expand All",
+     "exact": false
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "input",
+     "nth": 0,
+     "hasText": "",
+     "shot": 1
+    },
+    "matches": 63,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M24-unsaved-leave-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "dump": 40,
+     "scope": "main"
+    },
+    "ok": true,
+    "shot": "shots/flows/M24-unsaved-leave-04.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:06\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n8\nReceive\n21\nSearch\nGroup By\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tStatus\tPO\tPO Created\tCost\n\tSell Price\t\n\n\tInventory · 9 parts\t\n\n\tInventory\tHOS-20\t\nHose\n\t\n1\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-2003\tDec 1, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tOF-51\t\nOil filters\n\t\n10\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n4 remaining\nCancel\n\tI2-2001\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tRAD-100\t\nRadiator\n\t\n2\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n1 remaining\nCancel\n\tI2-2004\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tAF-22\t\nAir filters\n\t\n5\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-1049\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tWB-18\t\nWiper blades\n\t\n6\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\nOverdue 10 days\n\tI2-1048\tNov 20, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tHB-09\t\nHub bolts\n\t\n8\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n5 remaining\nCancel\n\tI2-1046\tNov 16, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tFPR-21\t\nFuel pump relay\n\t\n4\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-1049\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tHB-09\t\nHub bolts\n\t\n12\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-0937\tOct 30, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tWB-18\t\nWiper blades\n\t\n8\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-0930\tNov 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tI2-1059 · No Parts Yet\t\n\t+ Add Part\n\n\tS2-1070 · 2018 Peterbilt 579 · 4 parts\t\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n1\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-1070\tDec 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n1\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-1070\tDec 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n2\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-1070\tDec 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n2\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-0951\tOct 22, 2026\t\n\t\n\t"
+ },
+ {
+  "id": "M25-bulk-receive",
+  "name": "Purchase Orders: tick two POs, Receive Selected, bulk receive page",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Purchase Orders"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "checkbox",
+     "text": "Select PO I2-1049"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "role": "checkbox",
+     "text": "Select PO I2-1048",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M25-bulk-receive-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Receive Selected",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M25-bulk-receive-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "dump": 50,
+     "scope": "main"
+    },
+    "ok": true,
+    "shot": "shots/flows/M25-bulk-receive-05.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nPurchase Orders\nReceive vendor parts\nReceive vendor parts\n• 2 vendors\nNapa\n2 parts · 1 PO\nExpand All\n▾\nPO I2-1049\nInventory · 2 parts\nNorthline\n1 part · 1 PO\nExpand All\n▾\nPO I2-1048\nInventory · 1 part\nCOST TOTAL\n$0.00\nPARTS SELECTED\n0\nPOS SELECTED\n0\nReceive Selected (0)"
+ },
+ {
+  "id": "M26-returns-credits",
+  "name": "Returns › Credits tab",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Returns"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "main button",
+     "hasText": "^Credits",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M26-returns-credits-02.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:05\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nReturns\nCredits\nSearch\nDate: 60 days\nDate: 30 days\nDate: All time\nCreate Credit\nCredit Memo Number\tVendor\tWork Order\tVendor Invoice\tDate\tProcessed By\tTotal Cost\tNotes\nCM-88377-1\tNapa\tP2-1062\t88377\tDec 2, 2026\tDana Wells\t$150.00\tBrake pads, damaged box\nCM-41207-1\tNorthline\tS2-1057\t41207\tDec 1, 2026\tDana Wells\t$24.00\tGasket, defective\nCM-41155-1\tNorthline\tS2-1070\t41155\tNov 25, 2026\tDana Wells\t$50.00\tHose, core return"
+ },
+ {
+  "id": "M27-simulation",
+  "name": "Simulation panel (prototype only): teammate order",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Simulation",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M27-simulation-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "dump": 90,
+     "scope": "[class*=sim]"
+    },
+    "ok": true,
+    "shot": "shots/flows/M27-simulation-02.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:05\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n8\nReceive\n21\nSearch\nGroup By\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\tSell Price\tMargin\t\n\n\tS2-1042 · 2019 Freightliner Cascadia · 1 part\t\n\n\tS2-1093 · 2019 Freightliner Cascadia · 2 parts\t\nPrototype simulation (not in ShopView)\nA teammate orders a Auth To Order part before you confirm. Then Order pauses (S2-R15).\nRadiator (S2-1042)\nHose (S2-1042)\nRadiator (S2-1057)\nBrake pads (P2-1062)\nBrake rotor (S2-1057)\nStarter motor (S2-1088)\nFan belt (S2-1042)\nWheel seal (S2-1042)\nDoor handle (S2-1042)\nA teammate orders this part\nPrototype simulation (not in ShopView)\nParts could not be loaded (S1-R8)\nMake the next in-place edit in Tasks fail (S1-R21)\nMake the next Order fail (S2-R10)\nMake the next Undo Placement or Cancel unreceived quantity fail (S5-R10)"
+ },
+ {
+  "id": "M20b-group-by-vendor-pick",
+  "name": "Group By › Vendor, then the x puts it back to Work Order",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "button",
+     "hasText": "^Auth To Order"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Group By"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "button",
+     "hasText": "^Vendor$",
+     "last": 1,
+     "force": true,
+     "shot": 1
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M20b-group-by-vendor-pick-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "wait": 400,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M20b-group-by-vendor-pick-04.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n8\nReceive\n21\nSearch\nGroup By\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\t\n\n\tP2-1062 · Walk-in part sale · 1 part\t\n\n\tS2-1057 · 2017 Kenworth T680 · 2 parts\t\n\n\tS2-1042 · 2019 Freightliner Cascadia · 5 parts\t\n\n\tS2-1088 · 2016 Volvo VNL 670 · 1 part\t"
+ },
+ {
+  "id": "M21b-assignee-pick",
+  "name": "Assignee filter: tick Dana Wells",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Assignee"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "span",
+     "hasText": "^Dana Wells$",
+     "last": 1,
+     "force": true,
+     "shot": 1
+    },
+    "matches": 3,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M21b-assignee-pick-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "press": "Escape"
+    },
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "wait": 300,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M21b-assignee-pick-04.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:06\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n0\nAuth To Order\n0\nInventory\n0\nReceive\n0\nSearch\nGroup By\nAssignee: Dana Wells\nUnassigned\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\tSell Price\tMargin\t"
+ },
+ {
+  "id": "M28-inventory-tab-order",
+  "name": "Tasks Inventory tab: tick parts, Order",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "button",
+     "hasText": "^Inventory\\s*\\(?8"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Expand All",
+     "exact": false,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M28-inventory-tab-order-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "[role=checkbox]",
+     "nth": 2,
+     "shot": 1
+    },
+    "matches": 13,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M28-inventory-tab-order-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Order",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 9,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M28-inventory-tab-order-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 700,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M28-inventory-tab-order-05.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nOrdered 1 part on PO I2-1101 (Valley Diesel).\nOpen PO I2-1101\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n7\nReceive\n22\nSearch\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\nVendor and Cost here change this order only. The Inventory part is not edited.\n\tPart Number\n\tDescription\n\tVendor\n\tPO\tBin Location\n\tTotal Qty\n\tMin\tMax\tCost\n\tOrder Qty\n\t\n\n\tVendor Missing · 1 part\t\n\n\tMFS-02\tMud flap set\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\tShelf D 2\t0\t2\t4\t\t\tOrder\n\t+ Add Part\n\n\tNorthline · 2 parts\t\n\n\tBT-44\tSerpentine belts\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\tShelf B 7\t2\t2\t4\t\t\tOrder\n\n\tBF-04\tBrake fluid\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\tShelf F 4\t3\t6\t12\t\t\tOrder\n\t+ Add Part\n\n\tNapa · 3 parts\t\n\n\tWSL-12\tWheel seal\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\tShelf C 9\t2\t4\t8\t\t\tOrder\n\n\tBP-300\tBrake pads\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\tShelf C 5\t4\t4\t8\t\t\tOrder\n\n\tHS-22\tHose clamps\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\tShelf H 3\t12\t20\t60\t\t\tOrder\n\t+ Add Part\n\n\tValley Diesel · 1 part\t\n\n\tFF-12\tFuel filters\t\nAssign Vendor\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\nVendor\n\t—\tShelf G 1\t4\t4\t10\t\t\tOrder\n\t+ Add Part"
+ },
+ {
+  "id": "M29-receive-later",
+  "name": "Work order S2-1057: Receive arrow, Receive Later",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Work Orders",
+     "nth": 0
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "S2-1057"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "main button",
+     "hasText": "^▾$",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M29-receive-later-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "wait": 300,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M29-receive-later-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "dump": 40,
+     "scope": "main"
+    },
+    "ok": true,
+    "shot": "shots/flows/M29-receive-later-05.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nWork Orders\nWork Order S2-1057\nS2-1057\nIn Progress\nStarted: Dec 4, 2026\nTotal Hours: 0.0 hrs\nProgress\n0%\nLead Technician\nLee Chan\nService Advisor\nDana Wells\nSales Representative\nUnassigned\nFoothills Hauling\nContact\nJaime Johnson\nPhone\n027-922-1665\nAuthorizer\nNone\n2017 Kenworth T680\nEngine\nCummins ISX15\nVIN/Serial #\nPV1T2SK1DNUUK7YDE\nMileage\n412,300\nEngine Hours\n—\nLicense Plate\nQQO-5121\nLines (3)\nParts (4)\nNotes\nStats\nFinance\nAI\nSHOPCOACH ANALYSIS\n⋮\nNew Line\n ⌃\nName/Description\nActual/Estimate\nProgress\nStatus\nAction\nRate\nMargin\nTotal\n1\nReplace - Radiator\nOverheating\n0.00 / 2.50\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$374.88\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$374.88\nParts\n+ Add Part\n−(RAD-100) Radiator \n1\nAuth To Order\nOrder\n—\n—\n-\n−(GSK-11) Gasket ⋮\n1\nAwaiting\nReceive\n▾\n—\n—\n-\nReceive Later\n2\nReplace - Brake rotors\nWorn beyond spec\n0.00 / 3.00\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$449.85\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$449.85\nParts\n+ Add Part\n−(RTR-410) Brake rotor \n2\nAuth To Order\nOrder\n—\n—\n-\n3\nService - Hydraulic hose\nLeak at fitting\nFixed Line Total $250.00\n0.00 / 1.00\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$250.00\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$75.00\nParts\n+ Add Part\n−(HYD-40) Hydraulic hose \n2\nAwaiting\nReceive\n▾\n$87.50\n60%\n$175.00\nAI\nSHOPCOACH LINE BUILDER\nBuild Lines\n\nLines tab, Action column, left cards and menus are as today. A part with no sell price shows Requested here; once a description, quantity and sell price are in, it moves on, here or on Tasks. Delete Work Order is as today (staging, ⋮ menu). A part's Order and Receive actions follow the same rules and shared data as Tasks."
+ },
+ {
+  "id": "M30-settings-ordering-off",
+  "name": "Settings › Work Orders: turn Require Ordering Parts off, Tasks loses the Auth To Order tab",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Account and shop menu",
+     "force": true,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M30-settings-ordering-off-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "*",
+     "hasText": "^Settings$",
+     "last": 1,
+     "force": true,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M30-settings-ordering-off-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "main button",
+     "hasText": "^Work Orders$",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M30-settings-ordering-off-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "dump": 60,
+     "scope": "main"
+    },
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "role": "checkbox",
+     "text": "Require Ordering Parts",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M30-settings-ordering-off-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "wait": 400,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M30-settings-ordering-off-06.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 7,
+    "step": {
+     "role": "link",
+     "text": "Parts"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 8,
+    "step": {
+     "role": "link",
+     "text": "Tasks",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M30-settings-ordering-off-08.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nRequire Ordering Parts is now off.\nTasks\nRequested\n3\nInventory\n8\nReceive\n30\nSearch\nGroup By\nAssignee\nDrafts (11)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tPO\tCost\n\tSell Price\tMargin\t\n\n\tS2-1042 · 2019 Freightliner Cascadia · 1 part\t\n\n\tS2-1093 · 2019 Freightliner Cascadia · 2 parts\t"
+ },
+ {
+  "id": "M31-settings-alt-numbering",
+  "name": "Settings › Work Orders: turn Use alternate PO numbering on (flow board 19.11 calls it Alternate purchase order numbering)",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Account and shop menu",
+     "force": true,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M31-settings-alt-numbering-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "*",
+     "hasText": "^Settings$",
+     "last": 1,
+     "force": true,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M31-settings-alt-numbering-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "main button",
+     "hasText": "^Work Orders$",
+     "nth": 0
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "checkbox",
+     "text": "Use alternate PO numbering",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M31-settings-alt-numbering-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 400,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M31-settings-alt-numbering-05.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nSETTINGS\nSettings\nStaff\nRoles & Permissions\nLocations\nDepartments\nTaxes\nPARTS\nPricing\nBin Locations\nCategories\nINTEGRATIONS\nQuickBooks\nAlternate purchase order numbering is now on. Existing POs keep their numbers.\nOrganization\nInvoice\nWork Orders\nPARTS\nRequire Ordering Parts\nWhen on, you click Order on each part to record that you've ordered it. When off, parts are marked as ordered automatically.\nRequire Receiving Parts Before Completion\nWhen on, each part must be recorded as received before the work order can be completed, reviewed or invoiced. When off, you can finish the work order and receive later.\nRequire Picking Inventory Parts\nWhen on, you click Pick on each inventory and found part to record that it's been pulled. When off, these parts are ready as soon as the line is approved.\nAlternate purchase order numbering\nOff: each work order's PO uses its work order number. On: each work order's PO gets one generated number when it is first assigned. A work order keeps one PO, however many vendors it orders from. Changing this never renumbers an existing PO. Next generated number: A2-3001.\nAlternate purchase order numbering is now on. Existing POs keep their numbers.\n\nWorkflow and Line Requirements sections are unchanged from today and not redrawn. Today this tab has no Parts tab and no PO numbering setting; the new setting sits in the PARTS section, below today's three switches. Staff who can open this tab today (Settings — App) can change it."
+ },
+ {
+  "id": "M32-roles",
+  "name": "Settings › Roles & Permissions, pencil on Parts Manager, Edit Role",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "button",
+     "text": "Account and shop menu",
+     "force": true,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M32-roles-01.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "css": "*",
+     "hasText": "^Settings$",
+     "last": 1,
+     "force": true,
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M32-roles-02.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "a, button",
+     "hasText": "Roles",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 3,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M32-roles-03.png",
+    "url": "Flow13-1.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "css": "main a, main button",
+     "hasText": "^View$",
+     "nth": 0,
+     "shot": 1
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M32-roles-04.png",
+    "url": "Flow13-1.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 400,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M32-roles-05.png",
+    "url": "Flow13-1.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\n13.1 Settings > Roles & Permissions, as tod…\n‹\n›\n1 / 4\nAll screens\nSee Financial Data\n13.1 Settings > Roles & Permissions, as today (Role Name, Description, Template, Role Type, Users, Action). The pencil on Parts Technician or Parts Manager opens Edit Role\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:05\nCalgary North\nDW\nSETTINGS\nSettings\nStaff\nRoles & Permissions\nLocations\nDepartments\nTaxes\nPARTS\nPricing\nBin Locations\nCategories\nINTEGRATIONS\nQuickBooks\nRoles & Permissions\nSearch\nCreate Custom Role\n\tRole Name\tDescription\tTemplate\tRole Type\tUsers\tAction\n\tParts Technician\tParts operations and vendor management\tParts Technician\tSystem\t2\t\n⋮\n\tService Manager\tFull operational access, limited admin (App Settings + Wages only)\tService Manager\tSystem\t4\t\n⋮\n\tOffice User\tOffice administration, reporting, and back-office operations\tOffice User\tSystem\t2\tView\n\tAdmin\tFull system access\tAdmin\tSystem\t1\t\n⋮\n\tTime Clock User\tClock in/out only\tTime Clock User\tSystem\t9\tView\n\tParts Manager\tFull parts and inventory control\tParts Manager\tSystem\t1\t\n⋮\n\tService Advisor\tWork order and customer management with invoicing access\tService Advisor\tSystem\t6\t\n⋮\n\tSales Representative\tReports and financial data access only\tSales Representative\tSystem\t3\t\n⋮\n\tTechnician\tAssigned work orders and time tracking (Tech View)\tTechnician\tSystem\t1\t\n⋮\n\tSenior Service Advisor\tWork order and customer management with expanded access\tSenior Service Advisor\tSystem\t2\t\n⋮\n\tForeman\tOversees technicians and work orders\tForeman\tSystem\t5\t\n⋮\n\tNight Foreman\t-\tForeman\tCustom\t1\t\n⋮\nDelete a custom role (Edit Role page).\nDelete role on Night Foreman (Custom, 1 user): the button is disabled, with its reason as a tooltip.\nDelete role\nDelete role once Night Foreman has no users (its user is reassigned first):\nDelete Role Night Foreman?\nAre you sure you want to delete this role? This action cannot be undone.\nCancel\nDelete\nAfter Delete:\nRole deleted successfully."
+ },
+ {
+  "id": "M24b-unsaved-leave-dialog",
+  "name": "Receive tab: type a cost on a row, switch to Requested: unsaved changes dialog",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "css": "button",
+     "hasText": "^Receive\\s*\\(?21"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "button",
+     "text": "Expand All",
+     "exact": false
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "field": "No cost yet",
+     "nth": 0,
+     "fill": "25",
+     "shot": 1
+    },
+    "matches": 21,
+    "ok": true,
+    "shot": "shots/flows/M24b-unsaved-leave-dialog-03.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "css": "button",
+     "hasText": "^Requested\\s*\\d",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M24b-unsaved-leave-dialog-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 400,
+     "shot": 1,
+     "expect": "unsaved changes"
+    },
+    "expectFound": true,
+    "ok": true,
+    "shot": "shots/flows/M24b-unsaved-leave-dialog-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "dump": 40,
+     "scope": "body"
+    },
+    "ok": true,
+    "shot": "shots/flows/M24b-unsaved-leave-dialog-06.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:08\nCalgary North\nDW\nSALES & SERVICE\nPart Sales\nPARTS\nInventory\nPart Library\nSUPPLY CHAIN\nTasks\nReturns\nPurchase Orders\nVendor Invoices\nVendors\nTasks\nRequested\n3\nAuth To Order\n9\nInventory\n8\nReceive\n21\nSearch\nGroup By\nAssignee\nDrafts (10)\nQuick Receive\nAdd Part\n⋮\n\tWork Order\tPart Number\n\tDescription\n\tQty\n\tVendor\n\tStatus\tPO\tPO Created\tCost\n\tSell Price\t\n\n\tInventory · 9 parts\t\n\n\tInventory\tHOS-20\t\nHose\n\t\n1\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-2003\tDec 1, 2026\t\n\t\n\t\nUnsaved\nSave\nReceive\n\n\n\tInventory\tOF-51\t\nOil filters\n\t\n10\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n4 remaining\nCancel\n\tI2-2001\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tRAD-100\t\nRadiator\n\t\n2\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n1 remaining\nCancel\n\tI2-2004\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tAF-22\t\nAir filters\n\t\n5\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-1049\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tWB-18\t\nWiper blades\n\t\n6\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\nOverdue 10 days\n\tI2-1048\tNov 20, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tHB-09\t\nHub bolts\n\t\n8\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n5 remaining\nCancel\n\tI2-1046\tNov 16, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tFPR-21\t\nFuel pump relay\n\t\n4\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-1049\tDec 2, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tHB-09\t\nHub bolts\n\t\n12\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-0937\tOct 30, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tInventory\tWB-18\t\nWiper blades\n\t\n8\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tI2-0930\tNov 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tI2-1059 · No Parts Yet\t\n\t+ Add Part\n\n\tS2-1070 · 2018 Peterbilt 579 · 4 parts\t\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n1\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-1070\tDec 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n1\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-1070\tDec 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n2\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-1070\tDec 4, 2026\t\n\t\n\t\nSave\nReceive\n\n\n\tS2-1070\t\nPart Number\n\t\nDescription\n\t\n2\n\t\nVendor Missing\nNapa\nNorthline\nValley Diesel\nKenworth\nPurolator\nDay & Ross\n\t\n\tS2-0951\tOct 22, 2"
+ },
+ {
+  "id": "M29b-receive-later-confirm",
+  "name": "Work order S2-1057: Receive arrow, choose Receive Later",
+  "board": "Main.dc.html",
+  "finished": true,
+  "stoppedAt": null,
+  "steps": [
+   {
+    "n": 1,
+    "step": {
+     "role": "link",
+     "text": "Work Orders",
+     "nth": 0
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 2,
+    "step": {
+     "role": "link",
+     "text": "S2-1057"
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 3,
+    "step": {
+     "css": "main button",
+     "hasText": "^▾$",
+     "nth": 0
+    },
+    "matches": 2,
+    "disabled": false,
+    "ok": true,
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 4,
+    "step": {
+     "role": "button",
+     "text": "Receive Later",
+     "shot": 1
+    },
+    "matches": 1,
+    "disabled": false,
+    "ok": true,
+    "shot": "shots/flows/M29b-receive-later-confirm-04.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 5,
+    "step": {
+     "wait": 500,
+     "shot": 1
+    },
+    "ok": true,
+    "shot": "shots/flows/M29b-receive-later-confirm-05.png",
+    "url": "Main.dc.html"
+   },
+   {
+    "n": 6,
+    "step": {
+     "dump": 60,
+     "scope": "body"
+    },
+    "ok": true,
+    "shot": "shots/flows/M29b-receive-later-confirm-06.png",
+    "url": "Main.dc.html"
+   }
+  ],
+  "nativeDialogs": [],
+  "pageErrors": [],
+  "finalTextHead": "PROTOTYPE\nReset prototype\nMaster\n1 Order\n2 New PO\n3 Receive\n4 Freight\n5 Carrier\n6 Packing slip\n7 Problems\n8 Cancel/undo\n9 History\n10 Work Orders\n12 Part numbers\n13 Roles\n14 Returns & Sales\n15 Account menu\n16 Records & pages\n17 Corrections\n18 Vendors\n19 Settings\n20 Quick Receive\nWorking as\nDana Wells\nSam Kerr\nPriya Rao\nMorgan Bell\nSimulation\n‹\n›\n1 / 184\nAll screens\nDashboard\nWork Orders\nSchedule\nCustomers\nParts\nReports\nSearch customers, work orders, parts...\n⌘\nK\n01:12:07\nCalgary North\nDW\nReceive Later used for S2-1057: its waiting parts now show Awaiting Vendor Invoice. Nothing was received and no vendor invoice was created.\nWork Orders\nWork Order S2-1057\nS2-1057\nIn Progress\nStarted: Dec 4, 2026\nTotal Hours: 0.0 hrs\nProgress\n0%\nLead Technician\nLee Chan\nService Advisor\nDana Wells\nSales Representative\nUnassigned\nFoothills Hauling\nContact\nJaime Johnson\nPhone\n027-922-1665\nAuthorizer\nNone\n2017 Kenworth T680\nEngine\nCummins ISX15\nVIN/Serial #\nPV1T2SK1DNUUK7YDE\nMileage\n412,300\nEngine Hours\n—\nLicense Plate\nQQO-5121\nLines (3)\nParts (4)\nNotes\nStats\nFinance\nAI\nSHOPCOACH ANALYSIS\n⋮\nNew Line\n ⌃\nName/Description\nActual/Estimate\nProgress\nStatus\nAction\nRate\nMargin\nTotal\n1\nReplace - Radiator\nOverheating\n0.00 / 2.50\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$374.88\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$374.88\nParts\n+ Add Part\n−(RAD-100) Radiator \n1\nAuth To Order\nOrder\n—\n—\n-\n−(GSK-11) Gasket \n1\nAwaiting Vendor Invoice\nReceive\n▾\n—\n—\n-\n⌃\n2\nReplace - Brake rotors\nWorn beyond spec\n0.00 / 3.00\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$449.85\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$449.85\nParts\n+ Add Part\n−(RTR-410) Brake rotor \n2\nAuth To Order\nOrder\n—\n—\n-\n3\nService - Hydraulic hose\nLeak at fitting\nFixed Line Total $250.00\n0.00 / 1.00\n0%\nApproved\nComplete\n⋮\n$149.95\n100%\n$250.00\nStory\nAdd tech story for this line\nLabor\nUnassigned ⋮\nStart\n$75.00\nParts\n+ Add Part\n−(HYD-40) Hydraulic hose \n2\nAwaiting Vendor Invoice\nReceive\n▾\n$87.50\n60%\n$175.00\nAI\nSHOPCOACH LINE BUILDER\nBuild Lines\n\nLines tab, Action column, left cards and menus are as today. A part with no sell price shows Requested here; once a description, quantity and sell price are in, it moves on, here or on Tasks. Delete Work Order is as today (staging, ⋮ menu). A part's Order and Receive actions follow the same rules and shared data as Tasks."
+ }
+]
