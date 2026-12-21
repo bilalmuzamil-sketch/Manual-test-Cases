@@ -16,9 +16,8 @@ You may edit any DRAFTS-W*.json in place (keep keys stable; new keys only for ne
      preconditions/steps the rule needs (same location, same user, app time-zone setting and browser time zone, same as-of date, both sides
      opened in one sitting, both screenshotted; on staging for both sides, Rule 149). Where a result judges a date, name the time zone and add
      a control record (e.g. a control PO created at midday). Rule 134: a changed case is re-checked top to bottom.
-   - "not manual" wording (PR-S15-42, PR-S15-43): keep them as no_manual cases but word the AUTOMATION line without the banned phrases, e.g.
-     `AUTOMATION: HOLD - the page cannot be made to fail to load by a tester; developer or automated check` is still banned ("cannot be
-     loaded"?) — check the check's HARD patterns and pick plain words that pass and are honest.
+   - "not manual" wording (PR-S15-42, PR-S15-43): keep them as no_manual cases; reword their AUTOMATION line in plain, honest words that
+     do not hit the check's HARD patterns (read them at the top of tester_readiness_check.py). Do the same for any other no_manual case.
 2. **"Does not appear" results (315).** The check lists every result that says something does not appear/happen. Read EVERY one in full in
    its case (script the listing; read in batches). Each needs a visible control in the same case (e.g. the row is listed but without the
    badge; another record that does show it; the count reads N). Add a control where missing. Report how many you changed.
