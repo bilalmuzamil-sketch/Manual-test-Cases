@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "“Total Qty can go below zero, as in S13-N4.” S13-N4: “the stock comes off and Total Qty can go below zero, as today.” Why it matters: There is no delete today, so “as today” does not tell a tester what to expect after deleting a vendor invoice whose stock was already used: a negative Total Qty, a warning, or a refusal.",
+  "held_cases": [
+    "PR-S13-131"
+  ],
+  "n": 82,
+  "options": [
+    {
+      "k": "a",
+      "rec": false,
+      "t": "Delete goes ahead and Total Qty shows a negative number (for example −2) with no warning.",
+      "why": ""
+    },
+    {
+      "k": "b",
+      "rec": true,
+      "t": "Delete goes ahead and shows a warning that stock goes below zero.",
+      "why": "stock below zero is allowed elsewhere, but a warning stops an accidental delete that makes inventory negative."
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Delete is refused while any of its stock has been used.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "17.15",
+      "src": "img/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png"
+    }
+  ],
+  "stem": "Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)",
+  "story": "Keep one vendor invoice across POs",
+  "title": "Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)",
+  "waiting": 1,
+  "where": "PRD v146 S13-N4, S13-R57"
+}

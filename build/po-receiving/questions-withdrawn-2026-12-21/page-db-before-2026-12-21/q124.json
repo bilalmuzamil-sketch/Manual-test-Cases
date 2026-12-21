@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "The design shows: On Tasks › Add Part with destination Inventory, and on the Inventory Add Part, the design shows \"This part number already exists.\" (no number, no location). The PRD says: The PRD's message for that case is \"[part number] already exists at this location.\" (Tasks Add Part, and the alternate-number check). On the Part Numbers window (board 12.5) the design and PRD already agree on \"This part number already exists.\" with the tooltip \"Already used by: [part].\" Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+  "held_cases": [
+    "PR-D-61"
+  ],
+  "n": 124,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Follow the PRD: \"[part number] already exists at this location.\" on Tasks and Inventory Add Part; the Part Numbers window keeps \"This part number already exists.\"",
+      "why": "Naming the number and the location tells the user which part clashes and where, and the PRD keeps the two places deliberately different."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Follow the design: \"This part number already exists.\" everywhere.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "1.16",
+      "src": "img/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png"
+    }
+  ],
+  "stem": "Part number already used: the short message under the part number box",
+  "story": "Design — how it looks",
+  "title": "Part number already used: the short message under the part number box",
+  "waiting": 1,
+  "where": "PRD v146 none (design compared with the PRD as a whole)"
+}

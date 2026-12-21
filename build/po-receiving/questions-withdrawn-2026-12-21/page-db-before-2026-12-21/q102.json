@@ -1,0 +1,28 @@
+{
+  "area": "PO and Receiving",
+  "context": "Names are given for Line authorized, Quoted, Part ordered, Part received, Freight added, Freight line edited and Freight line removed. Names for the undone placement, vendor/part/quantity/cost changes, price at receipt, Sell override, deleted vendor invoice, Not A Separate Vendor Invoice, deleted placed part, PO number assignment and Receive Later are not given, nor the moment a PO number is \"assigned\". Why it matters: Testers check Audit Log entries by name and need the moment a PO number assignment is recorded.",
+  "held_cases": [
+    "PR-S15-30"
+  ],
+  "n": 102,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Entry names as the product uses today where they exist; PO number assignment is recorded when the part is first put on a PO.",
+      "why": ""
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Please give the names and the moment.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Story 15, S15-R18: what are the Audit Log entry names, and when is \"PO number assignment\" recorded?",
+  "story": "Find POs and trace purchasing history",
+  "title": "Story 15, S15-R18: what are the Audit Log entry names, and when is \"PO number assignment\" recorded?",
+  "waiting": 1,
+  "where": "PRD v146 S15-R18"
+}

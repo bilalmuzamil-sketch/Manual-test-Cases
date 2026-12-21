@@ -1,0 +1,59 @@
+{
+  "area": "PO and Receiving",
+  "context": "S9-R1, S9-R2 and the section 8 notice for S9-R1 keep today's rules until a later pricing release that the PRD names: a new cost keeps the line's own margin (new cost × current price ÷ previous cost), a price typed before the part had a cost is kept when its first cost arrives, and the notice reads \"Updating the cost also updates the sell price to keep the margin.\" Your December 10 decision (review note R23, OP-1) moves receipts to the first-cost price and the shorter notice \"Updating the cost also updates the sell price.\" from that later release onward. The development code we compared already prices the newer way. Which of the two releases reaches production first is not stated. Why it matters: The expected results differ: a $60.00 cost / $90.00 price part received at $66.00 reads $99.00 under the margin rule; a typed $85.00 price is kept when the first cost is $50.00; and the notice words differ. A tester cannot tell on the day which set applies.",
+  "held_cases": [
+    "PR-INV-043",
+    "PR-INV-043-2",
+    "PR-S9-01",
+    "PR-S9-02",
+    "PR-S9-03",
+    "PR-S9-04",
+    "PR-S9-05",
+    "PR-S9-06",
+    "PR-S9-07",
+    "PR-S9-08",
+    "PR-S9-09",
+    "PR-S9-10",
+    "PR-S9-11",
+    "PR-S9-12",
+    "PR-S9-30",
+    "PR-S9-34",
+    "PR-S9-60"
+  ],
+  "n": 64,
+  "options": [
+    {
+      "k": "a",
+      "rec": false,
+      "t": "This feature reaches production first: test the margin rule, the kept typed price, the S9-R20 fixed-price rules and the longer notice as written.",
+      "why": ""
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The later pricing release reaches production before or with this feature: testers expect the first-cost price and the shorter notice, and these cases are rewritten to it.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": true,
+      "t": "Something else (please say which rules stay, or give the release order).",
+      "why": "please give the release order (or the rules that stay): the PRD names a later pricing release, so only the order decides which expected results apply, and we release the held cases the same day."
+    }
+  ],
+  "pictures": [
+    {
+      "board": "17.10",
+      "src": "img/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png"
+    },
+    {
+      "board": "5.7",
+      "src": "img/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
+    }
+  ],
+  "stem": "Price and notice when a part is received at a new cost: which rule applies at this feature's release",
+  "story": "Price parts at receipt and complete missing costs, What must not change",
+  "title": "Price and notice when a part is received at a new cost: which rule applies at this feature's release",
+  "waiting": 17,
+  "where": "PRD v146 S9-R1, S9-R2, S9-R20"
+}

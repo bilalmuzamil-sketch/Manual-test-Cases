@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "S11-R21 gives the Freight line a Taxable setting \"taxed at the work order's rate\"; S11-R24 says the part sale total includes the Freight line but does not mention tax. Why it matters: The part sale total differs by the tax on the freight.",
+  "held_cases": [
+    "PR-S11-30"
+  ],
+  "n": 72,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Taxable by default at the part sale's tax rate, with Edit Freight's Taxable box.",
+      "why": "It keeps one rule for both kinds of job, and Edit Freight already offers Taxable on the part sale (S11-R25)."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Never taxed on a part sale.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "16.4",
+      "src": "img/flow16-16-4-part-sale-record-p2-1059-as-today-parts-notes-stats-finance-.png"
+    }
+  ],
+  "stem": "Story 11 — Tax on a part sale's Freight line",
+  "story": "Show work-order freight and vendor extras",
+  "title": "Story 11 — Tax on a part sale's Freight line",
+  "waiting": 1,
+  "where": "PRD v146 S11-R21, S11-R24, S11-R25"
+}

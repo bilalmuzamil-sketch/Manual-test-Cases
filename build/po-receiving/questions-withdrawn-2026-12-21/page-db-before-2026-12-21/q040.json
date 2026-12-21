@@ -1,0 +1,34 @@
+{
+  "area": "PO and Receiving",
+  "context": "S5-N7: \"If the customer was already credited for a part, receiving its replacement doesn't let the same sale be credited again (S5-R24).\" The PRD does not name the screen or the message that stops the second credit. Why it matters: Without the screen and the words, the tester cannot judge pass or fail.",
+  "held_cases": [
+    "PR-S5-62"
+  ],
+  "n": 40,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The credit action is not offered for that part on the invoice.",
+      "why": "hiding an action that must never succeed avoids a message nobody can act on."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "It is offered but refused with a message (please give the words).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Other.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Story 5: how a tester sees that a credited sale cannot be credited again",
+  "story": "Correct preparation and resolve actual commitments",
+  "title": "Story 5: how a tester sees that a credited sale cannot be credited again",
+  "waiting": 1,
+  "where": "PRD v146 S5-N7, S5-R24"
+}

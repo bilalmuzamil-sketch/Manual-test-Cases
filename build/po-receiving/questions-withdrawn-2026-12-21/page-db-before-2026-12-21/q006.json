@@ -1,0 +1,34 @@
+{
+  "area": "PO and Receiving",
+  "context": "the PRD says: “Keep the sort while staff switch between Requested, Auth To Order and Receive.” Why it matters: Margin is only on Requested and PO Created only on Receive. A tester sorting by one of them and switching tabs needs to know which order to expect.",
+  "held_cases": [
+    "PR-S1-49"
+  ],
+  "n": 6,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The tab falls back to oldest first, and the kept sort comes back when staff return to a tab that has the column.",
+      "why": "so the sort staff chose is not lost by looking at another tab."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The tab falls back to oldest first and the kept sort is dropped.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Kept sort when the sorted column is not on the next tab",
+  "story": "Gather and follow parts needs",
+  "title": "Kept sort when the sorted column is not on the next tab",
+  "waiting": 1,
+  "where": "PRD v146 S1-R10"
+}

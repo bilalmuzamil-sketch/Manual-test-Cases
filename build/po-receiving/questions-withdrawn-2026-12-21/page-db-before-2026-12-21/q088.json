@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "\"the number can’t be edited once any of the line is received, or, when it is filled, once the work order or part sale is invoiced or paid.\" For a closed Internal or No Charge work order it says \"read-only, filled or empty\". So an empty number on an invoiced job seems to stay editable, but it is not said directly. Why it matters: a tester must know whether an empty part number on an invoiced work order opens for typing or shows a tooltip.",
+  "held_cases": [
+    "PR-S14-07"
+  ],
+  "n": 88,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "It stays editable (only a filled number locks on invoicing).",
+      "why": "it follows the words \"when it is filled\" and lets staff complete a missing number."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "It locks too, with the tooltip \"The part number can’t be edited once the work order is invoiced or paid.\"",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "1.33",
+      "src": "img/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
+    }
+  ],
+  "stem": "Story 14, S14-R1: can an empty part number still be filled after the work order is invoiced or paid?",
+  "story": "Keep confirmed alternate part numbers searchable",
+  "title": "Story 14, S14-R1: can an empty part number still be filled after the work order is invoiced or paid?",
+  "waiting": 1,
+  "where": "PRD v146 S14-R1"
+}

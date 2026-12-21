@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "The design shows: The parts table has its own Destination and PO columns (caption z25: \"Part Number, Description, Destination and PO in their own columns\"). The PRD says: The PRD lists the columns Part Number, Description, Cost, Sell, Qty Ordered, Qty Received and Total, and says \"under each part's description, a line shows its destination and po\" and \"there is no destination column\". Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+  "held_cases": [
+    "PR-D-71"
+  ],
+  "n": 134,
+  "options": [
+    {
+      "k": "b",
+      "rec": true,
+      "t": "Follow the design: Destination and PO columns.",
+      "why": "The design change is newer and gives the description more room; if you choose B, please update the PRD so the cases can follow it."
+    },
+    {
+      "k": "a",
+      "rec": false,
+      "t": "Follow the PRD: a line under the description, no Destination or PO column.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "3.1",
+      "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png"
+    }
+  ],
+  "stem": "Receive Parts: Destination and PO columns",
+  "story": "Design — how it looks",
+  "title": "Receive Parts: Destination and PO columns",
+  "waiting": 1,
+  "where": "PRD v146 none (design compared with the PRD as a whole)"
+}

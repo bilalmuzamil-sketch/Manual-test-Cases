@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "The PRD says to \"show the permitted conflicting part\" with the tooltip \"Already used by: [part].\" It does not say what shows when the user is not permitted to see that part. Why it matters: The negative case needs a stated result for a user who may not see the other part, so nothing hidden is shown.",
+  "held_cases": [
+    "PR-S14-31"
+  ],
+  "n": 91,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "\"This part number already exists.\" still shows, with no tooltip naming the part.",
+      "why": "blocks the link without exposing a part the user can't see."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The same text with a tooltip that does not name the part (please give the words).",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "12.5",
+      "src": "img/flow12-12-5-conflict-the-number-already-identifies-another-part-nothing-.png"
+    }
+  ],
+  "stem": "Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?",
+  "story": "Keep confirmed alternate part numbers searchable",
+  "title": "Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?",
+  "waiting": 1,
+  "where": "PRD v146 S14-R8, S14-R9"
+}

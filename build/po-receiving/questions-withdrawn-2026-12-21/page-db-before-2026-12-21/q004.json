@@ -1,0 +1,28 @@
+{
+  "area": "PO and Receiving",
+  "context": "the PRD says: “Flag only the quantity still due and clear its flag on arrival or vendor-confirmed cancellation.” Why it matters: The case cancels the rest of a part with Cancel (S5-R5) and expects the pill to clear. If a vendor confirmation is a separate step, the case needs that step added.",
+  "held_cases": [
+    "PR-S1-40"
+  ],
+  "n": 4,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Cancel on the Receive tab or PO detail is the vendor-confirmed cancellation; the pill clears.",
+      "why": "because Cancel is the only cancellation the PRD describes for an unreceived quantity."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "A separate vendor confirmation is needed (please name it).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "What \"vendor-confirmed cancellation\" means for the Overdue pill",
+  "story": "Gather and follow parts needs",
+  "title": "What \"vendor-confirmed cancellation\" means for the Overdue pill",
+  "waiting": 1,
+  "where": "PRD v146 S1-R7, S5-R5"
+}

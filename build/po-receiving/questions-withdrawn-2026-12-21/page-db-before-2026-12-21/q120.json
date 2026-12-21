@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "S5-R7 (v146): \"Deleting a work order works as today: the work order and its PO are deleted, whether or not its parts are on order.\" - What ShopView does now: if all received parts of a work order were returned and the work order is then deleted, its PO stays on the Purchase Orders list but can't be opened. So \"as today\" and \"its PO is deleted\" point different ways for this one case. Why it matters: the PO carries the returned lines and their vendor invoices; deleting it, or leaving it listed but unopenable, both affect money records.",
+  "held_cases": [
+    "PR-INV-018"
+  ],
+  "n": 120,
+  "options": [
+    {
+      "k": "a",
+      "rec": false,
+      "t": "The PO is deleted with the work order (its vendor invoices and returns stay on their own lists).",
+      "why": ""
+    },
+    {
+      "k": "b",
+      "rec": true,
+      "t": "The PO stays listed and can be opened.",
+      "why": "if vendor invoices must keep a PO to point to; otherwise (a), as the PRD sentence says."
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "It stays exactly as it is now (listed, cannot be opened).",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "8.4",
+      "src": "img/flow8-8-4-delete-work-order-a-plain-confirmation-as-today.png"
+    }
+  ],
+  "stem": "Deleting a work order after its received parts were returned (high risk)",
+  "story": "What must not change",
+  "title": "Deleting a work order after its received parts were returned (high risk)",
+  "waiting": 1,
+  "where": "PRD v146 S5-R7"
+}

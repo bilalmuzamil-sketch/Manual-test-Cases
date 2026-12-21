@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "S3-R17: \"It then takes the destination's PO number under S3-R2.\" Under S3-R2 with alternate numbering on, a work-order PO gets \"one separate generated number\". The PRD does not say whether a reserved Draft (which already has its own generated number) keeps that number or gets a new A number. A review note (IT-108) said \"under alternate numbering the reserved number stays released\"; the PRD v146 text does not repeat it. Why it matters: The tester must know which number to expect on the PO after the part is added.",
+  "held_cases": [
+    "PR-S3-46"
+  ],
+  "n": 36,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The PO gets a new A number and the reserved number is never used again.",
+      "why": "S3-R17 says the reserved number is released in every case, and S3-R12 says alternate numbers use the letter A, which a reserved inventory-style number does not."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The PO keeps its reserved number as the work order's PO number.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Other.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "2.3",
+      "src": "img/flow2-2-3-saved-as-a-draft-details-added-later.png"
+    }
+  ],
+  "stem": "Story 3: alternate numbering and a reserved Draft that becomes a job's PO",
+  "story": "Obtain and share the PO reference",
+  "title": "Story 3: alternate numbering and a reserved Draft that becomes a job's PO",
+  "waiting": 1,
+  "where": "PRD v146 S3-R12, S3-R17, S3-R2"
+}

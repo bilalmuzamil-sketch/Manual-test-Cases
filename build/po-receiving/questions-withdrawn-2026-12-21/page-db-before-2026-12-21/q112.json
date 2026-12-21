@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "S17-R1: \"If that shortened reference is already used … show the vendor invoice in QB Unexported … and generate a distinct shortened reference on retry.\" How the new reference is made, and where staff see it, is not stated. Why it matters: The tester must check the reference in QuickBooks and on the vendor invoice after Retry.",
+  "held_cases": [
+    "PR-S17-05"
+  ],
+  "n": 112,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "A suffix such as \"-2\" replaces the last characters so it stays 21 characters; shown as \"QuickBooks reference\" on the vendor invoice.",
+      "why": "with the reference shown on the vendor invoice as \"QuickBooks reference\", because S17-R1 already shows it there."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The first characters are dropped further.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Staff type a reference before Retry.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "16.12",
+      "src": "img/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png"
+    }
+  ],
+  "stem": "Story 17 \"Keep QuickBooks bills complete and recoverable\" · the new reference made on Retry (S17-R1)",
+  "story": "Keep QuickBooks bills complete and recoverable",
+  "title": "Story 17 \"Keep QuickBooks bills complete and recoverable\" · the new reference made on Retry (S17-R1)",
+  "waiting": 1,
+  "where": "PRD v146 S17-R1"
+}

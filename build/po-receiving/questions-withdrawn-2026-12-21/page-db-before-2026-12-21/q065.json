@@ -1,0 +1,40 @@
+{
+  "area": "PO and Receiving",
+  "context": "S10-R6: \"If the split leaves a cent over or short, the first line in the receiving table's order (the order parts were added) takes it.\" The PRD does not say how each line's base share is rounded. $20.00 over three lines gives $6.666…: rounding to the nearest cent gives $6.67 × 3 = $20.01 (one cent over, so $6.66, $6.67, $6.67), while rounding down gives $6.66 × 3 = $19.98 (two cents short, so $6.68, $6.66, $6.66). $1.00 over six lines leaves two or four cents either way, more than \"a cent\". Why it matters: The tester must judge each share to the cent (S10-R7: shares add up to the freight cost).",
+  "held_cases": [
+    "PR-S10-13",
+    "PR-S10-15"
+  ],
+  "n": 65,
+  "options": [
+    {
+      "k": "a",
+      "rec": false,
+      "t": "Round each share to the nearest cent; the first line takes whatever is left over or short, even if more than a cent.",
+      "why": ""
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Round each share down; the first line takes the rest.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": true,
+      "t": "Spread leftover cents one at a time from the first line down.",
+      "why": "It never moves more than one cent onto one line, keeps every share within a cent of the others, and matches the \"a cent\" wording; $20.00 ÷ 3 would read $6.67, $6.67, $6.66."
+    }
+  ],
+  "pictures": [
+    {
+      "board": "4.2",
+      "src": "img/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png"
+    }
+  ],
+  "stem": "Story 10 — Rounding of freight shares when more than one cent is left",
+  "story": "Enter vendor and carrier freight on Receive",
+  "title": "Story 10 — Rounding of freight shares when more than one cent is left",
+  "waiting": 2,
+  "where": "PRD v146 S10-R6, S10-R7"
+}

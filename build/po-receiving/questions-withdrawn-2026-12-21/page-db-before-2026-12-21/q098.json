@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "A PO \"leaves the list\" once fully received. With 1 of 3 received and the other 2 cancelled (S5-R5), it is not said whether it leaves. Why it matters: A tester has to know whether such a PO should still be on the Purchase Orders list.",
+  "held_cases": [
+    "PR-S15-55"
+  ],
+  "n": 98,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Yes, it leaves the list, as the vendor order is Fulfilled when every unit has arrived or been cancelled (S5-R12).",
+      "why": "matches S5-R12."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "No, it stays listed.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "9.1",
+      "src": "img/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png"
+    }
+  ],
+  "stem": "Story 15, S15-R28: is a PO whose remaining lines were all cancelled \"fully received\"?",
+  "story": "Find POs and trace purchasing history",
+  "title": "Story 15, S15-R28: is a PO whose remaining lines were all cancelled \"fully received\"?",
+  "waiting": 1,
+  "where": "PRD v146 S15-R28, S5-R12, S5-R5"
+}

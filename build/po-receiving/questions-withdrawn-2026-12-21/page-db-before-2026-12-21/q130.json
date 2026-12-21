@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "The design shows: Board 5.8 shows the Vendor being changed while the typed entries stay, with no confirmation (the master prototype does show a confirmation). The PRD says: The PRD asks first: \"Change vendor? What you entered for [vendor] will be cleared.\" with Cancel. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+  "held_cases": [
+    "PR-D-66"
+  ],
+  "n": 130,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Follow the PRD: confirm, then clear the entries.",
+      "why": "Entries typed for one vendor's invoice do not belong to another vendor; the master prototype already agrees with the PRD."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Follow board 5.8: switch with no confirmation and keep the entries.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "5.8",
+      "src": "img/flow5-5-8-receive-parts-vendor-is-editable.png"
+    }
+  ],
+  "stem": "Receive Parts: choosing another vendor after typing",
+  "story": "Design — how it looks",
+  "title": "Receive Parts: choosing another vendor after typing",
+  "waiting": 1,
+  "where": "PRD v146 none (design compared with the PRD as a whole)"
+}

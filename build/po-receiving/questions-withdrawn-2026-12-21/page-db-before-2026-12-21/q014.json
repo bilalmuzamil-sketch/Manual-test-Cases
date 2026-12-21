@@ -1,0 +1,34 @@
+{
+  "area": "PO and Receiving",
+  "context": "the PRD says: “Leaving Tasks, switching tabs or choosing Receive while any row is unsaved asks once … Unsaved edits are never kept.” Why it matters: The prompt only offers Keep Editing and Save Changes. Testers need to know whether reloading, closing the browser tab or switching location also prompts, and whether there is a way to leave without saving.",
+  "held_cases": [
+    "PR-S1-105"
+  ],
+  "n": 14,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Reload, close and location switch show the browser's own leave warning; leaving then drops the edits.",
+      "why": "so edits are not lost silently."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "They leave without any prompt and drop the edits.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Add a Discard option to the prompt.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Leaving Tasks by reloading or closing the page with unsaved rows",
+  "story": "Gather and follow parts needs",
+  "title": "Leaving Tasks by reloading or closing the page with unsaved rows",
+  "waiting": 1,
+  "where": "PRD v146 S1-N1, S1-R52, S1-R53"
+}

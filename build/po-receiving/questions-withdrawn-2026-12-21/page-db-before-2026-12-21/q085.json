@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "“Staff … correct a mistyped number on the vendor invoice. The corrected number must pass the S13-R4 check and match no other location’s invoice.” Why it matters: §8 gives a message only for a number already recorded for the vendor at this location. What staff see when the corrected number matches another location’s invoice is not given.",
+  "held_cases": [
+    "PR-S13-50"
+  ],
+  "n": 85,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The same message is used: “Invoice number [number] is already recorded for [vendor]. Enter a different number.”",
+      "why": "one message for any number already in use keeps the box simple and nothing saves."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The number saves and the invoice stays held as a duplicate of that other location.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "A different message (please give the words).",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "3.7",
+      "src": "img/flow3-3-7-held-duplicate-napa-invoice-88-is-already-recorded-at-calgar.png"
+    }
+  ],
+  "stem": "A corrected vendor invoice number that matches another location's invoice (S13-R19)",
+  "story": "Keep one vendor invoice across POs",
+  "title": "A corrected vendor invoice number that matches another location's invoice (S13-R19)",
+  "waiting": 1,
+  "where": "PRD v146 S13-R19, S13-R4"
+}

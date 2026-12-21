@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "“The older Accept Delivery screen is retired at release. Its address opens the same receive screen (S6-R25).” Why it matters: The PRD does not say what that address is or where a tester finds it (an old link, a bookmark, an email). Without it a tester cannot run the check.",
+  "held_cases": [
+    "PR-S13-06"
+  ],
+  "n": 78,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The address is the old Accept Delivery link from a purchase order (please give its form, e.g. the path), and it opens Receive Parts for that PO.",
+      "why": "with the address form written into the PRD: it is the only answer that lets a tester confirm old links still land on Receive Parts."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Only saved bookmarks are affected; a tester needs a bookmark made before release (a staging-only check).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "The address is not reachable by staff, so no manual check is needed.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "3.1",
+      "src": "img/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png"
+    }
+  ],
+  "stem": "Where the old Accept Delivery address is found (S13-R51)",
+  "story": "Keep one vendor invoice across POs",
+  "title": "Where the old Accept Delivery address is found (S13-R51)",
+  "waiting": 1,
+  "where": "PRD v146 S13-R51, S6-R25"
+}

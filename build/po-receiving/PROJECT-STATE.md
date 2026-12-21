@@ -51,3 +51,12 @@ Intake done; Rule 153 answers recorded below.
 ## 21 Dec 2026 — pre-send filter of the PO questions (skill 07 §6.0)
 
 QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1–111), 39 withdrawn (the QA lead's reviewer restored 7 of a first 46: old 21, 34, 47, 48, 61, 99, 102). Held drafts on withdrawn questions: released, rewritten and released, or (5 design-version cases) marked `remove`; 130 drafts stay held on 94 questions with new numbers. Report `QUESTION-FILTER-2026-12-21.md`; map `QUESTION-RENUMBER-MAP-2026-12-21.json`; before copy `questions-withdrawn-2026-12-21/`. **Not yet done (local files only):** TMS (`tms-2026-12-21/apply_filter_por.py`, dry run first), the question page, `build/PO-QUESTIONS-OPEN.md`.
+
+## Pre-send question filter applied (21 Dec 2026)
+
+- Skill 07 §6.0 checks a-h on all 150 questions; my own review restored 7 withdrawals (old 21, 34, 47, 48, 61, 99, 102). Final: 111 kept (renumbered 1-111), 39 withdrawn. QA lead approved ("yes apply it").
+- TMS: 155 cases updated (26 released, 19 of them rewritten; the rest only renumbered hold lines), 5 design-version cases deleted (PR-D-65, -66, -76, -80, -83; restorable), 26 added to run 99 (now 1,024 items). Rule 142: no tree loss, no other run changed, no existing run-99 entry changed. Files: tms-2026-12-21/filter-result-2026-12-21.json, ops-filter-2026-12-21.jsonl, apply-filter-output-2026-12-21.txt.
+- Question page: q001-q111 replaced, q112-q150 deleted (no answers existed); copy of the page data before the change in questions-withdrawn-2026-12-21/page-db-before-2026-12-21/.
+- 130 cases stay held on 94 questions (HELD-CASES-2026-12-21.md).
+- QA lead 21 Dec: run 99 assignment/milestone "not yet"; tech plan "I will give once it's available"; attach staging before pictures: yes.
+- 21 Dec: the Jira filter link in the QA lead's message (developer Stefan Mitrovic's TESTING STAGE tickets SV-11171, SV-11156, SV-11149) is NOT part of this project; dropped, nothing done for it.

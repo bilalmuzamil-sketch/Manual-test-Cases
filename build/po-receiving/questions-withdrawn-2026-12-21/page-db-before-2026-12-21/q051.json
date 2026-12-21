@@ -1,0 +1,34 @@
+{
+  "area": "PO and Receiving",
+  "context": "S6-R22 \"$1.23456 remains $1.23456 when staff save and reopen the receipt.\" It does not name where a saved receipt is reopened (vendor invoice page, Edit Vendor Invoice, Continue Receiving), nor what a sixth decimal does. Why it matters: the tester needs the screen to check the reopened value.",
+  "held_cases": [
+    "PR-S6-49"
+  ],
+  "n": 51,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "the vendor invoice page and Edit Vendor Invoice both show five decimals; a sixth decimal cannot be typed",
+      "why": ""
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "only Continue Receiving shows it",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "a sixth decimal is rounded.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)",
+  "story": "Receive actual quantities in one flow",
+  "title": "Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)",
+  "waiting": 1,
+  "where": "PRD v146 S6-R22"
+}

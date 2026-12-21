@@ -1,0 +1,32 @@
+{
+  "area": "PO and Receiving",
+  "context": "the PRD says: “S1-R25: Order is disabled for a ticked part with Vendor Missing … S4-R15: A part with no vendor can be ordered, as today, and staff choose its vendor in Receive” Why it matters: The same part can be ordered without a vendor on the work order but not on Tasks. Cases follow the PRD as written and are not held; please confirm the difference is intended.",
+  "held_cases": [],
+  "n": 34,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Intended: Tasks needs a vendor, the work order keeps today's behaviour.",
+      "why": "which is what both requirements say."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Tasks should also allow it.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "The work order should also block it.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Ordering a part with no vendor: work order vs Tasks",
+  "story": "PRD S1-R25, S4-R15",
+  "title": "Ordering a part with no vendor: work order vs Tasks",
+  "waiting": 0,
+  "where": "PRD v146 S1-R25, S4-R15"
+}

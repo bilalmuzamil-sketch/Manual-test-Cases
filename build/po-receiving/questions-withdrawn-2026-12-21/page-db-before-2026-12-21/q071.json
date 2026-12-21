@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "S10-R1 lists the box as \"Vendor Freight Amount, Split evenly or Don't split, and Charge freight to customers\". S11-R1 shows the checkbox \"when staff … split a positive Vendor Freight Amount evenly\". Why it matters: With Don't split the checkbox could be hidden, shown disabled, or unticked automatically.",
+  "held_cases": [
+    "PR-S10-09"
+  ],
+  "n": 71,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Hidden.",
+      "why": "S11-R20 charges the sum of the line shares, and Don't split gives no shares."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Shown but disabled.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Shown and usable (then where does the charge go?).",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "4.1",
+      "src": "img/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png"
+    }
+  ],
+  "stem": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
+  "story": "Enter vendor and carrier freight on Receive",
+  "title": "Story 10 / 11 — Charge freight to customers when \"Don't split\" is chosen",
+  "waiting": 1,
+  "where": "PRD v146 S10-R1, S11-R1, S11-R20"
+}

@@ -1,0 +1,34 @@
+{
+  "area": "PO and Receiving",
+  "context": "S16-R9: \"Apply existing financial and document permissions to freight allocation, a separate carrier payable and customer sell-price changes … Enforce the same checks on save, release and retry.\" No screen or button in the PRD is called \"release\" for a vendor invoice or a receipt. Why it matters: A tester has to do the \"release\" step with a user who lacks the right, and see it refused. Without knowing which action it is, the case cannot be written.",
+  "held_cases": [
+    "PR-S16-21"
+  ],
+  "n": 108,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "\"Release\" means clearing a hold on the vendor invoice (for example Confirm Correction, Confirm Separate Documents, Correct Printed Total) — the same freight and financial checks apply to whoever clears it.",
+      "why": "Clearing a hold is the only staff action between save and retry that changes money, so it is the one a missing permission must stop."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "It means the moment a held vendor invoice posts or exports once its holds clear (no person acts).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "The word is not meant to apply; only save and retry are meant.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Story 16 \"Preserve page permissions and financial visibility\" · what \"release\" means in S16-R9",
+  "story": "Preserve page permissions and financial visibility",
+  "title": "Story 16 \"Preserve page permissions and financial visibility\" · what \"release\" means in S16-R9",
+  "waiting": 1,
+  "where": "PRD v146 S16-R9"
+}

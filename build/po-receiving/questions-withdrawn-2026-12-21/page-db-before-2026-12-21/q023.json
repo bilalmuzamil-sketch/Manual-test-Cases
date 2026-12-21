@@ -1,0 +1,40 @@
+{
+  "area": "PO and Receiving",
+  "context": "S1-N2 says \"An empty worklist is not shown as a loading failure.\", but only the Inventory tab's empty message is given (S2-R20). The design has its own words for many empty or not-yet-possible states: \"No work orders match.\" (Tasks search), \"No parts to receive.\", \"No parts to order.\", \"Tick Auth To Order parts.\", \"Nothing left to receive on the selected purchase orders.\", \"Tick the purchase orders to receive, then choose Receive.\", \"No vendor invoices yet. Save a receipt to create one.\", \"This invoice has no delivery items yet.\", \"No vendors match.\", \"No part found for [number]\", \"The parts below were not refreshed.\", and the toast \"Added [part] to [work order], line [n]. It is in Auth To Order.\" No words are drawn or written for an empty Requested tab. Why it matters: Testers need exact words for every empty tab and state, so they can tell an empty list from a page that failed to load.",
+  "held_cases": [
+    "PR-D-82",
+    "PR-S1-141"
+  ],
+  "n": 23,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Accept the design's words, add them to the PRD's message list, and give the words for an empty Requested tab.",
+      "why": "The design's wording is clear and in the PRD's style; putting it in the PRD lets the cases quote it, and the Requested tab is the only tab still without words."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Give other words (for example one sentence per Tasks tab, in the style of the Inventory tab's message).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Some of these states show no message (please say which).",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "main-tasks-auth-to-o",
+      "src": "img/main-tasks-auth-to-order-1440.png"
+    }
+  ],
+  "stem": "Words for empty and not-yet-possible states (Tasks tabs and other screens)",
+  "story": "Design — how it looks, Gather and follow parts needs",
+  "title": "Words for empty and not-yet-possible states (Tasks tabs and other screens)",
+  "waiting": 2,
+  "where": "PRD v146 S1-N2, S1-R12, S2-R20"
+}

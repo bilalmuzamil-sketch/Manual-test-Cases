@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "The design shows: The note under an inventory line reads \"Updating the cost updates the part's Average Cost and its sell price from the pricing matrix.\" and, for a fixed sell price, \"Updating the cost updates the part's Average Cost.\" The PRD says: The PRD's notices read \"Updating the cost updates the part's Avg Cost and its sell price from the pricing matrix.\" and \"Updating the cost updates the part's Avg Cost.\" Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+  "held_cases": [
+    "PR-D-80"
+  ],
+  "n": 143,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Follow the PRD: \"Avg Cost\" (today's Inventory column name).",
+      "why": "\"Avg Cost\" is the name the user sees on the Inventory list today, so the notice points at a column they can find."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Follow the design: \"Average Cost\".",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "17.10",
+      "src": "img/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png"
+    }
+  ],
+  "stem": "Receive Parts cost notice: \"Average Cost\" or \"Avg Cost\"",
+  "story": "Design — how it looks",
+  "title": "Receive Parts cost notice: \"Average Cost\" or \"Avg Cost\"",
+  "waiting": 1,
+  "where": "PRD v146 none (design compared with the PRD as a whole)"
+}

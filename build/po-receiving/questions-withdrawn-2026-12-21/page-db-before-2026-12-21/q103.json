@@ -1,0 +1,26 @@
+{
+  "area": "PO and Receiving",
+  "context": "S15-R22: \"Purchases recorded after release go on the work order’s most recently created PO.\" S15-R15: \"For new work-order purchases, record each vendor order separately on the work-order PO.\" If the new part's vendor is not on the most recent PO, does a new vendor order go on that PO? Why it matters: A tester has to know whether to expect a new vendor order on the latest PO or a new PO.",
+  "held_cases": [],
+  "n": 103,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Yes, a new vendor order is added to the most recent PO.",
+      "why": "satisfies both sentences."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "A new PO is created.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Story 15, S15-R22 and S15-R15: a new vendor on a work order that already has several POs",
+  "story": "PRD S15-R15, S15-R22",
+  "title": "Story 15, S15-R22 and S15-R15: a new vendor on a work order that already has several POs",
+  "waiting": 0,
+  "where": "PRD v146 S15-R15, S15-R22"
+}

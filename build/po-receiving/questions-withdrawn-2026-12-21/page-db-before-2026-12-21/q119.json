@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "S17-R4 covers a QuickBooks failure (the receipt stays saved, shows in QB Unexported, with Retry). Nothing covers a failed send to Accounting Hub. Why it matters: if a send fails silently, a vendor invoice never reaches the books and nobody knows.",
+  "held_cases": [
+    "PR-INV-080"
+  ],
+  "n": 119,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Same as QuickBooks: the receipt stays saved, the vendor invoice shows it failed, and staff with the right permission can send it again (please name the place).",
+      "why": "so a failure is always visible and staff can fix it."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The receipt stays saved and Accounting Hub retries by itself; staff see nothing.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "16.11",
+      "src": "img/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png"
+    }
+  ],
+  "stem": "What staff see when sending a vendor invoice to Accounting Hub fails (high risk)",
+  "story": "What must not change",
+  "title": "What staff see when sending a vendor invoice to Accounting Hub fails (high risk)",
+  "waiting": 1,
+  "where": "PRD v146 S17-R4"
+}

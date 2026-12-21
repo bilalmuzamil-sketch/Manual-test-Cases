@@ -1,0 +1,40 @@
+{
+  "area": "PO and Receiving",
+  "context": "S18-R5: \"Only staff with See Financial Data and Vendor and order management › Create & Edit at the vendor invoice location may retry after other checks clear. Post the same vendor invoice once.\" There is no Retry button for Accounting Hub in the PRD (Retry is only in QB Unexported), and it does not say whether setting the account clears the hold by itself. S18-R14 also does not say where \"Choose Vendor Charges Account\" goes. Why it matters: The tester needs the step that posts the vendor invoice and a place to check it posted once.",
+  "held_cases": [
+    "PR-S18-07",
+    "PR-S18-15"
+  ],
+  "n": 114,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Setting the account clears the hold for every vendor invoice waiting on it and they post once, with no Retry.",
+      "why": "and yes for the button: no Retry exists for Accounting Hub in the PRD, and the design (board 5.5) says \"88433 exports once it is set.\""
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "A Retry appears on the vendor invoice once the account is set.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Staff open each vendor invoice and save it. Also: does \"Choose Vendor Charges Account\" open Accounting settings and return to the same vendor invoice, as Open Accounting Hub settings does?",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "5.5",
+      "src": "img/flow5-5-5-accounting-settings-accounting-hub-prototype-simulation-six-.png"
+    }
+  ],
+  "stem": "Story 18 · how a vendor invoice held for an Accounting Hub account posts once the account is set (S18-R5, S18-R14)",
+  "story": "Keep Accounting Hub bills and credits aligned",
+  "title": "Story 18 · how a vendor invoice held for an Accounting Hub account posts once the account is set (S18-R5, S18-R14)",
+  "waiting": 2,
+  "where": "PRD v146 S18-R14, S18-R5"
+}

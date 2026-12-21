@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "under \"Changes from today\": \"Today a short receipt asks for the Delivery status, and Fulfilled writes the shortfall off and closes the PO.\" The feature replaces this with Cancel the Rest (S5-R5, S5-R6). Your December 13 answer (carried into v0.70) also says bulk receive drops the Delivery status dialog. - What ShopView does now: only an inventory PO asks for the Delivery status. A work-order or part-sale PO received short asks nothing and stays Partial Delivery. Why it matters: an unexpected question could close POs that should stay open.",
+  "held_cases": [
+    "PR-INV-091"
+  ],
+  "n": 122,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "After release, Receive Parts asks nothing for any PO; the rest stays open and is closed only with Cancel the Rest.",
+      "why": "because it matches what work-order POs do now and the Cancel the Rest design."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Work-order and part-sale POs ask something new (please describe).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "3.6",
+      "src": "img/flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png"
+    }
+  ],
+  "stem": "A work-order PO received short: is anything asked?",
+  "story": "What must not change",
+  "title": "A work-order PO received short: is anything asked?",
+  "waiting": 1,
+  "where": "PRD v146 S5-R5, S5-R6"
+}

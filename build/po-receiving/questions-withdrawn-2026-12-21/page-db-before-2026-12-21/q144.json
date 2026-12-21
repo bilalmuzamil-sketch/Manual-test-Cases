@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "The design shows: The PO column header's tooltip reads \"The purchase order the part is on. Blank until the part is ordered.\" while the cells show a dash. The PRD says: The PRD says the PO column shows the part's PO number once it has one, and a dash before that. It has no header tooltip. Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+  "held_cases": [
+    "PR-D-81"
+  ],
+  "n": 144,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Keep the tooltip, worded to match the dash (\"A dash until the part is ordered.\").",
+      "why": "The help text should describe what the user actually sees in the cell."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Keep the tooltip as drawn.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "No header tooltip.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "main-tasks-requested",
+      "src": "img/main-tasks-requested-1440.png"
+    }
+  ],
+  "stem": "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
+  "story": "Design — how it looks",
+  "title": "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
+  "waiting": 1,
+  "where": "PRD v146 none (design compared with the PRD as a whole)"
+}

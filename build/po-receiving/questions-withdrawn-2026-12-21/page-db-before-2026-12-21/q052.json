@@ -1,0 +1,41 @@
+{
+  "area": "PO and Receiving",
+  "context": "S6-R3: \"If a single supplier line serves a work order and stock, prefill the matched split …\". S7-R10: \"A job-assignment correction requires the new destination’s ordering permission … Ten filters matched six to a job and four to stock may be changed to five and five.\" S7-R18: \"Moving, splitting or reassigning a line to another job keeps it on its original vendor order and PO.\" S15-R3: \"Moves retain both destinations and appear in affected work-order history.\" No screen, button or steps are named for making such a line, splitting it, or moving it to another job. Why it matters: Without the screen and the action, the tester cannot set up or perform these cases.",
+  "held_cases": [
+    "PR-S15-10",
+    "PR-S6-82",
+    "PR-S7-09"
+  ],
+  "n": 52,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Name the screen and steps, for example a Destination split on the Receive Parts line, and today's \"Split work order\" bulk action on the work order's lines for a move.",
+      "why": "if it is in scope, using today's \"Split work order\" action for moves, which staff already know; otherwise (b), so the cases can be removed."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "This is not in the first release; these rules describe later behaviour and the cases are removed.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Another action (please name it).",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "9.3",
+      "src": "img/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png"
+    }
+  ],
+  "stem": "Which screen moves, splits or reassigns a part line to another job",
+  "story": "Find POs and trace purchasing history, Receive actual quantities in one flow, Track delivery problems and corrections",
+  "title": "Which screen moves, splits or reassigns a part line to another job",
+  "waiting": 3,
+  "where": "PRD v146 S6-R3, S7-R10, S7-R18, S15-R3"
+}

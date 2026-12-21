@@ -1,0 +1,44 @@
+{
+  "area": "PO and Receiving",
+  "context": "S3-R1 \"Assign the reference immediately when staff reserve a separate PO\"; S3-R3 \"Where a next-number preview is available … refresh it each time the new PO action opens\"; S3-R8 \"Do not show the preview as an assigned reference\". The §8 confirmation text already shows \"PO [PO number] is saved as a Draft\" before Save as Draft is clicked. It is not stated (i) at which click the number is reserved (opening New PO, Save & Close, or Save as Draft), and (ii) whether a preview is shown in the New Purchase Order window at all (the design draws none). Why it matters: The failure message \"The PO number could not be reserved.\" can only be tested at the click that reserves the number; a preview case can only exist if there is a preview.",
+  "held_cases": [
+    "PR-S3-20",
+    "PR-S3-22"
+  ],
+  "n": 37,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Reserved when Save & Close opens the confirmation; no preview.",
+      "why": "the confirmation names a real number that staff can quote (S3-R4), and the design shows no preview."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Reserved on Save as Draft; the confirmation shows a preview.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Reserved on opening New PO; preview shown in the window.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "2.2",
+      "src": "img/flow2-2-2-save-close-with-no-vendor-or-no-parts-confirm-save-as-draft.png"
+    },
+    {
+      "board": "2.1",
+      "src": "img/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png"
+    }
+  ],
+  "stem": "Story 3: when the number is reserved, and is there a next-number preview",
+  "story": "Obtain and share the PO reference",
+  "title": "Story 3: when the number is reserved, and is there a next-number preview",
+  "waiting": 2,
+  "where": "PRD v146 S3-R1, S3-R3, S3-R4, S3-R8"
+}

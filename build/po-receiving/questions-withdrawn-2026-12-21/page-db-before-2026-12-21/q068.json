@@ -1,0 +1,50 @@
+{
+  "area": "PO and Receiving",
+  "context": "S10-R1: \"+ Add Freight reopens the box with the amount entered, and Cancel or X removes it. A receipt that already has freight opens with it shown.\" It does not say whether Cancel removes the freight already added or only throws away the edit, nor which screen counts as reopening a receipt that already has freight (Continue Receiving, Edit Vendor Invoice). Why it matters: Two opposite results: the Freight row disappears, or stays at the earlier amount.",
+  "held_cases": [
+    "PR-S10-05",
+    "PR-S10-07"
+  ],
+  "n": 68,
+  "options": [
+    {
+      "k": "a",
+      "rec": false,
+      "t": "Cancel or X removes the freight from the receipt.",
+      "why": ""
+    },
+    {
+      "k": "b",
+      "rec": true,
+      "t": "Cancel or X closes the box and keeps the freight added before. And for the second part:",
+      "why": "and (c). Cancel normally means \"don't change anything\"; Delete line already exists for removal elsewhere."
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Continue Receiving shows the saved freight",
+      "why": ""
+    },
+    {
+      "k": "d",
+      "rec": false,
+      "t": "only Edit Vendor Invoice shows it.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "4.1",
+      "src": "img/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png"
+    },
+    {
+      "board": "3.5",
+      "src": "img/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png"
+    }
+  ],
+  "stem": "Story 10 — Cancel or X on a reopened Add freight box",
+  "story": "Enter vendor and carrier freight on Receive",
+  "title": "Story 10 — Cancel or X on a reopened Add freight box",
+  "waiting": 2,
+  "where": "PRD v146 S10-R1"
+}

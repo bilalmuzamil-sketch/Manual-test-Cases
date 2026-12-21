@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "The design shows: Board 9.4 and caption 9.5 show the bulk receive page blocking a vendor invoice number that is already saved (\"blocked\"). The PRD says: The PRD says the bulk receive page, like Receive Parts and Quick Receive, asks \"Add to vendor invoice [number]?\" and lets the user add the parts to the saved vendor invoice (when it can still take parts). Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+  "held_cases": [
+    "PR-D-65"
+  ],
+  "n": 129,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Follow the PRD: ask \"Add to vendor invoice [number]?\" on the bulk receive page too.",
+      "why": "It keeps all receive screens consistent, so the same supplier document is handled the same way everywhere."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Follow the design: block the number on the bulk receive page.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "9.4",
+      "src": "img/flow9-9-4-purchase-orders-tick-pos-2-selected-and-receive-selected-ope.png"
+    }
+  ],
+  "stem": "Bulk receive page: a vendor invoice number that was already saved",
+  "story": "Design — how it looks",
+  "title": "Bulk receive page: a vendor invoice number that was already saved",
+  "waiting": 1,
+  "where": "PRD v146 none (design compared with the PRD as a whole)"
+}

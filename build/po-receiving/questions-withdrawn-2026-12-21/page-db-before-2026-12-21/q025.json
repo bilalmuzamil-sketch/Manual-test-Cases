@@ -1,0 +1,28 @@
+{
+  "area": "PO and Receiving",
+  "context": "the PRD says: “Its row then shows “No cost yet” in the cost cell.” Why it matters: A part can have a $0.00 cost. A tester needs to know whether that shows \"$0.00\" or \"No cost yet\".",
+  "held_cases": [
+    "PR-S1-144"
+  ],
+  "n": 25,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "\"$0.00\": a cost was entered.",
+      "why": "because S2-R23 treats $0.00 as a stored cost."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "\"No cost yet\".",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "A $0.00 cost on Auth To Order",
+  "story": "Gather and follow parts needs",
+  "title": "A $0.00 cost on Auth To Order",
+  "waiting": 1,
+  "where": "PRD v146 S1-R20, S2-R23"
+}

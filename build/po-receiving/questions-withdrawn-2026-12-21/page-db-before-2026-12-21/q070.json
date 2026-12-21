@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "S11-R20 adds a Freight line to each \"covered, editable\" job and shows \"Freight not added to [job]: it’s invoiced.\" for one that can't be edited. A Complete work order that is not invoiced, or a closed one, may also not be editable. Why it matters: It is unclear whether those jobs get the line, and which message shows if not.",
+  "held_cases": [
+    "PR-S11-07"
+  ],
+  "n": 70,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Only invoiced or paid jobs are skipped; a Complete one gets the line.",
+      "why": "It matches the only message the PRD gives."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Any job that can't be edited is skipped with the same message.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Skipped with a different message (please give it).",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "4.3",
+      "src": "img/flow4-4-3-work-order-s2-1042-after-the-receipt-the-parts-are-received-.png"
+    }
+  ],
+  "stem": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
+  "story": "Show work-order freight and vendor extras",
+  "title": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
+  "waiting": 1,
+  "where": "PRD v146 S11-R20"
+}

@@ -1,0 +1,28 @@
+{
+  "area": "PO and Receiving",
+  "context": "the PRD says: “While one employee has a radiator, brake pads and filters ticked, another employee orders the radiator.” Why it matters: Filters are Inventory parts and the radiator and brake pads are Auth To Order parts, but ticks clear on a tab switch (S2-R13), so they cannot be ticked together. It is also unclear whether the check covers Inventory parts at all.",
+  "held_cases": [
+    "PR-S2-08"
+  ],
+  "n": 27,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The check also applies on the Inventory tab; the example's filters are a separate order.",
+      "why": "so an inventory part is not ordered twice."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The check applies only to Auth To Order.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Teammate check on the Inventory tab",
+  "story": "Order work-order parts and inventory",
+  "title": "Teammate check on the Inventory tab",
+  "waiting": 1,
+  "where": "PRD v146 S2-E5, S2-R13, S2-R15"
+}

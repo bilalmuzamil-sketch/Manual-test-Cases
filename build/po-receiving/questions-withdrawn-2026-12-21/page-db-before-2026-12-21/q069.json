@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "S10-R3: \"Save Carrier Invoice and Cancel both return staff to the same open parts receipt with all entries intact.\" It does not say whether a carrier invoice already saved stays when staff then cancel the parts receipt. Why it matters: The tester must judge whether a carrier payable exists after Cancel.",
+  "held_cases": [
+    "PR-S10-39"
+  ],
+  "n": 69,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The carrier invoice stays; it is its own vendor invoice.",
+      "why": "S10-R4 says a carrier invoice is not linked to the receipt, and it was already saved."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "It is removed with the cancelled receipt.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "5.1",
+      "src": "img/flow5-5-1-receive-parts-the-separate-record-carrier-invoice-link-opens.png"
+    }
+  ],
+  "stem": "Story 10 — A carrier invoice saved from Receive Parts when the parts receipt is cancelled",
+  "story": "Enter vendor and carrier freight on Receive",
+  "title": "Story 10 — A carrier invoice saved from Receive Parts when the parts receipt is cancelled",
+  "waiting": 1,
+  "where": "PRD v146 S10-R3, S10-R4"
+}

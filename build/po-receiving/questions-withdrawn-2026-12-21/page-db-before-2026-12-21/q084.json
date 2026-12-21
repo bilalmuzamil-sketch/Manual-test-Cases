@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "S13-R66 covers deleting or crediting a vendor invoice on a closed Internal or No Charge work order and depends on Internal Work Orders (SV-11665). Why it matters: SV-11665 is not released, so a tester cannot create a closed Internal work order on the build.",
+  "held_cases": [
+    "PR-S13-130"
+  ],
+  "n": 84,
+  "options": [
+    {
+      "k": "a",
+      "rec": false,
+      "t": "S13-R66 is in this release; SV-11665 ships first.",
+      "why": ""
+    },
+    {
+      "k": "b",
+      "rec": true,
+      "t": "S13-R66 is tested only once SV-11665 is released (cases wait).",
+      "why": "the cases stay drafted and run as soon as Internal Work Orders reach the build."
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "S13-R66 is removed from this release.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "17.15",
+      "src": "img/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png"
+    }
+  ],
+  "stem": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
+  "story": "Keep one vendor invoice across POs",
+  "title": "Deleting or crediting on a closed Internal or No Charge work order (S13-R66)",
+  "waiting": 1,
+  "where": "PRD v146 S13-R66"
+}

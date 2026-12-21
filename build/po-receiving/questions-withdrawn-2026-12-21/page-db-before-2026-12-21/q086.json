@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "“Changes that don’t touch money (invoice number, invoice date, description) save in place as today … need only Vendor and order management › Create & Edit.” Also: “On a paid vendor invoice, or in a closed period, Edit Vendor Invoice’s header fields stay disabled.” Why it matters: The header holds the invoice number and date. On a paid invoice a tester cannot tell whether the number, date and description can still be changed in place.",
+  "held_cases": [
+    "PR-S13-94"
+  ],
+  "n": 86,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "On a paid invoice only the line description can change; number and date stay disabled.",
+      "why": "it keeps today’s paid lock on the header while letting staff fix a description, which does not touch the amount paid."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Number, date and description can all change on a paid invoice; only the vendor stays disabled.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Nothing can change on a paid invoice except money corrections.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "17.3",
+      "src": "img/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png"
+    }
+  ],
+  "stem": "Which header fields can change on a paid vendor invoice (S13-R16)",
+  "story": "Keep one vendor invoice across POs",
+  "title": "Which header fields can change on a paid vendor invoice (S13-R16)",
+  "waiting": 1,
+  "where": "PRD v146 S13-R16"
+}

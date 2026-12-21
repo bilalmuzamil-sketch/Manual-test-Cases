@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "The design shows: From a PO, the Description box cuts \"Cab mount bushing\" to \"Cab mount bush\". With the Freight column, the boxes show only \"Hc\", \"Alt\", \"Ca\" and the headers run together. The PRD says: The PRD says nothing about long text on Receive Parts (on Tasks it says a long read-only description wraps and other text ends with \"...\"). Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+  "held_cases": [
+    "PR-D-73"
+  ],
+  "n": 136,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Wrap or widen so the full description shows, also with Freight.",
+      "why": "Receiving needs the user to recognise each part; three letters are not enough."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Accept cut-off text, with the full text on hover.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Keep as drawn.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "main-receive-modal-f",
+      "src": "img/main-receive-modal-from-po-1440.png"
+    }
+  ],
+  "stem": "Receive Parts: long descriptions and the freight column",
+  "story": "Design — how it looks",
+  "title": "Receive Parts: long descriptions and the freight column",
+  "waiting": 1,
+  "where": "PRD v146 none (design compared with the PRD as a whole)"
+}

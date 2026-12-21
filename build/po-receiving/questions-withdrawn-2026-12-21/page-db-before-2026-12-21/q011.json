@@ -1,0 +1,28 @@
+{
+  "area": "PO and Receiving",
+  "context": "the PRD says: “Tasks shows the PO line’s cost to five decimals when one exists; otherwise the work-order part’s cost to two decimals. … Costs keep two decimals.” Why it matters: The same requirement asks for five decimals and then says costs keep two. A tester checking a $1.23456 PO line cannot tell which to expect.",
+  "held_cases": [
+    "PR-S1-85"
+  ],
+  "n": 11,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "A PO line cost shows five decimals on Tasks; a cost typed on Tasks is saved with two decimals.",
+      "why": "which reads both sentences together."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "All costs on Tasks show two decimals.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Five or two decimals for costs on Tasks",
+  "story": "Gather and follow parts needs",
+  "title": "Five or two decimals for costs on Tasks",
+  "waiting": 1,
+  "where": "PRD v146 S1-R19"
+}

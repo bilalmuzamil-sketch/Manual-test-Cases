@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "S18-R12 gives a message for Retry before the freight account is mapped: \"Freight Account Needed. Set the freight account in Administration › Integrations › QuickBooks, then Retry.\" S18-R15 says only \"Retry exports it once the account is mapped, as S18-R12 does for freight\" and gives no message for Retry before mapping. Why it matters: Rule of no silent failure: the tester needs the exact words.",
+  "held_cases": [
+    "PR-S18-17"
+  ],
+  "n": 115,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "\"Vendor Charges Account Needed. Set the Other Vendor Charges account in Administration › Integrations › QuickBooks, then Retry.\"",
+      "why": "the same shape as the freight message, added to §8."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The same freight message.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "No message; Retry is disabled until mapped.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "16.12",
+      "src": "img/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png"
+    }
+  ],
+  "stem": "Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)",
+  "story": "Keep Accounting Hub bills and credits aligned",
+  "title": "Story 18 · Retry before Other Vendor Charges is mapped in QuickBooks (S18-R15)",
+  "waiting": 1,
+  "where": "PRD v146 S18-R12, S18-R15"
+}

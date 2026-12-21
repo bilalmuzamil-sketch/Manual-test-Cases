@@ -1,0 +1,28 @@
+{
+  "area": "PO and Receiving",
+  "context": "the PRD says: “It needs Vendor and order management › Create & Edit and the destination’s ordering permission (S16-R4). On an invoiced or paid work order or part sale it is disabled” Why it matters: Add Part is disabled by the PO's own job, but staff can choose another destination. Testers need to know what happens when the chosen destination is invoiced, or when they lack its ordering permission.",
+  "held_cases": [
+    "PR-S2-24"
+  ],
+  "n": 30,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Invoiced or paid jobs, and jobs the user cannot order for, are not offered in Destination.",
+      "why": "so staff cannot start an entry that will be refused."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "They are offered but saving shows a message (please give the words).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Add Part to an invoiced destination, and the destination's permission",
+  "story": "Order work-order parts and inventory",
+  "title": "Add Part to an invoiced destination, and the destination's permission",
+  "waiting": 1,
+  "where": "PRD v146 S16-R4, S2-R29"
+}

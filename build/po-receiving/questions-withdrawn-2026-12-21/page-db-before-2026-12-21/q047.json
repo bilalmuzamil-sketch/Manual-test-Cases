@@ -1,0 +1,28 @@
+{
+  "area": "PO and Receiving",
+  "context": "S6-R25 says \"Opened from a PO, it is titled “Purchase Order [number]” and shows the Purchase Order Details card … From every other entry point it is titled “Receive Parts”.\" The entry list names \"PO detail\" and \"a row’s Receive button on the Purchase Orders list\" separately, so it is not clear which group a list row belongs to. Why it matters: the tester needs to know which title and whether the details card should show.",
+  "held_cases": [
+    "PR-S6-12"
+  ],
+  "n": 47,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "a list row counts as \"opened from a PO\": title \"Purchase Order [number]\" with the details card",
+      "why": "The row acts on one PO, so it behaves like the PO receive page it replaces."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "a list row counts as \"every other entry point\": title \"Receive Parts\", no card.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Title of Receive opened from a Purchase Orders row (Story 6)",
+  "story": "Receive actual quantities in one flow",
+  "title": "Title of Receive opened from a Purchase Orders row (Story 6)",
+  "waiting": 1,
+  "where": "PRD v146 S6-R25"
+}

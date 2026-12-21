@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "S13-R4: “The saved vendor invoice keeps its invoice date” when a receipt is added to it. S6-R25 (bulk page): “dates must match … POs on invoice [number] have different invoice dates. Make them match.” Why it matters: On Receive Parts, a receipt typed with a different Invoice Date is added and its date is not kept, with no message; on the bulk page the same difference is refused. A tester cannot tell whether a silent date change on Receive Parts is right.",
+  "held_cases": [
+    "PR-S13-10"
+  ],
+  "n": 79,
+  "options": [
+    {
+      "k": "a",
+      "rec": false,
+      "t": "Receive Parts keeps the saved date silently (as S13-R4 says).",
+      "why": ""
+    },
+    {
+      "k": "b",
+      "rec": true,
+      "t": "Receive Parts shows a message about the different date before adding.",
+      "why": "the receipt keeps the saved date but staff are told, so a typo in either date is noticed; it also lines up with the bulk page’s message."
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Receive Parts refuses a different date, as the bulk page does.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "3.4",
+      "src": "img/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
+    }
+  ],
+  "stem": "A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)",
+  "story": "Keep one vendor invoice across POs",
+  "title": "A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)",
+  "waiting": 1,
+  "where": "PRD v146 S13-R4, S6-R25"
+}

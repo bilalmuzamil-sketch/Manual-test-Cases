@@ -1,0 +1,33 @@
+{
+  "area": "PO and Receiving",
+  "context": "The design shows: The chip reads only \"Group By\" while Work Order is chosen; it reads \"Group By: Vendor\" when Vendor is chosen. The PRD says: The chip reads \"Group By: Work Order\" or \"Group By: Vendor\". Why it matters: A tester checks the screen against one expected wording or layout. Until you choose, the design version case listed above is held; the case that follows the PRD runs meanwhile.",
+  "held_cases": [
+    "PR-D-63"
+  ],
+  "n": 126,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Follow the PRD: \"Group By: Work Order\" when Work Order is chosen.",
+      "why": "Showing the current choice in both states tells the user how Tasks is grouped without opening the menu."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Follow the design: only \"Group By\" while Work Order is chosen.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "main-tasks-requested",
+      "src": "img/main-tasks-requested-1440.png"
+    }
+  ],
+  "stem": "Tasks Group By chip text while Work Order is chosen",
+  "story": "Design — how it looks",
+  "title": "Tasks Group By chip text while Work Order is chosen",
+  "waiting": 1,
+  "where": "PRD v146 none (design compared with the PRD as a whole)"
+}

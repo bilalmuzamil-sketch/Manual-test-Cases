@@ -1,0 +1,28 @@
+{
+  "area": "PO and Receiving",
+  "context": "S6-N1 \"Retrying must not receive the same units twice.\" The PRD does not say what X or Cancel does while a save is running, or whether Try Again is disabled while a retry runs. Why it matters: a tester can press X during a slow save; the expected result is needed.",
+  "held_cases": [
+    "PR-S6-62"
+  ],
+  "n": 55,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "X and Cancel are disabled until the save finishes; Try Again is disabled while retrying",
+      "why": "It keeps the receipt from being saved without staff seeing the result."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "closing is allowed and the save finishes in the background.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
+  "story": "Receive actual quantities in one flow",
+  "title": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
+  "waiting": 1,
+  "where": "PRD v146 S6-N1"
+}

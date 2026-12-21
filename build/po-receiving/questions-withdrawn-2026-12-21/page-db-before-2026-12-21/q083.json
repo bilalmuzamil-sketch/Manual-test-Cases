@@ -1,0 +1,39 @@
+{
+  "area": "PO and Receiving",
+  "context": "“A blank line cost, or a $0.00 cost a line took under S2-R23 that staff with See Financial Data haven’t entered or confirmed, holds the vendor invoice.” Why it matters: The PRD does not say how staff confirm a $0.00 cost or how a tester tells an unconfirmed $0.00 line from a confirmed one, so the hold cannot be set up or judged.",
+  "held_cases": [
+    "PR-S13-58"
+  ],
+  "n": 83,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "A $0.00 cost shows the amber “Cost missing” outline until someone types 0.00 into it; typing it confirms it.",
+      "why": "it reuses the amber “Cost missing” outline already in S13-R70, so staff and testers can see which lines are unconfirmed."
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "There is a separate “Confirm $0.00” control (please name it).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Any $0.00 cost holds; there is no confirmed $0.00.",
+      "why": ""
+    }
+  ],
+  "pictures": [
+    {
+      "board": "3.13",
+      "src": "img/flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png"
+    }
+  ],
+  "stem": "How staff confirm a $0.00 line cost (S13-R28)",
+  "story": "Keep one vendor invoice across POs",
+  "title": "How staff confirm a $0.00 line cost (S13-R28)",
+  "waiting": 1,
+  "where": "PRD v146 S13-R28, S13-R70, S2-R23, S8-R6"
+}
