@@ -75,8 +75,7 @@ quantities together". It does not say what a user who can receive the line but h
 **Recommended answer:** (a). Reason: it matches the read-only rule S16-R20 already gives.
 
 ### W2-Q8 — PO and Receiving · Story 4: a way back after Order Details Complete
-**What is unclear.** S4-R14: "clear it [Parts Missing] only when staff complete and save that original order's details with Order Details Complete". No requirement says how
-staff correct a mistaken Order Details Complete (a part they forgot). S2-R29 says a part added afterwards "is a later purchase".
+**What is unclear.** S4-R14: "clear it [Parts Missing] only when staff complete and save that original order's details with Order Details Complete". No requirement says how staff go back after Order Details Complete was clicked before every phoned-in part was entered. S2-R29 says a part added afterwards "is a later purchase".
 **Why it matters.** Our zero-leak check needs a way back for every one-way change, or a confirmed "none".
 **Possible answers.** a) There is no way back: a forgotten part is added as a later purchase (Draft line, then Order). b) Staff can reopen the original order's details (please name the control). c) Other.
 **Held drafts:** none (no case is written until the answer comes).
