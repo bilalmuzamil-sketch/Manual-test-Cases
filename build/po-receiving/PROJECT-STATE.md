@@ -19,7 +19,11 @@ Intake done; Rule 153 answers recorded below.
 - Gates: merge self-check 0 problems; `tester_readiness_check.py` exit 0 (incl. Rule 141); `timing_coverage_check.py` exit 0; `ticket_sweep.py` exit 0.
 - **PO questions:** 147 on the claude.ai question page https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7 (private; the QA lead shares it with Ammar Mughamis from the Share menu); 119 of them hold the 157 drafts. Full text `PO-QUESTIONS-ALL-2026-12-21.md`; design differences `DESIGN-DIVERGENCE-REGISTER.json`.
 - Retire / rewrite candidates in other suites: `v1-baseline/RETIRE-CANDIDATES.md` (26: 16 created by the QA lead's account, 9 by Vladimir Tomovic, 1 by Parth Fadadu; 11 automated). Nothing touched.
-- **Asked the QA lead (21 Dec):** TMS write permission (new top-level folder, subfolders, run, currency note 12/21/2026); where the 30 not-by-hand drafts go; the 26 candidates; W9's reading scope.
+- **QA lead's answers (21 Dec 2026):**
+  1. TMS write: **"Yes, write all"**: new top-level folder "Fast, Flexible Purchase Orders and Receiving (12/21/2026)", its subfolders, all 1,186 cases, a new run with every runnable case (held cases out until answered), currency note 12/21/2026; Rule 142 before and after photos.
+  2. The 30 not-by-hand drafts: **own folder "Developer or automated checks"**, not in the run, AUTOMATION: HOLD with the reason.
+  3. The 26 existing cases in other suites: **"Leave them all"**: touch nothing; the new suite stands alongside them.
+  4. Design cases: **"Full PRD re-read"**: one worker reads the whole PRD v146 against the 84 design cases **before** the TMS write.
 - Staging "before" pictures: the 78 staging drafts need their before pictures taken on staging before the feature is deployed there (Rule 149/151); PR-S15-S04 needs a part ordered 11 days before deployment.
 
 ## Case-creation answers (QA lead, 21 Dec 2026, Rule 153 set)
