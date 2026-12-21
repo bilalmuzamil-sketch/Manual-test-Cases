@@ -7,7 +7,11 @@
 - **Ticket ledger:** `TICKET-LEDGER.json`, 23 rows, all PENDING-INTAKE.
 
 ## Status (21 Dec 2026)
-Intake done; Rule 153 answers recorded below. Next: read the PRD (v146) and the Review Decisions page (v84) in full, drive the design, build the V1 baseline, then draft. No case drafted and no TMS write.
+Intake done; Rule 153 answers recorded below.
+- 21 Dec: PRD v146 read in full by 3 workers: `requirements/RQ-part1.md` (S1-S5, 179 ids), `RQ-part2.md` (S6-S13, 214 ids), `RQ-part3.md` (S14-S19, 117 ids, change log removals, section 8 messages): **510 requirement ids**, verbatim quotes script-checked. Review Decisions v84 read in full: `REVIEW-DECISIONS-digest.md` (131 items and 73 questions, all Resolved; many answers superseded by later PRD versions, so cases follow PRD v146).
+- Design text inventory: `design-2026-12-21/TEXT-INVENTORY.*` (197 files, 3,042 texts, to classify). The design renders locally (recipe in the scratchpad, `support.js` = `artifact-type/dc-runtime.js`).
+- Running: design drive (184 master screens + 194 boards, sweep, flows, visual inventory, design vs PRD) and the V1 baseline / invariant set (plus the run log page 966590477 read in full).
+- Next: classify the text inventory, draft cases per story, PO question page, gates. No case drafted and no TMS write yet.
 
 ## Case-creation answers (QA lead, 21 Dec 2026, Rule 153 set)
 | # | Question | Answer |
