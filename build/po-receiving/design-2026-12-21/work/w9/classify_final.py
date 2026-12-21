@@ -29,7 +29,7 @@ SC = [
     (r"^Require Ordering Parts is now (on|off)\.$|^Alternate (purchase order|PO) numbering is now (on|off)\.$|is now (on|off)\.$", "D-22", "design-only confirmation line on a settings switch (W9-Q17)"),
     (r"^New$|^Receive Parts New$", "D-23", "blue New pill: design marker vs no release badges (W9-Q18)"),
     (r"^Choose a destination\.$|^Enter a description\.$|^Enter a quantity of 1 or more\.$|^Enter the sell price as a number\.$|^Enter the cost as a number\.$|^Choose a vendor first\.$", "D-24", "design-only field message; PRD uses the \"Still needed\" tooltip (W9-Q19)"),
-    (r"[Vv]endor invoice total|Vendor total not entered|^Totals match|^Vendor [Dd]iscount$|Enter the total and freight as numbers|accepted from the suggested total|Vendor collected|Vendor has not yet confirmed|No active follow-ups|Vendor authorized keeping|Another agreed resolution|^No grouping$|^Most parts$|^Fewest parts$|^Recently modified$|^Receive into bin$|^Status changed by hand$|^Tick parts first\.$", "D-25", "leftover text in the master code that no board shows (W9-Q20)"),
+    (r"[Vv]endor invoice total|Vendor total not entered|^Totals match|^Vendor [Dd]iscount$|Enter the total and freight as numbers|accepted from the suggested total|Vendor collected|Vendor has not yet confirmed|No active follow-ups|Vendor authorized keeping|Another agreed resolution|^No grouping$|^Most parts$|^Fewest parts$|^Recently modified$|^Receive into bin$|^Status changed by hand$|accepted the cancellation|^Tick parts first\.$", "D-25", "leftover text in the master code that no board shows (W9-Q20)"),
 ]
 # --- CASE-NEEDED keyword map -> design case keys ---
 CN = [
