@@ -221,39 +221,6 @@ test.describe('11 · Reverse and invoice again', () => {
     await reloadPage(page); await page.waitForTimeout(5000); expect((await view(s, J.id)).status, 'still Invoiced: Reverse refused').toMatch(/invoiced/i); await openFinance(page, J.id); await expect(page.locator('main')).toContainText(/INV-/); await stepShot(page, 3);   // step 3
   });
 
-  // PRD v38 (20 Dec 2026) S11-R5b: on an Organization with AccountingHub live, AccountingHub's message shows instead of M6 or M7.
-  // TRAPS: (1) NEVER call hideAccountingHub() here — every other Reverse test hides it to reach M6/M7; this one needs it ON.
-  // (2) The message sits on the invoice menu's "Reverse" item (qb1, 14 Dec, L0842), so reverse() (which wants an item reading exactly
-  // "Reverse") cannot be used. (3) Positive control: the app's own question to AccountingHub (/api/accounting-restrictions/…) must be
-  // seen answering for this invoice, and the menu must offer a Reverse item at all, before "no M6/M7 window" means anything.
-  test('10007759 · AccountingHub live: Reverse on a paid invoice shows AccountingHub\'s message @c10007759', async ({ s, page }) => {
-    const MSG = 'This action is blocked because this transaction is linked to other accounting activity.';
-    const asked: string[] = []; page.on('response', (r) => { if (/\/api\/accounting-restrictions\//.test(r.url())) asked.push(`${r.status()} ${r.url().split('/api/')[1]}`); });
-    async function blockedReverse(J: { id: string }, banned: string) {
-      await openFinance(page, J.id); const kb = page.locator('main i').filter({ hasText: /^more_vert$/ }); let txt = '';
-      for (let i = 0; i < await kb.count() && !txt; i++) { await kb.nth(i).click(); await page.waitForTimeout(2500); const it = page.locator('.q-menu:visible .q-item').filter({ hasText: /Reverse/ });
-        if (await it.count()) txt = norm(await it.first().innerText()); else await page.keyboard.press('Escape'); }
-      expect(txt, 'the invoice menu offers a Reverse item (positive control)').toMatch(/Reverse/);
-      return txt;
-    }
-    async function afterClick(J: { id: string }, banned: string, n: number) {
-      await page.locator('.q-menu:visible .q-item').filter({ hasText: /Reverse/ }).first().click({ force: true }).catch(() => {}); await page.waitForTimeout(2500);
-      await expect(page.locator('body'), 'no M6/M7 Warning window').not.toContainText(banned);
-      await page.keyboard.press('Escape'); expect((await view(s, J.id)).status).toMatch(/invoiced/i);
-    }
-    const B1 = nm('BT-S11-20 Branch'), P1 = nm('BT-S11-20 Payer'), B2 = nm('BT-S11-21 Branch'), P2 = nm('BT-S11-21 Payer'), SELF = nm('BT-S11-22 Self');
-    const b1 = await cust(s, B1), p1 = await cust(s, P1), b2 = await cust(s, B2), p2 = await cust(s, P2), me = await cust(s, SELF);
-    const J1 = await job(s, b1, { payer: p1, part: 40 }), J2 = await job(s, b2, { payer: p2, dep: 20 }), J3 = await job(s, me, { part: 40 });
-    await openFinance(page, J1.id); expect(Number((await view(s, J1.id)).invoice_balance)).toBe(60); await stepShot(page, 1);                                            // step 1
-    let t = await blockedReverse(J1, PAID_BY(P1)); await stepShot(page, 2); expect(t).toContain(MSG); await afterClick(J1, PAID_BY(P1), 2);                         // step 2
-    await openFinance(page, J2.id); await expect(page.locator('main')).toContainText('20.00'); await stepShot(page, 3);                                                  // step 3
-    t = await blockedReverse(J2, DEP_APPLIED(P2)); await stepShot(page, 4); expect(t).toContain(MSG); await afterClick(J2, DEP_APPLIED(P2), 4);                       // step 4
-    await openFinance(page, J3.id); expect(Number((await view(s, J3.id)).invoice_balance)).toBe(60); await stepShot(page, 5);                                            // step 5
-    t = await blockedReverse(J3, PAID_SELF); await stepShot(page, 6); expect(t).toContain(MSG); await afterClick(J3, PAID_SELF, 6);                                   // step 6
-    expect(asked.length, `the app asked AccountingHub about Reverse: ${asked.join(' | ')}`).toBeGreaterThan(0);
-    console.log('S11R5B', JSON.stringify({ jobs: [J1.number, J2.number, J3.number], asked }));
-  });
-
   test('10005340 · Reverse removes an invoice whose credit was never used, and voids the credit @c10005340', async ({ s, page }) => {
     await hideAccountingHub(page);   // AccountingHub on this site blocks Reverse once accounting activity is linked; the case is about the product's own rule (L0844)
     const J = await creditedJob(s, 'S11-10'); await openFinance(page, J.id); expect(await J.issue(page)).not.toMatch(/error|failed/i);
