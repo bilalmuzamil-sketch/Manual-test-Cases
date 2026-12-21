@@ -84,18 +84,18 @@ Each question says what the design shows, what the PRD says, the choices, and ou
 
 **Test cases waiting on this answer:** PR-D-64
 
-## W9-Q6 — Vendor invoice information could not be loaded: where it shows
+## W9-Q6 — PRD messages and labels that no board shows
 
-**The design shows:** No board or code in the design shows this message.
+**The design shows:** No board or code in the design shows these PRD texts: "Vendor invoice information could not be loaded."; the tooltip "Parts can't be added to an invoiced or paid work order or part sale."; the button "Save to Saved Invoice (N)" (continuing a saved vendor invoice); the line "$340 of $500 already recorded" (location shares of a printed total); and, in the order details window opened from Tasks, the line "Phoned in at 09:00, recorded 12:14 by Dana Wells" (the PO history shows "Ordered with Napa: phoned in at 12:30, recorded 12:40 (Dana Wells)" instead).
 
-**The PRD says:** The PRD has the message "Vendor invoice information could not be loaded."
+**The PRD says:** The PRD has each of these texts.
 
 **Choices:**
 
-- A. Keep it as the PRD says; the design team adds where it shows. ← recommended
-- B. Drop it from the PRD.
+- A. Keep them as the PRD says; the design adds where they show. ← recommended
+- B. Drop some from the PRD; please say which.
 
-**Our recommendation: A.** Every load needs a failure message; the cases follow the PRD and only the placement is missing.
+**Our recommendation: A.** Each covers a real state (a load failure, a blocked action, a continued receipt, a split invoice, a phoned-in order); the cases follow the PRD and only the drawing is missing.
 
 **Test cases waiting on this answer:** none held (cases follow the PRD; the answer only adds or removes checks)
 

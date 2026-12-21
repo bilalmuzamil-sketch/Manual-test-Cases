@@ -740,7 +740,7 @@ C(k, "Design: Page and window titles use the design's sizes and weights", ["S1-R
    ["The window title \"Purchase Order\" with its number is smaller than a page title and medium weight (between regular and semi-bold), as in the attached design picture \"main-receive-modal-from-po-1440.png\"."]])
 
 k = "PR-D-78"
-C(k, "Design: Mark Reviewed clears Needs Freight Review on the work order", ["S10-R12", "S10-R6"],
+C(k, "Design: Mark Reviewed clears Needs Freight Review on the work order", ["S11-R17", "S13-R57", "S10-R6"],
   ["flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png", "flow17-17-18-work-order-audit-log-after-mark-reviewed-freight-reviewed-wi.png"],
   [ROLE, LOC, SCREEN, ORDER_ON, vendor(k),
    f'Have a work order created for this test, "{k} WO", with one approved job line holding "{k} Hose" (quantity 1, cost $10.00, sell price $25.00) from "{k} Vendor", ordered, received on vendor invoice "{k}-INV" with freight $20.00 charged to the customer, and then invoiced.',

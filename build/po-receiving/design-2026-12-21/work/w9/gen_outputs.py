@@ -44,11 +44,11 @@ q("W9-Q5", "Tasks \"unsaved changes\" window: subtitle, missing state, when it s
    "B. Follow the design as drawn.",
    "C. PRD states and triggers, plus the design's subtitle."],
   "C", "The PRD's extra state and trigger stop users losing edits; the subtitle is harmless help text if you want it. Please also confirm the title's full stop.", ["PR-D-64"])
-q("W9-Q6", "Vendor invoice information could not be loaded: where it shows",
-  "No board or code in the design shows this message.",
-  "The PRD has the message \"Vendor invoice information could not be loaded.\"",
-  ["A. Keep it as the PRD says; the design team adds where it shows.", "B. Drop it from the PRD."],
-  "A", "Every load needs a failure message; the cases follow the PRD and only the placement is missing.", [])
+q("W9-Q6", "PRD messages and labels that no board shows",
+  "No board or code in the design shows these PRD texts: \"Vendor invoice information could not be loaded.\"; the tooltip \"Parts can't be added to an invoiced or paid work order or part sale.\"; the button \"Save to Saved Invoice (N)\" (continuing a saved vendor invoice); the line \"$340 of $500 already recorded\" (location shares of a printed total); and, in the order details window opened from Tasks, the line \"Phoned in at 09:00, recorded 12:14 by Dana Wells\" (the PO history shows \"Ordered with Napa: phoned in at 12:30, recorded 12:40 (Dana Wells)\" instead).",
+  "The PRD has each of these texts.",
+  ["A. Keep them as the PRD says; the design adds where they show.", "B. Drop some from the PRD; please say which."],
+  "A", "Each covers a real state (a load failure, a blocked action, a continued receipt, a split invoice, a phoned-in order); the cases follow the PRD and only the drawing is missing.", [])
 q("W9-Q7", "Bulk receive page: a vendor invoice number that was already saved",
   "Board 9.4 and caption 9.5 show the bulk receive page blocking a vendor invoice number that is already saved (\"blocked\").",
   "The PRD says the bulk receive page, like Receive Parts and Quick Receive, asks \"Add to vendor invoice [number]?\" and lets the user add the parts to the saved vendor invoice (when it can still take parts).",
@@ -254,6 +254,11 @@ d("D-31", "DIFFERS (button label)", "master code only", "",
 d("D-16b", "DESIGN-ONLY (letter case)", "master code (line 3106)", "",
   "Total cost", "(Title Case labels: \"Total Cost\")", "S6-R25", "W9-Q12", "PR-D-70")
 
+d("D-32", "PRD-ONLY (tooltip not drawn)", "(none)", "", "(not drawn)", "Parts can't be added to an invoiced or paid work order or part sale.", "S2-R29", "W9-Q6", None, "No design version can be written: nothing drawn.")
+d("D-33", "PRD-ONLY (button state not drawn)", "(none)", "", "(not drawn)", "Save to Saved Invoice (N)", "S6-R38", "W9-Q6", None, "No design version can be written: nothing drawn.")
+d("D-34", "PRD-ONLY (line not drawn)", "(none)", "", "(not drawn)", "$340 of $500 already recorded", "S13-R39", "W9-Q6", None, "No design version can be written: nothing drawn.")
+d("D-35", "PRD-ONLY (line not drawn)", "9.10 history shows a different line", "flow9-9-10-add-part-on-an-empty-placed-po-destination-is-chosen-first-n.png", "Ordered with Napa: phoned in at 12:30, recorded 12:40 (Dana Wells) (PO history, not the modal)", "Phoned in at 09:00, recorded 12:14 by Dana Wells (order details modal)", "S4-R17", "W9-Q6", None, "The modal line is not drawn; the history line is a different place.")
+
 def main():
     cases = cases_lib.CASES
     keys = [c["key"] for c in cases]
@@ -272,6 +277,9 @@ def main():
                {"what": "Part Numbers window (12.5): \"This part number already exists.\" with tooltip \"Already used by: [part].\"", "prd_code": "S14-R9", "outcome": "MATCH"},
                {"what": "PO detail columns Part Number, Description, Destination, Ordered, Received, Cancelled, Outstanding, State", "prd_code": "S2-R32", "outcome": "MATCH"},
                {"what": "Requested and Inventory tab columns", "prd_code": "S1-R30, S2-R27", "outcome": "MATCH"},
+               {"what": "Run-time messages drawn when driven, every literal part in the design's code (spec-to-design-check SHOWN-WHEN-DRIVEN): Still needed: [fields]. / Still needed on [N] parts: [fields]. / Assignee: [first choice] / [N] remaining / [Part] was ordered by [name] at [time]. Untick it to continue. / Enter an order quantity for [part]. / Cancel the [N] [part] not yet received? / The job still needs these [N] / Purchase Order [number] / POs on invoice [number] have different invoice dates. Make them match. / Moves to [vendor] when received. / Vendor invoice [number] from [vendor] can't take more parts. Correct the number. / More than ordered: ... / Freight not added to [job]: it's invoiced. / Correction [number] saved. / Vendor Invoice [invoice number] saved. / Delete vendor invoice [number]? / Add to vendor invoice [number]? / Vendor invoice [number] from [vendor] already exists. These parts will be added to it. / Already used by: [part].", "outcome": "MATCH (run-time)", "note": "Except the which-line sentence (register D-30) and the unsaved-changes title's full stop (D-09)."},
+               {"what": "Example values the design draws with other numbers: Overdue 20 days (drawn as Overdue 10 days), , +[N] (drawn as Assignee: Unassigned, +1), Ordered 4 parts on PO S2-1042 (Napa). (drawn with three POs), Drafts (6) (drawn as Drafts (10)), Receive Parts (N) (drawn as Receive Parts (3)), The job still needs this 1 / these 4 (drawn as these 3)", "outcome": "MATCH (same pattern; example value differs)"},
+               {"what": "12 parts selected, 8 in collapsed groups", "prd_code": "S2-R25", "outcome": "DESIGN-SILENT", "note": "The bar is drawn as \"4 selected\" with no collapsed group; the code holds \"in collapsed groups\". Case PR-D-23 checks the PRD's count."},
                {"what": "Purchase Order Log columns Event, User, PO, Details, Date, Time; Vendor Invoice History Who, Event, Date, Time", "prd_code": "S15-R23, S15-R19", "outcome": "MATCH"}],
            "not_shown": [
                {"what": "Dark theme", "outcome": "DESIGN-SILENT: no dark board drawn; ShopView has no dark theme in this feature's screens."},

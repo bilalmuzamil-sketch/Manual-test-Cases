@@ -608,6 +608,62 @@
    "held_case": "PR-D-70",
    "prd_case": "story worker for S6-R25",
    "note": ""
+  },
+  {
+   "id": "D-32",
+   "kind": "PRD-ONLY (tooltip not drawn)",
+   "board": "(none)",
+   "picture": "",
+   "design_words": "(not drawn)",
+   "prd_words": "Parts can't be added to an invoiced or paid work order or part sale.",
+   "prd_code": "S2-R29",
+   "outcome": "QUESTION",
+   "question": "W9-Q6",
+   "held_case": null,
+   "prd_case": "story worker for S2-R29",
+   "note": "No design version can be written: nothing drawn."
+  },
+  {
+   "id": "D-33",
+   "kind": "PRD-ONLY (button state not drawn)",
+   "board": "(none)",
+   "picture": "",
+   "design_words": "(not drawn)",
+   "prd_words": "Save to Saved Invoice (N)",
+   "prd_code": "S6-R38",
+   "outcome": "QUESTION",
+   "question": "W9-Q6",
+   "held_case": null,
+   "prd_case": "story worker for S6-R38",
+   "note": "No design version can be written: nothing drawn."
+  },
+  {
+   "id": "D-34",
+   "kind": "PRD-ONLY (line not drawn)",
+   "board": "(none)",
+   "picture": "",
+   "design_words": "(not drawn)",
+   "prd_words": "$340 of $500 already recorded",
+   "prd_code": "S13-R39",
+   "outcome": "QUESTION",
+   "question": "W9-Q6",
+   "held_case": null,
+   "prd_case": "story worker for S13-R39",
+   "note": "No design version can be written: nothing drawn."
+  },
+  {
+   "id": "D-35",
+   "kind": "PRD-ONLY (line not drawn)",
+   "board": "9.10 history shows a different line",
+   "picture": "build/po-receiving/design-2026-12-21/shots/flow9-9-10-add-part-on-an-empty-placed-po-destination-is-chosen-first-n.png",
+   "design_words": "Ordered with Napa: phoned in at 12:30, recorded 12:40 (Dana Wells) (PO history, not the modal)",
+   "prd_words": "Phoned in at 09:00, recorded 12:14 by Dana Wells (order details modal)",
+   "prd_code": "S4-R17",
+   "outcome": "QUESTION",
+   "question": "W9-Q6",
+   "held_case": null,
+   "prd_case": "story worker for S4-R17",
+   "note": "The modal line is not drawn; the history line is a different place."
   }
  ],
  "settled": [
@@ -629,6 +685,21 @@
    "what": "Requested and Inventory tab columns",
    "prd_code": "S1-R30, S2-R27",
    "outcome": "MATCH"
+  },
+  {
+   "what": "Run-time messages drawn when driven, every literal part in the design's code (spec-to-design-check SHOWN-WHEN-DRIVEN): Still needed: [fields]. / Still needed on [N] parts: [fields]. / Assignee: [first choice] / [N] remaining / [Part] was ordered by [name] at [time]. Untick it to continue. / Enter an order quantity for [part]. / Cancel the [N] [part] not yet received? / The job still needs these [N] / Purchase Order [number] / POs on invoice [number] have different invoice dates. Make them match. / Moves to [vendor] when received. / Vendor invoice [number] from [vendor] can't take more parts. Correct the number. / More than ordered: ... / Freight not added to [job]: it's invoiced. / Correction [number] saved. / Vendor Invoice [invoice number] saved. / Delete vendor invoice [number]? / Add to vendor invoice [number]? / Vendor invoice [number] from [vendor] already exists. These parts will be added to it. / Already used by: [part].",
+   "outcome": "MATCH (run-time)",
+   "note": "Except the which-line sentence (register D-30) and the unsaved-changes title's full stop (D-09)."
+  },
+  {
+   "what": "Example values the design draws with other numbers: Overdue 20 days (drawn as Overdue 10 days), , +[N] (drawn as Assignee: Unassigned, +1), Ordered 4 parts on PO S2-1042 (Napa). (drawn with three POs), Drafts (6) (drawn as Drafts (10)), Receive Parts (N) (drawn as Receive Parts (3)), The job still needs this 1 / these 4 (drawn as these 3)",
+   "outcome": "MATCH (same pattern; example value differs)"
+  },
+  {
+   "what": "12 parts selected, 8 in collapsed groups",
+   "prd_code": "S2-R25",
+   "outcome": "DESIGN-SILENT",
+   "note": "The bar is drawn as \"4 selected\" with no collapsed group; the code holds \"in collapsed groups\". Case PR-D-23 checks the PRD's count."
   },
   {
    "what": "Purchase Order Log columns Event, User, PO, Details, Date, Time; Vendor Invoice History Who, Event, Date, Time",
@@ -699,7 +770,7 @@
    ]
   },
   "W9-Q6": {
-   "about": "Vendor invoice information could not be loaded: where it shows",
+   "about": "PRD messages and labels that no board shows",
    "recommendation": "A",
    "held_cases": []
   },

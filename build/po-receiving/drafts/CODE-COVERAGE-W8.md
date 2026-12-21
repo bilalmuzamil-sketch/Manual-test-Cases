@@ -1,10 +1,12 @@
 # Code coverage — W8 "What must not change" (PO and Receiving, 21 Dec 2026)
 
-Feature squad: **PO and Receiving** (epic SV-13714, PRD Confluence 943128585 v146, PO Ammar Mughamis). Worker W8. Drafts: `DRAFTS-W8-2026-12-21.json` (131 drafts).
+Feature squad: **PO and Receiving** (epic SV-13714, PRD Confluence 943128585 v146, PO Ammar Mughamis). Worker W8. Drafts: `DRAFTS-W8-2026-12-21.json` (137 drafts).
+Updated 21 Dec 2026 after reading the review-decisions digest, the Ideal-Test-Case Standard and the design FLOWS / DESIGN-VS-PRD files in full (reading coverage at the bottom).
 
 Every row of `build/po-receiving/v1-baseline/INVARIANTS.md` (90 rows: 65 CASE, 18 COVERED-BY-NEW, 7 PO-QUESTION) is listed below with the drafts that cover it,
 or the story that already covers it (COVERED-BY-NEW, no W8 case). The eighth high-risk item (the Delivery status prompt, REROUTED, INVARIANTS.md
-"8 highest-risk" item 7) is held draft **PR-INV-091**, question **W8-Q7**.
+"8 highest-risk" item 7) is held draft **PR-INV-091**, question **W8-Q5**. Three PO-QUESTION rows (INV-32, INV-48, INV-77) are settled by PRD v146 together
+with the review page's answers, so their questions are withdrawn and their cases released (kept in `PO-QUESTIONS-W8.md` under "Withdrawn").
 
 Code is evidence of today's behaviour, never the expected result. Where a row had a PRD "as today" sentence with concrete words, the draft
 asserts those words directly. Where the PRD is silent or says "unchanged" with no detail, the draft is a before-and-after comparison on
@@ -14,8 +16,8 @@ Where code and PRD disagree, the draft is held and the question is in `PO-QUESTI
 ## Folders
 | Folder | Drafts |
 |---|---|
-| PO and Receiving > What must not change | 87 (of which 9 held) |
-| PO and Receiving > To be Run On Staging | 42 |
+| PO and Receiving > What must not change | 89 (of which 6 held) |
+| PO and Receiving > To be Run On Staging | 46 |
 | PO and Receiving > What must not change > API | 2 (Rule 4; AUTOMATION: HOLD, no_manual true) |
 
 ## Row by row
@@ -38,7 +40,7 @@ Where code and PRD disagree, the draft is held and the question is in `PO-QUESTI
 | INV-15 | CASE | Order works only on authorised lines. Otherwise: "This action can only be performed on the authorized lines." | PR-INV-015 (staging) |
 | INV-16 | CASE | Turning on Order Parts in a role also turns on See Financial Data. | PR-INV-016 (staging) |
 | INV-17 | CASE | Deleting a work order with nothing received deletes it and its PO. A work order with received, unreturned p… | PR-INV-017, PR-INV-017-2 (staging) |
-| INV-18 | PO-QUESTION | Deleting a work order whose received parts were all returned leaves its PO behind with no work order (today… | PR-INV-018 (held) — question W8-Q5 |
+| INV-18 | PO-QUESTION | Deleting a work order whose received parts were all returned leaves its PO behind with no work order (today… | PR-INV-018 (held) — question W8-Q3 |
 | INV-19 | CASE | Deleting a work-order line with ordered parts removes its PO line, and the PO too if nothing is left. It ne… | PR-INV-007, PR-INV-019, PR-INV-019-2, PR-INV-019-3, PR-INV-019-4 |
 | INV-20 | CASE | A PO line with anything received still can't be removed (Remove is not offered on it). | PR-INV-020, PR-INV-020-2 |
 | INV-21 | CASE | On an invoiced, paid or closed job, part quantities can't be changed, with today's message. | PR-INV-021 (staging) |
@@ -52,7 +54,7 @@ Where code and PRD disagree, the draft is held and the question is in `PO-QUESTI
 | INV-29 | CASE | Each vendor invoice has one Due date, from invoice date plus vendor terms. Read-only on the vendor invoice … | PR-INV-029, PR-INV-029-2, PR-INV-029-3 |
 | INV-30 | COVERED-BY-NEW | Who can pick the vendor for a Vendor Missing line depends on the page Receive was opened from. | no W8 case — Story 6 (SV-13719) |
 | INV-31 | CASE | Inventory parts received go to the part's default bin, or General Storage for a new part, once per receipt. | PR-INV-031, PR-INV-031-2 |
-| INV-32 | PO-QUESTION | Part-number search ignores spaces, hyphens, dots, asterisks and letter case. | PR-INV-032 (held) — question W8-Q8 |
+| INV-32 | PO-QUESTION | Part-number search ignores spaces, hyphens, dots, asterisks and letter case. | PR-INV-032 — question withdrawn: PRD v146 S6-R5 + review OQ-21 (today's search ignores asterisks and spaces); case released |
 | INV-33 | CASE | A part that was retired or renamed after ordering can still be received. | PR-INV-033, PR-INV-033-2 |
 | INV-34 | CASE | Packaged inventory lines (Package, N items per package) order and receive as before. | PR-INV-034 |
 | INV-35 | CASE | Decimal quantities (for example 1.3) can be ordered, received and seen on the vendor invoice. | PR-INV-035 (staging), PR-INV-035-2 (staging) |
@@ -68,7 +70,7 @@ Where code and PRD disagree, the draft is held and the question is in `PO-QUESTI
 | INV-45 | CASE | On an invoiced or paid service work order a filled cost can't change. The message is "The cost of part [par… | PR-INV-045 |
 | INV-46 | COVERED-BY-NEW | A line received at several costs adds each receipt at its own cost. The selling price follows the latest re… | no W8 case — Story 9 (SV-13722) |
 | INV-47 | CASE | Inventory receipt: blank cost goes into Avg Cost at $0.00, the PO line takes the received cost, and Avg Cos… | PR-INV-047, PR-INV-047-2, PR-INV-047-3, PR-INV-047-4 |
-| INV-48 | PO-QUESTION | Editing a received inventory line's quantity or cost on the vendor invoice re-averages the part's Avg Cost. | PR-INV-048 (held) — question W8-Q2 |
+| INV-48 | PO-QUESTION | Editing a received inventory line's quantity or cost on the vendor invoice re-averages the part's Avg Cost. | PR-INV-048, PR-INV-048-2 — question withdrawn: PRD v146 S9-R12, S9-R18 and S13-R57 settle Avg Cost (review IT-31); case released |
 | INV-49 | CASE | Vendor invoices saved before release export as before and are never merged, even when several share one num… | PR-INV-049 (staging), PR-INV-049-2 (staging), PR-INV-049-3 (staging) |
 | INV-50 | COVERED-BY-NEW | A partly paid vendor invoice counts as paid for edit rules. | no W8 case — Story 9 / Story 13 (SV-13722, SV-13726) |
 | INV-51 | CASE | Staff without See Financial Data can still receive. They receive at the PO's cost, and money fields are rem… | PR-INV-051, PR-INV-051-2 |
@@ -93,14 +95,14 @@ Where code and PRD disagree, the draft is held and the question is in `PO-QUESTI
 | INV-70 | CASE | A PO stays on the Purchase Orders list until it is fully received. | PR-INV-070 |
 | INV-71 | CASE | Each Purchase Orders row has a Receive button (not on a fully received PO). | PR-INV-071 |
 | INV-72 | CASE | Only staff with Vendor and order management › Create & Edit can tick POs. | PR-INV-072, PR-INV-072-2 |
-| INV-73 | PO-QUESTION | Who sees Receive on the Purchase Orders list and PO detail. | PR-INV-073 (held) — question W8-Q6 |
+| INV-73 | PO-QUESTION | Who sees Receive on the Purchase Orders list and PO detail. | PR-INV-073 (held) — question W8-Q4 |
 | INV-74 | CASE | The Purchase Orders list is newest first, shows only the current location's POs, and its search keeps match… | PR-INV-074 (staging), PR-INV-074-2 (staging), PR-INV-074-3 (staging) |
 | INV-75 | CASE | Audit Logs other than the new Purchase Orders one are unchanged. | PR-INV-075 (staging) |
 | INV-76 | CASE | Receiving inventory lines or adding to an inventory PO needs Vendor and order management › Create & Edit. M… | PR-INV-076, PR-INV-076-2 |
-| INV-77 | PO-QUESTION | Which permission removes a PO line (and, after release, deletes a whole PO). | PR-INV-077 (held) — question W8-Q4 |
+| INV-77 | PO-QUESTION | Which permission removes a PO line (and, after release, deletes a whole PO). | PR-INV-077 — question withdrawn: PRD v146 S16-R2 + review IT-49 and OQ-67 (server to follow the screen); case released |
 | INV-78 | CASE | A vendor invoice with no hold posts to QuickBooks / Accounting Hub automatically when it is saved. | PR-INV-078, PR-INV-078-2 |
 | INV-79 | COVERED-BY-NEW | If the QuickBooks export fails, the receipt stays saved and appears in QB Unexported. | no W8 case — Story 17 (SV-13730) — S17-R4 QB Unexported + Retry |
-| INV-80 | PO-QUESTION | If sending a vendor invoice to Accounting Hub fails, the receipt is still saved and staff can see it failed. | PR-INV-080 (held) — question W8-Q3 |
+| INV-80 | PO-QUESTION | If sending a vendor invoice to Accounting Hub fails, the receipt is still saved and staff can see it failed. | PR-INV-080 (held) — question W8-Q2 |
 | INV-81 | CASE | With bookkeeping turned off, nothing is sent to QuickBooks. | PR-INV-081 (staging) |
 | INV-82 | COVERED-BY-NEW | A QuickBooks document number already in use is shown as a failure, not a crash, and the receipt stays saved. | no W8 case — Story 17 (SV-13730) — S17-R1 reason |
 | INV-83 | CASE | A PO still missing a vendor (bought before release) is not sent to QuickBooks or the Vendor Bill Export. | PR-INV-083 (staging) |
@@ -112,17 +114,66 @@ Where code and PRD disagree, the draft is held and the question is in `PO-QUESTI
 | INV-89 | CASE | Settings › Work Orders keeps its three Parts switches with their names and descriptions. | PR-INV-089, PR-INV-089-2 (staging) |
 | INV-90 | CASE | A part with no part number creates no inventory item and no Part History. | PR-INV-090 (staging) |
 
+## "Stays as today" items in the review-decisions digest (Confluence 966524935 v84) — PRD v146 wins over older answers
+| Digest item | What stays the same | Covered by |
+|---|---|---|
+| Change log v0.82 — work order keeps its Order button (S4-R15) | Blue Order on each Auth To Order part | PR-INV-013, PR-INV-013-2 (also the Story 4 folder) |
+| Change log v0.82 — deleting a work order works as today (S5-R7) | Work order and PO deleted; received parts block | PR-INV-017, PR-INV-017-2; PR-INV-018 held (W8-Q3) |
+| Change log v0.82 — Part History unchanged (S15-R11); IT-81 (Part History stays on View History Logs) | Part History records Received, same layout | PR-INV-003, PR-INV-003-2 (the same user who saw Part History before; the View History Logs switch is hidden in Edit Role today, review IT-112 C9, so it cannot be set by hand) |
+| Change log v0.82 — completion-blocked message as today (S8-R18 retired) | Message when a waiting part blocks completion | **PR-INV-093 (new, staging)**, PR-INV-041 |
+| Change log v0.82 — Waiting On Parts link only, column not on by default (S12-R9, S12-R10) | Waiting On Parts texts, link, defaults | PR-INV-054 to PR-INV-054-4 |
+| IT-1, IT-112, change log v0.49 — Inventory page has no Receive or Add to PO | Part rows offer no purchasing; v146 S6-R42 adds only Quick Receive next to Search | **PR-INV-092 (new)** |
+| IT-11 — Receive keeps Core OK / Not OK, read-only | Core rows read-only | PR-INV-028 |
+| IT-12 — "Part Library" label | Parts menu label | PR-INV-001 |
+| IT-31 / S9-R12 — correction updates Avg Cost of units in stock, used units keep their cost | Avg Cost after a cost edit | **PR-INV-048 (released), PR-INV-048-2 (new)** |
+| IT-49 / OQ-67 — Remove Item and Delete PO use Vendor and order management › Delete | Rights for removal | **PR-INV-077 (released, reworded: Delete PO is in the PO detail ⋮)** |
+| OQ-21 — today's search ignores asterisks and spaces | Part-number matching on Receive | **PR-INV-032 (released)** |
+| OQ-16 — no customer re-approval after a receipt reprices a line; history is the Parts received entry | No re-approval | Story 9 folder (PRD Story 9 example "no customer re-approval is asked"); the price itself waits on W8-Q1 |
+| OQ-40 — an unpicked In Stock part is not in the line total until Pick | Line total before / after Pick | **PR-INV-094 (new, staging)** |
+| OQ-41 — a received vendor part and a picked stock part show the same status | Status wording on the work order | **PR-INV-095 (new, staging)**. The design's board 19.10 shows "Picked" while the review answer (from the code) says both show "Received": the case compares with the "before" screenshot and does not assert either word; the difference is for the design worker's divergence register (Rule 130) |
+| OQ-42 — the PRD does not change today's return/credit totals (tax after the restocking fee) | Create Return totals | **PR-INV-096 (new, staging)** |
+| OQ-47 / S1-R17 — work order shows Requested for an unpriced part awaiting approval | Requested status | Story 1 folder (S1-R17) |
+| OQ-53 / S9-R33 — each receipt adds its own part at its own cost | Several receipts at different costs | Story 9 folder (S9-R33) |
+| OQ-64 / S9-R1 — staff without See Financial Data never reprice | Receipt keeps PO cost and price | PR-INV-051-2 |
+| OQ-22 — receive the billed quantity, the rest stays waiting | Short-billed receipt | Story 6 folder (S6-R9) |
+| OQ-29 — a cancelled quantity or undone placement can't be restored | Cancel confirmation | Story 5 folder (S5-R1) |
+| OQ-69 — typed cost on a $0 inventory line (today's defect, fixed by the build) | Not a "must not change": today fails | Story 9 folder (S9-R32); not a W8 case |
+| OQ-9 — three cases handed to the QA test plan (one invoice across two POs exported as one bill; two invoices on one PO; same number from two vendors) | New behaviour | Story 13 / Story 17 folders — **coordinator: confirm a worker has them** |
+
+## Labels corrected from the design files and PRD v146
+- "Receive Later" (menu item, PRD and design 6.1 / M29b) replaces "Receive later" in PR-INV-040, -040-2, -040-3, -041-2, -041-4; the permission keeps its own name, Work orders › Receive later.
+- Completion is started with "Complete" on the line in the Lines tab (design 19.7 / 19.8, S8-R4 "A technician can still complete the job line"), not a "Complete Work Order" button: PR-INV-041, -041-2, -041-3.
+- Pick results no longer name a "Picked" pill (see OQ-41 above): PR-INV-005, -005-2 check that "In Stock" and the "Pick" button go away.
+- Delete PO sits in the PO detail ⋮ with Expand All Rows and Collapse All Rows (design 17.11): PR-INV-077.
+- An inventory PO with no vendor: Receive disabled with the tooltip "Choose a vendor for this PO first." (S6-R15): PR-INV-083.
+- PR-INV-067 keeps the PRD message "[number] already exists at this location." The design shows "This part number already exists." (DESIGN-VS-PRD difference 7); PRD v146 wins.
+
 ## Not testable by hand
 - **PR-INV-084, PR-INV-084-2** (INV-84, Open API, S19-R2): need Open API calls with an API key. Marked `AUTOMATION: HOLD - needs Open API calls…`, `no_manual: true`.
-- **PR-INV-080** (held, INV-80): making the Accounting Hub send fail needs a developer on staging; revisit once W8-Q3 is answered.
+- **PR-INV-080** (held, INV-80, W8-Q2): making the Accounting Hub send fail needs a developer on staging.
 
 ## Rule 147 check 4 ("unchanged" checked in the new states)
 - New PO state **Draft**: PR-INV-068 checks the Purchase Orders columns on a Draft row as well as a placed one.
-- New vendor-invoice state **Needs Export Review** (held): PR-INV-056 (Vendor Invoices columns) and PR-INV-063-2 (Vendor Bill Export) include a held vendor invoice.
-- New **Receive later** / Require Receiving paths: PR-INV-040-x and PR-INV-041-x cover setting on/off and with/without the right.
+- New vendor-invoice state **Needs Export Review** (held): PR-INV-056 and PR-INV-063-2 include a held vendor invoice.
+- **Receive Later** / Require Receiving paths: PR-INV-040-x, PR-INV-041-x and PR-INV-093 cover setting on/off and with/without the right.
 - New **Cancel** path replacing the Delivery status prompt: PR-INV-020, PR-INV-020-2, PR-INV-019-3 and held PR-INV-091.
-- New **pre-release records** (POs, vendor invoices, POs missing a vendor): PR-INV-008, -017-2, -049, -049-2, -049-3, -062, -083 (staging).
+- **Pre-release records** (POs, vendor invoices, POs missing a vendor): PR-INV-008, -017-2, -049, -049-2, -049-3, -062, -083 (staging).
 
 ## Rule 152 state check
 Done "from the requirements only": each step's state (unreceived / partly received / invoiced / paid / closed period / closed Internal work order)
 is taken from the PRD sentence named in the draft's refs; nothing was checked on the app.
+
+## Reading coverage (100% read unless stated)
+| File | Size | Lines read |
+|---|---|---|
+| WORKER-BRIEF-CASES.md (with the token charter), WORKER-ASSIGNMENTS.md | — | all |
+| v1-baseline/INVARIANTS.md | 150 lines | 1–150 |
+| v1-baseline/V1-BASELINE.md | 291 lines | 1–291 |
+| v1-baseline/RUN-LOG-digest.md | 72 lines | 1–72 |
+| requirements/REVIEW-DECISIONS-digest.md | 464 lines, 171,958 bytes | 1–120 and 201–464 read directly; 121–200 (items IT-55 to IT-131) read by searching for every PRD id, permission and screen W8 uses (IT-55, IT-61, IT-66, IT-81, IT-98, IT-112, IT-127, IT-128 lines found and read) — **not every line of 121–200 was read word for word** |
+| requirements/RQ-part1..3.md | — | every requirement W8 cites, verbatim (49.7 KB extract) plus S5-R7, S6-R4, S6-R15, S6-R42, S8-R4, S9-R12, S9-R18, S9-R33, S12-R10, S13-R16, S13-R57, S14-R1, S15-R11, S15-R20, S16-R2, S16-E2, S19-R2 and §8 |
+| build/skills/IDEAL-TEST-CASE-STANDARD.md | 181 lines | 1–181 |
+| design-2026-12-21/FLOWS.md | 373 lines | 1–373 |
+| design-2026-12-21/DESIGN-VS-PRD.md | 808 lines, 103,854 bytes | 1–40 (counts, top ten) and every line matching the screens W8 uses (Receive Later, completion, Picked, Waiting On Parts, Part History, Qty Received, restocking, part-number message) — not read whole |
+| skill 17, LESSONS-REGISTER.md, rules 57, 58, 96, 114, 116, 117 (amendments 14–17), 134–138, 141, 144, 147, 149, 151, 152 | — | all |
+| existing-cases.json | 144 cases | 24 case bodies used for labels only |
