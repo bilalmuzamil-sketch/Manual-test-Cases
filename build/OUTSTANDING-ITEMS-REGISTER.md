@@ -3299,3 +3299,8 @@ Done: 42 updates + C598326 new, run 498 = 272 (record `wo-board-tech-view/answer
 - Credit Terms PRD v16 vs our v12: "Ignore it never remind that again". Never list it in OUTSTANDING.
 - Ship To: Chris's 3 defects (answers 6, 7, 14): QA lead "Will do once we have ship to QA branch". Raise only when a Ship To QA branch exists.
 - Ship To run 70: QA lead "Yes" to adding the 21 held cases (done 9 Dec, see ship-to/PROJECT-STATE.md).
+
+## Tech Review (Fast, Flexible Purchase Orders and Receiving, SV-13714): intake 21 Dec 2026
+- TR-1 Tech plan MISSING: "Engineering handoff is pending" (PRD v146). Ask the QA lead for it when it exists (Rule 30).
+- TR-2 QA branch MISSING: coding starts in December, release in the first 2027 release. Cases cannot be checked on a build yet.
+- TR-3 TMS target not decided (FM folder 20434 or elsewhere, Rule 148). Asked at intake.
