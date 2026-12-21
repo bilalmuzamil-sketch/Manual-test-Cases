@@ -282,7 +282,7 @@ def main():
                {"what": "12 parts selected, 8 in collapsed groups", "prd_code": "S2-R25", "outcome": "DESIGN-SILENT", "note": "The bar is drawn as \"4 selected\" with no collapsed group; the code holds \"in collapsed groups\". Case PR-D-23 checks the PRD's count."},
                {"what": "Purchase Order Log columns Event, User, PO, Details, Date, Time; Vendor Invoice History Who, Event, Date, Time", "prd_code": "S15-R23, S15-R19", "outcome": "MATCH"}],
            "not_shown": [
-               {"what": "Dark theme", "outcome": "DESIGN-SILENT: no dark board drawn; ShopView has no dark theme in this feature's screens."},
+               {"what": "Dark theme", "outcome": "DESIGN-SILENT: no dark board drawn; the PRD does not ask for a dark theme."},
                {"what": "Phone and tablet widths", "outcome": "DESIGN-SILENT: only desktop boards; the PRD does not ask for phone layouts in this release."},
                {"what": "Load failures such as \"Parts could not be loaded.\"", "prd_code": "S1-R8", "outcome": "In the master code only (not rendered at first load); PRD words match; story cases cover it."},
                {"what": "Vendor invoice information could not be loaded.", "prd_code": "S19-R7", "outcome": "PRD-ONLY: register D-10, question W9-Q6."},
