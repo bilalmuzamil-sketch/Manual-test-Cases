@@ -1,0 +1,10 @@
+import fs from 'fs'; import {boot} from './a.mjs'; import {PROD,BASE,EV} from './lib.mjs';
+const WP=PROD?'555206ea-2a33-4ca1-a29a-5431b0f7648c':'b3c8c820-f815-4cf1-8938-10956c5ee71a'; const E=PROD?'prod':'stg';
+const st=JSON.parse(fs.readFileSync(EV+`/${E}-state.json`)); const s=await boot(WP); const p=s.page;
+await p.goto(`${BASE}/workorders/${st.wo}/finance`,{waitUntil:'domcontentloaded'}); await p.waitForTimeout(9000);
+const all=await p.$$eval('[data-test-id]',els=>els.map(e=>e.getAttribute('data-test-id')).filter(x=>/contact/i.test(x))); console.log(all.join(' '));
+const sel=all.find(x=>/select.*contact|contact.*select/i.test(x)); await p.click(`[data-test-id="${sel}"]`); await p.waitForTimeout(1500);
+const opts=await p.locator('.q-menu .q-item').allInnerTexts(); console.log('opts',opts.map(x=>x.replace(/\s+/g,' ')));
+const it=p.locator('.q-menu .q-item').first(); const bb=await it.boundingBox(); console.log('bb',JSON.stringify(bb)); await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2); await p.waitForTimeout(3500); await p.keyboard.press('Escape');
+const m=p.locator('[data-test-id="input_vehicle_mileage"]'); await m.click({timeout:8000}); await m.fill(''); await m.type('12345'); await p.keyboard.press('Tab'); await p.waitForTimeout(3000);
+console.log(s.log.filter(x=>!/sentry|touch|change-location/.test(x)).join(' ; ')); await s.close();
