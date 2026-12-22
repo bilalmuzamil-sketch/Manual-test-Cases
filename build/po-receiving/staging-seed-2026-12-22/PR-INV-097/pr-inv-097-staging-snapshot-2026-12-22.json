@@ -1,0 +1,428 @@
+{
+ "_about": "PO and Receiving, PR-INV-097 (TMS C10007779, \"A US QuickBooks company gets its bill with no tax from ShopView\"): staging snapshot of TODAY's behaviour, 22 Dec 2026, before the feature reaches staging. Ammar's PRD Validation answer 9 keeps today's behaviour for US companies.",
+ "environment": "https://app.staging.shopview.com",
+ "appVersion": "v26.50.4-9ad9e84",
+ "featureDeployed": {
+  "answer": "no",
+  "checkedAt": "2026-12-22T11:09:46.397Z",
+  "how": "Parts menu has no Tasks; /parts/tasks is a not-found page; the Purchase Orders list has no Draft status and no Receive Selected button",
+  "note": "Staging moved from v26.50.3-b388dda (09:47 UTC) to v26.50.4-9ad9e84 during this work; the checks above were re-run on the new version."
+ },
+ "location": {
+  "name": "Las Goku",
+  "why": "the only US staging location connected to QuickBooks today (US Location, the other US staging location, is not connected)",
+  "country": "US",
+  "timeZone": "America/Detroit",
+  "browserTimeZone": "America/Detroit",
+  "usBehaviourDecidedBy": "ShopView treats a QuickBooks connection as a US company when the location's country is US (API BookkeepingServiceFactory) and then leaves the tax code off vendor bill lines (VendorBillEntityMap)"
+ },
+ "mappingLeftOnPurpose": {
+  "savedAt": "2026-12-22T11:02:19.595Z",
+  "savedAs": "Admin Shopview, through the save request the QuickBooks page itself sends (PUT bookkeeping/settings), other settings sent unchanged; read back after saving",
+  "approval": "QA lead, 22 Dec 2026: \"OK you can do that\" (map the QuickBooks accounts at Las Goku for PR-INV-097)",
+  "leftOnPurpose": "Yes - kept so PR-INV-097 can be run after the deployment. Nothing was connected, disconnected or changed at any other location; toggles unchanged (read back).",
+  "rows": [
+   {
+    "section": "Accounts",
+    "row": "Account Receivable",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Accounts Receivable) Accounts Receivable (A/R)"
+   },
+   {
+    "section": "Accounts",
+    "row": "Inventory Asset",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Other Current Asset) Inventory Asset"
+   },
+   {
+    "section": "Accounts",
+    "row": "Received Payments",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Other Current Asset) Undeposited Funds"
+   },
+   {
+    "section": "Accounts",
+    "row": "Refunds Paid From",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Bank) Checking"
+   },
+   {
+    "section": "Accounts",
+    "row": "Cost of Parts",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Cost of Goods Sold) Cost of Goods Sold"
+   },
+   {
+    "section": "Accounts",
+    "row": "General Internal",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "Mud IWO Cat B",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "NEWS",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "QA STG Int Fleet",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "QA SV11763 20261209 Codex",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "Testing INternal Category",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "TP AH 20261218201438 Retry",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "E2E Int Arch MX90UYQ427",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "E2E Int AssetA MX90X63UII",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "E2E Int AssetB MX90X6HJ2V",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "E2E IWO Perm Cat MX91PK37R",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "E2E Rpt Cat MX92V4IM2O",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "Comeback",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "Goodwill",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "MIlos Testing 2",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "QA STG E9",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "QA STG NC Mapped",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "QA STG NC Unmapped",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "Testing Milos",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "Warranty",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "E2E NC Arch MX90UDCWI4",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "E2E NC New MX90WAKLRG",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "E2E NC Reopen B MX92L3O85N",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "QA STG Arch Test",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "QA STG E4 Arch",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "QA STG REG Cat 2",
+    "archivedCategory": true,
+    "before": null,
+    "after": "(Expense) Job Expenses"
+   },
+   {
+    "section": "Accounts",
+    "row": "Cost of Goods (tax)",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Cost of Goods Sold) Cost of Goods Sold"
+   },
+   {
+    "section": "Accounts",
+    "row": "Customer Deposits Liability",
+    "archivedCategory": false,
+    "before": null,
+    "after": "(Other Current Liability) SV11885 Customer Deposits"
+   },
+   {
+    "section": "Taxes",
+    "row": "Exempt (the tax of PR-INV-97 Vendor)",
+    "before": null,
+    "after": "Exempt",
+    "why": "ShopView refuses to send a vendor bill when the vendor's tax is not mapped (it logs \"unmapped tax\"); for a US location ShopView then leaves the tax code off the bill lines."
+   }
+  ],
+  "notMapped": "Customer Money Items, Fees & Discounts Items, Products And Services, Class and Location, and every other tax row: not part of the Accounts section and not needed for a vendor bill."
+ },
+ "records": {
+  "vendor": {
+   "name": "PR-INV-97 Vendor",
+   "id": "aeefc373-bbf9-430a-96a7-dcbf5b94e822",
+   "tax": "Exempt",
+   "country": "US",
+   "madeAt": null,
+   "forWhat": "the vendor the PO is placed with; its bill is what is checked in QuickBooks"
+  },
+  "part": {
+   "number": "PRINV97-BRK",
+   "description": "PR-INV-97 Brake Pad",
+   "cost": "$40.00",
+   "sell": "$60.00",
+   "bin": "General Storage",
+   "forWhat": "the part on the PO; 3 x $40.00 = the $120.00 bill line"
+  },
+  "purchaseOrder": {
+   "number": "IGOKU-1 (order number I-1)",
+   "id": "52baedd4-6683-49a3-bff7-dc7426a10d6a",
+   "vendor": "PR-INV-97 Vendor",
+   "lines": "3 PR-INV-97 Brake Pad at $40.00 = $120.00",
+   "statusBeforeReceive": "Ordered",
+   "madeAt": "2026-12-22T11:04:01.004Z",
+   "forWhat": "the placed inventory PO the tester receives"
+  },
+  "role": {
+   "name": "PR-INV-97 Role",
+   "rightsReadBack": [
+    "vendorOrderManagementCreateAndEdit",
+    "vendorOrderManagementView",
+    "seeFinancialData",
+    "seeLaborFinancials"
+   ],
+   "note": "seeLaborFinancials is added by the app with See Financial Data"
+  },
+  "tester": {
+   "name": "PR-INV-97 Tester",
+   "email": "pr-inv-97.tester.zzautotest@staging.shopview.local",
+   "role": "PR-INV-97 Role",
+   "location": "Las Goku",
+   "forWhat": "the per-case user who receives the PO"
+  }
+ },
+ "receive": {
+  "as": "PR-INV-97 Tester (Account Access Mode, signed in as Admin first)",
+  "clickedAt": "2026-12-22T11:10:24.501Z",
+  "vendorInvoiceNumber": "PRINV97-1",
+  "qtyReceived": 3,
+  "taxTyped": "6.00",
+  "screenTotals": "Subtotal $120.00, Tax $6.00, Total $126.00",
+  "serverAnswer": 201,
+  "dateReceived": "2026-12-22 11:10:25 UTC",
+  "vendorInvoice": {
+   "id": "32f76105-7d8a-4e83-a5ce-d3a256c41ab7",
+   "link": "https://app.staging.shopview.com/parts/delivery/32f76105-7d8a-4e83-a5ce-d3a256c41ab7",
+   "shows": "PRINV97-1, PR-INV-97 Vendor, Received by PR-INV-97 Tester, items cost $120.00, Tax $6.00, Total $126.00, due Jan 21, 2027"
+  }
+ },
+ "sentToQuickBooks": {
+  "shopViewShowsAStatus": "No. Neither the vendor invoice nor the Vendor Invoices list shows a QuickBooks status.",
+  "unexportedItems": {
+   "checkedAt": "2026-12-22T11:11:06.783Z",
+   "result": "Reports > Unexported Items at Las Goku: Customers (0), Vendors (0), Journal Entries (0) - no failed send logged"
+  },
+  "vendorNowInQuickBooks": {
+   "checkedAt": "2026-12-22T11:15:36.224Z",
+   "how": "Settings > QuickBooks \"Refresh From QuickBooks\" at Las Goku, then ShopView's list of QuickBooks vendors",
+   "before": "31 QuickBooks vendors, no PR-INV-97 Vendor",
+   "after": "32 QuickBooks vendors, including PR-INV-97 Vendor (QuickBooks id 200000021)",
+   "meaning": "ShopView creates the QuickBooks vendor only while sending a vendor bill, so the send to the QuickBooks company connected to Las Goku ran after the receive. The bill itself is still to be seen in QuickBooks."
+  }
+ },
+ "quickBooksSide": {
+  "status": "NOT SEEN YET",
+  "what": "At 11:12 UTC the QA lead's sandbox session opened https://sandbox.qbo.intuit.com and switched to \"Sandbox Company US f5a8\" (company id 9341457694439760). The session was not saved after that first browser run, so the next run landed on Intuit's \"Let's get you in to QuickBooks\" sign-in page; stopped there, no password typed. The bill was not found yet, so which company holds it is NOT proved (playbook §T guessed \"QA 2 US\" for Las Goku from customer names only).",
+  "lookFor": "At https://sandbox.qbo.intuit.com, in each US sandbox company (start with \"Sandbox Company US f5a8\", then \"QA 2 US\"): Expenses > Vendors > PR-INV-97 Vendor (QuickBooks vendor id 200000021) > the Bill with Bill no. PRINV97-1, bill date 12/22/2026, due 01/21/2027; one line \"PR-INV-97 Brake Pad\" (PRINV97-BRK) for $120.00 on the Inventory Asset account; total $120.00, NOT $126.00; no tax amount and no tax line from ShopView. The company that holds it is the proof (record + amount), never the company name alone.",
+  "needs": "A fresh QuickBooks sandbox session export from the QA lead; the next run keeps one browser for the whole check and saves the session back."
+ },
+ "pictures": [
+  {
+   "file": "PR-INV-097/04-step1-purchase-orders-list.png",
+   "caption": "Step 1: Parts › Purchase Orders as PR-INV-97 Tester at Las Goku; the row IGOKU-1 for PR-INV-97 Vendor, Ordered, $120.00, with its Receive button",
+   "takenAt": "2026-12-22T11:10:13.422Z",
+   "user": "PR-INV-97 Tester",
+   "location": "Las Goku",
+   "browserTimeZone": "America/Detroit",
+   "version": "v26.50.4-9ad9e84"
+  },
+  {
+   "file": "PR-INV-097/05-step2-receive-screen.png",
+   "caption": "Step 2: after clicking Receive on the IGOKU-1 row: the receive screen for PR-INV-97 Vendor with 3 PR-INV-97 Brake Pad at $40.00",
+   "takenAt": "2026-12-22T11:10:21.655Z",
+   "user": "PR-INV-97 Tester",
+   "location": "Las Goku",
+   "browserTimeZone": "America/Detroit",
+   "version": "v26.50.4-9ad9e84"
+  },
+  {
+   "file": "PR-INV-097/06-step3-vendor-invoice-number.png",
+   "caption": "Step 3: Vendor invoice # typed as PRINV97-1",
+   "takenAt": "2026-12-22T11:10:22.294Z",
+   "user": "PR-INV-97 Tester",
+   "location": "Las Goku",
+   "browserTimeZone": "America/Detroit",
+   "version": "v26.50.4-9ad9e84"
+  },
+  {
+   "file": "PR-INV-097/07-step4-qty-received-3.png",
+   "caption": "Step 4: Qty received 3",
+   "takenAt": "2026-12-22T11:10:22.936Z",
+   "user": "PR-INV-97 Tester",
+   "location": "Las Goku",
+   "browserTimeZone": "America/Detroit",
+   "version": "v26.50.4-9ad9e84"
+  },
+  {
+   "file": "PR-INV-097/08-step5-tax-field-selected.png",
+   "caption": "Step 5: the Tax field under Subtotal clicked",
+   "takenAt": "2026-12-22T11:10:23.536Z",
+   "user": "PR-INV-97 Tester",
+   "location": "Las Goku",
+   "browserTimeZone": "America/Detroit",
+   "version": "v26.50.4-9ad9e84"
+  },
+  {
+   "file": "PR-INV-097/09-step6-tax-6-00.png",
+   "caption": "Step 6: Tax 6.00 typed; Subtotal $120.00, Total shown",
+   "takenAt": "2026-12-22T11:10:24.488Z",
+   "user": "PR-INV-97 Tester",
+   "location": "Las Goku",
+   "browserTimeZone": "America/Detroit",
+   "version": "v26.50.4-9ad9e84"
+  },
+  {
+   "file": "PR-INV-097/11-step7-after-receive-parts.png",
+   "caption": "Step 7: after clicking Receive parts (1): the screen ShopView shows once the 3 brake pads are received",
+   "takenAt": "2026-12-22T11:10:33.709Z",
+   "user": "PR-INV-97 Tester",
+   "location": "Las Goku",
+   "browserTimeZone": "America/Detroit",
+   "version": "v26.50.4-9ad9e84"
+  },
+  {
+   "file": "PR-INV-097/12-vendor-invoices-list.png",
+   "caption": "Parts › Vendor Invoices as PR-INV-97 Tester: the row for vendor invoice PRINV97-1, PR-INV-97 Vendor",
+   "takenAt": "2026-12-22T11:10:43.198Z",
+   "user": "PR-INV-97 Tester",
+   "location": "Las Goku",
+   "browserTimeZone": "America/Detroit",
+   "version": "v26.50.4-9ad9e84"
+  },
+  {
+   "file": "PR-INV-097/13-vendor-invoice-PRINV97-1.png",
+   "caption": "The vendor invoice PRINV97-1 opened as PR-INV-97 Tester",
+   "takenAt": "2026-12-22T11:10:51.406Z",
+   "user": "PR-INV-97 Tester",
+   "location": "Las Goku",
+   "browserTimeZone": "America/Detroit",
+   "version": "v26.50.4-9ad9e84"
+  }
+ ]
+}

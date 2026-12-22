@@ -1512,37 +1512,175 @@
    "tmsCaseId": 10007779,
    "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007779",
    "title": "A US QuickBooks company gets its bill with no tax from ShopView",
-   "status": "STOPPED AT STEP 1 - US company shown by QuickBooks data, but no pictures and nothing mapped (a second staging sign-in was refused)",
+   "status": "READY ON THE SHOPVIEW SIDE - received and sent 22 Dec 2026 11:10 UTC; the QuickBooks picture of the bill is still to be taken",
    "location": "Staging Heavy Duty - 9919",
    "locationTimeZone": "America/Edmonton (Mountain Time)",
    "appTimeZoneSetting": "location time zone America/Edmonton",
    "browserTimeZone": "America/Edmonton",
    "userAndRole": null,
-   "records": null,
-   "settingsChanged": [],
-   "lookOnly": {
-    "task": "Coordinator, 22 Dec 2026, from the QA lead's approval \"OK you can do that\": map the QuickBooks accounts at Las Goku so PR-INV-097 has a US QuickBooks company; first prove the company is US with pictures, else stop.",
-    "evidenceFile": "PR-INV-097/las-goku-quickbooks-us-evidence.json",
-    "readAt": "2026-12-22 10:23:51 UTC",
-    "readAs": "Admin Shopview at Las Goku (read only)",
-    "step1": "Las Goku (ShopView location: country US, Las Vegas, time zone America/Detroit) is connected to QuickBooks. The QuickBooks company it is connected to has the US-only tax codes TAX and NON, the US sales-tax agencies California, CA-Contra Costa-Contra Costa-San Pablo and Tucson, US sales-tax payable accounts (California Department of Tax and Fee Administration, Arizona Dept. of Revenue, Board of Equalization), a \"(Bank) Checking\" account and one QuickBooks location named \"US Location\": Intuit's US sample company. Playbook §T (9 Dec) records it as \"probably QA 2 US\" (sandbox.qbo.intuit.com). ShopView shows no company name, country or currency for a connected company. Shown from data only; no picture (see couldNotSetUp).",
-    "step2": "NOT DONE. All 33 rows of the Accounts section are unmapped (Account Receivable, Inventory Asset, Received Payments, Cost of Parts and Cost of Goods (tax) are required; Refunds Paid From, Customer Deposits Liability and 26 work order category rows are optional, 10 of the categories archived). Nothing was mapped.",
-    "step3": "NOT DONE. No vendor \"PR-INV-97 Vendor\", part \"PR-INV-97 Brake Pad\", PO or user \"PR-INV-97 Tester\" was made. Nothing was received.",
-    "step4": "No QuickBooks sign-in is in this container: the QA lead's Intuit session export (/tmp/intuit/, playbook §T) is not here, and no password is ever typed. A tester opens sandbox.qbo.intuit.com with the QA lead's Intuit login (or one he grants) and picks the company. Not checked which company name the login shows for Las Goku."
+   "records": {
+    "location": "Las Goku (US, America/Detroit) - the only US staging location connected to QuickBooks",
+    "vendor": "PR-INV-97 Vendor (tax Exempt)",
+    "part": "PRINV97-BRK \"PR-INV-97 Brake Pad\", cost $40.00",
+    "po": "IGOKU-1 for PR-INV-97 Vendor: 3 x $40.00 = $120.00, was Ordered, now fully received",
+    "receipt": "vendor invoice PRINV97-1, Qty 3, Tax $6.00, Total $126.00, received 11:10:25 UTC by PR-INV-97 Tester",
+    "user": "PR-INV-97 Tester, role PR-INV-97 Role",
+    "detailFile": "PR-INV-097/pr-inv-097-staging-snapshot-2026-12-22.json"
    },
-   "couldNotSetUp": "The one staging sign-in this session made (10:23 UTC, read only, Admin, new PHPSESSID only) gave the evidence above; the next sign-in, needed to map, seed and take pictures, was refused because the task says never log in fresh while the Ship To worker uses staging. To finish: run the mapping and seeding once the Ship To worker is off staging (or with the QA lead's go-ahead for one more sign-in). Proposed mapping (the obvious matches in this company): Account Receivable → (Accounts Receivable) Accounts Receivable (A/R); Inventory Asset → (Other Current Asset) Inventory Asset; Received Payments → (Other Current Asset) Undeposited Funds; Refunds Paid From → (Bank) Checking; Cost of Parts → (Cost of Goods Sold) Cost of Goods Sold; Cost of Goods (tax) → (Cost of Goods Sold) Cost of Goods Sold; Customer Deposits Liability → (Other Current Liability) SV11885 Customer Deposits; work order category rows → an expense account (for example (Expense) Job Expenses). The vendor would still have to exist in that QuickBooks company: 31 QuickBooks vendors are listed there, none named PR-INV-97 Vendor.",
+   "readBack": {
+    "mapping": "all 33 Accounts rows read back mapped; Taxes row Exempt read back mapped to Exempt; toggles unchanged",
+    "vendorInvoice": "PRINV97-1, PR-INV-97 Vendor, Received by PR-INV-97 Tester, items cost $120.00, Tax $6.00, Total $126.00, due Jan 21, 2027",
+    "unexportedItems": "Reports > Unexported Items at Las Goku: Customers (0), Vendors (0), Journal Entries (0) - no failed send logged",
+    "vendorInQuickBooks": "32 QuickBooks vendors, including PR-INV-97 Vendor (QuickBooks id 200000021)"
+   },
+   "settingsChanged": [
+    {
+     "setting": "Las Goku: Settings > QuickBooks > every Accounts row (33) and the Taxes row \"Exempt\"",
+     "before": "all unmapped",
+     "after": "mapped (see the detail file for each row)",
+     "at": "2026-12-22T11:02:19.595Z",
+     "leftOnPurpose": "YES - kept for PR-INV-097 after the deployment (QA lead approved 22 Dec: \"OK you can do that\")"
+    }
+   ],
+   "lookOnly": {
+    "quickBooksSide": {
+     "status": "NOT SEEN YET",
+     "what": "At 11:12 UTC the QA lead's sandbox session opened https://sandbox.qbo.intuit.com and switched to \"Sandbox Company US f5a8\" (company id 9341457694439760). The session was not saved after that first browser run, so the next run landed on Intuit's \"Let's get you in to QuickBooks\" sign-in page; stopped there, no password typed. The bill was not found yet, so which company holds it is NOT proved (playbook §T guessed \"QA 2 US\" for Las Goku from customer names only).",
+     "lookFor": "At https://sandbox.qbo.intuit.com, in each US sandbox company (start with \"Sandbox Company US f5a8\", then \"QA 2 US\"): Expenses > Vendors > PR-INV-97 Vendor (QuickBooks vendor id 200000021) > the Bill with Bill no. PRINV97-1, bill date 12/22/2026, due 01/21/2027; one line \"PR-INV-97 Brake Pad\" (PRINV97-BRK) for $120.00 on the Inventory Asset account; total $120.00, NOT $126.00; no tax amount and no tax line from ShopView. The company that holds it is the proof (record + amount), never the company name alone.",
+     "needs": "A fresh QuickBooks sandbox session export from the QA lead; the next run keeps one browser for the whole check and saves the session back."
+    },
+    "feature": {
+     "answer": "no",
+     "checkedAt": "2026-12-22T11:09:46.397Z",
+     "how": "Parts menu has no Tasks; /parts/tasks is a not-found page; the Purchase Orders list has no Draft status and no Receive Selected button",
+     "note": "Staging moved from v26.50.3-b388dda (09:47 UTC) to v26.50.4-9ad9e84 during this work; the checks above were re-run on the new version."
+    }
+   },
+   "couldNotSetUp": "The QuickBooks picture of bill PRINV97-1 is not taken yet: the QA lead's QuickBooks sandbox session worked for one browser run (it opened \"Sandbox Company US f5a8\"), but it was not saved back after that run, so the next run met Intuit's sign-in page and stopped (no password typed). Needs a fresh sandbox session export. What to look for is in lookOnly.quickBooksSide.lookFor. ShopView itself shows no QuickBooks status for a vendor invoice; the evidence that the bill went out is that Unexported Items stayed empty and PR-INV-97 Vendor appeared in QuickBooks (id 200000021) after the receive.",
    "sentencesForCase": [
-    "(once the mapping is done) Work at Las Goku on the staging site, whose books are in the US QuickBooks sandbox company connected there (Administration › Integrations › QuickBooks shows it connected); its accounts were mapped for this test on [date] and are left mapped on purpose."
+    "Work at a US location connected to QuickBooks (Settings > QuickBooks shows it connected, and every row in its Accounts section is mapped). On staging the snapshot used Las Goku, whose mapping was left on purpose for this test on 22 Dec 2026.",
+    "Sign in as the user \"PR-INV-97 Tester\" whose role has 'Vendor and order management > View', 'Vendor and order management > Create & Edit' and 'See Financial Data'.",
+    "Use the staging site for both sides, at the same US location, signed in as \"PR-INV-97 Tester\", with the location's time zone and the same browser time zone, as when the \"before\" pictures were taken (22 Dec 2026).",
+    "The \"before\" side was taken on staging on 22 Dec 2026 before the deployment: purchase order IGOKU-1 for \"PR-INV-97 Vendor\" (3 \"PR-INV-97 Brake Pad\" at $40.00) was received as vendor invoice PRINV97-1 with Tax 6.00 at 11:10 UTC; its QuickBooks bill is in the QuickBooks company that location is connected to.",
+    "For the \"after\" side, create a new vendor invoice the same way after the deployment (a new PO for \"PR-INV-97 Vendor\" with 3 \"PR-INV-97 Brake Pad\" at $40.00, a new Vendor Invoice # such as PRINV97-2), and open its bill in the QuickBooks company your US location is connected to."
    ],
    "pictures": [
     {
      "file": "PR-INV-097/01-quickbooks-staging-heavy-duty-9919.png",
-     "caption": "Settings → QuickBooks at Staging Heavy Duty - 9919 (Canadian sandbox), accounts mapped, as Admin. Kept from the first look for comparison; Las Goku is not pictured (see couldNotSetUp).",
+     "caption": "Earlier look (Canadian location, for comparison only): Settings > QuickBooks at Staging Heavy Duty - 9919, as Admin",
      "takenAt": "2026-12-22T10:10:10.414Z",
      "version": "v26.50.3-b388dda",
      "user": "Admin Shopview",
      "browserTimeZone": "America/Edmonton",
      "route": "/administration/QuickBooks"
+    },
+    {
+     "file": "PR-INV-097/02-las-goku-quickbooks-accounts-before.png",
+     "caption": "Las Goku, Settings > QuickBooks BEFORE mapping: Accounts rows show \"Select Account\" (unmapped), as Admin",
+     "takenAt": "2026-12-22T11:02:17.784Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Detroit",
+     "route": "/administration/QuickBooks"
+    },
+    {
+     "file": "PR-INV-097/03-las-goku-quickbooks-accounts-after.png",
+     "caption": "Las Goku, Settings > QuickBooks AFTER mapping (left on purpose): every Accounts row mapped, Taxes row Exempt mapped, as Admin",
+     "takenAt": "2026-12-22T11:16:51.899Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Detroit",
+     "route": "/administration/QuickBooks"
+    },
+    {
+     "file": "PR-INV-097/04-step1-purchase-orders-list.png",
+     "caption": "Step 1: Parts › Purchase Orders as PR-INV-97 Tester at Las Goku; the row IGOKU-1 for PR-INV-97 Vendor, Ordered, $120.00, with its Receive button",
+     "takenAt": "2026-12-22T11:10:13.422Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "PR-INV-97 Tester (Account Access Mode)",
+     "browserTimeZone": "America/Detroit",
+     "route": ""
+    },
+    {
+     "file": "PR-INV-097/05-step2-receive-screen.png",
+     "caption": "Step 2: after clicking Receive on the IGOKU-1 row: the receive screen for PR-INV-97 Vendor with 3 PR-INV-97 Brake Pad at $40.00",
+     "takenAt": "2026-12-22T11:10:21.655Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "PR-INV-97 Tester (Account Access Mode)",
+     "browserTimeZone": "America/Detroit",
+     "route": ""
+    },
+    {
+     "file": "PR-INV-097/06-step3-vendor-invoice-number.png",
+     "caption": "Step 3: Vendor invoice # typed as PRINV97-1",
+     "takenAt": "2026-12-22T11:10:22.294Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "PR-INV-97 Tester (Account Access Mode)",
+     "browserTimeZone": "America/Detroit",
+     "route": ""
+    },
+    {
+     "file": "PR-INV-097/07-step4-qty-received-3.png",
+     "caption": "Step 4: Qty received 3",
+     "takenAt": "2026-12-22T11:10:22.936Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "PR-INV-97 Tester (Account Access Mode)",
+     "browserTimeZone": "America/Detroit",
+     "route": ""
+    },
+    {
+     "file": "PR-INV-097/08-step5-tax-field-selected.png",
+     "caption": "Step 5: the Tax field under Subtotal clicked",
+     "takenAt": "2026-12-22T11:10:23.536Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "PR-INV-97 Tester (Account Access Mode)",
+     "browserTimeZone": "America/Detroit",
+     "route": ""
+    },
+    {
+     "file": "PR-INV-097/09-step6-tax-6-00.png",
+     "caption": "Step 6: Tax 6.00 typed; Subtotal $120.00, Total shown",
+     "takenAt": "2026-12-22T11:10:24.488Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "PR-INV-97 Tester (Account Access Mode)",
+     "browserTimeZone": "America/Detroit",
+     "route": ""
+    },
+    {
+     "file": "PR-INV-097/11-step7-after-receive-parts.png",
+     "caption": "Step 7: after clicking Receive parts (1): the screen ShopView shows once the 3 brake pads are received",
+     "takenAt": "2026-12-22T11:10:33.709Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "PR-INV-97 Tester (Account Access Mode)",
+     "browserTimeZone": "America/Detroit",
+     "route": ""
+    },
+    {
+     "file": "PR-INV-097/12-vendor-invoices-list.png",
+     "caption": "Parts › Vendor Invoices as PR-INV-97 Tester: the row for vendor invoice PRINV97-1, PR-INV-97 Vendor",
+     "takenAt": "2026-12-22T11:10:43.198Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "PR-INV-97 Tester (Account Access Mode)",
+     "browserTimeZone": "America/Detroit",
+     "route": ""
+    },
+    {
+     "file": "PR-INV-097/13-vendor-invoice-PRINV97-1.png",
+     "caption": "The vendor invoice PRINV97-1 opened as PR-INV-97 Tester",
+     "takenAt": "2026-12-22T11:10:51.406Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "PR-INV-97 Tester (Account Access Mode)",
+     "browserTimeZone": "America/Detroit",
+     "route": ""
+    },
+    {
+     "file": "PR-INV-097/14-unexported-items-report-admin.png",
+     "caption": "Reports > Unexported Items at Las Goku after the receive: Customers (0), Vendors (0), Journal Entries (0), as Admin",
+     "takenAt": "2026-12-22T11:11:06.783Z",
+     "version": "v26.50.4-9ad9e84",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Detroit",
+     "route": "/reports/unexported-items"
     }
    ]
   },
