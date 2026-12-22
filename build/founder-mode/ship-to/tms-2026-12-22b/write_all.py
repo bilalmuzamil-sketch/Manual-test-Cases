@@ -18,7 +18,7 @@ CURRENCY = ('Test cases are current as of 12/22/2026. Before you start testing, 
 FIELDS = ('title', 'template', 'preconditions', 'steps', 'steps_separated', 'expected', 'priority', 'is_deferred', 'type', 'automation_status',
           'automation_type', 'test_layer', 'refs')
 TEXT = ('title', 'preconditions', 'steps', 'expected')
-TAG = '2026-12-22'; LOG = H + f'/ops-{TAG}.jsonl'; STATE = H + f'/write-state-{TAG}.json'
+TAG = '2026-12-23'; LOG = H + f'/ops-{TAG}.jsonl'; STATE = H + f'/write-state-{TAG}.json'
 OUTF = H + (f'/apply-output-{TAG}.txt' if APPLY else f'/dryrun-{TAG}.txt')
 NOW = datetime.datetime.now(datetime.timezone.utc); FIVE_DAYS = NOW - datetime.timedelta(days=5)
 e = lambda s: html.escape(s or '', quote=False)
@@ -34,7 +34,7 @@ def gates():
     for nm, d in (('readiness', SC),):
         r = subprocess.run([sys.executable, T + '/tester_readiness_check.py', d, '--sample', '0'], capture_output=True, text=True, cwd=SUITE)
         res[nm] = 'exit %d' % r.returncode; ok &= r.returncode == 0
-    r = subprocess.run([sys.executable, T + '/timing_coverage_check.py', SUITE, '--prd', SUITE + '/sources/CONFLUENCE-1044676610-v35-read-2026-12-22.md',
+    r = subprocess.run([sys.executable, T + '/timing_coverage_check.py', SUITE, '--prd', SUITE + '/sources/CONFLUENCE-1044676610-v36-read-2026-12-22.md',
                         '--tech-plan', SUITE + '/sources/TECH-PLAN-Ship-To-2026-12-22.md', '--cases', SC + '/tms-live-2026-12-22.json',
                         '--cases', SC + '/drafts-as-cases.json'], capture_output=True, text=True)
     res['timing'] = ('PASS' if 'PASS' in r.stdout[-400:] and r.returncode == 0 else 'FAIL') + ' (exit %d)' % r.returncode; ok &= res['timing'].startswith('PASS')

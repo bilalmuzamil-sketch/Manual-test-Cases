@@ -1,0 +1,38 @@
+Ship To (FM) - TMS write of the 22 Dec 2026 source check (APPLY) - 2026-12-22T16:01:48+00:00
+tester-readiness check (Rule 138): cases 30 | hard problems 0 | 'does not / never' results to read for a control 15
+GATES: {"readiness": "exit 0", "timing": "PASS (exit 0)"} -> PASS
+
+COUNTS: update 1 (of 1 drafted) | create 1 (of 1) | identical 0 | refused 0 | move to "To be Run On Staging" 0 | uploads 0
+
+REFUSED (listed, not written):
+  none
+
+UPDATES (case, fields that change):
+  C10007813  steps, expected
+
+SKIP IDENTICAL: none
+
+CREATES (folder, draft, title, held?):
+  10000175 V35-12    "Create Invoice on the lines bar uses the Ship To just picked"
+
+FOLDER "To be Run On Staging" under 10000170: exists (id 10000258)
+MOVES into it (only cases written in this run):
+  none
+  staging cases refused this run (stay where they are until their pictures exist): none
+
+BEFORE PICTURES to upload:
+  none
+
+RUN 70 (currently 440 items): add new cases after create ['V35-12']; update-version (no result, Untested) ['C10007813']
+  other runs holding written cases keep their pinned versions, untouched: none
+
+RETIRE (out of run 70, then soft delete, restorable): none this run
+LEFT OUT (skip.json): ['10005540', '10005542', '10005544', '10006550', '10006551', '10006552', '10006553', '10006557', '10007804', '10007807', '10007815', '10007817', 'V35-1', 'V35-10', 'V35-11', 'V35-13', 'V35-14', 'V35-15', 'V35-2', 'V35-3', 'V35-6', 'V35-7', 'V35-8', 'V35-9', 'V35-ST1', 'V35-ST2', 'V35-ST3', 'V35-ST4', 'V35-ST5', 'V35-ST6']
+
+CURRENCY NOTE on 10000170: set to "Test cases are current as of 12/22/2026. Before you start testing, check whether the PRD, design or any other source has changed since then; if it has, update the test cases first."
+
+Rule 142 plan-time snapshot: 440 cases, 24 runs, 9267 items, items with a result: 0
+
+APPLIED: {"created": {"V35-12": 10007818}, "updated": {"10007813": 10007813}, "moved": [], "folder": null, "run_added": [10007818], "reversioned": [10007813], "currency": 200}
+problems: none
+Rule 142: {"changed_outside": {}, "other_runs_changed": [], "results_lost": [], "tree_lost": [], "snapshot_compare_exit": 1, "snapshot_compare_tail": "compared 9267 run items: 2 problem(s); results added meanwhile: 0; run items now pointing at a newer case version: 1\n   run 70 'Ship To - Execution' totals {'passed': 0, 'blocked': 0, 'untested': 440, 'retest': 0, 'failed': 0, 'skipped': 0, 'total': 440, 'pass_rate': 0} -> {'passed': 0, 'blocked': 0, 'untested': 441, 'retest': 0, 'failed': 0, 'skipped': 0, 'total': 441, 'pass_rate': 0}\n   case 10007813 changed: {'version_no': 1, 'updated_by': 4, 'updated_at': '2026-12-22T12:49:56+00:00', 'section_id': 10000181, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T16:27:25+00:00', 'section_id': 10000181, 'deleted_at': None} (expected only if WE edited it; check the op log)\n"}

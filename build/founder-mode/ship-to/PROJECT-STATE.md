@@ -196,3 +196,8 @@ not shared yet).
   1-33 untouched and still answered. `build/PO-QUESTIONS-OPEN.md` row added.
 - Sheet rows TP-76..TP-96 kept locally only (`TECH-PLAN-SHEET-ROWS-LOCAL.json`, drafts replaced by their C-ids); no Google Sheet write.
 - "ST-S-10005595 Shop" kept on staging (coordinator OK; reason in `staging-before-2026-12-22/MANIFEST.*`).
+
+## 22 Dec 2026, evening - approved write done, PRD v36
+- **Written to TMS (QA lead's yes, 22 Dec):** C10007813 (step 1 and results) and new **C10007818** "Create Invoice on the lines bar uses the Ship To just picked" (draft key V35-12). Run 70 now holds 441 cases, all untested. Rule 142 comparison: only these two changes, no result touched. Evidence: `tms-2026-12-22b/result-2026-12-22.json`.
+- **PRD v36 (22 Dec 15:43 UTC)** read and diffed (`sources/PRD-DIFF-v35-to-v36-2026-12-22.txt`): S10-R9 (documents the user can't edit first; first 10, then "Show all") and S10-N5 (Update All refused above 500). No earlier case contradicts them; five drafts V36-1..V36-5, question 42 drafted. **The suite is NOT current with v36 until the change list is approved and written.**
+- QuickBooks US and Canada side by side: `quickbooks-matrix/QUICKBOOKS-US-CANADA-MATRIX.md`.
