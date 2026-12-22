@@ -153,6 +153,24 @@
     "after": false,
     "status": 200,
     "why": "PR-INV-093 follow-up (Admin): restore after the pictures"
+   },
+   {
+    "t": "2026-12-22T07:31:30.844Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "PR-INV-093 Create Invoice as PR-INV-93 Tester: Require Receiving Parts Before Completion on only for the pictures"
+   },
+   {
+    "t": "2026-12-22T07:32:33.485Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "PR-INV-093 Create Invoice as tester: restore after the pictures"
    }
   ],
   "supersedes": "staging-before-2026-12-21 pictures for these five cases (yesterday's files are kept unchanged)",
@@ -345,6 +363,48 @@
    ],
    "crossTogglesBefore": {
     "seeFinancialData": false,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "crossTogglesAfter": {
+    "seeFinancialData": true,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "viewMode": "full",
+   "readBack": "read back from the role after saving"
+  },
+  {
+   "role": "PR-INV-93 Role",
+   "why": "PR-INV-093: the work order \"Create Invoice\" pictures must be taken as PR-INV-93 Tester (Rule 141, same user on both sides); Create Invoice needs Invoicing & payments - View and Create & Edit. Added at the coordinator's request.",
+   "changedAt": "2026-12-22T07:31:08.627Z",
+   "saveStatus": 200,
+   "permissionsBefore": [
+    "seeFinancialData",
+    "seeLaborFinancials",
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "permissionsAfter": [
+    "invoicingPaymentsCreateAndEdit",
+    "invoicingPaymentsView",
+    "seeFinancialData",
+    "seeLaborFinancials",
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "crossTogglesBefore": {
+    "seeFinancialData": true,
     "seeApArData": false,
     "viewHistoryLogs": false
    },
@@ -782,6 +842,8 @@
     "name": "PR-INV-93 Tester",
     "role": "PR-INV-93 Role",
     "permissions": [
+     "invoicingPaymentsCreateAndEdit",
+     "invoicingPaymentsView",
      "seeFinancialData",
      "seeLaborFinancials",
      "vendorOrderManagementView",
@@ -944,7 +1006,7 @@
     },
     {
      "file": "PR-INV-093/10-admin-create-invoice-tooltip.png",
-     "what": "Same work order as Admin Shopview (DEV quick-login Admin, setting on, 07:26 UTC): the header shows a greyed-out \"Create Invoice\" button; its tooltip reads \"Contact must be selected for this work order before invoicing\"",
+     "what": "Taken as Admin, superseded by 14+ for the tester. Same work order as Admin Shopview (DEV quick-login Admin, setting on, 07:26 UTC): the header shows a greyed-out \"Create Invoice\" button; its tooltip reads \"Contact must be selected for this work order before invoicing\"",
      "takenAt": "2026-12-22T07:26:40.169Z",
      "version": "v26.50.3-b388dda",
      "user": "Admin Shopview",
@@ -954,7 +1016,7 @@
     },
     {
      "file": "PR-INV-093/11-admin-create-invoice-with-contact.png",
-     "what": "As Admin Shopview after the contact \"ZZAUTOTEST PR-INV-93 Customer\" was set on S2-48443 (reloaded): \"Create Invoice\" is now available (blue, no tooltip)",
+     "what": "Taken as Admin, superseded by 14+ for the tester. As Admin Shopview after the contact \"ZZAUTOTEST PR-INV-93 Customer\" was set on S2-48443 (reloaded): \"Create Invoice\" is now available (blue, no tooltip)",
      "takenAt": "2026-12-22T07:26:50.871Z",
      "version": "v26.50.3-b388dda",
      "user": "Admin Shopview",
@@ -964,7 +1026,7 @@
     },
     {
      "file": "PR-INV-093/12-admin-after-create-invoice.png",
-     "what": "As Admin Shopview after clicking \"Create Invoice\": a \"Receive parts\" window (S2-48443 \u00b7 ZZAUTOTEST PR-INV-93 Customer) with \"1 part waiting to receive\" and the words: Need to \"Receive Parts\" first in order to complete the work order; buttons Cancel and Receive Parts (with a drop-down arrow). Nothing was received; the window was closed",
+     "what": "Taken as Admin, superseded by 14+ for the tester. As Admin Shopview after clicking \"Create Invoice\": a \"Receive parts\" window (S2-48443 \u00b7 ZZAUTOTEST PR-INV-93 Customer) with \"1 part waiting to receive\" and the words: Need to \"Receive Parts\" first in order to complete the work order; buttons Cancel and Receive Parts (with a drop-down arrow). Nothing was received; the window was closed",
      "takenAt": "2026-12-22T07:27:00.778Z",
      "version": "v26.50.3-b388dda",
      "user": "Admin Shopview",
@@ -974,16 +1036,46 @@
     },
     {
      "file": "PR-INV-093/13-admin-after-reload.png",
-     "what": "S2-48443 reloaded as Admin Shopview after closing that window: still \"Review\", not completed and not invoiced; PR-INV-93 Pump still Awaiting",
+     "what": "Taken as Admin, superseded by 14+ for the tester. S2-48443 reloaded as Admin Shopview after closing that window: still \"Review\", not completed and not invoiced; PR-INV-93 Pump still Awaiting",
      "takenAt": "2026-12-22T07:27:09.880Z",
      "version": "v26.50.3-b388dda",
      "user": "Admin Shopview",
      "browserTimeZone": "America/Edmonton",
      "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line Create Invoice expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Servic",
      "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/14-tester-create-invoice.png",
+     "what": "As PR-INV-93 Tester (role now with Invoicing & payments View and Create & Edit), setting on, 07:31 UTC: work order S2-48443 (status Review, contact ZZAUTOTEST PR-INV-93 Customer), Lines tab; \"Create Invoice\" is in the header at the top right, next to New Line, available (blue, no tooltip); a Finance tab is now shown too",
+     "takenAt": "2026-12-22T07:32:12.186Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line Create Invoice expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/15-tester-after-create-invoice.png",
+     "what": "As PR-INV-93 Tester after clicking \"Create Invoice\": the \"Receive parts\" window (S2-48443 \u00b7 ZZAUTOTEST PR-INV-93 Customer): \"1 part waiting to receive\" and, word for word: Need to \"Receive Parts\" first in order to complete the work order; buttons Cancel, Receive Parts and a pale \"Create Invoice\" (not clicked). Closed with Cancel; nothing received",
+     "takenAt": "2026-12-22T07:32:21.169Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line Create Invoice expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/16-tester-after-reload.png",
+     "what": "S2-48443 reloaded as PR-INV-93 Tester after Cancel: still \"Review\", not completed, no invoice; PR-INV-93 Pump still Awaiting with a Receive button",
+     "takenAt": "2026-12-22T07:32:32.469Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line Create Invoice expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Servic",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
     }
    ],
-   "notes": "Require Receiving Parts Before Completion was off; turned on only while these pictures were taken and restored to off straight after, read back each time (times in settingsChanged; 21 Dec runs that failed are included). Before copy: S2-48443 (fresh today). S2-48351 (21 Dec) is left untouched for the after run (read back: Approved, line approved, pump waiting to receive). First run (01-04): Complete opened a \"Receive parts\" window, Cancel clicked. Follow-up run (05-09) as PR-INV-93 Tester, nothing received: the only way on is the \"Missing Details (1)\" step chip (no Next/Skip); VIN 1ZZTEST930000001A entered; \"Complete Line\" -> \"1 line completed.\"; after reload the LINE is Complete but the WORK ORDER is \"Review\", not Complete; no message said it could not be completed. The tester has no work-order-level finish control (no Mark Reviewed / Complete / Create Invoice; the \u22ee menu has Audit Log, Add Work Order Fee / Discount, Convert to No Charge, Print Work Order). As Admin Shopview (10-13): \"Create Invoice\" was greyed out (\"Contact must be selected for this work order before invoicing\"); after the contact was set on S2-48443 it became available, and clicking it opened \"Receive parts\": Need to \"Receive Parts\" first in order to complete the work order (Cancel / Receive Parts). Nothing was received; S2-48443 stays \"Review\", uninvoiced. So with the setting on, the line completes but the work order does not: it stops at Review and the block message appears when completing/invoicing the work order. Point for the case author: the case's step 3 expects a \"can't be completed\" message after clicking Complete on the line; as the tester the line completes and the work order goes to Review without any message; the message (\"Need to \\\"Receive Parts\\\" first in order to complete the work order\") is shown only at the work-order finish step, which this tester cannot reach. Unit VIN: the VIN entered in the Missing Details step is stored on the unit \"ZZAUTOTEST PR-INV-93 Customer\", which S2-48351 shares; ShopView refuses to remove a VIN (\"Cannot remove VIN form vehicle, update to valid one\"), so the after run on S2-48351 will not get the Missing Details step.",
+   "notes": "Require Receiving Parts Before Completion was off; turned on only while these pictures were taken and restored to off straight after, read back each time (times in settingsChanged, including runs that failed and changed nothing). Before copy: S2-48443 (fresh today). S2-48351 (21 Dec) is left untouched for the after run (read back: Approved, line approved, pump waiting to receive). First run (01-04): Complete opened a \"Receive parts\" window, Cancel clicked. Follow-up run (05-09) as PR-INV-93 Tester, nothing received: the only way on is the \"Missing Details (1)\" step chip (no Next/Skip); VIN 1ZZTEST930000001A entered; \"Complete Line\" -> \"1 line completed.\"; after reload the LINE is Complete but the WORK ORDER is \"Review\", not Complete; no message said it could not be completed. The tester has no work-order-level finish control (no Mark Reviewed / Complete / Create Invoice; the \u22ee menu has Audit Log, Add Work Order Fee / Discount, Convert to No Charge, Print Work Order). As Admin Shopview (10-13, taken as Admin, superseded by 14-16 for the tester): \"Create Invoice\" was greyed out (\"Contact must be selected for this work order before invoicing\"); after the contact was set on S2-48443 it became available, and clicking it opened \"Receive parts\": Need to \"Receive Parts\" first in order to complete the work order (Cancel / Receive Parts). Nothing was received; S2-48443 stays \"Review\", uninvoiced. Then, at the coordinator's request (Rule 141, same user both sides), PR-INV-93 Role got Invoicing & payments View and Create & Edit, and as PR-INV-93 Tester (14-16, 07:31-07:32 UTC, setting on): \"Create Invoice\" is in the Lines tab header next to New Line; clicking it opens the same \"Receive parts\" window: Need to \"Receive Parts\" first in order to complete the work order (Cancel / Receive Parts / pale Create Invoice); closed with Cancel; still Review, no invoice. The after-run copy S2-48351 had its contact set to ZZAUTOTEST PR-INV-93 Customer (only that field; status stays Approved) so the after run can reach Create Invoice. So with the setting on, the line completes but the work order does not: it stops at Review and the block message appears when completing/invoicing the work order. Point for the case author: the case's step 3 expects a \"can't be completed\" message after clicking Complete on the line; as the tester the line completes and the work order goes to Review without any message; the message (\"Need to \\\"Receive Parts\\\" first in order to complete the work order\") is shown only at the work-order finish step, which this tester could not reach before the invoicing permissions were added. Unit VIN: the VIN entered in the Missing Details step is stored on the unit \"ZZAUTOTEST PR-INV-93 Customer\", which S2-48351 shares; ShopView refuses to remove a VIN (\"Cannot remove VIN form vehicle, update to valid one\"), so the after run on S2-48351 will not get the Missing Details step.",
    "settingsChanged": [
     {
      "t": "2026-12-22T07:04:19.412Z",
@@ -1112,6 +1204,22 @@
      "setTo": "off",
      "readBack": "off",
      "why": "PR-INV-093 follow-up (Admin): restore after the pictures"
+    },
+    {
+     "t": "2026-12-22T07:31:30.844Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "off",
+     "setTo": "on",
+     "readBack": "on",
+     "why": "PR-INV-093 Create Invoice as PR-INV-93 Tester: Require Receiving Parts Before Completion on only for the pictures"
+    },
+    {
+     "t": "2026-12-22T07:32:33.485Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "on",
+     "setTo": "off",
+     "readBack": "off",
+     "why": "PR-INV-093 Create Invoice as tester: restore after the pictures"
     }
    ],
    "futureDate": null
