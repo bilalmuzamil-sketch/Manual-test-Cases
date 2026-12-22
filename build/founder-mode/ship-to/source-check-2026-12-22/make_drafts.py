@@ -148,107 +148,134 @@ rw(10005666, 'Add Address in Edit Asset is dropped when the asset is not saved',
 STG_FOLDER = 'Ship To / To be Run On Staging (new folder, Rule 151)'
 R149 = ('Rule 149 (14 Dec 2026): before-and-after pictures are taken on staging, both sides, never on production after the release. '
         'Rule 151: a record the app can no longer create once the feature ships (made before the release) is set up on staging and the case moves to "To be Run On Staging".')
-def stg(cid, title, pre, steps, res, why, drives, before_pics=True):
-    rw(cid, title, pre, steps, res, auto=AUTO_STG, keep_pics=True, why=why + ' ' + R149, drives=drives, section=STG_FOLDER,
-       extra_pics='' if not before_pics else '<p><strong>"Before" pictures (staging, taken before Ship To reached it)</strong></p><p>[attached by the staging job; file names below]</p>')
+# ---- staging records made on 22 Dec 2026 (build/founder-mode/ship-to/staging-before-2026-12-22/MANIFEST.json) ----------
+STG_LOC = "Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time)."
+STG_MARK = 'pictures: staging-before-2026-12-22'
+LINE100 = 'one line from the canned job "Wheels off Driving Force" (it prints as "Service - Wheels off single axle medium duty", Line total $100.00)'
+PENDING = {}
+def who(cid, rights):
+    return (f'Sign in on staging as "ST-S-{cid} Tester", whose role "ST-S-{cid} Role" has exactly ' + rights + '.')
+def stg(cid, title, pre, steps, res, why, drives, pics=(), pending=()):
+    names = [f'st-{cid}-{p}' for p in pics]
+    block = (f'<p><strong>Staging records</strong></p><p>{STG_MARK} (records only; no picture is needed)</p>')
+    if pics:
+        block = ('<p><strong>"Before" pictures (staging, taken before Ship To reached it)</strong></p>'
+                 f'<p>{STG_MARK}</p>' + ''.join(f'<p>{n}</p>' for n in names))
+    if pending:
+        PENDING[str(cid)] = list(pending)
+    rw(cid, title, pre, steps, res, auto=AUTO_STG, keep_pics=True, why=why + ' ' + R149, drives=drives, section=STG_FOLDER, extra_pics=block)
+    D[str(cid)]['staging_marker'] = STG_MARK
+    D[str(cid)]['before_pictures'] = [dict(name=n, file=f'{cid}/{p}') for n, p in zip(names, pics)]
+    D[str(cid)]['pictures_pending'] = list(pending)
 
-SIGN_INV = ("Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', "
-            "'Invoicing & payments → Create & Edit' and 'See Financial Data'.")
-DOC = ("the organization's document design setting (the setting that switches invoices and estimates between the modern and legacy layouts)")
+RIGHTS_INV = "'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'"
+DOC = ("the organization's document design setting (Settings → Invoice tab; it switches invoices and estimates between the modern and legacy layouts)")
 stg(10005785, 'Without a Ship To an invoice prints as it did before Ship To, on staging',
-    [SIGN_INV, STG_AFTER, SAME,
-     'Have the customer "ST-REL-1 Shop" that was set up on staging before Ship To reached it, with a full Canadian address on file.',
-     'Have a work order for "ST-REL-1 Shop" created for this test with a single line at $100.00, left on Ship To "This customer", then invoiced.',
-     'The attached pictures st-rel-1-before-modern.png and st-rel-1-before-legacy.png show the invoice PDF of a work order for "ST-REL-1 Shop" with the same single $100.00 line, made on staging before Ship To reached it, in the modern and the legacy design.',
+    [who(10005785, "'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'Settings → App' and 'See Financial Data'"),
+     STG_LOC, STG_AFTER, SAME,
+     'Have the customer "ST-S-10005785 Customer" (785 ZZAUTOTEST Avenue SE, Calgary, Alberta T2G 0P6, Canada), set up on staging before Ship To reached it.',
+     f'Have a work order for "ST-S-10005785 Customer" created for this test with {LINE100}, left on Ship To "This customer", then invoiced.',
+     f'The attached pictures st-10005785-02-invoice-pdf-modern.png and st-10005785-02-invoice-pdf-legacy.png show the invoice PDF of work order S2-48471 for "ST-S-10005785 Customer" with the same single line, made on staging before Ship To reached it, in the modern and the legacy design.',
      f'Make sure {DOC} is modern.'],
     ['Open the work order\'s invoice PDF.', f'Set {DOC} to legacy.', 'Open the work order\'s invoice PDF again.', f'Set {DOC} back to modern.'],
-    [['Apart from the invoice number and dates, the PDF shows the same blocks in the same places, with the same headings and text, as st-rel-1-before-modern.png.', 'No Ship To block or banner prints.'],
+    [['Apart from the invoice number and dates, the PDF shows the same blocks in the same places, with the same headings and text, as st-10005785-02-invoice-pdf-modern.png.', 'No Ship To block or banner prints.'],
      ['The setting reads legacy.'],
-     ['Apart from the invoice number and dates, the PDF matches st-rel-1-before-legacy.png.', 'No "Ship To" heading prints.'],
+     ['Apart from the invoice number and dates, the PDF matches st-10005785-02-invoice-pdf-legacy.png.', 'No "Ship To" heading prints.'],
      ['The setting reads modern.']],
-    why='The case compared the build with production side by side; Rule 149 puts both sides on staging.',
-    drives='PRD v33 Release day: "every document, total, tax, report and QuickBooks invoice matches the day before." S11-N1.')
+    why='The case compared the build with production side by side; Rule 149 puts both sides on staging. Records and pictures made on staging on 22 Dec 2026; the sign-in line gains \'Settings → App\', which the design setting needs.',
+    drives='PRD v33 Release day: "every document, total, tax, report and QuickBooks invoice matches the day before." S11-N1.',
+    pics=('01-work-order-modern.png', '02-invoice-pdf-modern.png', '01-work-order-legacy.png', '02-invoice-pdf-legacy.png'))
 
 stg(10005786, "Without a Ship To a work order's tax and total stay as before Ship To",
-    [SIGN_INV, STG_AFTER, SAME,
-     'Have the customer "ST-REL-2 Shop" (Taxes on "Default Tax Settings") and its Estimate work order ST-REL-2, with one part sold at $100.00 and no labor, fees or shop supplies, both set up on staging before Ship To reached it.',
-     "Make sure the location's own tax has the same name and rate as in the attached picture st-rel-2-before-finance.png, which shows work order ST-REL-2's Finance tab before Ship To reached staging."],
-    ['Open work order ST-REL-2.', 'Open the Finance tab.'],
-    [['Work order ST-REL-2 opens.'],
-     ['The tax name, the tax amount and the total are the same as in st-rel-2-before-finance.png.']],
-    why='The case compared the build with production; Rule 149 puts both sides on staging. The same work order is now seen before and after, so nothing but the release differs.',
-    drives='PRD v33 Release day: "every document, total, tax, report and QuickBooks invoice matches the day before." S9-R3: "The manual, customer, location and organization steps work as today".')
+    [who(10005786, RIGHTS_INV), STG_LOC, STG_AFTER, SAME,
+     'Have the customer "ST-S-10005786 Customer" (Taxes on "Default Tax Settings") and its Estimate work order S2-48477, with one part "ST-S-10005786 Part" sold at $100.00 and no labor, fees or shop supplies, both set up on staging before Ship To reached it.',
+     "Make sure the location's own tax has the same name and rate as in the attached picture st-10005786-02-finance-tab.png, which shows work order S2-48477's Finance tab before Ship To reached staging."],
+    ['Open work order S2-48477.', 'Open the Finance tab.'],
+    [['Work order S2-48477 opens.'],
+     ['The tax name, the tax amount and the total are the same as in st-10005786-02-finance-tab.png.']],
+    why='The case compared the build with production; Rule 149 puts both sides on staging. The same work order is seen before and after, so nothing but the release differs.',
+    drives='PRD v33 Release day: "every document, total, tax, report and QuickBooks invoice matches the day before." S9-R3: "The manual, customer, location and organization steps work as today".',
+    pics=('02-finance-tab.png',), pending=('02-finance-tab.png',))
 
 stg(10005787, 'On release day existing work orders read This customer',
-    ["Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.", STG_AFTER, SAME,
-     'Have work order ST-REL-3, set up on staging before Ship To reached it.',
-     "The attached picture st-rel-3-before-card.png shows work order ST-REL-3's expanded Customer card before Ship To reached staging."],
-    ['Open work order ST-REL-3.', 'Expand the Customer card.'],
-    [['Work order ST-REL-3 opens.'],
-     ['A "Ship To" field under Bill To reads "This customer".', 'Every other field matches st-rel-3-before-card.png.']],
+    [who(10005787, "'Customers → View' and 'Work orders → Create & Edit'"), STG_LOC, STG_AFTER, SAME,
+     'Have work order S2-48472 for "ST-S-10005787 Customer", set up on staging before Ship To reached it.',
+     "The attached picture st-10005787-02-customer-card.png shows work order S2-48472's expanded Customer card before Ship To reached staging."],
+    ['Open work order S2-48472.', 'Expand the Customer card.'],
+    [['Work order S2-48472 opens.'],
+     ['A "Ship To" field under Bill To reads "This customer".', 'Every other field matches st-10005787-02-customer-card.png.']],
     why='The case ran on production after the release; Rule 149/151 move it to staging with the record and picture made there first.',
-    drives='PRD v33 Release day: "every existing document is \\"This customer\\"". S5-R1.')
+    drives='PRD v33 Release day: "every existing document is \\"This customer\\"". S5-R1.',
+    pics=('02-customer-card.png',), pending=('02-customer-card.png',))
 
 stg(10005788, 'On release day no customer has saved Ship To addresses',
-    ["Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.", STG_AFTER,
-     'Have the customer "ST-REL-4 Shop", set up on staging before Ship To reached it.'],
-    ['Open the customer page of "ST-REL-4 Shop".', 'Click "Edit Customer".', 'Click the "Ship To" field.'],
+    [who(10005788, "'Customers → View' and 'Customers → Create & Edit'"), STG_LOC, STG_AFTER,
+     'Have the customer "ST-S-10005788 Customer", set up on staging before Ship To reached it.'],
+    ['Open the customer page of "ST-S-10005788 Customer".', 'Click "Edit Customer".', 'Click the "Ship To" field.'],
     [['The left card shows no "Ship To" line.'], ['The "Ship To" field reads "This customer".'],
-     ['The list shows only "ST-REL-4 Shop" ("This customer") and "Add Address".']],
-    why='The case ran on production after the release against a customer made before it; Rule 151 moves it to staging with the customer made there first.',
-    drives='PRD v33 Release day: "Nothing is migrated. No customer has a saved Ship To address". S1-R1.', before_pics=False)
+     ['The list shows only "ST-S-10005788 Customer" ("This customer") and "Add Address".']],
+    why='The case ran on production after the release against a customer made before it; Rule 151 moves it to staging with the customer made there first (22 Dec 2026).',
+    drives='PRD v33 Release day: "Nothing is migrated. No customer has a saved Ship To address". S1-R1.')
 
 stg(10005789, "On release day the Sales Tax report's Ship To column is blank",
-    ["Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
-     STG_AFTER, SAME,
-     'Have two invoices for the customer "ST-REL-5 Shop", made on staging before Ship To reached it.',
-     'The attached picture st-rel-5-before-sales-tax.png shows the Sales Tax report before Ship To reached staging, for the date range written on it, searched for "ST-REL-5".'],
-    ['Open Reports → Sales Tax.', 'Set the report\'s date range to the range written on st-rel-5-before-sales-tax.png.', 'Type "ST-REL-5" in the report\'s search.'],
+    [who(10005789, "'Customers → View', 'Reports → Page Access', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'"),
+     STG_LOC, STG_AFTER, SAME,
+     'Have two invoices for the customer "ST-S-10005789 Customer", INV-S2-48473 and INV-S2-48474, dated Dec 22, 2026, made on staging before Ship To reached it.',
+     'The attached picture st-10005789-02-sales-tax-report.png shows the Sales Tax report before Ship To reached staging, for 12/01/2026 to 12/22/2026, searched for "ST-S-10005789".'],
+    ['Open Reports → Sales Tax.', 'Set the report\'s date range to 12/01/2026 to 12/22/2026.', 'Type "ST-S-10005789" in the report\'s search.'],
     [['The Sales Tax report opens.'], ['The report lists invoices for that range.'],
-     ['A "Ship To" column sits right after Customer and is blank on both "ST-REL-5 Shop" invoices.', 'Every other column of those two rows matches st-rel-5-before-sales-tax.png.']],
+     ['A "Ship To" column sits right after Customer and is blank on both "ST-S-10005789 Customer" invoices.', 'Every other column of those two rows matches st-10005789-02-sales-tax-report.png.']],
     why='The case ran on production after the release; Rule 149/151 move it to staging. A fixed date range and a search for the test customer keep other people\'s invoices out of the comparison (Rule 141).',
-    drives='PRD v33 S12-R4: "gain a \\"Ship To\\" column right after Customer ... blank when it has none"; "The report\'s search still finds invoices by invoice number and customer name only". S12-N2.')
+    drives='PRD v33 S12-R4: "gain a \\"Ship To\\" column right after Customer ... blank when it has none"; "The report\'s search still finds invoices by invoice number and customer name only". S12-N2.',
+    pics=('02-sales-tax-report.png',), pending=('02-sales-tax-report.png', 'sales-tax-export file'))
 
 stg(10005790, 'Invoices made before the release never print a Ship To',
-    ["Sign in as a user whose role has 'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
-     STG_AFTER, SAME,
-     'Have invoice ST-REL-6, made on staging before Ship To reached it.',
-     'The attached picture st-rel-6-before-pdf.png is invoice ST-REL-6\'s PDF opened before Ship To reached staging.'],
-    ['Open invoice ST-REL-6\'s PDF.'],
-    [['No Ship To block or banner prints.', 'The PDF matches st-rel-6-before-pdf.png.']],
-    why='The case ran on production after the release; Rule 149/151 move it to staging with the invoice and its PDF picture made there first.',
-    drives='PRD v33 S11-N4: "Statements, purchase orders and invoices created before release never print a Ship To."')
+    [who(10005790, "'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'"),
+     STG_LOC, STG_AFTER, SAME,
+     'Have invoice INV-S2-48475 for "ST-S-10005790 Customer", made on staging before Ship To reached it.',
+     'The attached picture st-10005790-02-invoice-pdf-modern.png is invoice INV-S2-48475\'s PDF opened before Ship To reached staging.'],
+    ['Open the customer page of "ST-S-10005790 Customer".', 'Open the Invoices tab.', 'Open the PDF of invoice INV-S2-48475.'],
+    [['The customer page opens.'], ['Invoice INV-S2-48475 is listed.'],
+     ['No Ship To block or banner prints.', 'The PDF matches st-10005790-02-invoice-pdf-modern.png.']],
+    why='The case ran on production after the release; Rule 149/151 move it to staging with the invoice and its PDF picture made there first. The user has no Work orders rights, so the invoice is reached from the customer page (on staging a work order link sends this user to the Customers list).',
+    drives='PRD v33 S11-N4: "Statements, purchase orders and invoices created before release never print a Ship To."',
+    pics=('02-invoice-pdf-modern.png',))
 
 stg(10005797, "Windows outside Ship To keep today's closing behavior",
-    ["Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.", STG_AFTER, SAME,
-     'Have the customer "ST-REL-13 Shop" with an asset "ST-REL-13 Unit", set up on staging before Ship To reached it.',
-     'The attached picture st-rel-13-before-close.png shows what happened on staging before Ship To reached it when "ST-REL-13 change" was typed in Notes of Edit Asset and the close X was clicked.'],
-    ['Open asset "ST-REL-13 Unit".', 'Open Edit Asset.', 'Type "ST-REL-13 change" in Notes.', 'Click the close X.'],
+    [who(10005797, "'Customers → View' and 'Customers → Create & Edit'"), STG_LOC, STG_AFTER, SAME,
+     'Have the customer "ST-S-10005797 Customer" with an asset "ST-S-10005797 Unit", set up on staging before Ship To reached it.',
+     'The attached picture st-10005797-02-edit-asset-after-close.png shows what happened on staging before Ship To reached it when "ST-S-10005797 change" was typed in Notes of Edit Asset and the close X was clicked.'],
+    ['Open asset "ST-S-10005797 Unit".', 'Open Edit Asset.', 'Type "ST-S-10005797 change" in Notes.', 'Click the close X.'],
     [['The asset page opens.'], ['The Edit Asset window opens.'], ['Notes shows the text.'],
-     ['The window behaves as in st-rel-13-before-close.png: it asks or closes in the same way.']],
+     ['The window behaves as in st-10005797-02-edit-asset-after-close.png: it asks or closes in the same way.']],
     why='The case compared the build with production; Rule 149 puts both sides on staging.',
-    drives='PRD v33 S1-R11 names only New Customer, Edit Customer, New Work Order and Edit Work Order; Release day: "These are the only changes a shop can see".')
+    drives='PRD v33 S1-R11 names only New Customer, Edit Customer, New Work Order and Edit Work Order; Release day: "These are the only changes a shop can see".',
+    pics=('02-edit-asset-after-close.png',), pending=('02-edit-asset-after-close.png',))
 
 stg(10005776, 'A This customer invoice reaches AccountingHub exactly as before Ship To',
-    [SIGN_INV, STG_AFTER + ' Staging sends invoices to an AccountingHub company you can open.', SAME,
-     'Have the customer "ST-S14-4 Shop", set up on staging before Ship To reached it.',
-     'Have a work order for "ST-S14-4 Shop" created for this test, left on Ship To "This customer", with a single line at $100.00, Complete and ready to invoice.',
-     'The attached picture st-s14-4-before-ah.png shows, in AccountingHub, the invoice of a work order for "ST-S14-4 Shop" with the same single $100.00 line, made on staging before Ship To reached it.'],
+    [who(10005776, "'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'Accounting → Page Access', 'Accounting Sales → View' and 'See Financial Data'"),
+     STG_LOC, STG_AFTER + ' Staging has AccountingHub turned on.', SAME,
+     'Have the customer "ST-S-10005776 Customer", set up on staging before Ship To reached it.',
+     f'Have a work order for "ST-S-10005776 Customer" created for this test, left on Ship To "This customer", with {LINE100}, Complete and ready to invoice.',
+     'The attached picture st-10005776-02-accountinghub-invoice.png shows, in AccountingHub, invoice INV-S2-48476 for "ST-S-10005776 Customer" with the same single line, made on staging before Ship To reached it.'],
     ['Invoice the work order.', 'Open the invoice in AccountingHub.'],
     [['The invoice is created.'],
-     ['Apart from the invoice number and dates, it shows the same fields, in the same places, with the same customer, lines, tax and total as st-s14-4-before-ah.png.']],
-    why='The case compared the build with production; Rule 149 puts both sides on staging.',
-    drives='PRD v33 S14-N1 / S14-R1; Release day: "every document ... matches the day before."')
+     ['Apart from the invoice number and dates, it shows the same fields, in the same places, with the same customer, lines, tax and total as st-10005776-02-accountinghub-invoice.png.']],
+    why='The case compared the build with production; Rule 149 puts both sides on staging. The sign-in line gains the two Accounting rights AccountingHub needs.',
+    drives='PRD v33 S14-N1 / S14-R1; Release day: "every document ... matches the day before."',
+    pics=('02-accountinghub-invoice.png',), pending=('02-accountinghub-invoice.png',))
 
 stg(10005772, 'Invoices made before the release are not sent to QuickBooks again',
-    ["Sign in as a user whose role has 'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
-     STG_AFTER + ' Use the staging location connected to a QuickBooks company you can open.', SAME,
-     'Have invoice ST-S13-12, made and sent to QuickBooks on staging before Ship To reached it.',
-     'The attached picture st-s13-12-before-qb.png shows invoice ST-S13-12 in QuickBooks before Ship To reached staging.'],
-    ['In QuickBooks, open invoice ST-S13-12.'],
-    [['It is the same single invoice as in st-s13-12-before-qb.png, with no shipping address added and no second copy.']],
+    [who(10005772, "'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'"),
+     STG_LOC, STG_AFTER + ' Staging Heavy Duty - 9919 is connected to the QuickBooks sandbox company "STAGING Canada"; you need a QuickBooks login that opens it.', SAME,
+     'Have an invoice for "ST-S-10005772 Customer", made at Staging Heavy Duty - 9919 and sent to QuickBooks before Ship To reached staging.',
+     'The attached picture st-10005772-02-quickbooks-invoice.png shows that invoice in QuickBooks before Ship To reached staging.'],
+    ['In QuickBooks, open the invoice of "ST-S-10005772 Customer".'],
+    [['It is the same single invoice as in st-10005772-02-quickbooks-invoice.png, with no shipping address added and no second copy.']],
     why='The case ran on production after the release; Rule 149/151 move it to staging with the synced invoice made there first.',
-    drives='PRD v33 S13-N3: "Invoices created before release are not re-sent."')
+    drives='PRD v33 S13-N3: "Invoices created before release are not re-sent."',
+    pics=('02-quickbooks-invoice.png',), pending=('invoice for ST-S-10005772 Customer (needs the QA lead\'s go-ahead)', '02-quickbooks-invoice.png (needs the QA lead\'s Intuit session)'))
+
 
 # ---- outputs --------------------------------------------------------------------------------------------------------
 os.makedirs(os.path.join(HERE, 'authoring'), exist_ok=True)

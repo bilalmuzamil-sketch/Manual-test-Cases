@@ -1,0 +1,54 @@
+Ship To (FM) - TMS write of the 22 Dec 2026 source check (DRY RUN, nothing written to TMS) - 2026-12-22T10:58:02+00:00
+GATES: {"readiness": "exit 0", "timing": "PASS (exit 0)"} -> PASS
+plan-time Rule 142 snapshot reused (dry run only): build/founder-mode/ship-to/source-check-2026-12-22/results-snapshot-2026-12-22.json
+
+COUNTS: update 10 (of 16 drafted) | create 2 (of 2) | identical 0 | refused 6 | move to "To be Run On Staging" 3 | uploads 5
+
+REFUSED (listed, not written):
+  10005786  staging pictures not taken yet: 02-finance-tab.png; picture file missing 10005786/02-finance-tab.png
+  10005787  staging pictures not taken yet: 02-customer-card.png; picture file missing 10005787/02-customer-card.png
+  10005789  staging pictures not taken yet: 02-sales-tax-report.png, sales-tax-export file; picture file missing 10005789/02-sales-tax-report.png
+  10005797  staging pictures not taken yet: 02-edit-asset-after-close.png; picture file missing 10005797/02-edit-asset-after-close.png
+  10005776  staging pictures not taken yet: 02-accountinghub-invoice.png; picture file missing 10005776/02-accountinghub-invoice.png
+  10005772  staging pictures not taken yet: invoice for ST-S-10005772 Customer (needs the QA lead's go-ahead), 02-quickbooks-invoice.png (needs the QA lead's Intuit session); picture file missing 10005772/02-quickbooks-invoice.png
+
+UPDATES (case, fields that change):
+  C10006533  title, steps, expected
+  C10006534  title, steps, expected
+  C10005532  title, steps, expected
+  C10005535  title, steps, expected
+  C10005539  title, steps, expected
+  C10005649  title, steps, expected
+  C10005666  steps, expected
+  C10005785  title, preconditions, steps, expected, before pictures (4)
+  C10005788  preconditions, steps, expected
+  C10005790  preconditions, steps, expected, before pictures (1)
+
+SKIP IDENTICAL: none
+
+CREATES -> section 10000179:
+  N1 "A taxable fee is still taxed at the customer's own tax when all settings are off"
+  N2 "At a taxed Ship To, fees keep their Taxable setting for an all-off customer"
+
+FOLDER "To be Run On Staging" under 10000170: MISSING - will be created
+MOVES into it (only cases written in this run):
+  C10005785 from section 10000187
+  C10005788 from section 10000187
+  C10005790 from section 10000187
+  staging cases refused this run (stay where they are until their pictures exist): 10005786 10005787 10005789 10005797 10005776 10005772
+
+BEFORE PICTURES to upload:
+  C10005785 st-10005785-01-work-order-modern.png <- 10005785/01-work-order-modern.png | Work order S2-48471 for ST-S-10005785 Customer (Invoiced), opened by ST-S-10005785 Tester; document design setting: modern - taken 2026-12-22 10:35:01 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005785 st-10005785-02-invoice-pdf-modern.png <- 10005785/02-invoice-pdf-modern.png | Invoice PDF of work order S2-48471 (ST-S-10005785 Customer), document design setting modern, page 1 - taken 2026-12-22 10:35:05 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005785 st-10005785-01-work-order-legacy.png <- 10005785/01-work-order-legacy.png | Work order S2-48471 for ST-S-10005785 Customer (Invoiced), opened by ST-S-10005785 Tester; document design setting: legacy - taken 2026-12-22 10:36:05 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005785 st-10005785-02-invoice-pdf-legacy.png <- 10005785/02-invoice-pdf-legacy.png | Invoice PDF of work order S2-48471 (ST-S-10005785 Customer), document design setting legacy, page 1 - taken 2026-12-22 10:36:06 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005790 st-10005790-02-invoice-pdf-modern.png <- 10005790/02-invoice-pdf-modern.png | Invoice PDF of work order S2-48475 (ST-S-10005790 Customer), document design setting modern, page 1 - taken 2026-12-22 10:37:06 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005790 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+
+RUN 70 (currently 423 items): add new cases after create ['N1', 'N2']; update-version (no result, Untested) ['C10006533', 'C10006534', 'C10005532', 'C10005535', 'C10005539', 'C10005649', 'C10005666', 'C10005785', 'C10005788', 'C10005790']
+  other runs holding written cases keep their pinned versions, untouched: [71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 93, 94, 95, 96, 97, 98, 102, 105]
+
+CURRENCY NOTE on 10000170: set to "Test cases are current as of 12/22/2026. Before you start testing, check whether the PRD, design or any other source has changed since then; if it has, update the test cases first."
+
+Rule 142 plan-time snapshot: 423 cases, 24 runs, 9250 items, items with a result: 0
+
+DRY RUN: nothing written to TMS.
