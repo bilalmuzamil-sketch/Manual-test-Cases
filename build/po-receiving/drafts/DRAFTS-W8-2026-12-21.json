@@ -200,7 +200,8 @@
   "steps": [
    "Open the work order.",
    "On the \"PR-INV-4 Pad\" row, click \"Order\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
@@ -219,11 +220,17 @@
    {
     "step": 3,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "One row is listed for the work order's PO, and its \"Order Status\" reads \"Ordered\"."
     ]
@@ -254,7 +261,8 @@
    "Have a work order created for this test for the customer \"PR-INV-4b Customer\", with the vendor part \"PR-INV-4b Pad\" (part number PRINV4B-PAD, vendor \"PR-INV-4b Vendor\", quantity 3, cost $40.00) ordered on its PO and nothing received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-4b Pad\".",
@@ -262,66 +270,79 @@
    "Type the current date in \"Invoice Date\" as MM/DD/YYYY.",
    "Set \"Qty Received\" to 2.",
    "Click \"Receive Parts (1)\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO's row shows \"Ordered\" in \"Order Status\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-4b Pad\", Qty Ordered 3."
+     "The PO's row shows \"Ordered\" in \"Order Status\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-4b Pad\" is ticked."
+     "Receive Parts opens with \"PR-INV-4b Pad\", Qty Ordered 3."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-4b-1."
+     "\"PR-INV-4b Pad\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-4b-1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Qty Received\" shows 2."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The receipt saves and Receive Parts closes."
+     "\"Qty Received\" shows 2."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Purchase Orders list opens."
+     "The receipt saves and Receive Parts closes."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The PO is still listed, and its \"Order Status\" reads \"Partial Delivery\"."
     ]
@@ -352,7 +373,8 @@
    "Have a work order created for this test for the customer \"PR-INV-4c Customer\", with the vendor part \"PR-INV-4c Pad\" (part number PRINV4C-PAD, vendor \"PR-INV-4c Vendor\", quantity 3, cost $40.00) ordered on its PO, and 2 of the 3 received on vendor invoice PR-INV-4c-1, so the PO shows Partial Delivery."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-4c Pad\".",
@@ -367,59 +389,65 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO's row shows \"Partial Delivery\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-4c Pad\": Qty Ordered 3, with 1 still to receive."
+     "The PO's row shows \"Partial Delivery\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-4c Pad\" is ticked."
+     "Receive Parts opens with \"PR-INV-4c Pad\": Qty Ordered 3, with 1 still to receive."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-4c-2."
+     "\"PR-INV-4c Pad\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-4c-2."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Qty Received\" shows 1."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The receipt saves."
+     "\"Qty Received\" shows 1."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The PO is listed in the search results."
+     "The receipt saves."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The PO is listed in the search results."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The PO opens and its status reads \"Fulfilled\"."
     ]
@@ -544,7 +572,8 @@
   "steps": [
    "Open the work order.",
    "On the \"PR-INV-6 Belt\" row, click \"Order\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
@@ -563,11 +592,17 @@
    {
     "step": 3,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "One row is listed, and its PO number is exactly the work order's number."
     ]
@@ -602,7 +637,8 @@
   "steps": [
    "Open the part sale.",
    "On the \"PR-INV-6b Mirror\" row, click \"Order\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the part sale's number in the list's search."
   ],
   "expected": [
@@ -621,11 +657,17 @@
    {
     "step": 3,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "One row is listed, and its PO number is exactly the part sale's number."
     ]
@@ -661,11 +703,13 @@
    "Open the work order.",
    "Click the delete icon on the \"PR-INV-7 Belt\" row.",
    "Click \"Delete\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "Open the work order again.",
    "On the \"PR-INV-7 Hose\" row, click \"Order\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
@@ -690,35 +734,47 @@
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "No row is listed for that number. Clearing the search shows the list's other POs again."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The work order opens."
+     "No row is listed for that number. Clearing the search shows the list's other POs again."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"PR-INV-7 Hose\" shows \"Awaiting\"."
+     "The work order opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Purchase Orders list opens."
+     "\"PR-INV-7 Hose\" shows \"Awaiting\"."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "One row is listed again, and its PO number is exactly the work order's number.",
      "The PO holds \"PR-INV-7 Hose\" only."
@@ -755,7 +811,8 @@
    "Have two POs created on staging for this test before the deployment: the PO of a work order for the customer \"PR-INV-8 Customer\" (its number is the work order's number) and an inventory PO for the vendor \"PR-INV-8 Vendor\". Both are still open. The \"before\" screenshot of the Purchase Orders list shows both numbers."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"PR-INV-8\" in the list's search.",
    "Put the attached \"before\" screenshot side by side with the screen."
   ],
@@ -763,17 +820,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Both POs of this test are listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "Both POs of this test are listed."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "Each PO number is exactly the number in the \"before\" screenshot.",
      "The work order's PO number is still the work order's number."
@@ -806,32 +869,60 @@
    "Have a work order created for this test for the customer \"PR-INV-8b Customer\", with a vendor part ordered from \"PR-INV-8b Vendor\", so its PO number is the work order's number."
   ],
   "steps": [
-   "Open Settings → Work Orders.",
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"Settings\" in the left navigation.",
+   "Click the \"Work Orders\" tab.",
    "Turn on \"Alternate purchase order numbering\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "Settings → Work Orders opens with the Parts switches."
+     "The profile menu opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "\"Alternate purchase order numbering\" is on."
+     "The settings pages open with their left navigation."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Purchase Orders list opens."
+     "The Settings page opens."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "Settings → Work Orders opens with the Parts switches."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Alternate purchase order numbering\" is on."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The work order's PO is listed and its PO number is still exactly the work order's number."
     ]
@@ -867,7 +958,8 @@
    "The \"before\" screenshot shows the number of the inventory PO made at the location you work at just before the deployment."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click \"New PO\".",
    "Choose \"PR-INV-9 Vendor\" as the vendor.",
    "Choose \"PR-INV-9 Clamp\" in the line's part number.",
@@ -880,47 +972,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The New Purchase Order window opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The vendor shows \"PR-INV-9 Vendor\"."
+     "The New Purchase Order window opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The line shows \"PR-INV-9 Clamp\" with cost $2.00 and destination Inventory."
+     "The vendor shows \"PR-INV-9 Vendor\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Quantity\" shows 1."
+     "The line shows \"PR-INV-9 Clamp\" with cost $2.00 and destination Inventory."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"PR-INV-9 Clamp\" line, quantity 1, moves into the parts table below the line fields."
+     "\"Quantity\" shows 1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The PO saves and its row shows on the list."
+     "The \"PR-INV-9 Clamp\" line, quantity 1, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The PO saves and its row shows on the list."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The new PO number starts with \"I\", then the same shop number, dash and series as the PO in the \"before\" screenshot.",
      "Its sequence number is higher than the one in the \"before\" screenshot."
@@ -958,7 +1056,8 @@
    "The \"before\" screenshot shows the number of the inventory PO made at the second location just before the deployment."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click \"New PO\".",
    "Choose \"PR-INV-9b Vendor\" as the vendor.",
    "Choose \"PR-INV-9b Clamp\" in the line's part number.",
@@ -971,47 +1070,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The New Purchase Order window opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The vendor shows \"PR-INV-9b Vendor\"."
+     "The New Purchase Order window opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The line shows \"PR-INV-9b Clamp\" with cost $2.00 and destination Inventory."
+     "The vendor shows \"PR-INV-9b Vendor\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Quantity\" shows 1."
+     "The line shows \"PR-INV-9b Clamp\" with cost $2.00 and destination Inventory."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"PR-INV-9b Clamp\" line, quantity 1, moves into the parts table below the line fields."
+     "\"Quantity\" shows 1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The PO saves and its row shows on the list."
+     "The \"PR-INV-9b Clamp\" line, quantity 1, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The PO saves and its row shows on the list."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The new PO number starts with \"I\", then the same shop number, dash and series as the PO in the \"before\" screenshot.",
      "Its sequence number is higher than the one in the \"before\" screenshot."
@@ -1044,7 +1149,8 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-10 Vendor\", with two placed lines: \"PR-INV-10 Filter\" (part number PRINV10-FLT, quantity 2, cost $8.00) and \"PR-INV-10 Belt\" (part number PRINV10-BLT, quantity 1, cost $25.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click the PO's row.",
    "Click \"Download\" for \"PR-INV-10 Vendor\".",
    "Click \"Print\" for \"PR-INV-10 Vendor\"."
@@ -1053,11 +1159,17 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "PO detail opens.",
      "\"Download\" and \"Print\" are offered for the vendor.",
@@ -1065,13 +1177,13 @@
     ]
    },
    {
-    "step": 3,
+    "step": 4,
     "results": [
      "A vendor copy PDF of the PO downloads."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The print view of the vendor copy opens."
     ]
@@ -1102,7 +1214,8 @@
    "Have an inventory PO created for this test for \"PR-INV-10b Vendor\", with one placed line: \"PR-INV-10b Filter\" (part number PRINV10B-FLT, quantity 2, cost $8.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click the PO's row.",
    "Click \"Send Email\" for \"PR-INV-10b Vendor\".",
    "Click the send button in the email window."
@@ -1111,23 +1224,29 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The email window opens with the vendor's contact already ticked."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The email window opens with the vendor's contact already ticked."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "A message confirms the order was sent by email, and the window closes.",
      "The contact's mailbox receives the vendor copy of the PO."
@@ -1158,7 +1277,8 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-10c Vendor\", with two placed lines: \"PR-INV-10c Filter\" (part number PRINV10C-FLT, quantity 2, cost $8.00) and \"PR-INV-10c Belt\" (part number PRINV10C-BLT, quantity 1, cost $25.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click the PO's row.",
    "Click \"Download\" for \"PR-INV-10c Vendor\".",
    "Open the downloaded file."
@@ -1167,24 +1287,30 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "PO detail opens.",
      "No cost or total shows on the page for this user."
     ]
    },
    {
-    "step": 3,
+    "step": 4,
     "results": [
      "A vendor copy PDF downloads."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The copy shows the PO number and both lines.",
      "\"PR-INV-10c Filter\" shows cost $8.00 and \"PR-INV-10c Belt\" shows cost $25.00.",
@@ -1550,7 +1676,9 @@
    "The \"before\" screenshot shows a new custom role right after \"Order parts\" was turned on in its Work orders section."
   ],
   "steps": [
-   "Open Settings → Roles & Permissions.",
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"Roles & Permissions\" in the left navigation.",
    "Click \"Create Custom Role\".",
    "Type \"PR-INV-16 Role\" as the role name.",
    "In the Work orders section, turn on \"Order parts\".",
@@ -1560,29 +1688,41 @@
    {
     "step": 1,
     "results": [
-     "Roles & Permissions opens."
+     "The profile menu opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The new role form opens with every permission off."
+     "The settings pages open with their left navigation."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The role name shows \"PR-INV-16 Role\"."
+     "Roles & Permissions opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Order parts\" is on."
+     "The new role form opens with every permission off."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The role name shows \"PR-INV-16 Role\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Order parts\" is on."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"See Financial Data\" is in the same state as in the \"before\" screenshot, where it turned on together with \"Order parts\"."
     ]
@@ -1616,7 +1756,8 @@
    "Open the work order's ⋮ menu.",
    "Click \"Delete\".",
    "Confirm the deletion with \"Delete\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
@@ -1648,11 +1789,17 @@
    {
     "step": 5,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "No row is listed for the work order's number. Clearing the search shows the list's other POs again."
     ]
@@ -1751,7 +1898,8 @@
    "Open the work order.",
    "Click the delete icon on the \"PR-INV-19 Sensor\" row.",
    "Click \"Delete\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
@@ -1777,11 +1925,17 @@
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "No row is listed for that number. Clearing the search shows the list's other POs again."
     ]
@@ -1815,7 +1969,8 @@
    "Open the work order.",
    "Click the delete icon on the \"PR-INV-19b Sensor\" row.",
    "Click \"Delete\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "Click the PO's row."
   ],
@@ -1841,17 +1996,23 @@
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The work order's PO is still listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The work order's PO is still listed."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "PO detail opens with only \"PR-INV-19b Plug\", quantity 4."
     ]
@@ -1885,7 +2046,8 @@
    "Open the work order.",
    "Click the delete icon on the \"PR-INV-19c Sensor\" row.",
    "Click \"Cancel\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
@@ -1910,11 +2072,17 @@
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The work order's PO is still listed with \"Ordered\"."
     ]
@@ -1947,7 +2115,8 @@
    "Open the work order.",
    "Delete the line \"PR-INV-19d Brakes\" with its delete action.",
    "Click \"Delete\".",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
@@ -1972,11 +2141,17 @@
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "No row is listed for that number. Clearing the search shows the list's other POs again."
     ]
@@ -2006,18 +2181,25 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-20 Vendor\", with two placed lines: \"PR-INV-20 Filter\" (part number PRINV20-FLT, quantity 4, cost $8.00), with 2 received on vendor invoice PR-INV-20-1, and \"PR-INV-20 Belt\" (part number PRINV20-BLT, quantity 1, cost $25.00), nothing received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click the PO's row."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "PO detail opens.",
      "The \"PR-INV-20 Filter\" line offers \"Cancel\" and does not offer \"Remove Item\".",
@@ -2050,7 +2232,8 @@
    "Have a work order created for this test for the customer \"PR-INV-20b Customer\", with the vendor part \"PR-INV-20b Hose\" (part number PRINV20B-HSE, vendor \"PR-INV-20b Vendor\", quantity 3) ordered on its PO, with 1 received on vendor invoice PR-INV-20b-1."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "Click the PO's row."
   ],
@@ -2058,17 +2241,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO's row shows \"Partial Delivery\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The PO's row shows \"Partial Delivery\"."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "PO detail opens.",
      "The \"PR-INV-20b Hose\" line offers \"Cancel\" and does not offer \"Remove Item\"."
@@ -2276,7 +2465,8 @@
    "Have a work order created for this test for the customer \"PR-INV-28 Customer\", with one approved line holding two vendor parts from \"PR-INV-28 Vendor\", both ordered on its PO and not received: \"PR-INV-28 Alternator\" (part number PRINV28-ALT, core charge $50.00), with its core set to OK on the work order, and \"PR-INV-28 Starter\" (part number PRINV28-STR, core charge $40.00), with its core set to Not OK on the work order."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-28 Alternator\"."
@@ -2285,17 +2475,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The work order's PO is listed."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "Receive Parts opens with both parts, each with its core row under it.",
      "The core row of \"PR-INV-28 Alternator\" shows \"OK · returned\" as read-only text.",
@@ -2304,7 +2500,7 @@
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "\"PR-INV-28 Alternator\" is ticked and its core row follows it."
     ]
@@ -2335,7 +2531,8 @@
    "Have a work order created for this test for the customer \"PR-INV-28b Customer\", with the vendor part \"PR-INV-28b Tire\" (part number PRINV28B-TIR, vendor \"PR-INV-28b Vendor\", quantity 4) that carries an environmental-fee row, ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Try to tick the environmental-fee row on its own."
@@ -2344,23 +2541,29 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-28b Tire\" and its environmental-fee row under it."
+     "The work order's PO is listed."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "Receive Parts opens with \"PR-INV-28b Tire\" and its environmental-fee row under it."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The environmental-fee row can't be ticked on its own.",
      "\"PR-INV-28b Tire\" itself can be ticked."
@@ -2393,7 +2596,8 @@
    "Have an inventory PO created for this test for \"PR-INV-29 Vendor\", with one placed line: \"PR-INV-29 Filter\" (part number PRINV29-FLT, quantity 1, cost $8.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-29 Filter\".",
    "Type \"PR-INV-29-1\" in \"Vendor Invoice #\".",
@@ -2406,48 +2610,54 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "Receive Parts opens.",
      "Receive Parts has no Due date field."
     ]
    },
    {
-    "step": 3,
+    "step": 4,
     "results": [
      "\"PR-INV-29 Filter\" is ticked."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "\"Vendor Invoice #\" shows PR-INV-29-1."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "\"Invoice Date\" shows 12/06/2026."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The receipt saves."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The vendor invoice page opens.",
      "Due date reads 01/05/2027 (invoice date 12/06/2026 plus 30 days), in the location's local time.",
@@ -2615,7 +2825,8 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-31 Vendor\", with one placed line: \"PR-INV-31 Filter\", quantity 10, cost $5.00."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-31 Filter\".",
    "Type \"PR-INV-31-1\" in \"Vendor Invoice #\".",
@@ -2628,47 +2839,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-31 Filter\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-31 Filter\" is ticked."
+     "Receive Parts opens with \"PR-INV-31 Filter\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-31-1."
+     "\"PR-INV-31 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-31-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves and Receive Parts closes."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves and Receive Parts closes."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The part opens with Total Qty 14 (4 + 10).",
      "Bin \"PR-INV-31 Shelf A\" holds 14; the 10 were added once."
@@ -2700,7 +2917,8 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-31b Vendor\", with one placed line for a part not yet in Inventory: part number PRINV31B-NEW, description \"PR-INV-31b Gasket\", quantity 6, cost $3.00."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-31b Gasket\".",
    "Type \"PR-INV-31b-1\" in \"Vendor Invoice #\".",
@@ -2714,53 +2932,59 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-31b Gasket\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-31b Gasket\" is ticked."
+     "Receive Parts opens with \"PR-INV-31b Gasket\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-31b-1."
+     "\"PR-INV-31b Gasket\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-31b-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves and Receive Parts closes."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves and Receive Parts closes."
     ]
    },
    {
     "step": 8,
     "results": [
-     "One part, \"PR-INV-31b Gasket\", is listed."
+     "The Inventory list opens."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "One part, \"PR-INV-31b Gasket\", is listed."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The part opens with Total Qty 6.",
      "All 6 are in the location's default storage bin."
@@ -2793,7 +3017,8 @@
    "After the PO was placed, \"PR-INV-33 Lamp\" was made inactive in Inventory."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-33 Lamp\".",
    "Type \"PR-INV-33-1\" in \"Vendor Invoice #\".",
@@ -2806,47 +3031,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-33 Lamp\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-33 Lamp\" is ticked."
+     "Receive Parts opens with \"PR-INV-33 Lamp\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-33-1."
+     "\"PR-INV-33 Lamp\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-33-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves and Receive Parts closes."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves and Receive Parts closes."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Exactly one \"PR-INV-33 Lamp\" is listed: no second part was created.",
      "\"PR-INV-33 Lamp\" is still inactive."
@@ -2879,7 +3110,8 @@
    "After the PO was placed, the part's description was changed in Inventory to \"PR-INV-33b Lamp Renamed\"."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-33b Lamp Renamed\".",
    "Type \"PR-INV-33b-1\" in \"Vendor Invoice #\".",
@@ -2892,47 +3124,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-33b Lamp Renamed\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-33b Lamp Renamed\" is ticked."
+     "Receive Parts opens with \"PR-INV-33b Lamp Renamed\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-33b-1."
+     "\"PR-INV-33b Lamp Renamed\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-33b-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves and Receive Parts closes."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves and Receive Parts closes."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Exactly one part numbered PRINV33B-LMP is listed: no duplicate was created.",
      "Its Total Qty went up by 2."
@@ -2964,7 +3202,8 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-34 Vendor\", with one placed line: \"PR-INV-34 Spark Plug\" with \"Package\" on, 6 items per package, quantity 2 packages, cost $30.00 per package."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-34 Spark Plug\".",
    "Type \"PR-INV-34-1\" in \"Vendor Invoice #\".",
@@ -2979,60 +3218,66 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-34 Spark Plug\". Its line shows Items Per Package 6 and Qty Ordered 2."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-34 Spark Plug\" is ticked."
+     "Receive Parts opens with \"PR-INV-34 Spark Plug\". Its line shows Items Per Package 6 and Qty Ordered 2."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-34-1."
+     "\"PR-INV-34 Spark Plug\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-34-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves and Receive Parts closes."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves and Receive Parts closes."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Total Qty reads 12 (2 packages × 6).",
      "Avg Cost reads $5.00 ($30.00 ÷ 6)."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The line shows quantity 2 at $30.00.",
      "The vendor invoice total reads $60.00 (2 × $30.00)."
@@ -3067,7 +3312,8 @@
    "Have a vendor \"PR-INV-35 Vendor\" and an inventory part \"PR-INV-35 Coolant\" (part number PRINV35-CL, cost $12.00) created for this test. The \"before\" screenshot shows the same steps with quantity 1.3."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click \"New PO\".",
    "Choose \"PR-INV-35 Vendor\" as the vendor.",
    "Choose \"PR-INV-35 Coolant\" in the line's part number.",
@@ -3081,53 +3327,59 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The New Purchase Order window opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The vendor shows \"PR-INV-35 Vendor\"."
+     "The New Purchase Order window opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The line shows \"PR-INV-35 Coolant\"."
+     "The vendor shows \"PR-INV-35 Vendor\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Quantity\" shows 1.3."
+     "The line shows \"PR-INV-35 Coolant\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"PR-INV-35 Coolant\" line, quantity 1.3, moves into the parts table below the line fields."
+     "\"Quantity\" shows 1.3."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The PO saves with no error and its row shows on the list."
+     "The \"PR-INV-35 Coolant\" line, quantity 1.3, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 8,
     "results": [
-     "PO detail opens with the line at quantity 1.3."
+     "The PO saves with no error and its row shows on the list."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "PO detail opens with the line at quantity 1.3."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The quantity shown (1.3) and the line total match the \"before\" screenshot."
     ]
@@ -3159,7 +3411,8 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-35b Vendor\", with one placed line: \"PR-INV-35b Coolant\" (part number PRINV35B-CL), quantity 1.3, cost $12.00. The \"before\" screenshot shows the vendor invoice page of the same receipt done before the deployment."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-35b Coolant\".",
    "Type \"PR-INV-35b-1\" in \"Vendor Invoice #\".",
@@ -3173,53 +3426,59 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-35b Coolant\", Qty Ordered 1.3 and Qty Received 1.3."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-35b Coolant\" is ticked."
+     "Receive Parts opens with \"PR-INV-35b Coolant\", Qty Ordered 1.3 and Qty Received 1.3."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-35b-1."
+     "\"PR-INV-35b Coolant\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-35b-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves with no error."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves with no error."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The vendor invoice page opens."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The vendor invoice page opens."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The line's quantity (1.3), its total and the invoice total match the \"before\" screenshot."
     ]
@@ -3254,7 +3513,8 @@
    "Have a control vendor invoice for this test, PR-INV-36-C, received at midday location time on an earlier day, so its dates cannot move with the time zone."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click \"New PO\".",
    "Choose \"PR-INV-36 Vendor\" as the vendor.",
    "Choose \"PR-INV-36 Filter\" in the line's part number.",
@@ -3273,83 +3533,89 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The New Purchase Order window opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The vendor shows \"PR-INV-36 Vendor\"."
+     "The New Purchase Order window opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The line shows \"PR-INV-36 Filter\"."
+     "The vendor shows \"PR-INV-36 Vendor\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Quantity\" shows 1."
+     "The line shows \"PR-INV-36 Filter\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"PR-INV-36 Filter\" line, quantity 1, moves into the parts table below the line fields."
+     "\"Quantity\" shows 1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The PO saves; its \"Created on\" shows the location's local date, not the computer's date."
+     "The \"PR-INV-36 Filter\" line, quantity 1, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 8,
     "results": [
-     "Receive Parts opens; \"Invoice Date\" starts on the location's local date."
+     "The PO saves; its \"Created on\" shows the location's local date, not the computer's date."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"PR-INV-36 Filter\" is ticked."
+     "Receive Parts opens; \"Invoice Date\" starts on the location's local date."
     ]
    },
    {
     "step": 10,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-36-1."
+     "\"PR-INV-36 Filter\" is ticked."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The receipt saves."
+     "\"Vendor Invoice #\" shows PR-INV-36-1."
     ]
    },
    {
     "step": 12,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 13,
     "results": [
-     "PR-INV-36-1 and the control PR-INV-36-C are listed; PR-INV-36-C keeps the dates it had in the \"before\" screenshot."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 14,
+    "results": [
+     "PR-INV-36-1 and the control PR-INV-36-C are listed; PR-INV-36-C keeps the dates it had in the \"before\" screenshot."
+    ]
+   },
+   {
+    "step": 15,
     "results": [
      "For PR-INV-36-1, Date received, Invoice date and Due date (7 days later) follow the location's local date, as the same columns did in the \"before\" screenshot.",
      "No date follows the computer's date."
@@ -3383,7 +3649,8 @@
    "Have a vendor \"PR-INV-37 Vendor\" and an inventory part \"PR-INV-37 Engine\" (part number PRINV37-ENG) created for this test."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click \"New PO\".",
    "Choose \"PR-INV-37 Vendor\" as the vendor.",
    "Choose \"PR-INV-37 Engine\" in the line's part number.",
@@ -3395,41 +3662,47 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The New Purchase Order window opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The vendor shows \"PR-INV-37 Vendor\"."
+     "The New Purchase Order window opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The line shows \"PR-INV-37 Engine\"."
+     "The vendor shows \"PR-INV-37 Vendor\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Cost\" shows the typed digits."
+     "The line shows \"PR-INV-37 Engine\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The cursor moves to \"Quantity\" and \"Cost\" is not cleared."
+     "\"Cost\" shows the typed digits."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The cursor moves to \"Quantity\" and \"Cost\" is not cleared."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "\"Cost\" shows 56,522.00, with comma grouping and two decimals, as in the \"before\" screenshot."
     ]
@@ -3461,7 +3734,8 @@
    "Have a work order created for this test for the customer \"PR-INV-38 Customer\", not invoiced, with the vendor part \"PR-INV-38 Bulb\" (part number PRINV38-BLB, vendor \"PR-INV-38 Vendor\", quantity 1, cost $4.00, sell price $0.00) ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-38 Bulb\".",
@@ -3474,47 +3748,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-38 Bulb\": Cost $4.00, Sell $0.00."
+     "The work order's PO is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-38 Bulb\" is ticked."
+     "Receive Parts opens with \"PR-INV-38 Bulb\": Cost $4.00, Sell $0.00."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-38-1."
+     "\"PR-INV-38 Bulb\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-38-1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Receive Parts (1)\" is enabled with no blocking tooltip, as in the \"before\" screenshot."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "\"Receive Parts (1)\" is enabled with no blocking tooltip, as in the \"before\" screenshot."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The receipt saves with no question.",
      "\"PR-INV-38 Bulb\" keeps sell price $0.00."
@@ -3734,7 +4014,8 @@
    "Click \"Receive Later\".",
    "Click the \"Lines\" tab.",
    "Click \"Complete\" on the line.",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
@@ -3771,11 +4052,17 @@
    {
     "step": 6,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The work order's PO is still listed with \"Receive\": the vendor receipt is still outstanding."
     ]
@@ -3978,7 +4265,8 @@
    "Use two browser tabs signed in as the same user."
   ],
   "steps": [
-   "In the first tab, open the Purchase Orders list (Parts → Purchase Orders).",
+   "In the first tab, click \"Parts\" in the top menu.",
+   "In the first tab, click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-45 Valve\".",
@@ -3996,78 +4284,84 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-45 Valve\", Cost $40.00 and Sell $90.00."
+     "The work order's PO is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-45 Valve\" is ticked."
+     "Receive Parts opens with \"PR-INV-45 Valve\", Cost $40.00 and Sell $90.00."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-45-1."
+     "\"PR-INV-45 Valve\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-45-1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Cost shows $45.00."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The work order opens."
+     "Cost shows $45.00."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Finance tab opens."
+     "The work order opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The customer invoice is created and the work order shows as invoiced."
+     "The Finance tab opens."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "The customer invoice is created and the work order shows as invoiced."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The receipt is refused with: \"The cost of part PRINV45-VLV can't be changed because its work order is invoiced or paid. Reload the page and try again.\"",
      "Receive Parts stays open with the entries."
     ]
    },
    {
-    "step": 12,
+    "step": 13,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 13,
+    "step": 14,
     "results": [
      "No vendor invoice PR-INV-45-1 is listed: nothing in the receipt saved. Clearing the search shows the list's other vendor invoices again."
     ]
@@ -4099,7 +4393,8 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-47 Vendor\", with one placed line: \"PR-INV-47 Filter\", quantity 6, cost $14.00."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-47 Filter\".",
    "Type \"PR-INV-47-1\" in \"Vendor Invoice #\".",
@@ -4112,47 +4407,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-47 Filter\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-47 Filter\" is ticked."
+     "Receive Parts opens with \"PR-INV-47 Filter\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-47-1."
+     "\"PR-INV-47 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-47-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves and Receive Parts closes."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves and Receive Parts closes."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Total Qty reads 10 (4 + 6).",
      "Avg Cost reads $12.40 ((4 × $10.00 + 6 × $14.00) ÷ 10 = $124.00 ÷ 10)."
@@ -4184,7 +4485,8 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-47b Vendor\", with one placed line: \"PR-INV-47b Filter\", quantity 2, cost $8.00."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-47b Filter\".",
    "Type \"PR-INV-47b-1\" in \"Vendor Invoice #\".",
@@ -4198,53 +4500,59 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-47b Filter\" at Cost $8.00."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-47b Filter\" is ticked."
+     "Receive Parts opens with \"PR-INV-47b Filter\" at Cost $8.00."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-47b-1."
+     "\"PR-INV-47b Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-47b-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Cost shows $8.50."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "Cost shows $8.50."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The PO is listed in the search results."
+     "The receipt saves."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The PO is listed in the search results."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "PO detail opens.",
      "The \"PR-INV-47b Filter\" line shows cost $8.50.",
@@ -4278,7 +4586,8 @@
    "Have an inventory PO created for this test for the vendor \"PR-INV-47c Vendor\", with one placed line: \"PR-INV-47c Filter\", quantity 4, with no cost."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-47c Filter\".",
    "Type \"PR-INV-47c-1\" in \"Vendor Invoice #\".",
@@ -4292,53 +4601,59 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-47c Filter\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-47c Filter\" is ticked."
+     "Receive Parts opens with \"PR-INV-47c Filter\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-47c-1."
+     "\"PR-INV-47c Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-47c-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Cost stays blank."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves and Receive Parts closes."
+     "Cost stays blank."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves and Receive Parts closes."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "Total Qty reads 8 (4 + 4).",
      "Avg Cost reads $5.00 ((4 × $10.00 + 4 × $0.00) ÷ 8 = $40.00 ÷ 8)."
@@ -4371,7 +4686,8 @@
    "Have an inventory PO created for this test at the location you work at, for the vendor \"PR-INV-47d Vendor\", with one placed line: \"PR-INV-47d Filter\", quantity 2, cost $16.00."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-47d Filter\".",
    "Type \"PR-INV-47d-1\" in \"Vendor Invoice #\".",
@@ -4385,53 +4701,59 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with \"PR-INV-47d Filter\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-47d Filter\" is ticked."
+     "Receive Parts opens with \"PR-INV-47d Filter\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-47d-1."
+     "\"PR-INV-47d Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-47d-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves and Receive Parts closes."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory list opens; \"PR-INV-47d Filter\" reads Avg Cost $13.00 ((2 × $10.00 + 2 × $16.00) ÷ 4)."
+     "The receipt saves and Receive Parts closes."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The second location's Inventory list shows."
+     "The Inventory list opens; \"PR-INV-47d Filter\" reads Avg Cost $13.00 ((2 × $10.00 + 2 × $16.00) ÷ 4)."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The second location's Inventory list shows."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "Total Qty reads 3.",
      "Avg Cost still reads $20.00."
@@ -5309,9 +5631,12 @@
    "Click the vendor payment action.",
    "Apply credit PR-INV-60-C1 to the payment.",
    "Save the payment.",
-   "Open Returns › Credits.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
+   "Open \"Credits\".",
    "Type \"PR-INV-60-C1\" in the list's search.",
-   "In QuickBooks, open the bill and the credit for this vendor."
+   "In QuickBooks, open the bill for this vendor.",
+   "In QuickBooks, open the credit for this vendor."
   ],
   "expected": [
    {
@@ -5347,19 +5672,37 @@
    {
     "step": 6,
     "results": [
-     "The Credits tab opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 7,
     "results": [
-     "PR-INV-60-C1 shows as closed (fully applied)."
+     "The Returns page opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "In QuickBooks, both the bill and the credit are closed."
+     "The Credits tab opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "PR-INV-60-C1 shows as closed (fully applied)."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "In QuickBooks, the bill is closed."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "In QuickBooks, the credit is closed."
     ]
    }
   ],
@@ -5851,7 +6194,8 @@
    "Have a work order created for this test for the customer \"PR-INV-65 Customer\", not invoiced, with the vendor part \"PR-INV-65 Hose\" (part number PRINV65-HOS, vendor \"PR-INV-65 Vendor\", quantity 3) ordered on its PO with 1 of the 3 received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Hover over the part number of \"PR-INV-65 Hose\"."
@@ -5860,23 +6204,29 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed with Partial Delivery."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-65 Hose\" and 2 still to receive."
+     "The work order's PO is listed with Partial Delivery."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "Receive Parts opens with \"PR-INV-65 Hose\" and 2 still to receive."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The part number PRINV65-HOS shows as read-only text, not a field.",
      "A tooltip gives the reason it is locked."
@@ -5907,7 +6257,8 @@
    "Have a work order created for this test for the customer \"PR-INV-65b Customer\", completed and invoiced, with the vendor part \"PR-INV-65b Hose\" (part number PRINV65B-HOS, vendor \"PR-INV-65b Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Hover over the part number of \"PR-INV-65b Hose\"."
@@ -5916,23 +6267,29 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-65b Hose\"."
+     "The work order's PO is listed."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "Receive Parts opens with \"PR-INV-65b Hose\"."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The part number PRINV65B-HOS shows as read-only text, not a field.",
      "A tooltip gives the reason it is locked."
@@ -5963,7 +6320,8 @@
    "Have an inventory PO created for this test for \"PR-INV-66 Vendor\", with one placed line that has no part number, description \"PR-INV-66 Bracket\", quantity 2, cost $6.00."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Type \"PRINV66-BRK\" in the part number of \"PR-INV-66 Bracket\".",
    "Tick \"PR-INV-66 Bracket\".",
@@ -5977,53 +6335,59 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens; \"PR-INV-66 Bracket\" shows an empty part-number field that can be typed in."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part number shows PRINV66-BRK."
+     "Receive Parts opens; \"PR-INV-66 Bracket\" shows an empty part-number field that can be typed in."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-66 Bracket\" is ticked."
+     "The part number shows PRINV66-BRK."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-66-1."
+     "\"PR-INV-66 Bracket\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-66-1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "\"PR-INV-66 Bracket\" is listed with part number PRINV66-BRK."
     ]
@@ -6053,7 +6417,8 @@
    "Have an Internal work order created for this test, closed, with the vendor part \"PR-INV-66b Seal\" (part number PRINV66B-SL, vendor \"PR-INV-66b Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\"."
   ],
@@ -6061,17 +6426,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The work order's PO is listed."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "Receive Parts opens with \"PR-INV-66b Seal\".",
      "The part number PRINV66B-SL shows as read-only text, not a field."
@@ -6157,18 +6528,25 @@
    "Have an inventory part created for this test, \"PR-INV-66d Filter\" (part number PRINV66D-FLT), and an inventory PO for \"PR-INV-66d Vendor\" with one placed line of it, quantity 2."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "Receive Parts opens with \"PR-INV-66d Filter\".",
      "The description \"PR-INV-66d Filter\" shows as read-only text, not a field."
@@ -6199,7 +6577,8 @@
    "Have a work order created for this test for the customer \"PR-INV-66e Customer\", completed and invoiced, with the vendor part \"PR-INV-66e Hose\" (part number PRINV66E-HOS, vendor \"PR-INV-66e Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\"."
   ],
@@ -6207,17 +6586,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The work order's PO is listed."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "Receive Parts opens with \"PR-INV-66e Hose\".",
      "The description \"PR-INV-66e Hose\" shows as read-only text, not a field."
@@ -6386,7 +6771,8 @@
    "Have two POs on staging for this test: one placed inventory PO for \"PR-INV-68 Vendor\" created before the deployment, and one Draft PO for \"PR-INV-68 Vendor\" created after it."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"PR-INV-68 Vendor\" in the list's search.",
    "Put the attached \"before\" screenshot side by side with the screen."
   ],
@@ -6394,17 +6780,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Both POs of this test are listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "Both POs of this test are listed."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "Every column of the \"before\" screenshot is still there with the same name and order; a new column may be added beside them.",
      "The Draft PO's row shows the same columns."
@@ -6435,7 +6827,8 @@
    "Have a work order created for this test for the customer \"PR-INV-69 Customer\", whose PO holds two ordered parts: \"PR-INV-69 Filter\" from \"PR-INV-69 Napa\" (ordered first) and \"PR-INV-69 Belt\" from \"PR-INV-69 Dayco\"."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "Hover over the Vendor cell of the row."
   ],
@@ -6443,18 +6836,24 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "Exactly one row is listed for the work order's PO.",
      "Its Vendor column reads \"PR-INV-69 Napa +1\"."
     ]
    },
    {
-    "step": 3,
+    "step": 4,
     "results": [
      "A tooltip lists both \"PR-INV-69 Napa\" and \"PR-INV-69 Dayco\"."
     ]
@@ -6485,7 +6884,8 @@
    "Have an inventory PO created for this test for \"PR-INV-70 Vendor\", with two placed lines: \"PR-INV-70 Filter\" (part number PRINV70-FLT, quantity 1) and \"PR-INV-70 Belt\" (part number PRINV70-BLT, quantity 1)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-70 Filter\".",
    "Type \"PR-INV-70-1\" in \"Vendor Invoice #\".",
@@ -6501,65 +6901,71 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with both lines."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-70 Filter\" is ticked."
+     "Receive Parts opens with both lines."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-70-1."
+     "\"PR-INV-70 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-70-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves; the PO is still on the list with Partial Delivery."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Receive Parts opens with \"PR-INV-70 Belt\" still to receive."
+     "The receipt saves; the PO is still on the list with Partial Delivery."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"PR-INV-70 Belt\" is ticked."
+     "Receive Parts opens with \"PR-INV-70 Belt\" still to receive."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-70-2."
+     "\"PR-INV-70 Belt\" is ticked."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The receipt saves; the PO leaves the Purchase Orders list, while the list's other open POs stay."
+     "\"Vendor Invoice #\" shows PR-INV-70-2."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "The receipt saves; the PO leaves the Purchase Orders list, while the list's other open POs stay."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The search finds the PO with status Fulfilled."
     ]
@@ -6589,18 +6995,25 @@
    "Have two inventory POs created for this test for \"PR-INV-71 Vendor\": one placed and not received (status Ordered), and one with one of its two lines received (status Partial Delivery)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"PR-INV-71 Vendor\" in the list's search."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "Both POs are listed.",
      "The Ordered row shows a \"Receive\" button.",
@@ -6632,18 +7045,25 @@
    "Have an inventory PO created for this test for \"PR-INV-72 Vendor\", placed and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"PR-INV-72 Vendor\" in the list's search."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "The PO is listed.",
      "Its row has no tick box, and no \"Receive Selected\" button shows."
@@ -6675,7 +7095,8 @@
    "Have an inventory PO created for this test for \"PR-INV-72b Vendor\", placed and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"PR-INV-72b Vendor\" in the list's search.",
    "Tick the PO's row."
   ],
@@ -6683,17 +7104,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO is listed with a tick box."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The PO is listed with a tick box."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The row is ticked.",
      "\"Receive Selected\" shows."
@@ -6727,7 +7154,8 @@
    "Have three inventory POs on staging for \"PR-INV-74 Vendor\", made before the deployment on three different days."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"PR-INV-74 Vendor\" in the list's search.",
    "Put the attached \"before\" screenshot side by side with the screen."
   ],
@@ -6735,17 +7163,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The three POs are listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The three POs are listed."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "They are listed newest first, in the same order as in the \"before\" screenshot."
     ]
@@ -6777,7 +7211,8 @@
    "Have an inventory PO on staging made before the deployment by \"PR-INV-74b Tester\" for \"PR-INV-74b Vendor\", with the note \"PR-INV-74b Rush note\". The \"before\" screenshots show the list searched by each value below."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"PR-INV-74b Rush note\" in the list's search.",
    "Replace the search with \"PR-INV-74b Tester\".",
    "Replace the search with the PO number.",
@@ -6787,13 +7222,13 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
@@ -6810,6 +7245,12 @@
    },
    {
     "step": 5,
+    "results": [
+     "The PO is listed."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The results for each search match the \"before\" screenshots."
     ]
@@ -6841,7 +7282,8 @@
    "Have an inventory PO on staging made before the deployment for \"PR-INV-74c Vendor\", status Ordered, with a total of $437.19. The \"before\" screenshots show the list searched by each value below."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"437.19\" in the list's search.",
    "Replace the search with the PO's date as the list shows it.",
    "Replace the search with \"Ordered\".",
@@ -6851,13 +7293,13 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
@@ -6869,11 +7311,17 @@
    {
     "step": 4,
     "results": [
-     "The PO is listed among the Ordered POs."
+     "The PO is listed."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The PO is listed among the Ordered POs."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The results for each search match the \"before\" screenshots."
     ]
@@ -6953,7 +7401,8 @@
    "Have an inventory PO created for this test for \"PR-INV-76 Vendor\", with one placed line: \"PR-INV-76 Filter\" (part number PRINV76-FLT, quantity 2, cost $7.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-76 Filter\".",
    "Type \"PR-INV-76-1\" in \"Vendor Invoice #\".",
@@ -6964,36 +7413,42 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "Receive Parts opens.",
      "No cost, subtotal, tax or total values show."
     ]
    },
    {
-    "step": 3,
+    "step": 4,
     "results": [
      "\"PR-INV-76 Filter\" is ticked."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "\"Vendor Invoice #\" shows PR-INV-76-1."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "\"Invoice Date\" shows the date."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The receipt saves."
     ]
@@ -7023,18 +7478,25 @@
    "Have an inventory PO created for this test for \"PR-INV-76b Vendor\", with one placed line: \"PR-INV-76b Filter\" (part number PRINV76B-FLT, quantity 2)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click the PO's row."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "PO detail opens with \"PR-INV-76b Filter\".",
      "No button to add a part to the PO shows, and no \"Receive\" button shows."
@@ -7066,7 +7528,8 @@
    "Have a vendor \"PR-INV-78 Vendor\" matched to a QuickBooks vendor, and an inventory PO for it created for this test with one placed line: \"PR-INV-78 Filter\" (part number PRINV78-FLT, quantity 2, cost $8.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-78 Filter\".",
    "Type \"PR-INV-78-1\" in \"Vendor Invoice #\".",
@@ -7078,41 +7541,47 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-78 Filter\" is ticked."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-78-1."
+     "\"PR-INV-78 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-78-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves with no hold badge."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The receipt saves with no hold badge."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "A bill PR-INV-78-1 for \"PR-INV-78 Vendor\" of $16.00 (2 × $8.00) is in QuickBooks with no one exporting it by hand."
     ]
@@ -7143,7 +7612,8 @@
    "Have an inventory PO created for this test for \"PR-INV-78b Vendor\", with one placed line: \"PR-INV-78b Filter\" (part number PRINV78B-FLT, quantity 2, cost $8.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-78b Filter\".",
    "Type \"PR-INV-78b-1\" in \"Vendor Invoice #\".",
@@ -7155,41 +7625,47 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-78b Filter\" is ticked."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-78b-1."
+     "\"PR-INV-78b Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-78b-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves with no hold badge."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The receipt saves with no hold badge."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "A bill PR-INV-78b-1 for \"PR-INV-78b Vendor\" of $16.00 (2 × $8.00) is in Accounting Hub."
     ]
@@ -7223,7 +7699,8 @@
    "Have an inventory PO created for this test for \"PR-INV-81 Vendor\", with one placed line: \"PR-INV-81 Filter\" (part number PRINV81-FLT, quantity 1, cost $8.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-81 Filter\".",
    "Type \"PR-INV-81-1\" in \"Vendor Invoice #\".",
@@ -7236,47 +7713,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-81 Filter\" is ticked."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-81-1."
+     "\"PR-INV-81 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-81-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "No bill is found, while the company's other bills still list."
+     "The receipt saves."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "No bill is found, while the company's other bills still list."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The Vendor Invoices row and its export state match the \"before\" screenshot of the same steps."
     ]
@@ -7309,7 +7792,8 @@
    "Have an inventory PO on staging created before the deployment with no vendor chosen, holding one line \"PR-INV-83 Filter\" (part number PRINV83-FLT, quantity 1, cost $8.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the PO number in the list's search.",
    "Hover over \"Receive\" on the PO's row.",
    "Open the Vendor Bill Export in Reports.",
@@ -7320,35 +7804,41 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO is listed with no vendor, and its \"Receive\" is disabled."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The tooltip reads \"Choose a vendor for this PO first.\""
+     "The PO is listed with no vendor, and its \"Receive\" is disabled."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Vendor Bill Export opens."
+     "The tooltip reads \"Choose a vendor for this PO first.\""
     ]
    },
    {
     "step": 5,
     "results": [
-     "The export shows no row for this PO, while other rows of the day show."
+     "The Vendor Bill Export opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The export shows no row for this PO, while other rows of the day show."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The PO's row and the export match the \"before\" screenshots."
     ]
@@ -7569,7 +8059,8 @@
    "Have an inventory PO created for this test for \"PR-INV-87 Vendor\", with one placed line: \"PR-INV-87 Filter\" (part number PRINV87-FLT, quantity 2, cost $5.00, line total $10.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-87 Filter\".",
    "Type \"PR-INV-87-1\" in \"Vendor Invoice #\".",
@@ -7585,66 +8076,72 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-87 Filter\" is ticked."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-87-1."
+     "\"PR-INV-87 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-87-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Qty Received\" shows 3."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "A confirmation about receiving more than ordered shows."
+     "\"Qty Received\" shows 3."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The receipt saves."
+     "A confirmation about receiving more than ordered shows."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The PO shows in the results."
+     "The receipt saves."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The PO shows in the results."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "PO detail opens.",
      "The line's quantity reads 3 and its total $15.00 (3 × $5.00)."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "The PO's quantity and total after the over-receipt match the \"before\" screenshot of the same steps."
     ]
@@ -7677,7 +8174,8 @@
    "Have, on staging, an inventory PO for \"PR-INV-88 Vendor\" received as vendor invoice PR-INV-88-1 at the first location, and another received as vendor invoice PR-INV-88-2 at the second location."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"PR-INV-88 Vendor\" in the list's search.",
    "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-INV-88\" in the list's search.",
@@ -7687,29 +8185,35 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Only the first location's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Vendor Invoices list opens."
+     "Only the first location's PO is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Only PR-INV-88-1 is listed; PR-INV-88-2 is not."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "Only PR-INV-88-1 is listed; PR-INV-88-2 is not."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "Both lists match the \"before\" screenshots taken at the same location."
     ]
@@ -7738,11 +8242,32 @@
    "Sign in as a user whose role has 'Settings → App Settings'."
   ],
   "steps": [
-   "Open Settings → Work Orders."
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"Settings\" in the left navigation.",
+   "Click the \"Work Orders\" tab."
   ],
   "expected": [
    {
     "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The settings pages open with their left navigation."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The Parts switches \"Require Ordering Parts\", \"Require Receiving Parts Before Completion\" and \"Require Picking Inventory Parts\" show.",
      "\"Alternate purchase order numbering\" shows below them."
@@ -7778,18 +8303,39 @@
    "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result."
   ],
   "steps": [
-   "Open Settings → Work Orders.",
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"Settings\" in the left navigation.",
+   "Click the \"Work Orders\" tab.",
    "Put the attached \"before\" screenshot side by side with the screen."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Work Orders settings open."
+     "The profile menu opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The settings pages open with their left navigation."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Settings page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Work Orders settings open."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The names, descriptions and order of the three Parts switches match the \"before\" screenshot."
     ]
@@ -7824,7 +8370,8 @@
    "Have a work order created for this test for the customer \"PR-INV-90 Customer\", with a vendor part that has no part number, described \"PR-INV-90 Custom Bracket\" (vendor \"PR-INV-90 Vendor\", quantity 1), ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-90 Custom Bracket\".",
@@ -7839,59 +8386,65 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The work order's PO is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-90 Custom Bracket\" is ticked."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-90-1."
+     "\"PR-INV-90 Custom Bracket\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-90-1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 9,
     "results": [
-     "No inventory part is found for it, and no Part History exists for it."
+     "The Inventory list opens."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "No inventory part is found for it, and no Part History exists for it."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The search result matches the \"before\" screenshot of the same steps."
     ]
@@ -7920,7 +8473,8 @@
    "Have a work order created for this test for the customer \"PR-INV-43 Customer\", not invoiced, with the vendor part \"PR-INV-43 Rotor\" (part number PRINV43-RTR, vendor \"PR-INV-43 Vendor\", quantity 1, cost $60.00, sell price $90.00) ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-43 Rotor\".",
@@ -7933,48 +8487,54 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-43 Rotor\": Cost $60.00, Sell $90.00."
+     "The work order's PO is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-43 Rotor\" is ticked."
+     "Receive Parts opens with \"PR-INV-43 Rotor\": Cost $60.00, Sell $90.00."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"PR-INV-43 Rotor\" is ticked."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "Sell changes to $99.00 ($66.00 × 1.5, keeping the 1.5 markup of $90.00 ÷ $60.00).",
      "The notice reads \"Updating the cost also updates the sell price to keep the margin.\""
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "\"Vendor Invoice #\" shows PR-INV-43-1."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "\"Invoice Date\" shows the date."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The receipt saves and \"PR-INV-43 Rotor\" shows cost $66.00 and sell price $99.00."
     ]
@@ -8007,7 +8567,8 @@
    "Have a work order created for this test for the customer \"PR-INV-43b Customer\", not invoiced, with the vendor part \"PR-INV-43b Rotor\" (part number PRINV43B-RTR, vendor \"PR-INV-43b Vendor\", quantity 1) that had no cost when its sell price was typed as $85.00, ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-43b Rotor\".",
@@ -8020,47 +8581,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-43b Rotor\": no cost, Sell $85.00."
+     "The work order's PO is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-43b Rotor\" is ticked."
+     "Receive Parts opens with \"PR-INV-43b Rotor\": no cost, Sell $85.00."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Sell stays $85.00."
+     "\"PR-INV-43b Rotor\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-43b-1."
+     "Sell stays $85.00."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-43b-1."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "\"Invoice Date\" shows the date."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The receipt saves and \"PR-INV-43b Rotor\" shows cost $50.00 and sell price $85.00."
     ]
@@ -8266,7 +8833,8 @@
    "Have an inventory PO created for this test for \"PR-INV-80 Vendor\", with one placed line: \"PR-INV-80 Filter\" (part number PRINV80-FLT, quantity 1, cost $8.00)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-80 Filter\".",
    "Type \"PR-INV-80-1\" in \"Vendor Invoice #\".",
@@ -8279,47 +8847,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-80 Filter\" is ticked."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-80-1."
+     "\"PR-INV-80 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-80-1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "PR-INV-80-1 is listed: the receipt stayed saved.",
      "The vendor invoice shows that sending to Accounting Hub failed, with a way to send it again."
@@ -8350,7 +8924,8 @@
    "Have an inventory PO created for this test for \"PR-INV-77 Vendor\", with two placed lines, none received: \"PR-INV-77 Filter\" (part number PRINV77-FLT) and \"PR-INV-77 Belt\" (part number PRINV77-BLT)."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click the PO's row.",
    "Open the ⋮ on the \"PR-INV-77 Filter\" line.",
    "Open the ⋮ at the top of PO detail."
@@ -8359,24 +8934,30 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens with both lines."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "PO detail opens with both lines."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The line's menu opens.",
      "It offers no \"Remove Item\"."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The menu shows \"Expand All Rows\" and \"Collapse All Rows\".",
      "It offers no \"Delete PO\"."
@@ -8412,7 +8993,8 @@
    "Open the work order.",
    "Click \"Delete\" on the work order.",
    "Confirm the deletion.",
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search."
   ],
   "expected": [
@@ -8437,11 +9019,17 @@
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "No PO is listed for the deleted work order, while the list's other POs still show."
     ]
@@ -8471,7 +9059,8 @@
    "Have a work order created for this test for the customer \"PR-INV-73 Customer\", with the vendor part \"PR-INV-73 Pump\" (part number PRINV73-PMP, vendor \"PR-INV-73 Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "Click the PO's row."
   ],
@@ -8479,17 +9068,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed with a \"Receive\" button."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The work order's PO is listed with a \"Receive\" button."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "PO detail opens with a \"Receive\" button."
     ]
@@ -8521,7 +9116,8 @@
    "Have a work order created for this test for the customer \"PR-INV-91 Customer\", with the vendor part \"PR-INV-91 Hose\" (part number PRINV91-HOS, vendor \"PR-INV-91 Vendor\", quantity 3) ordered on its PO and not received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
    "On the PO's row, click \"Receive\".",
    "Tick \"PR-INV-91 Hose\".",
@@ -8534,47 +9130,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The work order's PO is listed."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with \"PR-INV-91 Hose\", Qty Ordered 3."
+     "The work order's PO is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-91 Hose\" is ticked."
+     "Receive Parts opens with \"PR-INV-91 Hose\", Qty Ordered 3."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Qty Received\" shows 1."
+     "\"PR-INV-91 Hose\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-91-1."
+     "\"Qty Received\" shows 1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "\"Vendor Invoice #\" shows PR-INV-91-1."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "\"Invoice Date\" shows the date."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The receipt saves with no question about the delivery status.",
      "The PO stays listed with Partial Delivery and a \"Receive\" button for the other 2."
@@ -8607,7 +9209,8 @@
    "Have an inventory part created for this test, \"PR-INV-32 Oil Filter\", with part number PRINV32OF51, on a placed inventory PO for \"PR-INV-32 Vendor\" with two other lines."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "On the PO's row, click \"Receive\".",
    "Type \"prinv32 of51\" in the part search.",
    "Replace the search with \"PRINV32-OF-51\".",
@@ -8618,19 +9221,19 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens with all three lines."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Only \"PR-INV-32 Oil Filter\" is listed."
+     "Receive Parts opens with all three lines."
     ]
    },
    {
@@ -8647,6 +9250,12 @@
    },
    {
     "step": 6,
+    "results": [
+     "Only \"PR-INV-32 Oil Filter\" is listed."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "Only \"PR-INV-32 Oil Filter\" is listed."
     ]

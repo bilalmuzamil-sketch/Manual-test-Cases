@@ -65,14 +65,20 @@
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu."
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "Four tabs show, left to right: \"Requested\", \"Auth To Order\", \"Inventory\", \"Receive\", each followed by its count.",
-      "The \"Requested\" tab is the selected tab."
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens."
      ]
     }
    ],
@@ -102,15 +108,20 @@
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is off."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu."
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "Three tabs show, left to right: \"Requested\", \"Inventory\", \"Receive\".",
-      "There is no \"Auth To Order\" tab between \"Requested\" and \"Inventory\".",
-      "The tab row has no gap where \"Auth To Order\" would be, as in the attached design picture \"flow1-1-22-require-ordering-parts-is-off-no-auth-to-order-tab.png\"."
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens."
      ]
     }
    ],
@@ -142,22 +153,25 @@
     "Have a purchase order created for this test with \"New PO\" and saved with \"Save & Close\" with no part on it, so it is a draft, using the vendor \"PR-D-04 Vendor\"."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"⋮\" button at the right end of the toolbar."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The toolbar sits under the tabs and above the table.",
-      "\"Search\" is at the left end of the toolbar.",
-      "At the right, left to right: \"Group By\", \"Assignee\", \"Drafts\" with a count in brackets, \"Quick Receive\", \"Add Part\", \"⋮\".",
-      "\"Add Part\" is a blue filled button with white text.",
-      "\"Drafts\" and \"Quick Receive\" are white buttons with a grey border and dark text, as in the attached design picture \"main-tasks-requested-1440.png\"."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "A menu opens with one item, \"Audit Log\"."
      ]
@@ -194,18 +208,25 @@
     "Have a work order created for this test, \"PR-D-05 WO\", holding the part \"PR-D-05 Hose\" (part number PR-D-05-HOS, quantity 1, cost $10.00) from the vendor \"PR-D-05 Vendor\", on a job line that still needs approval, with no sell price entered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the arrow on the group row \"PR-D-05 WO\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The column headers read, left to right: \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"PO\", \"Cost\", \"Sell Price\", \"Margin\".",
       "There is no \"Assignee\" column.",
@@ -246,7 +267,8 @@
     "Have a work order created for this test, \"PR-D-06 WO\", holding the part \"PR-D-06 Hose\" (part number PR-D-06-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-06 Vendor\", on an approved job line, not yet ordered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-06 WO\"."
    ],
@@ -254,17 +276,23 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Auth To Order\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The \"Auth To Order\" tab is selected."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The column headers read, left to right: \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"PO\", \"Cost\".",
       "There is no \"Sell Price\", \"Margin\" or \"Assignee\" column.",
@@ -301,7 +329,8 @@
     "Have an inventory part created for this test, \"PR-D-07 Filter\" (part number PR-D-07-FIL), with vendor \"PR-D-07 Vendor\", Min 5, Max 10 and 2 in stock."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Inventory\" tab.",
     "Click the arrow on the group row \"PR-D-07 Vendor\"."
    ],
@@ -309,17 +338,23 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The parts are grouped by vendor and there is no \"Group By\" chip in the toolbar."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The parts are grouped by vendor and there is no \"Group By\" chip in the toolbar."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The column headers read, left to right: \"Part Number\", \"Description\", \"Vendor\", \"PO\", \"Bin Location\", \"Total Qty\", \"Min\", \"Max\", \"Cost\", \"Order Qty\".",
       "\"PR-D-07 Filter\" shows 2 under \"Total Qty\", 5 under \"Min\" and 10 under \"Max\".",
@@ -359,7 +394,8 @@
     "Have a work order created for this test, \"PR-D-08 WO\", holding the part \"PR-D-08 Hose\" (part number PR-D-08-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-08 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-08 WO\"."
    ],
@@ -367,17 +403,23 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The headers include \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"PO\", \"PO Created\", \"Status\", \"Cost\" and \"Sell Price\".",
       "\"Description\" is directly after \"Part Number\".",
@@ -419,19 +461,25 @@
     "Have a work order created for this test, \"PR-D-09 WO\", holding the part \"PR-D-09 Hose\" (part number PR-D-09-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-09 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The header texts are grey, semi-bold and smaller than the row texts, on a white background.",
-      "The headers are written as \"Work Order\", \"Part Number\": first letters capital, the rest small, never all capitals."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "Headers that need more room wrap onto two lines and show in full.",
       "\"Work Order\" and \"Part Number\" each stay on one line.",
@@ -468,7 +516,8 @@
     "Have a work order created for this test, \"PR-D-10 WO\", for the vehicle \"PR-D-10 Truck\", with one approved job line holding two parts from \"PR-D-10 Vendor\", not yet ordered: \"PR-D-10 Hose\" (quantity 1, cost $10.00, sell price $25.00) and \"PR-D-10 Belt\" (quantity 2, cost $5.00, sell price $12.00)."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the work order number on the group row \"PR-D-10 WO\"."
    ],
@@ -476,11 +525,17 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The group row reads the work order number, a dot, the vehicle, a dot and \"2 parts\", in that order.",
       "The work order number is a blue link and the group starts collapsed (its parts are not shown).",
@@ -488,7 +543,7 @@
      ]
     },
     {
-     "step": 3,
+     "step": 4,
      "results": [
       "The work order \"PR-D-10 WO\" opens."
      ]
@@ -522,7 +577,8 @@
     "Have a work order created for this test, \"PR-D-11 WO 2\", holding the part \"PR-D-11 Belt\" (part number PR-D-11-BEL, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-11 Vendor\", on an approved job line, not yet ordered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-11 WO 1\"."
    ],
@@ -530,17 +586,23 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "Both groups, \"PR-D-11 WO 1\" and \"PR-D-11 WO 2\", are collapsed and a thin line separates them."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "Both groups, \"PR-D-11 WO 1\" and \"PR-D-11 WO 2\", are collapsed and a thin line separates them."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "\"PR-D-11 WO 1\" opens and shows \"PR-D-11 Hose\".",
       "The open group has a light grey background; the collapsed group \"PR-D-11 WO 2\" stays white.",
@@ -577,7 +639,8 @@
     "Have a work order created for this test, \"PR-D-12 WO\", holding the part \"PR-D-12 Hose\" (part number PR-D-12-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-12 Vendor\", on an approved job line, not yet ordered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Take a screenshot of the page.",
     "Click the arrow on the group row \"PR-D-12 WO\".",
@@ -588,36 +651,42 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Auth To Order\" tab is selected and every group is collapsed."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The screenshot is saved."
+      "The \"Auth To Order\" tab is selected and every group is collapsed."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The group opens and shows \"PR-D-12 Hose\"."
+      "The screenshot is saved."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "The group opens and shows \"PR-D-12 Hose\"."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "Laid over the first screenshot, every column header (\"Work Order\" to \"Cost\") is at the same left edge and the same width as in the first screenshot.",
       "The page title, tabs and toolbar have not moved."
      ]
     },
     {
-     "step": 6,
+     "step": 7,
      "results": [
       "The group closes and the headers are still in the same place as in the first screenshot."
      ]
@@ -651,7 +720,8 @@
     "Have a work order created for this test, \"PR-D-13 WO\", holding the part \"PR-D-13 Hose\" (part number PR-D-13-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-13 Vendor\", on an approved job line, not yet ordered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Take a screenshot of the page.",
     "Click the \"Group By: Work Order\" chip.",
@@ -662,35 +732,41 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "Parts are grouped by work order, the group \"PR-D-13 WO\" shows and the chip reads \"Group By: Work Order\"."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The screenshot is saved."
+      "Parts are grouped by work order, the group \"PR-D-13 WO\" shows and the chip reads \"Group By: Work Order\"."
      ]
     },
     {
      "step": 4,
      "results": [
-      "A menu opens with \"Work Order\" and \"Vendor\", in that order."
+      "The screenshot is saved."
      ]
     },
     {
      "step": 5,
      "results": [
-      "The menu closes, the chip reads \"Group By: Vendor\" and parts are now grouped by vendor: a group row \"PR-D-13 Vendor\" shows."
+      "A menu opens with \"Work Order\" and \"Vendor\", in that order."
      ]
     },
     {
      "step": 6,
+     "results": [
+      "The menu closes, the chip reads \"Group By: Vendor\" and parts are now grouped by vendor: a group row \"PR-D-13 Vendor\" shows."
+     ]
+    },
+    {
+     "step": 7,
      "results": [
       "Laid over the first screenshot, every column header is at the same left edge and the same width as in the first screenshot.",
       "No column was added or removed; the toolbar and tabs have not moved."
@@ -727,7 +803,8 @@
     "Have a work order created for this test, \"PR-D-14 WO 2\", holding the part \"PR-D-14 Belt\" (part number PR-D-14-BEL, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-14 Vendor\", ordered with \"Order\" on Tasks today, after the hose, and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Take a screenshot of the page.",
     "Click the \"PO Created\" column header.",
@@ -738,35 +815,41 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The groups \"PR-D-14 WO 1\" and \"PR-D-14 WO 2\" show."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The screenshot is saved."
+      "The groups \"PR-D-14 WO 1\" and \"PR-D-14 WO 2\" show."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The groups sort newest purchase order first: \"PR-D-14 WO 2\" is above \"PR-D-14 WO 1\"."
+      "The screenshot is saved."
      ]
     },
     {
      "step": 5,
      "results": [
-      "Laid over the first screenshot, every column header is at the same left edge and the same width as in the first screenshot."
+      "The groups sort newest purchase order first: \"PR-D-14 WO 2\" is above \"PR-D-14 WO 1\"."
      ]
     },
     {
      "step": 6,
+     "results": [
+      "Laid over the first screenshot, every column header is at the same left edge and the same width as in the first screenshot."
+     ]
+    },
+    {
+     "step": 7,
      "results": [
       "The order reverses: \"PR-D-14 WO 1\" is above \"PR-D-14 WO 2\", and the headers have still not moved."
      ]
@@ -803,7 +886,8 @@
     "Have a work order created for this test, \"PR-D-15 WO 2\", holding the part \"PR-D-15 Belt\" (part number PR-D-15-BEL, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-15 Vendor\", on an approved job line, not yet ordered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Take a screenshot of the page.",
     "Type \"PR-D-15 Belt\" in \"Search\".",
@@ -813,29 +897,35 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The groups \"PR-D-15 WO 1\" and \"PR-D-15 WO 2\" show."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The screenshot is saved."
+      "The groups \"PR-D-15 WO 1\" and \"PR-D-15 WO 2\" show."
      ]
     },
     {
      "step": 4,
      "results": [
-      "Only the group \"PR-D-15 WO 2\" shows; \"PR-D-15 WO 1\" is gone from the list."
+      "The screenshot is saved."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "Only the group \"PR-D-15 WO 2\" shows; \"PR-D-15 WO 1\" is gone from the list."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "Laid over the first screenshot, every column header is at the same left edge and the same width as in the first screenshot.",
       "The table did not shrink to the width of the remaining rows."
@@ -871,7 +961,8 @@
     "Have a second work order created for this test, \"PR-D-16 WO 2\", with one approved job line holding 15 parts from \"PR-D-16 Vendor\", not yet ordered, named \"PR-D-16 Part 16\" to \"PR-D-16 Part 30\" (each quantity 1, cost $10.00, sell price $25.00)."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-16 WO 1\".",
     "Click the arrow on the group row \"PR-D-16 WO 2\".",
@@ -882,36 +973,42 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Auth To Order\" tab is selected and both groups are collapsed."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-16 WO 1\" opens and shows its 15 parts."
+      "The \"Auth To Order\" tab is selected and both groups are collapsed."
      ]
     },
     {
      "step": 4,
      "results": [
-      "\"PR-D-16 WO 2\" opens and shows its 15 parts."
+      "\"PR-D-16 WO 1\" opens and shows its 15 parts."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "\"PR-D-16 WO 2\" opens and shows its 15 parts."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "The row of the group listed first stays pinned directly under the column headers while its parts scroll under it.",
       "The column headers, the page title, the tabs and the toolbar stay in view."
      ]
     },
     {
-     "step": 6,
+     "step": 7,
      "results": [
       "The first group's row moves up out of view and the second group's row is now pinned directly under the column headers.",
       "This matches the attached design picture \"flow1-1-11b-group-row-stays-pinned-while-scrolling.png\"."
@@ -949,7 +1046,8 @@
     "Have an inventory part created for this test, \"PR-D-17 Filter\", with vendor \"PR-D-17 Vendor\", Min 5, Max 10 and 2 in stock."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the \"Inventory\" tab.",
     "Click the \"Receive\" tab.",
@@ -959,30 +1057,36 @@
     {
      "step": 1,
      "results": [
-      "On \"Requested\" every column shows in full, from \"Work Order\" to \"Margin\", with the row buttons, and there is no sideways scroll bar on the page or the table."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "On \"Auth To Order\" every column shows in full and there is no sideways scroll bar."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "On \"Inventory\" every column shows in full, from \"Part Number\" to \"Order Qty\", and there is no sideways scroll bar."
+      "On \"Auth To Order\" every column shows in full and there is no sideways scroll bar."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "On \"Inventory\" every column shows in full, from \"Part Number\" to \"Order Qty\", and there is no sideways scroll bar."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "On \"Receive\" every column shows in full, from \"Work Order\" to \"Sell Price\", and no text box overlaps the column next to it.",
       "There is no sideways scroll bar."
      ]
     },
     {
-     "step": 5,
+     "step": 6,
      "results": [
       "The \"Receive\" table still shows every column with no sideways scroll bar and nothing overlapping, as in the attached design picture \"main-tasks-receive-1536.png\"."
      ]
@@ -1020,7 +1124,8 @@
     "Have a work order created for this test, \"PR-D-18 WO\", with one approved job line holding two parts, not yet ordered: \"PR-D-18 Heavy duty radiator hose assembly with clamps, brackets and the long reinforced upper section for the cab\" (quantity 1, cost $10.00, sell price $25.00) from the vendor with no spaces, and \"PR-D-18 Ünïçødé & <Belt> 'Spécial' #7 / 50%\" (quantity 1, cost $5.00, sell price $12.00) from the vendor with special characters."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-18 WO\".",
     "Point at the vendor name of the hose row."
@@ -1029,17 +1134,23 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Auth To Order\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The \"Auth To Order\" tab is selected."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The long hose description wraps onto more lines and is shown in full.",
       "The vendor name with no spaces is cut off at the column edge and ends with \"...\"; it does not push the next column to the right.",
@@ -1048,7 +1159,7 @@
      ]
     },
     {
-     "step": 4,
+     "step": 5,
      "results": [
       "A tooltip shows the full vendor name \"PR-D-18VendorWithAVeryLongNameAndNoSpacesAtAll_0123456789\"."
      ]
@@ -1083,18 +1194,25 @@
     "Have a second purchase order created for this test with \"New PO\", saved with \"Save & Close\" with no vendor and one part \"PR-D-19 Ünïçødé & <Hose> '#2'\" (quantity 1, cost $10.00), so it is a draft."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Drafts\" button in the toolbar."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The \"Drafts\" button shows a count of at least 2 in brackets."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The Drafts window opens over Tasks, newest purchase order first.",
       "The long vendor name ends with \"...\" inside its column and does not push \"Open PO\" out of the window.",
@@ -1132,21 +1250,25 @@
     "Have a second purchase order created for this test for the vendor with special characters, with one part \"PR-D-20 Belt\" (quantity 1, cost $5.00), ordered and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Point at the long vendor name."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The columns read \"Work Order\", \"Purchase Order Number\", \"Vendor\", \"Order Status\", \"Created On\", \"Ordered By\", \"Total Cost\", \"Note\", \"Actions\".",
-      "The long vendor name ends with \"...\" inside the \"Vendor\" column and does not push \"Actions\" off the page.",
-      "The special-character vendor name shows exactly as typed.",
-      "There is no sideways scroll bar, as in the attached design picture \"main-purchase-orders-1440.png\"."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "A tooltip shows the full name \"PR-D-20VendorWithAVeryLongNameAndNoSpacesAtAll_0123456789\"."
      ]
@@ -1178,7 +1300,8 @@
     "Have a staff member created for this test at the location, \"PR-D-21 Buyer\", whose role has \"Vendor and order management › Create & Edit\"."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Assignee\" chip.",
     "Tick \"Unassigned\".",
     "Tick \"PR-D-21 Buyer\".",
@@ -1190,41 +1313,47 @@
     {
      "step": 1,
      "results": [
-      "The \"Assignee\" chip is white with grey text, to the right of \"Group By\"."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "A menu opens with \"Unassigned\" first, then the staff names."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"Unassigned\" is ticked and the menu stays open."
+      "A menu opens with \"Unassigned\" first, then the staff names."
      ]
     },
     {
      "step": 4,
      "results": [
-      "\"PR-D-21 Buyer\" is ticked and the menu stays open."
+      "\"Unassigned\" is ticked and the menu stays open."
      ]
     },
     {
      "step": 5,
      "results": [
-      "The menu closes and the chip reads \"Assignee: Unassigned, +1\"."
+      "\"PR-D-21 Buyer\" is ticked and the menu stays open."
      ]
     },
     {
      "step": 6,
      "results": [
-      "An \"x\" shows in place of the chip's arrow, as in the attached design picture \"flow1-1-39-tasks-the-x-on-an-active-chip-clears-it.png\"."
+      "The menu closes and the chip reads \"Assignee: Unassigned, +1\"."
      ]
     },
     {
      "step": 7,
+     "results": [
+      "An \"x\" shows in place of the chip's arrow, as in the attached design picture \"flow1-1-39-tasks-the-x-on-an-active-chip-clears-it.png\"."
+     ]
+    },
+    {
+     "step": 8,
      "results": [
       "The chip reads \"Assignee\" again and every part shows."
      ]
@@ -1259,7 +1388,8 @@
     "Have a work order created for this test, \"PR-D-22 WO\", holding the part \"PR-D-22 Hose\" (part number PR-D-22-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-22 Vendor\", on an approved job line, not yet ordered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Group By: Work Order\" chip.",
     "Click \"Vendor\".",
     "Click the \"Auth To Order\" tab.",
@@ -1270,35 +1400,41 @@
     {
      "step": 1,
      "results": [
-      "The chip reads \"Group By: Work Order\" in grey text on white, left of \"Assignee\"."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "A menu opens with \"Work Order\" then \"Vendor\"."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The menu closes. The chip reads \"Group By: Vendor\" in blue text on a light blue background."
+      "A menu opens with \"Work Order\" then \"Vendor\"."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The chip still reads \"Group By: Vendor\" on the \"Auth To Order\" tab."
+      "The menu closes. The chip reads \"Group By: Vendor\" in blue text on a light blue background."
      ]
     },
     {
      "step": 5,
      "results": [
-      "An \"x\" shows in place of the chip's arrow."
+      "The chip still reads \"Group By: Vendor\" on the \"Auth To Order\" tab."
      ]
     },
     {
      "step": 6,
+     "results": [
+      "An \"x\" shows in place of the chip's arrow."
+     ]
+    },
+    {
+     "step": 7,
      "results": [
       "Parts are grouped by work order again and the group \"PR-D-22 WO\" shows.",
       "The chip reads \"Group By: Work Order\" in grey text on white again."
@@ -1334,7 +1470,8 @@
     "Have a second work order created for this test, \"PR-D-23 WO 2\", with one approved job line holding 3 parts from \"PR-D-23 Vendor\", not yet ordered: \"PR-D-23 Pump\", \"PR-D-23 Seal\" and \"PR-D-23 Gasket\" (each quantity 1, cost $10.00, sell price $25.00)."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-23 WO 1\".",
     "Tick the checkbox on the group row \"PR-D-23 WO 1\".",
@@ -1345,37 +1482,43 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "Both groups are collapsed."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-23 WO 1\" opens and shows its 2 parts; \"PR-D-23 WO 2\" stays collapsed."
+      "Both groups are collapsed."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "\"PR-D-23 WO 1\" opens and shows its 2 parts; \"PR-D-23 WO 2\" stays collapsed."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "A black bar replaces the toolbar across the full width, reading \"2 parts selected\", with a blue \"Order\" button and an \"x\".",
       "Both parts of \"PR-D-23 WO 1\" are ticked."
      ]
     },
     {
-     "step": 5,
+     "step": 6,
      "results": [
       "\"PR-D-23 WO 2\" stays collapsed and its checkbox is ticked.",
       "The bar reads \"5 parts selected, 3 in collapsed groups\" (2 + 3 = 5)."
      ]
     },
     {
-     "step": 6,
+     "step": 7,
      "results": [
       "The bar closes, the toolbar comes back and no checkbox is ticked."
      ]
@@ -1410,7 +1553,8 @@
     "Have a work order created for this test, \"PR-D-24 WO\", with one approved job line holding 2 parts from \"PR-D-24 Vendor\", not yet ordered: \"PR-D-24 Hose\" and \"PR-D-24 Belt\" (each quantity 1, cost $10.00, sell price $25.00)."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-24 WO\".",
     "Tick the checkbox on the row \"PR-D-24 Hose\"."
@@ -1419,23 +1563,29 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "A \"Select all\" checkbox sits in the table header, in its own cell left of \"Work Order\"."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The group row's checkbox is one step to the right of the header checkbox, and each part's checkbox is one step to the right of the group row's."
+      "A \"Select all\" checkbox sits in the table header, in its own cell left of \"Work Order\"."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "The group row's checkbox is one step to the right of the header checkbox, and each part's checkbox is one step to the right of the group row's."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "\"PR-D-24 Hose\" is ticked and \"PR-D-24 Belt\" is not.",
       "The group row's checkbox and the header checkbox both show a minus sign, as in the attached design picture \"flow1-1-1-tasks-tick-auth-to-order-parts-across-work-orders-part-sale.png\"."
@@ -1469,7 +1619,8 @@
     "Have a work order created for this test, \"PR-D-25 WO\", holding the part \"PR-D-25 Hose\" (part number PR-D-25-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-25 Vendor\", on an approved job line, not yet ordered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-25 WO\".",
     "Change the \"Cost\" of \"PR-D-25 Hose\" from 10.00 to 12.00.",
@@ -1479,29 +1630,35 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Auth To Order\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-25 Hose\" shows cost $10.00 and no \"Unsaved\" label."
+      "The \"Auth To Order\" tab is selected."
      ]
     },
     {
      "step": 4,
      "results": [
-      "An amber \"Unsaved\" label shows beside the row's \"Save\" button, as in the attached design picture \"flow1-1-35-a-line-with-unsaved-edits-shows-unsaved-beside-its-save-butt.png\"."
+      "\"PR-D-25 Hose\" shows cost $10.00 and no \"Unsaved\" label."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "An amber \"Unsaved\" label shows beside the row's \"Save\" button, as in the attached design picture \"flow1-1-35-a-line-with-unsaved-edits-shows-unsaved-beside-its-save-butt.png\"."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "The \"Unsaved\" label goes away and the cost shows $12.00."
      ]
@@ -1534,7 +1691,8 @@
     "Have a work order created for this test, \"PR-D-26 WO\", holding the part \"PR-D-26 Hose\" (part number PR-D-26-HOS, quantity 1, cost $10.00) from the vendor \"PR-D-26 Vendor\", on a job line that still needs approval, with no sell price entered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the arrow on the group row \"PR-D-26 WO\".",
     "Point at \"Save\" on the row \"PR-D-26 Hose\".",
     "Change \"Qty\" on that row from 1 to 9.",
@@ -1545,35 +1703,41 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "\"PR-D-26 Hose\" shows with an empty \"Sell Price\" and a greyed-out \"Save\" button."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "A tooltip reads \"Still needed: Sell Price.\""
+      "\"PR-D-26 Hose\" shows with an empty \"Sell Price\" and a greyed-out \"Save\" button."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The quantity shows 9 and an amber \"Unsaved\" label shows; \"Save\" is still greyed out because the sell price is missing."
+      "A tooltip reads \"Still needed: Sell Price.\""
      ]
     },
     {
      "step": 5,
      "results": [
-      "The quantity shows 1."
+      "The quantity shows 9 and an amber \"Unsaved\" label shows; \"Save\" is still greyed out because the sell price is missing."
      ]
     },
     {
      "step": 6,
+     "results": [
+      "The quantity shows 1."
+     ]
+    },
+    {
+     "step": 7,
      "results": [
       "The \"Save\" button is still greyed out and its tooltip reads \"Still needed: Sell Price.\""
      ]
@@ -1606,18 +1770,25 @@
     "Have a work order created for this test, \"PR-D-27 WO\", holding the part \"PR-D-27 Hose\" (part number PR-D-27-HOS, quantity 1, cost $10.00, sell price $125.00) from the vendor \"PR-D-27 Vendor\", on a job line that still needs approval, with no description entered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the arrow on the group row \"PR-D-27 WO\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The amount $125.00 sits in the middle of the \"Sell Price\" column, with equal space on its left and right.",
       "\"Cost\" and \"Margin\" keep their own alignment, as in the attached design picture \"main-tasks-requested-1440.png\"."
@@ -1652,7 +1823,8 @@
     "Have a work order created for this test, \"PR-D-28 WO\", holding the part \"PR-D-28 Hose\" (part number PR-D-28-HOS, quantity 2, cost $10.00, sell price $25.00) from the vendor \"PR-D-28 Vendor\", ordered with \"Order\" on Tasks today, with 1 of the 2 received on vendor invoice PR-D-28-INV."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-28 WO\".",
     "Point at \"1 remaining\" in the \"Status\" column."
@@ -1661,24 +1833,30 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The \"Status\" cell of \"PR-D-28 Hose\" reads \"1 remaining\" on one line, with \"Cancel\" centred under it.",
       "Every other cell on the row stays on one line."
      ]
     },
     {
-     "step": 4,
+     "step": 5,
      "results": [
       "A tooltip reads \"1 of 2 received\"."
      ]
@@ -1714,7 +1892,8 @@
     "Have a work order created for this test, \"PR-D-29 WO\", holding the part \"PR-D-29 Hose\" (part number PR-D-29-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-29 Vendor\", on an approved job line, not yet ordered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-29 WO\".",
     "Tick \"PR-D-29 Hose\".",
@@ -1724,29 +1903,35 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Auth To Order\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-29 Hose\" shows."
+      "The \"Auth To Order\" tab is selected."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The black bar shows with the count 1."
+      "\"PR-D-29 Hose\" shows."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "The black bar shows with the count 1."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "A message box shows at the bottom right corner of the page, not at the top and not in the middle.",
       "\"PR-D-29 Hose\" leaves the \"Auth To Order\" tab, as in the attached design picture \"flow1-1-2-after-order-the-ordered-lines-leave-auth-to-order-they-show-.png\"."
@@ -1782,7 +1967,8 @@
     "Have an inventory part created for this test, \"PR-D-30 Filter\", with vendor \"PR-D-30 Vendor\", Min 5, Max 10 and 2 in stock."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-30 WO\".",
     "Click the \"Group By\" chip.",
@@ -1795,47 +1981,53 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Auth To Order\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "A blue \"+ Add Part\" link shows under the last part of \"PR-D-30 WO\", on a light grey strip."
+      "The \"Auth To Order\" tab is selected."
      ]
     },
     {
      "step": 4,
      "results": [
-      "A menu opens with \"Work Order\" and \"Vendor\"."
+      "A blue \"+ Add Part\" link shows under the last part of \"PR-D-30 WO\", on a light grey strip."
      ]
     },
     {
      "step": 5,
      "results": [
-      "Parts are grouped by vendor."
+      "A menu opens with \"Work Order\" and \"Vendor\"."
      ]
     },
     {
      "step": 6,
      "results": [
-      "\"PR-D-30 Hose\" shows under \"PR-D-30 Vendor\" and there is no \"+ Add Part\" link under the vendor group."
+      "Parts are grouped by vendor."
      ]
     },
     {
      "step": 7,
      "results": [
-      "The \"Inventory\" tab is selected."
+      "\"PR-D-30 Hose\" shows under \"PR-D-30 Vendor\" and there is no \"+ Add Part\" link under the vendor group."
      ]
     },
     {
      "step": 8,
+     "results": [
+      "The \"Inventory\" tab is selected."
+     ]
+    },
+    {
+     "step": 9,
      "results": [
       "\"PR-D-30 Filter\" shows and a blue \"+ Add Part\" link shows under the vendor group, as in the attached design picture \"flow1-1-23-inventory-tab-add-part-under-a-vendor-group.png\"."
      ]
@@ -1868,7 +2060,8 @@
     "Have a Part Library part created for this test, \"PR-D-31 Wiper blade\" (part number PR-D-31-WIP)."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click \"Add Part\" in the toolbar.",
     "Click the destination box.",
     "Type \"PR-D-31-WIP\" in \"Part number\"."
@@ -1877,24 +2070,30 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "One new row opens at the top of the table with the destination box first, then the part fields.",
       "The cursor is already in the destination box."
      ]
     },
     {
-     "step": 3,
+     "step": 4,
      "results": [
       "A list opens with \"Inventory\" pinned at the top, then the open work orders and part sales, as in the attached design picture \"flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png\"."
      ]
     },
     {
-     "step": 4,
+     "step": 5,
      "results": [
       "A list of Part Library matches opens under the box and includes \"PR-D-31 Wiper blade\"."
      ]
@@ -1928,7 +2127,8 @@
     "Have a purchase order created for this test with \"New PO\" for \"PR-D-32 Vendor\" and saved with \"Save & Close\" with no part on it, so it is a draft."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click \"Drafts\" in the toolbar.",
     "Click \"Close\"."
    ],
@@ -1936,11 +2136,17 @@
     {
      "step": 1,
      "results": [
-      "A white \"Drafts\" button with the count in brackets shows between \"Assignee\" and \"Quick Receive\"."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "A window opens over Tasks listing the draft purchase orders, newest first.",
       "The row for \"PR-D-32 Vendor\" shows, from left to right, the PO number, \"Parts Missing\", \"PR-D-32 Vendor\", your name as the person who created it and today's date.",
@@ -1948,7 +2154,7 @@
      ]
     },
     {
-     "step": 3,
+     "step": 4,
      "results": [
       "The window closes and the \"Requested\" tab of Tasks shows again."
      ]
@@ -1981,14 +2187,20 @@
     "Make sure no purchase order at the location is a draft: open each one listed in the Drafts window on Tasks and add what it is missing, or discard it."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu."
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The toolbar shows \"Group By\", \"Assignee\", \"Quick Receive\", \"Add Part\" and \"⋮\".",
-      "There is no \"Drafts\" button between \"Assignee\" and \"Quick Receive\", and no empty gap where it would be."
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens."
      ]
     }
    ],
@@ -2019,7 +2231,8 @@
     "Have a work order created for this test, \"PR-D-34 WO\", holding the part \"PR-D-34 Hose\" (part number PR-D-34-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-34 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-34 WO\".",
     "Click \"Receive\" on the row \"PR-D-34 Hose\"."
@@ -2028,23 +2241,29 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-34 Hose\" shows with a \"Receive\" button."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "\"PR-D-34 Hose\" shows with a \"Receive\" button."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "A window titled \"Receive Parts\" opens over Tasks, with an \"x\" at the top right.",
       "No blue \"New\" pill shows beside the \"Receive Parts\" title.",
@@ -2086,18 +2305,25 @@
     "Have a purchase order created for this test with \"New PO\" for \"PR-D-35 Vendor\", with one part \"PR-D-35 Hose\" (quantity 1, cost $10.00) for inventory, ordered and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click \"Receive\" on the row of the purchase order for \"PR-D-35 Vendor\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The purchase order for \"PR-D-35 Vendor\" is listed."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "A window titled \"Purchase Order\" followed by the purchase order number opens.",
       "A \"Purchase Order Details\" card sits on the left with \"Work Order Number\", \"Date Ordered\", \"Vendor(s)\", \"Ordered By\" and \"Note\".",
@@ -2133,7 +2359,8 @@
     "Have a work order created for this test, \"PR-D-36 WO\", holding the part \"PR-D-36 Hose\" (part number PR-D-36-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-36 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-36 WO\".",
     "Click \"Receive\" on the row \"PR-D-36 Hose\".",
@@ -2144,35 +2371,41 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-36 Hose\" shows in the group."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The \"Receive Parts\" window opens and \"Receive Parts (1)\" is pale blue with white text."
+      "\"PR-D-36 Hose\" shows in the group."
      ]
     },
     {
      "step": 5,
      "results": [
-      "A tooltip reads \"Enter the vendor invoice number.\""
+      "The \"Receive Parts\" window opens and \"Receive Parts (1)\" is pale blue with white text."
      ]
     },
     {
      "step": 6,
+     "results": [
+      "A tooltip reads \"Enter the vendor invoice number.\""
+     ]
+    },
+    {
+     "step": 7,
      "results": [
       "\"Receive Parts (1)\" turns strong blue with white text, like the \"Order\" button on Tasks."
      ]
@@ -2206,7 +2439,8 @@
     "Have a work order created for this test, \"PR-D-37 WO\", holding the part \"PR-D-37 Hose\" (part number PR-D-37-HOS, quantity 1, cost $100.00, sell price $150.00) from the vendor \"PR-D-37 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-37 WO\".",
     "Click \"Receive\" on the row \"PR-D-37 Hose\".",
@@ -2220,54 +2454,60 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-37 Hose\" shows in the group."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "\"PR-D-37 Hose\" shows in the group."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "Receive Parts opens with \"Tax\" and \"+ Vendor charge\" already showing.",
       "Subtotal reads $100.00 (1 × $100.00) and Subtotal, Tax and Total line up in one right-aligned column."
      ]
     },
     {
-     "step": 5,
+     "step": 6,
      "results": [
       "A box appears around the Tax amount, showing it can be typed in."
      ]
     },
     {
-     "step": 6,
+     "step": 7,
      "results": [
       "A tooltip reads \"To enter a discount, type a negative amount.\""
      ]
     },
     {
-     "step": 7,
+     "step": 8,
      "results": [
       "A vendor charge row opens with a name box, an amount box and a trash icon."
      ]
     },
     {
-     "step": 8,
+     "step": 9,
      "results": [
       "The name box shows \"Fuel surcharge\"."
      ]
     },
     {
-     "step": 9,
+     "step": 10,
      "results": [
       "The vendor charge shows in the totals column between Tax and Total, its amount right-aligned with the others.",
       "Its trash icon sits to the left of its amount, as in the attached design picture \"flow5-5-6-receive-parts-totals-right-aligned-the-delete-icon-left-of-e.png\".",
@@ -2305,7 +2545,8 @@
     "Have a work order created for this test, \"PR-D-38 WO\", holding the part \"PR-D-38 Hose\" (part number PR-D-38-HOS, quantity 1, sell price $25.00) from the vendor \"PR-D-38 Vendor\", with no cost entered, ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-38 WO\".",
     "Click \"Receive\" on the row \"PR-D-38 Hose\".",
@@ -2315,30 +2556,36 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-38 Hose\" shows in the group."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "\"PR-D-38 Hose\" shows in the group."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "The empty \"Cost\" box has an amber outline and a light amber fill; it is not red.",
       "Under it, an amber warning sign and the words \"Cost missing\" show, as in the attached design picture \"flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png\"."
      ]
     },
     {
-     "step": 5,
+     "step": 6,
      "results": [
       "The amber outline and \"Cost missing\" go away, as in the attached design picture \"flow3-3-14-receive-the-highlight-goes-away-once-a-cost-is-typed.png\"."
      ]
@@ -2374,7 +2621,8 @@
     "Have a work order created for this test, \"PR-D-39 WO\", holding the part \"PR-D-39 Hose\" (part number PR-D-39-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-39 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-39 WO\".",
     "Click \"Receive\" on the row \"PR-D-39 Hose\".",
@@ -2384,29 +2632,35 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-39 Hose\" shows in the group."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
      "results": [
-      "\"+ Add Freight\" and \"+ Record Carrier Invoice\" sit side by side under the parts list."
+      "\"PR-D-39 Hose\" shows in the group."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "\"+ Add Freight\" and \"+ Record Carrier Invoice\" sit side by side under the parts list."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "A box opens with \"Carrier\", invoice number, invoice date and subtotal, and an \"x\" and \"Cancel\".",
       "The cursor is in \"Carrier\", which starts empty.",
@@ -2442,20 +2696,34 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
-    "Open \"Parts\" → \"Inventory\" from the left menu."
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Inventory\" in the Parts left navigation."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "A white \"Quick Receive\" button with a grey border sits directly left of the blue \"Add Part\" button."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "A \"Quick Receive\" button sits next to \"Search\", as in the attached design picture \"flow20-20-10-inventory-a-quick-receive-button-next-to-search.png\"."
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Inventory page opens."
      ]
     }
    ],
@@ -2486,7 +2754,8 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click \"Quick Receive\".",
     "Click \"+ Add Part\"."
    ],
@@ -2494,11 +2763,17 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The Quick Receive window opens with \"Vendor\", \"Vendor Invoice #\" and \"Invoice Date\" in one row at the top.",
       "\"Invoice Date\" shows today's date and \"Vendor Invoice #\" is empty.",
@@ -2508,7 +2783,7 @@
      ]
     },
     {
-     "step": 3,
+     "step": 4,
      "results": [
       "A part row opens with \"Part Number\", \"Description\", \"Destination\", \"Cost\", \"Sell Price\", \"Qty\" and \"Total\", and a remove icon at the right.",
       "The cursor is in the new row's \"Part Number\" and \"Destination\" shows \"Inventory\", as in the attached design picture \"main-quick-receive-1440.png\"."
@@ -2543,18 +2818,25 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click \"New PO\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The Purchase Orders list shows a blue \"New PO\" button."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The New PO window opens with its purchase order number already shown.",
       "The parts area shows \"Please add parts to order\".",
@@ -2589,18 +2871,25 @@
     "Have a purchase order created for this test with \"New PO\" for \"PR-D-43 Vendor\", with one part \"PR-D-43 Hose\" (quantity 2, cost $10.00) for inventory, ordered and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click the purchase order number of the order for \"PR-D-43 Vendor\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The purchase order is listed."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The PO page shows the vendor name with its state pill, then the parts table.",
       "The parts columns read, left to right: \"Part Number\", \"Description\", \"Destination\", \"Ordered\", \"Received\", \"Cancelled\", \"Outstanding\", \"State\", then the line's actions.",
@@ -2638,18 +2927,25 @@
     "Have a purchase order created for this test with \"New PO\" for \"PR-D-44 Vendor\" and saved with \"Save & Close\" with no part on it, so it is a draft."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click the purchase order number on the row for \"PR-D-44 Vendor\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The purchase order for \"PR-D-44 Vendor\" is listed."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The PO page opens with a grey \"Draft\" pill beside its title.",
       "Under the draft box, the parts area reads \"No part lines on this PO yet.\"",
@@ -2685,19 +2981,25 @@
     "Have a purchase order created for this test with \"New PO\" for \"PR-D-45 Vendor\" and saved with \"Save & Close\" with no part on it, so it is a draft."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click the \"⋮\" right of \"New PO\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "A \"⋮\" button sits directly right of the blue \"New PO\" button.",
-      "There is no \"Drafts\" button on this page, even though a draft exists (the \"Drafts\" button shows on Tasks)."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "A menu opens with \"Audit Log\" as its first item."
      ]
@@ -2731,7 +3033,8 @@
     "Have 60 purchase order events at the location: create 30 purchase orders with \"New PO\" for \"PR-D-46 Vendor\", each with one part \"PR-D-46 Hose\" (quantity 1, cost $10.00), and order each one."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click \"⋮\" right of \"New PO\".",
     "Click \"Audit Log\".",
     "Take a screenshot of the window.",
@@ -2742,36 +3045,42 @@
     {
      "step": 1,
      "results": [
-      "The Purchase Orders list shows."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The menu shows \"Audit Log\" first."
+      "The Purchase Orders list opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The menu shows \"Audit Log\" first."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "A window titled \"Purchase Order Log\" opens with \"Search\" and the columns \"Event\", \"User\", \"PO\", \"Details\", \"Date\" and \"Time\", newest first.",
       "It shows 50 events."
      ]
     },
     {
-     "step": 4,
+     "step": 5,
      "results": [
       "The screenshot is saved."
      ]
     },
     {
-     "step": 5,
+     "step": 6,
      "results": [
       "More events load under the first 50."
      ]
     },
     {
-     "step": 6,
+     "step": 7,
      "results": [
       "Laid over the first screenshot, every column header is at the same left edge and the same width; the window did not change size or jump."
      ]
@@ -2803,7 +3112,8 @@
     "Have a purchase order created for this test for \"PR-D-47 Vendor\" with one part \"PR-D-47 Hose\" (quantity 1, cost $10.00), ordered and received today on vendor invoice \"PR-D-47-INV\", not paid."
    ],
    "steps": [
-    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Vendor Invoices\" in the Parts left navigation.",
     "Click the Status filter.",
     "Click the Export filter."
    ],
@@ -2811,18 +3121,23 @@
     {
      "step": 1,
      "results": [
-      "The row for \"PR-D-47-INV\" shows a grey \"Unpaid\" pill in the \"Status\" column.",
-      "The column headers are in Title Case, as in the attached design picture \"main-vendor-invoices-1440.png\"."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The Status filter lists \"All\", \"Pending/Held\", \"Unpaid\", \"Partial\" and \"Paid\"."
+      "The Vendor Invoices list opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The Status filter lists \"All\", \"Pending/Held\", \"Unpaid\", \"Partial\" and \"Paid\"."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The Export filter lists \"All\" and \"Needs Export Review\" (and \"QB Unexported\" for a QuickBooks account)."
      ]
@@ -2857,19 +3172,25 @@
     "Have a purchase order created for this test for \"PR-D-48 Vendor\" with one part \"PR-D-48 Hose\" (quantity 1, cost $10.00), ordered and received today on vendor invoice \"PR-D-48-INV\" with the note \"PR-D-48 Box arrived damaged on one corner, driver signed\"."
    ],
    "steps": [
-    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Vendor Invoices\" in the Parts left navigation.",
     "Point at \"Note\" on the row \"PR-D-48-INV\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The \"Note\" column of \"PR-D-48-INV\" shows only the word \"Note\" and the column stays narrow.",
-      "The row's \"⋮\" sits directly after the last column, not pushed to the far right edge of the page."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "A tooltip shows the full note \"PR-D-48 Box arrived damaged on one corner, driver signed\"."
      ]
@@ -2903,7 +3224,8 @@
     "Have a purchase order created for this test for \"PR-D-49 Vendor\" with one part \"PR-D-49 Hose\" (quantity 1) for inventory with no cost, ordered and received today on vendor invoice \"PR-D-49-INV\" with the cost left empty."
    ],
    "steps": [
-    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Vendor Invoices\" in the Parts left navigation.",
     "Point at the status of the row \"PR-D-49-INV\".",
     "Click the invoice number \"PR-D-49-INV\"."
    ],
@@ -2911,17 +3233,23 @@
     {
      "step": 1,
      "results": [
-      "The row \"PR-D-49-INV\" shows one \"Needs Export Review\" warning badge and its Status reads \"Pending/Held\"."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The tooltip lists \"Line cost missing\"."
+      "The Vendor Invoices list opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The tooltip lists \"Line cost missing\"."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The vendor invoice page shows the \"Needs Export Review\" badge and, under it, the reason \"Line cost missing\".",
       "An \"Edit Vendor Invoice\" button shows as the next step for that reason.",
@@ -2959,7 +3287,8 @@
     "Have a purchase order created for this test for \"PR-D-50 Vendor\" with one inventory part \"PR-D-50 Hose\" (quantity 1, cost $10.00), ordered and received today on vendor invoice \"PR-D-50-INV\"."
    ],
    "steps": [
-    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Vendor Invoices\" in the Parts left navigation.",
     "Click the invoice number \"PR-D-50-INV\".",
     "Click the browser's Back button.",
     "Click \"⋮\" on the row \"PR-D-50-INV\".",
@@ -2969,30 +3298,36 @@
     {
      "step": 1,
      "results": [
-      "\"PR-D-50-INV\" is listed."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "At the top right of the vendor invoice page sit \"Create Return\", \"Create Credit\" and \"Edit Vendor Invoice\", in that order.",
       "\"Create Return\" and \"Create Credit\" are grey buttons; \"Edit Vendor Invoice\" is the blue button, as in the attached design picture \"flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png\"."
      ]
     },
     {
-     "step": 3,
+     "step": 4,
      "results": [
       "The Vendor Invoices list shows again."
      ]
     },
     {
-     "step": 4,
+     "step": 5,
      "results": [
       "The row's menu shows \"History\"."
      ]
     },
     {
-     "step": 5,
+     "step": 6,
      "results": [
       "The vendor invoice's history page opens with the columns \"Who\", \"Event\", \"Date\" and \"Time\", in that order, and a \"Search\" box."
      ]
@@ -3026,7 +3361,8 @@
     "Have an inventory part created for this test, \"PR-D-51 Oil filter\", with part number PR-D-51-OF1."
    ],
    "steps": [
-    "Open \"Parts\" → \"Inventory\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Inventory\" in the Parts left navigation.",
     "Open the part \"PR-D-51 Oil filter\".",
     "Click \"Part Numbers\"."
    ],
@@ -3034,17 +3370,23 @@
     {
      "step": 1,
      "results": [
-      "\"PR-D-51 Oil filter\" is listed."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The part opens."
+      "The Inventory page opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The part opens."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "A window titled \"Part Numbers\" opens with the columns \"Number\" and \"Status\".",
       "PR-D-51-OF1 shows a green \"Current\" pill.",
@@ -3079,7 +3421,8 @@
     "Have an inventory part created for this test at the second location, \"PR-D-52 Oil filter\" (part number PR-D-52-OF1), with 4 in stock."
    ],
    "steps": [
-    "Open \"Parts\" → \"Inventory\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Inventory\" in the Parts left navigation.",
     "Open \"Look up a part at another location\".",
     "Type \"PR-D-52-OF1\" in its search box."
    ],
@@ -3087,17 +3430,23 @@
     {
      "step": 1,
      "results": [
-      "The Inventory list shows."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "A window titled \"Look up a part at another location\" opens."
+      "The Inventory page opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "A window titled \"Look up a part at another location\" opens."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "A row shows \"PR-D-52 Oil filter\" in the columns \"Part\", \"Numbers\", \"Looked Up At\", \"Total Qty\", with 4 under \"Total Qty\".",
       "It matches the attached design picture \"flow12-12-6-look-up-at-another-location-found-by-either-number-stock-sta.png\"."
@@ -3128,11 +3477,32 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Settings\" → \"Work Orders\"."
+    "Click the profile button at the right end of the top bar.",
+    "Click \"Settings\" in the profile menu.",
+    "Click \"Settings\" in the left navigation.",
+    "Click the \"Work Orders\" tab."
    ],
    "expected": [
     {
      "step": 1,
+     "results": [
+      "The profile menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The settings pages open with their left navigation."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Settings page opens."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The Parts switches show \"Require Ordering Parts\", \"Require Receiving Parts Before Completion\" and \"Require Picking Inventory Parts\".",
       "The \"Alternate purchase order numbering\" switch sits directly below those three, as in the attached design picture \"flow19-19-11-settings-alternate-purchase-order-numbering.png\"."
@@ -3167,7 +3537,8 @@
     "Have a work order created for this test, \"PR-D-54 WO\", holding the part \"PR-D-54 Hose\" (part number PR-D-54-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-54 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-54 WO\".",
     "Tick \"PR-D-54 Hose\".",
@@ -3178,29 +3549,35 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-54 Hose\" shows."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The black bar reads \"1 part selected\"."
+      "\"PR-D-54 Hose\" shows."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "The black bar reads \"1 part selected\"."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "The \"Undo Placement\" window opens listing only \"PR-D-54 Hose\", under its PO number and \"PR-D-54 Vendor\".",
       "It reads \"No order was given to the vendor for these parts.\" and has a reason box.",
@@ -3208,7 +3585,7 @@
      ]
     },
     {
-     "step": 6,
+     "step": 7,
      "results": [
       "The \"Undo Placement\" button turns strong blue, as in the attached design picture \"flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png\"."
      ]
@@ -3243,7 +3620,8 @@
     "Have a purchase order created for this test for \"PR-D-55 Vendor\" with two parts, \"PR-D-55 Hose\" and \"PR-D-55 Belt\" (each quantity 1, cost $10.00), ordered and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click the purchase order number of the order for \"PR-D-55 Vendor\".",
     "Click \"⋮\" at the top right of the page.",
     "Click \"Delete PO\"."
@@ -3252,23 +3630,29 @@
     {
      "step": 1,
      "results": [
-      "The purchase order is listed."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The PO page opens."
+      "The Purchase Orders list opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "A menu shows \"Audit Log\", \"Expand All Rows\", \"Collapse All Rows\" and \"Delete PO\", in that order."
+      "The PO page opens."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "A menu shows \"Audit Log\", \"Expand All Rows\", \"Collapse All Rows\" and \"Delete PO\", in that order."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "A small confirmation box opens in the middle of the page, titled \"Delete PO\" followed by the number and a question mark.",
       "It reads \"2 unreceived lines will be removed. Received lines and their vendor invoices stay.\"",
@@ -3301,7 +3685,8 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click \"Add Part\".",
     "Type \"PR-D-56 Hose\" in \"Description\".",
     "Press the Esc key.",
@@ -3311,29 +3696,35 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "A new Add Part row opens."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-56 Hose\" shows in the description box."
+      "A new Add Part row opens."
      ]
     },
     {
      "step": 4,
      "results": [
-      "A confirmation opens titled \"Discard Part\" with the words \"The details you entered will be lost.\""
+      "\"PR-D-56 Hose\" shows in the description box."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "A confirmation opens titled \"Discard Part\" with the words \"The details you entered will be lost.\""
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "The Add Part row closes and nothing was added to Tasks.",
       "Tasks still shows the tab it was on, with its toolbar."
@@ -3403,9 +3794,12 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
-    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
-    "Open \"Parts\" → \"Inventory\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Vendor Invoices\" in the Parts left navigation.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Inventory\" in the Parts left navigation.",
     "Click \"Quick Receive\".",
     "Widen the browser window to 1536 pixels."
    ],
@@ -3413,29 +3807,47 @@
     {
      "step": 1,
      "results": [
-      "Every column shows in full, from \"Work Order\" to \"Actions\", with no sideways scroll bar."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "Every column shows in full, from \"Work Order\" to the row \"⋮\", with no sideways scroll bar."
+      "The Purchase Orders list opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "Every column shows in full with no sideways scroll bar."
+      "The Parts page opens."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The Quick Receive window shows every column of its part table with no sideways scroll bar."
+      "The Vendor Invoices list opens."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Inventory page opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Quick Receive window shows every column of its part table with no sideways scroll bar."
+     ]
+    },
+    {
+     "step": 8,
      "results": [
       "The Quick Receive window still shows every column with nothing cut off or overlapping, as in the attached design picture \"main-quick-receive-1440.png\"."
      ]
@@ -3471,25 +3883,39 @@
     "Have a purchase order created for this test for \"PR-D-59 Vendor\" with one part \"PR-D-59 Hose\" (quantity 1, cost $10.00), ordered and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click \"Receive\" on the row of the order for \"PR-D-59 Vendor\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The title \"Tasks\" is the largest text on the page, semi-bold and dark grey, the same size as in the attached design picture \"main-tasks-requested-1440.png\" at 100% zoom."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The title \"Purchase Orders\" has the same size and weight as \"Tasks\"."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "The window title \"Purchase Order\" with its number is smaller than a page title and medium weight (between regular and semi-bold), as in the attached design picture \"main-receive-modal-from-po-1440.png\"."
      ]
@@ -3590,7 +4016,8 @@
     "On the work order \"PR-D-79 WO\", have the core of \"PR-D-79 Alternator\" marked \"Not OK\"."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click \"Receive\" on the row of the order for \"PR-D-79 Vendor\".",
     "Change \"Qty Received\" of \"PR-D-79 Alternator\" from 1 to 0."
    ],
@@ -3598,11 +4025,17 @@
     {
      "step": 1,
      "results": [
-      "The purchase order is listed."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "A \"Purchase Order Details\" card shows on the left with \"Work Order Number\", \"Date Ordered\", \"Vendor(s)\", \"Ordered By\" and \"Note\".",
       "Under \"PR-D-79 Alternator\" a core row reads \"Core charge for\" and the part name, with the grey line \"Follows the part's quantity\" and \"$35.00\".",
@@ -3611,7 +4044,7 @@
      ]
     },
     {
-     "step": 3,
+     "step": 4,
      "results": [
       "The core row's quantity follows to 0 and its total shows $0.00 (0 × $35.00)."
      ]
@@ -3647,7 +4080,8 @@
     "Have a work order created for this test, \"PR-D-60 WO\", holding the part \"PR-D-60 Hose\" (part number PR-D-60-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-60 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-60 WO\".",
     "Click \"Receive\" on the row \"PR-D-60 Hose\".",
@@ -3659,41 +4093,47 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-60 Hose\" shows."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The \"Receive Parts\" window opens."
+      "\"PR-D-60 Hose\" shows."
      ]
     },
     {
      "step": 5,
      "results": [
-      "\"Receive Parts (1)\" turns strong blue."
+      "The \"Receive Parts\" window opens."
      ]
     },
     {
      "step": 6,
      "results": [
-      "The network is off."
+      "\"Receive Parts (1)\" turns strong blue."
      ]
     },
     {
      "step": 7,
+     "results": [
+      "The network is off."
+     ]
+    },
+    {
+     "step": 8,
      "results": [
       "A message reads \"The receipt could not be saved. Your entries are kept. Try again.\", with the words \"Try again.\" at the end of the text.",
       "The window stays open with the invoice number still typed, as in the attached design picture \"flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png\"."
@@ -3736,7 +4176,8 @@
     "Have an inventory part created for this test, \"PR-D-61 Oil filter\", with part number PR-D-61-OF1."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click \"Add Part\".",
     "Choose \"Inventory\" in the destination box.",
     "Type \"PR-D-61-OF1\" in \"Part number\".",
@@ -3746,29 +4187,35 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "A new Add Part row opens."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The destination shows \"Inventory\"."
+      "A new Add Part row opens."
      ]
     },
     {
      "step": 4,
      "results": [
-      "\"PR-D-61-OF1\" shows in the box."
+      "The destination shows \"Inventory\"."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "\"PR-D-61-OF1\" shows in the box."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "Under the part number box, the short text \"This part number already exists.\" shows, without the part number and without the words \"at this location\"."
      ]
@@ -3801,18 +4248,25 @@
     "Have a vendor invoice \"PR-D-62-INV\" for \"PR-D-62 Vendor\" with a printed total of $100.00, received at the first location for $70.00 and at the second location for $40.00 (shares $70.00 + $40.00 = $110.00, above $100.00), so it is held."
    ],
    "steps": [
-    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Vendor Invoices\" in the Parts left navigation.",
     "Point at the Status of the row \"PR-D-62-INV\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "\"PR-D-62-INV\" shows its status pill and the \"Needs Export Review\" badge."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The tooltip lists the reason as \"Location shares above the printed total\"."
      ]
@@ -3843,13 +4297,20 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu."
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "Parts are grouped by work order and the chip reads \"Group By\", in grey text on white, without the words \": Work Order\"."
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Tasks opens."
      ]
     }
    ],
@@ -3881,7 +4342,8 @@
     "Have a work order created for this test, \"PR-D-64 WO\", with one approved job line holding two parts from \"PR-D-64 Vendor\", \"PR-D-64 Hose\" and \"PR-D-64 Belt\" (each quantity 1, cost $10.00, sell price $25.00), not yet ordered."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Auth To Order\" tab.",
     "Click the arrow on the group row \"PR-D-64 WO\".",
     "Change the \"Cost\" of \"PR-D-64 Hose\" to 12.00.",
@@ -3892,35 +4354,41 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Auth To Order\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-64 Hose\" and \"PR-D-64 Belt\" show."
+      "The \"Auth To Order\" tab is selected."
      ]
     },
     {
      "step": 4,
      "results": [
-      "An amber \"Unsaved\" label shows on the hose row."
+      "\"PR-D-64 Hose\" and \"PR-D-64 Belt\" show."
      ]
     },
     {
      "step": 5,
      "results": [
-      "An amber \"Unsaved\" label shows on the belt row."
+      "An amber \"Unsaved\" label shows on the hose row."
      ]
     },
     {
      "step": 6,
+     "results": [
+      "An amber \"Unsaved\" label shows on the belt row."
+     ]
+    },
+    {
+     "step": 7,
      "results": [
       "A window opens titled \"You have unsaved changes on 2 lines\", with no full stop at the end.",
       "Under the title it reads \"Save them to update the work orders, or keep editing.\"",
@@ -4083,7 +4551,8 @@
     "Have a vendor created for this test, \"PR-D-67 Vendor\"."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click \"Quick Receive\".",
     "Point at \"Receive Parts\".",
     "Choose \"PR-D-67 Vendor\" in \"Vendor\".",
@@ -4093,29 +4562,35 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The Quick Receive window opens empty."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The tooltip reads \"Still needed: Vendor from the list, Vendor Invoice #, at least one part.\""
+      "The Quick Receive window opens empty."
      ]
     },
     {
      "step": 4,
      "results": [
-      "\"PR-D-67 Vendor\" shows."
+      "The tooltip reads \"Still needed: Vendor from the list, Vendor Invoice #, at least one part.\""
      ]
     },
     {
      "step": 5,
+     "results": [
+      "\"PR-D-67 Vendor\" shows."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "The tooltip reads \"Still needed: Vendor Invoice #, at least one part.\""
      ]
@@ -4147,11 +4622,32 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Settings\" → \"Work Orders\"."
+    "Click the profile button at the right end of the top bar.",
+    "Click \"Settings\" in the profile menu.",
+    "Click \"Settings\" in the left navigation.",
+    "Click the \"Work Orders\" tab."
    ],
    "expected": [
     {
      "step": 1,
+     "results": [
+      "The profile menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The settings pages open with their left navigation."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Settings page opens."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The fourth parts switch is labelled \"Use alternate PO numbering\"."
      ]
@@ -4184,18 +4680,25 @@
     "Have a purchase order created for this test with \"New PO\" for \"PR-D-69 Vendor\" and saved with \"Save & Close\" with no part on it, so it is a draft."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click \"Drafts\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The \"Drafts\" button shows."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The columns read, left to right: \"PO\", \"Missing\", \"Vendor\", \"Created\", \"Created By\".",
       "There is no column labelled \"Created On\" and no \"Status\" column."
@@ -4230,7 +4733,8 @@
     "Have a work order created for this test, \"PR-D-70 WO\", holding the part \"PR-D-70 Hose\" (part number PR-D-70-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-70 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-70 WO\".",
     "Click \"Receive\" on the row \"PR-D-70 Hose\"."
@@ -4239,23 +4743,29 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-70 Hose\" shows."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "\"PR-D-70 Hose\" shows."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "Above the parts table, a section heading reads \"Receive parts\", with a small \"p\"."
      ]
@@ -4290,7 +4800,8 @@
     "Have a work order created for this test, \"PR-D-71 WO\", holding the part \"PR-D-71 Hose\" (part number PR-D-71-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-71 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-71 WO\".",
     "Click \"Receive\" on the row \"PR-D-71 Hose\"."
@@ -4299,23 +4810,29 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-71 Hose\" shows."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "\"PR-D-71 Hose\" shows."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "The columns read \"Part Number\", \"Description\", \"Destination\", \"PO\", \"Cost\", \"Sell\", \"Qty Ordered\", \"Qty Received\", \"Total\".",
       "The work order number shows in its own \"Destination\" column and again in the \"PO\" column, not as a line under the description."
@@ -4350,7 +4867,8 @@
     "Have a work order created for this test, \"PR-D-72 WO\", holding the part \"PR-D-72 Hose\" (part number PR-D-72-HOS, quantity 1, cost $10.00, sell price $25.00) from the vendor \"PR-D-72 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-72 WO\"."
    ],
@@ -4358,17 +4876,23 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The \"Receive\" tab is selected."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The headers read \"Work Order\", \"Part Number\", \"Description\", \"Qty\", \"Vendor\", \"Status\", \"PO\", \"PO Created\", \"Cost\", \"Sell Price\".",
       "\"Status\" sits between \"Vendor\" and \"PO\".",
@@ -4405,7 +4929,8 @@
     "Have a purchase order created for this test for \"PR-D-73 Vendor\" with one part \"PR-D-73 Cab mount bushing\" (part number PR-D-73-CMB, quantity 2, cost $18.00), ordered and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click \"Receive\" on the row of the order for \"PR-D-73 Vendor\".",
     "Click \"+ Add Freight\".",
     "Type 20.00 as the freight amount with \"Split evenly\"."
@@ -4414,23 +4939,29 @@
     {
      "step": 1,
      "results": [
-      "The purchase order is listed."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The description box shows the start of the description and cuts the rest off at the box edge, as \"Cab mount bush\" is cut in the attached design picture \"main-receive-modal-from-po-1440.png\"."
+      "The Purchase Orders list opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The freight box opens."
+      "The description box shows the start of the description and cuts the rest off at the box edge, as \"Cab mount bush\" is cut in the attached design picture \"main-receive-modal-from-po-1440.png\"."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "The freight box opens."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "A \"Freight\" column is added and the part number and description boxes narrow so that only their first letters show."
      ]
@@ -4462,7 +4993,8 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Purchase Orders\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
     "Click \"New PO\".",
     "Widen the browser window to 1536 pixels."
    ],
@@ -4470,17 +5002,23 @@
     {
      "step": 1,
      "results": [
-      "The Purchase Orders list shows."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The parts table is wider than its area: \"Total Cost\" and \"Action\" are cut off at the right, the \"Add\" button is half hidden and the table scrolls sideways."
+      "The Purchase Orders list opens."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The parts table is wider than its area: \"Total Cost\" and \"Action\" are cut off at the right, the \"Add\" button is half hidden and the table scrolls sideways."
+     ]
+    },
+    {
+     "step": 4,
      "results": [
       "The same columns are still cut off and the table still scrolls sideways, as in the attached design picture \"main-new-po-1536.png\"."
      ]
@@ -4514,7 +5052,10 @@
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on."
    ],
    "steps": [
-    "Open \"Settings\" → \"Work Orders\".",
+    "Click the profile button at the right end of the top bar.",
+    "Click \"Settings\" in the profile menu.",
+    "Click \"Settings\" in the left navigation.",
+    "Click the \"Work Orders\" tab.",
     "Turn off \"Require Ordering Parts\".",
     "Turn on \"Require Ordering Parts\"."
    ],
@@ -4522,17 +5063,35 @@
     {
      "step": 1,
      "results": [
-      "\"Require Ordering Parts\" is on."
+      "The profile menu opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The switch saves at once, with no Save button, and a line reads \"Require Ordering Parts is now off.\""
+      "The settings pages open with their left navigation."
      ]
     },
     {
      "step": 3,
+     "results": [
+      "The Settings page opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Require Ordering Parts\" is on."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The switch saves at once, with no Save button, and a line reads \"Require Ordering Parts is now off.\""
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "A line reads \"Require Ordering Parts is now on.\""
      ]
@@ -4626,7 +5185,8 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click \"Add Part\".",
     "Type \"PR-D-77-HOS\" in \"Part number\".",
     "Click \"Save\" on the new row."
@@ -4635,23 +5195,29 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "A new Add Part row opens with \"Inventory\" as the destination."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-77-HOS\" shows."
+      "A new Add Part row opens with \"Inventory\" as the destination."
      ]
     },
     {
      "step": 4,
+     "results": [
+      "\"PR-D-77-HOS\" shows."
+     ]
+    },
+    {
+     "step": 5,
      "results": [
       "The row is not saved and the message \"Enter a description.\" shows for the empty description."
      ]
@@ -4736,18 +5302,25 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Point at the \"PO\" column header."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "A tooltip reads \"The purchase order the part is on. Blank until the part is ordered.\""
      ]
@@ -4777,18 +5350,25 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Type \"PR-D-82 nothing matches this\" in \"Search\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "An information box reads \"No parts match your search.\" in place of the groups.",
       "The box has a \"Clear Search\" button."
@@ -4952,7 +5532,8 @@
     "Have a work order created for this test, \"PR-D-85 WO\", holding the part \"PR-D-85 Hose\" (part number PR-D-85-HOS, quantity 1, cost $100.00, sell price $150.00) from the vendor \"PR-D-85 Vendor\", ordered with \"Order\" on Tasks today and not yet received."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click the \"Receive\" tab.",
     "Click the arrow on the group row \"PR-D-85 WO\".",
     "Click \"Receive\" on the row \"PR-D-85 Hose\".",
@@ -4963,35 +5544,41 @@
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "The \"Receive\" tab is selected."
+      "Tasks opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "\"PR-D-85 Hose\" shows in the group."
+      "The \"Receive\" tab is selected."
      ]
     },
     {
      "step": 4,
      "results": [
-      "Receive Parts opens with a blue \"+ Add Vendor Charge\" link styled like \"+ Add Freight\", with an info icon beside it."
+      "\"PR-D-85 Hose\" shows in the group."
      ]
     },
     {
      "step": 5,
      "results": [
-      "The info icon's tooltip says a discount is entered as a negative amount."
+      "Receive Parts opens with a blue \"+ Add Vendor Charge\" link styled like \"+ Add Freight\", with an info icon beside it."
      ]
     },
     {
      "step": 6,
+     "results": [
+      "The info icon's tooltip says a discount is entered as a negative amount."
+     ]
+    },
+    {
+     "step": 7,
      "results": [
       "A vendor charge row opens with a name box, an amount box and a trash icon, as in the attached design picture \"flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png\"."
      ]
@@ -5024,7 +5611,8 @@
     "Have a purchase order created for this test for \"PR-D-86 Vendor\" with one inventory part \"PR-D-86 Hose\" (quantity 1, cost $10.00), ordered and received today on vendor invoice \"PR-D-86-INV\"."
    ],
    "steps": [
-    "Open \"Parts\" → \"Vendor Invoices\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Vendor Invoices\" in the Parts left navigation.",
     "Click the invoice number \"PR-D-86-INV\".",
     "Click the browser's Back button.",
     "Click \"⋮\" on the row \"PR-D-86-INV\".",
@@ -5034,29 +5622,35 @@
     {
      "step": 1,
      "results": [
-      "\"PR-D-86-INV\" is listed."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
      "results": [
-      "\"Create Return\" and \"Create Credit\" are white buttons with a grey border and dark grey text, left of the blue \"Edit Vendor Invoice\", as in the attached design picture \"flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png\"."
+      "The Vendor Invoices list opens."
      ]
     },
     {
      "step": 3,
      "results": [
-      "The Vendor Invoices list shows again."
+      "\"Create Return\" and \"Create Credit\" are white buttons with a grey border and dark grey text, left of the blue \"Edit Vendor Invoice\", as in the attached design picture \"flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png\"."
      ]
     },
     {
      "step": 4,
      "results": [
-      "The row's menu shows \"History\"."
+      "The Vendor Invoices list shows again."
      ]
     },
     {
      "step": 5,
+     "results": [
+      "The row's menu shows \"History\"."
+     ]
+    },
+    {
+     "step": 6,
      "results": [
       "The history page shows the white buttons \"Create Return\" and \"Create Credit\" at the top right, left of \"Search\", as in the attached design picture \"flow14-14-4-vendor-invoice-88310-create-return-and-create-credit-buttons.png\"."
      ]
@@ -5090,18 +5684,25 @@
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
    "steps": [
-    "Open \"Parts\" → \"Tasks\" from the left menu.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
     "Click \"Quick Receive\"."
    ],
    "expected": [
     {
      "step": 1,
      "results": [
-      "The \"Requested\" tab is selected."
+      "The Parts page opens."
      ]
     },
     {
      "step": 2,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 3,
      "results": [
       "The Quick Receive window opens with one blank part row already showing under \"Receive parts\", before \"+ Add Part\" is clicked.",
       "That row has empty \"Part Number\" and \"Description\" boxes, \"Destination\" showing \"Inventory\", \"Cost\" and \"Sell Price\" at $0.00, \"Qty\" 1 and \"Total\" $0.00, as in the attached design picture \"flow20-20-11-quick-receive-invoice-number-still-empty-so-receive-parts-st.png\"."

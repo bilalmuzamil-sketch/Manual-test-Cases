@@ -5551,7 +5551,8 @@
    "Expand the work order group.",
    "Type 90.00 in the Sell Price cell of \"PR-S1-80-ROTOR\".",
    "Type 45.00 in the Sell Price cell of \"PR-S1-80-PAD\".",
-   "Tick both rows.",
+   "Tick the row of \"PR-S1-80-ROTOR\".",
+   "Tick the row of \"PR-S1-80-PAD\".",
    "Make one row's save fail.",
    "Click \"Save\" on the bar."
   ],
@@ -5589,17 +5590,24 @@
    {
     "step": 6,
     "results": [
-     "The bar shows."
+     "\"PR-S1-80-ROTOR\" is ticked."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The failure is set up."
+     "\"PR-S1-80-PAD\" is ticked.",
+     "The bar shows."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The failure is set up."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "\"Couldn’t save.\" shows with \"Try Again\".",
      "Neither row is saved: both stay on Requested with their typed prices."
@@ -12859,8 +12867,11 @@
    "Expand the \"PR-S2-32 Vendor\" group.",
    "Choose \"PR-S2-32 Vendor Two\" in the Vendor of \"PR-S2-32-FILTER\".",
    "Click \"Order\" on the row.",
-   "Open \"PR-S2-32-FILTER\" in Edit Inventory Part from Parts → Inventory.",
-   "Set Min to 30 and save the part.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S2-32-FILTER\" in the Inventory list to open Edit Inventory Part.",
+   "Type 30 in \"Min\".",
+   "Save the part.",
    "Click \"Parts\" in the top menu.",
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
    "Click the \"Inventory\" tab.",
@@ -12907,41 +12918,59 @@
    {
     "step": 7,
     "results": [
-     "The part's own vendor is still \"PR-S2-32 Vendor\"."
+     "The Parts page opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "Min is 30."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Parts page opens."
+     "The part's own vendor is still \"PR-S2-32 Vendor\"."
     ]
    },
    {
     "step": 10,
     "results": [
-     "Tasks opens on the \"Requested\" tab."
+     "\"Min\" reads 30."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Inventory tab opens."
+     "Min is 30."
     ]
    },
    {
     "step": 12,
     "results": [
-     "\"PR-S2-32-FILTER\" is listed under \"PR-S2-32 Vendor\" again, not under \"PR-S2-32 Vendor Two\": the next suggestion uses the part's own vendor."
+     "The Parts page opens."
     ]
    },
    {
     "step": 13,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The Inventory tab opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"PR-S2-32-FILTER\" is listed under \"PR-S2-32 Vendor\" again, not under \"PR-S2-32 Vendor Two\": the next suggestion uses the part's own vendor."
+    ]
+   },
+   {
+    "step": 16,
     "results": [
      "The filter shows Order Qty 20 (Min 30 − Total Qty 2 − On order 8 = 20)."
     ]
@@ -13484,7 +13513,9 @@
    "Type 5 as the received quantity.",
    "Save the receipt.",
    "Type \"PR-S2-39\" in Search.",
-   "Open \"PR-S2-39-FILTER\" in Parts → Inventory."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"PR-S2-39-FILTER\" in the Inventory list."
   ],
   "expected": [
    {
@@ -13561,6 +13592,18 @@
    },
    {
     "step": 13,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 15,
     "results": [
      "Total Qty is 7 (2 + 5 = 7)."
     ]

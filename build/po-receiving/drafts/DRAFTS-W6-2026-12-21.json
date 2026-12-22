@@ -23,7 +23,8 @@
    "Click the work-order number on the row.",
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO whose vendor is \"PR-S14-01 Vendor\".",
-   "Open \"Parts\" → \"Catalog\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Catalog\" in the Parts left navigation.",
    "Search \"PR-S14-01-OLD\".",
    "Search \"PR-S14-01-NEW\"."
   ],
@@ -87,17 +88,23 @@
    {
     "step": 10,
     "results": [
-     "The Catalog list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The catalog part \"PR-S14-01-OLD\", \"PR-S14-01 Brake Pad\", is still listed under its old number (the catalog part did not change)."
+     "The Catalog page opens."
     ]
    },
    {
     "step": 12,
+    "results": [
+     "The catalog part \"PR-S14-01-OLD\", \"PR-S14-01 Brake Pad\", is still listed under its old number (the catalog part did not change)."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "No catalog part is listed for \"PR-S14-01-NEW\" (no alternate-number link was made), while the search in the step before found \"PR-S14-01-OLD\"."
     ]
@@ -1716,7 +1723,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-21-OF51\", description \"PR-S14-21 Oil Filter\", quantity on hand 5."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-21-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-21-OF50\" in \"Alternate or superseded part number\".",
@@ -1730,37 +1738,43 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The row \"PR-S14-21-OF51\", \"PR-S14-21 Oil Filter\", quantity 5, is listed."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The row \"PR-S14-21-OF51\", \"PR-S14-21 Oil Filter\", quantity 5, is listed."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The \"Part Numbers\" dialog opens.",
      "It shows \"Current: PR-S14-21-OF51\" and the number \"PR-S14-21-OF51\" with a \"Current\" pill."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The field shows \"PR-S14-21-OF50\"."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "A confirmation reads \"Confirm that these numbers identify the same part before saving the reference.\"",
      "It has \"Cancel\" and \"Save Link\" buttons."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The message \"PR-S14-21-OF50 saved as an alternate number. Both numbers find this part; quantities stay as they are.\" shows.",
      "The list shows \"PR-S14-21-OF50\" as \"Alternate\".",
@@ -1768,19 +1782,19 @@
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The dialog closes."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "One row is listed: \"PR-S14-21-OF51\", \"PR-S14-21 Oil Filter\", quantity 5 (no second row was made)."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The same single row is listed, quantity 5."
     ]
@@ -1815,7 +1829,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-22-OF51\", description \"PR-S14-22 Oil Filter\", quantity on hand 5."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-22-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-22-OF50\" in \"Alternate or superseded part number\".",
@@ -1828,48 +1843,54 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The row \"PR-S14-22-OF51\" is listed, quantity 5."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"Part Numbers\" dialog opens with only \"PR-S14-22-OF51\" listed."
+     "The row \"PR-S14-22-OF51\" is listed, quantity 5."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S14-22-OF50\"."
+     "The \"Part Numbers\" dialog opens with only \"PR-S14-22-OF51\" listed."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The confirmation \"Confirm that these numbers identify the same part before saving the reference.\" shows."
+     "The field shows \"PR-S14-22-OF50\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The confirmation \"Confirm that these numbers identify the same part before saving the reference.\" shows."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The confirmation closes.",
      "\"PR-S14-22-OF50\" is not in the dialog's list; \"PR-S14-22-OF51\" is still the only number, marked \"Current\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The dialog closes."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "No row is found for \"PR-S14-22-OF50\", while searching \"PR-S14-22-OF51\" still finds the part."
     ]
@@ -1900,7 +1921,8 @@
    "Have \"PR-S14-23-OF50\" already saved as an alternate number of \"PR-S14-23-OF51\" for this test."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-23-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-23-OF50\" in \"Alternate or superseded part number\".",
@@ -1911,36 +1933,42 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part is listed."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"Part Numbers\" dialog lists \"PR-S14-23-OF51\" (Current) and \"PR-S14-23-OF50\" (Alternate)."
+     "The part is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S14-23-OF50\"."
+     "The \"Part Numbers\" dialog lists \"PR-S14-23-OF51\" (Current) and \"PR-S14-23-OF50\" (Alternate)."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The field shows \"PR-S14-23-OF50\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The message \"PR-S14-23-OF50 is already a number for this part.\" shows.",
      "The list still shows \"PR-S14-23-OF50\" once."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The dialog closes."
     ]
@@ -1970,7 +1998,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-24-OF51\", description \"PR-S14-24 Oil Filter\", quantity on hand 5."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-24-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-24-OF50\" in \"Alternate or superseded part number\".",
@@ -1984,53 +2013,59 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part is listed."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"Part Numbers\" dialog opens."
+     "The part is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S14-24-OF50\"."
+     "The \"Part Numbers\" dialog opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The confirmation \"Confirm that these numbers identify the same part before saving the reference.\" shows."
+     "The field shows \"PR-S14-24-OF50\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S14-24-OF50\" is listed as \"Alternate\"."
+     "The confirmation \"Confirm that these numbers identify the same part before saving the reference.\" shows."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The field shows \"PR-S14-24-OF49\"."
+     "\"PR-S14-24-OF50\" is listed as \"Alternate\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The same confirmation shows again, with \"Cancel\" and \"Save Link\"."
+     "The field shows \"PR-S14-24-OF49\"."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The same confirmation shows again, with \"Cancel\" and \"Save Link\"."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "\"PR-S14-24-OF49\" and \"PR-S14-24-OF50\" are both listed as \"Alternate\"; \"PR-S14-24-OF51\" is still \"Current\"."
     ]
@@ -2061,7 +2096,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-25-OF51\", description \"PR-S14-25 Oil Filter\", quantity on hand 5."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-25-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-25-OF50\" in \"Alternate or superseded part number\".",
@@ -2074,48 +2110,54 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part is listed."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"Part Numbers\" dialog opens."
+     "The part is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S14-25-OF50\"."
+     "The \"Part Numbers\" dialog opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The confirmation shows."
+     "The field shows \"PR-S14-25-OF50\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The confirmation shows."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"PR-S14-25-OF50\" is listed once as \"Alternate\".",
      "No error message shows."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The dialog closes."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The dialog lists exactly two numbers: \"PR-S14-25-OF51\" (Current) and \"PR-S14-25-OF50\" (Alternate)."
     ]
@@ -2146,7 +2188,8 @@
    "Have \"PR-S14-26-OF50\" already saved as an alternate number of \"PR-S14-26-OF51\" for this test."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-26-OF51\".",
    "Click the blue part number on the row.",
    "Click \"Set as Current\" on the \"PR-S14-26-OF50\" row.",
@@ -2158,23 +2201,29 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part is listed, quantity 5."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The dialog shows \"Current: PR-S14-26-OF51\"."
+     "The part is listed, quantity 5."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The dialog shows \"Current: PR-S14-26-OF51\"."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The dialog shows \"Current: PR-S14-26-OF50\" and \"PR-S14-26-OF50\" has the \"Current\" pill.",
      "\"PR-S14-26-OF51\" is now listed as \"Alternate\".",
@@ -2182,19 +2231,19 @@
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The dialog shows \"Current: PR-S14-26-OF51\" again and \"PR-S14-26-OF50\" is listed as \"Alternate\"."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The dialog closes."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The same part is found, quantity 5."
     ]
@@ -2228,7 +2277,8 @@
    "Have an inventory PO created for this test for \"PR-S14-27 Vendor\" with one line for the part, quantity 2, cost $8.00, ordered, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-27-OF51\".",
    "Click the blue part number on the row.",
    "Click \"Close\".",
@@ -2237,7 +2287,8 @@
    "In the line's Part Number, type \"PR-S14-27-OF50\".",
    "Type \"PR-S14-27-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-27-OF51\".",
    "Click the blue part number on the row."
   ],
@@ -2245,71 +2296,83 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part is listed."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The dialog shows \"Current: PR-S14-27-OF51\" and a \"Last received\" value."
+     "The part is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The dialog closes."
+     "The dialog shows \"Current: PR-S14-27-OF51\" and a \"Last received\" value."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The PO for \"PR-S14-27 Vendor\" is listed."
+     "The dialog closes."
     ]
    },
    {
     "step": 6,
     "results": [
-     "A window titled \"Purchase Order [the PO number]\" opens with the line, Qty Received 2."
+     "The PO for \"PR-S14-27 Vendor\" is listed."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The field shows \"PR-S14-27-OF50\"."
+     "A window titled \"Purchase Order [the PO number]\" opens with the line, Qty Received 2."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S14-27-INV\"."
+     "The field shows \"PR-S14-27-OF50\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The window closes and the receipt is saved."
+     "\"Vendor Invoice #\" shows \"PR-S14-27-INV\"."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Inventory list opens."
+     "The window closes and the receipt is saved."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The part is listed."
+     "The Parts page opens."
     ]
    },
    {
     "step": 12,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The part is listed."
+    ]
+   },
+   {
+    "step": 14,
     "results": [
      "The dialog shows \"Last received: PR-S14-27-OF50\".",
      "It still shows \"Current: PR-S14-27-OF51\".",
@@ -2345,7 +2408,8 @@
    "Have \"PR-S14-28-OF50\" saved as an alternate number of the part for this test."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-28-OF50\".",
    "Click the part number on the row."
   ],
@@ -2353,17 +2417,23 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part \"PR-S14-28-OF51\" is found by its alternate number (lookup still works)."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The part \"PR-S14-28-OF51\" is found by its alternate number (lookup still works)."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "There is no way to add a number or change the Current number: either no \"Part Numbers\" dialog opens, or it opens without \"Add Number\" and \"Set as Current\"."
     ]
@@ -2396,7 +2466,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-29-BP300\", description \"PR-S14-29 Brake Pads\", quantity on hand 3."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-29-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-29-BP300\" in \"Alternate or superseded part number\".",
@@ -2410,54 +2481,60 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part is listed, quantity 5."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"Part Numbers\" dialog opens."
+     "The part is listed, quantity 5."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S14-29-BP300\"."
+     "The \"Part Numbers\" dialog opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The field shows \"PR-S14-29-BP300\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "Directly under the field, the short text \"This part number already exists.\" shows, with no box around it.",
      "No link confirmation opens."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "A tooltip reads \"Already used by:\" followed by the other part, \"PR-S14-29-BP300\" \"PR-S14-29 Brake Pads\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The dialog closes."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "Only \"PR-S14-29-BP300\", \"PR-S14-29 Brake Pads\", quantity 3, is listed; it was not renamed or merged."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "\"PR-S14-29-OF51\", quantity 5, is listed and its dialog has no \"PR-S14-29-BP300\" number."
     ]
@@ -2492,7 +2569,8 @@
    "Have an inventory PO created for this test for \"PR-S14-30 Vendor\" with one line for \"PR-S14-30-AB123\", quantity 2, cost $10.00, ordered, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-30-AB123\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-30-AB456\" in \"Alternate or superseded part number\".",
@@ -2502,7 +2580,8 @@
    "Click \"Receive\" on that PO's row.",
    "Type \"PR-S14-30-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-30-AB123\".",
    "Search \"PR-S14-30-AB456\"."
   ],
@@ -2510,77 +2589,89 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part is listed."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"Part Numbers\" dialog opens."
+     "The part is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S14-30-AB456\"."
+     "The \"Part Numbers\" dialog opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"This part number already exists.\" shows under the field and nothing is saved."
+     "The field shows \"PR-S14-30-AB456\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The dialog closes."
+     "\"This part number already exists.\" shows under the field and nothing is saved."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The PO for \"PR-S14-30 Vendor\" is listed."
+     "The dialog closes."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The receive window opens with the line, Qty Received 2."
+     "The PO for \"PR-S14-30 Vendor\" is listed."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S14-30-INV\"."
+     "The receive window opens with the line, Qty Received 2."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The receipt saves with no conflict message."
+     "\"Vendor Invoice #\" shows \"PR-S14-30-INV\"."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves with no conflict message."
     ]
    },
    {
     "step": 12,
     "results": [
-     "\"PR-S14-30-AB123\" reads quantity 7 (5 + 2)."
+     "The Parts page opens."
     ]
    },
    {
     "step": 13,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "\"PR-S14-30-AB123\" reads quantity 7 (5 + 2)."
+    ]
+   },
+   {
+    "step": 15,
     "results": [
      "\"PR-S14-30-AB456\" still reads quantity 3 and is a separate part."
     ]
@@ -2613,7 +2704,8 @@
    "Have a catalog part \"PR-S14-31-BP300\", \"PR-S14-31 Brake Pads\", that this user is not permitted to see, created for this test."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-31-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-31-BP300\" in \"Alternate or superseded part number\".",
@@ -2623,29 +2715,35 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part is listed."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"Part Numbers\" dialog opens."
+     "The part is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S14-31-BP300\"."
+     "The \"Part Numbers\" dialog opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The field shows \"PR-S14-31-BP300\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "What shows follows the product owner's answer; the link is not saved."
     ]
@@ -2677,7 +2775,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-32-B200\", description \"PR-S14-32 Spark Plug\", quantity on hand 6."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-32-A100\".",
    "Click the blue part number on the row.",
    "Click \"Close\".",
@@ -2687,29 +2786,35 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Only \"PR-S14-32-A100\", quantity 4, is listed; \"PR-S14-32-B200\" is not offered as the same part."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"Part Numbers\" dialog lists only \"PR-S14-32-A100\"; no suggested equivalent number is shown."
+     "Only \"PR-S14-32-A100\", quantity 4, is listed; \"PR-S14-32-B200\" is not offered as the same part."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The dialog closes."
+     "The \"Part Numbers\" dialog lists only \"PR-S14-32-A100\"; no suggested equivalent number is shown."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The dialog closes."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "Only \"PR-S14-32-B200\", quantity 6, is listed."
     ]
@@ -2741,7 +2846,8 @@
   ],
   "steps": [
    "Switch to location \"PR-S14-33 North\".",
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-33-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-33-OF50\" in \"Alternate or superseded part number\".",
@@ -2750,7 +2856,8 @@
    "Click \"Close\".",
    "Search \"PR-S14-33-OF50\".",
    "Switch to location \"PR-S14-33 South\".",
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-33-OF50\".",
    "Search \"PR-S14-33-OF51\"."
   ],
@@ -2764,71 +2871,83 @@
    {
     "step": 2,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part is listed."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Part Numbers\" dialog opens."
+     "The part is listed."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S14-33-OF50\"."
+     "The \"Part Numbers\" dialog opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The link confirmation shows."
+     "The field shows \"PR-S14-33-OF50\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"PR-S14-33-OF50\" is listed as \"Alternate\"."
+     "The link confirmation shows."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The dialog closes."
+     "\"PR-S14-33-OF50\" is listed as \"Alternate\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The part is found with quantity 5."
+     "The dialog closes."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The active location is \"PR-S14-33 South\"."
+     "The part is found with quantity 5."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Inventory list opens."
+     "The active location is \"PR-S14-33 South\"."
     ]
    },
    {
     "step": 12,
     "results": [
-     "The same part \"PR-S14-33-OF51\" is found with quantity 8 (not 13)."
+     "The Parts page opens."
     ]
    },
    {
     "step": 13,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The same part \"PR-S14-33-OF51\" is found with quantity 8 (not 13)."
+    ]
+   },
+   {
+    "step": 15,
     "results": [
      "The same part is found with quantity 8."
     ]
@@ -2861,7 +2980,8 @@
    "Have \"PR-S14-34-OF50\" saved as an alternate number of the part for this test."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-34-OF50\".",
    "Open the location switcher."
   ],
@@ -2869,18 +2989,24 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list for \"PR-S14-34 North\" opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "The part is found with quantity 5.",
      "No quantity 8 or other \"PR-S14-34 South\" stock is shown anywhere on the row or its details."
     ]
    },
    {
-    "step": 3,
+    "step": 4,
     "results": [
      "\"PR-S14-34 South\" is not offered, while \"PR-S14-34 North\" is."
     ]
@@ -2912,33 +3038,47 @@
    "In your own company, have the inventory part \"PR-S14-35-OF51\", \"PR-S14-35 Oil Filter\", quantity 5, with \"PR-S14-35-OF50\" saved as its alternate number."
   ],
   "steps": [
-   "In your own company, open \"Parts\" → \"Inventory\".",
+   "In your own company, click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-35-OF50\".",
-   "Open \"Parts\" → \"Catalog\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Catalog\" in the Parts left navigation.",
    "Search \"PR-S14-35-OF50\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "Only your own part \"PR-S14-35-OF51\", \"PR-S14-35 Oil Filter\", is found.",
      "\"PR-S14-35 Other Company Filter\" is not listed."
     ]
    },
    {
-    "step": 3,
+    "step": 4,
     "results": [
-     "The Catalog list opens."
+     "The Parts page opens."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
+    "results": [
+     "The Catalog page opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"PR-S14-35 Other Company Filter\" is not listed, while your own part is."
     ]
@@ -2967,7 +3107,8 @@
    "Work at a location you can access."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Click \"New Inventory Part\".",
    "Type \"PR-S14-36-332.34\" as the part number.",
    "Type \"PR-S14-36 Seal A\" as the description.",
@@ -2982,59 +3123,65 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The new inventory part form opens."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part number field shows \"PR-S14-36-332.34\"."
+     "The new inventory part form opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The fields show \"PR-S14-36-332.34\" and \"PR-S14-36 Seal A\"."
+     "The part number field shows \"PR-S14-36-332.34\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The part \"PR-S14-36-332.34\" is saved with no duplicate message."
+     "The fields show \"PR-S14-36-332.34\" and \"PR-S14-36 Seal A\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The form opens again."
+     "The part \"PR-S14-36-332.34\" is saved with no duplicate message."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The part number field shows \"PR-S14-36-33234\"."
+     "The form opens again."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The fields show \"PR-S14-36-33234\" and \"PR-S14-36 Seal B\"."
+     "The part number field shows \"PR-S14-36-33234\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The part \"PR-S14-36-33234\" is saved with no duplicate message."
+     "The fields show \"PR-S14-36-33234\" and \"PR-S14-36 Seal B\"."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The part \"PR-S14-36-33234\" is saved with no duplicate message."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "Both parts are listed, each with its own saved number: \"PR-S14-36-332.34\" and \"PR-S14-36-33234\"."
     ]
@@ -3063,7 +3210,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-37-33234\", description \"PR-S14-37 Seal\", quantity on hand 1."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Click \"New Inventory Part\".",
    "Type \"PR-S14-37-33234\" as the part number.",
    "Type \"PR-S14-37 Seal Copy\" as the description.",
@@ -3075,42 +3223,48 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The form opens."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part number field shows \"PR-S14-37-33234\"."
+     "The form opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The fields show what you typed."
+     "The part number field shows \"PR-S14-37-33234\"."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The fields show what you typed."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The message \"PR-S14-37-33234 already exists at this location.\" shows.",
      "The part is not saved."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The Inventory list shows again."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "Only one part \"PR-S14-37-33234\", \"PR-S14-37 Seal\", is listed."
     ]
@@ -3139,7 +3293,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-38-AB12\", description \"PR-S14-38 Seal\", quantity on hand 1."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Click \"New Inventory Part\".",
    "Type \"pr-s14-38 ab*12\" as the part number.",
    "Type \"PR-S14-38 Seal Copy\" as the description.",
@@ -3153,54 +3308,60 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The form opens."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part number field shows \"pr-s14-38 ab*12\"."
+     "The form opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The fields show what you typed."
+     "The part number field shows \"pr-s14-38 ab*12\"."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The fields show what you typed."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "A message ending \"already exists at this location.\" shows.",
      "The part is not saved."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The field shows \"PR-S14-38AB12\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "A message ending \"already exists at this location.\" shows again and nothing is saved."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The field shows \"PR-S14-38-AB.12\"."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The part saves (the period makes \"PR-S14-38-AB.12\" a different number)."
     ]
@@ -3228,7 +3389,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-39-33234\", description \"PR-S14-39 Seal\", quantity on hand 0, then made inactive."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Click \"New Inventory Part\".",
    "Type \"PR-S14-39-33234\" as the part number.",
    "Type \"PR-S14-39 Seal Copy\" as the description.",
@@ -3240,42 +3402,48 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The form opens."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The part number field shows \"PR-S14-39-33234\"."
+     "The form opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The fields show what you typed."
+     "The part number field shows \"PR-S14-39-33234\"."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The fields show what you typed."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The message \"PR-S14-39-33234 already exists at this location and is inactive. Activate it from the Inactive tab.\" shows.",
      "The part is not saved."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The field shows \"PR-S14-39-332.34\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The part \"PR-S14-39-332.34\" saves."
     ]
@@ -3305,7 +3473,8 @@
    "Have an inventory part created for this test at this location, part number \"PR-S14-40-99\", description \"PR-S14-40 Seal B\", quantity on hand 1."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Open \"PR-S14-40-99\" for editing.",
    "Change the part number to \"PR-S14-40-332.34\".",
    "Save the part.",
@@ -3317,41 +3486,47 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The edit form opens."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The field shows \"PR-S14-40-332.34\"."
+     "The edit form opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The part saves as \"PR-S14-40-332.34\" with no duplicate message."
+     "The field shows \"PR-S14-40-332.34\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The edit form opens."
+     "The part saves as \"PR-S14-40-332.34\" with no duplicate message."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The field shows \"PR-S14-40-33234\"."
+     "The edit form opens."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The field shows \"PR-S14-40-33234\"."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The message \"PR-S14-40-33234 already exists at this location.\" shows and the number stays \"PR-S14-40-332.34\"."
     ]
@@ -3381,40 +3556,61 @@
    "Have an inventory import file made from the inventory import template with two rows: part number \"PR-S14-41-332.34\", description \"PR-S14-41 Seal B\", quantity 2; and part number \"PR-S14-41-33234\", description \"PR-S14-41 Seal C\", quantity 3."
   ],
   "steps": [
-   "Open Settings → \"Imports\" → \"Inventory\".",
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"Inventory\" under \"Imports\" in the left navigation.",
    "Upload the import file.",
    "Run the import.",
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-41-332.34\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The inventory import page opens."
+     "The profile menu opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The file is accepted for import."
+     "The settings pages open with their left navigation."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The inventory import page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The file is accepted for import."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The row \"PR-S14-41-332.34\" is imported as a new part.",
      "No second part numbered \"PR-S14-41-33234\" is created (it matches the existing \"PR-S14-41-33234\")."
     ]
    },
    {
-    "step": 4,
+    "step": 6,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
-    "step": 5,
+    "step": 7,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "\"PR-S14-41-332.34\" (\"PR-S14-41 Seal B\") is listed, and exactly one part numbered \"PR-S14-41-33234\" is listed."
     ]
@@ -3461,7 +3657,8 @@
    "Type 1 in Quantity.",
    "Type 5.00 in Cost.",
    "Click \"Add Part\" on the row.",
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-42-33234\"."
   ],
   "expected": [
@@ -3570,11 +3767,17 @@
    {
     "step": 18,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 19,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 20,
     "results": [
      "\"PR-S14-42-332.34\" (\"PR-S14-42 Seal B\") and \"PR-S14-42-33234\" (\"PR-S14-42 Seal A\") are listed, with no \"PR-S14-42 Seal C\" part."
     ]
@@ -3953,7 +4156,8 @@
    "Have a part sale created for this test that sold 1 of \"PR-S14-47-OF51\" and is invoiced."
   ],
   "steps": [
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S14-47-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-47-OF52\" in \"Alternate or superseded part number\".",
@@ -3968,59 +4172,65 @@
    {
     "step": 1,
     "results": [
-     "The Inventory list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part is listed."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"Part Numbers\" dialog opens."
+     "The part is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S14-47-OF52\"."
+     "The \"Part Numbers\" dialog opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The link confirmation shows."
+     "The field shows \"PR-S14-47-OF52\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S14-47-OF52\" is listed as \"Alternate\"."
+     "The link confirmation shows."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The dialog shows \"Current: PR-S14-47-OF52\"."
+     "\"PR-S14-47-OF52\" is listed as \"Alternate\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The received PO is among the results."
+     "The dialog shows \"Current: PR-S14-47-OF52\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "PO detail still shows the line as \"PR-S14-47-OF51\"."
+     "The received PO is among the results."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "PO detail still shows the line as \"PR-S14-47-OF51\"."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The invoice still shows \"PR-S14-47-OF51\"."
     ]
@@ -6144,7 +6354,8 @@
    "Have an inventory PO created for this test for \"PR-S15-26 Vendor\" with one line \"PR-S15-26-A\", quantity 2, cost $10.00, ordered on PO detail, nothing received."
   ],
   "steps": [
-   "Open the Purchase Orders list (Parts → Purchase Orders).",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click \"Receive\" on the PO's row.",
    "Type \"PR-S15-26-INV\" in \"Vendor Invoice #\".",
    "Click \"+ Add Freight\".",
@@ -6158,53 +6369,59 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens and lists the PO for \"PR-S15-26 Vendor\"."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The receive window opens with Qty Received 2."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S15-26-INV\"."
+     "The receive window opens with Qty Received 2."
     ]
    },
    {
     "step": 4,
     "results": [
-     "A freight row opens."
+     "\"Vendor Invoice #\" reads \"PR-S15-26-INV\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Freight shows $10.00."
+     "A freight row opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "Freight shows $10.00."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The part shows quantity on hand 2."
+     "The Inventory list opens."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The part shows quantity on hand 2."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "Part History opens for \"PR-S15-26-A\" and lists the receipt of 2.",
      "No freight entry and no $10.00 freight amount is listed."

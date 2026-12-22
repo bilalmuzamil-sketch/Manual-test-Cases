@@ -14,7 +14,8 @@
    "Have an inventory part created for this test, \"PR-S13-01 Filter\", on a placed inventory purchase order to \"PR-S13-01 Vendor\" for quantity 2 at cost $20.00."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-01 Radiator\" row.",
    "Tick the \"PR-S13-01 Filter\" row.",
    "Click \"Receive\".",
@@ -28,23 +29,29 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists both parts."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists both parts."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The filter row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The filter row is ticked."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "Receive Parts opens with both parts in one table.",
      "Under the radiator's description, a line shows its work order and its PO.",
@@ -52,25 +59,25 @@
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "\"Vendor Invoice #\" shows \"PR-S13-01-INV\"."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The receipt saves with no error."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The list shows exactly one row for \"PR-S13-01-INV\".",
      "Its \"Order number\" reads \"Multiple orders\".",
@@ -78,7 +85,7 @@
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The vendor invoice page lists both POs.",
      "The radiator line shows its work order as its destination.",
@@ -123,7 +130,8 @@
    "Have an inventory part created for this test, \"PR-S13-02 Filter\", on a placed inventory purchase order to \"PR-S13-02 Vendor\" for quantity 4 at cost $25.00."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-02 Radiator\" row.",
    "Tick the \"PR-S13-02 Pads\" row.",
    "Tick the \"PR-S13-02 Filter\" row.",
@@ -136,48 +144,54 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the three parts."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists the three parts."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The pads row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The filter row is ticked."
+     "The pads row is ticked."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The filter row is ticked."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "Receive Parts opens with the three parts in one table.",
      "Subtotal reads $560.00 ($300.00 + $160.00 + 4 × $25.00)."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "\"Vendor Invoice #\" shows \"PR-S13-02-INV\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The receipt saves with no error."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The vendor invoice page lists all three POs.",
      "The radiator line shows the work order, the pads line shows the part sale, and the filter line shows \"Inventory\".",
@@ -214,7 +228,8 @@
    "Have a 101-character text ready: the letter A typed 100 times followed by the letter B."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-03 Radiator\" row.",
    "Click \"Receive\".",
    "Type 1 in \"Qty Received\".",
@@ -226,43 +241,49 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the radiator."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-03 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-03 Radiator\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Qty Received\" shows 1."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"Qty Received\" shows 1."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The message \"Vendor invoice number can be at most 100 characters.\" shows.",
      "\"Qty Received\" still shows 1."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The message goes away.",
      "The field shows 100 characters."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The receipt saves.",
      "Vendor Invoices lists the invoice under the full 100-character number."
@@ -297,62 +318,76 @@
    "Have vendor invoice \"PR-S13-04-123\" saved from \"PR-S13-04 Napa\" for the radiator."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-04 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-04-123\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts\".",
    "Go to \"Vendor Invoices\".",
    "Search \"PR-S13-04-123\".",
-   "In QuickBooks, open the bills for \"PR-S13-04 Napa\" and \"PR-S13-04 Fleet\"."
+   "In QuickBooks, open the bill for \"PR-S13-04 Napa\".",
+   "In QuickBooks, open the bill for \"PR-S13-04 Fleet\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-04 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-04 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "No \"Add to vendor invoice\" question appears."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The receipt saves with no question about a duplicate."
+     "No \"Add to vendor invoice\" question appears."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves with no question about a duplicate."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The list shows two rows numbered \"PR-S13-04-123\": one for \"PR-S13-04 Napa\" at $300.00 and one for \"PR-S13-04 Fleet\" at $160.00."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "QuickBooks shows two separate bills numbered \"PR-S13-04-123\": $300.00 for \"PR-S13-04 Napa\" and $160.00 for \"PR-S13-04 Fleet\"."
+     "The list shows two rows numbered \"PR-S13-04-123\": one for \"PR-S13-04 Napa\" at $300.00 and one for \"PR-S13-04 Fleet\" at $160.00."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "QuickBooks shows a bill numbered \"PR-S13-04-123\" for \"PR-S13-04 Napa\" at $300.00."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "QuickBooks shows a separate bill numbered \"PR-S13-04-123\" for \"PR-S13-04 Fleet\" at $160.00."
     ]
    }
   ],
@@ -384,7 +419,8 @@
    "Have a work order for a customer created for this test, \"PR-S13-05 Customer\", with an approved part line \"PR-S13-05 Radiator\", cost $75.00, quantity 1, ordered from \"PR-S13-05 Vendor\" so that it sits on a placed purchase order."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-05 Radiator\" row.",
    "Click \"Receive\".",
    "Type \"ABCDEFGHIJ-0123456789-KLMNOPQR\" (30 characters) in \"Vendor Invoice #\".",
@@ -395,36 +431,42 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the radiator."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-05 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-05 Radiator\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows all 30 characters."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The field shows all 30 characters."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The receipt saves.",
      "Vendor Invoices shows the full number \"ABCDEFGHIJ-0123456789-KLMNOPQR\"."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "One bill for $75.00 is listed with the bill number \"-0123456789-KLMNOPQR\" (the last 21 characters)."
     ]
@@ -491,7 +533,8 @@
    "Have vendor invoice \"PR-S13-07-INV\" saved from \"PR-S13-07 Vendor\" for the radiator, total $200.00."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-07 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-07-INV\" in \"Vendor Invoice #\".",
@@ -504,29 +547,35 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-07 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-07 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S13-07-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The field shows \"PR-S13-07-INV\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "A dialog titled \"Add to vendor invoice PR-S13-07-INV?\" opens.",
      "It reads \"Vendor invoice PR-S13-07-INV from PR-S13-07 Vendor already exists. These parts will be added to it.\"",
@@ -535,19 +584,19 @@
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The dialog closes and the receipt saves."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The list still shows only one row for \"PR-S13-07-INV\", total $350.00 ($200.00 + $150.00), with \"Multiple orders\" in \"Order number\"."
     ]
@@ -583,7 +632,8 @@
    "Have vendor invoice \"PR-S13-08-INV\" saved from \"PR-S13-08 Vendor\" for the radiator, total $200.00."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-08 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-08-INV\" in \"Vendor Invoice #\".",
@@ -595,42 +645,48 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-08 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-08 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S13-08-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The \"Add to vendor invoice PR-S13-08-INV?\" dialog opens."
+     "The field shows \"PR-S13-08-INV\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The \"Add to vendor invoice PR-S13-08-INV?\" dialog opens."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The dialog closes.",
      "Receive Parts is still open with \"PR-S13-08-INV\" in \"Vendor Invoice #\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The vendor invoice still lists only the radiator, total $200.00.",
      "The pads are not on it."
@@ -666,7 +722,8 @@
    "Have vendor invoice \"PR-S13-09-INV\" saved from \"PR-S13-09 Vendor\" for the radiator with Tax $10.00 and vendor freight $5.00 (Split evenly), total $215.00."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-09 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-09-INV\" in \"Vendor Invoice #\".",
@@ -684,78 +741,84 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-09 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-09 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S13-09-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Tax box opens for typing."
+     "The field shows \"PR-S13-09-INV\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Tax shows $2.50."
+     "The Tax box opens for typing."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The freight box opens."
+     "Tax shows $2.50."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Vendor Freight Amount\" shows 3.00."
+     "The freight box opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Split evenly\" is chosen."
+     "\"Vendor Freight Amount\" shows 3.00."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "\"Split evenly\" is chosen."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The receipt summary shows a Freight row of $3.00.",
      "Total reads $155.50 ($150.00 + $2.50 + $3.00)."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "The \"Add to vendor invoice PR-S13-09-INV?\" dialog shows the new total $370.50 ($215.00 + $155.50)."
     ]
    },
    {
-    "step": 12,
+    "step": 13,
     "results": [
      "The receipt saves."
     ]
    },
    {
-    "step": 13,
+    "step": 14,
     "results": [
      "The summary shows Subtotal $350.00 ($200.00 + $150.00), Tax $12.50 ($10.00 + $2.50), Freight $8.00 ($5.00 + $3.00) and Total $370.50."
     ]
@@ -792,7 +855,8 @@
    "Have vendor invoice \"PR-S13-10-INV\" saved from \"PR-S13-10 Vendor\" for the radiator with Invoice Date 12/01/2026."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-10 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-10-INV\" in \"Vendor Invoice #\".",
@@ -805,47 +869,53 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-10 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-10 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S13-10-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows 12/10/2026."
+     "The field shows \"PR-S13-10-INV\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"Add to vendor invoice PR-S13-10-INV?\" dialog opens."
+     "\"Invoice Date\" shows 12/10/2026."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "The \"Add to vendor invoice PR-S13-10-INV?\" dialog opens."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The vendor invoice's Invoice Date still reads 12/01/2026.",
      "Both the radiator and the pads are listed."
@@ -879,7 +949,8 @@
    "Have vendor invoice \"PR-S13-11-INV\" saved from \"PR-S13-11 Vendor\" for the radiator."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-11 Pads\" row.",
    "Click \"Receive\".",
    "Type \" PR-S13-11-inv \" (a space, the number in lower case, a space) in \"Vendor Invoice #\".",
@@ -889,29 +960,35 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-11 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-11 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows the typed text."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The field shows the typed text."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The \"Add to vendor invoice PR-S13-11-INV?\" dialog opens, naming the saved invoice \"PR-S13-11-INV\" from \"PR-S13-11 Vendor\"."
     ]
@@ -945,7 +1022,8 @@
    "Have vendor invoice \"PR-S13-12-INV\" saved from \"PR-S13-12 Vendor\" for the radiator."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-12 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-12-INV\" in \"Vendor Invoice #\".",
@@ -955,29 +1033,35 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-12 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with no Cost, Sell or Total column and no Tax row."
+     "The \"PR-S13-12 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S13-12-INV\"."
+     "Receive Parts opens with no Cost, Sell or Total column and no Tax row."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The field shows \"PR-S13-12-INV\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The \"Add to vendor invoice PR-S13-12-INV?\" dialog opens with its text \"Vendor invoice PR-S13-12-INV from PR-S13-12 Vendor already exists. These parts will be added to it.\"",
      "The dialog shows no total amount."
@@ -1195,7 +1279,8 @@
    "Have vendor invoice \"PR-S13-15-INV\" saved from \"PR-S13-15 Vendor\" for the radiator, total $200.00, and paid in full with a vendor payment of $200.00."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-15 Pads\" row.",
    "Click \"Receive\".",
    "Type 1 in \"Qty Received\".",
@@ -1209,35 +1294,41 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-15 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-15 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Qty Received\" shows 1."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-15-INV\"."
+     "\"Qty Received\" shows 1."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-15-INV\"."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "Under \"Vendor Invoice #\", \"Vendor invoice already exists\" shows with \"Vendor invoice PR-S13-15-INV from PR-S13-15 Vendor can't take more parts. Correct the number.\"",
      "An \"Open existing invoice\" link shows.",
@@ -1246,19 +1337,19 @@
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "A tooltip reads \"Vendor invoice PR-S13-15-INV from PR-S13-15 Vendor can't take more parts. Correct the number.\""
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The vendor invoice page for \"PR-S13-15-INV\" opens, showing Paid and the radiator only."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "Receive Parts opens again with the pads, \"Qty Received\" 1 and \"PR-S13-15-INV\" still entered."
     ]
@@ -1293,7 +1384,8 @@
    "Have vendor invoice \"PR-S13-16-INV\" saved from \"PR-S13-16 Vendor\" for the radiator, unpaid, with an invoice date in a month that has since been closed in Accounting Hub."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-16 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-16-INV\" in \"Vendor Invoice #\".",
@@ -1303,29 +1395,35 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-16 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-16 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-16-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-16-INV\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"Vendor invoice already exists\" shows with \"Vendor invoice PR-S13-16-INV from PR-S13-16 Vendor can't take more parts. Correct the number.\"",
      "\"Receive Parts\" is disabled.",
@@ -1365,7 +1463,8 @@
    "Click \"Receive Selected\".",
    "Type \"PR-S13-17-INV\" in \"Vendor Invoice #\" on the vendor card.",
    "Click \"Receive Selected\" at the bottom of the page.",
-   "Open the \"Receive\" tab on \"Tasks\"."
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -1401,6 +1500,12 @@
    },
    {
     "step": 6,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The 5 filters are still listed as waiting to be received."
     ]
@@ -1837,12 +1942,14 @@
    "Have a second browser (or a private window) signed in as another user with the same permissions."
   ],
   "steps": [
-   "In browser 1, open the \"Receive\" tab on \"Tasks\".",
+   "In browser 1, open \"Tasks\".",
+   "In browser 1, click the \"Receive\" tab.",
    "Tick the row for the radiators.",
    "Click \"Receive\".",
    "In browser 1, type 2 in \"Qty Received\".",
    "In browser 1, type \"PR-S13-24-INV\" in \"Vendor Invoice #\".",
-   "In browser 2, open the \"Receive\" tab on \"Tasks\".",
+   "In browser 2, open \"Tasks\".",
+   "In browser 2, click the \"Receive\" tab.",
    "Tick the row for the hoses.",
    "Click \"Receive\".",
    "In browser 2, type 3 in \"Qty Received\".",
@@ -1856,83 +1963,95 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The row for the radiators is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Browser 1 shows the radiators."
+     "The row for the radiators is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Qty Received\" shows 2."
+     "Browser 1 shows the radiators."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-24-INV\"."
+     "\"Qty Received\" shows 2."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "\"Vendor Invoice #\" shows \"PR-S13-24-INV\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The row for the hoses is ticked."
+     "Tasks opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "Browser 2 shows the hoses."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Qty Received\" shows 3."
+     "The row for the hoses is ticked."
     ]
    },
    {
     "step": 10,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-24-INV\"."
+     "Browser 2 shows the hoses."
     ]
    },
    {
     "step": 11,
     "results": [
-     "Browser 1 saves the receipt."
+     "\"Qty Received\" shows 3."
     ]
    },
    {
     "step": 12,
     "results": [
-     "Browser 2 shows the \"Add to vendor invoice PR-S13-24-INV?\" dialog (or the refresh alert), with the hose entries still filled in."
+     "\"Vendor Invoice #\" shows \"PR-S13-24-INV\"."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The receipt saves."
+     "Browser 1 saves the receipt."
     ]
    },
    {
     "step": 14,
+    "results": [
+     "Browser 2 shows the \"Add to vendor invoice PR-S13-24-INV?\" dialog (or the refresh alert), with the hose entries still filled in."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 16,
     "results": [
      "One vendor invoice \"PR-S13-24-INV\" lists 2 radiators and 3 hoses, each quantity once.",
      "Total reads $230.00 (2 × $100.00 + 3 × $10.00)."
@@ -1968,7 +2087,8 @@
    "Have vendor invoice \"PR-S13-25-INV\" saved from \"PR-S13-25 Vendor\" for the radiator, total $200.00."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-25 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-25-INV\" in \"Vendor Invoice #\".",
@@ -1980,41 +2100,47 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the pads."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-25 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-25 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-25-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The \"Add to vendor invoice PR-S13-25-INV?\" dialog opens."
+     "\"Vendor Invoice #\" shows \"PR-S13-25-INV\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves once."
+     "The \"Add to vendor invoice PR-S13-25-INV?\" dialog opens."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The receipt saves once."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The pads are listed once, quantity 1.",
      "Total reads $350.00 ($200.00 + $150.00), not $500.00."
@@ -2047,7 +2173,8 @@
    "Have a work order for a customer created for this test, \"PR-S13-26 Customer\", with an approved part line \"PR-S13-26 Radiator\", cost $100.00, quantity 1, ordered from \"PR-S13-26 Vendor\" so that it sits on a placed purchase order."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-26 Radiator\" row.",
    "Click \"Receive\".",
    "Click \"+ Vendor charge\".",
@@ -2057,29 +2184,35 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the radiator."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-26 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with a \"Tax\" row and a \"+ Vendor charge\" link at the bottom."
+     "The \"PR-S13-26 Radiator\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "A charge row appears with a name box, an amount box and a trash icon."
+     "Receive Parts opens with a \"Tax\" row and a \"+ Vendor charge\" link at the bottom."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "A charge row appears with a name box, an amount box and a trash icon."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "A tooltip reads \"To enter a discount, type a negative amount.\""
     ]
@@ -2111,7 +2244,8 @@
    "Have a work order for a customer created for this test, \"PR-S13-27 Customer\", with an approved part line \"PR-S13-27 Radiator\", cost $100.00, quantity 1, ordered from \"PR-S13-27 Vendor\" so that it sits on a placed purchase order."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-27 Radiator\" row.",
    "Click \"Receive\".",
    "Click on \"Tax\".",
@@ -2126,60 +2260,66 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the radiator."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-27 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with Subtotal $100.00."
+     "The \"PR-S13-27 Radiator\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Tax box opens for typing."
+     "Receive Parts opens with Subtotal $100.00."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Total reads $105.00 ($100.00 + $5.00)."
+     "The Tax box opens for typing."
     ]
    },
    {
     "step": 6,
     "results": [
-     "A charge row appears."
+     "Total reads $105.00 ($100.00 + $5.00)."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "A charge row appears."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The summary shows a \"PR-S13-27 Discount\" row of -$5.00.",
      "Total reads $100.00 ($100.00 + $5.00 − $5.00)."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "\"Vendor Invoice #\" shows \"PR-S13-27-INV\"."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The receipt saves."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The summary shows Subtotal $100.00, Tax $5.00, \"PR-S13-27 Discount\" -$5.00 and Total $100.00."
     ]
@@ -2212,7 +2352,8 @@
    "Have a work order for a customer created for this test, \"PR-S13-28 Customer\", with an approved part line \"PR-S13-28 Radiator\", cost $100.00, quantity 1, ordered from \"PR-S13-28 Vendor\" so that it sits on a placed purchase order."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-28 Radiator\" row.",
    "Click \"Receive\".",
    "Click \"+ Vendor charge\".",
@@ -2224,41 +2365,47 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the radiator."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-28 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with Tax $0.00."
+     "The \"PR-S13-28 Radiator\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "A charge row appears."
+     "Receive Parts opens with Tax $0.00."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Total reads $112.00 ($100.00 + $0.00 tax + $12.00)."
+     "A charge row appears."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-28-INV\"."
+     "Total reads $112.00 ($100.00 + $0.00 tax + $12.00)."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-28-INV\"."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The receipt saves and the vendor invoice total reads $112.00."
     ]
@@ -2289,7 +2436,8 @@
    "Have a work order for a customer created for this test, \"PR-S13-29 Customer\", with an approved part line \"PR-S13-29 Radiator\", cost $100.00, quantity 1, ordered from \"PR-S13-29 Vendor\" so that it sits on a placed purchase order."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-29 Radiator\" row.",
    "Click \"Receive\".",
    "Click \"+ Vendor charge\".",
@@ -2300,35 +2448,41 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the radiator."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-29 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with Total $100.00."
+     "The \"PR-S13-29 Radiator\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "A charge row appears."
+     "Receive Parts opens with Total $100.00."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Total reads $108.00 ($100.00 + $8.00)."
+     "A charge row appears."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "Total reads $108.00 ($100.00 + $8.00)."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The charge row is gone.",
      "Total reads $100.00 again."
@@ -2360,7 +2514,8 @@
    "Have a work order for a customer created for this test, \"PR-S13-30 Customer\", with an approved part line \"PR-S13-30 Radiator\", cost $100.00, quantity 1, ordered from \"PR-S13-30 Vendor\" so that it sits on a placed purchase order."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-30 Radiator\" row.",
    "Click \"Receive\"."
   ],
@@ -2368,17 +2523,23 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the radiator."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-30 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The \"PR-S13-30 Radiator\" row is ticked."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "Receive Parts opens with the radiator and its \"Qty Received\" box.",
      "No \"Tax\" row, no \"+ Vendor charge\" link and no Cost, Sell or Total column show."
@@ -2458,7 +2619,8 @@
    "At the second location, have a work order for \"PR-S13-32 Customer\" with part \"PR-S13-32 Pads\", cost $160.00, ordered from \"PR-S13-32 Vendor\" on a placed purchase order."
   ],
   "steps": [
-   "At the second location, open the \"Receive\" tab on \"Tasks\".",
+   "At the second location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-32 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-32-123\" in \"Vendor Invoice #\".",
@@ -2474,67 +2636,73 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-32 Pads\" row is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-32 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-32-123\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"This vendor invoice number is already used at another location.\" shows and the receipt saves."
+     "\"Vendor Invoice #\" shows \"PR-S13-32-123\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"This vendor invoice number is already used at another location.\" shows and the receipt saves."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The invoice shows the \"Needs Export Review\" badge with \"Duplicate invoice number waiting for confirmation\" under it.",
      "Total reads $160.00."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The confirmation shows the total already recorded, $340.00, and the first location's invoice number \"PR-S13-32-123\", its date and its total $340.00.",
      "It shows none of the first location's lines."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "\"Printed invoice total\" shows 500.00."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The badge and the reason are gone."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "The row's status reads Unpaid ($340.00 + $160.00 = $500.00, not above $500.00)."
     ]
@@ -2575,7 +2743,8 @@
   ],
   "steps": [
    "Open vendor invoice \"PR-S13-33-123\" at the first location.",
-   "At the second location, open the \"Receive\" tab on \"Tasks\".",
+   "At the second location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-33 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-33-123\" in \"Vendor Invoice #\".",
@@ -2593,41 +2762,47 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-33 Pads\" row is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-33 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-33-123\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Tax reads $8.00 (5% × $160.00) and Total reads $168.00 ($160.00 + $8.00)."
+     "\"Vendor Invoice #\" shows \"PR-S13-33-123\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves with the warning \"This vendor invoice number is already used at another location.\""
+     "Tax reads $8.00 (5% × $160.00) and Total reads $168.00 ($160.00 + $8.00)."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The receipt saves with the warning \"This vendor invoice number is already used at another location.\""
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Tax reads $8.00 and Total $168.00.",
      "The first location's invoice still reads Tax $15.00 and Total $315.00 when reopened."
@@ -2661,7 +2836,8 @@
    "At the second location, have vendor invoice \"PR-S13-34-123\" from \"PR-S13-34 Vendor\" for part \"PR-S13-34 Pads\" at $160.00 with no freight, confirmed as a location share with printed total $500.00."
   ],
   "steps": [
-   "At the first location, open the \"Receive\" tab on \"Tasks\".",
+   "At the first location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-34 Radiator\" row.",
    "Tick the \"PR-S13-34 Hose\" row.",
    "Click \"Receive\".",
@@ -2677,66 +2853,72 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists both parts."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists both parts."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The hose row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts shows the two parts."
+     "The hose row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-34-123\"."
+     "Receive Parts shows the two parts."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The freight box opens."
+     "\"Vendor Invoice #\" shows \"PR-S13-34-123\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Vendor Freight Amount\" shows 40.00."
+     "The freight box opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Split evenly\" is chosen."
+     "\"Vendor Freight Amount\" shows 40.00."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "\"Split evenly\" is chosen."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "A Freight column shows $20.00 on each line ($40.00 ÷ 2).",
      "Total reads $340.00 ($200.00 + $100.00 + $40.00)."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The receipt saves with the warning \"This vendor invoice number is already used at another location.\""
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "The pads line carries no freight share and no Freight row shows.",
      "Total reads $160.00."
@@ -2770,7 +2952,8 @@
    "At the second location, have a work order for \"PR-S13-35 Customer\" with part \"PR-S13-35 Pads\", cost $200.00, ordered from \"PR-S13-35 Vendor\" on a placed purchase order."
   ],
   "steps": [
-   "At the second location, open the \"Receive\" tab on \"Tasks\".",
+   "At the second location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-35 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-35-123\" in \"Vendor Invoice #\".",
@@ -2789,85 +2972,91 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-35 Pads\" row is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-35 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-35-123\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The receipt saves with the warning."
+     "\"Vendor Invoice #\" shows \"PR-S13-35-123\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The vendor invoice page for \"PR-S13-35-123\" opens."
+     "The receipt saves with the warning."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The confirmation shows $340.00 already recorded."
+     "The vendor invoice page for \"PR-S13-35-123\" opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Printed invoice total\" shows 500.00."
+     "The confirmation shows $340.00 already recorded."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "\"Printed invoice total\" shows 500.00."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The invoice shows \"$340 of $500 already recorded\".",
      "The \"Needs Export Review\" badge shows with \"Over the printed total\" under it ($340.00 + $200.00 = $540.00, above $500.00)."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "The list shows the \"PR-S13-35-123\" row."
     ]
    },
    {
-    "step": 12,
+    "step": 13,
     "results": [
      "The status reads Pending/Held.",
      "The tooltip lists \"Over the printed total\"."
     ]
    },
    {
-    "step": 13,
+    "step": 14,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 14,
+    "step": 15,
     "results": [
      "The first location's row still reads Unpaid, total $340.00, with no badge."
     ]
@@ -2965,7 +3154,8 @@
    "At the second location, have a work order for \"PR-S13-37 Customer\" with part \"PR-S13-37 Pads\", cost $100.00, ordered from \"PR-S13-37 Vendor\" on a placed purchase order."
   ],
   "steps": [
-   "At the second location, open the \"Receive\" tab on \"Tasks\".",
+   "At the second location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-37 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-37-123\" in \"Vendor Invoice #\".",
@@ -2981,65 +3171,71 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-37 Pads\" row is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-37 Pads\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-37-123\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The receipt saves with the warning."
+     "\"Vendor Invoice #\" shows \"PR-S13-37-123\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The vendor invoice page opens."
+     "The receipt saves with the warning."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The location share confirmation opens."
+     "The vendor invoice page opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Printed invoice total\" shows 500.00."
+     "The location share confirmation opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The badge is gone and the invoice total still reads $100.00."
+     "\"Printed invoice total\" shows 500.00."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Vendor Invoices list opens."
+     "The badge is gone and the invoice total still reads $100.00."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The row's status reads Unpaid with no \"Needs Export Review\" badge ($340.00 + $100.00 = $440.00, below $500.00)."
     ]
@@ -3215,7 +3411,8 @@
    "At the third location, have a work order for \"PR-S13-40 Customer\" with part \"PR-S13-40 Belt\", cost $50.00, ordered from \"PR-S13-40 Vendor\" on a placed purchase order."
   ],
   "steps": [
-   "At the third location, open the \"Receive\" tab on \"Tasks\".",
+   "At the third location, open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-40 Belt\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-40-123\" in \"Vendor Invoice #\".",
@@ -3231,66 +3428,72 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-40 Belt\" row is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-40 Belt\" row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-40-123\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The receipt saves with the warning."
+     "\"Vendor Invoice #\" shows \"PR-S13-40-123\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The vendor invoice page opens."
+     "The receipt saves with the warning."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The vendor invoice page opens."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "\"Printed invoice total\" shows $500.00 and cannot be typed in.",
      "It shows $500.00 already recorded ($340.00 + $160.00)."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "\"Different total on this vendor invoice\" shows 550.00."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The invoice shows the \"Needs Export Review\" badge with \"Over the printed total\"."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "The third location's row reads Pending/Held, total $50.00.",
      "The first and second locations' rows keep their status."
@@ -3923,7 +4126,8 @@
    "Open vendor invoice \"PR-S13-51-88\" at the second location.",
    "Click \"Not A Separate Vendor Invoice\".",
    "Open the \"PR-S13-51 Filter\" part again.",
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Open the purchase order's history."
   ],
   "expected": [
@@ -3954,11 +4158,17 @@
    {
     "step": 5,
     "results": [
-     "The 2 filters are back on the Receive tab."
+     "Tasks opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The 2 filters are back on the Receive tab."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The vendor invoice history records \"Not A Separate Vendor Invoice\" with who chose it and when."
     ]
@@ -4136,7 +4346,8 @@
    "Have a work order for \"PR-S13-54 Customer\" with an approved part line \"PR-S13-54 Radiator\" with no cost, quantity 1, ordered from \"PR-S13-54 Vendor\" on a placed purchase order."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-54 Radiator\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-54-INV\" in \"Vendor Invoice #\".",
@@ -4147,36 +4358,42 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the radiator."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-54 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The \"PR-S13-54 Radiator\" row is ticked."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The empty Cost box has an amber outline and \"Cost missing\" under it.",
      "The outline is amber, not red."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The field shows \"PR-S13-54-INV\"."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The receipt saves (the blank cost does not stop it)."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The \"Needs Export Review\" badge shows with \"Line cost missing\" under it.",
      "The line's Cost box shows the amber outline and \"Cost missing\" in the form when \"Edit Vendor Invoice\" is clicked."
@@ -4212,7 +4429,8 @@
    "Have a work order for \"PR-S13-55 Customer\" with an approved part line \"PR-S13-55 Radiator\" with no cost, quantity 1, ordered from \"PR-S13-55 Vendor\" on a placed purchase order."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-55 Radiator\" row.",
    "Click \"Receive\".",
    "Type 120.00 in the radiator's Cost box."
@@ -4221,23 +4439,29 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists the radiator."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S13-55 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Cost box shows the amber outline and \"Cost missing\"."
+     "The \"PR-S13-55 Radiator\" row is ticked."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Cost box shows the amber outline and \"Cost missing\"."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The amber outline and \"Cost missing\" go away.",
      "Total reads $120.00 (1 × $120.00)."
@@ -4416,7 +4640,8 @@
    "Have a part line whose cost became $0.00 without anyone entering or confirming it, ordered from \"PR-S13-58 Vendor\" on a placed purchase order."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the row for the line.",
    "Click \"Receive\".",
    "Type \"PR-S13-58-INV\" in \"Vendor Invoice #\".",
@@ -4427,35 +4652,41 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The row for the line is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with the line at $0.00."
+     "The row for the line is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S13-58-INV\"."
+     "Receive Parts opens with the line at $0.00."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The receipt saves."
+     "The field shows \"PR-S13-58-INV\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The badge shows \"Needs Export Review\" with \"Line cost missing\"."
     ]
@@ -4751,7 +4982,8 @@
    "Type \"PR-S13-63-INV\" in the search box.",
    "Click the row's \"⋮\".",
    "Click \"Continue Receiving\".",
-   "Type 1 in \"Qty Received\" for the hose and leave its Cost box blank.",
+   "Type 1 in \"Qty Received\" for the hose.",
+   "Leave the hose's Cost box blank.",
    "Click \"Receive Parts\".",
    "Search \"PR-S13-63-INV\" again in \"Vendor Invoices\".",
    "Hover over the status."
@@ -4784,23 +5016,29 @@
    {
     "step": 5,
     "results": [
-     "The hose shows \"Qty Received\" 1 and its Cost box shows \"Cost missing\"."
+     "The hose shows \"Qty Received\" 1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "The hose's Cost box shows \"Cost missing\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The row still reads Unpaid with \"Posted\" and now shows the \"Needs Export Review\" badge."
+     "The receipt saves."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The row still reads Unpaid with \"Posted\" and now shows the \"Needs Export Review\" badge."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The tooltip lists \"Line cost missing\"."
     ]
@@ -5380,97 +5618,118 @@
    "Have a work order for \"PR-S13-75 Customer\" with two approved parts on one purchase order: \"PR-S13-75 Radiator\" $300.00 from \"PR-S13-75 Napa\" and \"PR-S13-75 Pads\" $160.00 from \"PR-S13-75 Fleet\"."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the row for the radiator.",
    "Click \"Receive\".",
    "Type \"PR-S13-75-N1\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts\".",
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the row for the pads.",
    "Click \"Receive\".",
    "Type \"PR-S13-75-F1\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts\".",
    "Go to \"Vendor Invoices\".",
    "Type \"PR-S13-75-\" in the search box.",
-   "In QuickBooks, open the bills for both vendors."
+   "In QuickBooks, open the bill for \"PR-S13-75 Napa\".",
+   "In QuickBooks, open the bill for \"PR-S13-75 Fleet\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The row for the radiator is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with the radiator and \"PR-S13-75 Napa\" as vendor."
+     "The row for the radiator is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S13-75-N1\"."
+     "Receive Parts opens with the radiator and \"PR-S13-75 Napa\" as vendor."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The receipt saves."
+     "The field shows \"PR-S13-75-N1\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The row for the pads is ticked."
+     "Tasks opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "Receive Parts opens with the pads and \"PR-S13-75 Fleet\" as vendor."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The field shows \"PR-S13-75-F1\"."
+     "The row for the pads is ticked."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The receipt saves."
+     "Receive Parts opens with the pads and \"PR-S13-75 Fleet\" as vendor."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Vendor Invoices list opens."
+     "The field shows \"PR-S13-75-F1\"."
     ]
    },
    {
     "step": 12,
     "results": [
-     "Two rows show: \"PR-S13-75-N1\" from \"PR-S13-75 Napa\" $300.00 and \"PR-S13-75-F1\" from \"PR-S13-75 Fleet\" $160.00, both on the same purchase order."
+     "The receipt saves."
     ]
    },
    {
     "step": 13,
     "results": [
-     "Two separate bills show: $300.00 and $160.00."
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "Two rows show: \"PR-S13-75-N1\" from \"PR-S13-75 Napa\" $300.00 and \"PR-S13-75-F1\" from \"PR-S13-75 Fleet\" $160.00, both on the same purchase order."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "A bill of $300.00 shows."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "A separate bill of $160.00 shows."
     ]
    }
   ],
@@ -5501,13 +5760,15 @@
    "Have an inventory part created for this test, \"PR-S13-76 Radiator\", on a placed inventory purchase order to \"PR-S13-76 Vendor\" for quantity 2 at cost $200.00."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the row for the radiators.",
    "Click \"Receive\".",
    "Type 1 in \"Qty Received\".",
    "Type \"PR-S13-76-A\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts\".",
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the row for the radiator still to receive.",
    "Click \"Receive\".",
    "Type 1 in \"Qty Received\".",
@@ -5521,89 +5782,101 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The row for the radiators is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with the radiators, 2 to receive."
+     "The row for the radiators is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Qty Received\" shows 1."
+     "Receive Parts opens with the radiators, 2 to receive."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-76-A\"."
+     "\"Qty Received\" shows 1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "The field shows \"PR-S13-76-A\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The row for the radiator still to receive is ticked."
+     "Tasks opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "Receive Parts opens with 1 radiator to receive."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "\"Qty Received\" shows 1."
+     "The row for the radiator still to receive is ticked."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The field shows \"PR-S13-76-B\"."
+     "Receive Parts opens with 1 radiator to receive."
     ]
    },
    {
     "step": 12,
     "results": [
-     "The receipt saves with no \"Add to vendor invoice\" question."
+     "\"Qty Received\" shows 1."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The Vendor Invoices list opens."
+     "The field shows \"PR-S13-76-B\"."
     ]
    },
    {
     "step": 14,
     "results": [
-     "Two rows show for the same purchase order: \"PR-S13-76-A\" $200.00 and \"PR-S13-76-B\" $200.00."
+     "The receipt saves with no \"Add to vendor invoice\" question."
     ]
    },
    {
     "step": 15,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "Two rows show for the same purchase order: \"PR-S13-76-A\" $200.00 and \"PR-S13-76-B\" $200.00."
+    ]
+   },
+   {
+    "step": 17,
     "results": [
      "Two bills show: \"PR-S13-76-A\" $200.00 and \"PR-S13-76-B\" $200.00."
     ]
@@ -5636,7 +5909,8 @@
    "Have an inventory part created for this test, \"PR-S13-77 Filter\", on a placed inventory purchase order to \"PR-S13-77 Vendor\" for quantity 2 at cost $20.00."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-77 Radiator\" row.",
    "Tick the \"PR-S13-77 Filter\" row.",
    "Click \"Receive\".",
@@ -5650,53 +5924,59 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists both parts."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists both parts."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The filter row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with both parts."
+     "The filter row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-77-INV\"."
+     "Receive Parts opens with both parts."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "The field shows \"PR-S13-77-INV\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 8,
     "results": [
-     "One row reads \"Multiple orders\", total $340.00 ($300.00 + 2 × $20.00), with \"Posted\" beside the status."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "One row reads \"Multiple orders\", total $340.00 ($300.00 + 2 × $20.00), with \"Posted\" beside the status."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "Exactly one bill numbered \"PR-S13-77-INV\" shows, total $340.00, with the radiator line $300.00 and the filter line $40.00."
     ]
@@ -5769,7 +6049,8 @@
   "steps": [
    "Go to \"Vendor Invoices\".",
    "Search \"PR-S13-79-INV\".",
-   "Open the \"Receive\" tab on \"Tasks\"."
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -5786,6 +6067,12 @@
    },
    {
     "step": 3,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The radiator row still shows \"1 remaining\" (2 ordered − 1 received)."
     ]
@@ -6127,7 +6414,9 @@
    "Click \"Edit Vendor Invoice\".",
    "Change the cost to 80.00.",
    "Click \"Save Correction\".",
-   "Go to \"Returns\" and open \"Credits\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
+   "Open \"Credits\"."
   ],
   "expected": [
    {
@@ -6157,6 +6446,18 @@
    },
    {
     "step": 5,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Returns page opens."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "Credit \"PR-S13-85-INV-C1\" is listed, open, for $13.65 ($13.00 + 5% tax $0.65)."
     ]
@@ -6391,7 +6692,8 @@
    "Change \"Qty Received\" to 0.",
    "Click \"Save Vendor Invoice\".",
    "Open the work order.",
-   "Open the \"Receive\" tab on \"Tasks\"."
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -6426,6 +6728,12 @@
    },
    {
     "step": 6,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The hose shows with 3 to receive."
     ]
@@ -6567,7 +6875,9 @@
   "steps": [
    "Open vendor invoice \"PR-S13-92-INV\".",
    "Click \"Edit Vendor Invoice\".",
-   "Hover over the vendor, invoice number and invoice date fields."
+   "Hover over the vendor field.",
+   "Hover over the invoice number field.",
+   "Hover over the invoice date field."
   ],
   "expected": [
    {
@@ -6585,7 +6895,19 @@
    {
     "step": 3,
     "results": [
-     "Each header field is disabled with the tooltip \"A delivery has already been paid. Delete payment before editing.\""
+     "The vendor field is disabled with the tooltip \"A delivery has already been paid. Delete payment before editing.\""
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The invoice number field is disabled with the tooltip \"A delivery has already been paid. Delete payment before editing.\""
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The invoice date field is disabled with the tooltip \"A delivery has already been paid. Delete payment before editing.\""
     ]
    }
   ],
@@ -6617,7 +6939,9 @@
   "steps": [
    "Open vendor invoice \"PR-S13-93-INV\".",
    "Click \"Edit Vendor Invoice\".",
-   "Hover over the vendor, invoice number and invoice date fields."
+   "Hover over the vendor field.",
+   "Hover over the invoice number field.",
+   "Hover over the invoice date field."
   ],
   "expected": [
    {
@@ -6635,7 +6959,19 @@
    {
     "step": 3,
     "results": [
-     "Each header field is disabled with the tooltip \"This transaction is in a closed accounting period.\""
+     "The vendor field is disabled with the tooltip \"This transaction is in a closed accounting period.\""
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The invoice number field is disabled with the tooltip \"This transaction is in a closed accounting period.\""
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The invoice date field is disabled with the tooltip \"This transaction is in a closed accounting period.\""
     ]
    }
   ],
@@ -6999,8 +7335,11 @@
    "Click \"Edit Vendor Invoice\".",
    "Change \"Qty Received\" to 0.",
    "Click \"Save Correction\".",
-   "Go to \"Returns\" and open \"Credits\".",
-   "Open the \"Receive\" tab on \"Tasks\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
+   "Open \"Credits\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -7030,11 +7369,29 @@
    {
     "step": 5,
     "results": [
-     "Credit \"PR-S13-99-INV-C1\" is listed, open, for $230.00 ($200.00 + $10.00 + $15.00 + $5.00)."
+     "The Parts page opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The Returns page opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Credit \"PR-S13-99-INV-C1\" is listed, open, for $230.00 ($200.00 + $10.00 + $15.00 + $5.00)."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The radiator is back on the Receive tab."
     ]
@@ -7065,7 +7422,8 @@
    "Have a work order for \"PR-S13-100 Customer\" with part \"PR-S13-100 Radiator\" $200.00 and an inventory part \"PR-S13-100 Filter\" $20.00, both received on vendor invoice \"PR-S13-100-INV\" from \"PR-S13-100 Napa\", paid, then fully credited so both lines are back on the Receive tab."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the \"PR-S13-100 Radiator\" row.",
    "Tick the \"PR-S13-100 Filter\" row.",
    "Click \"Receive\".",
@@ -7080,59 +7438,65 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab lists both parts."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists both parts."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The filter row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with both lines."
+     "The filter row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor\" shows \"PR-S13-100 Fleet\"."
+     "Receive Parts opens with both lines."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-100-F1\"."
+     "\"Vendor\" shows \"PR-S13-100 Fleet\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves on vendor invoice \"PR-S13-100-F1\" from \"PR-S13-100 Fleet\"."
+     "\"Vendor Invoice #\" shows \"PR-S13-100-F1\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The radiator sits in a \"PR-S13-100 Fleet\" vendor order under the same purchase order."
+     "The receipt saves on vendor invoice \"PR-S13-100-F1\" from \"PR-S13-100 Fleet\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Purchase Orders list opens."
+     "The radiator sits in a \"PR-S13-100 Fleet\" vendor order under the same purchase order."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "A new placed inventory purchase order for \"PR-S13-100 Fleet\" holds the filter."
     ]
@@ -7813,7 +8177,8 @@
    "Make sure November 2026 is closed in Accounting Hub."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the row for the radiator.",
    "Click \"Receive\".",
    "Type \"PR-S13-111-INV\" in \"Vendor Invoice #\".",
@@ -7824,35 +8189,41 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The row for the radiator is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The row for the radiator is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-111-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The date shows 11/15/2026."
+     "\"Vendor Invoice #\" shows \"PR-S13-111-INV\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The date shows 11/15/2026."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"This can't be saved because November 2026 is closed in Accounting. Choose a date in an open period, or ask your accounting administrator to reopen November 2026.\" shows.",
      "Nothing saves: the radiator stays on the Receive tab."
@@ -8131,7 +8502,8 @@
    "Click \"Delete Vendor Invoice\".",
    "Click \"Delete Vendor Invoice\" in the dialog.",
    "Open the \"PR-S13-117 Filter\" part.",
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Open the purchase order history."
   ],
   "expected": [
@@ -8162,11 +8534,17 @@
    {
     "step": 5,
     "results": [
-     "The 2 filters are back on the Receive tab."
+     "Tasks opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The 2 filters are back on the Receive tab."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The deletion shows with who, when, \"PR-S13-117-INV\" and \"PR-S13-117 Vendor\"."
     ]
@@ -8475,7 +8853,8 @@
    "Click \"Delete Vendor Invoice\".",
    "Click \"Delete Vendor Invoice\" in the dialog.",
    "Open the work order.",
-   "Open the \"Receive\" tab on \"Tasks\"."
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -8505,6 +8884,12 @@
    },
    {
     "step": 5,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The radiator is back on the Receive tab."
     ]
@@ -8536,7 +8921,8 @@
    "Have an invoiced work order for \"PR-S13-124 Customer\" with part \"PR-S13-124 Radiator\", cost $300.00, sell $420.00, whose vendor invoice was deleted so the radiator is Awaiting."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the row for the radiator.",
    "Click \"Receive\".",
    "Type 310.00 in Cost.",
@@ -8548,41 +8934,47 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The row for the radiator is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The row for the radiator is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Cost shows $310.00."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-124-INV2\"."
+     "Cost shows $310.00."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "\"Vendor Invoice #\" shows \"PR-S13-124-INV2\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The radiator's cost reads $310.00 and its sell price still reads $420.00; the issued invoice is unchanged."
     ]
@@ -8617,7 +9009,8 @@
    "Click \"Delete Vendor Invoice\".",
    "Click \"Delete Vendor Invoice\" in the dialog.",
    "Open the work order.",
-   "Open the \"Receive\" tab on \"Tasks\"."
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -8646,6 +9039,12 @@
    },
    {
     "step": 5,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "Neither the belts nor the hose are on the Receive tab, and the empty purchase orders are gone."
     ]
@@ -8729,7 +9128,8 @@
    "Open the row \"⋮\" of \"PR-S13-127-INV\".",
    "Click \"Delete Vendor Invoice\".",
    "Click \"Delete Vendor Invoice\" in the dialog.",
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Open the work order."
   ],
   "expected": [
@@ -8754,11 +9154,17 @@
    {
     "step": 4,
     "results": [
-     "The alternator and its core are back on the Receive tab."
+     "Tasks opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The alternator and its core are back on the Receive tab."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The core part and core charge are off the job with the alternator."
     ]
@@ -9152,7 +9558,8 @@
    "Make sure the new receiving release has now been deployed to staging."
   ],
   "steps": [
-   "Open the \"Receive\" tab on \"Tasks\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
    "Tick the row for the pads.",
    "Click \"Receive\".",
    "Type \"PR-S13-134-OLD\" in \"Vendor Invoice #\".",
@@ -9165,47 +9572,53 @@
    {
     "step": 1,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The row for the pads is ticked."
+     "The Receive tab of \"Tasks\" opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with the pads."
+     "The row for the pads is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S13-134-OLD\"."
+     "Receive Parts opens with the pads."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The \"Add to vendor invoice PR-S13-134-OLD?\" dialog names the most recent purchase order, in the form \"Vendor invoice PR-S13-134-OLD from PR-S13-134 Vendor (PO ...) already exists. These parts will be added to it.\""
+     "The field shows \"PR-S13-134-OLD\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "The \"Add to vendor invoice PR-S13-134-OLD?\" dialog names the most recent purchase order, in the form \"Vendor invoice PR-S13-134-OLD from PR-S13-134 Vendor (PO ...) already exists. These parts will be added to it.\""
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Two rows for \"PR-S13-134-OLD\" still show; the pads are on the most recent one only."
     ]

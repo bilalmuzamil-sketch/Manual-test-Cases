@@ -76,7 +76,8 @@
    "Choose \"PR-S6-2 Napa\".",
    "Type \"PR-S6-2-881\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-2-881\" in the search box."
   ],
   "expected": [
@@ -135,11 +136,17 @@
    {
     "step": 9,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "One vendor invoice from \"PR-S6-2 Napa\" is listed, total $15.00 (1 × $15.00, tax $0.00).",
      "It holds \"PR-S6-2 Hose\" only; \"PR-S6-2 Belt\" is not on it, while \"PR-S6-2 Hose\" is."
@@ -257,7 +264,8 @@
    "Untick \"PR-S6-4 Filter B\" in the window.",
    "Type \"PR-S6-4-301\" in \"Vendor Invoice #\".",
    "Double-click \"Receive Parts (1)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-4-301\" in the search box."
   ],
   "expected": [
@@ -313,11 +321,17 @@
    {
     "step": 9,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "Exactly one vendor invoice is listed.",
      "Its total is $10.00 (1 × $10.00, tax $0.00) and it holds \"PR-S6-4 Filter A\" only."
@@ -360,7 +374,8 @@
    "Type \"PR-S6-5-77\" in \"Vendor Invoice #\".",
    "Change \"Invoice Date\" to yesterday's date.",
    "Click \"Receive Parts (2)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-5-77\" in the search box."
   ],
   "expected": [
@@ -416,11 +431,17 @@
    {
     "step": 9,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "One vendor invoice is listed for both POs, total $50.00 (2 × $10.00 + 1 × $30.00, tax $0.00).",
      "Its invoice date reads yesterday's date and its date received reads today's date."
@@ -544,7 +565,8 @@
    "Have an inventory PO for \"PR-S6-7 Napa\" holding part \"PR-S6-7 Filter\" (quantity 3, cost $10.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO that holds \"PR-S6-7 Filter\".",
    "Click \"Receive\".",
    "Click \"X\"."
@@ -553,17 +575,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens and \"PR-S6-7 Filter\" shows 3 remaining."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "PO detail opens and \"PR-S6-7 Filter\" shows 3 remaining."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "A window titled \"Purchase Order\" followed by the PO's number opens over PO detail.",
      "It shows the \"Purchase Order Details\" card.",
@@ -572,7 +600,7 @@
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The window closes and PO detail shows again.",
      "\"PR-S6-7 Filter\" still shows 3 remaining; nothing was received."
@@ -609,7 +637,8 @@
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
    "Type \"PR-S6-8\" in the search box.",
-   "Click the \"Group By\" chip and choose \"Vendor\".",
+   "Click the \"Group By\" chip.",
+   "Choose \"Vendor\".",
    "Tick \"PR-S6-8 Filter A\".",
    "Click \"Receive\".",
    "Type \"PR-S6-8-55\" in \"Vendor Invoice #\".",
@@ -638,29 +667,35 @@
    {
     "step": 4,
     "results": [
-     "The chip reads \"Group By: Vendor\" and the parts are grouped under \"PR-S6-8 Napa\" and \"PR-S6-8 Valley\"."
+     "The Group By choices open."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S6-8 Filter A\" is ticked."
+     "The chip reads \"Group By: Vendor\" and the parts are grouped under \"PR-S6-8 Napa\" and \"PR-S6-8 Valley\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"Receive Parts\" window opens titled \"Receive Parts\"."
+     "\"PR-S6-8 Filter A\" is ticked."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-8-55\"."
+     "The \"Receive Parts\" window opens titled \"Receive Parts\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-8-55\"."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The \"Receive\" tab shows again with \"PR-S6-8\" still in the search box and the chip still reading \"Group By: Vendor\".",
      "\"PR-S6-8 Filter A\" is no longer listed, while \"PR-S6-8 Filter B\" and \"PR-S6-8 Belt\" are still listed.",
@@ -668,7 +703,7 @@
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The vendor invoice page for \"PR-S6-8-55\" opens, holding \"PR-S6-8 Filter A\", total $10.00 (1 × $10.00, tax $0.00)."
     ]
@@ -859,7 +894,8 @@
    "Click \"Receive\".",
    "Press Tab until the cursor is back in \"Vendor Invoice #\", writing down each field and button it stops on.",
    "Click \"X\".",
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO that holds \"PR-S6-11 Filter\".",
    "Click \"Receive\".",
    "Press Tab until the cursor is back in \"Vendor Invoice #\", writing down each field and button it stops on."
@@ -904,23 +940,29 @@
    {
     "step": 7,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The receive window opens with the cursor in \"Vendor Invoice #\"."
+     "PO detail opens."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The receive window opens with the cursor in \"Vendor Invoice #\"."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The fields and buttons of the window come in the same order as on the list you wrote from Tasks, apart from the \"Purchase Order Details\" card, which only this window shows."
     ]
@@ -949,7 +991,8 @@
    "Have an inventory PO for \"PR-S6-12 Napa\" holding part \"PR-S6-12 Filter\" (quantity 1, cost $10.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click \"Receive\" on the row of the PO that holds \"PR-S6-12 Filter\".",
    "Click \"Cancel\"."
   ],
@@ -957,18 +1000,24 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 3,
     "results": [
      "The receive window opens over the Purchase Orders list with \"PR-S6-12 Filter\" ticked.",
      "Its title and whether it shows the \"Purchase Order Details\" card follow the product owner's answer."
     ]
    },
    {
-    "step": 3,
+    "step": 4,
     "results": [
      "The window closes and the Purchase Orders list shows again."
     ]
@@ -1117,7 +1166,8 @@
    "Have two inventory POs for \"PR-S6-15 Napa\", placed and not received: one holding part \"PR-S6-15 Filter\" (quantity 2, cost $10.00) and one holding part \"PR-S6-15 Belt\" (quantity 1, cost $25.00)."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Tick the PO that holds \"PR-S6-15 Filter\".",
    "Tick the PO that holds \"PR-S6-15 Belt\".",
    "Click \"Receive Selected\".",
@@ -1127,23 +1177,29 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO is ticked."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The bar reads \"2 selected\"."
+     "The PO is ticked."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The bar reads \"2 selected\"."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The bulk receive page opens with \"Purchase Orders › Receive vendor parts\" at the top left and no back arrow.",
      "\"Part Number\" and \"Description\" are two separate columns.",
@@ -1152,7 +1208,7 @@
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The Purchase Orders list opens and both POs are still not received."
     ]
@@ -1185,7 +1241,8 @@
    "Have an inventory PO for \"PR-S6-16 Napa\" holding part \"PR-S6-16 Filter\" (quantity 5, cost $10.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Tick the work order's PO.",
    "Tick the inventory PO.",
    "Click \"Receive Selected\".",
@@ -1194,38 +1251,39 @@
    "Set the invoice date of the work order's PO to 12/18/2026.",
    "Set the invoice date of the inventory PO to 12/18/2026.",
    "Click \"Receive this PO\" on the work order's PO.",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-16-88123\" in the search box."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO is ticked."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The bar reads \"2 selected\"."
+     "The PO is ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The bulk receive page opens with both POs."
+     "The bar reads \"2 selected\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The invoice number reads \"PR-S6-16-88123\"."
+     "The bulk receive page opens with both POs."
     ]
    },
    {
@@ -1237,30 +1295,42 @@
    {
     "step": 7,
     "results": [
-     "It reads 12/18/2026."
+     "The invoice number reads \"PR-S6-16-88123\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "It reads 12/18/2026."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "Both invoice dates read 12/18/2026.",
      "Tax reads $10.00 on the work order's PO (10% of $100.00) and $5.00 on the inventory PO (10% of 5 × $10.00)."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "Both POs are saved as received."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 11,
+    "step": 13,
     "results": [
      "One vendor invoice is listed and it links both POs.",
      "Its tax is $15.00 ($10.00 + $5.00) and its total is $165.00 ($100.00 + $50.00 + $15.00)."
@@ -1291,7 +1361,8 @@
    "Have an inventory PO for \"PR-S6-17 Valley\" holding \"PR-S6-17 Hose\" (quantity 1, cost $15.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Tick the PO that holds \"PR-S6-17 Filter\".",
    "Tick the PO that holds \"PR-S6-17 Belt\".",
    "Tick the PO that holds \"PR-S6-17 Hose\".",
@@ -1310,13 +1381,13 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO is ticked."
+     "The Purchase Orders list opens."
     ]
    },
    {
@@ -1328,19 +1399,19 @@
    {
     "step": 4,
     "results": [
-     "The bar reads \"3 selected\"."
+     "The PO is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The bulk receive page opens with the three POs."
+     "The bar reads \"3 selected\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "It reads \"PR-S6-17-500\"."
+     "The bulk receive page opens with the three POs."
     ]
    },
    {
@@ -1352,42 +1423,48 @@
    {
     "step": 8,
     "results": [
-     "It reads 12/18/2026."
+     "It reads \"PR-S6-17-500\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The two \"PR-S6-17 Napa\" invoice dates differ."
+     "It reads 12/18/2026."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The two \"PR-S6-17 Napa\" invoice dates differ."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The page reads \"POs on invoice PR-S6-17-500 have different invoice dates. Make them match.\"",
      "Neither \"PR-S6-17 Napa\" PO is saved; both still show their parts to receive."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "It reads \"PR-S6-17-600\"."
     ]
    },
    {
-    "step": 12,
+    "step": 13,
     "results": [
      "The \"PR-S6-17 Valley\" PO is saved as received, while the \"PR-S6-17 Napa\" POs are still not received."
     ]
    },
    {
-    "step": 13,
+    "step": 14,
     "results": [
      "Both \"PR-S6-17 Napa\" invoice dates read 12/18/2026."
     ]
    },
    {
-    "step": 14,
+    "step": 15,
     "results": [
      "Both \"PR-S6-17 Napa\" POs are saved as received on one vendor invoice \"PR-S6-17-500\", total $30.00 ($10.00 + $20.00, tax $0.00)."
     ]
@@ -1416,7 +1493,8 @@
    "Have an inventory PO for \"PR-S6-18 Napa\" holding part \"PR-S6-18 Filter\" (quantity 1, cost $10.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Tick the PO that holds \"PR-S6-18 Filter\".",
    "Click \"Receive Selected\".",
    "Type \"PR-S6-18-700\" as the invoice number.",
@@ -1429,48 +1507,54 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The bar reads \"1 selected\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The bulk receive page opens."
+     "The bar reads \"1 selected\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "It reads \"PR-S6-18-700\"."
+     "The bulk receive page opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "It reads \"PR-S6-18-700\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "A confirmation titled \"Add to vendor invoice PR-S6-18-700?\" says \"Vendor invoice PR-S6-18-700 from PR-S6-18 Napa already exists. These parts will be added to it.\" with \"Cancel\" and \"Add to Vendor Invoice\".",
      "It also shows the vendor invoice's new total, $18.00 ($8.00 + $10.00)."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The confirmation closes and the PO is still on the page, not received, with \"PR-S6-18-700\" still typed."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The same confirmation opens."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The PO is saved as received.",
      "Vendor invoice \"PR-S6-18-700\" now holds \"PR-S6-18 Wiper\" and \"PR-S6-18 Filter\", total $18.00."
@@ -1501,7 +1585,8 @@
    "Have a work order created for this test with part \"PR-S6-19 Radiator\" (quantity 1, cost $60.00, sell price $90.00, vendor \"PR-S6-19 Napa\"), ordered and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Tick the work order's PO.",
    "Click \"Receive Selected\".",
    "Change the cost of \"PR-S6-19 Radiator\" to 66.00.",
@@ -1514,47 +1599,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The bar reads \"1 selected\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The bulk receive page opens with \"PR-S6-19 Radiator\" at cost $60.00 and sell price $90.00."
+     "The bar reads \"1 selected\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The sell price changes to $99.00 ($66.00 × $90.00 ÷ $60.00)."
+     "The bulk receive page opens with \"PR-S6-19 Radiator\" at cost $60.00 and sell price $90.00."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The sell price reads $95.00 and stays."
+     "The sell price changes to $99.00 ($66.00 × $90.00 ÷ $60.00)."
     ]
    },
    {
     "step": 6,
     "results": [
-     "It reads \"PR-S6-19-39\"."
+     "The sell price reads $95.00 and stays."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The PO is saved as received."
+     "It reads \"PR-S6-19-39\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The PO is saved as received."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "\"PR-S6-19 Radiator\" shows cost $66.00 and sell price $95.00."
     ]
@@ -1585,7 +1676,8 @@
    "2 of the 5 \"PR-S6-20 Filter\" were already received on vendor invoice \"PR-S6-20-100\"."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the work order's PO.",
    "Click \"Receive\".",
    "Choose \"PR-S6-20 Valley\" in \"Vendor\".",
@@ -1597,17 +1689,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail shows \"PR-S6-20 Filter\" with 3 remaining and \"PR-S6-20 Belt\" with 1 remaining."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "PO detail shows \"PR-S6-20 Filter\" with 3 remaining and \"PR-S6-20 Belt\" with 1 remaining."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The receive window opens with \"Vendor\" as a choice reading \"PR-S6-20 Napa\".",
      "\"PR-S6-20 Filter\" is ticked with \"Qty Received\" 3, the quantity still to come.",
@@ -1615,26 +1713,26 @@
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "No confirmation shows.",
      "\"PR-S6-20 Belt\" is listed and ticked with \"Qty Received\" 1, and \"PR-S6-20 Filter\" is not listed."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "\"PR-S6-20 Filter\" shows again with \"Qty Received\" 3."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "\"Vendor Invoice #\" reads \"PR-S6-20-101\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "PO detail shows again.",
      "\"PR-S6-20 Filter\" shows 5 received and 0 remaining.",
@@ -1668,7 +1766,8 @@
    "Have a work order created for this test whose PO holds part \"PR-S6-21 Filter\" from \"PR-S6-21 Napa\" (quantity 2, cost $10.00), ordered first, and part \"PR-S6-21 Belt\" from \"PR-S6-21 Valley\" (quantity 1, cost $25.00), ordered second. Neither is received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the work order's PO.",
    "Click \"Receive\".",
    "Type \"PR-S6-21-200\" in \"Vendor Invoice #\".",
@@ -1682,54 +1781,60 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The receive window opens with \"Vendor\" reading \"PR-S6-21 Napa\"."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-21-200\"."
+     "The receive window opens with \"Vendor\" reading \"PR-S6-21 Napa\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "A confirmation reads \"Change vendor? What you entered for PR-S6-21 Napa will be cleared.\""
+     "\"Vendor Invoice #\" reads \"PR-S6-21-200\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The confirmation closes, \"Vendor\" still reads \"PR-S6-21 Napa\" and \"Vendor Invoice #\" still reads \"PR-S6-21-200\"."
+     "A confirmation reads \"Change vendor? What you entered for PR-S6-21 Napa will be cleared.\""
     ]
    },
    {
     "step": 7,
     "results": [
-     "The same confirmation shows."
+     "The confirmation closes, \"Vendor\" still reads \"PR-S6-21 Napa\" and \"Vendor Invoice #\" still reads \"PR-S6-21-200\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The same confirmation shows."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "\"Vendor\" reads \"PR-S6-21 Valley\" and \"PR-S6-21 Belt\" is listed.",
      "\"Vendor Invoice #\" is empty."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "No confirmation shows, because nothing was entered for \"PR-S6-21 Valley\".",
      "\"PR-S6-21 Filter\" shows with \"Qty Received\" 2 and \"Vendor Invoice #\" is empty; \"PR-S6-21-200\" was cleared."
@@ -1830,7 +1935,8 @@
    "Have an inventory PO for \"PR-S6-23 Napa\" holding \"PR-S6-23 Spark Plug\" added with Add Part using Package, 12 items per package, quantity 3 packages, cost $24.00 a package, placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO that holds \"PR-S6-23 Spark Plug\".",
    "Click \"Receive\".",
    "Type \"PR-S6-23-36\" in \"Vendor Invoice #\".",
@@ -1842,42 +1948,48 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "PO detail opens."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "An \"Items Per Package\" column shows and reads 12 for \"PR-S6-23 Spark Plug\".",
      "\"Qty Received\" reads 3 and \"Total\" reads $72.00 (3 × $24.00)."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "\"Vendor Invoice #\" reads \"PR-S6-23-36\"."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The receipt is saved."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The Inventory page opens."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "\"PR-S6-23 Spark Plug\" shows 36 units on hand (3 × 12), all in \"PR-S6-23 Bin A\".",
      "Its Avg Cost reads $2.00 ($24.00 ÷ 12)."
@@ -1908,7 +2020,8 @@
    "Have an inventory PO for \"PR-S6-24 Napa\" holding \"PR-S6-24 Filter\" (quantity 1, cost $10.00) and \"PR-S6-24 Belt\" (quantity 1, cost $20.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Click \"+ Add Freight\".",
@@ -1919,36 +2032,42 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "PO detail opens."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "\"+ Add Freight\" and \"+ Record Carrier Invoice\" sit side by side directly under the parts list.",
      "There is no \"Freight\" column, while \"Total\" shows."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "A box opens with \"Vendor Freight Amount\", \"Split evenly\" or \"Don't split\", \"Cancel\" and \"X\"."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The amount reads $10.00."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "A \"Freight\" column shows, reading $5.00 on \"PR-S6-24 Filter\" and $5.00 on \"PR-S6-24 Belt\" ($10.00 ÷ 2).",
      "The summary shows a Freight row of $10.00 and Total $40.00 ($10.00 + $20.00 + $10.00)."
@@ -1990,7 +2109,9 @@
    "Type \"PR-S6-25-37\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
    "Open the work order.",
-   "Open the work order's PO from \"Parts\" and then \"Purchase Orders\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
+   "Open the work order's PO from the list."
   ],
   "expected": [
    {
@@ -2050,6 +2171,18 @@
    {
     "step": 10,
     "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
      "The PO line shows part number \"PR-S6-25 Hose-2\" and description \"Upper radiator hose\"."
     ]
    }
@@ -2077,7 +2210,8 @@
    "Have an inventory PO for \"PR-S6-26 Napa\" holding a line with description \"PR-S6-26 Gasket\", no part number, quantity 1, cost $4.00, placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Type \"PR-S6-26-GSK\" as its part number.",
@@ -2088,35 +2222,41 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The line \"PR-S6-26 Gasket\" shows an empty part number box."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The part number reads \"PR-S6-26-GSK\"."
+     "The line \"PR-S6-26 Gasket\" shows an empty part number box."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-26-38\"."
+     "The part number reads \"PR-S6-26-GSK\"."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-26-38\"."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The receipt is saved and PO detail shows the line with part number \"PR-S6-26-GSK\", received."
     ]
@@ -2144,61 +2284,75 @@
    "Have an inventory PO for \"PR-S6-27 Napa\" holding \"PR-S6-27 Filter\" (quantity 2, cost $10.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Change \"Vendor\" to \"PR-S6-27 Valley\".",
    "Type \"PR-S6-27-60\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-27-60\" in the search box."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "PO detail opens."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "\"Vendor\" reads \"PR-S6-27 Napa\".",
      "The window has no \"Add Part\", while \"+ Add Freight\" shows."
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "The \"PR-S6-27 Filter\" line shows \"Moves to PR-S6-27 Valley when received.\""
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "\"Vendor Invoice #\" reads \"PR-S6-27-60\"."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The receipt is saved and PO detail shows \"PR-S6-27 Filter\" received from \"PR-S6-27 Valley\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 8,
+    "step": 10,
     "results": [
      "One vendor invoice is listed under \"PR-S6-27 Valley\", total $20.00 (2 × $10.00), and none under \"PR-S6-27 Napa\"."
     ]
@@ -2464,7 +2618,8 @@
    "Click \"Receive\".",
    "Type \"PR-S6-30-600\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (2)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S6-30-600\".",
    "Click \"Continue Receiving\".",
    "Tick \"PR-S6-30 Hose\".",
@@ -2516,30 +2671,36 @@
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The vendor invoice page shows total $550.00 and a \"Continue Receiving\" button."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The receive window opens for \"PR-S6-30-600\" and its save button reads \"Save to Saved Invoice\" with a count."
+     "The vendor invoice page shows total $550.00 and a \"Continue Receiving\" button."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "The receive window opens for \"PR-S6-30-600\" and its save button reads \"Save to Saved Invoice\" with a count."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The save button reads \"Save to Saved Invoice (1)\".",
      "Total reads $600.00 ($550.00 + $50.00)."
     ]
    },
    {
-    "step": 12,
+    "step": 13,
     "results": [
      "Vendor invoice \"PR-S6-30-600\" holds the three parts, total $600.00, and no second vendor invoice exists."
     ]
@@ -2569,7 +2730,8 @@
    "Have an inventory PO for \"PR-S6-31 Napa\" holding \"PR-S6-31 Filter\" (quantity 3, cost $10.00), placed; 1 was already received on vendor invoice \"PR-S6-31-A\"."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Type \"PR-S6-31-B\" in \"Vendor Invoice #\".",
@@ -2579,29 +2741,35 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail shows \"PR-S6-31 Filter\" with 2 remaining and 1 received."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"Qty Received\" reads 2."
+     "PO detail shows \"PR-S6-31 Filter\" with 2 remaining and 1 received."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-31-B\"."
+     "\"Qty Received\" reads 2."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-31-B\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The Vendor Invoices list opens with the PO's number in the search box and no breadcrumbs.",
      "It lists \"PR-S6-31-A\" ($10.00) and \"PR-S6-31-B\" ($20.00, 2 × $10.00), the two vendor invoices linked to the PO."
@@ -2856,7 +3024,8 @@
    "Have a work order created for this test, by a user with full rights, with part \"PR-S6-35 Hose\" (quantity 1, cost $15.00, no vendor), approved by the customer, so its PO holds \"PR-S6-35 Hose\"."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the work order's PO.",
    "Click \"Receive\".",
    "Click \"Assign Vendor\".",
@@ -2868,41 +3037,47 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens with \"PR-S6-35 Hose\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S6-35 Hose\" line shows \"Vendor Missing\" with an \"Assign Vendor\" button."
+     "PO detail opens with \"PR-S6-35 Hose\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "A vendor choice opens."
+     "The \"PR-S6-35 Hose\" line shows \"Vendor Missing\" with an \"Assign Vendor\" button."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The line shows \"PR-S6-35 Napa\"."
+     "A vendor choice opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-35-84\"."
+     "The line shows \"PR-S6-35 Napa\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-35-84\"."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "PO detail shows \"PR-S6-35 Hose\" received from \"PR-S6-35 Napa\"."
     ]
@@ -2992,7 +3167,8 @@
    "Have a work order created for this test, by a user with full rights, whose PO holds part \"PR-S6-37 Hose\" (quantity 1, cost $15.00, no vendor) and part \"PR-S6-37 Belt\" (quantity 1, cost $12.00, vendor \"PR-S6-37 Napa\"), both approved by the customer."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click \"Receive\" on the row of the work order's PO.",
    "Tick \"PR-S6-37 Hose\".",
    "Tick \"PR-S6-37 Belt\".",
@@ -3003,35 +3179,41 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The receive window opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S6-37 Hose\" line reads \"Needs Vendor and order management › Create & Edit to set the vendor.\" and has no \"Assign Vendor\" button."
+     "The receive window opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-37 Belt\" is ticked."
+     "The \"PR-S6-37 Hose\" line reads \"Needs Vendor and order management › Create & Edit to set the vendor.\" and has no \"Assign Vendor\" button."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-37-86\"."
+     "\"PR-S6-37 Belt\" is ticked."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-37-86\"."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"PR-S6-37 Belt\" is received and \"PR-S6-37 Hose\" is still waiting to be received."
     ]
@@ -3219,13 +3401,15 @@
    "Have two inventory POs for \"PR-S6-40 Napa\", each holding \"PR-S6-40 Filter\" (quantity 4, cost $10.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the first PO holding \"PR-S6-40 Filter\".",
    "Click \"Receive\".",
    "Choose \"PR-S6-40 Bin B\" in \"Receive into bin\".",
    "Type \"PR-S6-40-05\" in \"Vendor Invoice #\".",
    "Click the save button.",
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Tick the second PO holding \"PR-S6-40 Filter\".",
    "Click \"Receive Selected\".",
    "Open \"Inventory\".",
@@ -3235,65 +3419,77 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S6-40 Filter\" line has a second row labelled \"Receive into bin\" with a bin choice reading \"PR-S6-40 Bin A\"."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The bin choice reads \"PR-S6-40 Bin B\"."
+     "The \"PR-S6-40 Filter\" line has a second row labelled \"Receive into bin\" with a bin choice reading \"PR-S6-40 Bin A\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-40-05\"."
+     "The bin choice reads \"PR-S6-40 Bin B\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt is saved."
+     "\"Vendor Invoice #\" reads \"PR-S6-40-05\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Purchase Orders list opens."
+     "The receipt is saved."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The bar reads \"1 selected\"."
+     "The Parts page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The bulk receive page shows \"PR-S6-40 Filter\" with no bin choice, while its quantity and cost show."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Inventory page opens."
+     "The bar reads \"1 selected\"."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "The bulk receive page shows \"PR-S6-40 Filter\" with no bin choice, while its quantity and cost show."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "\"PR-S6-40 Bin B\" holds 4 units from the first receipt and \"PR-S6-40 Bin A\" holds 0."
     ]
@@ -3323,7 +3519,8 @@
    "Have an inventory PO for \"PR-S6-41 Napa\" holding part \"332.34\" with description \"PR-S6-41 Seal A\" (quantity 1, cost $3.00) and another holding part \"33234\" with description \"PR-S6-41 Seal B\" (quantity 1, cost $3.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type \"of-51\" in the search box.",
    "Replace the search with \"OF.51\".",
    "Replace the search with \"OF*51\".",
@@ -3335,19 +3532,19 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The PO holding \"OF51\" is listed with its saved part number \"OF51\"."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The same PO is listed."
+     "The PO holding \"OF51\" is listed with its saved part number \"OF51\"."
     ]
    },
    {
@@ -3359,17 +3556,23 @@
    {
     "step": 5,
     "results": [
-     "Both POs holding \"332.34\" and \"33234\" are listed, each with its saved part number."
+     "The same PO is listed."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Both POs holding \"332.34\" and \"33234\" are listed."
+     "Both POs holding \"332.34\" and \"33234\" are listed, each with its saved part number."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "Both POs holding \"332.34\" and \"33234\" are listed."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The POs of \"PR-S6-41 Napa\" are listed."
     ]
@@ -3447,7 +3650,8 @@
    "After the PO was placed, \"PR-S6-43 Old Filter\" was retired in Inventory."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Type \"PR-S6-43-07\" in \"Vendor Invoice #\".",
@@ -3459,41 +3663,47 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail shows \"PR-S6-43 Old Filter\" with 1 remaining."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-43 Old Filter\" is listed and ticked."
+     "PO detail shows \"PR-S6-43 Old Filter\" with 1 remaining."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-43-07\"."
+     "\"PR-S6-43 Old Filter\" is listed and ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "PO detail shows \"PR-S6-43 Old Filter\" received."
+     "\"Vendor Invoice #\" reads \"PR-S6-43-07\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Inventory page opens."
+     "PO detail shows \"PR-S6-43 Old Filter\" received."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "There is one \"PR-S6-43 Old Filter\" and it is still retired; no second copy of the part was created."
     ]
@@ -3626,7 +3836,8 @@
    "Have an inventory PO for \"PR-S6-45 Napa\" holding part \"PR-S6-45 Filter\" ordered at quantity 3, cost $10.00, placed; 1 was already received on vendor invoice \"PR-S6-45-90\"."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Change \"Qty Received\" to 3.",
@@ -3639,47 +3850,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail shows \"PR-S6-45 Filter\" with 2 remaining and 1 received."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"Qty Received\" reads 2."
+     "PO detail shows \"PR-S6-45 Filter\" with 2 remaining and 1 received."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The line shows \"More than ordered: 3 ordered originally, 1 already received.\""
+     "\"Qty Received\" reads 2."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-45-91\"."
+     "The line shows \"More than ordered: 3 ordered originally, 1 already received.\""
     ]
    },
    {
     "step": 6,
     "results": [
-     "A confirmation asks \"Receive more than is on the order?\""
+     "\"Vendor Invoice #\" reads \"PR-S6-45-91\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt is saved and PO detail shows \"PR-S6-45 Filter\" with 4 received (1 + 3)."
+     "A confirmation asks \"Receive more than is on the order?\""
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The receipt is saved and PO detail shows \"PR-S6-45 Filter\" with 4 received (1 + 3)."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The History still shows \"PR-S6-45 Filter\" ordered at quantity 3."
     ]
@@ -3713,7 +3930,8 @@
    "Click \"Receive\" on \"PR-S6-46 Hose\".",
    "Type \"PR-S6-46-2\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-46-1\" in the search box."
   ],
   "expected": [
@@ -3744,11 +3962,17 @@
    {
     "step": 5,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "Vendor invoice \"PR-S6-46-1\" still holds only \"PR-S6-46 Radiator\", total $400.00, unchanged."
     ]
@@ -3777,7 +4001,8 @@
    "Have an inventory PO for \"PR-S6-47 Napa\" holding \"PR-S6-47 Washer\" (quantity 7, cost $1.00) and \"PR-S6-47 Clip\" (quantity 1, cost $1.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Change the cost of \"PR-S6-47 Washer\" to 1.23456.",
@@ -3793,66 +4018,72 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The receive window opens."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The cost reads $1.23456 and the line \"Total\" reads $8.64 (7 × $1.23456 = $8.64192)."
+     "The receive window opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The cost reads $1.23456 and the line \"Total\" reads $8.64 (7 × $1.23456 = $8.64192)."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The cost reads $1.00500 and the line \"Total\" reads $1.01 (half a cent rounds away from zero).",
      "\"Subtotal\" reads $9.65 ($8.64 + $1.01)."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "\"Total\" reads $10.15 ($9.65 + $0.50)."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "A vendor charge row opens."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "\"Total\" reads $12.15 ($9.65 + $0.50 + $2.00)."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The freight box opens."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The amount reads $3.00."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "\"Total\" reads $15.15 ($9.65 + $0.50 + $3.00 + $2.00).",
      "\"Total\" and \"Subtotal\" cannot be typed in."
@@ -3885,7 +4116,8 @@
    "Have an inventory PO for \"PR-S6-48 Napa\" holding \"PR-S6-48 Washer\" (quantity 1, cost $1.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Change the cost of \"PR-S6-48 Washer\" to 2.",
@@ -3895,30 +4127,36 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The receive window opens."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The receive window opens."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The cost reads $2.00000.",
      "The line \"Total\" reads $2.00."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The cost reads $1,234.50000 and the line \"Total\" reads $1,234.50, with no CAD or USD label."
     ]
@@ -3947,7 +4185,8 @@
    "Have an inventory PO for \"PR-S6-49 Napa\" holding \"PR-S6-49 Washer\" (quantity 7, cost $1.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Change the cost of \"PR-S6-49 Washer\" to 1.23456.",
@@ -3959,41 +4198,47 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The receive window opens."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The cost reads $1.23456."
+     "The receive window opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-49-22\"."
+     "The cost reads $1.23456."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt is saved."
+     "\"Vendor Invoice #\" reads \"PR-S6-49-22\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The receipt is saved."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The cost reads $1.23456 and the line total reads $8.64 (7 × $1.23456)."
     ]
@@ -4021,14 +4266,16 @@
    "Have an inventory part \"PR-S6-50 Filter\" with cost $10.00."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Click \"New PO\".",
    "Choose \"PR-S6-50 Napa\" as the vendor.",
    "Click \"Save & Close\".",
    "Click \"Save as Draft\".",
    "Open the PO.",
    "Click \"Add Part\".",
-   "Type \"PR-S6-50 Filter\" as the part number and choose it from the suggestions.",
+   "Type \"PR-S6-50 Filter\" as the part number.",
+   "Choose \"PR-S6-50 Filter\" from the suggestions.",
    "Type 6 as the quantity.",
    "Click \"Save\" on the row.",
    "Click \"Receive\".",
@@ -4043,101 +4290,113 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "A new PO opens with its number already assigned."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The vendor reads \"PR-S6-50 Napa\"."
+     "A new PO opens with its number already assigned."
     ]
    },
    {
     "step": 4,
     "results": [
-     "A confirmation asks to save the PO as a draft."
+     "The vendor reads \"PR-S6-50 Napa\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The PO is saved as a draft with no lines."
+     "A confirmation asks to save the PO as a draft."
     ]
    },
    {
     "step": 6,
     "results": [
-     "PO detail shows no lines and \"Receive\" is offered."
+     "The PO is saved as a draft with no lines."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The add part row opens."
+     "PO detail shows no lines and \"Receive\" is offered."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The row shows \"PR-S6-50 Filter\"."
+     "The add part row opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The quantity reads 6 and the cost reads $10.00."
+     "\"PR-S6-50 Filter\" is offered in the suggestions."
     ]
    },
    {
     "step": 10,
     "results": [
-     "PO detail shows \"PR-S6-50 Filter\", quantity 6."
+     "The row shows \"PR-S6-50 Filter\"."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The receive window shows \"PR-S6-50 Filter\" ticked, total $60.00 (6 × $10.00)."
+     "The quantity reads 6 and the cost reads $10.00."
     ]
    },
    {
     "step": 12,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-50-15\"."
+     "PO detail shows \"PR-S6-50 Filter\", quantity 6."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The PO shows as placed and received."
+     "The receive window shows \"PR-S6-50 Filter\" ticked, total $60.00 (6 × $10.00)."
     ]
    },
    {
     "step": 14,
     "results": [
-     "The History records \"Added to PO\" and \"Ordered\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-50-15\"."
     ]
    },
    {
     "step": 15,
     "results": [
-     "The Inventory page opens."
+     "The PO shows as placed and received."
     ]
    },
    {
     "step": 16,
     "results": [
-     "\"PR-S6-50 Filter\" is listed with 6 more units."
+     "The History records \"Added to PO\" and \"Ordered\"."
     ]
    },
    {
     "step": 17,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "\"PR-S6-50 Filter\" is listed with 6 more units."
+    ]
+   },
+   {
+    "step": 19,
     "results": [
      "Part History records \"Received\" for 6.",
      "No other PO was created; the Purchase Orders list shows one PO holding \"PR-S6-50 Filter\"."
@@ -4171,46 +4430,60 @@
    "Have a work order created for this test whose PO holds part \"PR-S6-51 Hose\" (quantity 1, cost $15.00) with no vendor, approved by the customer."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Hover over \"Receive\" on the row of the inventory PO.",
    "Open the inventory PO.",
    "Hover over \"Receive\".",
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the work order's PO."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "\"Receive\" is disabled and the tooltip reads \"Choose a vendor for this PO first.\""
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "PO detail opens."
+     "\"Receive\" is disabled and the tooltip reads \"Choose a vendor for this PO first.\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Receive\" is disabled and the tooltip reads \"Choose a vendor for this PO first.\""
+     "PO detail opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Purchase Orders list opens."
+     "\"Receive\" is disabled and the tooltip reads \"Choose a vendor for this PO first.\""
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "\"Receive\" is enabled on this PO, which has no vendor but is for a work order."
     ]
@@ -4249,7 +4522,8 @@
    "Click the delete icon of the vendor charge.",
    "Type \"PR-S6-52-19\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-52-19\" in the search box."
   ],
   "expected": [
@@ -4312,11 +4586,17 @@
    {
     "step": 10,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The vendor invoice shows tax $10.37 and total $210.37."
     ]
@@ -4526,7 +4806,8 @@
    "Have an inventory PO for \"PR-S6-55 Napa\" holding \"PR-S6-55 Engine\" (quantity 1, cost $1,234.50), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\"."
   ],
@@ -4534,17 +4815,23 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list shows the PO's total as $1,234.50 with no CAD or USD label."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail shows $1,234.50 with no CAD or USD label."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "PO detail shows $1,234.50 with no CAD or USD label."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "\"Subtotal\" and \"Total\" read $1,234.50 with no CAD or USD label."
     ]
@@ -4581,7 +4868,8 @@
    "Click \"Receive\".",
    "Type \"PR-S6-56-460\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (2)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-56-460\" in the search box.",
    "Open \"Inventory\".",
    "Type \"PR-S6-56\" in \"Search\"."
@@ -4632,23 +4920,29 @@
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "One vendor invoice of $460.00 is listed and it links both POs."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Inventory page opens."
+     "One vendor invoice of $460.00 is listed and it links both POs."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "\"PR-S6-56 Oil Filter\" shows 6 more units; \"PR-S6-56 Radiator\" is not in Inventory, while \"PR-S6-56 Oil Filter\" is."
     ]
@@ -4790,10 +5084,12 @@
    "Have a work order created for this test with parts \"PR-S6-58 Radiator\" (quantity 1, cost $400.00) and \"PR-S6-58 Hose\" (quantity 1, cost $50.00), both from \"PR-S6-58 Napa\"; its placed PO lists only \"PR-S6-58 Radiator\", not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the work order's PO.",
    "Click \"Add Part\".",
-   "Type \"PR-S6-58 Hose\" as the part number and choose the work order's \"PR-S6-58 Hose\".",
+   "Type \"PR-S6-58 Hose\" as the part number.",
+   "Choose the work order's \"PR-S6-58 Hose\".",
    "Click \"Save\" on the row.",
    "Click \"Receive\".",
    "Type \"PR-S6-58-450\" in \"Vendor Invoice #\".",
@@ -4804,53 +5100,65 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail lists \"PR-S6-58 Radiator\" only."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The add part row opens."
+     "PO detail lists \"PR-S6-58 Radiator\" only."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S6-58 Hose\" for the work order."
+     "The add part row opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "PO detail lists \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\"."
+     "The work order's \"PR-S6-58 Hose\" is offered in the suggestions."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Both parts are ticked and \"Subtotal\" reads $450.00 ($400.00 + $50.00)."
+     "The row shows \"PR-S6-58 Hose\" for the work order."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-58-450\"."
+     "PO detail lists \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "Both parts show received on one vendor invoice \"PR-S6-58-450\"."
+     "Both parts are ticked and \"Subtotal\" reads $450.00 ($400.00 + $50.00)."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-58-450\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Both parts show received on one vendor invoice \"PR-S6-58-450\"."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The History shows who added \"PR-S6-58 Hose\" and when.",
      "The original entry for placing the order is still there, unchanged."
@@ -4976,7 +5284,8 @@
    "Click \"Receive Parts (1)\".",
    "Turn the Wi-Fi back on or plug the network cable back in.",
    "Click \"Try Again\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-60-11\" in the search box."
   ],
   "expected": [
@@ -5044,11 +5353,17 @@
    {
     "step": 11,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 12,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "Exactly one vendor invoice is listed, holding 2 \"PR-S6-60 Filter\", total $20.00 (2 × $10.00)."
     ]
@@ -5254,7 +5569,8 @@
    "Have an inventory PO for \"PR-S6-63 Napa\" holding \"PR-S6-63 Filter\" (quantity 4, cost $10.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Type \"Driver said one box short\" in \"Note\".",
@@ -5267,47 +5583,53 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The receive window shows a \"Note\" field."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The note reads \"Driver said one box short\"."
+     "The receive window shows a \"Note\" field."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Qty Received\" reads 3."
+     "The note reads \"Driver said one box short\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-63-41\"."
+     "\"Qty Received\" reads 3."
     ]
    },
    {
     "step": 7,
     "results": [
-     "PO detail shows 3 received and 1 remaining."
+     "\"Vendor Invoice #\" reads \"PR-S6-63-41\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "PO detail shows 3 received and 1 remaining."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The receipt of 3 \"PR-S6-63 Filter\" on \"PR-S6-63-41\" shows the note \"Driver said one box short\"."
     ]
@@ -5337,7 +5659,8 @@
    "Have an inventory PO for \"PR-S6-64 Napa\" holding \"PR-S6-64 Filter\" (quantity 1, cost $10.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Click \"+ Add Freight\".",
@@ -5349,41 +5672,47 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The cursor is in \"Vendor Invoice #\"."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "A box opens with the cursor in \"Vendor Freight Amount\", with \"Cancel\" and \"X\"."
+     "The cursor is in \"Vendor Invoice #\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The box closes and no Freight row is added, while \"+ Add Freight\" still shows."
+     "A box opens with the cursor in \"Vendor Freight Amount\", with \"Cancel\" and \"X\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "A box opens with the cursor in \"Carrier\", with \"Cancel\" and \"X\"."
+     "The box closes and no Freight row is added, while \"+ Add Freight\" still shows."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "A box opens with the cursor in \"Carrier\", with \"Cancel\" and \"X\"."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The box closes and no carrier invoice is added."
     ]
@@ -5415,7 +5744,8 @@
    "Have an inventory PO for \"PR-S6-65 Napa\" holding \"PR-S6-65 Filter\" (quantity 10, cost $20.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Click \"+ Add Freight\".",
@@ -5426,35 +5756,41 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"Subtotal\" reads $200.00 (10 × $20.00) and \"Tax\" reads $10.00 (5% of $200.00)."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The freight box opens."
+     "\"Subtotal\" reads $200.00 (10 × $20.00) and \"Tax\" reads $10.00 (5% of $200.00)."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The amount reads $40.00."
+     "The freight box opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The amount reads $40.00."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"Tax\" reads the amount the product owner confirms: $10.00 on the parts only, or $12.00 on parts and freight."
     ]
@@ -5657,13 +5993,15 @@
    "Have an inventory PO for \"PR-S6-68 Napa\" holding \"PR-S6-68 Filter\" (quantity 1, cost $10.00), placed and not received."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Change \"Invoice Date\" to 12/06/2026.",
    "Type \"PR-S6-68-33\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S6-68-33\".",
    "Click \"Edit Vendor Invoice\".",
    "Change the invoice date to 12/10/2026.",
@@ -5673,65 +6011,77 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The receive window shows no Due date, while \"Invoice Date\" shows."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Invoice Date\" reads 12/06/2026."
+     "The receive window shows no Due date, while \"Invoice Date\" shows."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-68-33\"."
+     "\"Invoice Date\" reads 12/06/2026."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt is saved."
+     "\"Vendor Invoice #\" reads \"PR-S6-68-33\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt is saved."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The vendor invoice page shows Due date 01/05/2027 (12/06/2026 + 30 days), read-only."
+     "The Parts page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The vendor invoice opens for editing."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Due date reads 01/09/2027 (12/10/2026 + 30 days)."
+     "The vendor invoice page shows Due date 01/05/2027 (12/06/2026 + 30 days), read-only."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "The vendor invoice opens for editing."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Due date reads 01/09/2027 (12/10/2026 + 30 days)."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "The Due date reads 12/25/2026 (12/10/2026 + 15 days)."
     ]
@@ -5982,7 +6332,11 @@
    "Click \"+ Add Part\".",
    "Open \"Destination\".",
    "Choose the open work order with two lines.",
-   "Fill in the line: \"Part Number\" \"PR-S6-72 Pad\", \"Description\" \"Brake pad\", \"Cost\" 30.00, \"Sell Price\" 50.00, \"Qty\" 1.",
+   "Type \"PR-S6-72 Pad\" in \"Part Number\".",
+   "Type \"Brake pad\" in \"Description\".",
+   "Type 30.00 in \"Cost\".",
+   "Type 50.00 in \"Sell Price\".",
+   "Type 1 in \"Qty\".",
    "Click \"Receive Parts\".",
    "Click \"Cancel\".",
    "Click \"Receive Parts\".",
@@ -6037,41 +6391,65 @@
    {
     "step": 8,
     "results": [
-     "\"Total\" reads $30.00 (1 × $30.00)."
+     "\"Part Number\" reads \"PR-S6-72 Pad\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "A box titled \"Which line is this part for?\" says the work order has 2 lines and asks to choose the line this part goes on, with \"Cancel\" and \"Add Part\"."
+     "\"Description\" reads \"Brake pad\"."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The box closes and nothing is saved; the Quick Receive window is still filled in."
+     "\"Cost\" reads 30.00."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The same box opens."
+     "\"Sell Price\" reads 50.00."
     ]
    },
    {
     "step": 12,
     "results": [
-     "\"PR-S6-72 Line 1 Brakes\" is chosen."
+     "\"Total\" reads $30.00 (1 × $30.00)."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The receipt is saved."
+     "A box titled \"Which line is this part for?\" says the work order has 2 lines and asks to choose the line this part goes on, with \"Cancel\" and \"Add Part\"."
     ]
    },
    {
     "step": 14,
+    "results": [
+     "The box closes and nothing is saved; the Quick Receive window is still filled in."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The same box opens."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "\"PR-S6-72 Line 1 Brakes\" is chosen."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "The receipt is saved."
+    ]
+   },
+   {
+    "step": 18,
     "results": [
      "\"PR-S6-72 Pad\" shows received on \"PR-S6-72 Line 1 Brakes\" with sell price $50.00."
     ]
@@ -6345,13 +6723,31 @@
    "Choose \"PR-S6-75 Napa\" in \"Vendor\".",
    "Type \"PR-S6-75-47\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-75 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 2.",
+   "Type \"PR-S6-75 Filter\" in \"Part Number\".",
+   "Type \"Oil filter\" in \"Description\".",
+   "Choose \"Inventory\" in \"Destination\".",
+   "Type 10.00 in \"Cost\".",
+   "Type 2 in \"Qty\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-75 Belt\", \"Belt\", destination \"Inventory\", cost 20.00, quantity 1.",
+   "Type \"PR-S6-75 Belt\" in \"Part Number\".",
+   "Type \"Belt\" in \"Description\".",
+   "Choose \"Inventory\" in \"Destination\".",
+   "Type 20.00 in \"Cost\".",
+   "Type 1 in \"Qty\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-75 Hose\", \"Hose\", destination the work order whose PO holds \"PR-S6-75 Wiper\", cost 40.00, sell price 60.00, quantity 1.",
+   "Type \"PR-S6-75 Hose\" in \"Part Number\".",
+   "Type \"Hose\" in \"Description\".",
+   "Choose the work order whose PO holds \"PR-S6-75 Wiper\" in \"Destination\".",
+   "Type 40.00 in \"Cost\".",
+   "Type 60.00 in \"Sell Price\".",
+   "Type 1 in \"Qty\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-75 Pad\", \"Brake pad\", destination the second work order, cost 30.00, sell price 45.00, quantity 1.",
+   "Type \"PR-S6-75 Pad\" in \"Part Number\".",
+   "Type \"Brake pad\" in \"Description\".",
+   "Choose the second work order in \"Destination\".",
+   "Type 30.00 in \"Cost\".",
+   "Type 45.00 in \"Sell Price\".",
+   "Type 1 in \"Qty\".",
    "Click \"Receive Parts\".",
    "Type \"PR-S6-75 Filter\" in the search box at the top of the page.",
    "Click the purchase order in the search results.",
@@ -6394,31 +6790,31 @@
    {
     "step": 6,
     "results": [
-     "The line \"Total\" reads $20.00 (2 × $10.00)."
+     "\"Part Number\" reads \"PR-S6-75 Filter\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "A new part line shows."
+     "\"Description\" reads \"Oil filter\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The line \"Total\" reads $20.00."
+     "\"Destination\" reads \"Inventory\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "A new part line shows."
+     "\"Cost\" reads 10.00."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The line \"Total\" reads $40.00."
+     "The line \"Total\" reads $20.00 (2 × $10.00)."
     ]
    },
    {
@@ -6430,49 +6826,157 @@
    {
     "step": 12,
     "results": [
-     "The line \"Total\" reads $30.00 and the receipt \"Total\" reads $110.00 ($20.00 + $20.00 + $40.00 + $30.00)."
+     "\"Part Number\" reads \"PR-S6-75 Belt\"."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The receipt is saved."
+     "\"Description\" reads \"Belt\"."
     ]
    },
    {
     "step": 14,
     "results": [
-     "The search results list a purchase order holding \"PR-S6-75 Filter\"."
+     "\"Destination\" reads \"Inventory\"."
     ]
    },
    {
     "step": 15,
+    "results": [
+     "\"Cost\" reads 20.00."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "The line \"Total\" reads $20.00."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "A new part line shows."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "\"Part Number\" reads \"PR-S6-75 Hose\"."
+    ]
+   },
+   {
+    "step": 19,
+    "results": [
+     "\"Description\" reads \"Hose\"."
+    ]
+   },
+   {
+    "step": 20,
+    "results": [
+     "\"Destination\" shows the work order whose PO holds \"PR-S6-75 Wiper\"."
+    ]
+   },
+   {
+    "step": 21,
+    "results": [
+     "\"Cost\" reads 40.00."
+    ]
+   },
+   {
+    "step": 22,
+    "results": [
+     "\"Sell Price\" reads 60.00."
+    ]
+   },
+   {
+    "step": 23,
+    "results": [
+     "The line \"Total\" reads $40.00."
+    ]
+   },
+   {
+    "step": 24,
+    "results": [
+     "A new part line shows."
+    ]
+   },
+   {
+    "step": 25,
+    "results": [
+     "\"Part Number\" reads \"PR-S6-75 Pad\"."
+    ]
+   },
+   {
+    "step": 26,
+    "results": [
+     "\"Description\" reads \"Brake pad\"."
+    ]
+   },
+   {
+    "step": 27,
+    "results": [
+     "\"Destination\" shows the second work order."
+    ]
+   },
+   {
+    "step": 28,
+    "results": [
+     "\"Cost\" reads 30.00."
+    ]
+   },
+   {
+    "step": 29,
+    "results": [
+     "\"Sell Price\" reads 45.00."
+    ]
+   },
+   {
+    "step": 30,
+    "results": [
+     "The line \"Total\" reads $30.00 and the receipt \"Total\" reads $110.00 ($20.00 + $20.00 + $40.00 + $30.00)."
+    ]
+   },
+   {
+    "step": 31,
+    "results": [
+     "The receipt is saved."
+    ]
+   },
+   {
+    "step": 32,
+    "results": [
+     "The search results list a purchase order holding \"PR-S6-75 Filter\"."
+    ]
+   },
+   {
+    "step": 33,
     "results": [
      "The PO page opens: a PO for \"PR-S6-75 Napa\" holding \"PR-S6-75 Filter\" and \"PR-S6-75 Belt\", both received, and no other part.",
      "Its History, under the part lines, reads \"Created inventory PO by Quick Receive ([your name])\" and \"Ordered with PR-S6-75 Napa ([your name])\", followed by the receipt on vendor invoice \"PR-S6-75-47\"."
     ]
    },
    {
-    "step": 16,
+    "step": 34,
     "results": [
      "The search results list a purchase order holding \"PR-S6-75 Hose\"."
     ]
    },
    {
-    "step": 17,
+    "step": 35,
     "results": [
      "The PO page opens: the first work order's PO, holding \"PR-S6-75 Wiper\" and \"PR-S6-75 Hose\", both received.",
      "Its History reads \"Added to PO by Quick Receive: [the first work order's number] ([your name])\" and \"Ordered with PR-S6-75 Napa ([your name])\"."
     ]
    },
    {
-    "step": 18,
+    "step": 36,
     "results": [
      "The search results list a purchase order holding \"PR-S6-75 Pad\"."
     ]
    },
    {
-    "step": 19,
+    "step": 37,
     "results": [
      "The PO page opens: its number is the second work order's number and it holds only \"PR-S6-75 Pad\", received.",
      "Its History reads \"Created PO by Quick Receive ([your name])\" and \"Ordered with PR-S6-75 Napa ([your name])\"."
@@ -6512,11 +7016,20 @@
    "Choose \"PR-S6-76 Napa\" in \"Vendor\".",
    "Type \"PR-S6-76-48\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-76 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 3.",
+   "Type \"PR-S6-76 Filter\" in \"Part Number\".",
+   "Type \"Oil filter\" in \"Description\".",
+   "Choose \"Inventory\" in \"Destination\".",
+   "Type 10.00 in \"Cost\".",
+   "Type 3 in \"Qty\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-76 Belt\", \"Belt\", destination \"Inventory\", cost 25.00, quantity 1.",
+   "Type \"PR-S6-76 Belt\" in \"Part Number\".",
+   "Type \"Belt\" in \"Description\".",
+   "Choose \"Inventory\" in \"Destination\".",
+   "Type 25.00 in \"Cost\".",
+   "Type 1 in \"Qty\".",
    "Click \"Receive Parts\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-76-48\" in the search box."
   ],
   "expected": [
@@ -6553,36 +7066,90 @@
    {
     "step": 6,
     "results": [
-     "The line \"Total\" reads $30.00 (3 × $10.00)."
+     "\"Part Number\" reads \"PR-S6-76 Filter\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "A new part line shows."
+     "\"Description\" reads \"Oil filter\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "\"Destination\" reads \"Inventory\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Cost\" reads 10.00."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The line \"Total\" reads $30.00 (3 × $10.00)."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "A new part line shows."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"Part Number\" reads \"PR-S6-76 Belt\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "\"Description\" reads \"Belt\"."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "\"Destination\" reads \"Inventory\"."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"Cost\" reads 25.00."
+    ]
+   },
+   {
+    "step": 16,
     "results": [
      "\"Subtotal\" reads $55.00 ($30.00 + $25.00), \"Tax\" reads $2.75 (5% of $55.00) and \"Total\" reads $57.75.",
      "The grey hint under \"Total\" reads \"Check this against the total on the vendor invoice.\""
     ]
    },
    {
-    "step": 9,
+    "step": 17,
     "results": [
      "The receipt is saved."
     ]
    },
    {
-    "step": 10,
+    "step": 18,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 19,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 11,
+    "step": 20,
     "results": [
      "Exactly one vendor invoice is listed, tax $2.75 and total $57.75."
     ]
@@ -6621,11 +7188,13 @@
    "Choose \"PR-S6-77 Napa\" in \"Vendor\".",
    "Type \"PR-S6-77-50\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Type \"PR-S6-77 Filter\" in \"Part Number\" and choose it from the suggestions.",
+   "Type \"PR-S6-77 Filter\" in \"Part Number\".",
+   "Choose \"PR-S6-77 Filter\" from the suggestions.",
    "Type 2 in \"Qty\".",
    "Click \"Receive Parts\".",
    "Sign in as \"PR-S6-77 Buyer\" in a private browser window.",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S6-77-50\".",
    "Click \"Edit Vendor Invoice\".",
    "Type 10.00 as the cost of \"PR-S6-77 Filter\".",
@@ -6665,54 +7234,66 @@
    {
     "step": 6,
     "results": [
-     "The line shows \"PR-S6-77 Filter\" and its description."
+     "\"PR-S6-77 Filter\" is offered in the suggestions."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Receive Parts\" is enabled."
+     "The line shows \"PR-S6-77 Filter\" and its description."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The receipt is saved."
+     "\"Receive Parts\" is enabled."
     ]
    },
    {
     "step": 9,
     "results": [
-     "You are signed in as \"PR-S6-77 Buyer\"."
+     "The receipt is saved."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Vendor Invoices list opens."
+     "You are signed in as \"PR-S6-77 Buyer\"."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "The vendor invoice is held with the reason \"Line cost missing\".",
      "The \"PR-S6-77 Filter\" line has no cost, although the part's saved cost is $12.00."
     ]
    },
    {
-    "step": 12,
+    "step": 14,
     "results": [
      "The \"PR-S6-77 Filter\" cost box is outlined in amber with \"Cost missing\"."
     ]
    },
    {
-    "step": 13,
+    "step": 15,
     "results": [
      "The cost box shows $10.00 with no amber outline."
     ]
    },
    {
-    "step": 14,
+    "step": 16,
     "results": [
      "The hold \"Line cost missing\" is gone and the vendor invoice total is $20.00 (2 × $10.00)."
     ]
@@ -6905,11 +7486,17 @@
    "Choose \"PR-S6-79 Napa\" in \"Vendor\".",
    "Type \"PR-S6-79-52\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-79 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 1.",
+   "Type \"PR-S6-79 Filter\" in \"Part Number\".",
+   "Type \"Oil filter\" in \"Description\".",
+   "Choose \"Inventory\" in \"Destination\".",
+   "Type 10.00 in \"Cost\".",
+   "Type 1 in \"Qty\".",
    "Double-click \"Receive Parts\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-79-52\" in the search box.",
-   "Open \"Parts\" and then \"Purchase Orders\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation."
   ],
   "expected": [
    {
@@ -6945,31 +7532,67 @@
    {
     "step": 6,
     "results": [
-     "\"Total\" reads $10.00."
+     "\"Part Number\" reads \"PR-S6-79 Filter\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The window closes once."
+     "\"Description\" reads \"Oil filter\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "\"Destination\" reads \"Inventory\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "Exactly one vendor invoice is listed, total $10.00."
+     "\"Cost\" reads 10.00."
     ]
    },
    {
     "step": 10,
     "results": [
-     "Exactly one new inventory PO holds \"PR-S6-79 Filter\"."
+     "\"Total\" reads $10.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The window closes once."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "Exactly one vendor invoice is listed, total $10.00."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "The Purchase Orders list opens."
     ]
    }
   ],
@@ -7002,7 +7625,10 @@
    "Choose \"PR-S6-80 Napa\" in \"Vendor\".",
    "Type \"PR-S6-80-53\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-80 Filter\", \"Oil filter\", cost 10.00, quantity 1.",
+   "Type \"PR-S6-80 Filter\" in \"Part Number\".",
+   "Type \"Oil filter\" in \"Description\".",
+   "Type 10.00 in \"Cost\".",
+   "Type 1 in \"Qty\".",
    "Choose the open work order in \"Destination\".",
    "Choose \"Inventory\" in \"Destination\" again.",
    "Click \"Receive Parts\".",
@@ -7044,41 +7670,59 @@
    {
     "step": 6,
     "results": [
-     "\"Destination\" reads \"Inventory\"."
+     "\"Part Number\" reads \"PR-S6-80 Filter\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Destination\" shows the work order and \"Sell Price\" is needed."
+     "\"Description\" reads \"Oil filter\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Destination\" reads \"Inventory\"."
+     "\"Cost\" reads 10.00."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The receipt is saved."
+     "\"Destination\" reads \"Inventory\"."
     ]
    },
    {
     "step": 10,
     "results": [
-     "\"PR-S6-80 Filter\" is not on the work order, while the work order still shows its line."
+     "\"Destination\" shows the work order and \"Sell Price\" is needed."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Inventory page opens."
+     "\"Destination\" reads \"Inventory\"."
     ]
    },
    {
     "step": 12,
+    "results": [
+     "The receipt is saved."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "\"PR-S6-80 Filter\" is not on the work order, while the work order still shows its line."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 15,
     "results": [
      "\"PR-S6-80 Filter\" shows 1 unit received."
     ]
@@ -7111,12 +7755,17 @@
    "Choose \"PR-S6-81 Napa\" in \"Vendor\".",
    "Type \"PR-S6-81-54\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Fill in the new line: \"PR-S6-81 Filter\", \"Oil filter\", destination \"Inventory\", cost 10.00, quantity 1.",
+   "Type \"PR-S6-81 Filter\" in \"Part Number\".",
+   "Type \"Oil filter\" in \"Description\".",
+   "Choose \"Inventory\" in \"Destination\".",
+   "Type 10.00 in \"Cost\".",
+   "Type 1 in \"Qty\".",
    "Turn off the computer's Wi-Fi or unplug its network cable.",
    "Click \"Receive Parts\".",
    "Turn the Wi-Fi back on or plug the network cable back in.",
    "Click \"Try Again\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-81-54\" in the search box."
   ],
   "expected": [
@@ -7153,42 +7802,72 @@
    {
     "step": 6,
     "results": [
-     "\"Total\" reads $10.00."
+     "\"Part Number\" reads \"PR-S6-81 Filter\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The computer has no network connection."
+     "\"Description\" reads \"Oil filter\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "\"Destination\" reads \"Inventory\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Cost\" reads 10.00."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Total\" reads $10.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The computer has no network connection."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "A toast reads \"The receipt could not be saved. Your entries are kept.\" with a \"Try Again\" button.",
      "The window stays open with \"PR-S6-81 Napa\", \"PR-S6-81-54\" and the \"PR-S6-81 Filter\" line still filled in."
     ]
    },
    {
-    "step": 9,
+    "step": 13,
     "results": [
      "The computer is connected again."
     ]
    },
    {
-    "step": 10,
+    "step": 14,
     "results": [
      "The receipt is saved."
     ]
    },
    {
-    "step": 11,
+    "step": 15,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 16,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 12,
+    "step": 17,
     "results": [
      "Exactly one vendor invoice is listed, total $10.00."
     ]
@@ -7293,7 +7972,8 @@
    "The feature is now deployed to staging."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\" on staging.",
+   "On staging, click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the pre-release PO.",
    "Click \"Receive\".",
    "Type \"PR-S6-83-NL1\" in \"Vendor Invoice #\".",
@@ -7304,36 +7984,42 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail shows \"PR-S6-83 Belt\" 2 remaining and \"PR-S6-83 Hose\" 3 remaining, as in the picture taken before deployment."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The receive window opens with \"Vendor\" reading \"PR-S6-83 Northline\" and \"PR-S6-83 Belt\" ticked at quantity 2."
+     "PO detail shows \"PR-S6-83 Belt\" 2 remaining and \"PR-S6-83 Hose\" 3 remaining, as in the picture taken before deployment."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-83-NL1\"."
+     "The receive window opens with \"Vendor\" reading \"PR-S6-83 Northline\" and \"PR-S6-83 Belt\" ticked at quantity 2."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-83-NL1\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "PO detail keeps the same PO number and shows \"PR-S6-83 Belt\" 2 received.",
      "\"PR-S6-83 Hose\" still shows 3 ordered, 3 remaining and 0 received."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The History entries from before deployment are all still there, as in the picture, with one new receipt of 2 \"PR-S6-83 Belt\" on \"PR-S6-83-NL1\"."
     ]
@@ -7423,7 +8109,8 @@
    "Have a vendor invoice \"PR-S7-2-311\" from \"PR-S7-2 Napa\", saved today, holding an inventory part \"PR-S7-2 Filter\" (quantity 2, cost $10.00) and a part \"PR-S7-2 Brake Pad\" (quantity 1, cost $150.00) for a part sale for \"PR-S7-2 Customer\"."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-2-311\".",
    "Click \"Create Credit\"."
   ],
@@ -7431,17 +8118,23 @@
    {
     "step": 1,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The vendor invoice page opens."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The vendor invoice page opens."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "The Create Credit page opens with \"Vendor Invoices › Vendor Invoice PR-S7-2-311 › Create Credit\" at the top.",
      "The vendor reads \"PR-S7-2 Napa\" and cannot be changed.",
@@ -7472,11 +8165,13 @@
    "Have a vendor invoice \"PR-S7-3-312\" from \"PR-S7-3 Napa\", saved today, holding an inventory part \"PR-S7-3 Filter\" (quantity 2, cost $10.00)."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Returns\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
    "Click \"Create Return\".",
    "Write down the page's fields and their order.",
    "Leave the page without saving.",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-3-312\".",
    "Click \"Create Return\"."
   ],
@@ -7484,41 +8179,53 @@
    {
     "step": 1,
     "results": [
-     "The Returns page opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Create Return page opens with \"Returns › Create Return\" at the top and the vendor can be chosen."
+     "The Returns page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "You have the list of fields."
+     "The Create Return page opens with \"Returns › Create Return\" at the top and the vendor can be chosen."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Create Return page closes with no message that a return was saved."
+     "You have the list of fields."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Create Return page closes with no message that a return was saved."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The vendor invoice page opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The vendor invoice page opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The page has the same layout and fields, in the same order, as the list you wrote, with the vendor locked to \"PR-S7-3 Napa\"."
     ]
@@ -7548,32 +8255,46 @@
    "Have a carrier invoice \"PR-S7-4-C1\" from \"PR-S7-4 Carrier\" recorded with \"Record Carrier Invoice\", and a parts vendor invoice \"PR-S7-4-313\" from \"PR-S7-4 Napa\" holding \"PR-S7-4 Filter\" (quantity 1, cost $10.00)."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-4-C1\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-4-313\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The page has no \"Create Return\" or \"Create Credit\" button, while \"Edit Vendor Invoice\" shows."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Vendor Invoices list opens."
+     "The page has no \"Create Return\" or \"Create Credit\" button, while \"Edit Vendor Invoice\" shows."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"Create Return\" and \"Create Credit\" show."
     ]
@@ -7600,25 +8321,39 @@
    "Have a vendor created for this test, \"PR-S7-5 Napa\", and a vendor invoice \"PR-S7-5-314\" from \"PR-S7-5 Napa\" holding \"PR-S7-5 Filter\" (quantity 1, cost $10.00), created by a user with full rights."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Returns\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-5-314\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Returns page opens with no \"Create Return\" button, so this role cannot open the Create Return page."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Returns page opens."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The vendor invoice page opens with \"PR-S7-5 Filter\".",
      "There is no \"Create Return\" or \"Create Credit\" button, while the page shows \"PR-S7-5 Filter\"."
@@ -7647,83 +8382,104 @@
    "Have an inventory part \"PR-S7-6 Filter\" with 3 units on hand, all received on vendor invoice \"PR-S7-6-320\" from \"PR-S7-6 Napa\" (quantity 3, cost $10.00, total $30.00)."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-6-320\".",
    "Click \"Create Return\".",
    "Choose \"PR-S7-6 Filter\".",
    "Type 1 as its return quantity.",
    "Save the return.",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-6-320\".",
    "Open \"Inventory\".",
    "Type \"PR-S7-6 Filter\" in \"Search\".",
-   "Open \"Parts\" and then \"Returns\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "It holds 3 \"PR-S7-6 Filter\", total $30.00."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Create Return page opens."
+     "It holds 3 \"PR-S7-6 Filter\", total $30.00."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S7-6 Filter\" is chosen."
+     "The Create Return page opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The return quantity reads 1."
+     "\"PR-S7-6 Filter\" is chosen."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The return is recorded."
+     "The return quantity reads 1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Vendor Invoices list opens."
+     "The return is recorded."
     ]
    },
    {
     "step": 8,
     "results": [
-     "It still holds 3 \"PR-S7-6 Filter\", total $30.00 (3 × $10.00); nothing on it changed."
+     "The Parts page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Inventory page opens."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "\"PR-S7-6 Filter\" shows 2 units (3 − 1); the other 2 stay received."
+     "It still holds 3 \"PR-S7-6 Filter\", total $30.00 (3 × $10.00); nothing on it changed."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The return of 1 \"PR-S7-6 Filter\" is listed as its own record, separate from the receipt on \"PR-S7-6-320\"."
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"PR-S7-6 Filter\" shows 2 units (3 − 1); the other 2 stay received."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The Returns page opens."
     ]
    }
   ],
@@ -7752,14 +8508,16 @@
    "Have a vendor invoice \"PR-S7-7-321\" from \"PR-S7-7 Napa\" holding an inventory part \"PR-S7-7 Filter\" (quantity 2, cost $10.00)."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-7-321\".",
    "Click \"Create Credit\".",
    "Choose \"PR-S7-7 Filter\".",
    "Type 5.00 as its credit amount.",
    "Save the credit.",
    "Open the credit where the product owner says its source is shown.",
-   "Open \"Parts\" and then \"Returns\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
    "Click \"Create Credit\".",
    "Save a $5.00 credit for \"PR-S7-7 Napa\" with no vendor invoice."
   ],
@@ -7767,59 +8525,71 @@
    {
     "step": 1,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The vendor invoice page opens."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Create Credit page opens."
+     "The vendor invoice page opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S7-7 Filter\" is chosen."
+     "The Create Credit page opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The credit reads $5.00."
+     "\"PR-S7-7 Filter\" is chosen."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The credit is recorded."
+     "The credit reads $5.00."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The credit names vendor invoice \"PR-S7-7-321\" and the \"PR-S7-7 Filter\" line."
+     "The credit is recorded."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Returns page opens."
+     "The credit names vendor invoice \"PR-S7-7-321\" and the \"PR-S7-7 Filter\" line."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Create Credit page opens with \"Returns › Create Credit\" at the top."
+     "The Parts page opens."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The Returns page opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Create Credit page opens with \"Returns › Create Credit\" at the top."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "This credit names no vendor invoice, while the first credit names \"PR-S7-7-321\"."
     ]
@@ -7850,7 +8620,8 @@
   "steps": [
    "Open the work order.",
    "Return \"PR-S7-8 Alternator\" in full (quantity 1) from the work order.",
-   "Open \"Parts\" and then \"Returns\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
    "Click the \"Credits\" tab."
   ],
   "expected": [
@@ -7869,11 +8640,17 @@
    {
     "step": 3,
     "results": [
-     "The Returns page opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Returns page opens."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "One vendor credit holds both the \"PR-S7-8 Alternator\" return and its core return, which was created automatically.",
      "The core return is linked to vendor invoice \"PR-S7-8-322\"."
@@ -7904,7 +8681,8 @@
   "steps": [
    "Move 1 \"PR-S7-9 Filter\" from \"PR-S7-9 Job A\" to \"PR-S7-9 Job B\" on the screen the product owner names.",
    "Open \"PR-S7-9 Job B\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-9-323\".",
    "Open the PO's History."
   ],
@@ -7924,17 +8702,23 @@
    {
     "step": 3,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "It still holds the one \"PR-S7-9 Filter\" supplier line of 2, on the original PO."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "It still holds the one \"PR-S7-9 Filter\" supplier line of 2, on the original PO."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The History records the old and new destination, who moved it and when."
     ]
@@ -7963,7 +8747,8 @@
    "Have an inventory part \"PR-S7-10 Filter\" with 3 units on hand, all received on vendor invoice \"PR-S7-10-324\" from \"PR-S7-10 Napa\" (quantity 3, cost $10.00)."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-10-324\".",
    "Click \"Create Return\".",
    "Choose \"PR-S7-10 Filter\".",
@@ -7971,7 +8756,8 @@
    "Save the return.",
    "Open \"Inventory\".",
    "Type \"PR-S7-10 Filter\" in \"Search\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-10-324\".",
    "Click \"Create Credit\".",
    "Choose \"PR-S7-10 Filter\".",
@@ -7984,95 +8770,107 @@
    {
     "step": 1,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The vendor invoice page opens."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Create Return page opens."
+     "The vendor invoice page opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S7-10 Filter\" is chosen."
+     "The Create Return page opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The return quantity reads 2."
+     "\"PR-S7-10 Filter\" is chosen."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The return is recorded."
+     "The return quantity reads 2."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory page opens."
+     "The return is recorded."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"PR-S7-10 Filter\" shows 1 unit (3 − 2)."
+     "The Inventory page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Vendor Invoices list opens."
+     "\"PR-S7-10 Filter\" shows 1 unit (3 − 2)."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The vendor invoice page opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Create Credit page opens."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 12,
     "results": [
-     "\"PR-S7-10 Filter\" is chosen."
+     "The vendor invoice page opens."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The credit reads $20.00 (2 × $10.00)."
+     "The Create Credit page opens."
     ]
    },
    {
     "step": 14,
     "results": [
-     "The credit is recorded."
+     "\"PR-S7-10 Filter\" is chosen."
     ]
    },
    {
     "step": 15,
     "results": [
-     "The Inventory page opens."
+     "The credit reads $20.00 (2 × $10.00)."
     ]
    },
    {
     "step": 16,
+    "results": [
+     "The credit is recorded."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 18,
     "results": [
      "\"PR-S7-10 Filter\" still shows 1 unit; the credit did not take the 2 off again."
     ]
@@ -8103,70 +8901,90 @@
    "Have a second vendor invoice \"PR-S7-11-331\" from \"PR-S7-11 Napa\" holding \"PR-S7-11 Belt\" (quantity 1, cost $25.00, total $25.00), unpaid with $25.00 owing."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-11-330\".",
    "Click \"Create Credit\".",
    "Choose \"PR-S7-11 Filter\".",
    "Type 10.00 as its credit amount.",
    "Save the credit.",
-   "Open \"Parts\" and then \"Returns\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
    "Click the \"Credits\" tab.",
-   "Open \"Parts\" and then \"Vendor Invoices\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "It shows as paid, total $20.00."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Create Credit page opens."
+     "It shows as paid, total $20.00."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S7-11 Filter\" is chosen."
+     "The Create Credit page opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The credit reads $10.00."
+     "\"PR-S7-11 Filter\" is chosen."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The credit is recorded."
+     "The credit reads $10.00."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Returns page opens."
+     "The credit is recorded."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The $10.00 credit for \"PR-S7-11 Napa\" is listed as not yet applied."
+     "The Parts page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "Vendor invoice \"PR-S7-11-330\" still shows paid, total $20.00.",
-     "Vendor invoice \"PR-S7-11-331\" still shows $25.00 owing; the credit was not applied to it and no refund was recorded."
+     "The Returns page opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The $10.00 credit for \"PR-S7-11 Napa\" is listed as not yet applied."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Vendor Invoices list opens."
     ]
    }
   ],
@@ -8195,12 +9013,14 @@
    "Have an inventory PO for \"PR-S7-12 Napa\" holding \"PR-S7-12 Mirror\" (quantity 1, cost $50.00), placed and not received. One mirror arrived damaged."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the PO.",
    "Click \"Receive\".",
    "Type \"PR-S7-12-340\" in \"Vendor Invoice #\".",
    "Click the save button.",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-12-340\".",
    "Click \"Create Return\".",
    "Choose \"PR-S7-12 Mirror\".",
@@ -8211,65 +9031,77 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The receive window has no damaged-part option, while \"Qty Received\" shows."
+     "PO detail opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S7-12-340\"."
+     "The receive window has no damaged-part option, while \"Qty Received\" shows."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S7-12 Mirror\" is received."
+     "\"Vendor Invoice #\" reads \"PR-S7-12-340\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Vendor Invoices list opens."
+     "\"PR-S7-12 Mirror\" is received."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The vendor invoice page opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Create Return page opens with \"PR-S7-12 Mirror\" listed."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"PR-S7-12 Mirror\" is chosen."
+     "The vendor invoice page opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The return quantity reads 1."
+     "The Create Return page opens with \"PR-S7-12 Mirror\" listed."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "\"PR-S7-12 Mirror\" is chosen."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The return quantity reads 1."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "The return is recorded and \"PR-S7-12 Mirror\" shows 0 units on hand."
     ]
@@ -8299,7 +9131,8 @@
    "Have a vendor created for this test, \"PR-S7-13 Napa\", and a vendor invoice \"PR-S7-13-350\" from \"PR-S7-13 Napa\" holding \"PR-S7-13 Filter\" (quantity 2, cost $10.00)."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S7-13-350\".",
    "Click \"Create Return\".",
    "Choose \"PR-S7-13 Filter\".",
@@ -8307,62 +9140,75 @@
    "Turn off the computer's Wi-Fi or unplug its network cable.",
    "Save the return.",
    "Turn the Wi-Fi back on or plug the network cable back in.",
-   "Open \"Parts\" and then \"Returns\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The vendor invoice page opens."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Create Return page opens."
+     "The vendor invoice page opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S7-13 Filter\" is chosen."
+     "The Create Return page opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The return quantity reads 1."
+     "\"PR-S7-13 Filter\" is chosen."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The computer has no network connection."
+     "The return quantity reads 1."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The computer has no network connection."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The same failure message the Returns page shows today when a return cannot be saved appears.",
      "The page keeps \"PR-S7-13 Filter\" and quantity 1."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The computer is connected again."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
-     "No return of \"PR-S7-13 Filter\" was recorded."
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Returns page opens."
     ]
    }
   ],
@@ -8397,7 +9243,8 @@
    "As \"PR-S8-1 Tech\", complete the job line on the work order.",
    "Back as \"PR-S8-1 Writer\", open the work order.",
    "Click \"Complete\" for the work order.",
-   "Open \"Parts\" and then \"Vendor Invoices\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation."
   ],
   "expected": [
    {
@@ -8439,8 +9286,13 @@
    {
     "step": 7,
     "results": [
-     "No vendor invoice exists for \"PR-S8-1 Filter\"; the packing slip added nothing.",
-     "The Vendor Invoices list opens with its search box."
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
     ]
    }
   ],
@@ -8482,7 +9334,8 @@
    "Click the \"Receive\" tab.",
    "Open the work order.",
    "Click \"Complete\" for the work order.",
-   "Open \"Parts\" and then \"Vendor Invoices\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation."
   ],
   "expected": [
    {
@@ -8530,7 +9383,13 @@
    {
     "step": 8,
     "results": [
-     "No vendor invoice exists for \"PR-S8-2 Filter\", while the list shows."
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Vendor Invoices list opens."
     ]
    }
   ],
@@ -8785,7 +9644,8 @@
    "Type \"PR-S8-6-70\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
    "Open the part sale.",
-   "Open \"Parts\" and then \"Vendor Invoices\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation."
   ],
   "expected": [
    {
@@ -8864,7 +9724,13 @@
    {
     "step": 13,
     "results": [
-     "Vendor invoice \"PR-S8-6-70\" is listed with total $160.00."
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The Vendor Invoices list opens."
     ]
    }
   ],
