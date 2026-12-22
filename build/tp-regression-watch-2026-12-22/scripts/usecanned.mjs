@@ -1,0 +1,10 @@
+import fs from 'fs'; import {boot} from './a.mjs'; import {PROD,BASE,EV} from './lib.mjs';
+const E=PROD?'prod':'stg'; const d=JSON.parse(fs.readFileSync(EV+`/${E}-item3.json`,'utf8')); const CID=PROD?'52d1668d-2b8b-4196-91f3-5101cb18e82f':'89b2166d-0a57-463c-81b5-82579e1bfeb3';
+const s=await boot(PROD?'555206ea-2a33-4ca1-a29a-5431b0f7648c':'b3c8c820-f815-4cf1-8938-10956c5ee71a'); const p=s.page;
+const cl=((await s.A('GET','/api/work-orders/canned-lines?search='+d.PN)).j.data.collection)[0];
+const r=await s.A('POST','/api/work-orders/lines/create',{work_order_id:d.W,canned_line_id:CID,line_name:cl.canned_line_name,labour_type_id:cl.labour_type_id,labour_rate:cl.labour_rate/100,tech_time:cl.tech_time,time_estimate:cl.time_estimate,status:'authorized',is_diagnosis:false,is_authorized_to_repair:true,is_parts_required_are_authorized:true}); console.log('add canned line',r.status,JSON.stringify(r.j).slice(0,150));
+const pr=(await s.A('GET',`/api/work-orders/${d.W}/parts/list-requests-by-line?search=`)).j.data.collection.flatMap(l=>l.part_requests.map(x=>({...x,ln:l.line_name})));
+for(const x of pr.filter(x=>x.part_number===d.PN||/canned/i.test(x.ln))) console.log(JSON.stringify({line:x.ln,status:x.status,cost:x.cost,sell:x.sell_price}));
+await p.goto(BASE+'/workorders/'+d.W+'/lines',{waitUntil:'domcontentloaded'}); await p.waitForSelector('[data-test-id="line_title"]',{timeout:90000}); await p.waitForTimeout(3000);
+console.log('screen rows',JSON.stringify(await p.evaluate(pn=>[...document.querySelectorAll('tr')].filter(t=>t.innerText.includes(pn)||/item3 canned/.test(t.innerText)).map(t=>t.innerText.replace(/\s+/g,' ').trim()),d.PN)));
+await p.screenshot({path:EV+`/${E}-item3-canned-used.png`}); await s.close();
