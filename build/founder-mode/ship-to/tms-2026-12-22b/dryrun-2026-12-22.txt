@@ -1,0 +1,58 @@
+Ship To (FM) - TMS write of the 22 Dec 2026 source check (DRY RUN, nothing written to TMS) - 2026-12-22T15:20:53+00:00
+GATES: {"readiness": "exit 0", "timing": "PASS (exit 0)"} -> PASS
+plan-time Rule 142 snapshot reused (dry run only): build/founder-mode/ship-to/tms-2026-12-22/results-snapshot-after-2026-12-22.json
+
+COUNTS: update 13 (of 13 drafted) | create 11 (of 11) | identical 0 | refused 0 | move to "To be Run On Staging" 0 | uploads 0
+
+REFUSED (listed, not written):
+  none
+
+UPDATES (case, fields that change):
+  C10005540  steps, expected
+  C10005542  steps, expected
+  C10005544  preconditions, steps, expected
+  C10006550  title, preconditions, steps, expected
+  C10007804  title, steps, expected
+  C10007817  title, preconditions, steps, expected
+  C10006552  title, preconditions, steps, expected
+  C10006557  title, preconditions, steps, expected
+  C10006553  title, preconditions, steps, expected
+  C10007815  title, expected
+  C10007807  title, steps, expected
+  C10007813  steps, expected
+  C10006551  title, steps, expected
+
+SKIP IDENTICAL: none
+
+CREATES (folder, draft, title, held?):
+  10000179 V35-1     "Reversing an invoice whose Ship To tax was deleted falls back quietly"
+  10000179 V35-2     "Deleting one of two work orders on a Ship To tax keeps the tax in use"
+  10000179 V35-3     "Picking This customer on the only work order frees its Ship To tax"
+  10000181 V35-6     "A credit whose Ship To equals its Credit To address prints no Ship To"
+  10000181 V35-7     "A credit billed to another payer still prints the shop's own Ship To address"
+  10000186 V35-8     "Changing a work order's customer through the Public API resets its Ship To"
+  10000175 V35-11    "With no internet, Create Invoice after a Ship To change says why"  [HELD: waiting for the product owner&#039;s answer to Ship To question 40 (when the two messages ]
+  10000175 V35-12    "Create Invoice on the lines bar uses the Ship To just picked"
+  10000175 V35-13    "Create invoice in the work order's menu uses the Ship To just picked"
+  10000179 V35-14    "A Ship To tax can be deleted straight after its only part sale is deleted"
+  10000175 V35-15    "In history an older version with no customer address uses the current one"
+
+FOLDER "To be Run On Staging" under 10000170: exists (id 10000258)
+MOVES into it (only cases written in this run):
+  none
+  staging cases refused this run (stay where they are until their pictures exist): none
+
+BEFORE PICTURES to upload:
+  none
+
+RUN 70 (currently 440 items): add new cases after create ['V35-1', 'V35-2', 'V35-3', 'V35-6', 'V35-7', 'V35-8', 'V35-11', 'V35-12', 'V35-13', 'V35-14', 'V35-15']; update-version (no result, Untested) ['C10005540', 'C10005542', 'C10005544', 'C10006550', 'C10007804', 'C10007817', 'C10006552', 'C10006557', 'C10006553', 'C10007815', 'C10007807', 'C10007813', 'C10006551']
+  other runs holding written cases keep their pinned versions, untouched: [71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 93, 94, 95, 96, 97, 98, 102, 105]
+
+RETIRE (out of run 70, then soft delete, restorable): none this run
+LEFT OUT (skip.json): ['V35-10', 'V35-9']
+
+CURRENCY NOTE on 10000170: set to "Test cases are current as of 12/22/2026. Before you start testing, check whether the PRD, design or any other source has changed since then; if it has, update the test cases first."
+
+Rule 142 plan-time snapshot: 440 cases, 24 runs, 9267 items, items with a result: 0
+
+DRY RUN: nothing written to TMS.
