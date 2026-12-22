@@ -288,6 +288,9 @@ new("V35-8", title="Changing a work order's customer through the Public API rese
     driving_line=PRD + ' S15-R2: "Changing an Open document\'s customer through the Public API resets its Ship To, as any customer change does (S8-R4)."')
 exec(open(os.path.join(HERE, "drafts_after_labels.py")).read()) if os.path.exists(os.path.join(HERE, "drafts_after_labels.py")) else None
 
+# QuickBooks, Canada and US: needs us-addresses.json, written from the US location set-up
+if os.path.exists(os.path.join(HERE, "us-addresses.json")): exec(open(os.path.join(HERE, "drafts_quickbooks.py")).read())
+
 # proposals for the readiness check. V35-9 and V35-10 cannot be run by hand and FAIL that gate on purpose ("not manual"): they are left out of the
 # gate file, are never written by the normal route, and wait for the QA lead's own yes to go into "Not runnable by a manual tester".
 NOT_MANUAL = {"V35-9", "V35-10"}
