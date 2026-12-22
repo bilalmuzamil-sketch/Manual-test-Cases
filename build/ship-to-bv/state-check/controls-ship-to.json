@@ -1,0 +1,71 @@
+{
+ "cases": {
+  "1": {
+   "id": 1,
+   "created_by": 4,
+   "title": "control",
+   "preconditions": "<ul><li>Have a work order for \"A\", invoiced and not paid (work order X).</li></ul>",
+   "steps": "<ol><li>Open work order X.</li><li>Click \"Change Customer\".</li><li>Pick \"B\" in the \"Ship To\" field.</li><li>Click \"Reverse\".</li><li>Pick \"B\" in the \"Ship To\" field.</li></ol>",
+   "expected": "<p>Step 1: It opens.</p><p>Step 2: The window opens.</p><p>Step 3: The field reads \"B\".</p><p>Step 4: It is Open again.</p><p>Step 5: The field reads \"B\".</p>"
+  },
+  "2": {
+   "id": 2,
+   "created_by": 4,
+   "title": "control",
+   "preconditions": "<ul><li>Have a work order for \"A\", invoiced and not paid (work order X).</li></ul>",
+   "steps": "<ol><li>Open work order X and click the \"Ship To\" field.</li></ol>",
+   "expected": "<p>Step 1: The field is read-only and the tooltip shows.</p>"
+  },
+  "3": {
+   "id": 3,
+   "created_by": 4,
+   "title": "control",
+   "preconditions": "<ul><li>Have an Open work order for \"A\" (work order Y).</li></ul>",
+   "steps": "<ol><li>Click the \"Ship To\" field.</li><li>Pick \"B\" in the \"Ship To\" field.</li><li>Click \"Create Invoice\".</li><li>Pick \"C\" in the \"Ship To\" field.</li></ol>",
+   "expected": "<p>Step 1: The list opens.</p><p>Step 2: The field reads \"B\".</p><p>Step 3: The invoice is created.</p><p>Step 4: The field reads \"C\".</p>"
+  },
+  "4": {
+   "id": 4,
+   "created_by": 4,
+   "title": "control",
+   "preconditions": "<ul><li>Have a tax \"T\" used by an Open work order.</li></ul>",
+   "steps": "<ol><li>In Edit Tax, click \"Delete\" for tax \"T\".</li></ol>",
+   "expected": "<p>Step 1: The tax is removed.</p>"
+  }
+ },
+ "expect": {
+  "1": [
+   [
+    "step 2",
+    "BT S6-N1",
+    "CONFLICT?"
+   ],
+   [
+    "step 3",
+    "S5-N3/M1",
+    "CONFLICT?"
+   ]
+  ],
+  "2": [
+   [
+    "step 1",
+    "S5-N3/M1",
+    "NEGATIVE-OK"
+   ]
+  ],
+  "3": [
+   [
+    "step 4",
+    "S5-N3/M1",
+    "CONFLICT?"
+   ]
+  ],
+  "4": [
+   [
+    "step 1",
+    "S9-E1",
+    "CONFLICT?"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "rules": "rules-ship-to.json",
+ "source": "Ship To PRD v36 (Confluence 1044676610, Chris Ward, 22 Dec 2026), read 22 Dec 2026; copy PRD-ship-to-v36.md; Bill To PRD v35 for Change Customer, Reverse and deposits",
+ "scanned": 440,
+ "no_step_text": [],
+ "results": [
+  {
+   "case": "10005626",
+   "title": "On a paid work order clicking Ship To shows the invoiced error toast",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S5-N3/M1",
+     "why": "Ship To change on an invoiced record",
+     "quote": "When Invoiced, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.",
+     "state": {
+      "inv": true,
+      "paid": true
+     },
+     "text": "Click the \"Ship To\" field.",
+     "expected": "A red error toast reads \"This document is invoiced, so its Ship To can no longer change.\" No list opens and the field still reads \"ST-S5-20 Yard\". AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005629",
+   "title": "Invoicing in another tab makes a Ship To change fail with the invoiced message",
+   "flags": [
+    {
+     "loc": "step 5",
+     "rule": "S5-N3/M1",
+     "why": "Ship To change on an invoiced record",
+     "quote": "When Invoiced, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.",
+     "state": {
+      "inv": true
+     },
+     "text": "Back in the first tab, without reloading, pick \"ST-S5-23 Depot\" in the \"Ship To\" field.",
+     "expected": "The change is refused with \"This document is invoiced, so its Ship To can no longer change.\"",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10006551",
+   "title": "Changing the Ship To as the discount warning opens still creates the invoice",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S5-N3/M1",
+     "why": "Ship To change on an invoiced record",
+     "quote": "When Invoiced, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.",
+     "state": {
+      "inv": true
+     },
+     "text": "Straight away, while the \"Discount exceeds subtotal\" window is still opening, pick \"ST-T2 Yard\" in the \"Ship To\" field.",
+     "expected": "The \"Ship To\" field reads \"ST-T2 Yard\".",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10006556",
+   "title": "A refused Ship To change keeps the old Ship To and tax without a reload",
+   "flags": [
+    {
+     "loc": "step 5",
+     "rule": "S5-N3/M1",
+     "why": "Ship To change on an invoiced record",
+     "quote": "When Invoiced, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.",
+     "state": {
+      "inv": true
+     },
+     "text": "Back in the first tab, without reloading, pick \"ST-T7 Yard\" in the \"Ship To\" field.",
+     "expected": "A red error toast reads \"This document is invoiced, so its Ship To can no longer change.\" The field goes back to \"This customer\" straight away, without a reload. No \"Tax changed\" toast shows.",
+     "kind": "NEGATIVE-OK"
+    }
+   ]
+  },
+  {
+   "case": "10005699",
+   "title": "Change Customer on an invoiced work order keeps its Ship To",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "BT S6-N1",
+     "why": "Change Customer on an invoiced record (Bill To PRD; note Ship To S8-N2 and its state table speak of it as if possible)",
+     "quote": "An invoiced document has no Change Customer, as today; staff reverse the invoice first.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+     "expected": "The customer picker opens.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10005718",
+   "title": "Update All changes every open document but never an invoiced one",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S5-N3/M1",
+     "why": "Ship To change on an invoiced record",
+     "quote": "When Invoiced, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click the \"Ship To\" field.",
+     "expected": "The Ship To list opens.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10006562",
+   "title": "Deleting a saved address leaves an invoiced work order and its invoice unchanged",
+   "flags": [
+    {
+     "loc": "step 3",
+     "rule": "S5-N3/M1",
+     "why": "Ship To change on an invoiced record",
+     "quote": "When Invoiced, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click the \"Ship To\" field.",
+     "expected": "The list shows \"ST-V30-3 Yard\" with an edit icon.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10007814",
+   "title": "Deleting a saved address does not move an invoiced work order's API update time",
+   "flags": [
+    {
+     "loc": "step 4",
+     "rule": "S5-N3/M1",
+     "why": "Ship To change on an invoiced record",
+     "quote": "When Invoiced, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.",
+     "state": {
+      "inv": true
+     },
+     "text": "Click the \"Ship To\" field.",
+     "expected": "The Ship To list opens.",
+     "kind": "CONFLICT?"
+    }
+   ]
+  }
+ ]
+}

@@ -31,7 +31,7 @@ start and in the meantime tell me if you need anything to be prepared." QuickBoo
 ## First steps after the go-ahead
 1. Confirm the writing session has finished; re-read all tests; `tms_results_guard.py snapshot` (Rule 125).
 2. Re-read both build markers; `git worktree` the product code at the new commit if it moved.
-3. Write `state-check/rules-ship-to.json` + controls from the requirements and run `state_step_check.py` (Rule 126).
+3. State check (Rule 126): DONE in advance on 22 Dec, `state-check/FINDINGS-2026-12-22.md`; re-run it on the updated tests.
 4. Walk every folder; own records only, named "Test-SV-13430 …" (Rule 122).
 
 ## QA lead's answers (22 Dec 2026, later)
@@ -41,3 +41,6 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
    tests that get a result meanwhile are updated anyway, results kept (Rule 125 fence). QuickBooks turn-taking: "OK". Open API switch and Nikola's portal answer: explained to him, waiting.
    **Nothing else is needed to start except his "start".**
 6. (22 Dec, later) "I will tell you when to start"; the message asking Dipesh to switch on "Open API" **has been sent by the QA lead**; customer portal "is already enabled here https://sv13430.qa.shopview.com".
+7. (22 Dec, evening) "Continue unattended as I am going to sleep now / I will let you know when to start": read-only preparation only. Requirements page now **v36** (15:43 UTC:
+   S10-R9 "Show all", S10-N5 500 limit); at ~16:05 UTC no Ship To test had changed since 12:49 UTC. The writing session recorded a new QA lead order at 15:58 UTC, "QuickBooks US and
+   Canada are both covered, always" (its Rule 158, a fact for us): the QuickBooks tests may grow; South Dallas is a Canadian location only.

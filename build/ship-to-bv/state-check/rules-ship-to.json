@@ -1,0 +1,158 @@
+{
+ "feature": "Ship To",
+ "source": "Ship To PRD v36 (Confluence 1044676610, Chris Ward, 22 Dec 2026), read 22 Dec 2026; copy PRD-ship-to-v36.md; Bill To PRD v35 for Change Customer, Reverse and deposits",
+ "negative_expected": "refus|read-only|locked|\\block|not offered|no \\\"?change customer|is not shown|not shown|hidden|disabled|grayed|greyed|cannot|can.t|not available|does not (open|appear|show)|nothing (opens|happens)|warning|toast|tooltip|\\bM1\\b|\\bM4\\b|\\bM6\\b|not listed|no option|absent|error|tooltip|stays|keeps the old|no \\\"?add address",
+ "flags": {
+  "inv": {
+   "set": "\\b(is|been|already|was|then) (invoiced|paid)|invoiced (for|today|on|with|while)|, invoiced|invoice (already )?(exists|shows)|paid in full|partly paid|is invoiced|status is invoiced|then invoiced",
+   "unless": "not (yet )?invoiced|ready to invoice|walk-ins are invoiced|before create invoice marked"
+  },
+  "paid": {
+   "set": "paid in full|partly paid|payment (of|from)[^.]*(is |was )?applied|is paid|been paid|credit[^.]*(is |was )?(applied|used)|deposit[^.]*applied to the invoice",
+   "unless": "no payment, deposit or credit|nothing is paid|nothing paid|no (deposit, )?payment|unpaid|not used on any invoice|has not been used"
+  },
+  "dep": {
+   "set": "deposits? (taken|held|of \\$|is held)|holds? (a |one |two )?(\\$[\\d.]+ )?deposits?|holding (one |two )?(\\$[\\d.]+ )?deposits?|a \\$[\\d.,]+ deposit",
+   "unless": "no (payment, )?deposits?|with no deposit|holds no deposit|not (yet )?taken|applied to the invoice|\"deposits held\"|deposits held\""
+  },
+  "internal": {
+   "set": "\\binternal (work order|customer)\\b(?! is| shows)|no charge work order|is internal|marked internal",
+   "unless": "internal work orders\\\" is on|internal work orders is turned on|switch on \\\"internal work orders\\\"|billable|which is an internal customer|an internal work order shows"
+  },
+  "counter": {
+   "set": "work order (is )?for (the )?counter sale|counter sale (work order|part sale)",
+   "unless": null
+  }
+ },
+ "actions": [
+  {
+   "id": "BT S6-N1",
+   "why": "Change Customer on an invoiced record (Bill To PRD; note Ship To S8-N2 and its state table speak of it as if possible)",
+   "quote": "An invoiced document has no Change Customer, as today; staff reverse the invoice first.",
+   "match": "change customer",
+   "unless": "no \\\"?change customer|look at|greyed out|grayed out|is shown|button is",
+   "when_all": [
+    "inv"
+   ]
+  },
+  {
+   "id": "BT S6-R3",
+   "why": "Change Customer while a deposit is held: allowed only if the Bill To stays and the new customer is not internal \u2014 read by hand",
+   "quote": "The existing deposit block on Change Customer applies only when the change would change the Bill To. While a deposit is held, Change Customer is also refused when the new customer is internal, even if the Bill To stays the same, because the work order would stop being billable.",
+   "match": "change customer",
+   "unless": "look at|greyed out|grayed out|is shown|button is",
+   "when_all": [
+    "dep"
+   ],
+   "when_none": [
+    "inv"
+   ]
+  },
+  {
+   "id": "S5-N3/M1",
+   "why": "Ship To change on an invoiced record",
+   "quote": "When Invoiced, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.",
+   "match": "(click|pick|change|open|set|clear|choose|select|type|copy).{0,40}\"?ship to\"? (field|list)|\"ship to\" field|change (the )?ship to|click \"?add address|pick \"[^\"]+\" (in|from) the ship to",
+   "unless": "\\bread\\b|look at|hover|check|was (picked|set)|picked as|by picking|field reads|reads \"|whose \"ship to\"|with \"[^\"]+\" picked in|attached picture|\\.png|expand the customer card(?!.*(click|pick))",
+   "when_all": [
+    "inv"
+   ]
+  },
+  {
+   "id": "S5-N5",
+   "why": "Saved address on Counter Sale",
+   "quote": "On Counter Sale, \"Add Address\" makes a one-off only.",
+   "match": "save (it )?(to|for) (this |the )?customer|\"?save address|saved address",
+   "unless": "reads|look at",
+   "when_all": [
+    "counter"
+   ]
+  },
+  {
+   "id": "S1-N2/S2-N3",
+   "why": "Default Ship To on Counter Sale",
+   "quote": "On Counter Sale, Edit Customer shows no Ship To field; Counter Sale keeps no saved addresses. / On Counter Sale, no line and no \"Change\" show.",
+   "match": "click \"?change\"?(?! customer)|edit customer.*ship to",
+   "unless": null,
+   "when_all": [
+    "counter"
+   ]
+  },
+  {
+   "id": "BT S11-N1",
+   "why": "Reverse while a payment, deposit or credit is applied",
+   "quote": "With anything applied, Reverse is refused as today; staff reverse payments or deposits first.",
+   "match": "\\breverse\\b",
+   "unless": "reverse (the |a |its |all |both )?(\\$[\\d.]+ )?(payment|deposit)|reversed|reverse warning|reverse (them|it),|reverse-|\\.png|attached picture",
+   "when_all": [
+    "paid"
+   ]
+  },
+  {
+   "id": "n/a",
+   "why": "Create Invoice on a record that is already invoiced",
+   "quote": "(an Invoiced record has no Create Invoice)",
+   "match": "click \\\"?create invoice",
+   "unless": null,
+   "when_all": [
+    "inv"
+   ]
+  },
+  {
+   "id": "S9-E1",
+   "why": "Delete a tax: refused while an Open document's Ship To uses it - read by hand",
+   "quote": "A tax used by an Open document's Ship To counts as in use and cannot be deleted in Settings.",
+   "match": "delete.{0,60}\\btax\\b|\\btax\\b.{0,60}\\bdelete\\b|edit tax.*delete",
+   "unless": "reads|look at",
+   "when_all": []
+  }
+ ],
+ "transitions": [
+  {
+   "match": "click \\\"?create invoice\\\"?|invoice (it|the work order)|(then|and) create (the )?invoice",
+   "set": {
+    "inv": true,
+    "paid": "or:dep",
+    "dep": false
+   }
+  },
+  {
+   "match": "\\breverse\\b",
+   "unless": "reverse (the |a |its |all |both )?(\\$[\\d.]+ )?(payment|deposit)|reversed|reverse warning|reverse (them|it),|reverse-|\\.png|attached picture",
+   "if_none": [
+    "paid"
+   ],
+   "set": {
+    "inv": false
+   }
+  },
+  {
+   "match": "reverse (the |a |its |all |both )?(\\$[\\d.]+ )?(payment|deposit)|delete (the )?(\\$[\\d.]+ )?payment",
+   "skip_if_negative": false,
+   "set": {
+    "paid": false,
+    "dep": false
+   }
+  },
+  {
+   "match": "make payment|record (a )?payment|take (a )?payment|submit the payment|pay the \\$",
+   "if_all": [
+    "inv"
+   ],
+   "set": {
+    "paid": true
+   },
+   "unless": "can take|and take payments|role|permission"
+  },
+  {
+   "match": "(take|record|add) (a |the |one )?(\\$[\\d.]+ )?deposit|record deposit|save the deposit",
+   "if_none": [
+    "inv"
+   ],
+   "set": {
+    "dep": true
+   },
+   "unless": "can take|and take deposits|taking deposits|deposits\\b(?! *(of|for)\\b)|role|permission"
+  }
+ ]
+}
