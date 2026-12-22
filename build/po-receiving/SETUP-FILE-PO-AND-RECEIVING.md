@@ -30,11 +30,20 @@ confirmed on the first build (it never changes an expected result — Rule 57).
 - **One role per distinct sign-in line**, named after the case's prefix ("PR-S16-29 Role", "PR-INV-51 Receiver"), with exactly the rights in the
   case's first precondition, so a missing or extra right cannot leak between cases (Rule 117, seventeenth amendment).
 - **Permission names used (PRD wording):** Vendor and order management → View / Create & Edit / Delete · Part Library and Inventory → View /
-  Create & Edit / Delete · See Financial Data · Work orders → View / Create & Edit / Order parts / Receive later / Delete · Work order lines →
-  Create & Edit · Part sales → Create & Edit · Invoicing and payments → Create & Edit · Settings → App Settings · Settings — Data Import ·
+  Create & Edit / Delete · See Financial Data · Work orders → View / Create & Edit / Order parts / Pick parts / Receive later / Delete · Work order lines →
+  Create & Edit · Part sales → Create & Edit · Invoicing & payments → View / Create & Edit · View History Logs · Settings → App Settings · Settings — Data Import ·
   Accounting → Accounting settings · Reports and Audit Logs access where named.
 - **Today's coupling:** turning on "Order parts" also turns on See Financial Data (W8 PR-INV-016). For a case that says the user does **not**
   have See Financial Data, use a role without Order parts.
+- **Rights that need other rights (role editor today, ShopView develop 9bacf397; checked 22 Dec 2026, every case's sign-in line now follows
+  these):** "Order parts", "Pick parts" and "Receive later" can be ticked only while Work orders → View (or Create & Edit / Delete) is on;
+  Part sales and Invoicing & payments rights cannot be on without See Financial Data. What each screen needs: the work order **Parts** tab =
+  Order parts + See Financial Data + Work orders → View; the **Finance** tab (work order or part sale) = Invoicing & payments → View + See
+  Financial Data; **"Create invoice"** = Invoicing & payments → Create & Edit + See Financial Data; **"Reopen Work Order"** (Finance tab ⋮ menu)
+  = Work orders → Delete; a line's **"Pick"** = Pick parts; **Tasks** = Part Library and Inventory → View or Vendor and order management → View
+  (S16-R11); a **PO** or the Purchase Orders list = Vendor and order management → View (S16-R1); **Part History** = View History Logs.
+- **View History Logs is hidden in the role editor today** (the toggle is commented out; a role that already has it keeps it). For PR-S15-26 and
+  PR-INV-003 use an existing role that has it, or copy one that does; if none can be made, say so to the coordinator — never drop the right.
 - **Full receiving user:** Vendor and order management → Create & Edit, Work orders → Create & Edit, Work orders → Order parts, Part Library
   and Inventory → Create & Edit, See Financial Data.
 - **Restricted users named in cases:** no Vendor and order management → Create & Edit (missing-vendor and Quick Receive cases); no See
@@ -139,7 +148,7 @@ confirmed on the first build (it never changes an expected result — Rule 57).
 - **Inspection on the line** (PR-S5-33): add an inspection to the line before ordering.
 - **Complete (not invoiced):** with Require Receiving Parts Before Completion off, complete the work order. With it on and a part not
   received, the work order is not completed.
-- **Invoice a work order:** work order → Finance tab → "Create Invoice" (needs Invoicing and payments → Create & Edit and See Financial Data;
+- **Invoice a work order:** work order → Finance tab → "Create invoice" (needs Invoicing & payments → Create & Edit and See Financial Data;
   every part needs a part number and the Review step done — playbook). **Reverse:** Finance tab → invoice ⋮ → Reverse. **Invoiced and paid:**
   record a full payment.
 - **Delete a work order** (PR-S5-28): needs Work orders → Delete; a completed work order must be uncompleted first (playbook).
@@ -161,10 +170,10 @@ confirmed on the first build (it never changes an expected result — Rule 57).
 
 | PO state | How to make it |
 |---|---|
-| Placed inventory PO | Parts → Purchase Orders → "New PO" → choose the vendor → Add Part, Destination Inventory, quantity and cost → "Save & Close" / place it (Order) (S6-R15, S3-R14); or order from the Tasks Inventory tab |
-| Draft PO with lines | New PO → vendor → part → "Save as Draft" |
+| Placed inventory PO | Parts → Purchase Orders → "New PO" → choose the vendor → part line with Destination Inventory, quantity and cost → "Add" → "Save & Close" / place it (Order) (S6-R15, S3-R14); or order from the Tasks Inventory tab |
+| Draft PO with lines | New PO → vendor → part line → "Add" → "Save & Close" → "Save as Draft" |
 | Reserved empty Draft (no vendor, no lines) | New PO → "Save & Close" → confirm "Save as Draft" (S3-R15); write down the number |
-| Draft, no vendor, one line | as above, typing the part and quantity in the first line before Save & Close |
+| Draft, no vendor, one line | as above, typing the part and quantity in the first line and clicking "Add" before Save & Close (a typed line is in the PO only after "Add": the line moves into the parts table below the line fields) |
 | Draft with a vendor, no lines | reserve, open it, choose a vendor |
 | Draft line on a placed PO | PO detail → "Add Part" (new lines are Draft, S2-R4); "Order" beside the vendor order places them |
 | Work-order PO with Draft vendor orders only (PR-S4-21) | on a work order with an existing PO, Add Part on PO detail with the work order as Destination, once per vendor; do not click Order |

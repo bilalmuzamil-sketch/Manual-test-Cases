@@ -94,7 +94,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Part History records Received after an inventory receipt",
   "preconditions": [
-   "Sign in as a user whose role has 'Part Library and Inventory → View', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Part Library and Inventory → View', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'View History Logs'.",
    "Have an inventory part created for this test, \"PR-INV-3 Oil Filter\" (part number PRINV3-OF), with Total Qty 0.",
    "Have an inventory PO created for this test for the vendor \"PR-INV-3 Vendor\", with one placed line: \"PR-INV-3 Oil Filter\", quantity 5, cost $8.00.",
    "Have that PO received in full on Receive Parts, with vendor invoice number PR-INV-3-1."
@@ -192,7 +192,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Ordering a work-order part shows Awaiting and the PO shows Ordered",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a work order created for this test for the customer \"PR-INV-4 Customer\", with one approved line holding the vendor part \"PR-INV-4 Pad\" (part number PRINV4-PAD, vendor \"PR-INV-4 Vendor\", quantity 3, cost $40.00), in Auth To Order."
   ],
@@ -491,7 +491,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "With picking on an approved inventory part waits for Pick",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit' and 'Work orders → Pick parts'.",
    "Make sure Settings → Work Orders → 'Require Picking Inventory Parts' is on.",
    "Have an inventory part created for this test, \"PR-INV-5b Wiper\" (part number PRINV5B-WP), with Total Qty 5.",
    "Have a work order created for this test for the customer \"PR-INV-5b Customer\", with one approved line holding \"PR-INV-5b Wiper\" from inventory, quantity 1, not yet picked."
@@ -535,7 +535,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A work order's PO number is the work order number",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
    "Have a work order created for this test for the customer \"PR-INV-6 Customer\", with one approved line holding the vendor part \"PR-INV-6 Belt\" (part number PRINV6-BLT, vendor \"PR-INV-6 Vendor\", quantity 1, cost $20.00), in Auth To Order, and no PO yet."
@@ -651,7 +651,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Ordering again after a work order's PO is removed reuses its number",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
    "Have a work order created for this test for the customer \"PR-INV-7 Customer\", with one approved line holding two vendor parts from \"PR-INV-7 Vendor\": \"PR-INV-7 Belt\" (part number PRINV7-BLT, quantity 1, cost $20.00) ordered on the work order's PO and not received, and \"PR-INV-7 Hose\" (part number PRINV7-HSE, quantity 1, cost $15.00) in Auth To Order, not ordered."
@@ -1212,7 +1212,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Each Auth To Order part has a blue Order button that orders only it",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a work order created for this test for the customer \"PR-INV-13 Customer\", with one approved line holding two vendor parts from \"PR-INV-13 Vendor\", both in Auth To Order: \"PR-INV-13 Pad\" (part number PRINV13-PAD, quantity 2, cost $40.00) and \"PR-INV-13 Rotor\" (part number PRINV13-ROT, quantity 2, cost $60.00)."
   ],
@@ -1255,7 +1255,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A work-order part with no vendor can still be ordered",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a work order created for this test for the customer \"PR-INV-13b Customer\", with one approved line holding the vendor part \"PR-INV-13b Gasket\" (part number PRINV13B-GSK, quantity 1, cost $12.00) with no vendor chosen, in Auth To Order."
   ],
@@ -1297,7 +1297,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Order parts lets a user receive a work-order line without PO edit rights",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View', but not 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', but not 'Vendor and order management → Create & Edit'.",
    "Have a work order created for this test for the customer \"PR-INV-14 Customer\", with the vendor part \"PR-INV-14 Radiator\" (part number PRINV14-RAD, vendor \"PR-INV-14 Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
@@ -1497,7 +1497,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Ordering a part on an unapproved line is refused as before",
   "preconditions": [
-   "Sign in as the user \"PR-INV-15 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as the user \"PR-INV-15 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-15 Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
@@ -2094,7 +2094,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "An invoiced work order's part quantity still cannot be changed",
   "preconditions": [
-   "Sign in as the user \"PR-INV-21 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as the user \"PR-INV-21 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-21 Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
@@ -3540,7 +3540,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Receive Later is offered to a user with the Receive later right",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Have a work order created for this test for the customer \"PR-INV-40 Customer\", with the vendor part \"PR-INV-40 Pump\" (part number PRINV40-PMP, vendor \"PR-INV-40 Vendor\", quantity 1) ordered on its PO and not received."
   ],
@@ -3583,7 +3583,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Receive Later is not offered without the Receive later right",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View', but not 'Work orders → Receive later'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', but not 'Work orders → Receive later'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Have a work order created for this test for the customer \"PR-INV-40b Customer\", with the vendor part \"PR-INV-40b Pump\" (part number PRINV40B-PMP, vendor \"PR-INV-40b Vendor\", quantity 1) ordered on its PO and not received."
   ],
@@ -3672,7 +3672,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "With Require Receiving on an unreceived part blocks completion",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View', but not 'Work orders → Receive later'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', but not 'Work orders → Receive later'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Have a work order created for this test for the customer \"PR-INV-41 Customer\", with one approved line, its work done, holding the vendor part \"PR-INV-41 Pump\" (part number PRINV41-PMP, vendor \"PR-INV-41 Vendor\", quantity 1) ordered on its PO and not received."
   ],
@@ -3723,7 +3723,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Receive Later lets the work order complete with the receipt still due",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Have a work order created for this test for the customer \"PR-INV-41b Customer\", with one approved line, its work done, holding the vendor part \"PR-INV-41b Pump\" (part number PRINV41B-PMP, vendor \"PR-INV-41b Vendor\", quantity 1) ordered on its PO and not received."
   ],
@@ -3802,7 +3802,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "With Require Receiving off completion works as before",
   "preconditions": [
-   "Sign in as the user \"PR-INV-41c Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as the user \"PR-INV-41c Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-41c Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
@@ -3914,13 +3914,14 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A completed part sale can be invoiced while a receipt is outstanding",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing and payments → Create & Edit' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'Vendor and order management → View' and 'See Financial Data'.",
    "Have a part sale created for this test for the customer \"PR-INV-42 Customer\", with the vendor part \"PR-INV-42 Mirror\" (part number PRINV42-MIR, vendor \"PR-INV-42 Vendor\", quantity 1, sell price $55.00) ordered on its PO and not received, and the part sale marked Complete."
   ],
   "steps": [
    "Open the part sale.",
    "Click the \"Finance\" tab.",
-   "Click \"Create Invoice\"."
+   "Click \"Create invoice\".",
+   "Click the \"Parts\" tab."
   ],
   "expected": [
    {
@@ -3932,13 +3933,18 @@
    {
     "step": 2,
     "results": [
-     "The Finance tab opens and \"Create Invoice\" can be clicked."
+     "The Finance tab opens and \"Create invoice\" can be clicked."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The customer invoice is created.",
+     "The customer invoice is created."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
      "\"PR-INV-42 Mirror\" still shows \"Receive\": its vendor receipt is still outstanding."
     ]
    }
@@ -4887,7 +4893,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Waiting On Parts keeps its name and shows N Parts Waiting or a dash",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Have three work orders created for this test for the customer \"PR-INV-54 Customer\": \"PR-INV-54 Two Parts\" with two vendor parts ordered and not received; \"PR-INV-54 One Part\" with one vendor part ordered and not received; \"PR-INV-54 No PO\" with no PO.",
    "Use the work orders' names in their description so the search finds them."
   ],
@@ -4986,7 +4992,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Waiting On Parts column defaults stay as before in both views",
   "preconditions": [
-   "Sign in as the user \"PR-INV-54c Tester\" whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'. This user has never changed the column settings of the Work Orders list or Tech View.",
+   "Sign in as the user \"PR-INV-54c Tester\" whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'. This user has never changed the column settings of the Work Orders list or Tech View.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-54c Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
    "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result."
@@ -5044,7 +5050,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "The phone's Work Orders list has no Waiting On Parts column",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Use a phone.",
    "Have a work order created for this test for the customer \"PR-INV-54d Customer\", with one vendor part ordered and not received."
   ],
@@ -5818,7 +5824,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A part number is read-only once any of the line is received",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a work order created for this test for the customer \"PR-INV-65 Customer\", not invoiced, with the vendor part \"PR-INV-65 Hose\" (part number PRINV65-HOS, vendor \"PR-INV-65 Vendor\", quantity 3) ordered on its PO with 1 of the 3 received."
   ],
   "steps": [
@@ -5874,7 +5880,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A filled part number is read-only once the work order is invoiced",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a work order created for this test for the customer \"PR-INV-65b Customer\", completed and invoiced, with the vendor part \"PR-INV-65b Hose\" (part number PRINV65B-HOS, vendor \"PR-INV-65b Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
@@ -6020,7 +6026,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "On a closed Internal work order the part number is read-only",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have an Internal work order created for this test, closed, with the vendor part \"PR-INV-66b Seal\" (part number PRINV66B-SL, vendor \"PR-INV-66b Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
@@ -6069,7 +6075,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A work-order vendor part's description stays editable after receipt",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a work order created for this test for the customer \"PR-INV-66c Customer\", not invoiced, with the vendor part \"PR-INV-66c Hose\" (part number PRINV66C-HOS, vendor \"PR-INV-66c Vendor\", quantity 2) ordered on its PO with 1 of the 2 received."
   ],
   "steps": [
@@ -6166,7 +6172,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A vendor part's description is read-only once the work order is invoiced",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a work order created for this test for the customer \"PR-INV-66e Customer\", completed and invoiced, with the vendor part \"PR-INV-66e Hose\" (part number PRINV66E-HOS, vendor \"PR-INV-66e Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
@@ -6402,7 +6408,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A PO with two vendors is one row with first vendor and +1",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a work order created for this test for the customer \"PR-INV-69 Customer\", whose PO holds two ordered parts: \"PR-INV-69 Filter\" from \"PR-INV-69 Napa\" (ordered first) and \"PR-INV-69 Belt\" from \"PR-INV-69 Dayco\"."
   ],
   "steps": [
@@ -8376,7 +8382,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Deleting a work order whose received parts were returned removes its PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and the right to delete work orders.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → Delete' and 'See Financial Data'.",
    "Have a work order created for this test for the customer \"PR-INV-18 Customer\", not invoiced, with the vendor part \"PR-INV-18 Pump\" (part number PRINV18-PMP, vendor \"PR-INV-18 Vendor\", quantity 1) received as vendor invoice PR-INV-18-1 and then fully returned to the vendor."
   ],
   "steps": [
@@ -8438,7 +8444,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Order parts right alone shows Receive on the Purchase Orders list",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View', but not 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', but not 'Vendor and order management → Create & Edit'.",
    "Have a work order created for this test for the customer \"PR-INV-73 Customer\", with the vendor part \"PR-INV-73 Pump\" (part number PRINV73-PMP, vendor \"PR-INV-73 Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
@@ -8488,7 +8494,7 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A work-order PO received short asks nothing and stays Partial Delivery",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a work order created for this test for the customer \"PR-INV-91 Customer\", with the vendor part \"PR-INV-91 Hose\" (part number PRINV91-HOS, vendor \"PR-INV-91 Vendor\", quantity 3) ordered on its PO and not received."
   ],
   "steps": [
@@ -8688,7 +8694,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "The message when a waiting part blocks completion reads as before",
   "preconditions": [
-   "Sign in as the user \"PR-INV-93 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View', but not 'Work orders → Receive later'.",
+   "Sign in as the user \"PR-INV-93 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', but not 'Work orders → Receive later'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-93 Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",

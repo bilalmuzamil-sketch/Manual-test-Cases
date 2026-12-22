@@ -1468,7 +1468,7 @@
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Reopening a closed Internal work order unlocks the part number",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Work orders → Delete' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
@@ -1478,7 +1478,9 @@
   "steps": [
    "Open the work order.",
    "Click the \"Finance\" tab.",
-   "Reopen the work order from the Finance tab.",
+   "Click the ⋮ menu button on the Finance tab.",
+   "Click \"Reopen Work Order\".",
+   "Click \"Reopen Work Order\" in the dialog.",
    "Go to \"Tasks\".",
    "Click the \"Receive\" tab.",
    "Expand the work order's group.",
@@ -1496,47 +1498,60 @@
    {
     "step": 2,
     "results": [
-     "The Finance tab shows the closed work order with a way to reopen it."
+     "The Finance tab opens on the closed work order and shows a ⋮ menu button."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The work order is open again."
+     "A menu opens with \"Reopen Work Order\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Tasks opens."
+     "A dialog asks to reopen the work order and has a \"Reopen Work Order\" button."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The work order's group is listed."
+     "The dialog closes.",
+     "The work order is open again: it no longer shows as closed."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The row shows \"PR-S14-18-OLD\"."
+     "Tasks opens."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The part number text is selected for typing (no tooltip)."
+     "The work order's group is listed."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The field shows \"PR-S14-18-NEW\"."
+     "The row shows \"PR-S14-18-OLD\"."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The part number text is selected for typing (no tooltip)."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The field shows \"PR-S14-18-NEW\"."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "The row shows \"PR-S14-18-NEW\"."
     ]
@@ -6121,28 +6136,28 @@
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Freight on an inventory receipt does not show on Part History",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View', 'View History Logs' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Have a vendor created for this test, \"PR-S15-26 Vendor\".",
    "Have an inventory part created for this test, \"PR-S15-26-A\", description \"PR-S15-26 Air Filter\", quantity on hand 0.",
    "Have an inventory PO created for this test for \"PR-S15-26 Vendor\" with one line \"PR-S15-26-A\", quantity 2, cost $10.00, ordered on PO detail, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Open the Purchase Orders list (Parts → Purchase Orders).",
    "Click \"Receive\" on the PO's row.",
    "Type \"PR-S15-26-INV\" in \"Vendor Invoice #\".",
    "Click \"+ Add Freight\".",
    "Type 10.00 as the freight amount.",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" → \"Inventory\".",
+   "Click \"Inventory\" in the Parts left navigation.",
    "Search \"PR-S15-26-A\".",
-   "Click the clock icon \"Part History\" on the row."
+   "On the \"PR-S15-26-A\" row, click the \"Part History\" clock icon."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The PO is listed."
+     "The Purchase Orders list opens and lists the PO for \"PR-S15-26 Vendor\"."
     ]
    },
    {
@@ -6154,7 +6169,7 @@
    {
     "step": 3,
     "results": [
-     "The number shows."
+     "\"Vendor Invoice #\" reads \"PR-S15-26-INV\"."
     ]
    },
    {
@@ -6190,7 +6205,7 @@
    {
     "step": 9,
     "results": [
-     "Part History lists the receipt of 2.",
+     "Part History opens for \"PR-S15-26-A\" and lists the receipt of 2.",
      "No freight entry and no $10.00 freight amount is listed."
     ]
    }

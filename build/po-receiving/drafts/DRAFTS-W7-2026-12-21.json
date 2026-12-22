@@ -451,7 +451,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Order parts user cancels the unreceived rest of a work-order part",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View' and does not have 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-9 Vendor\".",
    "Have a work order for customer \"PR-S16-9 Customer\" with an approved line holding 3 of the part \"PR-S16-9 Radiator\" from \"PR-S16-9 Vendor\", placed on its PO, with 1 received and 2 still to receive."
@@ -462,7 +462,8 @@
    "Choose \"Cancel\" under \"2 remaining\" on the \"PR-S16-9 Radiator\" row.",
    "Choose \"Keep on Order\".",
    "Choose \"Cancel\" under \"2 remaining\" again.",
-   "Choose \"Cancel\" in the confirmation."
+   "Choose \"Cancel\" in the confirmation.",
+   "Open the work order for \"PR-S16-9 Customer\"."
   ],
   "expected": [
    {
@@ -498,8 +499,13 @@
    {
     "step": 6,
     "results": [
-     "The \"PR-S16-9 Radiator\" row leaves the Receive tab.",
-     "On the work order the part shows the status \"Received and Cancelled\"."
+     "The \"PR-S16-9 Radiator\" row leaves the Receive tab."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The part \"PR-S16-9 Radiator\" shows the status \"Received and Cancelled\"."
     ]
    }
   ],
@@ -523,7 +529,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "No Cancel on an inventory line the user cannot receive",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View' and does not have 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-10 Vendor\".",
    "Have a placed inventory PO for \"PR-S16-10 Vendor\" with 4 of the part \"PR-S16-10 Oil Filter\" at $9.00 each, 1 received and 3 still to receive."
@@ -576,7 +582,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Order parts user receives the radiator but sees inventory filters read-only",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View' and does not have 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-11 Vendor\".",
    "Have a work order for customer \"PR-S16-11 Customer\" with an approved line holding 1 \"PR-S16-11 Radiator\" from \"PR-S16-11 Vendor\" at $250.00, placed on its PO, nothing received.",
@@ -680,7 +686,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Part sales user receives a part-sale line but not an inventory line",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Vendor and order management → View' and does not have 'Vendor and order management → Create & Edit' or 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit' or 'Work orders → Order parts'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-12 Vendor\".",
    "Have an authorized part sale for customer \"PR-S16-12 Customer\" with 1 \"PR-S16-12 Battery\" from \"PR-S16-12 Vendor\" at $140.00, placed on its PO, nothing received.",
@@ -784,7 +790,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Quick Receive is disabled without Vendor and order management Create & Edit",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View' and does not have 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
    "Work at any location."
   ],
   "steps": [
@@ -825,7 +831,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Order parts user orders a work-order part and undoes the placement",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders 'Require Ordering Parts' is on.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-14 Vendor\".",
@@ -911,7 +917,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Without Order parts a work-order part cannot be ordered on Tasks",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit' and does not have 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Work orders → View', and does not have 'Work orders → Order parts'.",
    "Make sure Settings → Work Orders 'Require Ordering Parts' is on.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-15 Vendor\".",
@@ -919,7 +925,8 @@
   ],
   "steps": [
    "Open Tasks under Supply Chain.",
-   "Open the \"Auth To Order\" tab."
+   "Open the \"Auth To Order\" tab.",
+   "Open the work order for \"PR-S16-15 Customer\"."
   ],
   "expected": [
    {
@@ -932,8 +939,13 @@
     "step": 2,
     "results": [
      "The \"PR-S16-15 Alternator\" row shows on the tab.",
-     "Its \"Order\" button cannot be used: it is either not shown or shown greyed out and does nothing when clicked.",
-     "The work order \"PR-S16-15 Customer\" still shows the part as not ordered."
+     "Its \"Order\" button cannot be used: it is either not shown or shown greyed out and does nothing when clicked."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S16-15 Alternator\" still shows \"Auth To Order\", not \"Awaiting\"."
     ]
    }
   ],
@@ -1423,7 +1435,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Tasks shows only parts of the location the user works at",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', with access to the location below only.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data', with access to the location below only.",
    "Work at a location the user can access, called here the user’s location.",
    "Have a vendor created for this test, \"PR-S16-26 Vendor\".",
    "Have a work order at the user’s location with 1 \"PR-S16-26 Exhaust Pipe\" from \"PR-S16-26 Vendor\" placed on its PO, nothing received.",
@@ -1515,7 +1527,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Receiver without catalog edit finds a part by its confirmed alternate number",
   "preconditions": [
-   "Sign in as a user whose role has 'Part Library and Inventory → View', 'Work orders → Order parts' and 'Vendor and order management → View' and does not have 'Part Library and Inventory → Create & Edit'.",
+   "Sign in as a user whose role has 'Part Library and Inventory → View', 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Part Library and Inventory → Create & Edit'.",
    "Work at the location where the records below were created.",
    "Have a Part Library part \"PR-S16-28 Air Filter\" whose confirmed alternate part number \"PRS1628ALT\" was linked by an admin with \"Save Link\"."
   ],
@@ -1931,7 +1943,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "No Receive Later without the Receive later permission",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View' and does not have 'Work orders → Receive later'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Work orders → Receive later'.",
    "Make sure Settings → Work Orders 'Require Receiving Parts Before Completion' is on.",
    "Work at the location where the records below were created.",
    "Have a work order for customer \"PR-S16-35 Customer\" with an approved line holding 1 \"PR-S16-35 Fan Belt\" from vendor \"PR-S16-35 Vendor\", placed on its PO, nothing received."
@@ -1965,7 +1977,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Receive Later is not offered on Tasks without the Receive later permission",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View' and does not have 'Work orders → Receive later'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Work orders → Receive later'.",
    "Work at the location where the records below were created.",
    "Have a work order for customer \"PR-S16-36 Customer\" with 1 \"PR-S16-36 Fan Belt\" placed on its PO, nothing received."
   ],
@@ -1999,7 +2011,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Receiving through Order parts gives no Create Return on a vendor invoice",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View' and does not have 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
    "Work at the location where the records below were created.",
    "Have a vendor invoice \"PR-S16-37-INV\" for vendor \"PR-S16-37 Vendor\" holding 1 received \"PR-S16-37 Radiator\" for a work order."
   ],

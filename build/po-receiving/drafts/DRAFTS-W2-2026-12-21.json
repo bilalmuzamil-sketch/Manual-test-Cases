@@ -97,6 +97,7 @@
    "Click \"New PO\".",
    "In the first part line, type \"PR-S3-2 Hose\" in the part number box.",
    "Type 2 in \"Quantity\".",
+   "Click \"Add\".",
    "Click \"Save & Close\" without choosing a vendor.",
    "Click \"Cancel\".",
    "Choose \"PR-S3-2 Vendor\" in the Vendor box.",
@@ -131,35 +132,41 @@
    {
     "step": 5,
     "results": [
+     "The \"PR-S3-2 Hose\" line, quantity 2, moves into the parts table below the line fields."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
      "A confirmation opens over the \"New Purchase Order\" window with the title \"Save now and add the details later?\"",
      "Its text reads \"PO [a PO number] is saved as a Draft. It shows in Drafts on Tasks until it has a vendor, parts and a destination for each part.\" (write down the PO number it shows)",
      "It has two buttons: \"Cancel\" and \"Save as Draft\""
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The confirmation closes and the \"New Purchase Order\" window is still open",
-     "The part line still shows \"PR-S3-2 Hose\" with Quantity 2",
+     "The parts table still shows \"PR-S3-2 Hose\" with Quantity 2",
      "The Vendor box is still empty",
      "No \"Saved PO\" message has shown"
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The Vendor box shows \"PR-S3-2 Vendor\""
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "No confirmation opens this time",
      "The message \"Saved PO [number] as ordered with PR-S3-2 Vendor.\" shows"
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "Exactly one PO for \"PR-S3-2 Vendor\" is listed",
      "Its Order Status reads \"Ordered\""
@@ -196,6 +203,7 @@
    "In the first part line, type \"PR-S3-3 Filter\" in the part number box.",
    "Type 3 in \"Quantity\".",
    "Type 40.00 in the cost box of the line.",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "Search the Purchase Orders list for \"PR-S3-3 Vendor\"."
   ],
@@ -240,13 +248,19 @@
    {
     "step": 7,
     "results": [
+     "The \"PR-S3-3 Filter\" line, quantity 3, cost $40.00, Destination \"Inventory\", moves into the parts table below the line fields."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "The window closes without any confirmation",
      "The message \"Saved PO [number] as ordered with PR-S3-3 Vendor.\" shows",
      "The PO number starts with the letter \"I\", then the location's number, a dash and a sequence number"
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "One PO for \"PR-S3-3 Vendor\" is listed with Order Status \"Ordered\"",
      "Its Total cost reads $120.00 (3 × $40.00)"
@@ -286,6 +300,7 @@
    "In the first part line, type \"PR-S3-4 Belt\" in the part number box.",
    "Type 1 in \"Quantity\".",
    "Clear the line's Destination box so it is empty.",
+   "Click \"Add\".",
    "Click \"Save & Close\"."
   ],
   "expected": [
@@ -310,7 +325,7 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-4 Belt\""
+     "The part line shows \"PR-S3-4 Belt\""
     ]
    },
    {
@@ -328,6 +343,12 @@
    },
    {
     "step": 7,
+    "results": [
+     "The \"PR-S3-4 Belt\" line, quantity 1, moves into the parts table with its Destination empty."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "A confirmation opens over the \"New Purchase Order\" window with the title \"Save now and add the details later?\"",
      "Its text reads \"PO [a PO number] is saved as a Draft. It shows in Drafts on Tasks until it has a vendor, parts and a destination for each part.\" (write down the PO number it shows)",
@@ -429,7 +450,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "Choosing a Destination twice keeps only the last choice",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S3-6 Vendor\".",
@@ -443,9 +464,12 @@
    "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order for \"PR-S3-6 Customer A\".",
    "In the Destination box, choose the work order for \"PR-S3-6 Customer B\".",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "Open the work order for \"PR-S3-6 Customer B\".",
-   "Open the work order for \"PR-S3-6 Customer A\"."
+   "Click the \"Parts\" tab.",
+   "Open the work order for \"PR-S3-6 Customer A\".",
+   "Click the \"Parts\" tab."
   ],
   "expected": [
    {
@@ -469,7 +493,7 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-6 Clamp\""
+     "The part line shows \"PR-S3-6 Clamp\""
     ]
    },
    {
@@ -493,19 +517,37 @@
    {
     "step": 8,
     "results": [
-     "The message \"Saved PO [number] as ordered with PR-S3-6 Vendor.\" shows"
+     "The \"PR-S3-6 Clamp\" line, quantity 1, moves into the parts table with the work order for \"PR-S3-6 Customer B\" as its Destination."
     ]
    },
    {
     "step": 9,
     "results": [
-     "Its Parts tab lists \"PR-S3-6 Clamp\" on its line"
+     "The message \"Saved PO [number] as ordered with PR-S3-6 Vendor.\" shows"
     ]
    },
    {
     "step": 10,
     "results": [
-     "Its Parts tab does not list \"PR-S3-6 Clamp\"; the line created for this test is still shown"
+     "The work order for \"PR-S3-6 Customer B\" opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Parts tab lists \"PR-S3-6 Clamp\" on its line"
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The work order for \"PR-S3-6 Customer A\" opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Parts tab does not list \"PR-S3-6 Clamp\"; the line created for this test is still shown"
     ]
    }
   ],
@@ -529,7 +571,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A work order with two lines asks which line the part is for",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S3-7 Vendor\".",
@@ -542,10 +584,12 @@
    "In the first part line, type \"PR-S3-7 Hose\" in the part number box.",
    "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order created for this test.",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "Click \"PR-S3-7 Line B\" in the list.",
    "Click \"Add Part\".",
-   "Open the work order and its Parts tab.",
+   "Open the work order.",
+   "Click the \"Parts\" tab.",
    "Open \"Tasks\" and the \"Receive\" tab."
   ],
   "expected": [
@@ -570,7 +614,7 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-7 Hose\""
+     "The part line shows \"PR-S3-7 Hose\""
     ]
    },
    {
@@ -588,6 +632,12 @@
    {
     "step": 7,
     "results": [
+     "The \"PR-S3-7 Hose\" line, quantity 1, moves into the parts table with the work order as its Destination."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "A dialog titled \"Which line is this part for?\" opens",
      "Its text reads \"[work order number] has 2 lines. Choose the line this part goes on.\"",
      "It lists \"PR-S3-7 Line A\" and \"PR-S3-7 Line B\" with their descriptions",
@@ -595,28 +645,34 @@
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "\"PR-S3-7 Line B\" is selected",
      "\"Add Part\" can now be clicked"
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The dialog closes",
      "The message \"Saved PO [number] as ordered with PR-S3-7 Vendor.\" shows"
     ]
    },
    {
-    "step": 10,
+    "step": 11,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "\"PR-S3-7 Hose\" is listed under \"PR-S3-7 Line B\" with the status \"Awaiting\"",
      "\"PR-S3-7 Line A\" does not list \"PR-S3-7 Hose\"; its line row is still shown"
     ]
    },
    {
-    "step": 11,
+    "step": 13,
     "results": [
      "\"PR-S3-7 Hose\" is listed in the work order's group on the Receive tab"
     ]
@@ -643,7 +699,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "Cancel in the which-line dialog adds nothing",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S3-8 Vendor\".",
@@ -656,6 +712,7 @@
    "In the first part line, type \"PR-S3-8 Gasket\" in the part number box.",
    "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order created for this test.",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "Click \"Cancel\" in the dialog."
   ],
@@ -681,7 +738,7 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-8 Gasket\""
+     "The part line shows \"PR-S3-8 Gasket\""
     ]
    },
    {
@@ -699,15 +756,21 @@
    {
     "step": 7,
     "results": [
-     "The dialog \"Which line is this part for?\" opens"
+     "The \"PR-S3-8 Gasket\" line, quantity 1, moves into the parts table with the work order as its Destination."
     ]
    },
    {
     "step": 8,
     "results": [
+     "The dialog \"Which line is this part for?\" opens"
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
      "The dialog closes",
      "No \"Saved PO\" message shows",
-     "The \"New Purchase Order\" window still shows \"PR-S3-8 Gasket\" with the work order as its Destination"
+     "The \"New Purchase Order\" window is still open and its parts table still shows \"PR-S3-8 Gasket\" with the work order as its Destination"
     ]
    }
   ],
@@ -730,7 +793,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A work order with one line takes the part without asking",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S3-9 Vendor\".",
@@ -743,8 +806,10 @@
    "In the first part line, type \"PR-S3-9 Hose\" in the part number box.",
    "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order created for this test.",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
-   "Open the work order and its Parts tab."
+   "Open the work order.",
+   "Click the \"Parts\" tab."
   ],
   "expected": [
    {
@@ -768,7 +833,7 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-9 Hose\""
+     "The part line shows \"PR-S3-9 Hose\""
     ]
    },
    {
@@ -786,12 +851,24 @@
    {
     "step": 7,
     "results": [
+     "The \"PR-S3-9 Hose\" line, quantity 1, moves into the parts table with the work order as its Destination."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "No \"Which line is this part for?\" dialog opens",
      "The message \"Saved PO [number] as ordered with PR-S3-9 Vendor.\" shows straight away"
     ]
    },
    {
-    "step": 8,
+    "step": 9,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "\"PR-S3-9 Hose\" is listed under \"PR-S3-9 Line A\" with the status \"Awaiting\""
     ]
@@ -817,7 +894,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A New PO line for a part sale shows on the part sale and on Tasks",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Part sales → Create & Edit' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S3-10 Vendor\".",
    "Have an open part sale created for this test for customer \"PR-S3-10 Buyer\" (not invoiced), with no PO yet."
@@ -829,6 +906,7 @@
    "In the first part line, type \"PR-S3-10 Wiper\" in the part number box.",
    "Type 2 in \"Quantity\".",
    "In the Destination box, choose the part sale created for this test.",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "Open the part sale.",
    "Open \"Tasks\" and the \"Receive\" tab."
@@ -855,7 +933,7 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-10 Wiper\""
+     "The part line shows \"PR-S3-10 Wiper\""
     ]
    },
    {
@@ -873,17 +951,23 @@
    {
     "step": 7,
     "results": [
-     "The message \"Saved PO [number] as ordered with PR-S3-10 Vendor.\" shows"
+     "The \"PR-S3-10 Wiper\" line, quantity 2, moves into the parts table with the part sale as its Destination."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"PR-S3-10 Wiper\" is listed on the part sale with quantity 2"
+     "The message \"Saved PO [number] as ordered with PR-S3-10 Vendor.\" shows"
     ]
    },
    {
     "step": 9,
+    "results": [
+     "\"PR-S3-10 Wiper\" is listed on the part sale with quantity 2"
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "\"PR-S3-10 Wiper\" is listed in the part sale's group on the Receive tab"
     ]
@@ -909,7 +993,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "New PO saved with a work-order line takes the work order's PO number",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -923,6 +1007,7 @@
    "In the first part line, type \"PR-S3-11 Hose\" in the part number box.",
    "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order created for this test.",
+   "Click \"Add\".",
    "Click \"Save & Close\"."
   ],
   "expected": [
@@ -947,7 +1032,7 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-11 Hose\""
+     "The part line shows \"PR-S3-11 Hose\""
     ]
    },
    {
@@ -964,6 +1049,12 @@
    },
    {
     "step": 7,
+    "results": [
+     "The \"PR-S3-11 Hose\" line, quantity 1, moves into the parts table with the work order as its Destination."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The message \"Saved PO [number] as ordered with PR-S3-11 Vendor.\" shows",
      "The PO number in the message is the work order's own number"
@@ -990,7 +1081,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A work order's PO number is the work order's number",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -998,7 +1089,8 @@
    "Have a work order created for this test for customer \"PR-S3-12 Customer\", with one approved line holding part \"PR-S3-12 Radiator\" (quantity 1, vendor \"PR-S3-12 Vendor\") on Auth To Order, and no PO yet."
   ],
   "steps": [
-   "Open the work order and its Parts tab.",
+   "Open the work order.",
+   "Click the \"Parts\" tab.",
    "Click \"Order\" in the \"PR-S3-12 Radiator\" row.",
    "Open \"Purchase Orders\".",
    "Search for the work order's number."
@@ -1007,23 +1099,29 @@
    {
     "step": 1,
     "results": [
-     "\"PR-S3-12 Radiator\" shows a blue \"Order\" button in its row"
+     "The work order opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "\"PR-S3-12 Radiator\" shows the status \"Awaiting\""
+     "\"PR-S3-12 Radiator\" shows a blue \"Order\" button in its row"
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Purchase Orders list opens"
+     "\"PR-S3-12 Radiator\" shows the status \"Awaiting\""
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "One PO is listed for the work order",
      "Its PO number is exactly the work order's number (same type letter, shop number, dash and sequence)"
@@ -1115,7 +1213,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "Two vendors on one work order share one PO number",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -1123,7 +1221,8 @@
    "Have a work order created for this test for customer \"PR-S3-14 Customer\", with one approved line holding part \"PR-S3-14 Radiator\" (quantity 1, vendor \"PR-S3-14 Vendor A\") and part \"PR-S3-14 Brake Pad\" (quantity 2, vendor \"PR-S3-14 Vendor B\"), both on Auth To Order, and no PO yet."
   ],
   "steps": [
-   "Open the work order and its Parts tab.",
+   "Open the work order.",
+   "Click the \"Parts\" tab.",
    "Click \"Order\" in the \"PR-S3-14 Radiator\" row.",
    "Click \"Order\" in the \"PR-S3-14 Brake Pad\" row.",
    "Open \"Purchase Orders\".",
@@ -1134,36 +1233,42 @@
    {
     "step": 1,
     "results": [
-     "Both parts show a blue \"Order\" button"
+     "The work order opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "\"PR-S3-14 Radiator\" shows \"Awaiting\"; \"PR-S3-14 Brake Pad\" still shows \"Order\""
+     "Both parts show a blue \"Order\" button"
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S3-14 Brake Pad\" shows \"Awaiting\""
+     "\"PR-S3-14 Radiator\" shows \"Awaiting\"; \"PR-S3-14 Brake Pad\" still shows \"Order\""
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens"
+     "\"PR-S3-14 Brake Pad\" shows \"Awaiting\""
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "Only one PO is listed for the work order",
      "Its PO number is the work order's number"
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The PO shows two vendor orders, one for \"PR-S3-14 Vendor A\" and one for \"PR-S3-14 Vendor B\"",
      "\"PR-S3-14 Vendor A\"'s order holds only \"PR-S3-14 Radiator\"",
@@ -1922,7 +2027,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "After a work order's PO is deleted, its next PO has the same number",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'Vendor and order management → Delete'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -1934,7 +2039,8 @@
    "Open the PO's ⋮ menu.",
    "Click \"Delete PO\".",
    "Click \"Delete PO\" in the confirmation.",
-   "Open the work order and its Parts tab.",
+   "Open the work order.",
+   "Click the \"Parts\" tab.",
    "Click \"Order\" in the \"PR-S3-24 Hose\" row.",
    "Open \"Purchase Orders\".",
    "Search for the work order's number."
@@ -1967,23 +2073,29 @@
    {
     "step": 5,
     "results": [
-     "\"PR-S3-24 Hose\" shows a blue \"Order\" button again"
+     "The work order opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S3-24 Hose\" shows \"Awaiting\""
+     "\"PR-S3-24 Hose\" shows a blue \"Order\" button again"
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Purchase Orders list opens"
+     "\"PR-S3-24 Hose\" shows \"Awaiting\""
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "One PO is listed and its number is again the work order's number"
     ]
@@ -2058,7 +2170,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "With alternate numbering on, a work order's PO gets an A number",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is on.",
@@ -2157,7 +2269,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "Alternate numbers count up within the location",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is on.",
@@ -2231,7 +2343,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "Turning alternate numbering on never renumbers an existing PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Settings → App Settings', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Settings → App Settings', 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -2328,7 +2440,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "Turning alternate numbering off keeps A numbers and the work order's PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Settings → App Settings', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Settings → App Settings', 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is on.",
@@ -3044,7 +3156,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A line's destination can be changed on a Draft PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a work order created for this test for customer \"PR-S3-39 Customer\", with one approved line \"PR-S3-39 Line A\" and no PO yet.",
@@ -3055,7 +3167,8 @@
    "Click the Destination box of the \"PR-S3-39 Hose\" line.",
    "Type the work order's number.",
    "Choose the work order in the list.",
-   "Open the work order and its Parts tab."
+   "Open the work order.",
+   "Click the \"Parts\" tab."
   ],
   "expected": [
    {
@@ -3084,6 +3197,12 @@
    },
    {
     "step": 5,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"PR-S3-39 Hose\" is listed on \"PR-S3-39 Line A\""
     ]
@@ -3225,7 +3344,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "Add Part on PO detail for a two-line work order asks which line",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S3-42 Vendor\".",
@@ -3241,7 +3360,8 @@
    "Save the new part.",
    "Choose \"PR-S3-42 Line A\".",
    "Click \"Add Part\".",
-   "Open the work order and its Parts tab."
+   "Open the work order.",
+   "Click the \"Parts\" tab."
   ],
   "expected": [
    {
@@ -3296,6 +3416,12 @@
    {
     "step": 9,
     "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
      "\"PR-S3-42 Hose\" is listed under \"PR-S3-42 Line A\" and not under \"PR-S3-42 Line B\""
     ]
    }
@@ -3321,7 +3447,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A reserved Draft becomes the work order's PO when the job has none",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -3410,7 +3536,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A part put on a reserved Draft goes to the job's existing PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -3490,7 +3616,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "What happens to a reserved Draft whose part went to the job's PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -3585,7 +3711,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "With alternate numbering, a reserved Draft that becomes a job's PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is on.",
@@ -3666,7 +3792,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A reserved PO marked ordered by phone keeps its number for a job part",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S3-47 Vendor\".",
@@ -3684,7 +3810,8 @@
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
    "Search for the number you wrote down.",
-   "Open the work order and its Parts tab."
+   "Open the work order.",
+   "Click the \"Parts\" tab."
   ],
   "expected": [
    {
@@ -3750,6 +3877,12 @@
    },
    {
     "step": 11,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "\"PR-S3-47 Radiator\" is listed on \"PR-S3-47 Line A\" and shows the PO number written down"
     ]
@@ -3847,7 +3980,7 @@
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A purchase after everything was received goes on the same PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -4068,8 +4201,9 @@
    "Open \"Purchase Orders\".",
    "Click \"New PO\".",
    "Choose \"PR-S3-52 Vendor\" in the Vendor box.",
-   "Type \"PR-S3-52 Hose\" in the part number box.",
+   "In the first part line, type \"PR-S3-52 Hose\" in the part number box.",
    "Type 1 in \"Quantity\".",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "At once, close the window.",
    "Search the Purchase Orders list for \"PR-S3-52 Vendor\"."
@@ -4102,23 +4236,29 @@
    {
     "step": 5,
     "results": [
-     "The line shows \"PR-S3-52 Hose\""
+     "Quantity reads 1"
     ]
    },
    {
     "step": 6,
     "results": [
-     "The save starts"
+     "The \"PR-S3-52 Hose\" line, quantity 1, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The window closes"
+     "The save starts"
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The window closes"
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The list shows the result the PO gives for this timing"
     ]
@@ -4143,7 +4283,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "With ordering required, approving a line puts its part on Auth To Order",
   "preconditions": [
-   "Sign in as a user whose role has 'Work order lines → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-1 Vendor\".",
@@ -4207,7 +4347,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "With ordering off, approving a part with no vendor sends it to Receive",
   "preconditions": [
-   "Sign in as a user whose role has 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -4329,7 +4469,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Only parts on approved lines have an Order button on the work order",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-4 Vendor\".",
@@ -4376,7 +4516,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Order on the work order orders only that part",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-5 Vendor\".",
@@ -4437,7 +4577,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "A part with no vendor can be ordered and gets its vendor in Receive",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-6 Vendor\".",
@@ -4510,7 +4650,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Completing a line keeps its parts' Order button",
   "preconditions": [
-   "Sign in as a user whose role has 'Work order lines → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-7 Vendor\".",
@@ -4576,7 +4716,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "A part approved later can be ordered and earlier history stays",
   "preconditions": [
-   "Sign in as a user whose role has 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-8 Vendor\".",
@@ -4638,7 +4778,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Order on Tasks orders only the ticked part and sends it to Receive",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-9 Vendor\".",
@@ -4699,7 +4839,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Receiving a Draft work-order line confirms the order and receives it",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-10 Vendor\".",
@@ -5499,7 +5639,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Ordering one vendor order leaves the other Draft",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Have two vendors created for this test, \"PR-S4-21 Vendor A\" and \"PR-S4-21 Vendor B\".",
    "Have a work order created for this test for customer \"PR-S4-21 Customer\" whose PO has two vendor orders with Draft lines only: \"PR-S4-21 Vendor A\" with \"PR-S4-21 Radiator\" and \"PR-S4-21 Vendor B\" with \"PR-S4-21 Brake Pad\".",
@@ -5605,7 +5745,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Double-clicking Order on the work order orders the part once",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-23 Vendor\".",
@@ -5765,7 +5905,7 @@
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "A backorder stays on the original order after a later purchase",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-26 Vendor\".",
@@ -5877,8 +6017,9 @@
    "Open \"Purchase Orders\".",
    "Click \"New PO\".",
    "Choose \"PR-S4-28 Vendor\" in the Vendor box.",
-   "Type \"PR-S4-28 Filter\" in the part number box of a new row.",
+   "In the first part line, type \"PR-S4-28 Filter\" in the part number box.",
    "Type 1 in \"Quantity\".",
+   "Click \"Add\".",
    "Turn off the computer's network connection.",
    "Click \"Save & Close\"."
   ],
@@ -5886,7 +6027,7 @@
    {
     "step": 1,
     "results": [
-     "The list opens"
+     "The Purchase Orders list opens"
     ]
    },
    {
@@ -5904,25 +6045,33 @@
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S4-28 Filter\""
+     "The part line shows \"PR-S4-28 Filter\""
     ]
    },
    {
     "step": 5,
     "results": [
-     "The line shows \"PR-S4-28 Filter\""
+     "Quantity reads 1"
     ]
    },
    {
     "step": 6,
     "results": [
-     "The computer shows it is offline"
+     "The \"PR-S4-28 Filter\" line, quantity 1, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 7,
     "results": [
-     "A failure message shows, no \"Saved PO\" message shows and the window keeps the entries"
+     "The computer shows it is offline"
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A failure message shows",
+     "No \"Saved PO\" message shows",
+     "The \"New Purchase Order\" window keeps the vendor and the \"PR-S4-28 Filter\" line"
     ]
    }
   ],
@@ -6137,7 +6286,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Undo Placement goes once a unit on that vendor order is received",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Have two vendors created for this test, \"PR-S5-3 Vendor A\" and \"PR-S5-3 Vendor B\".",
    "Have a work order created for this test for customer \"PR-S5-3 Customer\" whose PO has two ordered vendor orders: \"PR-S5-3 Vendor A\" with \"PR-S5-3 Filter\" (quantity 2, 1 received) and \"PR-S5-3 Vendor B\" with \"PR-S5-3 Hose\" (quantity 1, nothing received)."
@@ -6173,7 +6322,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Parts that reached Receive on approval have no Undo Placement on PO detail",
   "preconditions": [
-   "Sign in as a user whose role has 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S5-4 Vendor\".",
@@ -6211,7 +6360,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Removing an unplaced part from a Draft keeps the job's need",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Make sure the role does not have 'Vendor and order management → Delete'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -6271,7 +6420,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Discard Draft needs the box ticked and the job's needs remain",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -6739,7 +6888,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Cancelling the only unit with the box cleared takes the part off the job",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-13 Vendor\".",
@@ -6825,7 +6974,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "On a paid work order the tick box is locked and Order places the rest",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
@@ -7212,7 +7361,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Remove Item sends a work-order part back to Auth To Order",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-20 Vendor\".",
@@ -7287,7 +7436,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "With ordering off, a removed part goes back to Receive",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S5-21 Vendor\".",
@@ -7346,7 +7495,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Removing a part whose line awaits approval sends it to Requested",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-22 Vendor\".",
@@ -7404,7 +7553,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Removing a Quoted part whose line awaits approval shows one sentence",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-23 Vendor\".",
@@ -7584,7 +7733,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "On a Complete work order a removed part can be ordered again",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
@@ -8169,7 +8318,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Delete PO is recorded in PO history, the list Audit Log and the job",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-37 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-37 Customer\" whose PO has one unreceived line \"PR-S5-37 Hose\" from \"PR-S5-37 Vendor\" (write down the PO number).",
@@ -8551,7 +8700,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Release-day PO: Delete PO removes unreceived lines from every tab",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location on staging.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-42 Vendor\".",
@@ -8619,7 +8768,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Undo Placement on Tasks returns only the ticked part",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-43 Vendor\".",
@@ -8706,7 +8855,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Undoing the last placed line puts the vendor order back to Draft",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-44 Vendor\".",
@@ -8789,7 +8938,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "An undone part on a line awaiting approval with a sell price leaves Tasks",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-45 Vendor\".",
@@ -8869,7 +9018,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "An undone part on a line awaiting approval without a price is Requested",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-46 Vendor\".",
@@ -8941,7 +9090,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "With ordering off, an undone part stays on the Receive tab as Draft",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S5-47 Vendor\".",
@@ -9164,7 +9313,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Undo Placement is disabled when the user cannot undo every ticked part",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure the role does not have 'Part sales → Create & Edit'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-50 Vendor\".",
@@ -9216,7 +9365,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Undo Placement is blocked once the vendor order has received parts",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → Delete'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Delete' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-51 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-51 Customer\" whose vendor order from \"PR-S5-51 Vendor\" holds \"PR-S5-51 Filter\" (1 of 2 received) and \"PR-S5-51 Hose\" (nothing received).",
@@ -9269,7 +9418,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Without Delete permission the blocked tooltip shows its first sentence only",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure the role does not have 'Vendor and order management → Delete'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-52 Vendor\".",
@@ -9314,7 +9463,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Parts sent to Receive on approval show the approval tooltip on Undo",
   "preconditions": [
-   "Sign in as a user whose role has 'Work order lines → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S5-53 Vendor\".",
@@ -9360,7 +9509,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "When several reasons apply, Undo shows only the first tooltip",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → Delete'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Delete' and 'See Financial Data'.",
    "Make sure the role does not have 'Part sales → Create & Edit'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
@@ -9437,7 +9586,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "A failed Undo Placement on Tasks keeps the part placed",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Use a computer where you can turn the network connection off and on (Wi-Fi switch or network cable).",
    "Have a vendor created for this test, \"PR-S5-55 Vendor\".",
@@ -9736,7 +9885,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Double-clicking Cancel in the confirmation cancels once",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-59 Vendor\".",
@@ -9922,7 +10071,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "A part credited to the customer cannot be credited again after reorder",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-62 Vendor\".",
    "Have a paid work order created for this test for customer \"PR-S5-62 Customer\" whose part \"PR-S5-62 Filter\" was credited to the customer and then reordered from \"PR-S5-62 Vendor\"."
@@ -9969,7 +10118,7 @@
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "With ordering off, a removed part back on Receive and its PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S5-63 Vendor\".",

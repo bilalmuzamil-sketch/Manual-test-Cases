@@ -692,7 +692,7 @@
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receipt saved shows no vendor invoice link without vendor invoice access",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'Vendor and order management' rights.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management' rights.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S6-9 Napa\".",
    "Have a work order created for this test with part \"PR-S6-9 Filter\" (quantity 1, cost $10.00, vendor \"PR-S6-9 Napa\"), ordered and not received. Create it with a user who has full rights."
@@ -2690,7 +2690,7 @@
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Without Create & Edit a work order receive cannot set a missing vendor",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S6-33 Napa\".",
    "Have a work order created for this test, by a user with full rights, with part \"PR-S6-33 Hose\" (quantity 1, cost $15.00, no vendor) and part \"PR-S6-33 Belt\" (quantity 1, cost $12.00, vendor \"PR-S6-33 Napa\"), both approved by the customer."
@@ -2767,7 +2767,7 @@
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "From Tasks any receiver can set a missing vendor",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S6-34 Napa\".",
    "Have a work order created for this test, by a user with full rights, with part \"PR-S6-34 Hose\" (quantity 1, cost $15.00, no vendor), approved by the customer."
@@ -2850,7 +2850,7 @@
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "From PO detail a receiver with View can set a missing vendor",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S6-35 Napa\".",
    "Have a work order created for this test, by a user with full rights, with part \"PR-S6-35 Hose\" (quantity 1, cost $15.00, no vendor), approved by the customer, so its PO holds \"PR-S6-35 Hose\"."
@@ -2986,7 +2986,7 @@
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "From the Purchase Orders list only Create & Edit can set a missing vendor",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S6-37 Napa\".",
    "Have a work order created for this test, by a user with full rights, whose PO holds part \"PR-S6-37 Hose\" (quantity 1, cost $15.00, no vendor) and part \"PR-S6-37 Belt\" (quantity 1, cost $12.00, vendor \"PR-S6-37 Napa\"), both approved by the customer."
@@ -3054,7 +3054,7 @@
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "In the Complete work order wizard only Create & Edit can set a missing vendor",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Have a work order created for this test, by a user with full rights, with one line completed by the technician, holding part \"PR-S6-38 Hose\" (quantity 1, cost $15.00, no vendor), approved by the customer and not received."
@@ -8342,7 +8342,7 @@
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "With only a packing slip the job line completes but the work order waits",
   "preconditions": [
-   "Sign in as \"PR-S8-1 Writer\", a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View', and no 'Work orders → Receive later'.",
+   "Sign in as \"PR-S8-1 Writer\", a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and no 'Work orders → Receive later'.",
    "Have a technician user, \"PR-S8-1 Tech\", assigned to the work order below.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -8427,7 +8427,7 @@
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "Receive Later shows Awaiting Vendor Invoice and lets the work order go on",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View' and 'Part Library and Inventory → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View', 'Part Library and Inventory → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S8-2 Napa\".",
@@ -8606,7 +8606,7 @@
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "Receive Later is not offered without the Receive later right",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit' and 'Work orders → Order parts', and no 'Work orders → Receive later'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts' and 'See Financial Data', and no 'Work orders → Receive later'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Have a vendor created for this test, \"PR-S8-4 Napa\".",
    "Have a work order created for this test with part \"PR-S8-4 Filter\" (quantity 1, cost $10.00, vendor \"PR-S8-4 Napa\"), ordered and not received."
@@ -8661,7 +8661,7 @@
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "With receiving not required a waiting part does not stop completion",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S8-5 Napa\".",
@@ -8670,7 +8670,7 @@
   "steps": [
    "Open the work order.",
    "Click \"Complete\" for the work order.",
-   "Create the customer invoice for the work order.",
+   "Create the customer invoice for the work order with \"Create invoice\".",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab."
   ],
@@ -8987,7 +8987,7 @@
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "A failed Receive Later shows its usual message",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Have a vendor created for this test, \"PR-S8-10 Napa\".",
    "Have a work order created for this test with part \"PR-S8-10 Filter\" (quantity 1, cost $10.00, vendor \"PR-S8-10 Napa\"), ordered and not received."
@@ -9049,7 +9049,7 @@
   "folder_path": "PO and Receiving > Open Receive Parts from Waiting On Parts",
   "title": "Waiting On Parts shows a blue parts waiting link or a dash",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S12-1 Napa\", and a customer, \"PR-S12-1 Customer\".",
    "Have a work order \"PR-S12-1 WO Three\" for \"PR-S12-1 Customer\" with three parts from \"PR-S12-1 Napa\" ordered and not received.",
@@ -9157,7 +9157,7 @@
   "folder_path": "PO and Receiving > Open Receive Parts from Waiting On Parts",
   "title": "Parts Waiting opens Receive Parts and saving returns to Work Orders",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S12-3 Napa\", and a customer, \"PR-S12-3 Customer\".",
    "Have a work order \"PR-S12-3 WO Two\" for \"PR-S12-3 Customer\" with parts \"PR-S12-3 Filter\" (quantity 1, cost $10.00) and \"PR-S12-3 Belt\" (quantity 1, cost $20.00), both from \"PR-S12-3 Napa\", ordered and not received."
@@ -9222,7 +9222,7 @@
   "folder_path": "PO and Receiving > Open Receive Parts from Waiting On Parts",
   "title": "The phone has no Waiting On Parts column",
   "preconditions": [
-   "Sign in on a phone as a user whose role has 'Work orders → Create & Edit' and 'Work orders → Order parts'.",
+   "Sign in on a phone as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S12-4 Napa\", and a work order \"PR-S12-4 WO One\" with one part from \"PR-S12-4 Napa\" ordered and not received."
   ],
   "steps": [
@@ -9254,7 +9254,7 @@
   "folder_path": "PO and Receiving > Open Receive Parts from Waiting On Parts",
   "title": "Parts Waiting on a work order with two POs opens the right PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S12-5 Napa\".",
    "Have work order \"PR-S12-5 WO Moved\" whose own PO holds \"PR-S12-5 Filter\" (ordered, not received), and which also lists another work order's PO after a part was moved to it, holding \"PR-S12-5 Belt\" (ordered, not received)."
   ],

@@ -1,0 +1,1962 @@
+{
+ "PR-S3-02": {
+  "fix_set": "add",
+  "changes": [
+   "New step 5 'Click \"Add\".' after step 4, with its own result \"The \"PR-S3-2 Hose\" line, quantity 2, moves into the parts table below the line fields.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\").",
+   "Step 7 result: \"The part line still shows \"PR-S3-2 Hose\" with Quantity 2\" -> \"The parts table still shows \"PR-S3-2 Hose\" with Quantity 2\" (the line is in the parts table once added)."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S3-R14"
+  ],
+  "changed": true
+ },
+ "PR-S3-03": {
+  "fix_set": "add",
+  "changes": [
+   "New step 7 'Click \"Add\".' after step 6, with its own result \"The \"PR-S3-3 Filter\" line, quantity 3, cost $40.00, Destination \"Inventory\", moves into the parts table below the line fields.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\")."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S3-R14",
+   "S3-R13",
+   "S3-R23",
+   "S3-R2"
+  ],
+  "changed": true
+ },
+ "PR-S3-04": {
+  "fix_set": "add",
+  "changes": [
+   "Step 4 result: \"The row shows \"PR-S3-4 Belt\"\" -> \"The part line shows \"PR-S3-4 Belt\"\" (plain words: it is the part line, not a table row).",
+   "New step 7 'Click \"Add\".' after step 6, with its own result \"The \"PR-S3-4 Belt\" line, quantity 1, moves into the parts table with its Destination empty.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\").",
+   "Judged against S3-R14/S3-R23: the case must save a PO holding a line with no destination, so the line is added with its Destination cleared (without \"Add\" the PO would have no parts and the confirmation would open for the wrong reason)."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S3-R14",
+   "S3-R23"
+  ],
+  "changed": true
+ },
+ "PR-S3-06": {
+  "fix_set": "add+role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176)).",
+   "Step 4 result: \"The row shows \"PR-S3-6 Clamp\"\" -> \"The part line shows \"PR-S3-6 Clamp\"\" (plain words: it is the part line, not a table row).",
+   "New step 8 'Click \"Add\".' after step 7, with its own result \"The \"PR-S3-6 Clamp\" line, quantity 1, moves into the parts table with the work order for \"PR-S3-6 Customer B\" as its Destination.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\").",
+   "Step 10 \"Open the work order for \"PR-S3-6 Customer B\".\" now has its own result; new step 11 'Click the \"Parts\" tab.' carries the old result (the result was on the Parts tab with no step to reach it; Rule 135).",
+   "Step 12 \"Open the work order for \"PR-S3-6 Customer A\".\" now has its own result; new step 13 'Click the \"Parts\" tab.' carries the old result (the result was on the Parts tab with no step to reach it; Rule 135)."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R21",
+   "S3-R22"
+  ],
+  "changed": true
+ },
+ "PR-S3-07": {
+  "fix_set": "add+role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176)).",
+   "Step 4 result: \"The row shows \"PR-S3-7 Hose\"\" -> \"The part line shows \"PR-S3-7 Hose\"\" (plain words: it is the part line, not a table row).",
+   "New step 7 'Click \"Add\".' after step 6, with its own result \"The \"PR-S3-7 Hose\" line, quantity 1, moves into the parts table with the work order as its Destination.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\").",
+   "Step 11 \"Open the work order and its Parts tab.\" split in two (Rule 135, one action per step): \"Open the work order.\" (result \"The work order opens.\") and 'Click the \"Parts\" tab.' (keeps the old result); later steps renumbered."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R27",
+   "S3-R22"
+  ],
+  "changed": true
+ },
+ "PR-S3-08": {
+  "fix_set": "add+role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176)).",
+   "Step 4 result: \"The row shows \"PR-S3-8 Gasket\"\" -> \"The part line shows \"PR-S3-8 Gasket\"\" (plain words: it is the part line, not a table row).",
+   "New step 7 'Click \"Add\".' after step 6, with its own result \"The \"PR-S3-8 Gasket\" line, quantity 1, moves into the parts table with the work order as its Destination.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\").",
+   "Step 9 result: \"The \"New Purchase Order\" window still shows \"PR-S3-8 Gasket\" with the work order as its Destination\" -> \"The \"New Purchase Order\" window is still open and its parts table still shows \"PR-S3-8 Gasket\" with the work order as its Destination\" (the line is in the parts table once added)."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R27"
+  ],
+  "changed": true
+ },
+ "PR-S3-09": {
+  "fix_set": "add+role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176)).",
+   "Step 4 result: \"The row shows \"PR-S3-9 Hose\"\" -> \"The part line shows \"PR-S3-9 Hose\"\" (plain words: it is the part line, not a table row).",
+   "New step 7 'Click \"Add\".' after step 6, with its own result \"The \"PR-S3-9 Hose\" line, quantity 1, moves into the parts table with the work order as its Destination.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\").",
+   "Step 9 \"Open the work order and its Parts tab.\" split in two (Rule 135, one action per step): \"Open the work order.\" (result \"The work order opens.\") and 'Click the \"Parts\" tab.' (keeps the old result); later steps renumbered."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R27",
+   "S3-R22"
+  ],
+  "changed": true
+ },
+ "PR-S3-10": {
+  "fix_set": "add",
+  "changes": [
+   "Step 4 result: \"The row shows \"PR-S3-10 Wiper\"\" -> \"The part line shows \"PR-S3-10 Wiper\"\" (plain words: it is the part line, not a table row).",
+   "New step 7 'Click \"Add\".' after step 6, with its own result \"The \"PR-S3-10 Wiper\" line, quantity 2, moves into the parts table with the part sale as its Destination.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\").",
+   "Sign-in line: added 'See Financial Data' ('Part sales' rights cannot exist without it and a part sale page opens only with it (cascade.ts:255-285, routes.ts:760-763))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S3-R22"
+  ],
+  "changed": true
+ },
+ "PR-S3-11": {
+  "fix_set": "add+role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176)).",
+   "Step 4 result: \"The row shows \"PR-S3-11 Hose\"\" -> \"The part line shows \"PR-S3-11 Hose\"\" (plain words: it is the part line, not a table row).",
+   "New step 7 'Click \"Add\".' after step 6, with its own result \"The \"PR-S3-11 Hose\" line, quantity 1, moves into the parts table with the work order as its Destination.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\")."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R2",
+   "S3-R22"
+  ],
+  "changed": true
+ },
+ "PR-S3-52": {
+  "fix_set": "add",
+  "changes": [
+   "Step 4: \"Type \"PR-S3-52 Hose\" in the part number box.\" -> \"In the first part line, type \"PR-S3-52 Hose\" in the part number box.\" (says which box).",
+   "Step 5 result: \"The line shows \"PR-S3-52 Hose\"\" -> \"Quantity reads 1\" (the quantity step's result repeated step 4's).",
+   "New step 6 'Click \"Add\".' after step 5, with its own result \"The \"PR-S3-52 Hose\" line, quantity 1, moves into the parts table below the line fields.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\")."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S3-R14"
+  ],
+  "changed": true
+ },
+ "PR-S4-28": {
+  "fix_set": "add",
+  "changes": [
+   "Step 4: \"Type \"PR-S4-28 Filter\" in the part number box of a new row.\" -> \"In the first part line, type \"PR-S4-28 Filter\" in the part number box.\" (the New Purchase Order window has a first part line, not a new row).",
+   "Step 1 result: \"The list opens\" -> \"The Purchase Orders list opens\" (names the list).",
+   "Step 4 result: \"The row shows \"PR-S4-28 Filter\"\" -> \"The part line shows \"PR-S4-28 Filter\"\" (plain words).",
+   "Step 5 result: \"The line shows \"PR-S4-28 Filter\"\" -> \"Quantity reads 1\" (the quantity step's result repeated step 4's).",
+   "New step 6 'Click \"Add\".' after step 5, with its own result \"The \"PR-S4-28 Filter\" line, quantity 1, moves into the parts table below the line fields.\"; later steps renumbered (S3-R13: today's New Purchase Order window; the design's New PO has \"Add\" above the parts table, so the line is in the PO only after \"Add\").",
+   "Step 8 result: one bullet holding three facts split into three bullets (one observable fact per bullet, Rule 117 fourteenth amendment)."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S3-R14"
+  ],
+  "changed": true
+ },
+ "PR-S11-17": {
+  "fix_set": "finance",
+  "changes": [
+   "Sign-in line: added 'Invoicing & payments → View' (the work order Finance tab shows only with it and See Financial Data (WorkOrderTabs.vue:108-110)).",
+   "Step 2: \"Open the Finance tab.\" -> \"Click the \"Finance\" tab.\" (the tab's own label, as a click)."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S11-R21"
+  ],
+  "changed": true
+ },
+ "PR-S11-26": {
+  "fix_set": "finance",
+  "changes": [
+   "Sign-in line: added 'Invoicing & payments → View' (the work order Finance tab shows only with it and See Financial Data (WorkOrderTabs.vue:108-110)).",
+   "Step 2: \"Open the Finance tab.\" -> \"Click the \"Finance\" tab.\" (the tab's own label, as a click)."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S11-R23"
+  ],
+  "changed": true
+ },
+ "PR-S11-27": {
+  "fix_set": "finance",
+  "changes": [
+   "Sign-in line: added 'Invoicing & payments → View' (the work order Finance tab shows only with it and See Financial Data (WorkOrderTabs.vue:108-110)).",
+   "Step 2: \"Open the Finance tab.\" -> \"Click the \"Finance\" tab.\" (the tab's own label, as a click)."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S11-R23"
+  ],
+  "changed": true
+ },
+ "PR-S14-18": {
+  "fix_set": "finance",
+  "changes": [
+   "Sign-in line: added 'Invoicing & payments → View' (the work order Finance tab shows only with it and See Financial Data (WorkOrderTabs.vue:108-110)).",
+   "Sign-in line: added 'Work orders → Delete' (the Finance tab menu offers \"Reopen Work Order\" only with it (InvoiceActionBar.vue:823-829)).",
+   "Step 2 result rewritten to say what the tester sees (\"a way to reopen it\" was vague). Step 3 \"Reopen the work order from the Finance tab.\" bundled three actions; now three steps (Rule 135): 'Click the ⋮ menu button on the Finance tab.', 'Click \"Reopen Work Order\".', 'Click \"Reopen Work Order\" in the dialog.', each with its own result (labels: closedRecordCopy.ts:13-18); later steps renumbered."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S14-R1"
+  ],
+  "changed": true
+ },
+ "PR-INV-042": {
+  "fix_set": "finance",
+  "changes": [
+   "Sign-in line: 'Invoicing and payments → Create & Edit' renamed 'Invoicing & payments → Create & Edit', the role editor's own label.",
+   "Sign-in line: added 'Invoicing & payments → View' (the part sale Finance tab shows only with it and See Financial Data (PartSaleTabs.vue:44-50)).",
+   "Sign-in line: added 'See Financial Data' (a part sale page opens only with it, its Finance tab needs it, and Part sales / Invoicing rights cannot exist without it (routes.ts:760-763, PartSaleTabs.vue:44-50, cascade.ts:255-285)).",
+   "Step 3: \"Click \"Create Invoice\".\" -> \"Click \"Create invoice\".\" (the button's own label (useWorkOrderFinishAction.ts:18)).",
+   "Step 2 result: \"The Finance tab opens and \"Create Invoice\" can be clicked.\" -> \"The Finance tab opens and \"Create invoice\" can be clicked.\" (label).",
+   "Step 3 result \"\"PR-INV-42 Mirror\" still shows \"Receive\": its vendor receipt is still outstanding.\" was on the Parts tab with no step to reach it; new step 4 'Click the \"Parts\" tab.' carries it (Rule 135)."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S8-R17",
+   "INV-42"
+  ],
+  "changed": true
+ },
+ "PR-S15-26": {
+  "fix_set": "parthistory",
+  "changes": [
+   "Sign-in line: added 'Part Library and Inventory → View' (steps 8-10 open the Parts Inventory list).",
+   "Sign-in line: added 'View History Logs' (Part History opens only with it (V1-BASELINE.md §12, routes.ts:851-858)).",
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Open the Purchase Orders list (Parts → Purchase Orders).\" (the Parts left navigation has no \"Vendors\" group; Purchase Orders sits under \"Supply Chain\" (PartsLeftMenuNav.vue:98-132)).",
+   "Step 1 result: \"The PO is listed.\" -> \"The Purchase Orders list opens and lists the PO for \"PR-S15-26 Vendor\".\" (says which list and which PO).",
+   "Step 3 result: \"The number shows.\" -> \"\"Vendor Invoice #\" reads \"PR-S15-26-INV\".\" (says what the tester sees).",
+   "Step 7: \"Open \"Parts\" → \"Inventory\".\" -> \"Click \"Inventory\" in the Parts left navigation.\" (the navigation's own words, one click).",
+   "Step 9: \"Click the clock icon \"Part History\" on the row.\" -> \"On the \"PR-S15-26-A\" row, click the \"Part History\" clock icon.\" (names the row).",
+   "Step 9 result: \"Part History lists the receipt of 2.\" -> \"Part History opens for \"PR-S15-26-A\" and lists the receipt of 2.\" (says the window opened)."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S15-R18",
+   "S15-R11"
+  ],
+  "changed": true
+ },
+ "PR-INV-003": {
+  "fix_set": "parthistory",
+  "changes": [
+   "Sign-in line: added 'View History Logs' (Part History opens only with it (V1-BASELINE.md §12, routes.ts:851-858))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S6-R15",
+   "S15-R11",
+   "INV-03"
+  ],
+  "changed": true
+ },
+ "PR-INV-005-2": {
+  "fix_set": "pick",
+  "changes": [
+   "Sign-in line: added 'Work orders → Pick parts' (the line's \"Pick\" button shows only with it (PartRequestActionButton.vue:74-81))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R50",
+   "INV-05"
+  ],
+  "changed": true
+ },
+ "PR-S1-04": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-N1",
+   "S1-R1",
+   "S2-R13"
+  ],
+  "changed": true
+ },
+ "PR-S1-08": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R2",
+   "S2-R3",
+   "S1-R29",
+   "S2-R14",
+   "S1-R36"
+  ],
+  "changed": true
+ },
+ "PR-S1-09": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R2",
+   "S2-R3",
+   "S4-R15",
+   "S2-R2"
+  ],
+  "changed": true
+ },
+ "PR-S1-14": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Invoicing & payments → Create & Edit' (\"Create invoice\" needs it and See Financial Data (useCreateInvoiceGate.ts:117-120)).",
+   "Step 1: \"Create the invoice for the work order (\"Create Invoice\").\" -> \"Create the invoice for the work order with \"Create invoice\".\" (the button's own label (useWorkOrderFinishAction.ts:18))."
+  ],
+  "source_lines": [
+   "S1-R29"
+  ],
+  "changed": true
+ },
+ "PR-S1-16": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R29"
+  ],
+  "changed": true
+ },
+ "PR-S1-28": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R4"
+  ],
+  "changed": true
+ },
+ "PR-S1-30": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R4",
+   "S2-R25"
+  ],
+  "changed": true
+ },
+ "PR-S1-34": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R7",
+   "S1-R39"
+  ],
+  "changed": true
+ },
+ "PR-S1-35": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R7"
+  ],
+  "changed": true
+ },
+ "PR-S1-36": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R7"
+  ],
+  "changed": true
+ },
+ "PR-S1-42": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R7",
+   "S15-R10",
+   "S1-E2"
+  ],
+  "changed": true
+ },
+ "PR-S1-62": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R54",
+   "S1-R46",
+   "S1-R47",
+   "S1-R39"
+  ],
+  "changed": true
+ },
+ "PR-S1-63": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R54"
+  ],
+  "changed": true
+ },
+ "PR-S2-49": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S2-R31"
+  ],
+  "changed": true
+ },
+ "PR-S3-12": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Step 1 \"Open the work order and its Parts tab.\" split in two (Rule 135, one action per step): \"Open the work order.\" (result \"The work order opens.\") and 'Click the \"Parts\" tab.' (keeps the old result); later steps renumbered.",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R2"
+  ],
+  "changed": true
+ },
+ "PR-S3-14": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Step 1 \"Open the work order and its Parts tab.\" split in two (Rule 135, one action per step): \"Open the work order.\" (result \"The work order opens.\") and 'Click the \"Parts\" tab.' (keeps the old result); later steps renumbered.",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R2",
+   "S3-E3",
+   "S3-R11"
+  ],
+  "changed": true
+ },
+ "PR-S3-15": {
+  "fix_set": "role",
+  "changes": [],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S3-R7",
+   "S3-R16",
+   "S3-E3",
+   "S3-R6"
+  ],
+  "unchanged_reason": "The case tests the vendor copy for a user without 'See Financial Data' (S16-R5 exception) and its role lists 'Work orders → Order parts', which no step uses (it only opens a PO and downloads vendor copies). That role cannot be saved (PermissionEditor.vue:590-609). Recommended: drop 'Work orders → Order parts' from its role (then the state exists and nothing else changes); otherwise a PO question.",
+  "needs_decision": true,
+  "changed": false
+ },
+ "PR-S3-24": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Step 5 \"Open the work order and its Parts tab.\" split in two (Rule 135, one action per step): \"Open the work order.\" (result \"The work order opens.\") and 'Click the \"Parts\" tab.' (keeps the old result); later steps renumbered.",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R5",
+   "S5-R14"
+  ],
+  "changed": true
+ },
+ "PR-S3-26": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R2",
+   "S3-R12",
+   "S3-E3",
+   "S3-R11"
+  ],
+  "changed": true
+ },
+ "PR-S3-27": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R12"
+  ],
+  "changed": true
+ },
+ "PR-S3-28": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R12",
+   "S3-N2",
+   "S3-R2"
+  ],
+  "changed": true
+ },
+ "PR-S3-29": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R12",
+   "S3-N2",
+   "S3-R11"
+  ],
+  "changed": true
+ },
+ "PR-S3-39": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Step 5 \"Open the work order and its Parts tab.\" split in two (Rule 135, one action per step): \"Open the work order.\" (result \"The work order opens.\") and 'Click the \"Parts\" tab.' (keeps the old result); later steps renumbered.",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R24",
+   "S3-R22"
+  ],
+  "changed": true
+ },
+ "PR-S3-42": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Step 9 \"Open the work order and its Parts tab.\" split in two (Rule 135, one action per step): \"Open the work order.\" (result \"The work order opens.\") and 'Click the \"Parts\" tab.' (keeps the old result); later steps renumbered.",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R27",
+   "S3-R26"
+  ],
+  "changed": true
+ },
+ "PR-S3-43": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R17",
+   "S3-R5"
+  ],
+  "changed": true
+ },
+ "PR-S3-44": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R17"
+  ],
+  "changed": true
+ },
+ "PR-S3-45": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R17",
+   "S3-R5"
+  ],
+  "changed": true
+ },
+ "PR-S3-46": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R17",
+   "S3-R2"
+  ],
+  "changed": true
+ },
+ "PR-S3-47": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Step 11 \"Open the work order and its Parts tab.\" split in two (Rule 135, one action per step): \"Open the work order.\" (result \"The work order opens.\") and 'Click the \"Parts\" tab.' (keeps the old result); later steps renumbered.",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R17",
+   "S3-E4"
+  ],
+  "changed": true
+ },
+ "PR-S3-49": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S3-R11",
+   "S4-R5"
+  ],
+  "changed": true
+ },
+ "PR-S4-01": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S4-R1",
+   "S4-R2",
+   "S4-R3",
+   "S4-N1"
+  ],
+  "changed": true
+ },
+ "PR-S4-02": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S4-R1",
+   "S4-R2"
+  ],
+  "changed": true
+ },
+ "PR-S4-04": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S4-R3",
+   "S4-R15"
+  ],
+  "changed": true
+ },
+ "PR-S4-05": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S4-R15",
+   "S4-R6"
+  ],
+  "changed": true
+ },
+ "PR-S4-06": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S4-R15"
+  ],
+  "changed": true
+ },
+ "PR-S4-07": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S4-R19"
+  ],
+  "changed": true
+ },
+ "PR-S4-08": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S4-R4",
+   "S4-R5"
+  ],
+  "changed": true
+ },
+ "PR-S4-09": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S4-R6",
+   "S4-R3"
+  ],
+  "changed": true
+ },
+ "PR-S4-10": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S4-R9"
+  ],
+  "changed": true
+ },
+ "PR-S4-11": {
+  "fix_set": "role",
+  "changes": [],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S4-R9"
+  ],
+  "unchanged_reason": "Its sign-in line does not grant 'Work orders → Order parts' (Order parts appears only in what the role does not have), so the See Financial Data fix does not apply.",
+  "changed": false
+ },
+ "PR-S4-21": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S4-N2",
+   "S2-R4"
+  ],
+  "changed": true
+ },
+ "PR-S4-23": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S4-R15",
+   "S4-R10"
+  ],
+  "changed": true
+ },
+ "PR-S4-26": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S4-R5"
+  ],
+  "changed": true
+ },
+ "PR-S5-03": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-N1"
+  ],
+  "changed": true
+ },
+ "PR-S5-04": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S5-R1",
+   "S5-N6"
+  ],
+  "changed": true
+ },
+ "PR-S5-05": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R3",
+   "S5-N3"
+  ],
+  "changed": true
+ },
+ "PR-S5-06": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R4",
+   "S5-R3"
+  ],
+  "changed": true
+ },
+ "PR-S5-13": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S5-R6",
+   "S5-E4",
+   "S5-R11"
+  ],
+  "changed": true
+ },
+ "PR-S5-14": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-E3",
+   "S5-R6",
+   "S5-R24"
+  ],
+  "changed": true
+ },
+ "PR-S5-20": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R25"
+  ],
+  "changed": true
+ },
+ "PR-S5-21": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R25"
+  ],
+  "changed": true
+ },
+ "PR-S5-22": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R25"
+  ],
+  "changed": true
+ },
+ "PR-S5-23": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R25"
+  ],
+  "changed": true
+ },
+ "PR-S5-27": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R24",
+   "S5-R25"
+  ],
+  "changed": true
+ },
+ "PR-S5-37": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R15",
+   "S5-R13"
+  ],
+  "changed": true
+ },
+ "PR-S5-42": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R14",
+   "S15-R31"
+  ],
+  "changed": true
+ },
+ "PR-S5-43": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R16",
+   "S5-R17",
+   "S5-R2"
+  ],
+  "changed": true
+ },
+ "PR-S5-44": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R17",
+   "S5-R16",
+   "S5-R2"
+  ],
+  "changed": true
+ },
+ "PR-S5-45": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R16"
+  ],
+  "changed": true
+ },
+ "PR-S5-46": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S5-R16"
+  ],
+  "changed": true
+ },
+ "PR-S5-47": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R16"
+  ],
+  "changed": true
+ },
+ "PR-S5-50": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S5-R19"
+  ],
+  "changed": true
+ },
+ "PR-S5-51": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-N5",
+   "S5-N1"
+  ],
+  "changed": true
+ },
+ "PR-S5-52": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S5-N5"
+  ],
+  "changed": true
+ },
+ "PR-S5-53": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S5-N6",
+   "S5-R1"
+  ],
+  "changed": true
+ },
+ "PR-S5-54": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-N6",
+   "S5-R19",
+   "S5-N5"
+  ],
+  "changed": true
+ },
+ "PR-S5-55": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S5-R10"
+  ],
+  "changed": true
+ },
+ "PR-S5-59": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ],
+  "source_lines": [
+   "S5-R5",
+   "S5-R10"
+  ],
+  "changed": true
+ },
+ "PR-S5-62": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-N7"
+  ],
+  "changed": true
+ },
+ "PR-S5-63": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S5-R25",
+   "S5-R14",
+   "S5-R16"
+  ],
+  "changed": true
+ },
+ "PR-S6-09": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S6-R10",
+   "S16-R20"
+  ],
+  "changed": true
+ },
+ "PR-S6-33": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S6-R2",
+   "S16-R20"
+  ],
+  "changed": true
+ },
+ "PR-S6-34": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S6-R2",
+   "S6-R25"
+  ],
+  "changed": true
+ },
+ "PR-S6-35": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S6-R2"
+  ],
+  "changed": true
+ },
+ "PR-S6-37": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S6-R2"
+  ],
+  "changed": true
+ },
+ "PR-S6-38": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S6-R2",
+   "S6-R25"
+  ],
+  "changed": true
+ },
+ "PR-S8-01": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S8-R1",
+   "S8-R2",
+   "S8-R4",
+   "S8-N1",
+   "S8-E1"
+  ],
+  "changed": true
+ },
+ "PR-S8-02": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S8-R4",
+   "S8-E1",
+   "S8-N1"
+  ],
+  "changed": true
+ },
+ "PR-S8-04": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S8-N2",
+   "S8-R4"
+  ],
+  "changed": true
+ },
+ "PR-S8-05": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Invoicing & payments → Create & Edit' (\"Create invoice\" needs it and See Financial Data (useCreateInvoiceGate.ts:117-120)).",
+   "Step 3: \"Create the customer invoice for the work order.\" -> \"Create the customer invoice for the work order with \"Create invoice\".\" (names the button (useWorkOrderFinishAction.ts:18))."
+  ],
+  "source_lines": [
+   "S8-R16"
+  ],
+  "changed": true
+ },
+ "PR-S8-10": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S8-R4"
+  ],
+  "changed": true
+ },
+ "PR-S12-01": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S12-R9"
+  ],
+  "changed": true
+ },
+ "PR-S12-02": {
+  "fix_set": "role",
+  "changes": [],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S12-R9",
+   "S12-R10"
+  ],
+  "unchanged_reason": "Its sign-in line does not grant 'Work orders → Order parts' (Order parts appears only in what the role does not have), so the See Financial Data fix does not apply.",
+  "changed": false
+ },
+ "PR-S12-03": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S12-R10",
+   "S6-R25",
+   "S6-R10",
+   "S6-R2"
+  ],
+  "changed": true
+ },
+ "PR-S12-04": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S12-R9"
+  ],
+  "changed": true
+ },
+ "PR-S12-05": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S12-R10"
+  ],
+  "changed": true
+ },
+ "PR-S16-01": {
+  "fix_set": "role",
+  "changes": [],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S16-R1",
+   "S16-R7",
+   "S16-R11",
+   "S16-R19"
+  ],
+  "unchanged_reason": "Its sign-in line does not grant 'Work orders → Order parts' (Order parts appears only in what the role does not have), so the See Financial Data fix does not apply.",
+  "changed": false
+ },
+ "PR-S16-09": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Step 6 result \"On the work order the part shows the status \"Received and Cancelled\".\" was on the work order with no step to open it; new step 7 opens the work order and carries it (Rule 135).",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-R2",
+   "S16-N2"
+  ],
+  "changed": true
+ },
+ "PR-S16-10": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-R2",
+   "S16-N2",
+   "S16-R20"
+  ],
+  "changed": true
+ },
+ "PR-S16-11": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-R20",
+   "S16-R1"
+  ],
+  "changed": true
+ },
+ "PR-S16-12": {
+  "fix_set": "role",
+  "changes": [],
+  "other_changes_rule134": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' rights cannot exist without it (cascade.ts:255-285))."
+  ],
+  "source_lines": [
+   "S16-R20",
+   "S16-R1"
+  ],
+  "changed": true
+ },
+ "PR-S16-13": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-R7",
+   "S16-R20"
+  ],
+  "changed": true
+ },
+ "PR-S16-14": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-R4"
+  ],
+  "changed": true
+ },
+ "PR-S16-15": {
+  "fix_set": "role",
+  "changes": [],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' (the last step opens the work order).",
+   "Step 2 result \"The work order \"PR-S16-15 Customer\" still shows the part as not ordered.\" was on the work order with no step to open it; new step 3 opens the work order and says what shows (Rule 135)."
+  ],
+  "source_lines": [
+   "S16-R4",
+   "S16-R8"
+  ],
+  "changed": true
+ },
+ "PR-S16-16": {
+  "fix_set": "role",
+  "changes": [],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S16-R4"
+  ],
+  "unchanged_reason": "Its sign-in line does not grant 'Work orders → Order parts' (Order parts appears only in what the role does not have), so the See Financial Data fix does not apply.",
+  "changed": false
+ },
+ "PR-S16-26": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-R8",
+   "S16-R11"
+  ],
+  "changed": true
+ },
+ "PR-S16-28": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-R12"
+  ],
+  "changed": true
+ },
+ "PR-S16-35": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-R14"
+  ],
+  "changed": true
+ },
+ "PR-S16-36": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-R14"
+  ],
+  "changed": true
+ },
+ "PR-S16-37": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ],
+  "source_lines": [
+   "S16-N2"
+  ],
+  "changed": true
+ },
+ "PR-INV-004": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S1-R1",
+   "INV-04"
+  ],
+  "changed": true
+ },
+ "PR-INV-006": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S3-R2",
+   "INV-06"
+  ],
+  "changed": true
+ },
+ "PR-INV-007": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S3-R5",
+   "S5-R20",
+   "INV-07",
+   "INV-19"
+  ],
+  "changed": true
+ },
+ "PR-INV-013": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S4-R15",
+   "INV-13"
+  ],
+  "changed": true
+ },
+ "PR-INV-013-2": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S4-R15",
+   "INV-13"
+  ],
+  "changed": true
+ },
+ "PR-INV-014": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S16-R1",
+   "S16-R20",
+   "INV-14"
+  ],
+  "changed": true
+ },
+ "PR-INV-015": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "INV-15"
+  ],
+  "staging_note": "Before/after case on staging: its tester role on staging was made without See Financial Data (staging-before-2026-12-21/MANIFEST.json permissions list); the role must get See Financial Data and the before pictures be retaken before the TMS write (the coordinator is retaking them, PROJECT-STATE 22 Dec).",
+  "changed": true
+ },
+ "PR-INV-021": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S5-R6",
+   "INV-21"
+  ],
+  "staging_note": "Before/after case on staging: its tester role on staging was made without See Financial Data (staging-before-2026-12-21/MANIFEST.json permissions list); the role must get See Financial Data and the before pictures be retaken before the TMS write (the coordinator is retaking them, PROJECT-STATE 22 Dec).",
+  "changed": true
+ },
+ "PR-INV-040": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S16-R14",
+   "S8-R4",
+   "INV-40"
+  ],
+  "changed": true
+ },
+ "PR-INV-040-2": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S16-R14",
+   "INV-40"
+  ],
+  "changed": true
+ },
+ "PR-INV-041": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S8-R4",
+   "INV-41"
+  ],
+  "changed": true
+ },
+ "PR-INV-041-2": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S8-R4",
+   "S16-R14",
+   "INV-41"
+  ],
+  "changed": true
+ },
+ "PR-INV-041-3": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S8-R4",
+   "INV-41"
+  ],
+  "staging_note": "Before/after case on staging: its tester role on staging was made without See Financial Data (staging-before-2026-12-21/MANIFEST.json permissions list); the role must get See Financial Data and the before pictures be retaken before the TMS write (the coordinator is retaking them, PROJECT-STATE 22 Dec).",
+  "changed": true
+ },
+ "PR-INV-051": {
+  "fix_set": "role",
+  "changes": [],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S9-R1",
+   "S16-R5",
+   "S16-E2",
+   "INV-51"
+  ],
+  "unchanged_reason": "The case tests receiving by a user without 'See Financial Data' whose role has 'Work orders → Order parts' (its Receive button and the work order Parts tab need Order parts). The role editor forces See Financial Data on with Order parts (PermissionEditor.vue:590-609, SV-8176), so this role cannot be saved. Becomes a PO question (S9-R1/S16-R5 say staff without See Financial Data can receive).",
+  "needs_decision": true,
+  "changed": false
+ },
+ "PR-INV-054": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S12-R9",
+   "INV-54"
+  ],
+  "changed": true
+ },
+ "PR-INV-054-3": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S12-R9",
+   "INV-54"
+  ],
+  "staging_note": "Before/after case on staging: its tester role on staging was made without See Financial Data (staging-before-2026-12-21/MANIFEST.json permissions list); the role must get See Financial Data and the before pictures be retaken before the TMS write (the coordinator is retaking them, PROJECT-STATE 22 Dec).",
+  "changed": true
+ },
+ "PR-INV-054-4": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S12-R9",
+   "INV-54"
+  ],
+  "changed": true
+ },
+ "PR-INV-065": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S14-R1",
+   "INV-65"
+  ],
+  "changed": true
+ },
+ "PR-INV-065-2": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: 'Invoicing and payments → Create & Edit' renamed 'Invoicing & payments → Create & Edit', the role editor's own label."
+  ],
+  "source_lines": [
+   "S14-R1",
+   "INV-65"
+  ],
+  "changed": true
+ },
+ "PR-INV-066-2": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S14-R1",
+   "INV-66"
+  ],
+  "changed": true
+ },
+ "PR-INV-066-3": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S14-R1",
+   "INV-66"
+  ],
+  "changed": true
+ },
+ "PR-INV-066-5": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: 'Invoicing and payments → Create & Edit' renamed 'Invoicing & payments → Create & Edit', the role editor's own label."
+  ],
+  "source_lines": [
+   "S14-R1",
+   "INV-66"
+  ],
+  "changed": true
+ },
+ "PR-INV-069": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S15-R20",
+   "INV-69"
+  ],
+  "changed": true
+ },
+ "PR-INV-018": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [
+   "Sign-in line: added 'Work orders → Delete' (replaces \"the right to delete work orders\" with the role editor's own permission name)."
+  ],
+  "source_lines": [
+   "S5-R7",
+   "INV-18"
+  ],
+  "changed": true
+ },
+ "PR-INV-073": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S6-R2",
+   "S16-R20",
+   "INV-73"
+  ],
+  "changed": true
+ },
+ "PR-INV-091": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S5-R5",
+   "S5-R6",
+   "W8-Q5"
+  ],
+  "changed": true
+ },
+ "PR-INV-093": {
+  "fix_set": "role",
+  "changes": [
+   "Sign-in line: added 'See Financial Data' (the work order Parts tab and Receive need it with Order parts, and the role editor turns it on with Order parts (WorkOrderTabs.vue:30-36, PermissionEditor.vue:590-609, SV-8176))."
+  ],
+  "other_changes_rule134": [],
+  "source_lines": [
+   "S8-R4",
+   "RD-v0.82"
+  ],
+  "staging_note": "Before/after case on staging: its tester role on staging was made without See Financial Data (staging-before-2026-12-21/MANIFEST.json permissions list); the role must get See Financial Data and the before pictures be retaken before the TMS write (the coordinator is retaking them, PROJECT-STATE 22 Dec).",
+  "changed": true
+ }
+}
