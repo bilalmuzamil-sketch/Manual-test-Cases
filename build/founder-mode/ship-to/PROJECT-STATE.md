@@ -155,3 +155,7 @@ not shared yet).
 - QA lead: named set, requirements only, case writing only. Rewritten (v2, each read back equal, run 70 entries repointed, no results):
   C10006550, C10006551 (S5-E3), C10006552 (S5-E4), C10006553 (S11-R9), C10006557 (S5-E5) released from hold; C10005777 now expects the
   Ship To on the portal invoice page. Run 70 stays 423, none lost. No Ship To PO question is open now.
+
+## 22 Dec 2026: V1 source check + staging "before" data (QA lead: "Once you are done ensure that the Ship To test cases are source verified and have the STaging Snapshot/Before data if needed by any test case.")
+- Answers: "V1 (Recommended)"; scope "Rewrite only what needs it (Recommended)" (every case checked against every source in full; CHANGE cases rewritten top to bottom); state check "From the requirements only (Recommended)"; staging "Yes, staging only (Recommended)" (TMS moves/pictures wait for his yes on the change list).
+- Last full source check 15 Dec 2026 (PRD v26); named-set passes since for PRD v27-v32 (last 18 Dec). Run 70 = 423.
