@@ -37,3 +37,6 @@ start and in the meantime tell me if you need anything to be prepared." QuickBoo
 ## QA lead's answers (22 Dec 2026, later)
 1. "I will tell you when to start". 2. QuickBooks code: yes, but keep the supplied session. 3. Portal "will be enable shortly, but you can do the build verification for the tests
 related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a Public API key). Questions 5 (same choices as Bill To) and 6 (the two Bill To checks) not answered yet.
+5. (22 Dec, later) The four choices: **"YES"** — no requirements comparison in this pass; say what must exist, no setup clicks; the 9 release-day tests wait for Ship To on staging;
+   tests that get a result meanwhile are updated anyway, results kept (Rule 125 fence). QuickBooks turn-taking: "OK". Open API switch and Nikola's portal answer: explained to him, waiting.
+   **Nothing else is needed to start except his "start".**
