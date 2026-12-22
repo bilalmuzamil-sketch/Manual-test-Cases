@@ -871,6 +871,7 @@
    "Choose \"PR-INV-9 Vendor\" as the vendor.",
    "Choose \"PR-INV-9 Clamp\" in the line's part number.",
    "Type 1 in \"Quantity\".",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "Put the attached \"before\" screenshot side by side with the screen."
   ],
@@ -908,11 +909,17 @@
    {
     "step": 6,
     "results": [
-     "The PO saves and its row shows on the list."
+     "The \"PR-INV-9 Clamp\" line, quantity 1, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The PO saves and its row shows on the list."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The new PO number starts with \"I\", then the same shop number, dash and series as the PO in the \"before\" screenshot.",
      "Its sequence number is higher than the one in the \"before\" screenshot."
@@ -955,6 +962,7 @@
    "Choose \"PR-INV-9b Vendor\" as the vendor.",
    "Choose \"PR-INV-9b Clamp\" in the line's part number.",
    "Type 1 in \"Quantity\".",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "Put the attached \"before\" screenshot side by side with the screen."
   ],
@@ -992,11 +1000,17 @@
    {
     "step": 6,
     "results": [
-     "The PO saves and its row shows on the list."
+     "The \"PR-INV-9b Clamp\" line, quantity 1, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The PO saves and its row shows on the list."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The new PO number starts with \"I\", then the same shop number, dash and series as the PO in the \"before\" screenshot.",
      "Its sequence number is higher than the one in the \"before\" screenshot."
@@ -3057,6 +3071,7 @@
    "Choose \"PR-INV-35 Vendor\" as the vendor.",
    "Choose \"PR-INV-35 Coolant\" in the line's part number.",
    "Type 1.3 in \"Quantity\".",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "Click the new PO's row.",
    "Put the attached \"before\" screenshot side by side with the screen."
@@ -3095,17 +3110,23 @@
    {
     "step": 6,
     "results": [
-     "The PO saves with no error and its row shows on the list."
+     "The \"PR-INV-35 Coolant\" line, quantity 1.3, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 7,
     "results": [
-     "PO detail opens with the line at quantity 1.3."
+     "The PO saves with no error and its row shows on the list."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "PO detail opens with the line at quantity 1.3."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The quantity shown (1.3) and the line total match the \"before\" screenshot."
     ]
@@ -3227,7 +3248,7 @@
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-36 Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
    "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result.",
-   "Set the computer's time zone so its date is one day ahead of the location's local date (location on America/Denver time, computer on Asia/Karachi time, tested between 00:00 and 11:00 Karachi time). The \"before\" screenshots were taken the same way.",
+   "Set the computer's time zone so its date is one day ahead of the location's local date (location on Mountain Time, America/Edmonton on staging, computer on Asia/Karachi time, tested between 00:00 and 11:00 Karachi time). The \"before\" screenshots were taken the same way.",
    "Have a vendor \"PR-INV-36 Vendor\" with credit terms Net 7 and an inventory part \"PR-INV-36 Filter\" (part number PRINV36-FLT, cost $8.00) created for this test.",
    "Have a control vendor invoice for this test, PR-INV-36-C, received at midday location time on an earlier day, so its dates cannot move with the time zone."
   ],
@@ -3237,6 +3258,7 @@
    "Choose \"PR-INV-36 Vendor\" as the vendor.",
    "Choose \"PR-INV-36 Filter\" in the line's part number.",
    "Type 1 in \"Quantity\".",
+   "Click \"Add\".",
    "Click \"Save & Close\".",
    "On the new PO's row, click \"Receive\".",
    "Tick \"PR-INV-36 Filter\".",
@@ -3280,47 +3302,53 @@
    {
     "step": 6,
     "results": [
-     "The PO saves; its \"Created on\" shows the location's local date, not the computer's date."
+     "The \"PR-INV-36 Filter\" line, quantity 1, moves into the parts table below the line fields."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Receive Parts opens; \"Invoice Date\" starts on the location's local date."
+     "The PO saves; its \"Created on\" shows the location's local date, not the computer's date."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"PR-INV-36 Filter\" is ticked."
+     "Receive Parts opens; \"Invoice Date\" starts on the location's local date."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-36-1."
+     "\"PR-INV-36 Filter\" is ticked."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The receipt saves."
+     "\"Vendor Invoice #\" shows PR-INV-36-1."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 12,
     "results": [
-     "PR-INV-36-1 and the control PR-INV-36-C are listed; PR-INV-36-C keeps the dates it had in the \"before\" screenshot."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 13,
+    "results": [
+     "PR-INV-36-1 and the control PR-INV-36-C are listed; PR-INV-36-C keeps the dates it had in the \"before\" screenshot."
+    ]
+   },
+   {
+    "step": 14,
     "results": [
      "For PR-INV-36-1, Date received, Invoice date and Due date (7 days later) follow the location's local date, as the same columns did in the \"before\" screenshot.",
      "No date follows the computer's date."
