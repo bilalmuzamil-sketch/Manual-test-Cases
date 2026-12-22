@@ -1,0 +1,678 @@
+{
+ "PR-INV-051": {
+  "changes": [
+   "Held on question 116 (a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor)."
+  ]
+ },
+ "PR-S6-53": {
+  "changes": [
+   "Held on question 116 (a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor).",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 8: \"Open \"Parts\" and then \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S6-78": {
+  "changes": [
+   "Held on question 116 (a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor).",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 6 split in two (Rule 135): type, then choose from the suggestions; the old result moves to the new step 7.",
+   "Step 13: \"Open \"Parts\" and then \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S16-17": {
+  "changes": [
+   "Held on question 116 (a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor).",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S16-18": {
+  "changes": [
+   "Held on question 116 (a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor).",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S16-34": {
+  "changes": [
+   "Held on question 116 (a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor).",
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-INV-051-2": {
+  "changes": [
+   "Held on question 116 (a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor)."
+  ]
+ },
+ "PR-S9-58": {
+  "changes": [
+   "Held on question 116 (a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor)."
+  ]
+ },
+ "PR-S3-15": {
+  "changes": [
+   "Sign-in line: 'Work orders → Order parts' removed (no step uses it, and with it the role editor turns See Financial Data on, so the role the case needs could not be saved; approved decision B2)."
+  ]
+ },
+ "PR-S15-26": {
+  "changes": [
+   "New precondition after the sign-in line: Use a role that already has 'View History Logs', for example the built-in Admin role: the role editor no longer shows that switch, so a role made today cannot be given it. (approved decision B3; CrossTogglesSection.vue:52-75)."
+  ]
+ },
+ "PR-INV-003": {
+  "changes": [
+   "New precondition after the sign-in line: Use a role that already has 'View History Logs', for example the built-in Admin role: the role editor no longer shows that switch, so a role made today cannot be given it. (approved decision B3; CrossTogglesSection.vue:52-75)."
+  ]
+ },
+ "PR-S3-07": {
+  "changes": [
+   "Held on question 117 (S3-R27 does not say whether the which-line window opens on \"Add\" or on \"Save & Close\" in New PO).",
+   "Step 1: \"Open \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 13 \"Open \"Tasks\" and the \"Receive\" tab.\" split in two (Rule 135); the old result moves to the new step 14."
+  ]
+ },
+ "PR-S3-08": {
+  "changes": [
+   "Held on question 117 (S3-R27 does not say whether the which-line window opens on \"Add\" or on \"Save & Close\" in New PO).",
+   "Step 1: \"Open \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S3-09": {
+  "changes": [
+   "Step 1: \"Open \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Not held on question 117: with one line no window opens on either click (S3-R27 \"A work order with one line uses that line\")."
+  ]
+ },
+ "PR-INV-006-2": {
+  "changes": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' and 'Invoicing & payments' rights cannot be on without it (cascade.ts:255-285))."
+  ]
+ },
+ "PR-INV-014-2": {
+  "changes": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' and 'Invoicing & payments' rights cannot be on without it (cascade.ts:255-285))."
+  ]
+ },
+ "PR-INV-041-4": {
+  "changes": [
+   "Precondition 1: 'Invoicing and payments' renamed 'Invoicing & payments', the role editor's own label (PermissionGrid.vue:214)."
+  ]
+ },
+ "PR-INV-045": {
+  "changes": [
+   "Precondition 1: 'Invoicing and payments' renamed 'Invoicing & payments', the role editor's own label (PermissionGrid.vue:214)."
+  ]
+ },
+ "PR-INV-060": {
+  "changes": [
+   "Precondition 1: 'Invoicing and payments' renamed 'Invoicing & payments', the role editor's own label (PermissionGrid.vue:214)."
+  ]
+ },
+ "PR-INV-064-2": {
+  "changes": [
+   "Precondition 1: 'Invoicing and payments' renamed 'Invoicing & payments', the role editor's own label (PermissionGrid.vue:214)."
+  ]
+ },
+ "PR-S1-19": {
+  "changes": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' and 'Invoicing & payments' rights cannot be on without it (cascade.ts:255-285))."
+  ]
+ },
+ "PR-S1-65": {
+  "changes": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' and 'Invoicing & payments' rights cannot be on without it (cascade.ts:255-285))."
+  ]
+ },
+ "PR-S14-01": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 8: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-02": {
+  "changes": [
+   "Step 7: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-03": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-04": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S14-05": {
+  "changes": [
+   "Precondition 1: 'Invoicing and payments' renamed 'Invoicing & payments', the role editor's own label (PermissionGrid.vue:214)."
+  ]
+ },
+ "PR-S14-06": {
+  "changes": [
+   "Precondition 1: 'Invoicing and payments' renamed 'Invoicing & payments', the role editor's own label (PermissionGrid.vue:214)."
+  ]
+ },
+ "PR-S14-07": {
+  "changes": [
+   "Precondition 1: 'Invoicing and payments' renamed 'Invoicing & payments', the role editor's own label (PermissionGrid.vue:214)."
+  ]
+ },
+ "PR-S14-08": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-10": {
+  "changes": [
+   "Step 7: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-12": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-13": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-14": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S14-15": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S14-16": {
+  "changes": [
+   "Precondition 1: 'Invoicing and payments' renamed 'Invoicing & payments', the role editor's own label (PermissionGrid.vue:214)."
+  ]
+ },
+ "PR-S14-19": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S14-27": {
+  "changes": [
+   "Step 5: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-30": {
+  "changes": [
+   "Step 7: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-45": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 7: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S14-46": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S14-47": {
+  "changes": [
+   "Precondition 1: 'Invoicing and payments' renamed 'Invoicing & payments', the role editor's own label (PermissionGrid.vue:214)."
+  ]
+ },
+ "PR-S15-01": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-02": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 4: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-05": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-06": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-07": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 7: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-08": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 5: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-09": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-10": {
+  "changes": [
+   "Step 2: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-11": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 7: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-12": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 6: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-13": {
+  "changes": [
+   "Step 6: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-14": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 8: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-15": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 6: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-16": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 9: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-17": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-18": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-19": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 4: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-20": {
+  "changes": [
+   "Step 5: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-22": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S15-23": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S15-27": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-28": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-30": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S15-31": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S15-33": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-34": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-35": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-36": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-37": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-38": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-39": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-40": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-41": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-42": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-43": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-44": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-45": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-46": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-47": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-48": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S15-49": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-50": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-51": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S15-52": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 5: \"Open \"Parts\" → \"Vendors\" → \"Returns\".\" -> \"Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-53": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 4: \"Open \"Parts\" → \"Vendors\" → \"Returns\".\" -> \"Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-55": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-56": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-57": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S02": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S03": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S04": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 5: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S05": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S15-S07": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S08": {
+  "changes": [
+   "Step 3: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S10": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S15-S11": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S12": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S13": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S14": {
+  "changes": [
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S15": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 1: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 6: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 8: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S16": {
+  "changes": [
+   "Step 3: \"Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S15-S17": {
+  "changes": [
+   "Step 4: \"Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S16-19": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S17-06": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S17-16": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S18-02": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S18-05": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 12 \"Open Tasks and choose the \"Drafts\" button.\" split in two (Rule 135); the old result moves to the new step 13."
+  ]
+ },
+ "PR-S3-13": {
+  "changes": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' and 'Invoicing & payments' rights cannot be on without it (cascade.ts:255-285)).",
+   "Step 4: \"Open \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 1 \"Open \"Tasks\" and the \"Auth To Order\" tab.\" split in two (Rule 135); the old result moves to the new step 2."
+  ]
+ },
+ "PR-S3-48": {
+  "changes": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' and 'Invoicing & payments' rights cannot be on without it (cascade.ts:255-285)).",
+   "Step 4: \"Open \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135).",
+   "Step 1 \"Open \"Tasks\" and the \"Auth To Order\" tab.\" split in two (Rule 135); the old result moves to the new step 2."
+  ]
+ },
+ "PR-S4-03": {
+  "changes": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' and 'Invoicing & payments' rights cannot be on without it (cascade.ts:255-285))."
+  ]
+ },
+ "PR-S5-11": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ]
+ },
+ "PR-S5-12": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Sign-in line: added 'Vendor and order management → View' (the steps open Tasks, which needs it or Part Library and Inventory View (PRD S16-R11))."
+  ]
+ },
+ "PR-S5-15": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S5-36": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S6-36": {
+  "changes": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' and 'Invoicing & payments' rights cannot be on without it (cascade.ts:255-285))."
+  ]
+ },
+ "PR-S6-54": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S6-57": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 11: \"Open \"Parts\" and then \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S6-70": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-S7-01": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 1: \"Open \"Parts\" and then \"Vendor Invoices\".\" -> \"Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S8-03": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149)).",
+   "Step 7: \"Open \"Parts\" and then \"Purchase Orders\".\" -> \"Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").\" (the Parts left navigation has no \"Vendors\" group above these pages; they sit under \"Supply Chain\", PartsLeftMenuNav.vue:98-160; one click, Rule 135)."
+  ]
+ },
+ "PR-S8-08": {
+  "changes": [
+   "Sign-in line: added 'See Financial Data' ('Part sales' and 'Invoicing & payments' rights cannot be on without it (cascade.ts:255-285))."
+  ]
+ },
+ "PR-S8-09": {
+  "changes": [
+   "Sign-in line: added 'Work orders → View' ('Work orders → Order parts' cannot be ticked while 'Work orders → View' is off (WoSettingsRow.vue:149))."
+  ]
+ },
+ "PR-INV-093": {
+  "changes": [
+   "Rewritten top to bottom (Rule 134) from the staging \"before\" pictures of 22 Dec 2026: the line completes and the block shows only at \"Create Invoice\" on the Lines tab (pictures 14-16), so the title, the role (Invoicing & payments View and Create & Edit), the contact and VIN preconditions, the steps (Missing Details step and Complete Line worded to run with or without the VIN step, reload, Create Invoice) and the results (only what the tester checks; the words are judged by the before screenshot) changed. Not held on question 112 (it compares with today, which RD-v0.82 keeps). Pictures 10-13 (Admin) superseded."
+  ]
+ },
+ "PR-INV-041-3": {
+  "changes": [
+   "Precondition added: the unit already has a VIN, so no VIN window appears; result 4 says the VIN window in the before screenshots is not compared; Rule 134: result 3 named what shows instead of \"what happens\"."
+  ]
+ }
+}

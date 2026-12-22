@@ -42,8 +42,14 @@ confirmed on the first build (it never changes an expected result — Rule 57).
   Financial Data; **"Create invoice"** = Invoicing & payments → Create & Edit + See Financial Data; **"Reopen Work Order"** (Finance tab ⋮ menu)
   = Work orders → Delete; a line's **"Pick"** = Pick parts; **Tasks** = Part Library and Inventory → View or Vendor and order management → View
   (S16-R11); a **PO** or the Purchase Orders list = Vendor and order management → View (S16-R1); **Part History** = View History Logs.
-- **View History Logs is hidden in the role editor today** (the toggle is commented out; a role that already has it keeps it). For PR-S15-26 and
-  PR-INV-003 use an existing role that has it, or copy one that does; if none can be made, say so to the coordinator — never drop the right.
+- **View History Logs is hidden in the role editor today** (the toggle is commented out; a role that already has it keeps it). PR-S15-26 and
+  PR-INV-003 now say so in their preconditions (decision B3, 22 Dec 2026): sign in with a role that already has View History Logs, for example
+  the built-in Admin role (it has every right those two cases list). Never drop the right.
+- **No See Financial Data with "Order parts" or invoicing rights (22 Dec 2026):** the role editor turns See Financial Data on with Order parts
+  (SV-8176) and clears Part sales / Invoicing & payments without it, so PR-INV-051, PR-INV-051-2, PR-S6-53, PR-S6-78, PR-S16-17, PR-S16-18,
+  PR-S16-34 and PR-S9-58 are held on PO question 116 until the PO says which role to use. PR-S3-15 no longer has Order parts (decision B2).
+- **Navigation:** Purchase Orders, Vendor Invoices, Returns and Vendors sit under "Supply Chain" in the Parts left navigation (top menu
+  "Parts"); there is no "Parts → Vendors → Purchase Orders" path (fixed in 74 cases on 22 Dec 2026).
 - **Full receiving user:** Vendor and order management → Create & Edit, Work orders → Create & Edit, Work orders → Order parts, Part Library
   and Inventory → Create & Edit, See Financial Data.
 - **Restricted users named in cases:** no Vendor and order management → Create & Edit (missing-vendor and Quick Receive cases); no See

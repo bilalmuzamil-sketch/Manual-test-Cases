@@ -2920,12 +2920,12 @@
  },
  {
   "key": "PR-S6-36",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006952,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "From a part sale only Create & Edit can set a missing vendor",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Part Library and Inventory → View', and no 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a customer created for this test, \"PR-S6-36 Customer\", and a vendor, \"PR-S6-36 Napa\".",
    "Have a part sale created for this test, by a user with full rights, for \"PR-S6-36 Customer\" with part \"PR-S6-36 Hose\" (quantity 1, cost $15.00, no vendor) and part \"PR-S6-36 Belt\" (quantity 1, cost $12.00, vendor \"PR-S6-36 Napa\"), both approved."
@@ -4338,12 +4338,12 @@
  },
  {
   "key": "PR-S6-53",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006969,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receivers without See Financial Data save quantities with no amounts shown",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S6-53 Napa\".",
    "Have a work order created for this test, by a user with full rights, with part \"PR-S6-53 Filter\" (quantity 2, cost $10.00, sell price $15.00, vendor \"PR-S6-53 Napa\"), ordered and not received.",
@@ -4357,7 +4357,7 @@
    "Type \"PR-S6-53-20\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
    "Sign in as \"PR-S6-53 Buyer\" in a private browser window.",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open vendor invoice \"PR-S6-53-20\".",
    "Open the work order."
   ],
@@ -4424,13 +4424,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
   "refs": "SV-13719 (S6-R20 S6-R13) SV-13721 (S8-R7)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
   ],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
   "basis": [
    "S6-R20",
    "S8-R7",
@@ -4440,12 +4440,12 @@
  },
  {
   "key": "PR-S6-54",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006970,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "See Financial Data without Create & Edit shows amounts locked",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View', 'Part Library and Inventory → View' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S6-54 Napa\", with tax rate 5%.",
    "Have a work order created for this test, by a user with full rights, with part \"PR-S6-54 Filter\" (quantity 2, cost $10.00, vendor \"PR-S6-54 Napa\"), ordered and not received."
@@ -4668,12 +4668,12 @@
  },
  {
   "key": "PR-S6-57",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006973,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A part sale part ordered first is received with a work order part",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Part sales → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Part sales → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S6-57 Napa\", with tax rate 0%, and a customer, \"PR-S6-57 Customer\".",
    "Have a work order created for this test with part \"PR-S6-57 Radiator\" (quantity 1, cost $400.00, vendor \"PR-S6-57 Napa\"), ordered and not received.",
@@ -4690,7 +4690,7 @@
    "Click \"Receive\".",
    "Type \"PR-S6-57-550\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (2)\".",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Type \"PR-S6-57-550\" in the search box."
   ],
   "expected": [
@@ -5817,12 +5817,12 @@
  },
  {
   "key": "PR-S6-70",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006986,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive is disabled without Vendor and order management Create & Edit",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Part Library and Inventory → Create & Edit', 'Work orders → Order parts' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'."
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Part Library and Inventory → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data', and no 'Vendor and order management → Create & Edit'."
   ],
   "steps": [
    "Open \"Tasks\".",
@@ -6736,12 +6736,12 @@
  },
  {
   "key": "PR-S6-78",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006994,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A Quick Receive job line without See Financial Data is priced at its first cost",
   "preconditions": [
-   "Sign in as \"PR-S6-78 Receiver\", a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'Part Library and Inventory → Create & Edit', and no 'See Financial Data'.",
+   "Sign in as \"PR-S6-78 Receiver\", a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'Part Library and Inventory → Create & Edit', and no 'See Financial Data'.",
    "Have a second user, \"PR-S6-78 Buyer\", whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-78 Napa\", and a customer, \"PR-S6-78 Customer\".",
    "Have an inventory part \"PR-S6-78 Pad\" with a saved sell price of $18.00.",
@@ -6754,13 +6754,14 @@
    "Choose \"PR-S6-78 Napa\" in \"Vendor\".",
    "Type \"PR-S6-78-51\" in \"Vendor Invoice #\".",
    "Click \"+ Add Part\".",
-   "Type \"PR-S6-78 Pad\" in \"Part Number\" and choose it from the suggestions.",
+   "Type \"PR-S6-78 Pad\" in \"Part Number\".",
+   "Choose \"PR-S6-78 Pad\" from the suggestions.",
    "Choose the open work order in \"Destination\".",
    "Type 1 in \"Qty\".",
    "Click \"Receive Parts\".",
    "Sign in as \"PR-S6-78 Buyer\" in a private browser window.",
    "Open the work order.",
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open vendor invoice \"PR-S6-78-51\".",
    "Click \"Edit Vendor Invoice\".",
    "Type 10.00 as the cost of \"PR-S6-78 Pad\".",
@@ -6801,81 +6802,87 @@
    {
     "step": 6,
     "results": [
-     "The line shows \"PR-S6-78 Pad\"."
+     "The suggestions list \"PR-S6-78 Pad\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Destination\" shows the work order."
+     "The line shows \"PR-S6-78 Pad\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Receive Parts\" is enabled."
+     "\"Destination\" shows the work order."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The receipt is saved."
+     "\"Receive Parts\" is enabled."
     ]
    },
    {
     "step": 10,
     "results": [
-     "You are signed in as \"PR-S6-78 Buyer\"."
+     "The receipt is saved."
     ]
    },
    {
     "step": 11,
     "results": [
-     "\"PR-S6-78 Pad\" shows received with sell price $18.00, the part's saved sell price, and no cost."
+     "You are signed in as \"PR-S6-78 Buyer\"."
     ]
    },
    {
     "step": 12,
     "results": [
-     "The Vendor Invoices list opens."
+     "\"PR-S6-78 Pad\" shows received with sell price $18.00, the part's saved sell price, and no cost."
     ]
    },
    {
     "step": 13,
     "results": [
-     "It is held with the reason \"Line cost missing\"."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 14,
     "results": [
-     "The vendor invoice opens for editing."
+     "It is held with the reason \"Line cost missing\"."
     ]
    },
    {
     "step": 15,
     "results": [
-     "The cost reads $10.00."
+     "The vendor invoice opens for editing."
     ]
    },
    {
     "step": 16,
     "results": [
-     "The hold is gone: the vendor invoice page shows no hold badge, and \"PR-S6-78 Pad\" shows cost $10.00."
+     "The cost reads $10.00."
     ]
    },
    {
     "step": 17,
     "results": [
+     "The hold is gone: the vendor invoice page shows no hold badge, and \"PR-S6-78 Pad\" shows cost $10.00."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
      "\"PR-S6-78 Pad\" shows cost $10.00 and sell price $15.00 from the pricing matrix."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
   "refs": "SV-13719 (S6-R46 S6-R50)",
   "pictures": [],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
   "basis": [
    "S6-R46",
    "S6-R50"
@@ -7345,17 +7352,17 @@
  },
  {
   "key": "PR-S7-01",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007000,
   "folder_path": "PO and Receiving > Track delivery problems and corrections",
   "title": "Create Return on a vendor invoice opens with the vendor locked",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S7-1 Napa\".",
    "Have a vendor invoice \"PR-S7-1-310\" from \"PR-S7-1 Napa\", saved today, holding an inventory part \"PR-S7-1 Filter\" (quantity 2, cost $10.00) and a work order part \"PR-S7-1 Radiator\" (quantity 1, cost $400.00)."
   ],
   "steps": [
-   "Open \"Parts\" and then \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open vendor invoice \"PR-S7-1-310\".",
    "Click \"Create Return\".",
    "Click the link to the work order of \"PR-S7-1 Radiator\"."
@@ -8543,12 +8550,12 @@
  },
  {
   "key": "PR-S8-03",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007015,
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "After Receive Later the vendor invoice is received once on the same PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → View' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Part Library and Inventory → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S8-3 Napa\", with tax rate 0%.",
    "Have a work order created for this test with part \"PR-S8-3 Filter\" (quantity 2, cost $10.00, vendor \"PR-S8-3 Napa\"), ordered, with \"Receive Later\" already used so it shows \"Awaiting Vendor Invoice\"."
@@ -8560,7 +8567,7 @@
    "Click \"Receive\".",
    "Type \"PR-S8-3-60\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" and then \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the work order's PO.",
    "Open the PO's History."
   ],
@@ -8932,12 +8939,12 @@
  },
  {
   "key": "PR-S8-08",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007020,
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "A part sale offers no Receive Later",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → Create & Edit' and 'Work orders → Receive later'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → Create & Edit', 'Work orders → Receive later' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S8-8 Napa\", and a customer, \"PR-S8-8 Customer\".",
    "Have a part sale created for this test for \"PR-S8-8 Customer\" with part \"PR-S8-8 Brake Pad\" (quantity 1, cost $150.00, vendor \"PR-S8-8 Napa\"), ordered and not received."
@@ -8973,12 +8980,12 @@
  },
  {
   "key": "PR-S8-09",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007021,
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "An unknown cost shows blank and a no-charge cost shows $0.00",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S8-9 Napa\".",
    "Have a work order created for this test with part \"PR-S8-9 Hose\" (quantity 1, no cost entered, vendor \"PR-S8-9 Napa\") and part \"PR-S8-9 Clip\" (quantity 1, cost $0.00 entered by staff, vendor \"PR-S8-9 Napa\"), both ordered and not received."

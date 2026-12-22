@@ -1854,6 +1854,35 @@ Possible answers:
 
 ---
 
+## Question 116 — Staff without See Financial Data: how can they order, receive or invoice when the role editor turns it on?
+
+- Added 22 Dec 2026 (approved decision B1, QA lead "Yes, record Rule 156 and go ahead with all").
+- PRD ids: PRD v146 S16-R5, S16-R6, S9-R1, S6-R20, S9-N2, S16-R14; ShopView role editor (code read 22 Dec 2026)
+- Held cases: PR-INV-051, PR-S6-53, PR-S6-78, PR-S16-17, PR-S16-18, PR-S16-34, PR-INV-051-2, PR-S9-58
+
+The PRD says: S16-R5: "Staff with receiving permission can record quantities. Only staff with See Financial Data can see costs, selling prices, margins, taxes and totals. This includes any part cost displayed in Tasks or Receive…". S9-R1: "Staff without See Financial Data receive at the PO's cost, as today, so their receipt doesn't change an existing price." S6-R20: "Staff with receiving access but without the S6-R19 permissions can save the quantities received." S9-N2: "Invoicing a customer while a part cost is pending shows no supplier cost to staff without See Financial Data…". In today's ShopView (the role editor in the code we read, 22 Dec 2026): ticking "Work orders › Order parts" turns "See Financial Data" on and it can't be turned off while "Order parts" is ticked (a known ShopView rule, SV-8176), and "Part sales" and "Invoicing & payments" rights are cleared when "See Financial Data" is off. So a role with "Order parts" or "Invoicing & payments" and no "See Financial Data" can't be saved. The work order's Parts tab and its Receive button need "Order parts". Why it matters: 8 tests check what such staff see and save (receiving from the work order, Tasks money hidden, Receive Later, Quick Receive pricing, invoicing with a pending cost). A tester can't make the role they need, so these tests are on hold until you decide.
+
+Possible answers:
+- a) The PRD rules are for staff who receive through Vendor and order management › Create & Edit without "Order parts" (and invoice without See Financial Data is not possible). The role editor stays as today, and the tests use roles without "Order parts" (receiving from Tasks, PO detail or the Purchase Orders list, not from the work order's Receive button).  (Recommended: It keeps today's role editor, which already protects money with "Order parts", and every no-See-Financial-Data rule in S16-R5, S6-R20 and S9-R1 can still be tested on Tasks, PO detail and Receive Parts. Only the work order's own Receive button and invoicing need See Financial Data, as today.)
+- b) The role editor changes so "Order parts" (and invoicing) can be on without See Financial Data, and the PRD lists this in "Changes from today".
+- c) Something else: please say in the note.
+
+---
+
+## Question 117 — On New PO, does "Which line is this part for?" open on "Add" or on "Save & Close"?
+
+- Added 22 Dec 2026 (approved decision B4, QA lead "Yes, record Rule 156 and go ahead with all").
+- PRD ids: PRD v146 S3-R27, S1-R48, S3-R13; design master (New PO)
+- Held cases: PR-S3-07, PR-S3-08
+
+The PRD says: S3-R27: "When a chosen work order has more than one line, saving the part opens “Which line is this part for?” (S1-R48), and the part goes on the line staff choose. A work order with one line uses that line." On New PO a part goes into the parts table with "Add", and the PO is saved with "Save & Close", so "saving the part" could mean either click. The design opens the window after "Save & Close". Why it matters: two tests click "Add" and then "Save & Close" and expect the window at one of those clicks (and Cancel in it to keep the New PO window open). They are on hold until you answer. The test for a work order with one line is not held: no window opens on either click.
+
+Possible answers:
+- a) On "Add": the line is chosen as the part goes into the parts table, so the table shows the line before the PO is saved.  (Recommended: Staff then see the line on each part before saving, can change it, and Save & Close doesn't open one window per part. Tasks Add Part (S1-R48) also asks when the part is added.)
+- b) On "Save & Close", once for each part whose work order has more than one line.
+
+---
+
 ## Appendix A — Withdrawn (not for the page; kept for the record)
 
 Raised by the "What must not change" worker and withdrawn the same day because the sources already answer them (copied from `drafts/PO-QUESTIONS-W8.md`):

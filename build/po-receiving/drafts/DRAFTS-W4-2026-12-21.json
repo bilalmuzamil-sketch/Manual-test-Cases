@@ -3905,8 +3905,8 @@
  },
  {
   "key": "PR-S9-58",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007085,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "Invoicing with a pending part cost shows no cost without the permission",
   "preconditions": [
@@ -3935,13 +3935,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
   "refs": "SV-13722 (S9-N2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-3-work-order-s2-1051-invoiced-air-filters-received-oil-filters.png"
   ],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
   "basis": [
    "S9-N2"
   ],

@@ -1,12 +1,12 @@
 [
  {
   "key": "PR-S14-01",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007310,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Edit a work-order part number on the Tasks Receive tab",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S14-01 Vendor\".",
@@ -21,7 +21,7 @@
    "Type \"PR-S14-01-NEW\".",
    "Click the row's \"Save\".",
    "Click the work-order number on the row.",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO whose vendor is \"PR-S14-01 Vendor\".",
    "Open \"Parts\" → \"Catalog\".",
    "Search \"PR-S14-01-OLD\".",
@@ -117,8 +117,8 @@
  },
  {
   "key": "PR-S14-02",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007311,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Edit a part-sale part number in Receive Parts, then receive it",
   "preconditions": [
@@ -135,7 +135,7 @@
    "Type \"PR-S14-02-NEW\".",
    "Type \"PR-S14-02-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\" at the bottom of the window.",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "In the global search at the top of the page, type \"PR-S14-02-NEW\".",
    "Open that PO."
   ],
@@ -211,8 +211,8 @@
  },
  {
   "key": "PR-S14-03",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007312,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Edit a work-order part number on PO detail before receiving",
   "preconditions": [
@@ -223,7 +223,7 @@
    "Have a work order created for this test with one approved line holding vendor part \"PR-S14-03-OLD\" (description \"PR-S14-03 Brake Pad\"), quantity 2, cost $40.00, ordered from \"PR-S14-03 Vendor\" with the part's \"Order\" button on the work order, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open that PO.",
    "Click the line's part number.",
    "Type \"PR-S14-03-NEW\".",
@@ -282,12 +282,12 @@
  },
  {
   "key": "PR-S14-04",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007313,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Part number locks after part of the line is received",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S14-04 Vendor\".",
@@ -391,12 +391,12 @@
  },
  {
   "key": "PR-S14-05",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007314,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Part number locks once the part sale is invoiced",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View', 'See Financial Data' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View', 'See Financial Data' and 'Invoicing & payments → Create & Edit'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S14-05 Vendor\".",
@@ -507,12 +507,12 @@
  },
  {
   "key": "PR-S14-06",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007315,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Part number locks once the work order is invoiced",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit', 'See Financial Data' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit', 'See Financial Data' and 'Invoicing & payments → Create & Edit'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
@@ -609,12 +609,12 @@
  },
  {
   "key": "PR-S14-07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007316,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "An empty part number stays editable on an invoiced work order",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit', 'See Financial Data' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit', 'See Financial Data' and 'Invoicing & payments → Create & Edit'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
@@ -667,19 +667,19 @@
  },
  {
   "key": "PR-S14-08",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007317,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Part number locks on a cancelled line on PO detail",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S14-08 Vendor\".",
    "Have a work order created for this test with one approved line holding vendor part \"PR-S14-08-CL\" (description \"PR-S14-08 Clamp\"), quantity 2, cost $10.00, ordered from \"PR-S14-08 Vendor\" with the part's \"Order\" button on the work order, nothing received, and its 2 unreceived units cancelled with \"Cancel\" on PO detail."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open that PO.",
    "Hover over the line's part number.",
    "Go to \"Tasks\".",
@@ -826,8 +826,8 @@
  },
  {
   "key": "PR-S14-10",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007319,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Fill an inventory line's missing part number on the Tasks Receive tab",
   "preconditions": [
@@ -843,7 +843,7 @@
    "Click the empty part number on the row.",
    "Type \"PR-S14-10-WB\".",
    "Click the row's \"Save\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open that PO."
   ],
   "expected": [
@@ -1018,8 +1018,8 @@
  },
  {
   "key": "PR-S14-12",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007321,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Pick a different part for an inventory line on PO detail",
   "preconditions": [
@@ -1031,7 +1031,7 @@
    "Have an inventory PO created for this test for \"PR-S14-12 Vendor\" with one line for \"PR-S14-12-A\", quantity 2, cost $12.00, ordered on PO detail, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open that PO.",
    "Click the line's Part Number cell.",
    "Pick \"PR-S14-12-B\".",
@@ -1083,8 +1083,8 @@
  },
  {
   "key": "PR-S14-13",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007322,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Inventory line part is locked on PO detail after a partial receipt",
   "preconditions": [
@@ -1095,7 +1095,7 @@
    "Have an inventory PO created for this test for \"PR-S14-13 Vendor\" with one line for \"PR-S14-13-A\", quantity 4, cost $12.00, ordered, and 1 of the 4 received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open that PO.",
    "Hover over the line's part number.",
    "Click the line's part number."
@@ -1141,12 +1141,12 @@
  },
  {
   "key": "PR-S14-14",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007323,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "A receiver without Part Library rights can edit the part number",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure that role does not have 'Part Library and Inventory → Create & Edit' or 'Vendor and order management → Create & Edit'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -1221,12 +1221,12 @@
  },
  {
   "key": "PR-S14-15",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007324,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "A line the user can't receive is read-only with no tooltip",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure that role does not have 'Vendor and order management → Create & Edit'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -1289,12 +1289,12 @@
  },
  {
   "key": "PR-S14-16",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007325,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Only the first lock reason shows on a received, invoiced part",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View', 'See Financial Data' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View', 'See Financial Data' and 'Invoicing & payments → Create & Edit'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S14-16 Vendor\".",
@@ -1571,12 +1571,12 @@
  },
  {
   "key": "PR-S14-19",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007328,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Work-order part description stays editable after receipt",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S14-19 Vendor\".",
@@ -2215,8 +2215,8 @@
  },
  {
   "key": "PR-S14-27",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007336,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Receiving under an old number changes Last received, not Current",
   "preconditions": [
@@ -2232,7 +2232,7 @@
    "Search \"PR-S14-27-OF51\".",
    "Click the blue part number on the row.",
    "Click \"Close\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"Receive\" on that PO's row.",
    "In the line's Part Number, type \"PR-S14-27-OF50\".",
    "Type \"PR-S14-27-INV\" in \"Vendor Invoice #\".",
@@ -2479,8 +2479,8 @@
  },
  {
   "key": "PR-S14-30",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007339,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "A receipt still saves while a number conflict stays unsaved",
   "preconditions": [
@@ -2498,7 +2498,7 @@
    "Type \"PR-S14-30-AB456\" in \"Alternate or superseded part number\".",
    "Click \"Add Number\".",
    "Click \"Close\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"Receive\" on that PO's row.",
    "Type \"PR-S14-30-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
@@ -3718,12 +3718,12 @@
  },
  {
   "key": "PR-S14-45",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007354,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "PO history keeps the ordered number after the part number is edited",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S14-45 Vendor\".",
@@ -3736,7 +3736,7 @@
    "Click the part number on the row.",
    "Type \"PR-S14-45-NEW\".",
    "Click the row's \"Save\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\".",
    "Search \"PR-S14-45-OLD\" on the history page."
@@ -3818,12 +3818,12 @@
  },
  {
   "key": "PR-S14-46",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007355,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "History shows the number actually received",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S14-46 Vendor\".",
@@ -3940,12 +3940,12 @@
  },
  {
   "key": "PR-S14-47",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007356,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
   "title": "Old POs and issued invoices keep their numbers after a Current change",
   "preconditions": [
-   "Sign in as a user whose role has 'Part Library and Inventory → Create & Edit', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Part Library and Inventory → Create & Edit', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Invoicing & payments → Create & Edit'.",
    "Work at a location you can access.",
    "Have a vendor created for this test, \"PR-S14-47 Vendor\".",
    "Have an inventory part created for this test at this location, part number \"PR-S14-47-OF51\", description \"PR-S14-47 Oil Filter\", quantity on hand 3.",
@@ -4040,8 +4040,8 @@
  },
  {
   "key": "PR-S15-01",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007357,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "A fully received PO leaves the list and search still finds it",
   "preconditions": [
@@ -4052,7 +4052,7 @@
    "Have a second inventory PO created for this test for \"PR-S15-01 Vendor\" with one line \"PR-S15-01-B\", quantity 2, cost $5.00, ordered, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"Receive\" on the row of the PO holding \"PR-S15-01-B\".",
    "Type \"PR-S15-01-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
@@ -4114,12 +4114,12 @@
  },
  {
   "key": "PR-S15-02",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007358,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Find a fully received PO by part number and work-order number",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-02 Vendor\".",
@@ -4129,7 +4129,7 @@
    "In the global search at the top of the page, type \"PR-S15-02-RD\".",
    "Clear the search.",
    "Type the work order's number in the global search.",
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Type \"PR-S15-02-INV\" in its search.",
    "Clear the search.",
    "Type the work order's number in the Vendor Invoices search."
@@ -4284,8 +4284,8 @@
  },
  {
   "key": "PR-S15-05",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007361,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "A partly received PO and a PO with no lines stay listed",
   "preconditions": [
@@ -4296,7 +4296,7 @@
    "Have an inventory PO created for this test for \"PR-S15-05 Vendor\" with no lines, saved as a draft."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\"."
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
   ],
   "expected": [
    {
@@ -4321,8 +4321,8 @@
  },
  {
   "key": "PR-S15-06",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007362,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Purchase Orders list shows receipts and vendor invoices of open POs",
   "preconditions": [
@@ -4332,7 +4332,7 @@
    "Have an inventory PO created for this test for \"PR-S15-06 Vendor\" with one line \"PR-S15-06-A\", quantity 3, cost $4.00, ordered, and 1 of the 3 received on vendor invoice \"PR-S15-06-INV\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\"."
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
   ],
   "expected": [
    {
@@ -4356,12 +4356,12 @@
  },
  {
   "key": "PR-S15-07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007363,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "PO history shows who changed a cost, when, and the old and new cost",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -4375,7 +4375,7 @@
    "Click the cost on the row.",
    "Type 45.",
    "Click the row's \"Save\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -4451,8 +4451,8 @@
  },
  {
   "key": "PR-S15-08",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007364,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "PO history shows who changed a quantity, with old and new values",
   "preconditions": [
@@ -4462,11 +4462,11 @@
    "Have an inventory PO created for this test for \"PR-S15-08 Vendor\" with one line \"PR-S15-08-A\", quantity 2, cost $10.00, ordered on PO detail, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Change the line's quantity to 3.",
    "Save the line the way PO detail offers.",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -4529,8 +4529,8 @@
  },
  {
   "key": "PR-S15-09",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007365,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "PO history hides money from users without See Financial Data",
   "preconditions": [
@@ -4541,7 +4541,7 @@
    "Have an inventory PO created for this test for \"PR-S15-09 Vendor\" with one line \"PR-S15-09-A\", quantity 2, cost $10.00, ordered, with its cost later changed from $10.00 to $12.00 by a user with See Financial Data."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -4583,8 +4583,8 @@
  },
  {
   "key": "PR-S15-10",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007366,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Moving a line keeps both destinations in the histories",
   "preconditions": [
@@ -4597,7 +4597,7 @@
   ],
   "steps": [
    "Move the part line to the second work order the way the product owner names.",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\".",
    "Open the first work order.",
@@ -4684,8 +4684,8 @@
  },
  {
   "key": "PR-S15-11",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007367,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Adding a part to a draft inventory PO records Added to PO only",
   "preconditions": [
@@ -4697,13 +4697,13 @@
    "Have an inventory part created for this test, \"PR-S15-11-A\", description \"PR-S15-11 Air Filter\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the draft PO.",
    "Click \"Add Part\".",
    "Choose \"PR-S15-11-A\".",
    "Type quantity 3.",
    "Click \"Add Part\" to save the line.",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -4781,12 +4781,12 @@
  },
  {
   "key": "PR-S15-12",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007368,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Ordering a work-order part records Added to PO and Ordered",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -4799,7 +4799,7 @@
    "Expand the work order's group.",
    "Tick the row.",
    "Click \"Order\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -4871,8 +4871,8 @@
  },
  {
   "key": "PR-S15-13",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007369,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Ordering a part-sale part records Added to PO and Ordered",
   "preconditions": [
@@ -4888,7 +4888,7 @@
    "Expand the part sale's group.",
    "Tick the row.",
    "Click \"Order\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -4957,8 +4957,8 @@
  },
  {
   "key": "PR-S15-14",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007370,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Draft, order and receipt each add their own history event",
   "preconditions": [
@@ -4969,14 +4969,14 @@
    "Have an inventory PO created for this test for \"PR-S15-14 Vendor\" with one line \"PR-S15-14-A\", quantity 2, cost $10.00, still Draft."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Click \"Order\".",
    "Click \"Receive\".",
    "Change Qty Received to 1.",
    "Type \"PR-S15-14-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -5061,8 +5061,8 @@
  },
  {
   "key": "PR-S15-15",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007371,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Printing or downloading a draft PO does not record Ordered",
   "preconditions": [
@@ -5073,12 +5073,12 @@
    "Have an inventory PO created for this test for \"PR-S15-15 Vendor\" with one line \"PR-S15-15-A\", quantity 2, cost $10.00, still Draft."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Print the PO.",
    "Download the PO.",
    "Email the PO to a test address.",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -5147,8 +5147,8 @@
  },
  {
   "key": "PR-S15-16",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007372,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Phone-order details entered later keep the placement time separate",
   "preconditions": [
@@ -5159,7 +5159,7 @@
    "Have an inventory PO created for this test for \"PR-S15-16 Vendor\" with no lines, still Draft."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Set \"Phoned in at\" to one hour ago.",
    "Click \"Order\".",
@@ -5167,7 +5167,7 @@
    "Choose \"PR-S15-16-A\".",
    "Type quantity 2.",
    "Click \"Add Part\" to save the line.",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -5257,8 +5257,8 @@
  },
  {
   "key": "PR-S15-17",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007373,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Each partial receipt adds its own Received event",
   "preconditions": [
@@ -5268,7 +5268,7 @@
    "Have an inventory PO created for this test for \"PR-S15-17 Vendor\" with one line \"PR-S15-17-A\", quantity 4, cost $10.00, ordered on PO detail, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"Receive\" on the PO's row.",
    "Change Qty Received to 1.",
    "Type \"PR-S15-17-INV1\" in \"Vendor Invoice #\".",
@@ -5364,8 +5364,8 @@
  },
  {
   "key": "PR-S15-18",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007374,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "A view-only user sees PO history without money or edit rights",
   "preconditions": [
@@ -5376,7 +5376,7 @@
    "Have a work order created for this test with one approved line holding vendor part \"PR-S15-18-BP\", quantity 2, cost $40.00, ordered from vendor \"PR-S15-18 Vendor\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
   ],
@@ -5419,12 +5419,12 @@
  },
  {
   "key": "PR-S15-19",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007375,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "A new work-order PO lists each vendor's order separately",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have two vendors created for this test, \"PR-S15-19 Napa\" and \"PR-S15-19 Parts Co\".",
@@ -5434,7 +5434,7 @@
    "Open the work order.",
    "Click \"Order\" on \"PR-S15-19-A\".",
    "Click \"Order\" on \"PR-S15-19-B\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open that PO."
   ],
   "expected": [
@@ -5486,8 +5486,8 @@
  },
  {
   "key": "PR-S15-20",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007376,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Inventory orders for two vendors go on separate POs",
   "preconditions": [
@@ -5501,7 +5501,7 @@
    "Click the \"Inventory\" tab.",
    "Click \"Order\" on the \"PR-S15-20-A\" row.",
    "Click \"Order\" on the \"PR-S15-20-B\" row.",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\"."
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
   ],
   "expected": [
    {
@@ -5634,12 +5634,12 @@
  },
  {
   "key": "PR-S15-22",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007378,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Work order Audit Log records an undone placement",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-22 Vendor\".",
@@ -5733,12 +5733,12 @@
  },
  {
   "key": "PR-S15-23",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007379,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Work order Audit Log records vendor, part, quantity and cost changes",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have two vendors created for this test, \"PR-S15-23 Vendor\" and \"PR-S15-23 Vendor Two\".",
@@ -6131,12 +6131,13 @@
  },
  {
   "key": "PR-S15-26",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007382,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Freight on an inventory receipt does not show on Part History",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View', 'View History Logs' and 'See Financial Data'.",
+   "Use a role that already has 'View History Logs', for example the built-in Admin role: the role editor no longer shows that switch, so a role made today cannot be given it.",
    "Work at a location you can access.",
    "Have a vendor created for this test, \"PR-S15-26 Vendor\".",
    "Have an inventory part created for this test, \"PR-S15-26-A\", description \"PR-S15-26 Air Filter\", quantity on hand 0.",
@@ -6225,19 +6226,19 @@
  },
  {
   "key": "PR-S15-27",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007383,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Work order Audit Log records a deleted vendor invoice",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-27 Vendor\".",
    "Have a work order created for this test with one approved line holding vendor part \"PR-S15-27-BP\" (description \"PR-S15-27 Brake Pad\"), quantity 1, cost $40.00, ordered from \"PR-S15-27 Vendor\" and received on unpaid vendor invoice \"PR-S15-27-INV\" in an open period."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on vendor invoice \"PR-S15-27-INV\".",
    "Click \"Delete Vendor Invoice\".",
    "Confirm the deletion.",
@@ -6305,18 +6306,18 @@
  },
  {
   "key": "PR-S15-28",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007384,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Work order Audit Log records Not A Separate Vendor Invoice",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Have two locations, \"PR-S15-28 North\" and \"PR-S15-28 South\", that this user can both access.",
    "Have a vendor created for this test, \"PR-S15-28 Vendor\".",
    "Have a work order at \"PR-S15-28 South\" created for this test whose part \"PR-S15-28-BP\", quantity 1, cost $40.00, was received on vendor invoice \"PR-S15-28-INV\", which is held because the same supplier document was already recorded at \"PR-S15-28 North\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on \"PR-S15-28-INV\".",
    "Click \"Not A Separate Vendor Invoice\".",
    "Open the work order.",
@@ -6442,12 +6443,12 @@
  },
  {
   "key": "PR-S15-30",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007386,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Work order Audit Log records a PO number being assigned",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-30 Vendor\".",
@@ -6498,12 +6499,12 @@
  },
  {
   "key": "PR-S15-31",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007387,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Work order Audit Log records Receive Later",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work orders → Receive later' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
@@ -6653,8 +6654,8 @@
  },
  {
   "key": "PR-S15-33",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007389,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "PO history page has Who, Event, Date, Time and Search, newest first",
   "preconditions": [
@@ -6665,7 +6666,7 @@
    "Have an inventory PO created for this test for \"PR-S15-33 Vendor\" with one line \"PR-S15-33-A\", quantity 2, cost $10.00, added as a draft and then ordered."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\".",
    "Type \"Ordered\" in \"Search\".",
@@ -6721,8 +6722,8 @@
  },
  {
   "key": "PR-S15-34",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007390,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Vendor invoice history page opens from the row menu",
   "preconditions": [
@@ -6732,7 +6733,7 @@
    "Have an inventory PO created for this test for \"PR-S15-34 Vendor\" with one line \"PR-S15-34-A\", quantity 1, cost $10.00, ordered and received on vendor invoice \"PR-S15-34-INV\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on \"PR-S15-34-INV\".",
    "Click \"History\".",
    "Click \"Vendor Invoices\" in the breadcrumb."
@@ -6779,8 +6780,8 @@
  },
  {
   "key": "PR-S15-35",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007391,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "PO history loads 50 events at a time",
   "preconditions": [
@@ -6790,7 +6791,7 @@
    "Have an inventory PO created for this test for \"PR-S15-35 Vendor\" with 30 lines added one at a time (parts \"PR-S15-35-01\" to \"PR-S15-35-30\", quantity 1, cost $1.00 each) and then ordered, so its history holds at least 55 events."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\".",
    "Scroll to the bottom of the list."
@@ -6836,19 +6837,19 @@
  },
  {
   "key": "PR-S15-36",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007392,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Vendor column shows the first vendor and +N with all vendors in a tooltip",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have two vendors created for this test, \"PR-S15-36 Napa\" and \"PR-S15-36 Parts Co\".",
    "Have a work order created for this test with two approved lines, \"PR-S15-36-A\" quantity 1 cost $30.00 ordered first from \"PR-S15-36 Napa\", and \"PR-S15-36-B\" quantity 1 cost $20.00 ordered after it from \"PR-S15-36 Parts Co\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Hover over \"PR-S15-36 Napa +1\"."
   ],
   "expected": [
@@ -6880,19 +6881,19 @@
  },
  {
   "key": "PR-S15-37",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007393,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "PO detail shows each vendor order's placement and delivery state",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have two vendors created for this test, \"PR-S15-37 Napa\" and \"PR-S15-37 Parts Co\".",
    "Have a work order created for this test with \"PR-S15-37-A\" quantity 1 cost $30.00 ordered from \"PR-S15-37 Napa\" and fully received, and \"PR-S15-37-B\" quantity 1 cost $20.00 ordered from \"PR-S15-37 Parts Co\" and not received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO."
   ],
   "expected": [
@@ -6925,8 +6926,8 @@
  },
  {
   "key": "PR-S15-38",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007394,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Purchase Orders Audit Log opens from the menu beside New PO",
   "preconditions": [
@@ -6936,7 +6937,7 @@
    "Have an inventory PO created for this test for \"PR-S15-38 Vendor\" with one line \"PR-S15-38-A\", quantity 1, cost $10.00, added as a draft and then ordered."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"⋮\" to the right of \"New PO\".",
    "Click \"Audit Log\".",
    "Type this test's PO number in Search."
@@ -6983,8 +6984,8 @@
  },
  {
   "key": "PR-S15-39",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007395,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Purchase Orders Audit Log loads 50 events at a time",
   "preconditions": [
@@ -6993,7 +6994,7 @@
    "Make sure the Purchase Orders list's Audit Log at this location holds more than 55 events (create and order POs for this test until it does)."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"⋮\" to the right of \"New PO\".",
    "Click \"Audit Log\".",
    "Scroll to the bottom of the modal."
@@ -7038,8 +7039,8 @@
  },
  {
   "key": "PR-S15-40",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007396,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "A deleted PO's events stay in the Audit Log under its number",
   "preconditions": [
@@ -7050,7 +7051,7 @@
    "Have an inventory PO at \"PR-S15-40 South\" created for this test for \"PR-S15-40 Vendor\", one line \"PR-S15-40-B\", quantity 1, cost $10.00, ordered; note its PO number."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the \"PR-S15-40 North\" PO.",
    "Click \"⋮\" on PO detail.",
    "Click \"Delete PO\".",
@@ -7120,8 +7121,8 @@
  },
  {
   "key": "PR-S15-41",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007397,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "A view-only user sees work-order events in the list Audit Log, money hidden",
   "preconditions": [
@@ -7132,7 +7133,7 @@
    "Have a work order created for this test with part \"PR-S15-41-BP\", quantity 1, cost $40.00, ordered from vendor \"PR-S15-41 Vendor\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"⋮\" to the right of \"New PO\".",
    "Click \"Audit Log\"."
   ],
@@ -7171,8 +7172,8 @@
  },
  {
   "key": "PR-S15-42",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007398,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "PO history load failure shows Try Again",
   "preconditions": [
@@ -7183,7 +7184,7 @@
    "A developer makes the PO history fail to load during step 3 and lets it load again at step 4."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\" while the history cannot load.",
    "Wait until the developer lets the history load again.",
@@ -7235,8 +7236,8 @@
  },
  {
   "key": "PR-S15-43",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007399,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Purchase Orders Audit Log load failure shows Try Again",
   "preconditions": [
@@ -7245,7 +7246,7 @@
    "A developer makes the Purchase Orders Audit Log fail to load during step 3 and lets it load again at step 4."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"⋮\" to the right of \"New PO\".",
    "Click \"Audit Log\" while it cannot load.",
    "Wait until the developer lets the Audit Log load again.",
@@ -7296,8 +7297,8 @@
  },
  {
   "key": "PR-S15-44",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007400,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Receive Selected shows after one PO is ticked",
   "preconditions": [
@@ -7307,7 +7308,7 @@
    "Have an inventory PO created for this test for \"PR-S15-44 Vendor\" with one line \"PR-S15-44-A\", quantity 2, cost $10.00, ordered on PO detail, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Tick this test's PO.",
    "Click \"Receive Selected\".",
    "Click \"Purchase Orders\" in the breadcrumb."
@@ -7355,8 +7356,8 @@
  },
  {
   "key": "PR-S15-45",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007401,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Header checkbox ticks all POs and shows a dash for some",
   "preconditions": [
@@ -7367,7 +7368,7 @@
    "Have a second inventory PO created for this test for \"PR-S15-45 Vendor\", one line \"PR-S15-45-B\", quantity 1, cost $10.00, ordered."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Tick one of this test's POs.",
    "Click the header checkbox.",
    "Click the header checkbox again."
@@ -7413,8 +7414,8 @@
  },
  {
   "key": "PR-S15-46",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007402,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Receive Selected is disabled when the ticked POs have nothing to receive",
   "preconditions": [
@@ -7425,7 +7426,7 @@
    "Have an inventory PO created for this test for \"PR-S15-46 Vendor\" with one line \"PR-S15-46-A\", quantity 1, cost $10.00, ordered on PO detail, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Tick the PO with no lines.",
    "Hover over \"Receive Selected\".",
    "Tick the PO holding \"PR-S15-46-A\".",
@@ -7477,8 +7478,8 @@
  },
  {
   "key": "PR-S15-47",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007403,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "A view-only user cannot tick POs",
   "preconditions": [
@@ -7488,7 +7489,7 @@
    "Have an inventory PO created for this test for vendor \"PR-S15-47 Vendor\", one line \"PR-S15-47-A\", quantity 1, cost $10.00, ordered."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\"."
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
   ],
   "expected": [
    {
@@ -7513,12 +7514,12 @@
  },
  {
   "key": "PR-S15-48",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007404,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "PO detail opened from Tasks shows Tasks › Purchase Orders breadcrumbs",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-48 Vendor\".",
@@ -7578,8 +7579,8 @@
  },
  {
   "key": "PR-S15-49",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007405,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "PO detail opened from the list shows Purchase Orders breadcrumbs",
   "preconditions": [
@@ -7589,7 +7590,7 @@
    "Have an inventory PO created for this test for \"PR-S15-49 Vendor\" with one line \"PR-S15-49-A\", quantity 1, cost $10.00, ordered on PO detail, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open this test's PO.",
    "Click \"Purchase Orders\" in the breadcrumb."
   ],
@@ -7627,8 +7628,8 @@
  },
  {
   "key": "PR-S15-50",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007406,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Vendor invoice page opened from the list shows its breadcrumbs",
   "preconditions": [
@@ -7638,7 +7639,7 @@
    "Have an inventory PO created for this test for \"PR-S15-50 Vendor\" with one line \"PR-S15-50-A\", quantity 1, cost $10.00, received on vendor invoice \"PR-S15-50-INV\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open \"PR-S15-50-INV\"."
   ],
   "expected": [
@@ -7669,12 +7670,12 @@
  },
  {
   "key": "PR-S15-51",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007407,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Vendor invoice page opened from Receive Parts shows its breadcrumbs",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-51 Vendor\".",
@@ -7754,8 +7755,8 @@
  },
  {
   "key": "PR-S15-52",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007408,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Create Return shows breadcrumbs from a vendor invoice and from Returns",
   "preconditions": [
@@ -7765,11 +7766,11 @@
    "Have an inventory PO created for this test for \"PR-S15-52 Vendor\" with one line \"PR-S15-52-A\", quantity 2, cost $10.00, received on vendor invoice \"PR-S15-52-INV\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open \"PR-S15-52-INV\".",
    "Click \"Create Return\".",
    "Click \"Vendor Invoices\" in the breadcrumb.",
-   "Open \"Parts\" → \"Vendors\" → \"Returns\".",
+   "Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"Create Return\".",
    "Click \"Returns\" in the breadcrumb."
   ],
@@ -7832,8 +7833,8 @@
  },
  {
   "key": "PR-S15-53",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007409,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Create Credit shows breadcrumbs from a vendor invoice and from Returns",
   "preconditions": [
@@ -7843,10 +7844,10 @@
    "Have an inventory PO created for this test for \"PR-S15-53 Vendor\" with one line \"PR-S15-53-A\", quantity 2, cost $10.00, received on vendor invoice \"PR-S15-53-INV\"."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open \"PR-S15-53-INV\".",
    "Click \"Create Credit\".",
-   "Open \"Parts\" → \"Vendors\" → \"Returns\".",
+   "Click \"Returns\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"Create Credit\"."
   ],
   "expected": [
@@ -7950,8 +7951,8 @@
  },
  {
   "key": "PR-S15-55",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007411,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "A PO whose remaining lines were all cancelled leaves the list",
   "preconditions": [
@@ -7962,7 +7963,7 @@
    "Have a second inventory PO created for this test for \"PR-S15-55 Vendor\" with one line \"PR-S15-55-B\", quantity 1, cost $10.00, ordered and not received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\"."
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
   ],
   "expected": [
    {
@@ -7987,8 +7988,8 @@
  },
  {
   "key": "PR-S15-56",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007412,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "A PO with no lines has Receive, and Add Part and History in its menu",
   "preconditions": [
@@ -7998,7 +7999,7 @@
    "Have an inventory PO created for this test for \"PR-S15-56 Vendor\" with no lines, saved as a draft."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on the PO's row.",
    "Click \"Receive\" on the PO's row.",
    "Click \"Cancel\"."
@@ -8044,8 +8045,8 @@
  },
  {
   "key": "PR-S15-57",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007413,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
   "title": "Receive is disabled on an inventory PO with no vendor",
   "preconditions": [
@@ -8055,7 +8056,7 @@
    "Have another inventory PO created for this test for vendor \"PR-S15-57 Vendor\" with one line \"PR-S15-57-B\", quantity 1, ordered."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Hover over the disabled \"Receive\"."
   ],
   "expected": [
@@ -8186,8 +8187,8 @@
  },
  {
   "key": "PR-S15-S02",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007416,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "An older PO's history shows the incomplete-history notice",
   "preconditions": [
@@ -8200,7 +8201,7 @@
    "After deployment, have a new inventory PO created for this test for \"PR-S15-S02 Vendor\", one line \"PR-S15-S02-B\", quantity 1, cost $10.00, ordered."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on the older PO's row.",
    "Click \"History\".",
    "Click \"Purchase Orders\" in the breadcrumb.",
@@ -8264,13 +8265,13 @@
  },
  {
   "key": "PR-S15-S03",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007417,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "An open PO from before release keeps its data and shows on Receive",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access, and note its time zone.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-S03 Vendor\".",
@@ -8278,7 +8279,7 @@
    "Before the feature is deployed to staging, have a screenshot taken of that PO's detail page (attached to this case)."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Go to \"Tasks\".",
    "Click the \"Receive\" tab.",
@@ -8340,13 +8341,13 @@
  },
  {
   "key": "PR-S15-S04",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007418,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "An open PO from before release has no Overdue pill on release day",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access, and note its time zone.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-S04 Vendor\".",
@@ -8358,7 +8359,7 @@
    "Click the \"Receive\" tab.",
    "Expand the group.",
    "Click the PO number on the row.",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\"."
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
   ],
   "expected": [
    {
@@ -8408,13 +8409,13 @@
  },
  {
   "key": "PR-S15-S05",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007419,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Overdue starts counting from release day for a PO open then",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access, and note its time zone.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-S05 Vendor\".",
@@ -8521,8 +8522,8 @@
  },
  {
   "key": "PR-S15-S07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007421,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Release does not combine, split or renumber existing POs",
   "preconditions": [
@@ -8535,7 +8536,7 @@
    "After deployment, make sure Settings → Work Orders → 'Alternate purchase order numbering' is turned on."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"New PO\".",
    "Choose vendor \"PR-S15-S07 Napa\".",
    "Click \"Save as Draft\"."
@@ -8580,8 +8581,8 @@
  },
  {
   "key": "PR-S15-S08",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007422,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Vendor invoices already in QuickBooks stay unchanged after release",
   "preconditions": [
@@ -8596,7 +8597,7 @@
   "steps": [
    "Open the QuickBooks test company's bills.",
    "Open the attached before screenshots side by side with the bills.",
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Take a screenshot of both vendor invoice rows."
   ],
   "expected": [
@@ -8674,13 +8675,13 @@
  },
  {
   "key": "PR-S15-S10",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007424,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Receive Later used before release is kept",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work orders → Receive later' and 'See Financial Data'.",
    "Work at a location you can access, and note its time zone.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
@@ -8732,20 +8733,20 @@
  },
  {
   "key": "PR-S15-S11",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007425,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Deleting a release-day PO with a work-order line returns nothing to Tasks",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access, and note its time zone.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-S11 Vendor\".",
    "Before the feature is deployed to staging, have a work order created for this test with one vendor part \"PR-S15-S11-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S11 Vendor\", nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Click \"⋮\" on PO detail.",
    "Click \"Delete PO\".",
@@ -8820,8 +8821,8 @@
  },
  {
   "key": "PR-S15-S12",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007426,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Deleting a release-day PO with a part-sale line returns nothing to Tasks",
   "preconditions": [
@@ -8833,7 +8834,7 @@
    "Before the feature is deployed to staging, have a part sale created for this test with one vendor part \"PR-S15-S12-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S12 Vendor\", nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Click \"⋮\" on PO detail.",
    "Click \"Delete PO\".",
@@ -8908,8 +8909,8 @@
  },
  {
   "key": "PR-S15-S13",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007427,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Deleting a release-day PO with a inventory line returns nothing to Tasks",
   "preconditions": [
@@ -8921,7 +8922,7 @@
    "Before the feature is deployed to staging, have an inventory PO created for this test for \"PR-S15-S13 Vendor\" with one line \"PR-S15-S13-A\", quantity 2, cost $10.00, ordered, nothing received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Click \"⋮\" on PO detail.",
    "Click \"Delete PO\".",
@@ -8996,8 +8997,8 @@
  },
  {
   "key": "PR-S15-S14",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007428,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Cancel on the Delete PO confirmation keeps a release-day PO",
   "preconditions": [
@@ -9008,7 +9009,7 @@
    "Before the feature is deployed to staging, have an inventory PO created for this test for \"PR-S15-S14 Vendor\" with two lines, \"PR-S15-S14-A\" quantity 2 cost $10.00 fully received on vendor invoice \"PR-S15-S14-INV\", and \"PR-S15-S14-B\" quantity 3 cost $5.00 not received."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Click \"⋮\" on PO detail.",
    "Click \"Delete PO\".",
@@ -9061,27 +9062,27 @@
  },
  {
   "key": "PR-S15-S15",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007429,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "A legacy multi-vendor PO keeps its identity when one vendor is received",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access, and note its time zone.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have two vendors created for this test, \"PR-S15-S15 Napa\" and \"PR-S15-S15 Parts Co\".",
    "Before the feature is deployed to staging, have a work order created for this test whose PO holds two lines, \"PR-S15-S15-A\" quantity 1 cost $30.00 from \"PR-S15-S15 Napa\" and \"PR-S15-S15-B\" quantity 2 cost $20.00 from \"PR-S15-S15 Parts Co\", both ordered, nothing received; note the PO number and screenshot PO detail (attached to this case)."
   ],
   "steps": [
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"Receive\" on the PO's row.",
    "Choose vendor \"PR-S15-S15 Napa\".",
    "Type \"PR-S15-S15-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\"."
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
   ],
   "expected": [
    {
@@ -9148,8 +9149,8 @@
  },
  {
   "key": "PR-S15-S16",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007430,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "A completed PO from before release keeps its number and vendor invoice",
   "preconditions": [
@@ -9162,7 +9163,7 @@
   "steps": [
    "Type the noted PO number in the global search.",
    "Open it.",
-   "Open \"Parts\" → \"Vendors\" → \"Vendor Invoices\"."
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
   ],
   "expected": [
    {
@@ -9198,8 +9199,8 @@
  },
  {
   "key": "PR-S15-S17",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007431,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "New purchases go on the most recent PO of a work order with several",
   "preconditions": [
@@ -9214,7 +9215,7 @@
    "Open the work order.",
    "Add a new approved vendor part \"PR-S15-S17-C\", quantity 1, cost $15.00, vendor \"PR-S15-S17 Vendor\".",
    "Click \"Order\" on \"PR-S15-S17-C\".",
-   "Open \"Parts\" → \"Vendors\" → \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the newer noted PO.",
    "Click \"Purchase Orders\" in the breadcrumb.",
    "Open the older noted PO."

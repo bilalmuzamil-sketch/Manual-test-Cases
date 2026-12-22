@@ -1004,12 +1004,12 @@
  },
  {
   "key": "PR-S16-17",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007448,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Tasks hides every money amount without See Financial Data",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit' and does not have 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and does not have 'See Financial Data'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-17 Vendor\".",
    "Have a work order for customer \"PR-S16-17 Customer\" with an approved line holding 2 \"PR-S16-17 Brake Rotor\" from \"PR-S16-17 Vendor\" at cost $55.00 and sell price $90.00, placed on its PO, nothing received.",
@@ -1049,13 +1049,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
   "refs": "SV-13729 (S16-R5 S16-R8)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
   ],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
   "basis": [
    "S16-R5",
    "S16-R8"
@@ -1064,12 +1064,12 @@
  },
  {
   "key": "PR-S16-18",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007449,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Receive Parts without See Financial Data records quantities only",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit' and does not have 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and does not have 'See Financial Data'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-18 Vendor\".",
    "Have a work order for customer \"PR-S16-18 Customer\" with an approved line holding 2 \"PR-S16-18 Water Pump\" from \"PR-S16-18 Vendor\" at cost $70.00, placed on its PO, nothing received."
@@ -1122,13 +1122,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
   "refs": "SV-13729 (S16-R5 S16-R6 S16-R9)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
   ],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
   "basis": [
    "S16-R5",
    "S16-R6",
@@ -1138,12 +1138,12 @@
  },
  {
   "key": "PR-S16-19",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007450,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Freight and carrier invoice need Create & Edit as well as financial access",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data' and does not have 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-19 Vendor\".",
    "Have a work order for customer \"PR-S16-19 Customer\" with an approved line holding 1 \"PR-S16-19 Starter\" from \"PR-S16-19 Vendor\" at cost $210.00, placed on its PO, nothing received."
@@ -1883,12 +1883,12 @@
  },
  {
   "key": "PR-S16-34",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007465,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Receive Later on a work order works with the Receive later permission only",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Work orders → Receive later' and 'Vendor and order management → View' and does not have 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Work orders → Receive later' and 'Vendor and order management → View', and does not have 'See Financial Data'.",
    "Make sure Settings → Work Orders 'Require Receiving Parts Before Completion' is on.",
    "Work at the location where the records below were created.",
    "Have a work order for customer \"PR-S16-34 Customer\" with an approved line holding 1 \"PR-S16-34 Fan Belt\" from vendor \"PR-S16-34 Vendor\" at cost $18.00, placed on its PO, nothing received."
@@ -1925,11 +1925,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
   "refs": "SV-13729 (S16-R14 S16-N1)",
   "pictures": [],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
   "basis": [
    "S16-R14",
    "S16-N1"
@@ -2367,12 +2367,12 @@
  },
  {
   "key": "PR-S17-06",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007474,
   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
   "title": "Saving a receipt that cannot go to QuickBooks says so and keeps the receipt",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at a location whose books are in a QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
    "Make sure the Freight account in the Accounts section of Administration › Integrations › QuickBooks is not mapped.",
    "Have a vendor created for this test, \"PR-S17-6 Vendor\", that also exists in the QuickBooks test company.",
@@ -2951,12 +2951,12 @@
  },
  {
   "key": "PR-S17-16",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007484,
   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
   "title": "The QuickBooks bill note lists every PO on the vendor invoice",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location. The role also has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data' at this location. The role also has 'Work orders → Order parts'.",
    "Work at a location whose books are in a QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
    "Make sure every account in the Accounts section of Administration › Integrations › QuickBooks is mapped, including the Freight account and Other Vendor Charges.",
    "Have a vendor created for this test, \"PR-S17-16 Vendor\", that also exists in the QuickBooks test company.",
@@ -3632,12 +3632,12 @@
  },
  {
   "key": "PR-S18-02",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007494,
   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
   "title": "Stock, job, freight and vendor charge lines post to their own accounts",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location. The role also has 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data' at this location. The role also has 'Work orders → Order parts'.",
    "Work at a location whose books are in Accounting Hub (not QuickBooks).",
    "Make sure Accounting settings has the Freight account and Other Vendor Charges set.",
    "Have a vendor created for this test, \"PR-S18-2 Vendor\".",
@@ -3899,12 +3899,12 @@
  },
  {
   "key": "PR-S18-05",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007497,
   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
   "title": "Freight with no Freight account saves the receipt and holds the vendor invoice",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at a location whose books are in Accounting Hub (not QuickBooks).",
    "Make sure Accounting settings has no Freight account set.",
    "Have a vendor created for this test, \"PR-S18-5 Vendor\".",
@@ -3922,7 +3922,8 @@
    "Open Supply Chain › Vendor Invoices.",
    "Hover over the Status of \"PRS18-5-88605\".",
    "Open vendor invoice \"PRS18-5-88605\".",
-   "Open Tasks and choose the \"Drafts\" button."
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Drafts\" button."
   ],
   "expected": [
    {
@@ -3994,6 +3995,12 @@
    },
    {
     "step": 12,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 13,
     "results": [
      "The Drafts window lists the work order PO with \"Freight Hold\"."
     ]

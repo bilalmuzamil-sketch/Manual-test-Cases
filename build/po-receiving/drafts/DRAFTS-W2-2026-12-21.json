@@ -566,8 +566,8 @@
  },
  {
   "key": "PR-S3-07",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006779,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A work order with two lines asks which line the part is for",
   "preconditions": [
@@ -578,7 +578,7 @@
    "Have a work order created for this test for customer \"PR-S3-7 Customer\", with two approved lines, \"PR-S3-7 Line A\" and \"PR-S3-7 Line B\", and no PO yet."
   ],
   "steps": [
-   "Open \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"New PO\".",
    "Choose \"PR-S3-7 Vendor\" in the Vendor box.",
    "In the first part line, type \"PR-S3-7 Hose\" in the part number box.",
@@ -590,7 +590,8 @@
    "Click \"Add Part\".",
    "Open the work order.",
    "Click the \"Parts\" tab.",
-   "Open \"Tasks\" and the \"Receive\" tab."
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab."
   ],
   "expected": [
    {
@@ -674,18 +675,24 @@
    {
     "step": 13,
     "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
      "\"PR-S3-7 Hose\" is listed in the work order's group on the Receive tab"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 117)",
   "refs": "SV-6941 (S3-R27 S3-R22)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-6-save-close-with-a-work-order-destination-which-line-is-this-.png",
    "build/po-receiving/design-2026-12-21/shots/flow2-2-10-after-save-close-the-part-is-on-the-line-chosen-on-receive-a.png"
   ],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 117: S3-R27 does not say whether the which-line window opens on \"Add\" or on \"Save & Close\" in New PO",
   "basis": [
    "S3-R27",
    "S3-R22"
@@ -694,8 +701,8 @@
  },
  {
   "key": "PR-S3-08",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006780,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "Cancel in the which-line dialog adds nothing",
   "preconditions": [
@@ -706,7 +713,7 @@
    "Have a work order created for this test for customer \"PR-S3-8 Customer\", with two approved lines, \"PR-S3-8 Line A\" and \"PR-S3-8 Line B\", and no PO yet."
   ],
   "steps": [
-   "Open \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"New PO\".",
    "Choose \"PR-S3-8 Vendor\" in the Vendor box.",
    "In the first part line, type \"PR-S3-8 Gasket\" in the part number box.",
@@ -774,13 +781,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 117)",
   "refs": "SV-6941 (S3-R27)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-6-save-close-with-a-work-order-destination-which-line-is-this-.png"
   ],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 117: S3-R27 does not say whether the which-line window opens on \"Add\" or on \"Save & Close\" in New PO",
   "basis": [
    "S3-R27"
   ],
@@ -788,8 +795,8 @@
  },
  {
   "key": "PR-S3-09",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006781,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A work order with one line takes the part without asking",
   "preconditions": [
@@ -800,7 +807,7 @@
    "Have a work order created for this test for customer \"PR-S3-9 Customer\", with one approved line \"PR-S3-9 Line A\" and no PO yet."
   ],
   "steps": [
-   "Open \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"New PO\".",
    "Choose \"PR-S3-9 Vendor\" in the Vendor box.",
    "In the first part line, type \"PR-S3-9 Hose\" in the part number box.",
@@ -1142,51 +1149,58 @@
  },
  {
   "key": "PR-S3-13",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006785,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A part sale's PO number is the part sale's number",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
    "Have a vendor created for this test, \"PR-S3-13 Vendor\".",
    "Have an authorized part sale created for this test for customer \"PR-S3-13 Buyer\", holding part \"PR-S3-13 Battery\" (quantity 1, vendor \"PR-S3-13 Vendor\") on the Tasks \"Auth To Order\" tab, and no PO yet."
   ],
   "steps": [
-   "Open \"Tasks\" and the \"Auth To Order\" tab.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Auth To Order\" tab.",
    "Tick \"PR-S3-13 Battery\".",
    "Click \"Order\".",
-   "Open \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Search for the part sale's number."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "\"PR-S3-13 Battery\" is listed in the part sale's group and is not ticked"
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "\"PR-S3-13 Battery\" is ticked"
+     "\"PR-S3-13 Battery\" is listed in the part sale's group and is not ticked"
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S3-13 Battery\" leaves the Auth To Order tab"
+     "\"PR-S3-13 Battery\" is ticked"
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens"
+     "\"PR-S3-13 Battery\" leaves the Auth To Order tab"
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "One PO is listed for the part sale",
      "Its PO number is exactly the part sale's number"
@@ -1292,12 +1306,12 @@
  },
  {
   "key": "PR-S3-15",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006787,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A vendor copy lists only that vendor's parts, with cost and total",
   "preconditions": [
-   "Sign in as a user whose role has 'Part Library and Inventory → View', 'Vendor and order management → View' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Part Library and Inventory → View' and 'Vendor and order management → View'.",
    "Make sure the role does not have 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Have two vendors created for this test, \"PR-S3-15 Vendor A\" and \"PR-S3-15 Vendor B\".",
@@ -3921,22 +3935,23 @@
  },
  {
   "key": "PR-S3-48",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006820,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A later purchase on a part sale goes on its existing PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
    "Have two vendors created for this test, \"PR-S3-48 Vendor A\" and \"PR-S3-48 Vendor B\".",
    "Have an authorized part sale created for this test for customer \"PR-S3-48 Buyer\", with part \"PR-S3-48 Battery\" already ordered from \"PR-S3-48 Vendor A\" (so it has a PO with the part sale's number), and a second part \"PR-S3-48 Cable\" from \"PR-S3-48 Vendor B\" on the Tasks \"Auth To Order\" tab."
   ],
   "steps": [
-   "Open \"Tasks\" and the \"Auth To Order\" tab.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Auth To Order\" tab.",
    "Tick \"PR-S3-48 Cable\".",
    "Click \"Order\".",
-   "Open \"Purchase Orders\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Search for the part sale's number.",
    "Open the PO."
   ],
@@ -3944,35 +3959,41 @@
    {
     "step": 1,
     "results": [
-     "\"PR-S3-48 Cable\" is listed in the part sale's group"
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "\"PR-S3-48 Cable\" is ticked"
+     "\"PR-S3-48 Cable\" is listed in the part sale's group"
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S3-48 Cable\" leaves the Auth To Order tab"
+     "\"PR-S3-48 Cable\" is ticked"
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens"
+     "\"PR-S3-48 Cable\" leaves the Auth To Order tab"
     ]
    },
    {
     "step": 5,
     "results": [
-     "Only one PO is listed for the part sale, numbered with the part sale's number"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 6,
+    "results": [
+     "Only one PO is listed for the part sale, numbered with the part sale's number"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The PO shows two vendor orders: \"PR-S3-48 Vendor A\" with \"PR-S3-48 Battery\" and \"PR-S3-48 Vendor B\" with \"PR-S3-48 Cable\""
     ]
@@ -4431,12 +4452,12 @@
  },
  {
   "key": "PR-S4-03",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006827,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "With ordering off, authorizing a part sale sends its part to Receive",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S4-3 Vendor\".",
@@ -6752,12 +6773,12 @@
  },
  {
   "key": "PR-S5-11",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006864,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Cancel with the job still needing them sends them to Auth To Order",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-11 Vendor\".",
@@ -6824,12 +6845,12 @@
  },
  {
   "key": "PR-S5-12",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006865,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Cancel with the tick box cleared lowers the job's quantity",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-12 Vendor\".",
@@ -7079,12 +7100,12 @@
  },
  {
   "key": "PR-S5-15",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006868,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Receiving a reorder on a paid work order changes only the part's cost",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
    "Have a vendor created for this test, \"PR-S5-15 Vendor\".",
@@ -8241,12 +8262,12 @@
  },
  {
   "key": "PR-S5-36",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006889,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Delete PO keeps received lines and returns unreceived job parts",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-36 Vendor\".",

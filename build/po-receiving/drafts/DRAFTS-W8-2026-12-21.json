@@ -89,12 +89,13 @@
  },
  {
   "key": "PR-INV-003",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007536,
   "folder_path": "PO and Receiving > What must not change",
   "title": "Part History records Received after an inventory receipt",
   "preconditions": [
    "Sign in as a user whose role has 'Part Library and Inventory → View', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'View History Logs'.",
+   "Use a role that already has 'View History Logs', for example the built-in Admin role: the role editor no longer shows that switch, so a role made today cannot be given it.",
    "Have an inventory part created for this test, \"PR-INV-3 Oil Filter\" (part number PRINV3-OF), with Total Qty 0.",
    "Have an inventory PO created for this test for the vendor \"PR-INV-3 Vendor\", with one placed line: \"PR-INV-3 Oil Filter\", quantity 5, cost $8.00.",
    "Have that PO received in full on Receive Parts, with vendor invoice number PR-INV-3-1."
@@ -588,12 +589,12 @@
  },
  {
   "key": "PR-INV-006-2",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007544,
   "folder_path": "PO and Receiving > What must not change",
   "title": "A part sale's PO number is the part sale number",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Vendor and order management → View'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
    "Have a part sale created for this test for the customer \"PR-INV-6b Customer\", authorized, with the vendor part \"PR-INV-6b Mirror\" (part number PRINV6B-MIR, vendor \"PR-INV-6b Vendor\", quantity 1, cost $30.00) ready to order, and no PO yet."
@@ -1370,12 +1371,12 @@
  },
  {
   "key": "PR-INV-014-2",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007556,
   "folder_path": "PO and Receiving > What must not change",
   "title": "Part sales Create & Edit lets a user receive a part-sale line",
   "preconditions": [
-   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Vendor and order management → View', but not 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View' and 'See Financial Data', but not 'Vendor and order management → Create & Edit'.",
    "Have a part sale created for this test for the customer \"PR-INV-14b Customer\", with the vendor part \"PR-INV-14b Mirror\" (part number PRINV14B-MIR, vendor \"PR-INV-14b Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
@@ -3797,8 +3798,8 @@
  },
  {
   "key": "PR-INV-041-3",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007591,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "With Require Receiving off completion works as before",
   "preconditions": [
@@ -3807,7 +3808,8 @@
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-41c Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
    "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result.",
-   "Have a work order created for this test for the customer \"PR-INV-41c Customer\", with one approved line, its work done, holding the vendor part \"PR-INV-41c Pump\" (part number PRINV41C-PMP, vendor \"PR-INV-41c Vendor\", quantity 1) ordered on its PO and not received. The \"before\" screenshot shows the screen after clicking \"Complete\" on the line with the same set-up."
+   "Have a work order created for this test for the customer \"PR-INV-41c Customer\", with one approved line, its work done, holding the vendor part \"PR-INV-41c Pump\" (part number PRINV41C-PMP, vendor \"PR-INV-41c Vendor\", quantity 1) ordered on its PO and not received. The \"before\" screenshot shows the screen after clicking \"Complete\" on the line with the same set-up.",
+   "The unit on the work order already has a VIN/Serial #, so no window asks for it."
   ],
   "steps": [
    "Open the work order.",
@@ -3831,17 +3833,18 @@
    {
     "step": 3,
     "results": [
-     "The screen shows what happens when the line is completed."
+     "A message or window about completing the line shows."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Whether the work order completes, and every message and choice shown about the unreceived part, match the \"before\" screenshot."
+     "Whether the work order completes, and every message and choice shown about the unreceived part, match the \"before\" screenshot.",
+     "The \"Missing Details\" (VIN) window in the \"before\" screenshots is not part of the comparison: this unit already has a VIN."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
   "refs": "SV-13721 (S8-R4), INV-41",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-7-work-order-lines-tab-complete-on-the-last-line.png"
@@ -3856,12 +3859,12 @@
  },
  {
   "key": "PR-INV-041-4",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007592,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "With Require Receiving on invoicing waits for the receipt as before",
   "preconditions": [
-   "Sign in as the user \"PR-INV-41d Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Invoicing and payments → View', 'Invoicing and payments → Create & Edit' and 'See Financial Data', but not 'Work orders → Receive later'.",
+   "Sign in as the user \"PR-INV-41d Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data', but not 'Work orders → Receive later'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-41d Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
@@ -3964,12 +3967,12 @@
  },
  {
   "key": "PR-INV-045",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007594,
   "folder_path": "PO and Receiving > What must not change",
   "title": "A receipt cannot change a cost once the work order is invoiced",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Invoicing & payments → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
    "Have a work order created for this test for the customer \"PR-INV-45 Customer\", completed but not invoiced, with the vendor part \"PR-INV-45 Valve\" (part number PRINV45-VLV, vendor \"PR-INV-45 Vendor\", quantity 1, cost $40.00, sell price $90.00) ordered on its PO and not received.",
    "Use two browser tabs signed in as the same user."
@@ -4651,8 +4654,8 @@
  },
  {
   "key": "PR-INV-051",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007602,
   "folder_path": "PO and Receiving > What must not change",
   "title": "Staff without See Financial Data can receive and see no money values",
   "preconditions": [
@@ -4707,13 +4710,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
   "refs": "SV-13722 (S9-R1), SV-13729 (S16-R5 S16-E2), INV-51",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
   ],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
   "basis": [
    "S9-R1",
    "S16-R5",
@@ -4724,8 +4727,8 @@
  },
  {
   "key": "PR-INV-051-2",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007603,
   "folder_path": "PO and Receiving > What must not change",
   "title": "A receipt by staff without money rights keeps the PO cost and price",
   "preconditions": [
@@ -4813,14 +4816,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
   "refs": "SV-13722 (S9-R1), INV-51",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png",
    "build/po-receiving/design-2026-12-21/shots/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png"
   ],
-  "held": false,
-  "hold_reason": "",
+  "held": true,
+  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
   "basis": [
    "S9-R1",
    "INV-51"
@@ -5270,12 +5273,12 @@
  },
  {
   "key": "PR-INV-060",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007613,
   "folder_path": "PO and Receiving > What must not change",
   "title": "A $0.00 vendor payment settles an unpaid invoice and its credit",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Invoicing & payments → Create & Edit'.",
    "Make sure this location is connected to QuickBooks with bookkeeping on.",
    "Have vendor invoice PR-INV-60-1 received for this test from \"PR-INV-60 Vendor\" for $100.00, unpaid, in an open accounting period.",
    "Have a vendor credit created for this test for \"PR-INV-60 Vendor\", credit memo number PR-INV-60-C1, for $100.00, open on Returns › Credits."
@@ -5735,12 +5738,12 @@
  },
  {
   "key": "PR-INV-064-2",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007621,
   "folder_path": "PO and Receiving > What must not change",
   "title": "A vendor payment that does not apply the credit leaves it open",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Invoicing and payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Invoicing & payments → Create & Edit'.",
    "Have vendor invoice PR-INV-64b-1 received for this test from \"PR-INV-64b Vendor\" for $60.00, unpaid, in an open accounting period.",
    "Have a vendor credit created for this test for \"PR-INV-64b Vendor\", credit memo number PR-INV-64b-C1, for $25.00, open."
   ],
@@ -8689,29 +8692,35 @@
  },
  {
   "key": "PR-INV-093",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007667,
   "folder_path": "PO and Receiving > To be Run On Staging",
-  "title": "The message when a waiting part blocks completion reads as before",
+  "title": "A part not received stops the work order at Create Invoice, as before",
   "preconditions": [
-   "Sign in as the user \"PR-INV-93 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', but not 'Work orders → Receive later'.",
+   "Sign in as the user \"PR-INV-93 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data', but not 'Work orders → Receive later'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-93 Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
-   "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result.",
-   "Have a work order created for this test for the customer \"PR-INV-93 Customer\", with one approved line, its work done, holding the vendor part \"PR-INV-93 Pump\" (part number PRINV93-PMP, vendor \"PR-INV-93 Vendor\", quantity 1) ordered on its PO and not received. The \"before\" screenshot shows the message from the same steps with the same set-up."
+   "Keep both screenshots of each screen (the attached \"before\" one and one you take of the same screen now) with the test result.",
+   "Have a work order created for this test for the customer \"PR-INV-93 Customer\", with one approved line, its work done, holding the vendor part \"PR-INV-93 Pump\" (part number PRINV93-PMP, vendor \"PR-INV-93 Vendor\", quantity 1) ordered on its PO and not received.",
+   "The customer's contact is set on the work order.",
+   "The unit on the work order already has a VIN/Serial #, so no window asks for it."
   ],
   "steps": [
    "Open the work order.",
    "Click the \"Lines\" tab.",
    "Click \"Complete\" on the line.",
-   "Put the attached \"before\" screenshot side by side with the screen."
+   "If a \"Receive parts\" window opened, click its \"Missing Details\" step, without receiving the part (skip this step if no such window or step shows).",
+   "If a \"Complete Line\" button shows, click it (skip this step if it does not show).",
+   "Reload the page.",
+   "On the \"Lines\" tab, click \"Create Invoice\" (top right, next to \"New Line\").",
+   "Put the attached \"before\" screenshots side by side with the screens you took."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The work order opens."
+     "The work order opens with \"PR-INV-93 Pump\" not received."
     ]
    },
    {
@@ -8723,17 +8732,46 @@
    {
     "step": 3,
     "results": [
-     "A message says the work order can't be completed yet."
+     "A window about completing the line opens, or the line completes straight away.",
+     "\"PR-INV-93 Pump\" is not received."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The message's words, where it shows and its buttons match the \"before\" screenshot."
+     "The window moves on without receiving the part, and no box asks for the VIN."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The line is completed.",
+     "\"PR-INV-93 Pump\" is still not received."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order's status at the top is not \"Complete\".",
+     "The line shows as complete and \"PR-INV-93 Pump\" still shows as not received."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "A window about the part waiting to be received opens.",
+     "The work order is not invoiced."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Each screen matches its \"before\" screenshot: the line completes, the work order stops short of \"Complete\", and the window from \"Create Invoice\" has the same words, place and buttons.",
+     "The \"Missing Details\" (VIN) window in the \"before\" screenshots is not part of the comparison: this unit already has a VIN."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
   "refs": "SV-13721 (S8-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-8-complete-is-blocked-the-line-completes-but-the-work-order-ca.png",
@@ -8743,7 +8781,8 @@
   "hold_reason": "",
   "basis": [
    "S8-R4",
-   "RD-v0.82"
+   "RD-v0.82",
+   "staging before pictures 22 Dec 2026 (staging-before-2026-12-22b, PR-INV-093 pictures 01-09 and 14-16)"
   ],
   "no_manual": false
  },
