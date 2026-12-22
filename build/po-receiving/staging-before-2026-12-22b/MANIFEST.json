@@ -1,0 +1,860 @@
+{
+ "_about": {
+  "what": "Staging \"before\" pictures retaken on 22 Dec 2026 (second batch) for five PO and Receiving cases in \"To be Run On Staging\" (Rules 149, 151), after the case roles were given See Financial Data so the testers see the work order Parts tab",
+  "environment": "https://app.staging.shopview.com",
+  "appVersion": "v26.50.3-b388dda",
+  "location": "Staging Heavy Duty - 9919",
+  "appTimeZoneSetting": "location time zone America/Edmonton (Mountain Time)",
+  "browserTimeZone": "America/Edmonton (Playwright timezoneId)",
+  "viewport": "1600x1000 CSS px at deviceScaleFactor 2",
+  "signIn": "staging DEV quick-login as Admin; named testers through Account Access (impersonation); only pictures whose Account Access bar names the tester are kept for tester pictures",
+  "deploymentCheck": "DEPLOYMENT-CHECK.md - feature NOT on staging on 22 Dec 2026 06:53 UTC",
+  "sharedSettingChanges": [
+   {
+    "t": "2026-12-22T07:04:19.412Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "PR-INV-093 before pictures: Require Receiving Parts Before Completion on only for the pictures"
+   },
+   {
+    "t": "2026-12-22T07:06:16.096Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "PR-INV-093: restore after the pictures"
+   },
+   {
+    "t": "2026-12-22T07:06:30.904Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "PR-INV-093 before pictures: Require Receiving Parts Before Completion on only for the pictures"
+   },
+   {
+    "t": "2026-12-22T07:08:34.716Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "PR-INV-093: restore after the pictures"
+   },
+   {
+    "t": "2026-12-22T07:09:45.146Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "PR-INV-093 before pictures: Require Receiving Parts Before Completion on only for the pictures"
+   },
+   {
+    "t": "2026-12-22T07:11:18.110Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "PR-INV-093: restore after the pictures"
+   }
+  ],
+  "supersedes": "staging-before-2026-12-21 pictures for these five cases (yesterday's files are kept unchanged)",
+  "noTmsWrites": "Nothing was attached to TMS cases; the QA lead decides that.",
+  "settingsPicture": {
+   "file": "_settings-check/02-settings-work-orders-after.png",
+   "what": "Settings \u2192 Work Orders as Admin Shopview after all pictures (setting restored): Require Ordering Parts on, Require Receiving Parts Before Completion off, Require Picking Inventory Parts on",
+   "alsoWhileOn": {
+    "file": "_settings-check/01-settings-work-orders-on.png",
+    "what": "Settings \u2192 Work Orders as Admin Shopview while the PR-INV-093 pictures were taken: Require Ordering Parts on, Require Receiving Parts Before Completion on, Require Picking Inventory Parts on"
+   }
+  },
+  "roleNote": "Turning on See Financial Data also added See Labor Financials (seeLaborFinancials) to the role; the server adds it with the toggle. Nothing else in any role changed (permissions compared before/after)."
+ },
+ "rolesChanged": [
+  {
+   "role": "PR-INV-15 Role",
+   "why": "The work order Parts tab needs Work Orders - Order Parts AND See Financial Data (WorkOrderTabs.vue:30-36); the role editor forces See Financial Data on with Order Parts (PermissionEditor.vue SV-8176), so a real tester with this role sees the Parts tab.",
+   "changedAt": "2026-12-22T06:54:31.922Z",
+   "saveStatus": 200,
+   "permissionsBefore": [
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "permissionsAfter": [
+    "seeFinancialData",
+    "seeLaborFinancials",
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "crossTogglesBefore": {
+    "seeFinancialData": false,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "crossTogglesAfter": {
+    "seeFinancialData": true,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "viewMode": "full",
+   "readBack": "read back from the role after saving"
+  },
+  {
+   "role": "PR-INV-21 Role",
+   "why": "The work order Parts tab needs Work Orders - Order Parts AND See Financial Data (WorkOrderTabs.vue:30-36); the role editor forces See Financial Data on with Order Parts (PermissionEditor.vue SV-8176), so a real tester with this role sees the Parts tab.",
+   "changedAt": "2026-12-22T06:54:32.851Z",
+   "saveStatus": 200,
+   "permissionsBefore": [
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "permissionsAfter": [
+    "seeFinancialData",
+    "seeLaborFinancials",
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "crossTogglesBefore": {
+    "seeFinancialData": false,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "crossTogglesAfter": {
+    "seeFinancialData": true,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "viewMode": "full",
+   "readBack": "read back from the role after saving"
+  },
+  {
+   "role": "PR-INV-41c Role",
+   "why": "The work order Parts tab needs Work Orders - Order Parts AND See Financial Data (WorkOrderTabs.vue:30-36); the role editor forces See Financial Data on with Order Parts (PermissionEditor.vue SV-8176), so a real tester with this role sees the Parts tab.",
+   "changedAt": "2026-12-22T06:54:33.769Z",
+   "saveStatus": 200,
+   "permissionsBefore": [
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "permissionsAfter": [
+    "seeFinancialData",
+    "seeLaborFinancials",
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "crossTogglesBefore": {
+    "seeFinancialData": false,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "crossTogglesAfter": {
+    "seeFinancialData": true,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "viewMode": "full",
+   "readBack": "read back from the role after saving"
+  },
+  {
+   "role": "PR-INV-54c Role",
+   "why": "The work order Parts tab needs Work Orders - Order Parts AND See Financial Data (WorkOrderTabs.vue:30-36); the role editor forces See Financial Data on with Order Parts (PermissionEditor.vue SV-8176), so a real tester with this role sees the Parts tab.",
+   "changedAt": "2026-12-22T06:54:34.677Z",
+   "saveStatus": 200,
+   "permissionsBefore": [
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "permissionsAfter": [
+    "seeFinancialData",
+    "seeLaborFinancials",
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "crossTogglesBefore": {
+    "seeFinancialData": false,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "crossTogglesAfter": {
+    "seeFinancialData": true,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "viewMode": "full",
+   "readBack": "read back from the role after saving"
+  },
+  {
+   "role": "PR-INV-93 Role",
+   "why": "The work order Parts tab needs Work Orders - Order Parts AND See Financial Data (WorkOrderTabs.vue:30-36); the role editor forces See Financial Data on with Order Parts (PermissionEditor.vue SV-8176), so a real tester with this role sees the Parts tab.",
+   "changedAt": "2026-12-22T06:54:35.562Z",
+   "saveStatus": 200,
+   "permissionsBefore": [
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "permissionsAfter": [
+    "seeFinancialData",
+    "seeLaborFinancials",
+    "vendorOrderManagementView",
+    "woFullViewMode",
+    "woOrderParts",
+    "woViewStats",
+    "workOrderLinesCreateAndEdit",
+    "workOrdersCreateAndEdit",
+    "workOrdersView"
+   ],
+   "crossTogglesBefore": {
+    "seeFinancialData": false,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "crossTogglesAfter": {
+    "seeFinancialData": true,
+    "seeApArData": false,
+    "viewHistoryLogs": false
+   },
+   "viewMode": "full",
+   "readBack": "read back from the role after saving"
+  }
+ ],
+ "cases": {
+  "PR-INV-015": {
+   "tmsCaseId": 10007558,
+   "title": "Ordering a part on an unapproved line is refused as before",
+   "status": "DONE",
+   "reason": null,
+   "user": "PR-INV-15 Tester",
+   "tester": {
+    "name": "PR-INV-15 Tester",
+    "role": "PR-INV-15 Role",
+    "permissions": [
+     "seeFinancialData",
+     "seeLaborFinancials",
+     "vendorOrderManagementView",
+     "woFullViewMode",
+     "woOrderParts",
+     "woViewStats",
+     "workOrderLinesCreateAndEdit",
+     "workOrdersCreateAndEdit",
+     "workOrdersView"
+    ],
+    "user_id": "ca03714b-f661-498f-889e-dbe94a991518",
+    "staff_id": "462da720-dc48-4e6d-b976-b2411c83fae9",
+    "email": "pr.inv.15.tester.zzautotest@staging.shopview.local",
+    "location": "Staging Heavy Duty - 9919"
+   },
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "records": {
+    "workOrderId": "f1889cb2-24a7-4053-8b66-2ccb55053710",
+    "workOrderNumber": "S2-48334",
+    "customer": "PR-INV-15 Customer",
+    "parts": [
+     {
+      "desc": "PR-INV-15 Strut",
+      "pn": "PRINV15-STR",
+      "qty": 1,
+      "cost": 50,
+      "vendor": "PR-INV-15 Vendor",
+      "prid": "80f8b76f-f176-4037-8791-8512a7be95b9",
+      "line": "authorization_required",
+      "lineId": "0cb36a39-040c-471c-b2a1-2cee67b62ada"
+     },
+     {
+      "desc": "PR-INV-15 Mount",
+      "pn": "PRINV15-MNT",
+      "qty": 1,
+      "cost": 20,
+      "vendor": "PR-INV-15 Vendor",
+      "prid": "dcaffae4-98fd-4a39-9ec7-b56785070bc9",
+      "line": "authorized",
+      "lineId": "c2de805e-4937-408f-912b-3486292528d1"
+     }
+    ],
+    "lines": {
+     "authorization_required": "0cb36a39-040c-471c-b2a1-2cee67b62ada",
+     "authorized": "c2de805e-4937-408f-912b-3486292528d1"
+    }
+   },
+   "screenshots": [
+    {
+     "file": "PR-INV-015/01-work-order-lines.png",
+     "what": "Work order S2-48334 (PR-INV-15 Customer), Lines tab, as PR-INV-15 Tester: line 1 (Needs Approval, with Approve and Decline) holds PR-INV-15 Strut with status \"Quoted\" and no Order button; line 2 (Approved) holds PR-INV-15 Mount with status \"Auth To Order\" and a blue \"Order\" button",
+     "takenAt": "2026-12-22T06:57:45.380Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-15 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (2) Parts (2) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Service - Electric brake trai",
+     "route": "/workorders/f1889cb2-24a7-4053-8b66-2ccb55053710/lines"
+    },
+    {
+     "file": "PR-INV-015/02-parts-tab.png",
+     "what": "Work order S2-48334, Parts tab (now shown to PR-INV-15 Tester): the PR-INV-15 Strut row under line 1 has status \"Quoted\" with only delete and \u22ee (no Order button); the PR-INV-15 Mount row under line 2 has status \"Auth To Order\" with a blue \"Order\" button",
+     "takenAt": "2026-12-22T06:57:49.815Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-15 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (2) Parts (2) Notes Stats more_vert expand_less Description Part Number Qty Cost Core Sell Price Priced by Margin Category Vendor Status Actions expand_less 1 - Service - Electric brake trailer ",
+     "route": "/workorders/f1889cb2-24a7-4053-8b66-2ccb55053710/part-requests"
+    },
+    {
+     "file": "PR-INV-015/03-strut-row-menu.png",
+     "what": "The PR-INV-15 Strut row's \u22ee menu on the Parts tab of S2-48334: Move, Add Part Fee / Discount (no ordering choice)",
+     "takenAt": "2026-12-22T06:57:52.199Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-15 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (2) Parts (2) Notes Stats more_vert expand_less Description Part Number Qty Cost Core Sell Price Priced by Margin Category Vendor Status Actions expand_less 1 - Service - Electric brake trailer ",
+     "route": "/workorders/f1889cb2-24a7-4053-8b66-2ccb55053710/part-requests"
+    }
+   ],
+   "notes": "Same record as 21 Dec (S2-48334), unchanged since (Strut still Quoted on the unapproved line, Mount still Auth To Order). With See Financial Data added, PR-INV-15 Tester now sees the Parts tab, so the Parts-tab picture is now a real Parts tab (21 Dec's \"Parts tab\" picture showed the Lines tab). Nothing was ordered.",
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-021": {
+   "tmsCaseId": 10007568,
+   "title": "An invoiced work order's part quantity still cannot be changed",
+   "status": "DONE",
+   "reason": null,
+   "user": "PR-INV-21 Tester",
+   "tester": {
+    "name": "PR-INV-21 Tester",
+    "role": "PR-INV-21 Role",
+    "permissions": [
+     "seeFinancialData",
+     "seeLaborFinancials",
+     "vendorOrderManagementView",
+     "woFullViewMode",
+     "woOrderParts",
+     "woViewStats",
+     "workOrderLinesCreateAndEdit",
+     "workOrdersCreateAndEdit",
+     "workOrdersView"
+    ],
+    "user_id": "25e915fe-4cae-4949-9db1-82ad2eebc09a",
+    "staff_id": "5cf7b177-c007-4daa-8954-2c1ce974e383",
+    "email": "pr.inv.21.tester.zzautotest@staging.shopview.local",
+    "location": "Staging Heavy Duty - 9919"
+   },
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "records": {
+    "forBeforePicture": {
+     "workOrderId": "24b23a28-78b2-4488-b929-81c231647cb7",
+     "workOrderNumber": "S2-48444",
+     "customer": "PR-INV-21 Customer",
+     "parts": [
+      {
+       "desc": "PR-INV-21 Hose",
+       "pn": "PRINV21-HSE",
+       "qty": 2,
+       "cost": 15,
+       "vendor": "PR-INV-21 Vendor",
+       "prid": "a83c8057-173f-426d-b960-c52bf62bc330",
+       "orderId": "142fe6bd-1f04-484a-9922-cb7b047f9e34",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "7c3f79ba-43aa-4dc4-b2ba-3dcb90ee5920"
+      }
+     ],
+     "lines": {
+      "authorized": "7c3f79ba-43aa-4dc4-b2ba-3dcb90ee5920"
+     },
+     "poNumber": "S-48444",
+     "techStory": "ZZAUTOTEST work done",
+     "createdAt": "2026-12-22T06:55:56.809Z",
+     "contactAssigned": 200,
+     "completed": 201,
+     "invoiced": 201,
+     "statusNow": "Invoiced"
+    },
+    "forAfterRun": {
+     "workOrderId": "07ece9aa-2fa3-463c-889f-44f4cb1584c9",
+     "workOrderNumber": "S2-48336",
+     "customer": "PR-INV-21 Customer",
+     "parts": [
+      {
+       "desc": "PR-INV-21 Hose",
+       "pn": "PRINV21-HSE",
+       "qty": 2,
+       "cost": 15,
+       "vendor": "PR-INV-21 Vendor",
+       "prid": "27ef5443-0c5f-4c5a-be04-96189133ac27",
+       "orderId": "5ce3a233-10ce-4e10-9a2c-4125e34464d6",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "9c50b9b8-53bc-4c28-a23b-b2c53731c19c"
+      }
+     ],
+     "lines": {
+      "authorized": "9c50b9b8-53bc-4c28-a23b-b2c53731c19c"
+     },
+     "poNumber": "S-48336",
+     "completed": 201,
+     "invoiced": 201,
+     "techStory": "ZZAUTOTEST work done",
+     "contactAssigned": 200,
+     "invoice": {
+      "invoice_id": "f7d7bbee-9c63-424d-a0b1-1d1ba308a28f",
+      "customer_account_id": "a06bdd6e-4e4d-477d-9d8b-45e9405bc2d1",
+      "auto_paid": false,
+      "auto_paid_credit_id": null,
+      "auto_paid_credit_amount": 0,
+      "auto_paid_deposit_amount": 0,
+      "auto_apply_status": null,
+      "remaining_balance": 458.59
+     }
+    }
+   },
+   "screenshots": [
+    {
+     "file": "PR-INV-021/01-work-order.png",
+     "what": "Work order S2-48444 (PR-INV-21 Customer, fresh copy made today for this picture), Lines tab, as PR-INV-21 Tester: the line is Complete / Closed Dec 22, 2026; PR-INV-21 Hose quantity 2 with a Receive button",
+     "takenAt": "2026-12-22T07:02:40.349Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-21 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats more_vert expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Service - Electric brake trailer CVIP Annual inspection 0.00",
+     "route": "/workorders/24b23a28-78b2-4488-b929-81c231647cb7/lines"
+    },
+    {
+     "file": "PR-INV-021/02-parts-tab.png",
+     "what": "Work order S2-48444, Parts tab (now shown to PR-INV-21 Tester): PR-INV-21 Hose (PRINV21-HSE, PR-INV-21 Vendor) quantity 2, status \"Awaiting\" with a Receive button; every field on the row is greyed out",
+     "takenAt": "2026-12-22T07:02:44.761Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-21 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats more_vert expand_less Description Part Number Qty Cost Core Sell Price Priced by Margin Category Vendor Status Actions 1 - Service - Electric brake trailer CVIP - Annua",
+     "route": "/workorders/24b23a28-78b2-4488-b929-81c231647cb7/part-requests"
+    },
+    {
+     "file": "PR-INV-021/03-try-change-qty.png",
+     "what": "Parts tab of S2-48444 after clicking the PR-INV-21 Hose quantity and typing 3: the Quantity field is greyed out (cannot be edited), still shows 2, and no message appears",
+     "takenAt": "2026-12-22T07:02:47.427Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-21 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats more_vert expand_less Description Part Number Qty Cost Core Sell Price Priced by Margin Category Vendor Status Actions 1 - Service - Electric brake trailer CVIP - Annua",
+     "route": "/workorders/24b23a28-78b2-4488-b929-81c231647cb7/part-requests"
+    },
+    {
+     "file": "PR-INV-021/04-after-reload.png",
+     "what": "Parts tab of S2-48444 after pressing Tab and reloading the page: PR-INV-21 Hose quantity is still 2",
+     "takenAt": "2026-12-22T07:03:01.845Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-21 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats more_vert expand_less Description Part Number Qty Cost Core Sell Price Priced by Margin Category Vendor Status Actions 1 - Service - Electric brake trailer CVIP - Annua",
+     "route": "/workorders/24b23a28-78b2-4488-b929-81c231647cb7/part-requests"
+    }
+   ],
+   "notes": "Before picture taken on a fresh copy, S2-48444 (created, completed and invoiced today the same way as S2-48336), so the quantity attempt never touches the after-run copy. S2-48336 (21 Dec, Invoiced, Hose quantity 2) is left untouched for the after run; 21 Dec's click on it changed nothing (read back today: quantity 2, Invoiced). On S2-48444 the Quantity field is greyed out (disabled); typing 3 did nothing, no message showed, and after Tab and reload the quantity is still 2.",
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-041-3": {
+   "tmsCaseId": 10007591,
+   "title": "With Require Receiving off completion works as before",
+   "status": "DONE",
+   "reason": null,
+   "user": "PR-INV-41c Tester",
+   "tester": {
+    "name": "PR-INV-41c Tester",
+    "role": "PR-INV-41c Role",
+    "permissions": [
+     "seeFinancialData",
+     "seeLaborFinancials",
+     "vendorOrderManagementView",
+     "woFullViewMode",
+     "woOrderParts",
+     "woViewStats",
+     "workOrderLinesCreateAndEdit",
+     "workOrdersCreateAndEdit",
+     "workOrdersView"
+    ],
+    "user_id": "0d5e58a7-5d80-40cb-8058-8c7dd723da85",
+    "staff_id": "64bde2f3-13e8-4de3-8d63-3269d52968ba",
+    "email": "pr.inv.41c.tester.zzautotest@staging.shopview.local",
+    "location": "Staging Heavy Duty - 9919"
+   },
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "records": {
+    "forBeforePicture": {
+     "workOrderId": "cc720f1e-e910-4db1-95a7-333492e25f62",
+     "workOrderNumber": "S2-48339",
+     "customer": "PR-INV-41c Customer",
+     "parts": [
+      {
+       "desc": "PR-INV-41c Pump",
+       "pn": "PRINV41C-PMP",
+       "qty": 1,
+       "cost": 60,
+       "vendor": "PR-INV-41c Vendor",
+       "prid": "7945f874-8f57-455c-8910-58dfb046af37",
+       "orderId": "5d827ffd-9cbf-4004-8995-212dae1e4d59",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "88480c3a-c936-4eac-8e74-ccaae3c660fc"
+      }
+     ],
+     "lines": {
+      "authorized": "88480c3a-c936-4eac-8e74-ccaae3c660fc"
+     },
+     "poNumber": "S-48339"
+    },
+    "forAfterRun": {
+     "workOrderId": "0651ca76-4a20-4e75-a379-0723d2ba4ecd",
+     "workOrderNumber": "S2-48340",
+     "customer": "PR-INV-41c Customer",
+     "parts": [
+      {
+       "desc": "PR-INV-41c Pump",
+       "pn": "PRINV41C-PMP",
+       "qty": 1,
+       "cost": 60,
+       "vendor": "PR-INV-41c Vendor",
+       "prid": "13400e26-f776-40b8-80c5-9595c06db291",
+       "orderId": "7bdedc16-9ece-4d95-b199-ad2f197e4d04",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "cdf6f56e-3e67-4300-ab28-65159a728325"
+      }
+     ],
+     "lines": {
+      "authorized": "cdf6f56e-3e67-4300-ab28-65159a728325"
+     },
+     "poNumber": "S-48340"
+    },
+    "techStory": "ZZAUTOTEST work done (line work done)"
+   },
+   "screenshots": [
+    {
+     "file": "PR-INV-041-3/01-lines-tab.png",
+     "what": "Work order S2-48339 (PR-INV-41c Customer), Lines tab, as PR-INV-41c Tester, Require Receiving Parts Before Completion off: status Approved; the approved line (story \"ZZAUTOTEST work done\") with its green \"Complete\" button; PR-INV-41c Pump ordered on PO S-48339, not received",
+     "takenAt": "2026-12-22T07:03:51.470Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-41c Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Service - Electric brake trai",
+     "route": "/workorders/cc720f1e-e910-4db1-95a7-333492e25f62/lines"
+    },
+    {
+     "file": "PR-INV-041-3/02-missing-details.png",
+     "what": "After clicking \"Complete\" on the line of S2-48339: the \"Missing Details\" window asks only for the unit's VIN/Serial # (the unit had no VIN); nothing in it about the unreceived pump",
+     "takenAt": "2026-12-22T07:03:55.870Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-41c Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more_vert Service - Electri",
+     "route": "/workorders/cc720f1e-e910-4db1-95a7-333492e25f62/lines"
+    },
+    {
+     "file": "PR-INV-041-3/03-after-complete.png",
+     "what": "After typing VIN 1ZZTEST41C0000001 and clicking \"Complete Line\": the message \"1 line completed.\" with a Close button; no message or choice about the unreceived pump",
+     "takenAt": "2026-12-22T07:04:02.359Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-41c Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Service - Electric brake trailer CVIP Annual inspec",
+     "route": "/workorders/cc720f1e-e910-4db1-95a7-333492e25f62/lines"
+    },
+    {
+     "file": "PR-INV-041-3/04-after-reload.png",
+     "what": "Work order S2-48339 reloaded: the work order status is \"Complete\" and the line is complete, while PR-INV-41c Pump is still not received",
+     "takenAt": "2026-12-22T07:04:12.453Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-41c Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Service - Electric brake trailer CVIP Annual inspec",
+     "route": "/workorders/cc720f1e-e910-4db1-95a7-333492e25f62/lines"
+    }
+   ],
+   "notes": "Require Receiving Parts Before Completion was OFF (read back; see _settings-check/02 picture); not changed for this case. S2-48339 (the 21 Dec before-picture copy) was still unchanged today (21 Dec's click stopped at the Missing Details window), so it was used; S2-48340 is left untouched for the after run. Clicking Complete first opened \"Missing Details\" asking for the unit's VIN/Serial #; VIN 1ZZTEST41C0000001 was entered and \"Complete Line\" clicked: \"1 line completed.\" and the work order became Complete with the pump not received; no message or choice about the unreceived part appeared. NOTE for the after run: both copies share the unit \"ZZAUTOTEST PR-INV-41c Customer\", which now has that VIN, so the after run on S2-48340 will not show the Missing Details window; compare with picture 03/04.",
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-054-3": {
+   "tmsCaseId": 10007607,
+   "title": "Waiting On Parts column defaults stay as before in both views",
+   "status": "DONE",
+   "reason": null,
+   "user": "PR-INV-54c Tester",
+   "tester": {
+    "name": "PR-INV-54c Tester",
+    "role": "PR-INV-54c Role",
+    "permissions": [
+     "seeFinancialData",
+     "seeLaborFinancials",
+     "vendorOrderManagementView",
+     "woFullViewMode",
+     "woOrderParts",
+     "woViewStats",
+     "workOrdersCreateAndEdit",
+     "workOrdersView"
+    ],
+    "user_id": "ba195f28-348e-4e92-b79e-0efd6da7cdd9",
+    "staff_id": "4fe803ba-01bd-4ccd-a131-fc151cf4efe1",
+    "email": "pr.inv.54c.tester.zzautotest@staging.shopview.local",
+    "location": "Staging Heavy Duty - 9919"
+   },
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "records": {},
+   "screenshots": [
+    {
+     "file": "PR-INV-054-3/01-work-orders-list.png",
+     "what": "Work Orders list, list view, as PR-INV-54c Tester (column settings never changed): default columns On Site, Status, Number, Customer, Asset, Unit, VIN/Serial #, Progress, Service Advisor, Lead Technician, Clocked In, Lines, Maintenance Schedule, Total Price, Created On; no \"Waiting On Parts\" column",
+     "takenAt": "2026-12-22T07:00:49.691Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-54c Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "All Estimates Work Orders Completed Search Status keyboard_arrow_down Assigned to me Asset on Site keyboard_arrow_down Type keyboard_arrow_down Create Work Order On Site arrow_drop_up Status arrow_dro",
+     "route": "/workorders"
+    },
+    {
+     "file": "PR-INV-054-3/02-tech-view.png",
+     "what": "Tech View as PR-INV-54c Tester (column settings never changed): default columns Status, Waiting On Parts, Number, Customer, Unit, Asset, Progress, Service Advisor, Clocked In, Lines, Assigned Techs, Created On, Total Price; \"Waiting On Parts\" is the second column",
+     "takenAt": "2026-12-22T07:00:55.654Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-54c Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "All Estimates Work Orders Completed Search Status keyboard_arrow_down Assigned to me Technician keyboard_arrow_down Asset on Site keyboard_arrow_down Type keyboard_arrow_down chevron_right Create Work",
+     "route": "/workorders"
+    }
+   ],
+   "notes": "Pictures only; no records. The view was switched back to the list view after the Tech View picture, as on 21 Dec. Work Orders list: no \"Waiting On Parts\" column by default; Tech View: \"Waiting On Parts\" is the second column by default.",
+   "settingsChanged": [],
+   "futureDate": null
+  },
+  "PR-INV-093": {
+   "tmsCaseId": 10007667,
+   "title": "The message when a waiting part blocks completion reads as before",
+   "status": "DONE",
+   "reason": null,
+   "user": "PR-INV-93 Tester",
+   "tester": {
+    "name": "PR-INV-93 Tester",
+    "role": "PR-INV-93 Role",
+    "permissions": [
+     "seeFinancialData",
+     "seeLaborFinancials",
+     "vendorOrderManagementView",
+     "woFullViewMode",
+     "woOrderParts",
+     "woViewStats",
+     "workOrderLinesCreateAndEdit",
+     "workOrdersCreateAndEdit",
+     "workOrdersView"
+    ],
+    "user_id": "85e7d4df-77af-43bc-b69e-c254c9644d72",
+    "staff_id": "4949cdb1-6ba8-453f-a7b5-dc6290446287",
+    "email": "pr.inv.93.tester.zzautotest@staging.shopview.local",
+    "location": "Staging Heavy Duty - 9919"
+   },
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZoneSetting": "America/Edmonton",
+   "browserTimeZone": "America/Edmonton",
+   "records": {
+    "forBeforePicture": {
+     "workOrderId": "034cb6a4-39ef-4a22-a96e-d8d984e46d47",
+     "workOrderNumber": "S2-48443",
+     "customer": "PR-INV-93 Customer",
+     "parts": [
+      {
+       "desc": "PR-INV-93 Pump",
+       "pn": "PRINV93-PMP",
+       "qty": 1,
+       "cost": 60,
+       "vendor": "PR-INV-93 Vendor",
+       "prid": "b847fd09-1d5a-4e29-bced-b09d7a1f7673",
+       "orderId": "d947176a-4181-4145-a5b2-4ace336d7e78",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "cf7910b7-a5d0-4d6d-becb-c239aea7c6cd"
+      }
+     ],
+     "lines": {
+      "authorized": "cf7910b7-a5d0-4d6d-becb-c239aea7c6cd"
+     },
+     "poNumber": "S-48443",
+     "techStory": "ZZAUTOTEST work done (line work done)",
+     "createdAt": "2026-12-22T06:55:52.077Z"
+    },
+    "forAfterRun": {
+     "workOrderId": "20324fbc-9bb3-43cd-b333-c477e3db9348",
+     "workOrderNumber": "S2-48351",
+     "customer": "PR-INV-93 Customer",
+     "parts": [
+      {
+       "desc": "PR-INV-93 Pump",
+       "pn": "PRINV93-PMP",
+       "qty": 1,
+       "cost": 60,
+       "vendor": "PR-INV-93 Vendor",
+       "prid": "76044a44-bb16-4066-802f-02c1fb84b9a4",
+       "orderId": "7e88c336-21ea-4d7f-95c4-4e72ed7a6322",
+       "status": "waiting_to_receive",
+       "line": "authorized",
+       "lineId": "55af5425-9229-461c-9f37-761404e004ef"
+      }
+     ],
+     "lines": {
+      "authorized": "55af5425-9229-461c-9f37-761404e004ef"
+     },
+     "poNumber": "S-48351",
+     "techStory": "ZZAUTOTEST work done (line work done)"
+    }
+   },
+   "screenshots": [
+    {
+     "file": "PR-INV-093/01-lines-tab.png",
+     "what": "Work order S2-48443 (PR-INV-93 Customer, fresh copy made today for this picture), Lines tab, as PR-INV-93 Tester, Require Receiving Parts Before Completion on: status Approved; the approved line (story \"ZZAUTOTEST work done\") with its green \"Complete\" button; PR-INV-93 Pump ordered on PO S-48443, not received, with a Receive button",
+     "takenAt": "2026-12-22T07:10:58.739Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Service - Electric brake trai",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/02-receive-parts-dialog.png",
+     "what": "After clicking \"Complete\" on the line of S2-48443: a \"Receive parts\" window (S2-48443 \u00b7 PR-INV-93 Customer) with steps \"Receive parts (1)\" > \"Missing Details (1)\", the text \"1 part waiting to receive\" and \"Optional for this line. Receive it now, or later from the line.\", and the buttons Cancel and Receive Parts",
+     "takenAt": "2026-12-22T07:11:03.121Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more_vert Service - Electri",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/03-missing-details-step.png",
+     "what": "The same window after clicking its \"Missing Details (1)\" step: it asks for the unit's VIN/Serial #, with the buttons Cancel and Complete Line (nothing was entered or clicked)",
+     "takenAt": "2026-12-22T07:11:06.014Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more_vert Service - Electri",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/04-after-cancel.png",
+     "what": "Work order S2-48443 after clicking Cancel and reloading: still Approved, the line not completed, PR-INV-93 Pump still not received",
+     "takenAt": "2026-12-22T07:11:17.095Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Service - Electric brake trai",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    }
+   ],
+   "notes": "Require Receiving Parts Before Completion was off; turned on only for these pictures and restored to off straight after, read back each time (cycled three times, 07:04-07:11 UTC, because the first two picture runs failed: an impersonation retry, then the script looked for a VIN field that was not on the first screen; neither run clicked anything that saves). Before picture taken on a fresh copy, S2-48443; S2-48351 (21 Dec) is unchanged (read back: Approved, line approved, pump waiting to receive) and left untouched for the after run. Clicking Complete opened a \"Receive parts\" window saying \"1 part waiting to receive\" / \"Optional for this line. Receive it now, or later from the line.\" (buttons Cancel, Receive Parts) with a second step \"Missing Details (1)\" (VIN/Serial #). Cancel was clicked; S2-48443 stays Approved and not completed. Point for the case author: the case's step 3 expects \"A message says the work order can't be completed yet\"; staging today shows this \"Receive parts\" window, which calls receiving optional for this line.",
+   "settingsChanged": [
+    {
+     "t": "2026-12-22T07:04:19.412Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "off",
+     "setTo": "on",
+     "readBack": "on",
+     "why": "PR-INV-093 before pictures: Require Receiving Parts Before Completion on only for the pictures"
+    },
+    {
+     "t": "2026-12-22T07:06:16.096Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "on",
+     "setTo": "off",
+     "readBack": "off",
+     "why": "PR-INV-093: restore after the pictures"
+    },
+    {
+     "t": "2026-12-22T07:06:30.904Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "off",
+     "setTo": "on",
+     "readBack": "on",
+     "why": "PR-INV-093 before pictures: Require Receiving Parts Before Completion on only for the pictures"
+    },
+    {
+     "t": "2026-12-22T07:08:34.716Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "on",
+     "setTo": "off",
+     "readBack": "off",
+     "why": "PR-INV-093: restore after the pictures"
+    },
+    {
+     "t": "2026-12-22T07:09:45.146Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "off",
+     "setTo": "on",
+     "readBack": "on",
+     "why": "PR-INV-093 before pictures: Require Receiving Parts Before Completion on only for the pictures"
+    },
+    {
+     "t": "2026-12-22T07:11:18.110Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "on",
+     "setTo": "off",
+     "readBack": "off",
+     "why": "PR-INV-093: restore after the pictures"
+    }
+   ],
+   "futureDate": null
+  }
+ }
+}
