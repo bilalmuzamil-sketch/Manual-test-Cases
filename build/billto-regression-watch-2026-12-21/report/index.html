@@ -1,0 +1,95 @@
+<title>Bill To list review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A QA review of the Bill To pre-release regression watch list. Each of the 12 items is shown with what was tested on Production and Staging, the result, and whether it belongs on the list. A memo-style page with a short summary, two rules for whoever keeps the list, a grouped table and one Production vs Staging comparison picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1626);--ink:light-dark(#10131a,#e8eef6);--soft:light-dark(#4a5568,#a8b6c8);--line:light-dark(#d9e0ea,#22344d);--sea:#0a2540;--sky:#8fd3ff;--pink:light-dark(#d6336c,#ff5c8a);--zone:light-dark(#f2f6fb,#102036)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+header{background:var(--sea);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+h1{font-weight:300;font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0;max-width:22ch}
+header p{color:#d6e6f5;max-width:68ch;margin:14px 0 0}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.counts div{border-top:3px solid var(--sky);padding-top:10px}
+.counts b{display:block;font-size:40px;font-weight:600;line-height:1}
+.counts span{color:#d6e6f5;font-size:14px}
+h2{font-weight:600;font-size:clamp(24px,3vw,30px);line-height:1.1;margin:0 0 8px}
+.sub{color:var(--soft);margin:0 0 16px;max-width:70ch}
+ol.rules{margin:0;padding-left:1.3em;max-width:72ch}ol.rules li{margin:10px 0}
+ol.rules b{color:var(--pink)}
+.zone{background:var(--zone)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:14px;color:var(--soft)}
+td:first-child{font-weight:600;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:4px;border:1px solid currentColor;white-space:nowrap}
+.rm{color:var(--pink)}.keep{color:var(--soft)}
+figure{margin:0}figure img{display:block;width:100%;max-width:760px;border:1px solid var(--line)}
+figcaption{color:var(--soft);font-size:14px;margin-top:8px;max-width:70ch}
+footer{color:var(--soft);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header class="band"><div class="wrap">
+<h1>None of the 12 Bill To items is a new defect on Staging</h1>
+<p>I checked the "Bill To: what to check before release" list on Production and Staging on 21 Dec 2026, against the Bill To PRD version 38. I filed no story defect. This page tells whoever keeps the list which items to drop, and why.</p>
+<div class="counts">
+<div><b>1</b><span>same on Production: remove</span></div>
+<div><b>2</b><span>need Staging data from before the deploy: remove</span></div>
+<div><b>4</b><span>changed, but not a fault</span></div>
+<div><b>5</b><span>can't be checked from a screen</span></div>
+</div>
+</div></header>
+
+<section class="band"><div class="wrap">
+<h2>Two rules for the list, from the QA lead</h2>
+<ol class="rules">
+<li><b>Check Production before you call something a possible regression.</b> Use the same kind of record, on the same day. If Production behaves the same way, it is an older problem, not something this release broke. Leave it off the list.</li>
+<li><b>Leave off checks that need records Staging had before the feature was deployed.</b> If a check needs a job, deposit or invoice from before Bill To reached Staging, nobody can build that record any more, so nobody can test it.</li>
+</ol>
+<p class="sub" style="margin-top:16px">Also: a change the PRD asks for is not a regression.</p>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+<h2>Item by item</h2>
+<p class="sub">Builds: Production v26.50.3-108db2b, Staging v26.50.3-f7114a1, both read on 21 Dec 2026. Item numbers follow the list.</p>
+<div class="tw"><table class="stack">
+<thead><tr><th>#</th><th>Item</th><th>What I did</th><th>Result</th><th>On the list</th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Item 4 looks the same on both sites</h2>
+<p class="sub">Each invoice had two parts. After one part was credited, the invoice lists only the other part, but Line total, Parts and Total still count both. Production does this already.</p>
+<figure><img src="item4.png" alt="Production work order S1-2070 and Staging work order S2-43575: each invoice lists one part while Parts and Total still include the credited part">
+<figcaption>Top: Production S1-2070 (part 0022 credited, $189.00). Bottom: Staging S2-43575 (credit CM-4817, $42.00). Both captured 21 Dec 2026.</figcaption></figure>
+</div></section>
+
+<footer class="band"><div class="wrap">Test data left in place: Production work order S1-2070 (Truck Hill 1, customer @QA11885) and Staging work order S2-43575 (made earlier) and S2-48426 (estimate; deposit checkout opened, not paid). I could not find Product's open-questions page in Confluence, so the question numbers come from the list itself.</div></footer>
+
+<script>
+{
+const R=[
+["4","Invoice still shows the old Parts and Total after one part is credited","Production: built S1-2070 with two parts, invoiced it on screen and credited part 0022. Staging: S2-43575 (credit CM-4817). Checked the Finance tab and the PDF on both, and the portal invoice on Production.","Same on both. The credited part is gone from the list, but Line total, Parts and Total keep the invoiced figures.","rm","Remove: same on Production"],
+["3","Older deposits sitting on a different customer's account","Not tested. It needs a job whose deposit was taken before Bill To, and no screen can build one now.","Can't be built today.","rm","Remove: needs pre-deploy data"],
+["12","Older Complete job that already has an invoice","Not tested. It needs a job with this history from before the release.","Can't be built today.","rm","Remove: needs pre-deploy data"],
+["1","Every portal and card-reader deposit now checks with ShopView first","Staging: made S2-48426 for a customer who pays for itself. Collected a $25 deposit in the portal (Collect Deposit, Continue online, Card, Continue to checkout).","The check let it through to Stripe's payment page, \"Deposit - Work Order #S2-48426 CA$25.00\", with no error. Our test browser couldn't press Stripe's Pay button. Production can't take online deposits (not set up on the test shop).","keep","Works normally. Not a regression"],
+["7","Portal Customer PO limited to 255 characters","Typed 258 characters into the PO field on a portal invoice and saved, on both sites.","Production quietly saves the first 255. Staging refuses it with \"The purchase order field must not be greater than 255 characters.\"","keep","Clearer behaviour, not a fault"],
+["8","Legacy invoices now fill in an empty \"Remit Payment To\"","Compared with the PRD and our earlier check on SV-14079.","Staging does what PRD S8-R6 asks: the block is always filled with the shop's details when no Remit To is set. The empty block on Production came from test invoices not made with Create Invoice. Not re-printed by me this time.","keep","Follows the PRD. Not a regression"],
+["9","New sentence in the portal's batch payment help","Hovered the help icon next to \"Filter by Customer\" as a shop admin on both sites.","Staging shows the new \"Billed to\" sentence. Production has no help icon there (Payments by ShopView isn't set up).","keep","Wording change, not a fault"],
+["2","Shop's \"payment received\" email comes later","Not tested: no shop inbox to read, and the payment couldn't be completed here.","Not checked. The PRD doesn't set a timing.","keep","Product question, not a test step"],
+["5","Bank verification link shows to fewer people","Not tested: needs a bank payment waiting for verification, plus two contacts.","Not checked.","keep","Product question, not a test step"],
+["6","A deposit partly refunded before it was recorded blocks the next one","Not tested: needs a refund within seconds of the payment.","Not checked.","keep","Product question, not a test step"],
+["10","Paying on a contact's behalf is refused if the contact moved","Not tested: needs the contact moved while the portal payment is open, and the payment couldn't be completed here.","Not checked.","keep","Product question, not a test step"],
+["11","Other small portal changes","Not tested: the list's own source is a code review, with nothing named on screen.","Not checked.","keep","Product question, not a test step"]];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("rows").innerHTML=R.map(r=>`<tr><td>${e(r[0])}</td><td>${e(r[1])}</td><td>${e(r[2])}</td><td>${e(r[3])}</td><td><span class="tag ${r[4]}">${e(r[5])}</span></td></tr>`).join("");
+}
+</script>
