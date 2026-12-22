@@ -420,6 +420,25 @@ done from the requirements only. Expected results come from the PRD (W8: its "as
   - **PR-S15-S18:** vendors "PR-S15-S18 Napa" and "PR-S15-S18 Valley"; one work order with two Napa POs (older: PR-S15-S18-A × 1 $30.00;
     newer: PR-S15-S18-B × 1 $20.00), both ordered, made as for PR-S15-S17; note both PO numbers and the work order number.
 
+## 23. Records added 22 Dec 2026 for the PRD Validation answers (Rule 156; ledger PRD-VALIDATION-ANSWER-LEDGER.md)
+
+- **PR-S1-145:** order 2 of the 3 hoses on Tasks › Auth To Order (Qty 2, then "Order"), receive those 2 on "PR-S1-145-INV"; set the contact and a
+  VIN on the unit first.
+- **PR-S5-65 / PR-S5-66:** held on question 35 — the way a part line is moved to another job is not named yet, so the move in the preconditions
+  cannot be made until the PO answers.
+- **PR-INV-058-2:** vendor invoice with one line and no core. **PR-S13-136:** a user without See Financial Data.
+- **PR-S13-137 / PR-S13-138:** a QuickBooks test company you can sign in to; mark the bill paid in QuickBooks (137) or close the books through
+  11/30/2026 in QuickBooks (138), as for PR-S13-113 / PR-S13-114.
+- **PR-S16-38 / PR-S16-39:** a role made for the test and a second browser signed in as an admin, as for PR-S16-30.
+- **PR-INV-097:** a **US** QuickBooks test company connected to the location (PR-S17-01 now names a company outside the US, for example Canadian).
+- **PR-S19-12:** Open API access; vendor invoice with freight $15.00 and a vendor charge "Fuel surcharge" $5.00.
+- **PR-INV-098 / PR-INV-100:** the part set up by a second user ("… Advisor") so the assignee check shows the change to you.
+- **PR-INV-101:** prepare 11 calendar days before the test day: one Requested part ordered with the work order bar's "Order (1)", one unordered
+  part ordered by completing its work order with Require Receiving Parts Before Completion off.
+- **Staging, before the feature reaches staging:** PR-S15-S19 (inventory PO, 1 of 3 received with "Receive as order fulfilled"), PR-S15-S20 (the
+  same on a work order part, plus a screenshot of the Parts tab showing "Awaiting"), PR-S15-S21 / PR-S15-S22 (approved part left with an "Order"
+  button, then Require Ordering Parts turned off). PR-S15-S19 and PR-S15-S22 are run 11 days after the deployment day.
+
 ## Appendix A — every worker's setup notes, word for word (question numbers updated)
 
 

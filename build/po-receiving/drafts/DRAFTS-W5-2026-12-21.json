@@ -9267,17 +9267,18 @@
  },
  {
   "key": "PR-S13-136",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007309,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
-  "title": "A line's core cannot be changed in Edit Vendor Invoice",
+  "title": "Without See Financial Data, Edit Vendor Invoice shows no core charge to change",
   "preconditions": [
-   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and not 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S13-136 Vendor\".",
-   "Have vendor invoice \"PR-S13-136-INV\" from \"PR-S13-136 Vendor\", unpaid, with part \"PR-S13-136 Alternator\" at $150.00 and its core at $40.00."
+   "Have vendor invoice \"PR-S13-136-INV\" from \"PR-S13-136 Vendor\", unpaid, in an open period, with part \"PR-S13-136 Alternator\" at $150.00 and its core at $40.00."
   ],
   "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open vendor invoice \"PR-S13-136-INV\".",
    "Click \"Edit Vendor Invoice\"."
   ],
@@ -9285,26 +9286,189 @@
    {
     "step": 1,
     "results": [
-     "The page lists the alternator and its core."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The alternator's cost box can be typed in.",
-     "The core's fields cannot be changed."
+     "The page lists the alternator and its core row, with no money amounts."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "No \"Core Charge\" box and no core amount shows, and no cost box shows for the alternator."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13726 (S13-R16)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13726 (S13-R16 S9-R18) SV-13729 (S16-R5), PRD Validation Q5",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png"
   ],
   "held": false,
   "hold_reason": "",
   "basis": [
-   "S13-R16"
+   "S13-R16",
+   "S9-R18",
+   "S16-R5",
+   "PRD Validation page (PRD Review session), question 5, Ammar Mughamis, 21 Dec 2026: the core charge follows \"the same correction rules as cost\"; S9-R18 lets only staff with See Financial Data change a cost"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S13-137",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "Add to Vendor Invoice is refused when QuickBooks shows the bill paid",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to QuickBooks (Administration → Integrations → QuickBooks) and you can sign in to that QuickBooks company.",
+   "Have a vendor created for this test, \"PR-S13-137 Vendor\", with no tax rate.",
+   "Have vendor invoice \"PR-S13-137-INV\" from \"PR-S13-137 Vendor\" for 1 \"PR-S13-137 Filter\" at $60.00, sent to QuickBooks, unpaid in ShopView and paid in QuickBooks.",
+   "Have a placed inventory PO for \"PR-S13-137 Vendor\" with 1 \"PR-S13-137 Belt\" at $15.00, nothing received."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"Receive\" on the row of the PO for \"PR-S13-137 Vendor\" with the belt.",
+   "Type \"PR-S13-137-INV\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Add to Vendor Invoice\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-S13-137-INV\" in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Receive Parts opens with \"PR-S13-137 Belt\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S13-137-INV\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The question \"Add to vendor invoice\" opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"This vendor invoice is paid in QuickBooks. Remove the payment in QuickBooks first, then try again.\" shows.",
+     "Nothing is saved: the belt is not received."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-S13-137-INV\" still reads $60.00 and lists only the filter."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13726 (S13-R64 S13-R4 S13-R10) PRD Validation Q7",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S13-R64",
+   "S13-R4",
+   "S13-R10",
+   "§8 S13-R64 message",
+   "PRD Validation page (PRD Review session), question 7, Ammar Mughamis, 21 Dec 2026: \"Same check, same message. Add to Vendor Invoice and Continue Receiving change the total of a bill that may already be in QuickBooks.\""
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S13-138",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "Continue Receiving is refused when QuickBooks has closed the invoice date",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to QuickBooks (Administration → Integrations → QuickBooks) and you can sign in to that QuickBooks company.",
+   "Have a vendor created for this test, \"PR-S13-138 Vendor\", with no tax rate.",
+   "Have a placed inventory PO for \"PR-S13-138 Vendor\" with 2 \"PR-S13-138 Radiator\" at $200.00, and vendor invoice \"PR-S13-138-INV\" dated 11/15/2026 with 1 radiator received ($200.00), sent to QuickBooks, unpaid; in QuickBooks the books are closed through 11/30/2026."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-S13-138-INV\" in the search box.",
+   "Click the row's \"⋮\".",
+   "Click \"Continue Receiving\".",
+   "Type 1 in \"Qty Received\" for the radiator.",
+   "Click \"Receive Parts\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "One row shows \"PR-S13-138-INV\" for $200.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu lists \"Continue Receiving\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Receive Parts opens for \"PR-S13-138-INV\" with 1 radiator still to receive."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Qty Received\" shows 1."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"This vendor invoice is in a period closed in QuickBooks. Ask your accountant to reopen it, then try again.\" shows.",
+     "Nothing is saved: the invoice still reads $200.00 and 1 radiator is still to receive."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13726 (S13-R64 S13-N3) PRD Validation Q7",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S13-R64",
+   "S13-N3",
+   "§8 S13-R64 message",
+   "PRD Validation page (PRD Review session), question 7, Ammar Mughamis, 21 Dec 2026"
   ],
   "no_manual": false
  }

@@ -8736,22 +8736,22 @@
   "action": "update",
   "tms_id": 10007425,
   "folder_path": "PO and Receiving > To be Run On Staging",
-  "title": "Deleting a release-day PO with a work-order line returns nothing to Tasks",
+  "title": "Deleting a release-day PO sends its work-order part back to Auth To Order",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at a location you can access, and note its time zone.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-S11 Vendor\".",
-   "Before the feature is deployed to staging, have a work order created for this test with one vendor part \"PR-S15-S11-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S11 Vendor\", nothing received."
+   "Before the feature is deployed to staging, have a work order created for this test for customer \"PR-S15-S11 Customer\" with one approved line holding vendor part \"PR-S15-S11-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S11 Vendor\", nothing received."
   ],
   "steps": [
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Click \"⋮\" on PO detail.",
    "Click \"Delete PO\".",
-   "Click \"Delete PO\".",
-   "Go to \"Tasks\".",
+   "Click \"Delete PO\" in the confirmation.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Auth To Order\" tab.",
    "Click the \"Receive\" tab."
   ],
@@ -8759,7 +8759,7 @@
    {
     "step": 1,
     "results": [
-     "The PO is listed."
+     "The Purchase Orders list opens and lists the PO."
     ]
    },
    {
@@ -8789,13 +8789,13 @@
    {
     "step": 6,
     "results": [
-     "Tasks opens."
+     "Tasks opens on the \"Requested\" tab."
     ]
    },
    {
     "step": 7,
     "results": [
-     "No \"PR-S15-S11-A\" row is listed, while the tab itself shows."
+     "\"PR-S15-S11-A\" is listed in the group for \"PR-S15-S11 Customer\" with quantity 2 and an \"Order\" button."
     ]
    },
    {
@@ -8805,8 +8805,8 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13728 (S15-R31) SV-13718 (S5-R13)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13718 (S5-R14 S5-R13) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png",
    "build/po-receiving/design-2026-12-21/shots/flow17-17-11-po-detail-expand-all-rows-collapse-all-rows-delete-po-s5-r13.png"
@@ -8814,8 +8814,12 @@
   "held": false,
   "hold_reason": "",
   "basis": [
-   "S15-R31",
-   "S5-R13"
+   "S5-R14",
+   "S5-R13",
+   "S1-R29",
+   "S15-R5",
+   "PRD Validation page (PRD Review session), question 3, Ammar Mughamis, 21 Dec 2026: \"Deleting one follows S5-R14 like any PO: job parts go to the tab S1-R29 gives them, and inventory lines leave the PO.\"",
+   "S15-R31 (\"None return to a Tasks tab\") is replaced by that answer; the PRD stays locked at v146 and the answer is recorded for QA."
   ],
   "no_manual": false
  },
@@ -8824,22 +8828,22 @@
   "action": "update",
   "tms_id": 10007426,
   "folder_path": "PO and Receiving > To be Run On Staging",
-  "title": "Deleting a release-day PO with a part-sale line returns nothing to Tasks",
+  "title": "Deleting a release-day PO sends its part-sale part back to Auth To Order",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Part sales → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Part sales → Create & Edit' and 'See Financial Data'.",
    "Work at a location you can access, and note its time zone.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-S12 Vendor\".",
-   "Before the feature is deployed to staging, have a part sale created for this test with one vendor part \"PR-S15-S12-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S12 Vendor\", nothing received."
+   "Before the feature is deployed to staging, have a part sale created for this test for customer \"PR-S15-S12 Customer\", authorized, with one vendor part \"PR-S15-S12-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S12 Vendor\", nothing received."
   ],
   "steps": [
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Click \"⋮\" on PO detail.",
    "Click \"Delete PO\".",
-   "Click \"Delete PO\".",
-   "Go to \"Tasks\".",
+   "Click \"Delete PO\" in the confirmation.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Auth To Order\" tab.",
    "Click the \"Receive\" tab."
   ],
@@ -8847,7 +8851,7 @@
    {
     "step": 1,
     "results": [
-     "The PO is listed."
+     "The Purchase Orders list opens and lists the PO."
     ]
    },
    {
@@ -8877,13 +8881,13 @@
    {
     "step": 6,
     "results": [
-     "Tasks opens."
+     "Tasks opens on the \"Requested\" tab."
     ]
    },
    {
     "step": 7,
     "results": [
-     "No \"PR-S15-S12-A\" row is listed, while the tab itself shows."
+     "\"PR-S15-S12-A\" is listed in the group for the part sale of \"PR-S15-S12 Customer\" with quantity 2 and an \"Order\" button."
     ]
    },
    {
@@ -8893,8 +8897,8 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13728 (S15-R31) SV-13718 (S5-R13)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13718 (S5-R14 S5-R13) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png",
    "build/po-receiving/design-2026-12-21/shots/flow17-17-11-po-detail-expand-all-rows-collapse-all-rows-delete-po-s5-r13.png"
@@ -8902,8 +8906,12 @@
   "held": false,
   "hold_reason": "",
   "basis": [
-   "S15-R31",
-   "S5-R13"
+   "S5-R14",
+   "S5-R13",
+   "S1-R29",
+   "S15-R5",
+   "PRD Validation page (PRD Review session), question 3, Ammar Mughamis, 21 Dec 2026: \"Deleting one follows S5-R14 like any PO: job parts go to the tab S1-R29 gives them, and inventory lines leave the PO.\"",
+   "S15-R31 (\"None return to a Tasks tab\") is replaced by that answer; the PRD stays locked at v146 and the answer is recorded for QA."
   ],
   "no_manual": false
  },
@@ -8912,22 +8920,22 @@
   "action": "update",
   "tms_id": 10007427,
   "folder_path": "PO and Receiving > To be Run On Staging",
-  "title": "Deleting a release-day PO with a inventory line returns nothing to Tasks",
+  "title": "Deleting a release-day PO with an inventory line puts nothing on Tasks",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data'.",
    "Work at a location you can access, and note its time zone.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S15-S13 Vendor\".",
-   "Before the feature is deployed to staging, have an inventory PO created for this test for \"PR-S15-S13 Vendor\" with one line \"PR-S15-S13-A\", quantity 2, cost $10.00, ordered, nothing received."
+   "Before the feature is deployed to staging, have an inventory PO created for this test for \"PR-S15-S13 Vendor\" with one line \"PR-S15-S13-A\", quantity 2, cost $10.00, ordered, nothing received. The part has no Min quantity set."
   ],
   "steps": [
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Click \"⋮\" on PO detail.",
    "Click \"Delete PO\".",
-   "Click \"Delete PO\".",
-   "Go to \"Tasks\".",
+   "Click \"Delete PO\" in the confirmation.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Receive\" tab.",
    "Click the \"Inventory\" tab."
   ],
@@ -8935,7 +8943,7 @@
    {
     "step": 1,
     "results": [
-     "The PO is listed."
+     "The Purchase Orders list opens and lists the PO."
     ]
    },
    {
@@ -8965,7 +8973,7 @@
    {
     "step": 6,
     "results": [
-     "Tasks opens."
+     "Tasks opens on the \"Requested\" tab."
     ]
    },
    {
@@ -8977,12 +8985,12 @@
    {
     "step": 8,
     "results": [
-     "No \"PR-S15-S13-A\" row was added back, while the tab itself shows."
+     "No \"PR-S15-S13-A\" row is listed, while the tab itself shows."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13728 (S15-R31) SV-13718 (S5-R13)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13718 (S5-R14 S5-R13) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png",
    "build/po-receiving/design-2026-12-21/shots/flow17-17-11-po-detail-expand-all-rows-collapse-all-rows-delete-po-s5-r13.png"
@@ -8990,8 +8998,12 @@
   "held": false,
   "hold_reason": "",
   "basis": [
-   "S15-R31",
-   "S5-R13"
+   "S5-R14",
+   "S5-R13",
+   "S1-R29",
+   "S15-R5",
+   "PRD Validation page (PRD Review session), question 3, Ammar Mughamis, 21 Dec 2026: \"Deleting one follows S5-R14 like any PO: job parts go to the tab S1-R29 gives them, and inventory lines leave the PO.\"",
+   "S15-R31 (\"None return to a Tasks tab\") is replaced by that answer; the PRD stays locked at v146 and the answer is recorded for QA."
   ],
   "no_manual": false
  },
@@ -9479,6 +9491,274 @@
   "basis": [
    "S15-R27",
    "S13-R15"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S15-S19",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > To be Run On Staging",
+  "title": "A PO closed short as fulfilled stays off Tasks and never turns Overdue",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day. Do the steps at least 11 days after the deployment day.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Part Library and Inventory → View' and 'See Financial Data'.",
+   "Work at a location you can access, and note its time zone.",
+   "Have a vendor created for this test, \"PR-S15-S19 Vendor\".",
+   "Before the feature is deployed to staging, have an inventory PO created for this test for \"PR-S15-S19 Vendor\" with one line \"PR-S15-S19-A\", quantity 3, cost $10.00, 1 received on vendor invoice \"PR-S15-S19-INV\" with \"Receive as order fulfilled\", so the PO closed with 2 never received. Note the PO number."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S19\" in Search.",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Search for the PO number you noted.",
+   "Type the PO number in the global search box at the top of the page.",
+   "Open the PO from the results."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "No \"PR-S15-S19-A\" row is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The PO is not listed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The search lists the PO."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "PO detail opens with \"PR-S15-S19-A\" ordered 3 and received 1.",
+     "No \"Overdue\" pill shows on the line."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13728 (S15-R5 S15-R10 S15-R28) SV-13718 (S5-R12) PRD Validation Q6",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S15-R5",
+   "S15-R10",
+   "S15-R28",
+   "S5-R12",
+   "S1-R7",
+   "PRD Validation page (PRD Review session), question 6, Ammar Mughamis, 21 Dec 2026: \"a PO closed as Fulfilled stays closed. It stays off the Receive tab and never turns Overdue. … Open means not Fulfilled.\""
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S15-S20",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > To be Run On Staging",
+  "title": "A job part still Awaiting on a PO closed as fulfilled shows on the Receive tab",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
+   "Work at a location you can access.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-S15-S20 Vendor\".",
+   "Before the feature is deployed to staging, have a work order created for this test for customer \"PR-S15-S20 Customer\" with one approved line holding \"PR-S15-S20-A\" (quantity 3, cost $10.00) ordered from \"PR-S15-S20 Vendor\", 1 received with \"Receive as order fulfilled\" so its PO closed, and the work order's Parts tab showing the part as \"Awaiting\" (screenshot attached to this case)."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S15-S20 Customer\".",
+   "Click the \"Parts\" tab.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S20\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"PR-S15-S20-A\" shows \"Awaiting\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The work order's group is listed with \"PR-S15-S20-A\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13728 (S15-R5) SV-13715 (S1-R29) PRD Validation Q6",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S15-R5",
+   "S1-R29",
+   "PRD Validation page (PRD Review session), question 6, Ammar Mughamis, 21 Dec 2026: \"A job part that still shows Awaiting shows on the Receive tab under S1-R29, as any Awaiting part does.\""
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S15-S21",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > To be Run On Staging",
+  "title": "With ordering off, a part left at Auth To Order before release is on Receive",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
+   "Work at a location you can access, and note its time zone.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
+   "Have a vendor created for this test, \"PR-S15-S21 Vendor\".",
+   "Before the feature is deployed to staging, with 'Require Ordering Parts' still on, have a work order created for this test for customer \"PR-S15-S21 Customer\" with one approved line holding vendor part \"PR-S15-S21-A\" (quantity 1, cost $25.00, vendor \"PR-S15-S21 Vendor\"), not ordered (it shows an \"Order\" button); then 'Require Ordering Parts' was turned off, still before the deployment."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S21\" in Search.",
+   "Expand the work order group."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order's group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S15-S21-A\" is listed with no \"Overdue\" pill (its clock starts on the deployment day)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13715 (S1-R15 S1-R29) SV-13728 (S15-R10 S15-R32) PRD Validation Q12",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S1-R15",
+   "S1-R29",
+   "S15-R10",
+   "S15-R32",
+   "PRD Validation page (PRD Review session), question 12, Ammar Mughamis, 21 Dec 2026: \"with Require Ordering Parts off, approved parts are on Receive instead of Auth To Order (S1-R29, S1-R15) … Their Overdue clock starts on release day (S15-R10).\""
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S15-S22",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > To be Run On Staging",
+  "title": "With ordering off, a part left at Auth To Order turns Overdue after release",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Do the steps 11 days after the deployment day, in the location's time zone.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
+   "Work at a location you can access, and note its time zone.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
+   "Have a vendor created for this test, \"PR-S15-S22 Vendor\".",
+   "Before the feature is deployed to staging, with 'Require Ordering Parts' still on, have a work order created for this test for customer \"PR-S15-S22 Customer\" with one approved line holding vendor part \"PR-S15-S22-A\" (quantity 1, cost $25.00, vendor \"PR-S15-S22 Vendor\"), not ordered (it shows an \"Order\" button); then 'Require Ordering Parts' was turned off, still before the deployment."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S22\" in Search.",
+   "Expand the work order group."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order's group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S15-S22-A\" shows \"Overdue 10 days\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13715 (S1-R15 S1-R29) SV-13728 (S15-R10 S15-R32) PRD Validation Q12",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S1-R15",
+   "S1-R29",
+   "S15-R10",
+   "S15-R32",
+   "PRD Validation page (PRD Review session), question 12, Ammar Mughamis, 21 Dec 2026: \"with Require Ordering Parts off, approved parts are on Receive instead of Auth To Order (S1-R29, S1-R15) … Their Overdue clock starts on release day (S15-R10).\""
   ],
   "no_manual": false
  }

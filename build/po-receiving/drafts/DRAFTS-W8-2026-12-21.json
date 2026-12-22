@@ -5222,18 +5222,21 @@
  },
  {
   "key": "PR-INV-058",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007612,
   "folder_path": "PO and Receiving > What must not change",
-  "title": "A line's core cannot be changed on Edit Vendor Invoice after receipt",
+  "title": "A line's core charge can still be corrected on Edit Vendor Invoice",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
-   "Have vendor invoice PR-INV-58-1 received for this test from \"PR-INV-58 Vendor\", unpaid, in an open accounting period, with the line \"PR-INV-58 Alternator\" (part number PRINV58-ALT, quantity 1, cost $120.00) and its core row (core charge $50.00)."
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have vendor invoice PR-INV-58-1 received for this test from \"PR-INV-58 Vendor\" (no tax rate), unpaid, in an open accounting period, with the line \"PR-INV-58 Alternator\" (part number PRINV58-ALT, quantity 1, cost $120.00) and its core row (core charge $50.00). Note its total."
   ],
   "steps": [
-   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click vendor invoice PR-INV-58-1.",
-   "Click \"Edit Vendor Invoice\"."
+   "Click \"Edit Vendor Invoice\".",
+   "In the core row of \"PR-INV-58 Alternator\", change \"Core Charge\" to 45.00.",
+   "Click \"Save Vendor Invoice\"."
   ],
   "expected": [
    {
@@ -5245,20 +5248,33 @@
    {
     "step": 2,
     "results": [
-     "The vendor invoice page opens."
+     "The vendor invoice page opens with the alternator and its core row (core charge $50.00)."
     ]
    },
    {
     "step": 3,
     "results": [
      "The page turns into the edit form.",
-     "The core row of \"PR-INV-58 Alternator\" shows as read-only: its core can't be changed.",
-     "The part number, description, quantity and cost of \"PR-INV-58 Alternator\" show as fields."
+     "The core row of \"PR-INV-58 Alternator\" has a \"Core Charge\" box showing 50.00 that can be typed in."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Core Charge\" shows 45.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The vendor invoice saves.",
+     "The core row reads $45.00.",
+     "The total is $5.00 lower than the total you noted ($50.00 − $45.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13726 (S13-R16), INV-58",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13726 (S13-R16 S9-R18 S13-R61), INV-58, PRD Validation Q5",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png",
    "build/po-receiving/design-2026-12-21/shots/flow17-17-2-edit-vendor-invoice-save-vendor-invoice-and-save-correction-.png"
@@ -5267,7 +5283,11 @@
   "hold_reason": "",
   "basis": [
    "S13-R16",
-   "INV-58"
+   "S9-R18",
+   "S13-R61",
+   "INV-58",
+   "PRD Validation page (PRD Review session), question 5, Ammar Mughamis, 21 Dec 2026: \"Matches today: a line that already has a core keeps its Core charge field on Edit Vendor Invoice, with the same correction rules as cost.\"",
+   "S13-R16 (\"A line's core can't be changed after receipt, as today\") corrected by that answer; PRD locked at v146"
   ],
   "no_manual": false
  },
@@ -8971,6 +8991,460 @@
   "basis": [
    "S7-R8",
    "RD-OQ-42"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-INV-058-2",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > What must not change",
+  "title": "A line with no core gets no Core Charge box on Edit Vendor Invoice",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have vendor invoice PR-INV-58b-1 received for this test from \"PR-INV-58b Vendor\", unpaid, in an open accounting period, with one line \"PR-INV-58b Filter\" (part number PRINV58B-FLT, quantity 1, cost $20.00) and no core."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click vendor invoice PR-INV-58b-1.",
+   "Click \"Edit Vendor Invoice\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The vendor invoice page opens with \"PR-INV-58b Filter\" and no core row."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the edit form.",
+     "No \"Core Charge\" box and no way to add a core shows for \"PR-INV-58b Filter\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13726 (S13-R16), SV-13423, INV-58, PRD Validation Q5",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S13-R16",
+   "PRD Validation page (PRD Review session), question 5, Ammar Mughamis, 21 Dec 2026: \"Adding a core to a line without one stays out of scope (SV-13423).\""
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-INV-097",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > What must not change",
+  "title": "A US QuickBooks company gets its bill with no tax from ShopView",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose books are in a US QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
+   "Make sure every account in the Accounts section of Administration › Integrations › QuickBooks is mapped.",
+   "Have a vendor created for this test, \"PR-INV-97 Vendor\", that also exists in the QuickBooks test company.",
+   "Have a placed inventory PO for \"PR-INV-97 Vendor\" with 3 \"PR-INV-97 Brake Pad\" at $40.00 each, nothing received.",
+   "Have the QuickBooks test company open in a second browser tab."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"Receive\" on the row of the PO for \"PR-INV-97 Vendor\".",
+   "Type \"PRINV97-1\" in \"Vendor Invoice #\".",
+   "Type 3 in \"Qty Received\".",
+   "Click \"Tax\".",
+   "Type 6.00.",
+   "Click \"Receive Parts (1)\".",
+   "In QuickBooks, search for \"PRINV97-1\".",
+   "Open the bill."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Receive Parts opens with 3 \"PR-INV-97 Brake Pad\" at $40.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PRINV97-1\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Subtotal reads $120.00 (3 × $40.00)."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A tax box opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Total reads $126.00 ($120.00 + $6.00 tax)."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves; Vendor Invoices lists \"PRINV97-1\" for $126.00."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "One bill numbered \"PRINV97-1\" is found, for \"PR-INV-97 Vendor\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The bill has the part line $120.00 and no tax amount from ShopView."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13730 (S17-R2) PRD Validation Q9",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S17-R2",
+   "PRD Validation page (PRD Review session), question 9, Ammar Mughamis, 21 Dec 2026: \"For US QuickBooks companies we keep today's behaviour: no tax is sent, since US bills have no tax.\""
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-INV-098",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > What must not change",
+  "title": "Order (n) on the work order still orders a Requested part",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'. Note your own name as shown in ShopView.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-INV-98 Vendor\".",
+   "Have a work order for customer \"PR-INV-98 Customer\" with one line, not approved, holding part \"PR-INV-98-HOSE\" (description \"PR-INV-98 Hose\", quantity 1, vendor \"PR-INV-98 Vendor\", cost $25.00, no sell price), so it shows as Requested. Set it up with a second user, \"PR-INV-98 Advisor\"."
+  ],
+  "steps": [
+   "Open the work order for \"PR-INV-98 Customer\".",
+   "Click the \"Parts\" tab.",
+   "Tick the \"PR-INV-98 Hose\" row.",
+   "Click \"Order (1)\" in the bar.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Click the \"Assignee\" chip.",
+   "Tick your own name."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"PR-INV-98 Hose\" shows as Requested."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A bar shows \"Order (1)\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-INV-98 Hose\" now shows \"Awaiting\" and is on a PO for \"PR-INV-98 Vendor\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order's group is listed with \"PR-INV-98-HOSE\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Assignee menu opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The group with \"PR-INV-98-HOSE\" is still listed: you are its assignee."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13717 (S4-R3) SV-13715 (S1-R22 S1-R7) PRD Validation Q11",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S4-R3",
+   "S1-R22",
+   "S1-R7",
+   "RD-v0.82",
+   "PRD Validation page (PRD Review session), question 11, Ammar Mughamis, 21 Dec 2026: \"All three stay as today … Each path counts as an order: the clock starts (S1-R7) and the person acting becomes the assignee (S1-R22).\""
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-INV-099",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > What must not change",
+  "title": "The Complete wizard's receive step still orders an unordered part",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
+   "Have a vendor created for this test, \"PR-INV-99 Vendor\".",
+   "Have a work order for customer \"PR-INV-99 Customer\" with one approved line, its work done, holding part \"PR-INV-99 Filter\" (quantity 1, vendor \"PR-INV-99 Vendor\", cost $10.00, sell price $18.00), not ordered (it shows an \"Order\" button)."
+  ],
+  "steps": [
+   "Open the work order for \"PR-INV-99 Customer\".",
+   "Click \"Complete\".",
+   "Click \"Receive\" in the receive step.",
+   "Type \"PR-INV-99-1\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Type the work order's number in the global search box at the top of the page.",
+   "Open the work order's PO from the results."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens with \"PR-INV-99 Filter\" not ordered."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Complete work order wizard opens at its receive step, listing \"PR-INV-99 Filter\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A window titled \"Receive Parts\" opens with \"PR-INV-99 Filter\" ticked."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-INV-99-1\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The window closes and the wizard shows again.",
+     "\"PR-INV-99 Filter\" shows as received."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The search lists the work order's PO."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The PO holds \"PR-INV-99 Filter\" for \"PR-INV-99 Vendor\", received on \"PR-INV-99-1\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13717 (S4-R3) SV-13719 (S6-R25) SV-13721 (S8-R4) PRD Validation Q11",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S4-R3",
+   "S6-R25",
+   "RD-v0.82",
+   "PRD Validation page (PRD Review session), question 11, Ammar Mughamis, 21 Dec 2026"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-INV-100",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > What must not change",
+  "title": "Completing with receiving not required still orders every unordered vendor part",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'. Note your own name as shown in ShopView.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+   "Have a vendor created for this test, \"PR-INV-100 Vendor\".",
+   "Have a work order for customer \"PR-INV-100 Customer\", with the customer's contact set and a unit that has a VIN/Serial #, with one approved line, its work done, holding part \"PR-INV-100-PAD\" (description \"PR-INV-100 Pad\", quantity 1, vendor \"PR-INV-100 Vendor\", cost $30.00, sell price $50.00), not ordered. Set it up with a second user, \"PR-INV-100 Advisor\"."
+  ],
+  "steps": [
+   "Open the work order for \"PR-INV-100 Customer\".",
+   "Click the \"Lines\" tab.",
+   "Click \"Complete\" on the line.",
+   "If a \"Complete Line\" button shows, click it (skip this step if it does not show).",
+   "Click the \"Parts\" tab.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Click the \"Assignee\" chip.",
+   "Tick your own name."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Lines tab shows the line with a \"Complete\" button."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A window about completing the line opens, or the line completes."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The line is completed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PR-INV-100 Pad\" shows \"Awaiting\": it was ordered."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The work order's group is listed with \"PR-INV-100-PAD\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Assignee menu opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The group with \"PR-INV-100-PAD\" is still listed: you are its assignee."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13717 (S4-R3) SV-13715 (S1-R22) SV-13721 (S8-R4) PRD Validation Q11",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S4-R3",
+   "S1-R22",
+   "RD-v0.82",
+   "PRD Validation page (PRD Review session), question 11, Ammar Mughamis, 21 Dec 2026"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-INV-101",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > What must not change",
+  "title": "Parts ordered by Order (n) or by completion turn Overdue after 10 days",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Work orders → View'.",
+   "Every record below is at your active location.",
+   "Have two work orders, prepared ahead of the test day, 11 calendar days before today, for vendor \"PR-INV-101 Vendor\": \"PR-INV-101 Customer A\" whose Requested part \"PR-INV-101-HOSE\" was ordered with the work order's bar \"Order (1)\", and \"PR-INV-101 Customer B\" whose unordered part \"PR-INV-101-PAD\" was ordered by completing the work order with 'Require Receiving Parts Before Completion' off. Neither part is received."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-INV-101\" in Search.",
+   "Click \"Expand All\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Both work order groups are listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-INV-101-HOSE\" shows \"Overdue 10 days\".",
+     "\"PR-INV-101-PAD\" shows \"Overdue 10 days\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13715 (S1-R7) SV-13717 (S4-R3) PRD Validation Q11",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S1-R7",
+   "S4-R3",
+   "PRD Validation page (PRD Review session), question 11, Ammar Mughamis, 21 Dec 2026: \"the clock starts (S1-R7)\""
   ],
   "no_manual": false
  }

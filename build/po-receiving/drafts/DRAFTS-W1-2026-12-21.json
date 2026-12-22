@@ -15124,5 +15124,79 @@
    "S1-R18"
   ],
   "no_manual": false
+ },
+ {
+  "key": "PR-S1-145",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Gather and follow parts needs",
+  "title": "The rest left on Auth To Order after a smaller order still blocks completion",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data', and not 'Work orders → Receive later'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
+   "Have a vendor created for this test, \"PR-S1-145 Vendor\".",
+   "Have a work order for customer \"PR-S1-145 Customer\", with the customer's contact set and a unit that has a VIN/Serial #, with one approved line, its work done, holding part \"PR-S1-145-HOSE\" (description \"PR-S1-145 Hose\", quantity 3, vendor \"PR-S1-145 Vendor\", cost $25.00, sell price $40.00).",
+   "On Tasks › Auth To Order, 2 of the 3 hoses were ordered (Qty changed to 2, then \"Order\") and those 2 were received on vendor invoice \"PR-S1-145-INV\"; the third is still on Auth To Order."
+  ],
+  "steps": [
+   "Open the work order for \"PR-S1-145 Customer\".",
+   "Click the \"Parts\" tab.",
+   "Click the \"Lines\" tab.",
+   "Click \"Complete\" on the line.",
+   "If a \"Complete Line\" button shows, click it (skip this step if it does not show).",
+   "Reload the page."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"PR-S1-145 Hose\" shows as two parts: 2 received, and 1 with a blue \"Order\" button."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Lines tab shows the line with a \"Complete\" button."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A window about completing the line opens, or the line completes."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Nothing is received."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order's status at the top is not \"Complete\".",
+     "The hose with the \"Order\" button is still not received."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13716 (S2-R18) SV-13721 (S8-R4) PRD Validation Q2",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S2-R18",
+   "S8-R4",
+   "S1-R39",
+   "PRD Validation page (PRD Review session), question 2, Ammar Mughamis, 21 Dec 2026: \"That row counts as not received for completion.\""
+  ],
+  "no_manual": false
  }
 ]

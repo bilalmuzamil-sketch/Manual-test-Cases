@@ -521,7 +521,7 @@ Cancel may not be told about it, and a user told about it may be unable to recei
 
 - **Feature squad:** PO and Receiving
 - **PRD ids:** S6-R3, S7-R10, S7-R18, S15-R3
-- **Held cases:** PR-S15-10, PR-S6-82, PR-S7-09
+- **Held cases:** PR-S15-10, PR-S6-82, PR-S7-09, PR-S5-65, PR-S5-66 (the last two added 22 Dec 2026, Rule 156: deleting a work order after a part moved)
 
 **What is unclear.** S6-R3: "If a single supplier line serves a work order and stock, prefill the matched split …". S7-R10: "A job-assignment correction requires the new destination’s ordering permission … Ten filters matched six to a job and four to stock may be changed to five and five." S7-R18: "Moving, splitting or reassigning a line to another job keeps it on its original vendor order and PO." S15-R3: "Moves retain both destinations and appear in affected work-order history." No screen, button or steps are named for making such a line, splitting it, or moving it to another job.
 **Why it matters to a tester.** Without the screen and the action, the tester cannot set up or perform these cases.

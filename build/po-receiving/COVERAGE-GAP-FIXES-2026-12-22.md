@@ -152,3 +152,15 @@ parts, two-tab bulk receive, carrier invoice, staging records made before deploy
 - `python3 build/testing-tools/timing_coverage_check.py build/po-receiving --prd …v146… --proposals` → PASS.
 - Rule 147 for the new cases: PR-D-91 is a timing case (a PO received in a second tab before Receive Selected); failure-message case for the
   Tasks refresh is PR-D-96 / PR-S1-32; no new one-way change, status or save-with-nothing-changed point arises from these fixes.
+
+## Same commit series, 22 Dec 2026: approved decisions (part B) and PRD Validation answers (part A, Rule 156)
+
+- **Part B** (`tms-2026-12-22/decisions-b/edit_b.py`, log `B-FIX-LOG.json`): question 116 (no See Financial Data with Order parts or invoicing
+  rights; holds PR-INV-051, PR-INV-051-2, PR-S6-53, PR-S6-78, PR-S16-17, PR-S16-18, PR-S16-34, PR-S9-58), PR-S3-15 role without Order parts,
+  View History Logs preconditions on PR-S15-26 and PR-INV-003, question 117 (which-line window on "Add" or "Save & Close"; holds PR-S3-07,
+  PR-S3-08), and the FIX-LOG-145 faults outside the first set (Work orders → View with Order parts, See Financial Data with Part sales /
+  Invoicing, the 'Invoicing & payments' label, the "Supply Chain" path) in 126 cases; PR-INV-093 rewritten and PR-INV-041-3 amended from the
+  staging pictures of 22 Dec 2026.
+- **Part A** (`tms-2026-12-22/prd-validation-a/`): ledger `PRD-VALIDATION-ANSWER-LEDGER.json` / `.md`; 18 new cases and 8 rewritten for
+  Ammar's 12 answers.
+- Everything to write to TMS: `tms-2026-12-22/NEXT-WRITE-LIST.json` (32 create, 137 update, 22 held).

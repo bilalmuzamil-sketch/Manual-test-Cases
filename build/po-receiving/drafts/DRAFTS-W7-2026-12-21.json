@@ -2041,23 +2041,25 @@
  },
  {
   "key": "PR-S17-01",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007469,
   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
   "title": "A received vendor invoice makes one QuickBooks bill with the same total",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location.",
-   "Work at a location whose books are in a QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
+   "Work at a location whose books are in a QuickBooks test company outside the US, for example a Canadian company (Administration › Integrations › QuickBooks shows it connected).",
    "Make sure every account in the Accounts section of Administration › Integrations › QuickBooks is mapped, including the Freight account and Other Vendor Charges.",
    "Have a vendor created for this test, \"PR-S17-1 Vendor\", that also exists in the QuickBooks test company.",
    "Have a placed inventory PO for \"PR-S17-1 Vendor\" with 3 \"PR-S17-1 Brake Pad\" at $40.00 each, nothing received.",
    "Have the QuickBooks test company open in a second browser tab."
   ],
   "steps": [
-   "Choose \"Receive\" on the PO for \"PR-S17-1 Vendor\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"Receive\" on the row of the PO for \"PR-S17-1 Vendor\".",
    "Type \"PRS17-1-88501\" in \"Vendor Invoice #\".",
    "Type 3 in \"Qty Received\".",
-   "Click \"Tax\" and type 6.00.",
+   "Click \"Tax\".",
+   "Type 6.00.",
    "Choose \"Save\".",
    "In QuickBooks, search for \"PRS17-1-88501\" and open the bill."
   ],
@@ -2065,43 +2067,55 @@
    {
     "step": 1,
     "results": [
-     "The receive screen opens with 3 \"PR-S17-1 Brake Pad\" at $40.00."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "\"Vendor Invoice #\" shows \"PRS17-1-88501\"."
+     "The receive screen opens with 3 \"PR-S17-1 Brake Pad\" at $40.00."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Subtotal reads $120.00 (3 × $40.00)."
+     "\"Vendor Invoice #\" shows \"PRS17-1-88501\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Total reads $126.00 ($120.00 + $6.00 tax)."
+     "Subtotal reads $120.00 (3 × $40.00)."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The receipt saves; Vendor Invoices lists \"PRS17-1-88501\" with Total Cost $126.00 and no \"QB Unexported\" badge."
+     "A tax box opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "Total reads $126.00 ($120.00 + $6.00 tax)."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves; Vendor Invoices lists \"PRS17-1-88501\" with Total Cost $126.00 and no \"QB Unexported\" badge."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "Exactly one bill numbered \"PRS17-1-88501\" exists, for \"PR-S17-1 Vendor\".",
      "It shows the part line $120.00 on the mapped parts account, tax $6.00 on the mapped tax account and a total of $126.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13730 (S17-R1 S17-R2)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13730 (S17-R1 S17-R2) PRD Validation Q9",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png"
   ],
@@ -2109,7 +2123,8 @@
   "hold_reason": "",
   "basis": [
    "S17-R1",
-   "S17-R2"
+   "S17-R2",
+   "PRD Validation page (PRD Review session), question 9, Ammar Mughamis, 21 Dec 2026: \"A outside the US: ShopView sends its own tax on new and updated bills, as S17-R2 says.\""
   ],
   "no_manual": false
  },
@@ -5736,6 +5751,210 @@
   "hold_reason": "S19-R7 gives the message and Try Again but names no ShopView screen that shows it. Waiting on question 85.",
   "basis": [
    "S19-R7"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S16-38",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+  "title": "Delete permission removed before confirming: the PO stays",
+  "preconditions": [
+   "Have a role created for this test, \"PR-S16-38 Role\", with 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Vendor and order management → Delete'.",
+   "Sign in as a user who has only the role \"PR-S16-38 Role\".",
+   "In a second browser, sign in as an admin who can edit roles in Settings → Roles & Permissions.",
+   "Work at the location where the records below were created.",
+   "Have a vendor created for this test, \"PR-S16-38 Vendor\".",
+   "Have a placed inventory PO for \"PR-S16-38 Vendor\" with 1 \"PR-S16-38 Fuse\" at $2.00, nothing received."
+  ],
+  "steps": [
+   "As the test user, open the PO for \"PR-S16-38 Vendor\" from Supply Chain › Purchase Orders.",
+   "Click \"⋮\" on PO detail.",
+   "Click \"Delete PO\".",
+   "In the admin browser, open Settings → Roles & Permissions.",
+   "Click the pencil on \"PR-S16-38 Role\".",
+   "Untick \"Delete\" under \"Vendor and order management\".",
+   "Save the role.",
+   "As the test user, click \"Delete PO\" in the open confirmation."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "PO detail opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The menu shows \"Delete PO\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Delete PO confirmation opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Roles & Permissions list shows \"PR-S16-38 Role\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Edit Role opens for \"PR-S16-38 Role\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Delete\" under \"Vendor and order management\" is unticked."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The role saves."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The message \"You do not have permission to perform this action.\" shows.",
+     "The PO is still listed with \"PR-S16-38 Fuse\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13729 (S16-R19 S16-R7 S16-R10) PRD Validation Q8",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S16-R19",
+   "S16-R7",
+   "S16-R10",
+   "PRD Validation page (PRD Review session), question 8, Ammar Mughamis, 21 Dec 2026: \"A, as S16-R7 and S16-R19 already say … the new deletes must check the Delete right on the server too.\""
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S16-39",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+  "title": "Delete permission removed before Remove Item: the PO line stays",
+  "preconditions": [
+   "Have a role created for this test, \"PR-S16-39 Role\", with 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Vendor and order management → Delete'.",
+   "Sign in as a user who has only the role \"PR-S16-39 Role\".",
+   "In a second browser, sign in as an admin who can edit roles in Settings → Roles & Permissions.",
+   "Work at the location where the records below were created.",
+   "Have a vendor created for this test, \"PR-S16-39 Vendor\".",
+   "Have a placed inventory PO for \"PR-S16-39 Vendor\" with 1 \"PR-S16-39 Fuse\" at $2.00 and 1 \"PR-S16-39 Relay\" at $4.00, nothing received."
+  ],
+  "steps": [
+   "As the test user, open the PO for \"PR-S16-39 Vendor\" from Supply Chain › Purchase Orders.",
+   "In the admin browser, open Settings → Roles & Permissions.",
+   "Click the pencil on \"PR-S16-39 Role\".",
+   "Untick \"Delete\" under \"Vendor and order management\".",
+   "Save the role.",
+   "As the test user, without reloading the PO, click \"Remove Item\" on the \"PR-S16-39 Relay\" line.",
+   "If a confirmation opens, confirm it (skip this step if none opens)."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "PO detail opens with both lines and \"Remove Item\" on each."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Roles & Permissions list shows \"PR-S16-39 Role\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Edit Role opens for \"PR-S16-39 Role\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Delete\" under \"Vendor and order management\" is unticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The role saves."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The removal starts, or a confirmation opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The message \"You do not have permission to perform this action.\" shows.",
+     "After a reload, \"PR-S16-39 Relay\" is still on the PO."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13729 (S16-R19 S16-R7 S16-R10) PRD Validation Q8",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S16-R19",
+   "S16-R7",
+   "S16-R10",
+   "PRD Validation page (PRD Review session), question 8, Ammar Mughamis, 21 Dec 2026: \"A, as S16-R7 and S16-R19 already say … the new deletes must check the Delete right on the server too.\""
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S19-12",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+  "title": "API: vendor invoice total is the amount owed, with freight and each charge",
+  "preconditions": [
+   "Have Open API access for the test company.",
+   "Have vendor invoice \"PRS19-12-INV\" from \"PR-S19-12 Vendor\" (no tax rate) with 1 \"PR-S19-12 Filter\" at $100.00, freight $15.00 and a vendor charge \"Fuel surcharge\" of $5.00 (amount owed $120.00)."
+  ],
+  "steps": [
+   "Read vendor invoice \"PRS19-12-INV\" through the Open API."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The total is $120.00 ($100.00 + $15.00 + $5.00), the amount owed.",
+     "The freight $15.00 and the vendor charge \"Fuel surcharge\" $5.00 are returned as their own amounts."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "refs": "SV-13732 (S19-R1 S19-R2) SV-13726 (S13-R7) SV-14670 PRD Validation Q10",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S19-R1",
+   "S19-R2",
+   "S13-R7",
+   "PRD Validation page (PRD Review session), question 10, Ammar Mughamis, 21 Dec 2026: \"Total stays the amount owed, as it is today. Freight and each vendor charge are returned too, matching S13-R7 and the QuickBooks bill.\""
   ],
   "no_manual": false
  }
