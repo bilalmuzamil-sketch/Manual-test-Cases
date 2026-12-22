@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "Story 1 — Tasks",
+ "title": "What does a Tasks tab with no parts at all say?",
+ "stem": "When a Tasks tab has no parts at all (not because of a search), what does it show?",
+ "options": [
+  {
+   "k": "a",
+   "t": "A short line in the table. Please give the words for each tab (for example \"No parts to order.\" on Auth To Order and \"No parts to receive.\" on Receive).",
+   "rec": true,
+   "why": "S1-R12 asks that a genuinely empty list is told apart from one still loading; an empty table with no words can look like a page that hasn't finished loading."
+  },
+  {
+   "k": "b",
+   "t": "Nothing: the table shows its headings and no rows, as the design draws it.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The PRD says: S1-R12: \"For each Parts working list, distinguish initial loading, a genuinely empty result and a refresh failure.\" The design shows words only for a search with no match: \"No parts match your search.\" with \"Clear Search\". For a tab that is empty without a search, the design shows the table with no rows and no words. Why it matters: one test opens each Tasks tab at a location with no parts and checks what shows; today it can only check that no parts are listed and no error shows. When you answer, that test gets the words.",
+ "where": "PRD v146 S1-R12; design master (Tasks)",
+ "waiting": 0,
+ "n": 115,
+ "pictures": [],
+ "held_cases": []
+}

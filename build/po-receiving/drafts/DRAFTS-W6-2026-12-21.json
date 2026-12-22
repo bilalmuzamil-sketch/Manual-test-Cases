@@ -9275,5 +9275,210 @@
    "S15-R15"
   ],
   "no_manual": false
+ },
+ {
+  "key": "PR-S14-48",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > To be Run On Staging",
+  "title": "The duplicate part number message reads as before the release",
+  "preconditions": [
+   "Sign in as the user \"PR-S14-48 Tester\" whose role has 'Part Library and Inventory → View' and 'Part Library and Inventory → Create & Edit'.",
+   "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-S14-48 Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
+   "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
+   "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result.",
+   "Have an inventory part created on staging for this test before the deployment, part number \"PR-S14-48-AB12\", description \"PR-S14-48 Seal\", at this location."
+  ],
+  "steps": [
+   "Click \"Inventory\" in the Parts left navigation.",
+   "Click \"New Inventory Part\".",
+   "Type \"pr-s14-48 ab*12\" as the part number.",
+   "Type \"PR-S14-48 Seal Copy\" as the description.",
+   "Save the part.",
+   "Put the attached \"before\" screenshot side by side with the screen."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Inventory list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The new part form opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The part number field shows \"pr-s14-48 ab*12\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The description field shows \"PR-S14-48 Seal Copy\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A message ending \"already exists at this location.\" shows and the part is not saved."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The message names the same part number as in the \"before\" screenshot, letter for letter and in the same letter case.",
+     "The rest of the message's words and its place on the page match the \"before\" screenshot."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13727 (S14-N3 S14-R11)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S14-N3",
+   "S14-R11"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S15-S18",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > To be Run On Staging",
+  "title": "A second vendor's part goes on the newest PO of a work order with several",
+  "preconditions": [
+   "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Work at a location you can access.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have two vendors created for this test, \"PR-S15-S18 Napa\" and \"PR-S15-S18 Valley\".",
+   "Before the feature is deployed to staging, have a work order created for this test with two POs for \"PR-S15-S18 Napa\": an older PO with part \"PR-S15-S18-A\" (quantity 1, cost $30.00) and a newer PO with part \"PR-S15-S18-B\" (quantity 1, cost $20.00), both ordered; note both PO numbers and the work order's number."
+  ],
+  "steps": [
+   "Open the work order.",
+   "Add a new approved vendor part \"PR-S15-S18-C\", quantity 1, cost $15.00, vendor \"PR-S15-S18 Valley\".",
+   "Click \"Order\" on \"PR-S15-S18-C\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation.",
+   "Type the work order's number in the list's search.",
+   "Open the newer noted PO.",
+   "Click \"Purchase Orders\" in the breadcrumb.",
+   "Open the older noted PO."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens and both noted POs keep their numbers, vendor and lines."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"PR-S15-S18-C\" is on the work order with vendor \"PR-S15-S18 Valley\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S15-S18-C\" shows Awaiting."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Only the two noted POs are listed for the work order; no new PO was made for \"PR-S15-S18 Valley\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "It lists \"PR-S15-S18-B\" from \"PR-S15-S18 Napa\" and \"PR-S15-S18-C\" from \"PR-S15-S18 Valley\".",
+     "Its vendor line names both \"PR-S15-S18 Napa\" and \"PR-S15-S18 Valley\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "It lists only \"PR-S15-S18-A\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13728 (S15-R22 S15-R15) SV-6941 (S3-R11)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow20-20-7-a-work-order-part-goes-on-that-work-order-s-po.png"
+  ],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S15-R22",
+   "S15-R15",
+   "S3-R11",
+   "Design board 20.7 vendor line"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S15-59",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Find POs and trace purchasing history",
+  "title": "A vendor invoice opened from global search shows its breadcrumbs",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at a location you can access.",
+   "Have a vendor created for this test, \"PR-S15-59 Vendor\".",
+   "Have an inventory PO created for this test for \"PR-S15-59 Vendor\" with one line \"PR-S15-59-A\", quantity 1, cost $10.00, received on vendor invoice \"PR-S15-59-INV\"."
+  ],
+  "steps": [
+   "Type \"PR-S15-59-INV\" in the search box at the top of the page.",
+   "Click the vendor invoice \"PR-S15-59-INV\" in the search results."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The search results list the vendor invoice \"PR-S15-59-INV\" once."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The vendor invoice page opens and shows \"Vendor Invoices › Delivery: [number]\" at the top left, with the number the product owner names.",
+     "The breadcrumb does not start with \"Receive Parts\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 73)",
+  "refs": "SV-13728 (S15-R27) SV-13726 (S13-R15)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png"
+  ],
+  "held": true,
+  "hold_reason": "question 73",
+  "basis": [
+   "S15-R27",
+   "S13-R15"
+  ],
+  "no_manual": false
  }
 ]

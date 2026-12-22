@@ -385,6 +385,35 @@ done from the requirements only. Expected results come from the PRD (W8: its "as
 
 ---
 
+## 22. Records added 22 Dec 2026 (coverage audit, Rule 155)
+
+- **PR-S3-53 — Draft with a line missing its destination:** Purchase Orders → New PO → choose "PR-S3-53 Vendor" → part number "PR-S3-53 Belt",
+  Quantity 1 → clear the line's Destination box → Add → Save & Close → "Save as Draft". The Drafts row should then miss only the destination.
+- **PR-S6-75:** Settings → Work Orders → "Alternate purchase order numbering" off (result 19 expects the work order's own number). The three
+  POs end fully received, so they are found with the global search box (top of the page) by part number, not on the Purchase Orders list.
+- **PR-S1-29:** a second work order "PR-S1-29 Other" with approved part PR-S1-29-BELT12 (vendor PR-S1-29 Vendor), not ordered — the
+  search's control group.
+- **PR-S1-34:** nothing new; the PO number shown on PO detail is typed in the Purchase Orders list's search.
+- **PR-S3-46:** nothing new; the final New PO → Save & Close confirmation only shows a number (press Cancel afterwards).
+- **PR-S5-64:** work order for "PR-S5-64 Customer", vendor part PR-S5-64-HOS × 3 from "PR-S5-64 Vendor" at $10.00, ordered (Order on the
+  work order or Tasks), not received; note the work order number.
+- **PR-S15-59:** inventory PO for "PR-S15-59 Vendor", line PR-S15-59-A × 1 at $10.00, received on vendor invoice "PR-S15-59-INV".
+- **PR-D-88, PR-D-93:** no records (a search text that matches nothing).
+- **PR-D-89 / PR-D-90:** work order with one line ("PR-D-89 Labor" / "PR-D-90 Labor") and no parts, saved with "Line Approved" unchecked;
+  set Require Ordering Parts on (89) / off (90) first and put it back after.
+- **PR-D-91:** inventory PO for "PR-D-91 Vendor", line PR-D-91-FLT × 1 at $10.00, placed (Order), not received. The case uses two browser tabs
+  signed in as the same user.
+- **PR-D-92:** vendor "PR-D-92 Freight Co"; the case records the carrier invoice itself.
+- **PR-D-94:** a user with two locations and Part Library and Inventory › Create & Edit at both (as PR-D-52).
+- **PR-D-95:** vendor "PR-D-95 Vendor"; work order for "PR-D-95 Customer" with one approved line and no parts (one line, so no line picker).
+- **PR-D-96:** work order for "PR-D-96 Customer", one unapproved line with vendor part "PR-D-96 Hose" and no sell price (Requested tab).
+  The failed refresh is made as for PR-S1-32 (§16); the case is held on question 114 and marked AUTOMATION HOLD.
+- **Staging (Rule 149/151), before the feature reaches staging:**
+  - **PR-S14-48:** user "PR-S14-48 Tester" (Part Library and Inventory View + Create & Edit); inventory part PR-S14-48-AB12 "PR-S14-48 Seal";
+    take the "before" screenshot of New Inventory Part with "pr-s14-48 ab*12" saved (today's duplicate message) and attach it to the case.
+  - **PR-S15-S18:** vendors "PR-S15-S18 Napa" and "PR-S15-S18 Valley"; one work order with two Napa POs (older: PR-S15-S18-A × 1 $30.00;
+    newer: PR-S15-S18-B × 1 $20.00), both ordered, made as for PR-S15-S17; note both PO numbers and the work order number.
+
 ## Appendix A — every worker's setup notes, word for word (question numbers updated)
 
 

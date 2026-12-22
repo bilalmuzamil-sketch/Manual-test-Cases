@@ -2006,8 +2006,8 @@
   },
   {
    "key": "PR-D-34",
-   "action": "create",
-   "tms_id": null,
+   "action": "update",
+   "tms_id": 10007704,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Receive Parts from Tasks has no Purchase Order Details card",
    "preconditions": [
@@ -2047,6 +2047,7 @@
      "step": 4,
      "results": [
       "A window titled \"Receive Parts\" opens over Tasks, with an \"x\" at the top right.",
+      "No blue \"New\" pill shows beside the \"Receive Parts\" title.",
       "There is no \"Purchase Order Details\" card on the left.",
       "\"Vendor\", \"Vendor Invoice #\" and \"Invoice Date\" sit in one row at the top, and the cursor is in \"Vendor Invoice #\".",
       "\"+ Add Freight\" and \"+ Record Carrier Invoice\" sit side by side directly under the parts list.",
@@ -2066,7 +2067,8 @@
     "S6-R25",
     "S6-R7",
     "S6-R19",
-    "S6-R27"
+    "S6-R27",
+    "Review decisions OQ-34 (the New pill \"only affects design files, not the product\") and IT-125 (the only product New pill is on the Tasks left navigation item)"
    ],
    "no_manual": false
   },
@@ -5117,6 +5119,552 @@
    "basis": [
     "S6-R43",
     "S6-R44"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-88",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A Destination search with no match says No work orders match",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the blue \"Add Part\" button in the toolbar.",
+    "Type \"PR-D-88 no such job\" in Destination."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The add-part row opens with the cursor in Destination."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The list under Destination reads \"No work orders match.\" in grey text.",
+      "No work order or part sale is listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+   "refs": "SV-13715 (S1-R48)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S1-R48",
+    "Design master Main.dc.html 125 \"No work orders match.\""
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-89",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Approving a line with no parts says No parts to order",
+   "preconditions": [
+    "Sign in as a user whose role has \"Work orders › View\" and \"Work orders › Create & Edit\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a work order created for this test for customer \"PR-D-89 Customer\" with one line, \"PR-D-89 Labor\", that has no parts and was saved with \"Line Approved\" unchecked."
+   ],
+   "steps": [
+    "Open the work order for \"PR-D-89 Customer\".",
+    "Click \"Approve\" on the line \"PR-D-89 Labor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The line \"PR-D-89 Labor\" shows \"Approve\" and \"Decline\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A message on the work order reads \"Line 1 approved. No parts to order.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+   "refs": "SV-13715 (S1-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow10-10-5-work-order-s2-1042-a-line-waiting-for-authorization-shows-ap.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S1-R15",
+    "Design master Main.dc.html 2527 (wrMoved: \"No parts to order.\")",
+    "Design board 10.5"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-90",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: With ordering off, approving a line says No parts to receive",
+   "preconditions": [
+    "Sign in as a user whose role has \"Work orders › View\" and \"Work orders › Create & Edit\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is off.",
+    "Have a work order created for this test for customer \"PR-D-90 Customer\" with one line, \"PR-D-90 Labor\", that has no parts and was saved with \"Line Approved\" unchecked."
+   ],
+   "steps": [
+    "Open the work order for \"PR-D-90 Customer\".",
+    "Click \"Approve\" on the line \"PR-D-90 Labor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The line \"PR-D-90 Labor\" shows \"Approve\" and \"Decline\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A message on the work order reads \"Line 1 approved. No parts to receive.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+   "refs": "SV-13715 (S1-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow10-10-5-work-order-s2-1042-a-line-waiting-for-authorization-shows-ap.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S1-R15",
+    "Design master Main.dc.html 2527 (wrMoved: \"No parts to receive.\")"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-91",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A bulk receive page with nothing left to receive says so",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-91 Vendor\".",
+    "Have an inventory PO created for this test for \"PR-D-91 Vendor\" with one line \"PR-D-91 Filter\" (part number PR-D-91-FLT, quantity 1, cost $10.00), placed and not received."
+   ],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation.",
+    "Tick the PO holding \"PR-D-91 Filter\".",
+    "In a second browser tab, open the same PO.",
+    "In the second tab, click \"Receive\".",
+    "In the second tab, type \"PR-D-91-INV\" in \"Vendor Invoice #\".",
+    "In the second tab, click \"Receive Parts (1)\".",
+    "Go back to the first tab.",
+    "Click \"Receive Selected\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens with the PO listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The bar reads \"1 selected\" and \"Receive Selected\" shows."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The PO page opens in the second tab."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The receive window opens with \"PR-D-91 Filter\" ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Vendor Invoice #\" reads \"PR-D-91-INV\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The receipt is saved."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The first tab still shows the Purchase Orders list with the PO ticked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The bulk receive page opens and reads \"Nothing left to receive on the selected purchase orders.\" where the parts would be."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+   "refs": "SV-13728 (S15-R26) SV-13719 (S6-R25)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow9-9-5-bulk-receive-page-as-updated-this-year-sv-14242-vendor-cards.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S15-R26",
+    "S6-R25",
+    "Design master Main.dc.html 405"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-92",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A carrier invoice's page says it has no delivery items yet",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a vendor created for this test, \"PR-D-92 Freight Co\"."
+   ],
+   "steps": [
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click \"Record Carrier Invoice\".",
+    "Choose \"PR-D-92 Freight Co\" in \"Carrier\".",
+    "Type \"PR-D-92-CI\" in the invoice number box.",
+    "Type 25.00 in the subtotal box.",
+    "Click \"Save Carrier Invoice\".",
+    "Open \"PR-D-92-CI\" from the list."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Record Carrier Invoice\" box opens with \"Carrier\" empty."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Carrier\" reads \"PR-D-92 Freight Co\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The invoice number reads \"PR-D-92-CI\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The subtotal reads 25.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The box closes and \"PR-D-92-CI\" is listed for \"PR-D-92 Freight Co\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The vendor invoice page opens and its \"Delivery items\" table reads \"This invoice has no delivery items yet.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+   "refs": "SV-13723 (S10-R3 S10-R26)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow18-18-9-after-save-carrier-invoice-an-ordinary-vendor-invoice-for-th.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S10-R3",
+    "S10-R26",
+    "Design master Main.dc.html 2726"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-93",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The Carrier box with no match says No vendors match",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click \"Record Carrier Invoice\".",
+    "Type \"PR-D-93 no such vendor\" in \"Carrier\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Record Carrier Invoice\" box opens with the cursor in \"Carrier\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The list under \"Carrier\" reads \"No vendors match.\" in grey text.",
+      "No vendor is listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+   "refs": "SV-13723 (S10-R26)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow18-18-7-the-carrier-box-searches-the-whole-vendor-list.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S10-R26",
+    "Design master Main.dc.html 238"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-94",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Looking up an unknown number at another location says No part found",
+   "preconditions": [
+    "Sign in as a user who works at two locations and whose role has \"Part Library and Inventory › Create & Edit\" at both.",
+    "Work at the first location.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
+   ],
+   "steps": [
+    "Click \"Inventory\" in the Parts left navigation.",
+    "Open \"Look up a part at another location\".",
+    "Type \"PR-D-94-NONE\" in its part number box."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Inventory list shows."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"Look up a part at another location\" opens with a part number box and a location choice."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Under the box it reads \"No part found for PR-D-94-NONE. No link is created by searching.\"",
+      "No result table shows."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+   "refs": "SV-13727 (S14-R7 S14-E2)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow12-12-6-look-up-at-another-location-found-by-either-number-stock-sta.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S14-R7",
+    "S14-E2",
+    "Design master Main.dc.html 2356",
+    "Design board 12.6"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-95",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Adding a part to a work order on Tasks says where it went",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\" and \"See Financial Data\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a vendor created for this test, \"PR-D-95 Vendor\".",
+    "Have a work order created for this test for customer \"PR-D-95 Customer\" with one approved line and no parts. Note its number."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the blue \"Add Part\" button in the toolbar.",
+    "Type \"PR-D-95 Customer\" in Destination.",
+    "Click the work order for \"PR-D-95 Customer\" in the list.",
+    "Type \"PR-D-95-WB\" in Part number.",
+    "Type \"PR-D-95 Wiper blade\" in Description.",
+    "Type 1 in Quantity.",
+    "Choose \"PR-D-95 Vendor\" in Vendor.",
+    "Click \"Add Part\" on the row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The add-part row opens with the cursor in Destination."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order for \"PR-D-95 Customer\" is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Destination shows the noted work order."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Part number reads \"PR-D-95-WB\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Description reads \"PR-D-95 Wiper blade\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Quantity reads 1."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Vendor reads \"PR-D-95 Vendor\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "A message reads \"Added PR-D-95 Wiper blade to [the noted work order number], line 1. It is in Auth To Order.\"",
+      "The \"Auth To Order\" tab is selected and \"PR-D-95 Wiper blade\" shows under the work order."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+   "refs": "SV-13715 (S1-R48 S1-R20)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-10-after-the-sell-price-is-entered-and-saved-the-part-moves-to-.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S1-R48",
+    "S1-R20",
+    "Design board 1.10 message; master Main.dc.html (notice \"Added … It is in …\")"
+   ],
+   "no_manual": false
+  },
+  {
+   "key": "PR-D-96",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A failed Tasks refresh says the parts below were not refreshed",
+   "preconditions": [
+    "Sign in as a user whose role has \"Vendor and order management › View\" at the location.",
+    "Work at one location for every step of this test.",
+    "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
+    "Have a work order created for this test for customer \"PR-D-96 Customer\" with one line, not approved, holding the vendor part \"PR-D-96 Hose\" with no sell price, so it shows on the \"Requested\" tab."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Make the parts refresh fail."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab with \"PR-D-96 Hose\" listed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A red box titled \"Parts could not be loaded.\" shows, with the text \"The parts below were not refreshed.\" and a \"Try Again\" button.",
+      "\"PR-D-96 Hose\" stays on screen under the box, shown the way the product owner decides (question 114)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting on the PO (question 114); a loading failure cannot be caused from the screens",
+   "refs": "SV-13715 (S1-R8 S1-R12)",
+   "pictures": [],
+   "held": true,
+   "hold_reason": "question 114",
+   "basis": [
+    "S1-R8",
+    "S1-R12",
+    "Design master Main.dc.html 122"
    ],
    "no_manual": false
   }

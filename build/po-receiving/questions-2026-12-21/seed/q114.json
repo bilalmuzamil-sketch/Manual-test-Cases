@@ -1,0 +1,28 @@
+{
+ "area": "PO and Receiving",
+ "story": "Story 1 — Tasks",
+ "title": "When Tasks fails to refresh, how are the parts already on screen shown as not refreshed?",
+ "stem": "When a Tasks refresh fails, is the sentence \"The parts below were not refreshed.\" in the error box enough, or must the parts themselves also be marked?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The sentence in the box is enough: the red box \"Parts could not be loaded.\" says \"The parts below were not refreshed.\" with Try Again, and the rows look as before.",
+   "rec": true,
+   "why": "The design already says it in one clear line right above the list, and S1-R8 asks only that the data is \"identified as not refreshed\". Marking every row adds work for no extra meaning."
+  },
+  {
+   "k": "b",
+   "t": "The parts themselves are marked too (for example greyed out or with a label). Please say how, so the test can check it.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The PRD says: S1-R8: \"“Parts could not be loaded.” shows with a Try Again button. Keep the active location and filters; Try Again reloads the parts. Leave existing visible data identified as not refreshed.\" S1-R12: \"A failed refresh retains the last known permitted data under the S1-R8 message, with Try Again, rather than replacing it with an empty or completed result.\" The design shows (master prototype, Tasks): a red box titled \"Parts could not be loaded.\" whose text reads \"The parts below were not refreshed.\" with a \"Try Again\" button; the parts under it look the same as before. The PRD doesn't say whether that sentence is how the data is \"identified as not refreshed\". Why it matters: a tester checks the parts under the box after a failed refresh and needs to know what to expect. Until you answer, the design test for this box is on hold; the story test (the box, Try Again, the parts staying) is not held.",
+ "where": "PRD v146 S1-R8, S1-R12; design master (Tasks, failed refresh)",
+ "waiting": 1,
+ "n": 114,
+ "pictures": [],
+ "held_cases": [
+  "PR-D-96"
+ ]
+}

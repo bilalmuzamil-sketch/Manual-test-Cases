@@ -1826,6 +1826,34 @@ Possible answers:
 
 ---
 
+## Question 114 — When Tasks fails to refresh, how are the parts already on screen shown as not refreshed?
+
+- Put back 22 Dec 2026 (coverage audit, Rule 155).
+- PRD ids: PRD v146 S1-R8, S1-R12; design master (Tasks, failed refresh)
+- Held cases: PR-D-96
+
+The PRD says: S1-R8: "“Parts could not be loaded.” shows with a Try Again button. Keep the active location and filters; Try Again reloads the parts. Leave existing visible data identified as not refreshed." S1-R12: "A failed refresh retains the last known permitted data under the S1-R8 message, with Try Again, rather than replacing it with an empty or completed result." The design shows (master prototype, Tasks): a red box titled "Parts could not be loaded." whose text reads "The parts below were not refreshed." with a "Try Again" button; the parts under it look the same as before. The PRD doesn't say whether that sentence is how the data is "identified as not refreshed". Why it matters: a tester checks the parts under the box after a failed refresh and needs to know what to expect. Until you answer, the design test for this box is on hold; the story test (the box, Try Again, the parts staying) is not held.
+
+Possible answers:
+- a) The sentence in the box is enough: the red box "Parts could not be loaded." says "The parts below were not refreshed." with Try Again, and the rows look as before.  (Recommended: The design already says it in one clear line right above the list, and S1-R8 asks only that the data is "identified as not refreshed". Marking every row adds work for no extra meaning.)
+- b) The parts themselves are marked too (for example greyed out or with a label). Please say how, so the test can check it.
+
+---
+
+## Question 115 — What does a Tasks tab with no parts at all say?
+
+- Put back 22 Dec 2026 (coverage audit, Rule 155).
+- PRD ids: PRD v146 S1-R12; design master (Tasks)
+- Held cases: none
+
+The PRD says: S1-R12: "For each Parts working list, distinguish initial loading, a genuinely empty result and a refresh failure." The design shows words only for a search with no match: "No parts match your search." with "Clear Search". For a tab that is empty without a search, the design shows the table with no rows and no words. Why it matters: one test opens each Tasks tab at a location with no parts and checks what shows; today it can only check that no parts are listed and no error shows. When you answer, that test gets the words.
+
+Possible answers:
+- a) A short line in the table. Please give the words for each tab (for example "No parts to order." on Auth To Order and "No parts to receive." on Receive).  (Recommended: S1-R12 asks that a genuinely empty list is told apart from one still loading; an empty table with no words can look like a page that hasn't finished loading.)
+- b) Nothing: the table shows its headings and no rows, as the design draws it.
+
+---
+
 ## Appendix A — Withdrawn (not for the page; kept for the record)
 
 Raised by the "What must not change" worker and withdrawn the same day because the sources already answer them (copied from `drafts/PO-QUESTIONS-W8.md`):

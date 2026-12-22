@@ -561,11 +561,12 @@
    "design_words": "No work orders match. / No parts to receive. / No parts to order. / Tick Auth To Order parts. / Nothing left to receive on the selected purchase orders. / Tick the purchase orders to receive, then choose Receive. / No vendor invoices yet. Save a receipt to create one. / This invoice has no delivery items yet. / No vendors match. / No part found for / The parts below were not refreshed. / Added [part] to [work order], line [n]. It is in Auth To Order.",
    "prd_words": "(no words given)",
    "prd_code": "S1-R38, S1-R48, S6-R25",
-   "outcome": "SETTLED (check g: behaviour settled, wording left out)",
-   "question": "question 23 (old number; withdrawn 21 Dec 2026)",
-   "held_case": "PR-D-82",
-   "prd_case": "story worker for S1-R38, S1-R48, S6-R25",
-   "note": "Pre-send filter 21 Dec 2026: Behaviour is settled (an empty list is not a failure); missing wording is left out, and the Tasks search wording is in the design. S1-R12: \"For each Parts working list, distinguish initial loading, a genuinely empty result and a refresh failure.\" · Design (Tasks search): title=\"No parts match your search.\" with \"Clear Search\""
+   "outcome": "CLOSED 22 Dec 2026 (coverage audit, Rule 155). Design cases: PR-D-88 \"No work orders match.\", PR-D-89 \"No parts to order.\", PR-D-90 \"No parts to receive.\", PR-D-91 \"Nothing left to receive on the selected purchase orders.\", PR-D-92 \"This invoice has no delivery items yet.\", PR-D-93 \"No vendors match.\", PR-D-94 \"No part found for [n]. No link is created by searching.\", PR-D-95 \"Added [part] to [work order], line [n]. It is in Auth To Order.\"; question 114 for \"The parts below were not refreshed.\" (S1-R8), design case PR-D-96 held on it; question 115 for an empty Tasks tab (S1-R12). Never shown in the master (proved, no case): \"Tick Auth To Order parts.\", \"Tick the purchase orders to receive, then choose Receive.\", \"No vendor invoices yet. Save a receipt to create one.\"",
+   "question": "questions 114 and 115 (put back 22 Dec 2026); old question 23 withdrawn 21 Dec 2026",
+   "held_case": "PR-D-96",
+   "prd_case": "PR-D-88 … PR-D-95 (design cases); PR-S1-141 (empty tab behaviour); PR-S1-32 (failed refresh)",
+   "note": "Pre-send filter 21 Dec 2026: Behaviour is settled (an empty list is not a failure); missing wording is left out, and the Tasks search wording is in the design. S1-R12: \"For each Parts working list, distinguish initial loading, a genuinely empty result and a refresh failure.\" · Design (Tasks search): title=\"No parts match your search.\" with \"Clear Search\"",
+   "outcome_before_2026_12_22": "SETTLED (check g: behaviour settled, wording left out)"
   },
   {
    "id": "D-30",
@@ -1010,5 +1011,5 @@
  "design_versions_checked": [
   "1797792174-b3a8"
  ],
- "updated": "2026-12-21 (D-37 to D-39 added: questions 148-150)"
+ "updated": "2026-12-21 (D-37 to D-39 added: questions 148-150) · 22 Dec 2026: D-29 closed by design cases PR-D-88…96 and questions 114, 115 (coverage audit, Rule 155)"
 }

@@ -3208,8 +3208,8 @@
  },
  {
   "key": "PR-S6-40",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006956,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A part with two bins lets staff choose the bin on Receive Parts",
   "preconditions": [
@@ -3222,7 +3222,7 @@
    "Open \"Parts\" and then \"Purchase Orders\".",
    "Open the first PO holding \"PR-S6-40 Filter\".",
    "Click \"Receive\".",
-   "Choose \"PR-S6-40 Bin B\" as the bin.",
+   "Choose \"PR-S6-40 Bin B\" in \"Receive into bin\".",
    "Type \"PR-S6-40-05\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Open \"Parts\" and then \"Purchase Orders\".",
@@ -3247,7 +3247,7 @@
    {
     "step": 3,
     "results": [
-     "The \"PR-S6-40 Filter\" line has a bin choice reading \"PR-S6-40 Bin A\"."
+     "The \"PR-S6-40 Filter\" line has a second row labelled \"Receive into bin\" with a bin choice reading \"PR-S6-40 Bin A\"."
     ]
    },
    {
@@ -3305,7 +3305,8 @@
   "held": false,
   "hold_reason": "",
   "basis": [
-   "S6-R4"
+   "S6-R4",
+   "Design master Receive Parts bin row \"Receive into bin\" (Main.dc.html 197)"
   ],
   "no_manual": false
  },
@@ -6327,15 +6328,16 @@
  },
  {
   "key": "PR-S6-75",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006991,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive puts parts on POs as New PO would and records it in History",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
    "Have a vendor created for this test, \"PR-S6-75 Napa\", with tax rate 0%, and a customer, \"PR-S6-75 Customer\".",
    "Have an open work order created for this test for \"PR-S6-75 Customer\" with one line, whose PO already holds part \"PR-S6-75 Wiper\" from \"PR-S6-75 Napa\", received.",
-   "Have a second open work order created for this test for \"PR-S6-75 Customer\" with one line and no PO."
+   "Have a second open work order created for this test for \"PR-S6-75 Customer\" with one line and no PO. Note both work orders' numbers."
   ],
   "steps": [
    "Open \"Inventory\".",
@@ -6351,8 +6353,12 @@
    "Click \"+ Add Part\".",
    "Fill in the new line: \"PR-S6-75 Pad\", \"Brake pad\", destination the second work order, cost 30.00, sell price 45.00, quantity 1.",
    "Click \"Receive Parts\".",
-   "Open \"Parts\" and then \"Purchase Orders\".",
-   "Open the new inventory PO's History."
+   "Type \"PR-S6-75 Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Type \"PR-S6-75 Hose\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Type \"PR-S6-75 Pad\" in the search box at the top of the page.",
+   "Click the purchase order in the search results."
   ],
   "expected": [
    {
@@ -6436,20 +6442,45 @@
    {
     "step": 14,
     "results": [
-     "One new inventory PO for \"PR-S6-75 Napa\" holds \"PR-S6-75 Filter\" and \"PR-S6-75 Belt\", placed and received.",
-     "The first work order's PO holds \"PR-S6-75 Hose\", received, beside \"PR-S6-75 Wiper\".",
-     "A new PO with the same number as the second work order holds \"PR-S6-75 Pad\", placed and received."
+     "The search results list a purchase order holding \"PR-S6-75 Filter\"."
     ]
    },
    {
     "step": 15,
     "results": [
-     "The History records that Quick Receive created the PO, with the receipt on \"PR-S6-75-47\"."
+     "The PO page opens: a PO for \"PR-S6-75 Napa\" holding \"PR-S6-75 Filter\" and \"PR-S6-75 Belt\", both received, and no other part.",
+     "Its History, under the part lines, reads \"Created inventory PO by Quick Receive ([your name])\" and \"Ordered with PR-S6-75 Napa ([your name])\", followed by the receipt on vendor invoice \"PR-S6-75-47\"."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "The search results list a purchase order holding \"PR-S6-75 Hose\"."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "The PO page opens: the first work order's PO, holding \"PR-S6-75 Wiper\" and \"PR-S6-75 Hose\", both received.",
+     "Its History reads \"Added to PO by Quick Receive: [the first work order's number] ([your name])\" and \"Ordered with PR-S6-75 Napa ([your name])\"."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "The search results list a purchase order holding \"PR-S6-75 Pad\"."
+    ]
+   },
+   {
+    "step": 19,
+    "results": [
+     "The PO page opens: its number is the second work order's number and it holds only \"PR-S6-75 Pad\", received.",
+     "Its History reads \"Created PO by Quick Receive ([your name])\" and \"Ordered with PR-S6-75 Napa ([your name])\"."
     ]
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13719 (S6-R47 S6-R42)",
+  "refs": "SV-13719 (S6-R47 S6-R42) SV-13728 (S15-R1 S15-R28)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow20-20-7-a-work-order-part-goes-on-that-work-order-s-po.png",
    "build/po-receiving/design-2026-12-21/shots/flow20-20-8-the-po-page-history-shows-the-receipt.png"
@@ -6458,7 +6489,10 @@
   "hold_reason": "",
   "basis": [
    "S6-R47",
-   "S6-R42"
+   "S6-R42",
+   "S15-R1",
+   "S15-R28",
+   "Design boards 20.7 and 20.8 History words; master Main.dc.html 1925"
   ],
   "no_manual": false
  },

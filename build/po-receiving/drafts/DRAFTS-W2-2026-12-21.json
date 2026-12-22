@@ -3706,8 +3706,8 @@
  },
  {
   "key": "PR-S3-46",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006818,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "With alternate numbering, a reserved Draft that becomes a job's PO",
   "preconditions": [
@@ -3725,55 +3725,71 @@
    "Type \"PR-S3-46 Radiator\" in the part number box.",
    "Type 1 in \"Quantity\".",
    "Save the new part.",
-   "Look at the PO number."
+   "Click \"Purchase Orders\" in the breadcrumb.",
+   "Click \"New PO\".",
+   "Click \"Save & Close\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Draft PO opens"
+     "The Draft PO opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The add-part row opens"
+     "The add-part row opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Destination box shows the work order"
+     "The Destination box shows the work order."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The row shows \"PR-S3-46 Radiator\""
+     "The row shows \"PR-S3-46 Radiator\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Quantity reads 1"
+     "Quantity reads 1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S3-46 Radiator\" is saved"
+     "\"PR-S3-46 Radiator\" is saved.",
+     "The PO number at the top has changed to a new number that starts with the letter \"A\", then the location's number as it shows in the location's other PO numbers (for example A2-3001 at a location whose numbers read S2-…).",
+     "It is not the Draft's written-down number and not the work order's number."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The PO number has changed to a newly generated number.",
-     "It is not the Draft's reserved number and not the work order's number."
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The \"New Purchase Order\" window opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The confirmation \"Save now and add the details later?\" opens.",
+     "The PO number in its text is not the Draft's written-down number (that number is never given again)."
     ]
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-6941 (S3-R17 S3-R2)",
+  "refs": "SV-6941 (S3-R17 S3-R2 S3-R12 S3-R5)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-3-saved-as-a-draft-details-added-later.png"
   ],
@@ -3781,7 +3797,9 @@
   "hold_reason": null,
   "basis": [
    "S3-R17",
-   "S3-R2"
+   "S3-R2",
+   "S3-R12",
+   "S3-R5"
   ],
   "no_manual": false
  },
@@ -10161,6 +10179,150 @@
    "S5-R25",
    "S5-R14",
    "S5-R16"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S3-53",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Obtain and share the PO reference",
+  "title": "A Draft with a line missing its destination shows Destination Missing",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit'.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-S3-53 Vendor\".",
+   "Have a Draft PO saved for this test for \"PR-S3-53 Vendor\" with one part line \"PR-S3-53 Belt\", quantity 1, whose Destination box was cleared before it was saved with \"Save as Draft\"."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Drafts\" button."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The toolbar shows the \"Drafts\" button with a count."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Drafts window opens and the Draft PO's row shows \"Destination Missing\".",
+     "The row shows neither \"Vendor Missing\" nor \"Parts Missing\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-6941 (S3-R15 S3-R23)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow2-2-8-drafts-each-po-that-is-still-missing-something.png"
+  ],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S3-R15",
+   "S3-R23"
+  ],
+  "no_manual": false
+ },
+ {
+  "key": "PR-S5-64",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+  "title": "The bulk receive page asks nothing after a short receipt",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Have a work order created for this test for the customer \"PR-S5-64 Customer\", with the vendor part \"PR-S5-64 Hose\" (part number PR-S5-64-HOS, vendor \"PR-S5-64 Vendor\", quantity 3, cost $10.00) ordered on its PO and not received. Note the work order's number."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation.",
+   "Type the work order's number in the list's search.",
+   "Tick the work order's PO.",
+   "Click \"Receive Selected\".",
+   "Set the quantity of \"PR-S5-64 Hose\" to 1.",
+   "Type \"PR-S5-64-1\" in \"Vendor Invoice #\".",
+   "Type today's date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Click \"Receive This PO (1)\".",
+   "Click \"Purchase Orders\" in the breadcrumb.",
+   "Type the work order's number in the list's search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The work order's PO is listed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The bar reads \"1 selected\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The bulk receive page opens with \"PR-S5-64 Hose\", quantity 3."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The quantity reads 1."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S5-64-1\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Invoice Date\" shows the date."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The PO is saved as received for 1 unit.",
+     "No question or window about the delivery status opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The work order's PO is still listed, because 2 units are still to be received."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "refs": "SV-13718 (S5-R5) SV-13719 (S6-R25) SV-13728 (S15-R28)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow9-9-5-bulk-receive-page-as-updated-this-year-sv-14242-vendor-cards.png"
+  ],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S5-R5",
+   "S6-R25",
+   "S15-R28"
   ],
   "no_manual": false
  }

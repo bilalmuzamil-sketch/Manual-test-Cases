@@ -40,7 +40,13 @@
    "verdict": "GAP",
    "evidence": "(a) quote found verbatim. (b) The question asked whether Search matches part of a word AND ignores letter case; the settled answer covers only the part-word match. (c) PR-S1-29 (C10006597, https://tms.shopview.com/cases/10006597) types \"HOSE7\" against the upper-case part \"PR-S1-29-HOSE77\", so letter case is never tested. The design of record lowercases both sides (Main.dc.html: const qq = S.tkQ.trim().toLowerCase()).",
    "proposed_fix": "In PR-S1-29 (C10006597) type \"hose7\" in lower case (or add one step that does) and expect PR-S1-29-HOSE77 to be listed.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "PR-S1-29 (C10006597) rewritten: lower-case \"hose7\" step added with a non-matching control group; title now \"Search finds a part by part of its number, in any letter case\".",
+    "needs": "TMS update",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -98,7 +104,13 @@
    "verdict": "GAP",
    "evidence": "Quote accuracy only, coverage intact. (a) The filter quoted \"asgFilter[0]\"; that text does not occur in Main.dc.html. The real code is S.asgFilter.map((v) => (v === 'none' ? 'Unassigned' : v))[0], with ticks appended by cur.concat([o.value]) — same meaning (first ticked choice shows first). (b) settled. (c) PR-S1-129 (C10006697, https://tms.shopview.com/cases/10006697) result 4: \"Assignee: PR-S1-129 Zulu, +1\".",
    "proposed_fix": "Correct the quote in QUESTION-FILTER-2026-12-21.json (old 18) to the verbatim code line; no case change.",
-   "caused_by_shortening": false
+   "caused_by_shortening": false,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "Quote in QUESTION-FILTER-2026-12-21.json (old 18) replaced by the verbatim lines Main.dc.html 2884 and 2883; no case change.",
+    "needs": "none",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -114,7 +126,13 @@
    "verdict": "GAP",
    "evidence": "(a) quotes verbatim (\"No parts match your search.\" and \"Clear Search\" are in Main.dc.html). (b) NOT settled: this merged question (W1-Q23 + W9-Q24, register row D-29) listed 12 design texts. Check g was misapplied — the words are not missing, the design of record states them, so check c applies and each needs a case (or a question). Uncovered texts in the design of record, in no current case and no kept question: \"No work orders match.\" (destination list), \"No parts to receive.\", \"No parts to order.\", \"Tick Auth To Order parts.\", \"Nothing left to receive on the selected purchase orders.\", \"Tick the purchase orders to receive, then choose Receive.\", \"No vendor invoices yet. Save a receipt to create one.\", \"This invoice has no delivery items yet.\", \"No vendors match.\", \"No part found for [n]. No link is created by searching.\", \"The parts below were not refreshed.\" (body of the \"Parts could not be loaded.\" alert; a Rule 147 failure item, S1-R8 says \"identified as not refreshed\"), and the toast 'Added [part] to [WO], line [n]. It is in [tab].'. The text inventory classes these SPEC-CONFLICT pointing at D-29, which is now closed by nothing. Also PR-S1-141 (C10006709, https://tms.shopview.com/cases/10006709) was weakened from \"the empty message shows\" to behaviour only. PR-D-82 (C10007751, https://tms.shopview.com/cases/10007751) correctly covers the Tasks search text.",
    "proposed_fix": "Add \"Design:\" cases (in \"Design — how it looks\") quoting each master text above, and restore one question at the bottom of the sheet (new colour, Rule 131) for the failure text \"The parts below were not refreshed.\" against S1-R8, so the design difference is closed (Rule 130).",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "Design cases PR-D-88 … PR-D-95 created (one per reachable text); PR-D-96 created and held on question 114 (\"The parts below were not refreshed.\" vs S1-R8); question 115 put back (words for an empty Tasks tab, S1-R12; PR-S1-141 gets the words when answered); \"Tick Auth To Order parts.\", \"Tick the purchase orders to receive, then choose Receive.\" and \"No vendor invoices yet. Save a receipt to create one.\" proved never shown in the master (no case); D-29 closed; inventory rows reclassified.",
+    "needs": "TMS create (9 cases) + question page (114, 115)",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -144,7 +162,13 @@
    "verdict": "GAP",
    "evidence": "(a) verbatim. (b) S3-R12/S3-R17 settle it: an alternate generated number is the letter A plus the location number (e.g. A2-3001) and the reserved number is released and never reused. (c) PR-S3-46 (C10006818, https://tms.shopview.com/cases/10006818) result 7 says only \"changed to a newly generated number … not the Draft's reserved number and not the work order's number\". The filter claimed R7 checks \"starts with A\"; it does not. \"Never reused\" is not checked.",
    "proposed_fix": "Change PR-S3-46 (C10006818) result 7 to expect a number starting with \"A\" followed by the location number (e.g. A2-…); optionally add a step creating another Draft and checking the released number is not given again.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "PR-S1-29 (C10006597) rewritten: lower-case \"hose7\" step added with a non-matching control group; title now \"Search finds a part by part of its number, in any letter case\".",
+    "needs": "TMS update",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -153,7 +177,13 @@
    "verdict": "GAP",
    "evidence": "(a) verbatim. (b) S3-R15 settles that a Draft with a line lacking a destination shows \"Destination Missing\" in the Drafts window (the master shows it only when parts are not missing). (c) No case anywhere expects \"Destination Missing\": PR-S3-04 (C10006776, https://tms.shopview.com/cases/10006776) stops at the save confirmation; PR-S3-33 (C10006805, https://tms.shopview.com/cases/10006805) result 2 covers \"Vendor Missing\" and \"Parts Missing\" only (this also covers the question's \"more than one\" point: two reasons on one row).",
    "proposed_fix": "Extend PR-S3-04 (C10006776) or add a case: Save as Draft with a line that has no destination → Tasks → Drafts → the row shows \"Destination Missing\".",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "PR-S1-29 (C10006597) rewritten: lower-case \"hose7\" step added with a non-matching control group; title now \"Search finds a part by part of its number, in any letter case\".",
+    "needs": "TMS update",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -176,7 +206,13 @@
    "verdict": "GAP",
    "evidence": "(a) verbatim. (b) The behaviour is settled, but check g was misapplied: the design of record states the History wording (\"Created inventory PO by Quick Receive ([user])\", \"Created PO by Quick Receive (\", \"Added to PO by Quick Receive: [WO] (\"; boards 20.7/20.8), so the words are not missing. (c) PR-S6-75 (C10006991, https://tms.shopview.com/cases/10006991) result 15 checks the entry exists but not its words. TEXT-INVENTORY-CLASSIFIED classes these texts DATA (misclassified).",
    "proposed_fix": "Add the master's History words to PR-S6-75 (C10006991) result 15 and reclassify the two text-inventory rows to COVERED.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "PR-S6-75 (C10006991) rewritten: History words for all three POs (\"Created inventory PO by Quick Receive (…)\", \"Added to PO by Quick Receive: [WO] (…)\", \"Created PO by Quick Receive (…)\", \"Ordered with …\"); the POs are fully received so they are now opened from global search (the old list steps could not work, S15-R28). Inventory rows 1788, 1792, 2404 → COVERED.",
+    "needs": "TMS update",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -199,7 +235,13 @@
    "verdict": "GAP",
    "evidence": "(a) the quote is verbatim, but it describes today's product (\"today's message\"), not this feature. (b) The settled answer \"naming the number typed\" is in no source. (c) PR-S14-38 (C10007347, https://tms.shopview.com/cases/10007347) checks only a message ending \"already exists at this location.\" — the number it names is not checked.",
    "proposed_fix": "Either make PR-S14-38 (C10007347) a Rule 149 before/after comparison on staging of today's duplicate message (so the expected words come from a recorded source), or restore the question at the bottom of the sheet.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "New staging case PR-S14-48: Rule 149 before/after of today's duplicate message for \"pr-s14-48 ab*12\" (S14-N3 \"today's message\"); needs staging \"before\" screenshots before deployment.",
+    "needs": "TMS create + staging before pictures",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -229,7 +271,13 @@
    "verdict": "GAP",
    "evidence": "(a) verbatim (S3-R11: purchases from another vendor go on the same PO as a separate vendor order). (b) settled. (c) PR-S15-S17 (C10007431, https://tms.shopview.com/cases/10007431) uses the same vendor on both POs; the new-vendor case the question asked about is not tested.",
    "proposed_fix": "Add a case: a work order that already has several POs, order a part from a second vendor → a separate vendor order on the work order's newest PO, not a new PO.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "New staging case PR-S15-S18: second vendor's part on a work order with two pre-release POs goes on the newest PO as a separate vendor order; no new PO.",
+    "needs": "TMS create (staging set-up before deployment)",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -238,7 +286,13 @@
    "verdict": "GAP",
    "evidence": "(a) verbatim. (b) settled: the list shows no Overdue flag. (c) Only tested with a legacy, non-overdue PO (PR-S15-S04 (C10007418, https://tms.shopview.com/cases/10007418) result 5), which cannot fail. PR-S1-34 (C10006602, https://tms.shopview.com/cases/10006602) has an overdue part but never opens the list.",
    "proposed_fix": "Add a step to PR-S1-34 (C10006602): open the Purchase Orders list → the overdue part's PO row shows no Overdue flag.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "PR-S1-34 (C10006602) extended: opens the Purchase Orders list; the overdue part's PO row has no Overdue flag (Tasks and PO detail are the control).",
+    "needs": "TMS update",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -254,7 +308,13 @@
    "verdict": "GAP",
    "evidence": "(a) verbatim (PRD markdown-escaped \\[number\\]). (b) settled: the crumb reads \"Vendor Invoices › Delivery: [number]\" from every entry. (c) No case opens a vendor invoice from PO History or global search; PR-S16-37 (C10007468, https://tms.shopview.com/cases/10007468) opens it from the list. The only crumb cases, PR-S15-50 (C10007406, https://tms.shopview.com/cases/10007406, HELD) and PR-S15-51 (C10007407, https://tms.shopview.com/cases/10007407, HELD), are held on kept question 73.",
    "proposed_fix": "Add a case (held on kept Q73 for the number) that opens a vendor invoice from PO History and one from global search, expecting \"Vendor Invoices › Delivery: [number]\".",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "New PR-S15-59 (held on kept question 73): vendor invoice opened from global search shows \"Vendor Invoices › Delivery: [number]\". PO History is not an entry point: its entries are plain text in the design.",
+    "needs": "TMS create (held)",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -277,7 +337,13 @@
    "verdict": "GAP",
    "evidence": "(a) verbatim (S5-R5). (b) settled: nothing is asked after a short receipt, on Receive Parts AND on the bulk receive page. (c) Receive Parts is covered (PR-INV-091 (C10007664, https://tms.shopview.com/cases/10007664) result 8, PR-S5-17 (C10006870, https://tms.shopview.com/cases/10006870)); the bulk receive page's short receipt is in no case. This gap existed before the shortening.",
    "proposed_fix": "Add a case: bulk receive page, receive fewer than ordered on a work-order PO, save → no question/dialog, the rest stays to receive.",
-   "caused_by_shortening": false
+   "caused_by_shortening": false,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "New PR-S5-64: bulk receive page, 1 of 3 received on a work-order PO → saved, no delivery-status question, PO still listed.",
+    "needs": "TMS create",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -300,7 +366,13 @@
    "verdict": "GAP",
    "evidence": "(a) verbatim (REVIEW-DECISIONS IT-125: the Tasks New pill is \"a deliberate exception to Build Standards B-11\"; canvas: \"only changes are marked with a blue New pill\"). (b) settled: no New pill beside new window titles. (c) No non-held case checks the absence beside \"Receive Parts\"; PR-S1-139 (C10006707, https://tms.shopview.com/cases/10006707, HELD) checks the Tasks page only and is held.",
    "proposed_fix": "Add one result to PR-D-34 (C10007704) or PR-S6-03 (C10006919): no \"New\" pill beside the \"Receive Parts\" title.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "PR-D-34 (C10007704) result 4 now checks no blue \"New\" pill beside the \"Receive Parts\" title (OQ-34, IT-125).",
+    "needs": "TMS update",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -309,7 +381,13 @@
    "verdict": "GAP",
    "evidence": "(a) the quote is verbatim but settles only the vendor-invoice-total texts. (b) Partly settled: sort/group options by S1-R45/S1-R10 (covered by PR-S1-54 (C10006622, https://tms.shopview.com/cases/10006622) \"Work Order then Vendor, in that order\"); \"Status changed by hand\" arguably by S1-R32. NOT settled and in no case or kept question: follow-up texts \"Vendor collected\", \"Vendor has not yet confirmed.\", \"No active follow-ups.\"; \"Receive into bin\" (r.binPick select, S6-R4 bin allocation); and \"Tick parts first.\" — a live Order tooltip on the Inventory tab of the master, so not dead code.",
    "proposed_fix": "Restore a narrowed question at the bottom of the sheet (follow-ups, Receive into bin) or prove those code paths unreachable; add a \"Design:\" case for the \"Tick parts first.\" tooltip on the Inventory tab's Order button.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "PR-S6-40 (C10006956) result 3 now names the \"Receive into bin\" row; \"Tick parts first.\" proved never shown (bar only with a tick; tip only on a disabled button); follow-up texts proved never rendered and retired (no S7-R15 in v146). No question needed.",
+    "needs": "TMS update",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "withdrawn question",
@@ -367,7 +445,13 @@
    "verdict": "GAP",
    "evidence": "PR-S1-29 (C10006597, https://tms.shopview.com/cases/10006597) release; diffed against the pre-filter draft (commit aa64d2592): every PO-decides placeholder became a concrete result that agrees with the settled answer, no other step or result removed; in TMS run 99 (run_added 26 of 26). BUT see old Q3: the rewrite misses part of the settled behaviour.",
    "proposed_fix": "See the old Q3 entry.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "See old Q3.",
+    "needs": "TMS update",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "released held case",
@@ -441,7 +525,13 @@
    "verdict": "GAP",
    "evidence": "PR-S1-141 (C10006709, https://tms.shopview.com/cases/10006709) rewrite and release; diffed against the pre-filter draft (commit aa64d2592): every PO-decides placeholder became a concrete result that agrees with the settled answer, no other step or result removed; in TMS run 99 (run_added 26 of 26). BUT see old Q23: the rewrite misses part of the settled behaviour.",
    "proposed_fix": "See the old Q23 entry.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "See old Q23: PR-S1-141 stays behaviour-only (the design draws no words for an empty tab); question 115 asks for them.",
+    "needs": "question page",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "released held case",
@@ -467,7 +557,13 @@
    "verdict": "GAP",
    "evidence": "PR-S3-46 (C10006818, https://tms.shopview.com/cases/10006818) rewrite and release; diffed against the pre-filter draft (commit aa64d2592): every PO-decides placeholder became a concrete result that agrees with the settled answer, no other step or result removed; in TMS run 99 (run_added 26 of 26). BUT see old Q36: the rewrite misses part of the settled behaviour.",
    "proposed_fix": "See the old Q36 entry.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "See old Q36.",
+    "needs": "TMS update",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "released held case",
@@ -541,7 +637,13 @@
    "verdict": "GAP",
    "evidence": "Both drafts' points were carried into old Q23, but old Q23 was then withdrawn without settling W9-Q24's design texts. See the old Q23 entry.",
    "proposed_fix": "See the old Q23 entry.",
-   "caused_by_shortening": true
+   "caused_by_shortening": true,
+   "fix_drafted": {
+    "date": "2026-12-22",
+    "what": "See old Q23: W9-Q24's texts are now cases, proofs of never shown, or questions 114/115.",
+    "needs": "see old Q23",
+    "detail": "COVERAGE-GAP-FIXES-2026-12-22.md"
+   }
   },
   {
    "category": "other reduction / integrity",
@@ -603,5 +705,6 @@
    "verdict": "PROVEN",
    "evidence": "Renumber map: 111 non-null values = exactly 1..111, each matching its filter entry. Kept file titles = before-filter titles for all 111 (0 differences). Live page database (questions collection, read 22 Dec 2026, read-only): 113 documents; q001–q111 titles equal the kept list (0 differences); q112–q113 were added 22 Dec on the QA lead's \"3. Yes\" and are not part of the 111. No kept question is missing from the page."
   }
- ]
+ ],
+ "fixes_drafted": "22 Dec 2026: all 17 GAP entries (13 problems) have a drafted fix; see COVERAGE-GAP-FIXES-2026-12-22.md. No TMS or question-page write yet."
 }

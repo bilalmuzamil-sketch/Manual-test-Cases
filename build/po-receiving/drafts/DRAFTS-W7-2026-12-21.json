@@ -5081,8 +5081,8 @@
  },
  {
   "key": "PR-S18-26",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10007518,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Accounting Hub bills from before release are unchanged after release",
   "preconditions": [
@@ -5090,11 +5090,13 @@
    "Use the staging site, at a location whose books are in Accounting Hub.",
    "Before the feature is deployed to staging: receive 1 \"PR-S18-26 Pump\" at $88.00 from vendor \"PR-S18-26 Vendor\" with \"Vendor Invoice #\" \"PRS18-26-LEGACY-LONG1\" (21 characters, the longest number staging accepts before the release), let it post, and take screenshots of the vendor invoice and its Accounting Hub bill.",
    "Use the same user, the same location and the same browser time zone for the before and the after check.",
+   "Keep both screenshots of each screen (the \"before\" ones and the ones you take now) with the test result.",
    "The feature is now deployed to staging."
   ],
   "steps": [
    "Open vendor invoice \"PRS18-26-LEGACY-LONG1\".",
-   "In Accounting Hub, open its bill."
+   "In Accounting Hub, open its bill.",
+   "Put the \"before\" screenshots side by side with the two screens."
   ],
   "expected": [
    {
@@ -5107,6 +5109,12 @@
     "step": 2,
     "results": [
      "The bill shows the same full number, date and total ($88.00) as the before screenshot, and there is only one."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Both screens match their \"before\" screenshots in number, date, line and total."
     ]
    }
   ],

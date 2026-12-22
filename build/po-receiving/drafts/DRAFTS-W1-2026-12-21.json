@@ -1988,22 +1988,25 @@
  },
  {
   "key": "PR-S1-29",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006597,
   "folder_path": "PO and Receiving > Gather and follow parts needs",
-  "title": "Search finds a part by part of its number",
+  "title": "Search finds a part by part of its number, in any letter case",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View' and 'Work orders → View'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Every record below is at your active location.",
    "Have a vendor named \"PR-S1-29 Vendor\".",
    "Have a work order for customer \"PR-S1-29 Customer\" with one approved line holding part \"PR-S1-29-HOSE77\" (quantity 1, vendor \"PR-S1-29 Vendor\", cost $25.00, sell price $40.00), not ordered.",
+   "Have a second work order for customer \"PR-S1-29 Other\" with one approved line holding part \"PR-S1-29-BELT12\" (quantity 1, vendor \"PR-S1-29 Vendor\", cost $10.00, sell price $20.00), not ordered, so the search has a group to hide.",
    "Start on the Parts page (top menu \"Parts\")."
   ],
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
    "Click the \"Auth To Order\" tab.",
-   "Type \"HOSE7\" in Search."
+   "Type \"HOSE7\" in Search.",
+   "Delete the text in Search.",
+   "Type \"hose7\" in Search, in lower case."
   ],
   "expected": [
    {
@@ -2015,23 +2018,40 @@
    {
     "step": 2,
     "results": [
-     "The Auth To Order tab opens."
+     "The Auth To Order tab opens with the groups for \"PR-S1-29 Customer\" and \"PR-S1-29 Other\"."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The work order group for \"PR-S1-29 Customer\" is listed with \"PR-S1-29-HOSE77\"."
+     "The work order group for \"PR-S1-29 Customer\" is listed with \"PR-S1-29-HOSE77\".",
+     "The group for \"PR-S1-29 Other\" is not listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Both groups are listed again."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The work order group for \"PR-S1-29 Customer\" is listed with \"PR-S1-29-HOSE77\", although its part number is in capital letters.",
+     "The group for \"PR-S1-29 Other\" is not listed."
     ]
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
   "refs": "SV-13715 (S1-R4)",
-  "pictures": [],
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-auth-to-order-1440.png"
+  ],
   "held": false,
   "hold_reason": null,
   "basis": [
-   "S1-R4"
+   "S1-R4",
+   "Design master Tasks search: \"const qq = S.tkQ.trim().toLowerCase();\" and the row text is lowercased before matching (Main.dc.html 1787-1788)"
   ],
   "no_manual": false
  },
@@ -2241,10 +2261,10 @@
  },
  {
   "key": "PR-S1-34",
-  "action": "create",
-  "tms_id": null,
+  "action": "update",
+  "tms_id": 10006602,
   "folder_path": "PO and Receiving > Gather and follow parts needs",
-  "title": "Overdue 10 days shows after more than 10 days on Tasks and PO detail",
+  "title": "Overdue 10 days shows on Tasks and PO detail, not on the PO list",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -2260,7 +2280,9 @@
    "Click the \"Receive\" tab.",
    "Type \"PR-S1-34\" in Search.",
    "Click \"Expand All\".",
-   "Click the PO number on the \"PR-S1-34-HOSE\" row."
+   "Click the PO number on the \"PR-S1-34-HOSE\" row.",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation.",
+   "Type the PO number shown on PO detail in the list's search."
   ],
   "expected": [
    {
@@ -2293,16 +2315,29 @@
     "results": [
      "PO detail opens and the \"PR-S1-34-HOSE\" line shows \"Overdue 10 days\"."
     ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The PO holding \"PR-S1-34-HOSE\" is listed with no \"Overdue\" pill or flag on its row, although the same part shows \"Overdue 10 days\" on Tasks and PO detail."
+    ]
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13715 (S1-R7 S1-R39)",
+  "refs": "SV-13715 (S1-R7 S1-R39) SV-13728 (S15-E2)",
   "pictures": [],
   "held": false,
   "hold_reason": "",
   "basis": [
    "S1-R7",
-   "S1-R39"
+   "S1-R39",
+   "S15-E2"
   ],
   "no_manual": false
  },

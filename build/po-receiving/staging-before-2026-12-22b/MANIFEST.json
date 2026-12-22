@@ -63,6 +63,96 @@
     "after": false,
     "status": 200,
     "why": "PR-INV-093: restore after the pictures"
+   },
+   {
+    "t": "2026-12-22T07:16:47.094Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "PR-INV-093 follow-up pictures: Require Receiving Parts Before Completion on only for the pictures"
+   },
+   {
+    "t": "2026-12-22T07:17:52.532Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "PR-INV-093 follow-up: restore after the pictures"
+   },
+   {
+    "t": "2026-12-22T07:18:56.529Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "PR-INV-093 follow-up (work-order completion): Require Receiving Parts Before Completion on only for the pictures"
+   },
+   {
+    "t": "2026-12-22T07:20:27.089Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "PR-INV-093 follow-up (work-order completion): restore after the pictures"
+   },
+   {
+    "t": "2026-12-22T07:22:46.472Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "PR-INV-093 follow-up (Admin: Mark Reviewed on S2-48443): Require Receiving Parts Before Completion on only for the pictures"
+   },
+   {
+    "t": "2026-12-22T07:23:15.561Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "PR-INV-093 follow-up (Admin): restore after the pictures"
+   },
+   {
+    "t": "2026-12-22T07:24:17.459Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "PR-INV-093 follow-up (Admin: Mark Reviewed on S2-48443): Require Receiving Parts Before Completion on only for the pictures"
+   },
+   {
+    "t": "2026-12-22T07:25:30.584Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "PR-INV-093 follow-up (Admin): restore after the pictures"
+   },
+   {
+    "t": "2026-12-22T07:26:10.544Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": false,
+    "value": true,
+    "after": true,
+    "status": 200,
+    "why": "PR-INV-093 follow-up (Admin: Mark Reviewed on S2-48443): Require Receiving Parts Before Completion on only for the pictures"
+   },
+   {
+    "t": "2026-12-22T07:27:10.507Z",
+    "key": "requireVendorInvoiceNumber",
+    "before": true,
+    "value": false,
+    "after": false,
+    "status": 200,
+    "why": "PR-INV-093 follow-up (Admin): restore after the pictures"
    }
   ],
   "supersedes": "staging-before-2026-12-21 pictures for these five cases (yesterday's files are kept unchanged)",
@@ -801,9 +891,99 @@
      "browserTimeZone": "America/Edmonton",
      "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Service - Electric brake trai",
      "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/05-complete-receive-parts-window.png",
+     "what": "Follow-up run (07:16-07:18 UTC, setting on), work order S2-48443 as PR-INV-93 Tester: after clicking \"Complete\" on the line, the same \"Receive parts\" window: \"1 part waiting to receive\" / \"Optional for this line. Receive it now, or later from the line.\"; buttons Cancel and Receive Parts; step chips \"Receive parts (1)\" > \"Missing Details (1)\". The only way on without receiving is the \"Missing Details (1)\" step chip (there is no Next or Skip button)",
+     "takenAt": "2026-12-22T07:17:30.363Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more_vert Service - Electri",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/06-missing-details-vin-filled.png",
+     "what": "After clicking the \"Missing Details (1)\" chip (nothing received): the window now titled \"Missing Details\" with the VIN/Serial # field filled with 1ZZTEST930000001A; buttons Cancel and Complete Line",
+     "takenAt": "2026-12-22T07:17:34.096Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more_vert Service - Electri",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/07-after-complete-line.png",
+     "what": "After clicking \"Complete Line\": the message \"1 line completed.\" with a Close button; no message that the work order cannot be completed; PR-INV-93 Pump still not received",
+     "takenAt": "2026-12-22T07:17:41.095Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more_vert Service - Electri",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/08-after-reload.png",
+     "what": "Work order S2-48443 reloaded as PR-INV-93 Tester: the work order status is \"Review\" (not Complete); the line is \"Complete, Closed Dec 22, 2026\"; PR-INV-93 Pump is \"Awaiting\" with a Receive button; the unit now shows VIN/Serial # 1ZZTEST930000001A",
+     "takenAt": "2026-12-22T07:17:51.264Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Service - Electric brake trai",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/09-work-order-status-menu.png",
+     "what": "Work-order-level controls for PR-INV-93 Tester on S2-48443 (status Review): the \"Review\" badge opens nothing; the \u22ee menu beside New Line lists only Audit Log, Add Work Order Fee / Discount, Convert to No Charge, Print Work Order; no Mark Reviewed, Complete or Create Invoice control is shown to this tester",
+     "takenAt": "2026-12-22T07:20:25.708Z",
+     "version": "v26.50.3-b388dda",
+     "user": "PR-INV-93 Tester",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats AI SHOPCOACH ANALYSIS more_vert New Line expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more_vert Service - Electri",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/10-admin-create-invoice-tooltip.png",
+     "what": "Same work order as Admin Shopview (DEV quick-login Admin, setting on, 07:26 UTC): the header shows a greyed-out \"Create Invoice\" button; its tooltip reads \"Contact must be selected for this work order before invoicing\"",
+     "takenAt": "2026-12-22T07:26:40.169Z",
+     "version": "v26.50.3-b388dda",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line Create Invoice expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/11-admin-create-invoice-with-contact.png",
+     "what": "As Admin Shopview after the contact \"ZZAUTOTEST PR-INV-93 Customer\" was set on S2-48443 (reloaded): \"Create Invoice\" is now available (blue, no tooltip)",
+     "takenAt": "2026-12-22T07:26:50.871Z",
+     "version": "v26.50.3-b388dda",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line Create Invoice expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/12-admin-after-create-invoice.png",
+     "what": "As Admin Shopview after clicking \"Create Invoice\": a \"Receive parts\" window (S2-48443 \u00b7 ZZAUTOTEST PR-INV-93 Customer) with \"1 part waiting to receive\" and the words: Need to \"Receive Parts\" first in order to complete the work order; buttons Cancel and Receive Parts (with a drop-down arrow). Nothing was received; the window was closed",
+     "takenAt": "2026-12-22T07:27:00.778Z",
+     "version": "v26.50.3-b388dda",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line Create Invoice expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total expand_less 1 more",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
+    },
+    {
+     "file": "PR-INV-093/13-admin-after-reload.png",
+     "what": "S2-48443 reloaded as Admin Shopview after closing that window: still \"Review\", not completed and not invoiced; PR-INV-93 Pump still Awaiting",
+     "takenAt": "2026-12-22T07:27:09.880Z",
+     "version": "v26.50.3-b388dda",
+     "user": "Admin Shopview",
+     "browserTimeZone": "America/Edmonton",
+     "pageStart": "Lines (1) Parts (1) Notes Stats Finance AI SHOPCOACH ANALYSIS more_vert New Line Create Invoice expand_less Name/Description Actual/Estimate Progress Status Action Rate Margin Total 1 more_vert Servic",
+     "route": "/workorders/034cb6a4-39ef-4a22-a96e-d8d984e46d47/lines"
     }
    ],
-   "notes": "Require Receiving Parts Before Completion was off; turned on only for these pictures and restored to off straight after, read back each time (cycled three times, 07:04-07:11 UTC, because the first two picture runs failed: an impersonation retry, then the script looked for a VIN field that was not on the first screen; neither run clicked anything that saves). Before picture taken on a fresh copy, S2-48443; S2-48351 (21 Dec) is unchanged (read back: Approved, line approved, pump waiting to receive) and left untouched for the after run. Clicking Complete opened a \"Receive parts\" window saying \"1 part waiting to receive\" / \"Optional for this line. Receive it now, or later from the line.\" (buttons Cancel, Receive Parts) with a second step \"Missing Details (1)\" (VIN/Serial #). Cancel was clicked; S2-48443 stays Approved and not completed. Point for the case author: the case's step 3 expects \"A message says the work order can't be completed yet\"; staging today shows this \"Receive parts\" window, which calls receiving optional for this line.",
+   "notes": "Require Receiving Parts Before Completion was off; turned on only while these pictures were taken and restored to off straight after, read back each time (times in settingsChanged; 21 Dec runs that failed are included). Before copy: S2-48443 (fresh today). S2-48351 (21 Dec) is left untouched for the after run (read back: Approved, line approved, pump waiting to receive). First run (01-04): Complete opened a \"Receive parts\" window, Cancel clicked. Follow-up run (05-09) as PR-INV-93 Tester, nothing received: the only way on is the \"Missing Details (1)\" step chip (no Next/Skip); VIN 1ZZTEST930000001A entered; \"Complete Line\" -> \"1 line completed.\"; after reload the LINE is Complete but the WORK ORDER is \"Review\", not Complete; no message said it could not be completed. The tester has no work-order-level finish control (no Mark Reviewed / Complete / Create Invoice; the \u22ee menu has Audit Log, Add Work Order Fee / Discount, Convert to No Charge, Print Work Order). As Admin Shopview (10-13): \"Create Invoice\" was greyed out (\"Contact must be selected for this work order before invoicing\"); after the contact was set on S2-48443 it became available, and clicking it opened \"Receive parts\": Need to \"Receive Parts\" first in order to complete the work order (Cancel / Receive Parts). Nothing was received; S2-48443 stays \"Review\", uninvoiced. So with the setting on, the line completes but the work order does not: it stops at Review and the block message appears when completing/invoicing the work order. Point for the case author: the case's step 3 expects a \"can't be completed\" message after clicking Complete on the line; as the tester the line completes and the work order goes to Review without any message; the message (\"Need to \\\"Receive Parts\\\" first in order to complete the work order\") is shown only at the work-order finish step, which this tester cannot reach. Unit VIN: the VIN entered in the Missing Details step is stored on the unit \"ZZAUTOTEST PR-INV-93 Customer\", which S2-48351 shares; ShopView refuses to remove a VIN (\"Cannot remove VIN form vehicle, update to valid one\"), so the after run on S2-48351 will not get the Missing Details step.",
    "settingsChanged": [
     {
      "t": "2026-12-22T07:04:19.412Z",
@@ -852,6 +1032,86 @@
      "setTo": "off",
      "readBack": "off",
      "why": "PR-INV-093: restore after the pictures"
+    },
+    {
+     "t": "2026-12-22T07:16:47.094Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "off",
+     "setTo": "on",
+     "readBack": "on",
+     "why": "PR-INV-093 follow-up pictures: Require Receiving Parts Before Completion on only for the pictures"
+    },
+    {
+     "t": "2026-12-22T07:17:52.532Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "on",
+     "setTo": "off",
+     "readBack": "off",
+     "why": "PR-INV-093 follow-up: restore after the pictures"
+    },
+    {
+     "t": "2026-12-22T07:18:56.529Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "off",
+     "setTo": "on",
+     "readBack": "on",
+     "why": "PR-INV-093 follow-up (work-order completion): Require Receiving Parts Before Completion on only for the pictures"
+    },
+    {
+     "t": "2026-12-22T07:20:27.089Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "on",
+     "setTo": "off",
+     "readBack": "off",
+     "why": "PR-INV-093 follow-up (work-order completion): restore after the pictures"
+    },
+    {
+     "t": "2026-12-22T07:22:46.472Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "off",
+     "setTo": "on",
+     "readBack": "on",
+     "why": "PR-INV-093 follow-up (Admin: Mark Reviewed on S2-48443): Require Receiving Parts Before Completion on only for the pictures"
+    },
+    {
+     "t": "2026-12-22T07:23:15.561Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "on",
+     "setTo": "off",
+     "readBack": "off",
+     "why": "PR-INV-093 follow-up (Admin): restore after the pictures"
+    },
+    {
+     "t": "2026-12-22T07:24:17.459Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "off",
+     "setTo": "on",
+     "readBack": "on",
+     "why": "PR-INV-093 follow-up (Admin: Mark Reviewed on S2-48443): Require Receiving Parts Before Completion on only for the pictures"
+    },
+    {
+     "t": "2026-12-22T07:25:30.584Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "on",
+     "setTo": "off",
+     "readBack": "off",
+     "why": "PR-INV-093 follow-up (Admin): restore after the pictures"
+    },
+    {
+     "t": "2026-12-22T07:26:10.544Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "off",
+     "setTo": "on",
+     "readBack": "on",
+     "why": "PR-INV-093 follow-up (Admin: Mark Reviewed on S2-48443): Require Receiving Parts Before Completion on only for the pictures"
+    },
+    {
+     "t": "2026-12-22T07:27:10.507Z",
+     "setting": "Require Receiving Parts Before Completion",
+     "before": "on",
+     "setTo": "off",
+     "readBack": "off",
+     "why": "PR-INV-093 follow-up (Admin): restore after the pictures"
     }
    ],
    "futureDate": null

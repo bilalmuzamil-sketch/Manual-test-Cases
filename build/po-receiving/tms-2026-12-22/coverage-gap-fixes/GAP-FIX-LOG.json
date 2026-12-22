@@ -1,0 +1,135 @@
+[
+ {
+  "key": "PR-S1-29",
+  "tms_id": 10006597,
+  "op": "update",
+  "why": "old Q3: letter case not tested; lower-case search step added, a non-matching group added as a control",
+  "source": "PRD v146 S1-R4; design master Main.dc.html 1787-1788"
+ },
+ {
+  "key": "PR-S3-46",
+  "tms_id": 10006818,
+  "op": "update",
+  "why": "old Q36: result now expects A + location number; a new Draft proves the released number is not reused; the \"look\" step folded into step 6 (Rule 136)",
+  "source": "PRD v146 S3-R12 (\"uses the letter A, the location's number … for example A2-3001\"), S3-R17 (\"released and never reused (S3-R5)\")"
+ },
+ {
+  "key": "PR-S3-53",
+  "op": "create",
+  "why": "old Q38: no case expected \"Destination Missing\"",
+  "source": "PRD v146 S3-R15 (\"Vendor Missing, Parts Missing, Destination Missing, Freight Hold, or more than one\"), S3-R23"
+ },
+ {
+  "key": "PR-S6-75",
+  "tms_id": 10006991,
+  "op": "update",
+  "why": "old Q59: History words from the design added for all three POs; the POs are fully received so they are opened from global search (S15-R28: a fully received PO leaves the Purchase Orders list), replacing the list steps that could not work",
+  "source": "PRD v146 S6-R47, S15-R1, S15-R28; design boards 20.7, 20.8; Main.dc.html 1925"
+ },
+ {
+  "key": "PR-S14-48",
+  "op": "create",
+  "why": "old Q93: which number the duplicate message names was checked by no case; S14-N3 keeps \"today's message\", so a Rule 149 before/after comparison on staging takes today's words as the source. Needs staging \"before\" screenshots.",
+  "source": "PRD v146 S14-N3 (\"still blocked, with today's message, for example \\\"33234 already exists at this location.\\\"\"), S14-R11"
+ },
+ {
+  "key": "PR-S15-S18",
+  "op": "create",
+  "why": "old Q103: the new-vendor purchase on a work order with several pre-release POs was in no case",
+  "source": "PRD v146 S15-R22 (\"Purchases recorded after release go on the work order's most recently created PO\"), S15-R15, S3-R11 (\"including purchases from another vendor\")"
+ },
+ {
+  "key": "PR-S1-34",
+  "tms_id": 10006602,
+  "op": "update",
+  "why": "old Q104: the Purchase Orders list was never opened with an overdue part; two steps added with Tasks/PO detail as the control",
+  "source": "PRD v146 S1-R7 (\"Overdue pill on its Tasks row and PO detail line\"), S15-E2"
+ },
+ {
+  "key": "PR-S15-59",
+  "op": "create",
+  "why": "old Q106: no case opened a vendor invoice from global search; held on kept question 73 for the number only. PO History is not an entry point: the design's History entries are plain text with no link.",
+  "source": "PRD v146 S15-R27 (\"The vendor invoice page shows Vendor Invoices › Delivery: [number] … or Receive Parts › Delivery: [number] when opened from Receive Parts\"), S13-R15"
+ },
+ {
+  "key": "PR-S5-64",
+  "op": "create",
+  "why": "old Q122: the bulk receive page's short receipt was in no case (gap older than the filter)",
+  "source": "PRD v146 S5-R5 (\"Neither Receive Parts nor the bulk receive page asks for today's Delivery status after a short receipt; the rest stays on the PO\"), S15-R28"
+ },
+ {
+  "key": "PR-D-34",
+  "tms_id": 10007704,
+  "op": "update",
+  "why": "old Q139: absence of the New pill beside a new window title checked, with the title itself as the control",
+  "source": "REVIEW-DECISIONS OQ-34, IT-125; design canvas note 12"
+ },
+ {
+  "key": "PR-S6-40",
+  "tms_id": 10006956,
+  "op": "update",
+  "why": "old Q141: the bin choice's label \"Receive into bin\" from the design added (behaviour already covered by S6-R4)",
+  "source": "PRD v146 S6-R4; design Main.dc.html 197"
+ },
+ {
+  "key": "PR-D-88",
+  "op": "create",
+  "why": "old Q23 / register row D-29: design text with no case",
+  "source": "S1-R48; Design master Main.dc.html 125 \"No work orders match.\""
+ },
+ {
+  "key": "PR-D-89",
+  "op": "create",
+  "why": "old Q23 / register row D-29: design text with no case",
+  "source": "S1-R15; Design master Main.dc.html 2527 (wrMoved: \"No parts to order.\"); Design board 10.5"
+ },
+ {
+  "key": "PR-D-90",
+  "op": "create",
+  "why": "old Q23 / register row D-29: design text with no case",
+  "source": "S1-R15; Design master Main.dc.html 2527 (wrMoved: \"No parts to receive.\")"
+ },
+ {
+  "key": "PR-D-91",
+  "op": "create",
+  "why": "old Q23 / register row D-29: design text with no case",
+  "source": "S15-R26; S6-R25; Design master Main.dc.html 405"
+ },
+ {
+  "key": "PR-D-92",
+  "op": "create",
+  "why": "old Q23 / register row D-29: design text with no case",
+  "source": "S10-R3; S10-R26; Design master Main.dc.html 2726"
+ },
+ {
+  "key": "PR-D-93",
+  "op": "create",
+  "why": "old Q23 / register row D-29: design text with no case",
+  "source": "S10-R26; Design master Main.dc.html 238"
+ },
+ {
+  "key": "PR-D-94",
+  "op": "create",
+  "why": "old Q23 / register row D-29: design text with no case",
+  "source": "S14-R7; S14-E2; Design master Main.dc.html 2356; Design board 12.6"
+ },
+ {
+  "key": "PR-D-95",
+  "op": "create",
+  "why": "old Q23 / register row D-29: design text with no case",
+  "source": "S1-R48; S1-R20; Design board 1.10 message; master Main.dc.html (notice \"Added … It is in …\")"
+ },
+ {
+  "key": "PR-D-96",
+  "op": "create",
+  "why": "old Q23 / register row D-29: design text with no case",
+  "source": "S1-R8; S1-R12; Design master Main.dc.html 122"
+ },
+ {
+  "key": "PR-S18-26",
+  "tms_id": 10007518,
+  "op": "update",
+  "why": "failed the Rule 141 gate before this pass (no \"both screenshots kept\", no side-by-side step); fixed so the readiness check passes",
+  "source": "Rule 141; PRD v146 S18-R6 unchanged"
+ }
+]

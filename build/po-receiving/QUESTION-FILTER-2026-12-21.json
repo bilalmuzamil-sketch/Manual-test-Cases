@@ -321,7 +321,7 @@
    "verdict": "DROP",
    "check": "c",
    "reason": "The PRD is silent; the design of record shows the first name ticked.",
-   "quote": "Design: \"asgChipText\" uses \"asgFilter[0]\" and the tick adds to the end with \"cur.concat([o.value])\"",
+   "quote": "Design (Main.dc.html 2884): \"asgChipText: S.asgFilter.length ? 'Assignee: ' + ((x) => (x.length > 18 ? x.slice(0, 18) + '...' : x))(S.asgFilter.map((v) => (v === 'none' ? 'Unassigned' : v))[0]) + (S.asgFilter.length > 1 ? ', +' + (S.asgFilter.length - 1) : '') : 'Assignee'\" and the tick adds to the end (Main.dc.html 2883): \"setState({ asgFilter: cur.indexOf(o.value) >= 0 ? cur.filter((v) => v !== o.value) : cur.concat([o.value]) })\"",
    "settled_answer": "The chip shows the first name ticked, then \", +1\".",
    "held_cases": [
     "PR-S1-129"
@@ -332,7 +332,8 @@
      "action": "REWRITE_AND_RELEASE",
      "why": "Result 4 now reads \"Assignee: PR-S1-129 Zulu, +1\"."
     }
-   ]
+   ],
+   "quote_corrected": "22 Dec 2026 (coverage audit, Rule 155): the earlier quote \"asgFilter[0]\" was not verbatim; same meaning (the first ticked name shows first)."
   },
   {
    "old_n": 19,
