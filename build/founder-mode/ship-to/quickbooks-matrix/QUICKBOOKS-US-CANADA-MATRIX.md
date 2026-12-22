@@ -8,6 +8,7 @@ Keys V35-... are drafts waiting for the QA lead's yes; their C-ids replace them 
 | ShopView's own tax, with a Ship To across the border | S13-R3 | C10005762 (Canadian shop, US address) | V35-US7 (US shop, Canadian address) |
 | Credit memo of a work order invoice | S13-R2 | C10005763 | V35-US2 |
 | Part sale credit | S13-R2 | C10005764 | V35-US3 |
+| The Ship To address stored on the credit memos (on no QuickBooks screen: developer or automated check) | S13-R2 | V35-16 | V35-17 |
 | Refund of a credit | S13-R2 | C10005765 | V35-US4 |
 | Invoice on "This customer" | S13-N1 | C10005766 | V35-US5 |
 | Part sale invoice | S13-R1 | C10005770 | V35-US6 |

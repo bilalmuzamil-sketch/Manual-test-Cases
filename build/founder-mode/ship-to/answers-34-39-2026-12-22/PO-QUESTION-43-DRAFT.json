@@ -1,0 +1,26 @@
+{
+ "n": 43,
+ "area": "Ship To",
+ "story": "Story 13 (QuickBooks)",
+ "title": "Where the tax goes for a US state in which the company collects no tax",
+ "where": "Ship To PRD version 36 S13-R5; QuickBooks sandbox company QA 1 US, 22 Dec 2026 (invoice S-20902-13430)",
+ "stem": "A US shop invoices a delivery to a state where its QuickBooks company collects no tax. QuickBooks never shows the words \"Out of scope\" for that tax. Is it enough that ShopView's tax total stays and is not filed under any state's agency?",
+ "context": "S13-R5 says the invoice \"keeps ShopView's tax total; QuickBooks files it under its \"Out of scope\" tax agency.\" We invoiced $100.00 plus $12.00 tax with a Ship To in Texas. QuickBooks kept the $12.00. The invoice names no agency, and QuickBooks' Sales Tax Liability Report has no \"Out of scope\" row: it has the states where the company collects tax, and a row \"No Tax Agency\". The $12.00 most likely sits in that row, but QuickBooks did not let us open the list behind it.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Yes. The total stays, and no state's agency gets the tax. The PRD drops the agency's name.",
+   "why": "it is what a shop can see and what matters to it, and QuickBooks chooses the row's name"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "No. It must be filed under an agency called \"Out of scope\"; say where a shop sees it.",
+   "why": ""
+  }
+ ],
+ "held_cases": [],
+ "pictures": [],
+ "waiting": 0
+}

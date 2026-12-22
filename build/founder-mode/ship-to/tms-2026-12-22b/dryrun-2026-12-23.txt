@@ -1,4 +1,4 @@
-Ship To (FM) - TMS write of the 22 Dec 2026 source check (DRY RUN, nothing written to TMS) - 2026-12-22T17:56:37+00:00
+Ship To (FM) - TMS write of the 22 Dec 2026 source check (DRY RUN, nothing written to TMS) - 2026-12-22T19:17:59+00:00
 GATES: {"readiness": "exit 0", "timing": "PASS (exit 0)"} -> PASS
 plan-time Rule 142 snapshot reused (dry run only): build/founder-mode/ship-to/tms-2026-12-22b/results-snapshot-after-2026-12-22.json
 
@@ -22,13 +22,13 @@ UPDATES (case, fields that change):
   C10006551  title, steps, expected
   C10005761  title, preconditions, expected
   C10005762  title, preconditions, expected
-  C10005763  title, preconditions, expected
-  C10005764  title, preconditions, expected
+  C10005763  title, preconditions, steps, expected
+  C10005764  title, preconditions, steps, expected
   C10005765  title, preconditions, steps, expected
   C10005766  title, preconditions, expected
   C10005770  title, preconditions, expected
-  C10005767  title, preconditions, expected
-  C10005768  title, preconditions, expected
+  C10005767  title, preconditions, steps, expected
+  C10005768  title, preconditions, steps, expected
 
 SKIP IDENTICAL: none
 
@@ -44,8 +44,8 @@ CREATES (folder, draft, title, held?):
   10000179 V35-14    "A Ship To tax can be deleted straight after its only part sale is deleted"
   10000175 V35-15    "In history an older version with no customer address uses the current one"
   10000183 V35-US1   "In the US an invoice reaches QuickBooks with its Ship To address"
-  10000183 V35-US2   "In the US a credit memo reaches QuickBooks with its Ship To and tax"
-  10000183 V35-US3   "In the US a part sale credit reaches QuickBooks with its Ship To"
+  10000183 V35-US2   "In the US a credit for an invoice with a Ship To reaches QuickBooks"
+  10000183 V35-US3   "In the US a part sale credit with a Ship To reaches QuickBooks"
   10000183 V35-US4   "In the US the refund of a credit sends no Ship To address of its own"
   10000183 V35-US5   "In the US an invoice with This customer keeps ShopView's tax total"
   10000183 V35-US6   "In the US a part sale invoice reaches QuickBooks with its Ship To"
@@ -88,7 +88,7 @@ RUN 70 (currently 441 items): add new cases after create ['V35-1', 'V35-2', 'V35
   other runs holding written cases keep their pinned versions, untouched: [71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 93, 94, 95, 96, 97, 98, 102, 105]
 
 RETIRE (out of run 70, then soft delete, restorable): [10005546, 10005547]
-LEFT OUT (skip.json): ['10007813', 'V35-10', 'V35-12', 'V35-9']
+LEFT OUT (skip.json): ['10007813', 'V35-10', 'V35-12', 'V35-16', 'V35-17', 'V35-9']
 
 CURRENCY NOTE on 10000170: set to "Test cases are current as of 12/22/2026. Before you start testing, check whether the PRD, design or any other source has changed since then; if it has, update the test cases first."
 

@@ -297,7 +297,7 @@ exec(open(os.path.join(HERE, "drafts_v36.py")).read())
 
 # proposals for the readiness check. V35-9 and V35-10 cannot be run by hand and FAIL that gate on purpose ("not manual"): they are left out of the
 # gate file, are never written by the normal route, and wait for the QA lead's own yes to go into "Not runnable by a manual tester".
-NOT_MANUAL = {"V35-9", "V35-10"}
+NOT_MANUAL = {"V35-9", "V35-10", "V35-16", "V35-17"}
 prop = {k: {"fields": {"title": v["title"], "custom_preconds": v["preconditions"], "custom_steps": v["steps"], "custom_expected": v["expected"]}}
         for k, v in D.items() if k not in NOT_MANUAL}
 json.dump(D, open(os.path.join(HERE, "DRAFTS-V35.json"), "w"), indent=1, ensure_ascii=False)
