@@ -26,7 +26,7 @@ SAME = "Apart from the number, dates and unit details, it shows the same fields 
 NEWST = "New. A shop that never uses Ship To must see no change in QuickBooks after the release."
 
 p1, p2 = "st-qb1-02-quickbooks-customer-addresses.png", "st-qb1-04-quickbooks-invoice.png"
-stg("V35-ST1", "A This customer invoice still shows the QuickBooks customer's own shipping", "SV-13639 (S13-N1)", 1, CA9,
+stg("V35-ST1", "In Canada a This customer invoice still shows the customer's own shipping", "SV-13639 (S13-N1)", 1, CA9,
     [cust(1, "; in QuickBooks it has its own shipping address, 101 Shipping Lane NW, Edmonton"), swo(1), f"The attached picture {p2} shows invoice S2-48488 for the same customer and the same part, made before Ship To reached staging."], [p1, p2],
     ['In QuickBooks, open the customer "ST-QB-1 Customer" and its Customer Details.', "On staging, open the work order's Finance tab.", 'Click "Create Invoice".', "In QuickBooks, open the invoice with that number."],
     [f"Its billing and shipping addresses are the ones in {p1}.", 'The Finance tab shows "Create Invoice" and total $105.00.', "The invoice is created; note its number.",
@@ -47,7 +47,7 @@ stg("V35-ST3", "In the US a part sale and its credit reach QuickBooks as before 
      SAME.format(p=p1, v="bill to address in San Pablo, no shipping address, sales tax $5.00, total $105.00"), 'The "Issue Credit" window opens.', "The window shows subtotal $100.00, tax $5.00 and total $105.00.", "The reason shows.", "The credit is created; note its number.",
      SAME.format(p=p2, v="billing address only, no shipping address, tax $5.00, total $105.00")], R2s, NEWST)
 p1, p2, p3 = "st-qb4-02-quickbooks-customer-list.png", "st-qb4-03-quickbooks-credit-memo.png", "st-qb4-04-quickbooks-refund-cheque.png"
-stg("V35-ST4", "A cash refund reaches QuickBooks as before Ship To", "SV-13639 (S13-R2)", 4, CA9,
+stg("V35-ST4", "In Canada a cash refund reaches QuickBooks as before Ship To", "SV-13639 (S13-R2)", 4, CA9,
     [cust(4), swo(4).replace("Complete and ready to invoice (total $105.00)", "invoiced and paid in cash (total $105.00)"), f"The attached pictures {p1}, {p2} and {p3} show what a cash refund of the same part sent for the same customer before Ship To reached staging."], [p1, p2, p3],
     ["Open the work order's Finance tab.", 'Click "Issue Credit" in the invoice\'s ⋮ menu.', 'Choose "Issue Refund" with the whole part returned.', 'Choose the payment method "Cash".', 'Type the reason "ZZAUTOTEST part returned, cash refund".', "Confirm the window.",
      'In QuickBooks, open the "ST-QB-4 Customer" Transaction List.', "Open the credit memo with that number.", "Open the cheque for the same refund."],

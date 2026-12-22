@@ -30,7 +30,7 @@ SIGN = "Sign in as a user whose role has "
 P_INV = "'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'"
 LOC5 = "Work at a location whose own tax rate is 5%; below it is called the location's tax."
 QUICK = 'This test needs quick hands: do the steps marked "straight away" one after the other without pausing, within about a second.'
-PRD = "PRD v35 (Confluence 1044676610, 22 Dec 2026)"
+PRD = "PRD v36 (Confluence 1044676610, 22 Dec 2026)"
 
 D = {}
 
@@ -292,6 +292,8 @@ exec(open(os.path.join(HERE, "drafts_after_labels.py")).read()) if os.path.exist
 if os.path.exists(os.path.join(HERE, "us-addresses.json")): exec(open(os.path.join(HERE, "drafts_quickbooks.py")).read())
 
 exec(open(os.path.join(HERE, "drafts_staging_qb.py")).read())
+
+exec(open(os.path.join(HERE, "drafts_v36.py")).read())
 
 # proposals for the readiness check. V35-9 and V35-10 cannot be run by hand and FAIL that gate on purpose ("not manual"): they are left out of the
 # gate file, are never written by the normal route, and wait for the QA lead's own yes to go into "Not runnable by a manual tester".
