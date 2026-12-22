@@ -102,7 +102,7 @@
 >   `AUTOMATION: READY` · `AUTOMATION: READY - EXPECT FAIL (SV-xxxx)` · `AUTOMATION: HOLD - <reason>`.
 >   A tool flag NEVER justifies HOLD — only a genuinely unobtainable thing (a real physical device, an
 >   external account we do not have) does.**
-> - **BEFORE \"CAN'T BE REACHED\" OR \"NOT REPRODUCED\", TRY EVERY SCREEN THAT EDITS OR SHOWS THE SAME VALUE — quick row AND full dialog, edit dialog, receive, inventory, portal (Standing Rule 132).**
+> - **BEFORE "CAN'T BE REACHED" OR "NOT REPRODUCED", TRY EVERY SCREEN THAT EDITS OR SHOWS THE SAME VALUE — quick row AND full dialog, edit dialog, receive, inventory, portal (Standing Rule 132).**
 > - **SCREENSHOT ANNOTATIONS: ZERO MARGIN OF ERROR — boxes only from measured element positions (`mark_rects.mjs`), drawn by `annotate_exact.py` (refuses to save if a line touches content), every mark viewed full size before posting (Standing Rule 131).**
 > - **"DIFFERENT FROM PRODUCTION" MUST BE READ ON PRODUCTION THE SAME DAY, SAME RECORD/LOCATION/TIME ZONE, ONLY THE BUILD CHANGED (Standing Rule 130).**
 > - **EVERY SENTENCE IN A TICKET IS A CLAIM — PROVE THE "SUPPORTING" LINES TOO; CLICK A BUTTON BEFORE SAYING WHAT IT CAN'T DO (Standing Rule 129).**
