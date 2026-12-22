@@ -22,11 +22,11 @@ L('while typing: cost box',JSON.stringify(await p.$eval('[data-test-id="input_pa
 await p.screenshot({path:EV+`/${E}-tdec2-typed.png`});
 await p.keyboard.press('Tab'); await p.waitForTimeout(2500);
 L('after leaving cost: cost box',JSON.stringify(await p.$eval('[data-test-id="input_part_cost"]',x=>x.value)),'sell',await p.$eval('[data-test-id="input_workorder_part_sell_price"]',x=>x.value));
-await shotWithRects(p,EV+`/${E}-5-before-save.png`,{cost:{sel:'[data-test-id="input_part_cost"]',closest:'label'},sell:{sel:'[data-test-id="input_workorder_part_sell_price"]',closest:'label'},dlg:{sel:'.q-dialog .q-card'}},2);
+await shotWithRects(p,EV+`/${E}-5v4-before-save.png`,{cost:{sel:'[data-test-id="input_part_cost"]',closest:'label'},sell:{sel:'[data-test-id="input_workorder_part_sell_price"]',closest:'label'},dlg:{sel:'.q-dialog .q-card'}},2);
 const bb=await p.evaluate(()=>{const b=[...document.querySelectorAll('button')].find(x=>/Save Part/i.test(x.innerText||''));if(!b)return null;const r=b.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,t:b.innerText,dt:b.getAttribute('data-test-id')}}); console.log('save btn',JSON.stringify(bb)); if(bb) await p.mouse.click(bb.x,bb.y); else await p.mouse.click(1027,766); await p.waitForTimeout(6000); console.log('dlg after save',(await p.evaluate(()=>{const d=document.querySelector('.q-dialog');return d?d.innerText:'none'})).replace(/\s+/g,' ').slice(0,200));
 const ls=(await s.A('GET','/api/work-orders/lines/'+st.wo)).j.data.collection; const pr=ls.flatMap(l=>l.part_requests||[]).find(x=>x.part_number===pn);
 L('saved',JSON.stringify(pr&&{cost:pr.cost,sell:pr.sell_price,pn}));
 await p.reload({waitUntil:'domcontentloaded'}); await p.waitForSelector('[data-test-id="button_add_part"]',{timeout:60000}); await p.waitForTimeout(3000);
 const rr=await p.evaluate(pn=>{const tr=[...document.querySelectorAll('tr')].find(t=>t.innerText.includes(pn)); if(!tr) return null; tr.scrollIntoView({block:'center'}); return tr.innerText.replace(/\s+/g,' ');},pn); L('row',rr); await p.waitForTimeout(800);
-await shotWithRects(p,EV+`/${E}-5-after-save.png`,{row:{text:pn,closest:'tr'},desc:{text:'ZZAUTOTEST three-decimal cost dialog'}},2);
+await shotWithRects(p,EV+`/${E}-5v4-after-save.png`,{row:{text:pn,closest:'tr'},desc:{text:'ZZAUTOTEST three-decimal cost dialog'}},2);
 L(net.join('\n')); await s.close();

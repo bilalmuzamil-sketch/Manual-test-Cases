@@ -36,3 +36,17 @@ Staging: S2-48426 (estimate, Stripe checkout session opened, not paid).
 - Learning (playbook): Stripe hosted checkout fields are in `js.stripe.com/v3/elements-inner-*` frames (`input[autocomplete=cc-number]`, `cc-exp`, `name=cvc`, `cc-name`, `name=postalCode`); in our headless browser the Pay button did not submit. Portal Collect Deposit = 2 steps (Continue online → Choose a payment method → Continue to checkout).
 - `make-request` on production rejects `core_charge:0` ("This value should be greater than 0.") — omit it.
 - Issue Credit dialog: focus+Space selected the FIRST row (0022) instead of the intended 546 — recorded honestly; the shape (two parts, credit one) is unchanged.
+
+## 22 Dec 2026 ~13:00 UTC — "Bill To PRD Review" page for Chris (artifact 3jHq4V2ehRsfQ9enFaorU5, 7 cards, 0 answers)
+Builds: Staging **v26.50.4-9ad9e84** (redeployed 11:01 UTC today), Production **v26.50.4-12df16c** (deployed 11:22 UTC today; still NO Tiered Pricing — tiers 404 — and NO Bill To fields, so still the "before"). PRD Bill To = Confluence v38 (20 Dec), unchanged.
+| Card | What | Re-checked on the new builds | Defect? |
+|---|---|---|---|
+| 1 | Portal deposit checks with ShopView first | Staging: $25 portal deposit for S2-48426 (customer pays its own bill) reaches Stripe checkout, no refusal. Production can't take online deposits (setup incomplete). The two refusal messages can't be produced from a screen. | No — main path works; product decision |
+| 2 | Older job's deposit on another customer's account | Needs pre-Bill-To data | Can't check |
+| 3 | Payer locked once a job has a deposit | PRD states both: S5-R4 (held deposit locks) and S5-R8/S11-R2 (reversing the invoice unlocks). A PRD decision for Chris, not a build bug. Not re-observed | No (PRD question) |
+| 4 | Partly refunded unrecorded payment blocks the next | Needs a refund to land before ShopView records the payment | Can't check |
+| 5 | Older Complete-but-invoiced jobs | Needs pre-Bill-To data | Can't check |
+| 6 | AccountingHub revenue under payer | AccountingHub — not tested (standing instruction: no Accounting testing for now) | Not tested |
+| 7 | Small portal changes | Customer PO 258 chars: Production saves cut to 255 (S1-2070, read back 255); Staging refuses "The purchase order field must not be greater than 255 characters." nothing saved (S2-48482). Staging help adds the "Billed to" sentence. Items 1–3 code-only. | No — Staging is clearer, not a fault |
+Verdict: **no story defect** — nothing reproduced on Staging is a bug; the changes are product decisions already on Chris's page.
+Also on the new Staging build: **SV-14727 no longer reproduces** (S2-48445 portal Price Summary tax $3.77 / Total $104.83 = app) and **SV-14728 no longer reproduces** (New Part Request cost 1.005: dialog $4.04, saved cost 1.01 / sell $4.04, ZZ3E692267). Both tickets are TESTING STAGE (Stefan Vukovic, PR #5191 for 14728).
