@@ -89,3 +89,11 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 - 130 cases stay held on 94 questions (HELD-CASES-2026-12-21.md).
 - QA lead 21 Dec: run 99 assignment/milestone "not yet"; tech plan "I will give once it's available"; attach staging before pictures: yes.
 - 21 Dec: the Jira filter link in the QA lead's message (developer Stefan Mitrovic's TESTING STAGE tickets SV-11171, SV-11156, SV-11149) is NOT part of this project; dropped, nothing done for it.
+
+## TMS write of 22 Dec 2026 (QA lead: "1. Yes, split them and write everything 2. Yes"; then "Write all 573 (Recommended)")
+- Drafts: coverage-gap fixes (Rule 155, COVERAGE-GAP-FIXES-2026-12-22.md), Ammar's 12 PRD Validation answers (Rule 156, PRD-VALIDATION-ANSWER-LEDGER.md), decisions B1-B5, PR-INV-093 / PR-INV-041-3 rewrites, and the Rule 135 split of 423 cases (508 steps; tms-2026-12-22/split-steps/SPLIT-LOG.md).
+- TMS (tms-2026-12-22/write-all/): 541 cases updated, 32 created, 13 pictures uploaded; every write read back OK (ops-write-all-2026-12-22.jsonl). PR-INV-093 now carries 12 before pictures (01-09, 14-16, taken as PR-INV-93 Tester, staging v26.50.3-b388dda); 10-13 (taken as Admin) not attached. PR-INV-041-3 kept its 4.
+- Run 99: 1,024 -> 1,042 items: 28 new cases added; 10 newly held cases (no result, Untested) removed: PR-S3-07, PR-S3-08, PR-S6-53, PR-S6-78, PR-S9-58, PR-S16-17, PR-S16-18, PR-S16-34, PR-INV-051, PR-INV-051-2; 473 untested entries moved to the new versions. Rule 142: nothing else changed in run 99, run 105 unchanged, no results existed before or after, every changed case is one of ours.
+- Folder note re-stamped "current as of 12/22/2026" (Rule 140).
+- Question page: q114-q117 added, q035 held list now includes PR-S5-65, PR-S5-66.
+- Suite now: 1,216 live cases (1,221 drafts, 5 removed); 149 held, 30 developer-only.
