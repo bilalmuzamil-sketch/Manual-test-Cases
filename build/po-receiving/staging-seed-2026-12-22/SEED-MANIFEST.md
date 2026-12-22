@@ -272,3 +272,10 @@ TMS [C10007796](https://shopview.testrail.io/index.php?/cases/view/10007796) · 
 | PR-S14-48b Tester | PR-S14-48b Role | catalogInventoryCreateAndEdit, catalogInventoryView, woFullViewMode, woViewStats, workOrdersView |
 
 Deployment check pictures: `_deployment-check/01..03`.
+
+## PR-INV-097 — QuickBooks "before" picture (22 Dec 2026, ~11:45 UTC)
+- Test case PR-INV-097 (TMS C10007779), "A US QuickBooks company gets its bill with no tax from ShopView".
+- At https://sandbox.qbo.intuit.com the bill sent from the US staging location Las Goku is in company **QA 2 US** (9341457600987037). Proved by the record itself: vendor "PR-INV-97 Vendor", Bill #PRINV97-1, 12/22/2026, found only there; not found in "STAGING Canada" or "Sandbox Company US f5a8" (pictures 17, 18).
+- The bill (picture 16): one line "PRINV97-BRK-PR-INV-97 Brake Pad", Inventory Asset, $120.00, Tax box unticked; Total $120.00; Balance due $120.00. ShopView's receipt showed Tax $6.00 and Total $126.00, so the $6.00 tax was not sent to QuickBooks.
+- Vendor page (picture 15): one Bill PRINV97-1, $120.00, open balance $120.00.
+- The test case stays general ("the QuickBooks company your US location is connected to"); the company name is recorded here only as a fact of today's snapshot.

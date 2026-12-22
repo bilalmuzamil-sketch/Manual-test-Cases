@@ -1,1723 +1,1756 @@
 {
- "_about": {
-  "what": "Staging data for the PO and Receiving cases in \"To be Run On Staging\" (Rules 149, 151), set up before the feature reaches staging",
-  "task": "QA lead, 22 Dec 2026: \"Set up the staging data for those cases\"",
-  "environment": "https://app.staging.shopview.com",
-  "appVersion": "v26.50.3-b388dda",
-  "deploymentCheck": {
-   "at": "2026-12-22T09:47:39.900Z",
-   "version": "v26.50.3-b388dda",
-   "tasksInNav": false,
-   "supplyChain": "SUPPLY CHAIN assignment_return Returns add_shopping_cart Purchase Orders local_shipping Vendor Invoices store Vendors Inventory Active Inactive search Search place Bin Loca",
-   "tasksRoute": "404: The page went to get parts and never came back 🚗 home Back To Work Orders",
-   "draftOnPOList": false,
-   "receiveSelected": false,
-   "verdict": "NOT deployed: no Tasks entry under Supply Chain, /parts/tasks gives the 404 page, no Draft or Receive Selected on Purchase Orders"
-  },
-  "location": "Staging Heavy Duty - 9919",
-  "locationTimeZone": "America/Edmonton (Mountain Time)",
-  "appTimeZoneSetting": "location time zone America/Edmonton",
-  "browserTimeZone": "America/Edmonton (Playwright timezoneId)",
-  "viewport": "1600x1000 CSS px at deviceScaleFactor 2",
-  "signIn": "staging DEV quick-login as Admin for set-up; each case user through Account Access (the bar names the user in every picture)",
-  "sharedSettingsChanged": "none. Require Ordering Parts stayed on and Require Receiving Parts Before Completion stayed off the whole time (read back 2026-12-22T10:08:23.589Z: {\"requireOrderingParts\": true, \"requireVendorInvoiceNumber_RequireReceivingPartsBeforeCompletion\": false})",
-  "leftOnPurpose": "nothing left on purpose; every record is a ZZAUTOTEST-style per-case record",
-  "notTouched": "no TMS, Jira, Slack, Confluence, claude.ai or production writes; no integration connected or mapped; drafts not edited",
-  "madeBy": "Claude (subagent), 22 Dec 2026"
- },
- "usersAndRolesMade": {
-  "PR-S5-42": {
-   "role": "PR-S5-42 Role",
-   "roleId": "bbba1ef0-5307-44c5-b54b-10352078a368",
-   "createdAt": "2026-12-22T09:48:15.664Z",
-   "signInLineInCase": "'Vendor and order management → View', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'",
-   "rightsAsked": [
-    "vendorOrderManagementView",
-    "vendorOrderManagementDelete",
-    "workOrdersView",
-    "woOrderParts",
-    "seeFinancialData"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "seeFinancialData",
-     "seeLaborFinancials",
-     "vendorOrderManagementCreateAndEdit",
-     "vendorOrderManagementDelete",
-     "vendorOrderManagementView",
-     "woFullViewMode",
-     "woOrderParts",
-     "woViewStats",
-     "workOrdersView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": true,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+  "_about": {
+    "what": "Staging data for the PO and Receiving cases in \"To be Run On Staging\" (Rules 149, 151), set up before the feature reaches staging",
+    "task": "QA lead, 22 Dec 2026: \"Set up the staging data for those cases\"",
+    "environment": "https://app.staging.shopview.com",
+    "appVersion": "v26.50.3-b388dda",
+    "deploymentCheck": {
+      "at": "2026-12-22T09:47:39.900Z",
+      "version": "v26.50.3-b388dda",
+      "tasksInNav": false,
+      "supplyChain": "SUPPLY CHAIN assignment_return Returns add_shopping_cart Purchase Orders local_shipping Vendor Invoices store Vendors Inventory Active Inactive search Search place Bin Loca",
+      "tasksRoute": "404: The page went to get parts and never came back \ud83d\ude97 home Back To Work Orders",
+      "draftOnPOList": false,
+      "receiveSelected": false,
+      "verdict": "NOT deployed: no Tasks entry under Supply Chain, /parts/tasks gives the 404 page, no Draft or Receive Selected on Purchase Orders"
     },
-    "viewMode": "full"
-   },
-   "user": "PR-S5-42 Tester",
-   "userEmail": "pr.s5.42.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
+    "location": "Staging Heavy Duty - 9919",
+    "locationTimeZone": "America/Edmonton (Mountain Time)",
+    "appTimeZoneSetting": "location time zone America/Edmonton",
+    "browserTimeZone": "America/Edmonton (Playwright timezoneId)",
+    "viewport": "1600x1000 CSS px at deviceScaleFactor 2",
+    "signIn": "staging DEV quick-login as Admin for set-up; each case user through Account Access (the bar names the user in every picture)",
+    "sharedSettingsChanged": "none. Require Ordering Parts stayed on and Require Receiving Parts Before Completion stayed off the whole time (read back 2026-12-22T10:08:23.589Z: {\"requireOrderingParts\": true, \"requireVendorInvoiceNumber_RequireReceivingPartsBeforeCompletion\": false})",
+    "leftOnPurpose": "nothing left on purpose; every record is a ZZAUTOTEST-style per-case record",
+    "notTouched": "no TMS, Jira, Slack, Confluence, claude.ai or production writes; no integration connected or mapped; drafts not edited",
+    "madeBy": "Claude (subagent), 22 Dec 2026"
   },
-  "PR-S15-S11": {
-   "role": "PR-S15-S11 Role",
-   "roleId": "0bce3229-1a99-43ad-87eb-dea036aa9ddd",
-   "createdAt": "2026-12-22T09:48:18.158Z",
-   "signInLineInCase": "'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'",
-   "rightsAsked": [
-    "vendorOrderManagementView",
-    "vendorOrderManagementCreateAndEdit",
-    "vendorOrderManagementDelete",
-    "workOrdersView",
-    "woOrderParts",
-    "seeFinancialData"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "seeFinancialData",
-     "seeLaborFinancials",
-     "vendorOrderManagementCreateAndEdit",
-     "vendorOrderManagementDelete",
-     "vendorOrderManagementView",
-     "woFullViewMode",
-     "woOrderParts",
-     "woViewStats",
-     "workOrdersView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": true,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+  "usersAndRolesMade": {
+    "PR-S5-42": {
+      "role": "PR-S5-42 Role",
+      "roleId": "bbba1ef0-5307-44c5-b54b-10352078a368",
+      "createdAt": "2026-12-22T09:48:15.664Z",
+      "signInLineInCase": "'Vendor and order management \u2192 View', 'Vendor and order management \u2192 Delete', 'Work orders \u2192 View', 'Work orders \u2192 Order parts' and 'See Financial Data'",
+      "rightsAsked": [
+        "vendorOrderManagementView",
+        "vendorOrderManagementDelete",
+        "workOrdersView",
+        "woOrderParts",
+        "seeFinancialData"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "seeFinancialData",
+          "seeLaborFinancials",
+          "vendorOrderManagementCreateAndEdit",
+          "vendorOrderManagementDelete",
+          "vendorOrderManagementView",
+          "woFullViewMode",
+          "woOrderParts",
+          "woViewStats",
+          "workOrdersView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": true,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": "full"
+      },
+      "user": "PR-S5-42 Tester",
+      "userEmail": "pr.s5.42.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
     },
-    "viewMode": "full"
-   },
-   "user": "PR-S15-S11 Tester",
-   "userEmail": "pr.s15.s11.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
-  },
-  "PR-S15-S12": {
-   "role": "PR-S15-S12 Role",
-   "roleId": "f957635b-590d-450e-beb6-01716dd99eb8",
-   "createdAt": "2026-12-22T09:48:20.770Z",
-   "signInLineInCase": "'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Part sales → Create & Edit' and 'See Financial Data'",
-   "rightsAsked": [
-    "vendorOrderManagementView",
-    "vendorOrderManagementCreateAndEdit",
-    "vendorOrderManagementDelete",
-    "partSalesCreateAndEdit",
-    "seeFinancialData"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "partSalesCreateAndEdit",
-     "partSalesView",
-     "seeFinancialData",
-     "seeLaborFinancials",
-     "vendorOrderManagementCreateAndEdit",
-     "vendorOrderManagementDelete",
-     "vendorOrderManagementView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": true,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+    "PR-S15-S11": {
+      "role": "PR-S15-S11 Role",
+      "roleId": "0bce3229-1a99-43ad-87eb-dea036aa9ddd",
+      "createdAt": "2026-12-22T09:48:18.158Z",
+      "signInLineInCase": "'Vendor and order management \u2192 View', 'Vendor and order management \u2192 Create & Edit', 'Vendor and order management \u2192 Delete', 'Work orders \u2192 View', 'Work orders \u2192 Order parts' and 'See Financial Data'",
+      "rightsAsked": [
+        "vendorOrderManagementView",
+        "vendorOrderManagementCreateAndEdit",
+        "vendorOrderManagementDelete",
+        "workOrdersView",
+        "woOrderParts",
+        "seeFinancialData"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "seeFinancialData",
+          "seeLaborFinancials",
+          "vendorOrderManagementCreateAndEdit",
+          "vendorOrderManagementDelete",
+          "vendorOrderManagementView",
+          "woFullViewMode",
+          "woOrderParts",
+          "woViewStats",
+          "workOrdersView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": true,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": "full"
+      },
+      "user": "PR-S15-S11 Tester",
+      "userEmail": "pr.s15.s11.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
     },
-    "viewMode": null
-   },
-   "user": "PR-S15-S12 Tester",
-   "userEmail": "pr.s15.s12.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
-  },
-  "PR-S15-S13": {
-   "role": "PR-S15-S13 Role",
-   "roleId": "73c7e2a4-4d98-48bf-b95c-8cfddd38db01",
-   "createdAt": "2026-12-22T09:48:24.950Z",
-   "signInLineInCase": "'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data'",
-   "rightsAsked": [
-    "vendorOrderManagementView",
-    "vendorOrderManagementCreateAndEdit",
-    "vendorOrderManagementDelete",
-    "seeFinancialData"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "seeFinancialData",
-     "seeLaborFinancials",
-     "vendorOrderManagementCreateAndEdit",
-     "vendorOrderManagementDelete",
-     "vendorOrderManagementView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": true,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+    "PR-S15-S12": {
+      "role": "PR-S15-S12 Role",
+      "roleId": "f957635b-590d-450e-beb6-01716dd99eb8",
+      "createdAt": "2026-12-22T09:48:20.770Z",
+      "signInLineInCase": "'Vendor and order management \u2192 View', 'Vendor and order management \u2192 Create & Edit', 'Vendor and order management \u2192 Delete', 'Part sales \u2192 Create & Edit' and 'See Financial Data'",
+      "rightsAsked": [
+        "vendorOrderManagementView",
+        "vendorOrderManagementCreateAndEdit",
+        "vendorOrderManagementDelete",
+        "partSalesCreateAndEdit",
+        "seeFinancialData"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "partSalesCreateAndEdit",
+          "partSalesView",
+          "seeFinancialData",
+          "seeLaborFinancials",
+          "vendorOrderManagementCreateAndEdit",
+          "vendorOrderManagementDelete",
+          "vendorOrderManagementView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": true,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": null
+      },
+      "user": "PR-S15-S12 Tester",
+      "userEmail": "pr.s15.s12.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
     },
-    "viewMode": null
-   },
-   "user": "PR-S15-S13 Tester",
-   "userEmail": "pr.s15.s13.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
-  },
-  "PR-S15-S18": {
-   "role": "PR-S15-S18 Role",
-   "roleId": "86a29a29-92b5-4f1d-91b0-8dfbd738e1eb",
-   "createdAt": "2026-12-22T09:48:27.487Z",
-   "signInLineInCase": "'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'",
-   "rightsAsked": [
-    "vendorOrderManagementCreateAndEdit",
-    "workOrdersView",
-    "workOrdersCreateAndEdit",
-    "woOrderParts",
-    "seeFinancialData"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "seeFinancialData",
-     "seeLaborFinancials",
-     "vendorOrderManagementCreateAndEdit",
-     "vendorOrderManagementView",
-     "woFullViewMode",
-     "woOrderParts",
-     "woViewStats",
-     "workOrdersCreateAndEdit",
-     "workOrdersView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": true,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+    "PR-S15-S13": {
+      "role": "PR-S15-S13 Role",
+      "roleId": "73c7e2a4-4d98-48bf-b95c-8cfddd38db01",
+      "createdAt": "2026-12-22T09:48:24.950Z",
+      "signInLineInCase": "'Vendor and order management \u2192 View', 'Vendor and order management \u2192 Create & Edit', 'Vendor and order management \u2192 Delete' and 'See Financial Data'",
+      "rightsAsked": [
+        "vendorOrderManagementView",
+        "vendorOrderManagementCreateAndEdit",
+        "vendorOrderManagementDelete",
+        "seeFinancialData"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "seeFinancialData",
+          "seeLaborFinancials",
+          "vendorOrderManagementCreateAndEdit",
+          "vendorOrderManagementDelete",
+          "vendorOrderManagementView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": true,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": null
+      },
+      "user": "PR-S15-S13 Tester",
+      "userEmail": "pr.s15.s13.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
     },
-    "viewMode": "full"
-   },
-   "user": "PR-S15-S18 Tester",
-   "userEmail": "pr.s15.s18.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
-  },
-  "PR-S15-S19": {
-   "role": "PR-S15-S19 Role",
-   "roleId": "4708381f-169a-44e5-be2b-8b45c9fd2cf9",
-   "createdAt": "2026-12-22T09:48:30.713Z",
-   "signInLineInCase": "'Vendor and order management → View', 'Part Library and Inventory → View' and 'See Financial Data'",
-   "rightsAsked": [
-    "vendorOrderManagementView",
-    "catalogInventoryView",
-    "seeFinancialData"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "catalogInventoryView",
-     "seeFinancialData",
-     "seeLaborFinancials",
-     "vendorOrderManagementView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": true,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+    "PR-S15-S18": {
+      "role": "PR-S15-S18 Role",
+      "roleId": "86a29a29-92b5-4f1d-91b0-8dfbd738e1eb",
+      "createdAt": "2026-12-22T09:48:27.487Z",
+      "signInLineInCase": "'Vendor and order management \u2192 Create & Edit', 'Work orders \u2192 View', 'Work orders \u2192 Create & Edit', 'Work orders \u2192 Order parts' and 'See Financial Data'",
+      "rightsAsked": [
+        "vendorOrderManagementCreateAndEdit",
+        "workOrdersView",
+        "workOrdersCreateAndEdit",
+        "woOrderParts",
+        "seeFinancialData"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "seeFinancialData",
+          "seeLaborFinancials",
+          "vendorOrderManagementCreateAndEdit",
+          "vendorOrderManagementView",
+          "woFullViewMode",
+          "woOrderParts",
+          "woViewStats",
+          "workOrdersCreateAndEdit",
+          "workOrdersView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": true,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": "full"
+      },
+      "user": "PR-S15-S18 Tester",
+      "userEmail": "pr.s15.s18.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
     },
-    "viewMode": null
-   },
-   "user": "PR-S15-S19 Tester",
-   "userEmail": "pr.s15.s19.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
-  },
-  "PR-S15-S20": {
-   "role": "PR-S15-S20 Role",
-   "roleId": "a79a2370-5345-4b7d-b47f-8c11c9b0e24d",
-   "createdAt": "2026-12-22T09:48:34.760Z",
-   "signInLineInCase": "'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'",
-   "rightsAsked": [
-    "vendorOrderManagementView",
-    "workOrdersView",
-    "seeFinancialData"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "seeFinancialData",
-     "seeLaborFinancials",
-     "vendorOrderManagementView",
-     "woFullViewMode",
-     "woViewStats",
-     "workOrdersView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": true,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+    "PR-S15-S19": {
+      "role": "PR-S15-S19 Role",
+      "roleId": "4708381f-169a-44e5-be2b-8b45c9fd2cf9",
+      "createdAt": "2026-12-22T09:48:30.713Z",
+      "signInLineInCase": "'Vendor and order management \u2192 View', 'Part Library and Inventory \u2192 View' and 'See Financial Data'",
+      "rightsAsked": [
+        "vendorOrderManagementView",
+        "catalogInventoryView",
+        "seeFinancialData"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "catalogInventoryView",
+          "seeFinancialData",
+          "seeLaborFinancials",
+          "vendorOrderManagementView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": true,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": null
+      },
+      "user": "PR-S15-S19 Tester",
+      "userEmail": "pr.s15.s19.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
     },
-    "viewMode": "full"
-   },
-   "user": "PR-S15-S20 Tester",
-   "userEmail": "pr.s15.s20.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
-  },
-  "PR-S15-S21": {
-   "role": "PR-S15-S21 Role",
-   "roleId": "721ccb7e-7e66-4782-8a2e-bdfde38654b5",
-   "createdAt": "2026-12-22T09:48:37.055Z",
-   "signInLineInCase": "'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'",
-   "rightsAsked": [
-    "vendorOrderManagementView",
-    "workOrdersView",
-    "seeFinancialData"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "seeFinancialData",
-     "seeLaborFinancials",
-     "vendorOrderManagementView",
-     "woFullViewMode",
-     "woViewStats",
-     "workOrdersView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": true,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+    "PR-S15-S20": {
+      "role": "PR-S15-S20 Role",
+      "roleId": "a79a2370-5345-4b7d-b47f-8c11c9b0e24d",
+      "createdAt": "2026-12-22T09:48:34.760Z",
+      "signInLineInCase": "'Vendor and order management \u2192 View', 'Work orders \u2192 View' and 'See Financial Data'",
+      "rightsAsked": [
+        "vendorOrderManagementView",
+        "workOrdersView",
+        "seeFinancialData"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "seeFinancialData",
+          "seeLaborFinancials",
+          "vendorOrderManagementView",
+          "woFullViewMode",
+          "woViewStats",
+          "workOrdersView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": true,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": "full"
+      },
+      "user": "PR-S15-S20 Tester",
+      "userEmail": "pr.s15.s20.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
     },
-    "viewMode": "full"
-   },
-   "user": "PR-S15-S21 Tester",
-   "userEmail": "pr.s15.s21.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
-  },
-  "PR-S15-S22": {
-   "role": "PR-S15-S22 Role",
-   "roleId": "9f82cdb1-e455-4f7e-8d07-d7b5c3a8c3fc",
-   "createdAt": "2026-12-22T09:48:39.452Z",
-   "signInLineInCase": "'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'",
-   "rightsAsked": [
-    "vendorOrderManagementView",
-    "workOrdersView",
-    "seeFinancialData"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "seeFinancialData",
-     "seeLaborFinancials",
-     "vendorOrderManagementView",
-     "woFullViewMode",
-     "woViewStats",
-     "workOrdersView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": true,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+    "PR-S15-S21": {
+      "role": "PR-S15-S21 Role",
+      "roleId": "721ccb7e-7e66-4782-8a2e-bdfde38654b5",
+      "createdAt": "2026-12-22T09:48:37.055Z",
+      "signInLineInCase": "'Vendor and order management \u2192 View', 'Work orders \u2192 View' and 'See Financial Data'",
+      "rightsAsked": [
+        "vendorOrderManagementView",
+        "workOrdersView",
+        "seeFinancialData"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "seeFinancialData",
+          "seeLaborFinancials",
+          "vendorOrderManagementView",
+          "woFullViewMode",
+          "woViewStats",
+          "workOrdersView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": true,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": "full"
+      },
+      "user": "PR-S15-S21 Tester",
+      "userEmail": "pr.s15.s21.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
     },
-    "viewMode": "full"
-   },
-   "user": "PR-S15-S22 Tester",
-   "userEmail": "pr.s15.s22.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
-  },
-  "PR-S14-48": {
-   "role": "PR-S14-48 Role",
-   "roleId": "4ed934bd-b22b-4f1a-94a2-a102af076b96",
-   "createdAt": "2026-12-22T09:48:41.691Z",
-   "signInLineInCase": "'Part Library and Inventory → View' and 'Part Library and Inventory → Create & Edit'",
-   "rightsAsked": [
-    "catalogInventoryView",
-    "catalogInventoryCreateAndEdit"
-   ],
-   "rightsReadBackFromApp": {
-    "perms": [
-     "catalogInventoryCreateAndEdit",
-     "catalogInventoryView"
-    ],
-    "crossToggles": {
-     "seeFinancialData": false,
-     "seeApArData": false,
-     "viewHistoryLogs": false
+    "PR-S15-S22": {
+      "role": "PR-S15-S22 Role",
+      "roleId": "9f82cdb1-e455-4f7e-8d07-d7b5c3a8c3fc",
+      "createdAt": "2026-12-22T09:48:39.452Z",
+      "signInLineInCase": "'Vendor and order management \u2192 View', 'Work orders \u2192 View' and 'See Financial Data'",
+      "rightsAsked": [
+        "vendorOrderManagementView",
+        "workOrdersView",
+        "seeFinancialData"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "seeFinancialData",
+          "seeLaborFinancials",
+          "vendorOrderManagementView",
+          "woFullViewMode",
+          "woViewStats",
+          "workOrdersView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": true,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": "full"
+      },
+      "user": "PR-S15-S22 Tester",
+      "userEmail": "pr.s15.s22.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
     },
-    "viewMode": null
-   },
-   "user": "PR-S14-48 Tester",
-   "userEmail": "pr.s14.48.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
+    "PR-S14-48": {
+      "role": "PR-S14-48 Role",
+      "roleId": "4ed934bd-b22b-4f1a-94a2-a102af076b96",
+      "createdAt": "2026-12-22T09:48:41.691Z",
+      "signInLineInCase": "'Part Library and Inventory \u2192 View' and 'Part Library and Inventory \u2192 Create & Edit'",
+      "rightsAsked": [
+        "catalogInventoryView",
+        "catalogInventoryCreateAndEdit"
+      ],
+      "rightsReadBackFromApp": {
+        "perms": [
+          "catalogInventoryCreateAndEdit",
+          "catalogInventoryView"
+        ],
+        "crossToggles": {
+          "seeFinancialData": false,
+          "seeApArData": false,
+          "viewHistoryLogs": false
+        },
+        "viewMode": null
+      },
+      "user": "PR-S14-48 Tester",
+      "userEmail": "pr.s14.48.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
+    },
+    "PR-S14-48b": {
+      "role": "PR-S14-48b Role",
+      "roleId": "e1e3612d-102c-41c6-bbd6-f3e404dcf014",
+      "createdAt": "2026-12-22T09:59:50.953Z",
+      "signInLineInCase": null,
+      "rightsAsked": [
+        "catalogInventoryView",
+        "catalogInventoryCreateAndEdit",
+        "workOrdersView"
+      ],
+      "rightsReadBackFromApp": [
+        "catalogInventoryCreateAndEdit",
+        "catalogInventoryView",
+        "woFullViewMode",
+        "woViewStats",
+        "workOrdersView"
+      ],
+      "user": "PR-S14-48b Tester",
+      "userEmail": "pr.s14.48b.tester.zzautotest@staging.shopview.local",
+      "location": "Staging Heavy Duty - 9919"
+    }
   },
-  "PR-S14-48b": {
-   "role": "PR-S14-48b Role",
-   "roleId": "e1e3612d-102c-41c6-bbd6-f3e404dcf014",
-   "createdAt": "2026-12-22T09:59:50.953Z",
-   "signInLineInCase": null,
-   "rightsAsked": [
-    "catalogInventoryView",
-    "catalogInventoryCreateAndEdit",
-    "workOrdersView"
-   ],
-   "rightsReadBackFromApp": [
-    "catalogInventoryCreateAndEdit",
-    "catalogInventoryView",
-    "woFullViewMode",
-    "woViewStats",
-    "workOrdersView"
-   ],
-   "user": "PR-S14-48b Tester",
-   "userEmail": "pr.s14.48b.tester.zzautotest@staging.shopview.local",
-   "location": "Staging Heavy Duty - 9919"
+  "cases": {
+    "PR-S15-S11": {
+      "tmsCaseId": 10007425,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007425",
+      "title": "Deleting a release-day PO sends its work-order part back to Auth To Order",
+      "status": "DONE (records from 21 Dec 2026 re-used, checked still open today; per-case user made today)",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S15-S11 Role",
+        "roleId": "0bce3229-1a99-43ad-87eb-dea036aa9ddd",
+        "createdAt": "2026-12-22T09:48:18.158Z",
+        "signInLineInCase": "'Vendor and order management \u2192 View', 'Vendor and order management \u2192 Create & Edit', 'Vendor and order management \u2192 Delete', 'Work orders \u2192 View', 'Work orders \u2192 Order parts' and 'See Financial Data'",
+        "rightsAsked": [
+          "vendorOrderManagementView",
+          "vendorOrderManagementCreateAndEdit",
+          "vendorOrderManagementDelete",
+          "workOrdersView",
+          "woOrderParts",
+          "seeFinancialData"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "seeFinancialData",
+            "seeLaborFinancials",
+            "vendorOrderManagementCreateAndEdit",
+            "vendorOrderManagementDelete",
+            "vendorOrderManagementView",
+            "woFullViewMode",
+            "woOrderParts",
+            "woViewStats",
+            "workOrdersView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": true,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": "full"
+        },
+        "user": "PR-S15-S11 Tester",
+        "userEmail": "pr.s15.s11.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919"
+      },
+      "records": {
+        "madeOn": "2026-12-21 15:23 UTC (staging-before-2026-12-21)",
+        "vendor": "PR-S15-S11 Vendor",
+        "customer": "PR-S15-S11 Customer",
+        "workOrder": "S2-48307",
+        "po": "the work order's PO, shown as S2-48307 on the Purchase Orders list (S-48307 inside the app)",
+        "part": "PR-S15-S11-A, quantity 2, cost $10.00, ordered from PR-S15-S11 Vendor, nothing received, line approved"
+      },
+      "readBack": {
+        "workOrder": {
+          "number": "S2-48307",
+          "status": "Approved",
+          "lines": [
+            {
+              "status": "authorized",
+              "parts": [
+                {
+                  "desc": "PR-S15-S11-A",
+                  "pn": "PR-S15-S11-A",
+                  "qty": 2,
+                  "status": "waiting_to_receive",
+                  "cost": 10,
+                  "vendor": "PR-S15-S11 Vendor"
+                }
+              ]
+            }
+          ]
+        },
+        "po": {
+          "number": "S-48307",
+          "displayNumber": "S2-48307",
+          "status": "ordered",
+          "statusLabel": "Ordered",
+          "vendor": [
+            "PR-S15-S11 Vendor"
+          ],
+          "remainingItems": [
+            {
+              "pn": "PR-S15-S11-A",
+              "desc": "PR-S15-S11-A",
+              "ordered": "2.00",
+              "received": "0.00",
+              "remaining": 2,
+              "cost": 10
+            }
+          ],
+          "deliveries": []
+        }
+      },
+      "settingsChanged": [],
+      "couldNotSetUp": null,
+      "sentencesForCase": [
+        "Sign in as \"PR-S15-S11 Tester\" (role \"PR-S15-S11 Role\").",
+        "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+        "On staging, before the feature was deployed there, work order S2-48307 was made for customer \"PR-S15-S11 Customer\" with one approved line holding vendor part \"PR-S15-S11-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S11 Vendor\" on PO S2-48307, nothing received."
+      ],
+      "pictures": [
+        {
+          "file": "PR-S15-S11/01-po-detail.png",
+          "caption": "PO S-48307 (work order S2-48307) for PR-S15-S11 Vendor: PR-S15-S11-A, quantity 2 at $10.00, ordered, nothing received - open",
+          "takenAt": "2026-12-22T10:02:03.948Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S11 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/order/d6c81edb-e40b-40ec-b068-df7b858e61cf"
+        },
+        {
+          "file": "PR-S15-S11/02-work-order-parts.png",
+          "caption": "Work order S2-48307 for PR-S15-S11 Customer, Parts tab: PR-S15-S11-A Awaiting",
+          "takenAt": "2026-12-22T10:02:15.655Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S11 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/workorders/acc3d549-578b-4d99-a8d4-44ffb6773836/part-requests"
+        }
+      ]
+    },
+    "PR-S15-S12": {
+      "tmsCaseId": 10007426,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007426",
+      "title": "Deleting a release-day PO sends its part-sale part back to Auth To Order",
+      "status": "DONE (records from 21 Dec 2026 re-used, checked still open today; per-case user made today)",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S15-S12 Role",
+        "roleId": "f957635b-590d-450e-beb6-01716dd99eb8",
+        "createdAt": "2026-12-22T09:48:20.770Z",
+        "signInLineInCase": "'Vendor and order management \u2192 View', 'Vendor and order management \u2192 Create & Edit', 'Vendor and order management \u2192 Delete', 'Part sales \u2192 Create & Edit' and 'See Financial Data'",
+        "rightsAsked": [
+          "vendorOrderManagementView",
+          "vendorOrderManagementCreateAndEdit",
+          "vendorOrderManagementDelete",
+          "partSalesCreateAndEdit",
+          "seeFinancialData"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "partSalesCreateAndEdit",
+            "partSalesView",
+            "seeFinancialData",
+            "seeLaborFinancials",
+            "vendorOrderManagementCreateAndEdit",
+            "vendorOrderManagementDelete",
+            "vendorOrderManagementView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": true,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": null
+        },
+        "user": "PR-S15-S12 Tester",
+        "userEmail": "pr.s15.s12.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919",
+        "appAddedRights": "The app added \"Part sales \u2192 View\" with \"Part sales \u2192 Create & Edit\" (not asked)."
+      },
+      "records": {
+        "madeOn": "2026-12-21 15:38 UTC",
+        "vendor": "PR-S15-S12 Vendor",
+        "customer": "PR-S15-S12 Customer",
+        "partSale": "P2-3106 (Approved)",
+        "po": "shown as P2-3106 (P-3106 inside the app)",
+        "part": "PR-S15-S12-A, quantity 2, cost $10.00, ordered, nothing received"
+      },
+      "readBack": {
+        "workOrder": {
+          "number": "P2-3106",
+          "status": "Approved",
+          "lines": [
+            {
+              "status": "authorized",
+              "parts": [
+                {
+                  "desc": "PR-S15-S12-A",
+                  "pn": "PR-S15-S12-A",
+                  "qty": 2,
+                  "status": "waiting_to_receive",
+                  "cost": 10,
+                  "vendor": "PR-S15-S12 Vendor"
+                }
+              ]
+            }
+          ]
+        },
+        "po": {
+          "number": "P-3106",
+          "displayNumber": "P2-3106",
+          "status": "ordered",
+          "statusLabel": "Ordered",
+          "vendor": [
+            "PR-S15-S12 Vendor"
+          ],
+          "remainingItems": [
+            {
+              "pn": "PR-S15-S12-A",
+              "desc": "PR-S15-S12-A",
+              "ordered": "2.00",
+              "received": "0.00",
+              "remaining": 2,
+              "cost": 10
+            }
+          ],
+          "deliveries": []
+        }
+      },
+      "settingsChanged": [],
+      "couldNotSetUp": null,
+      "sentencesForCase": [
+        "Sign in as \"PR-S15-S12 Tester\" (role \"PR-S15-S12 Role\").",
+        "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+        "On staging, before the feature was deployed there, part sale P2-3106 was made for customer \"PR-S15-S12 Customer\", authorized, with vendor part \"PR-S15-S12-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S12 Vendor\" on PO P2-3106, nothing received."
+      ],
+      "pictures": [
+        {
+          "file": "PR-S15-S12/01-po-detail.png",
+          "caption": "PO P-3106 (part sale P2-3106) for PR-S15-S12 Vendor: PR-S15-S12-A, quantity 2 at $10.00, ordered, nothing received - open",
+          "takenAt": "2026-12-22T10:02:54.597Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S12 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/order/b01bfdf6-68da-46a1-bdd8-d79ade3c3f86"
+        },
+        {
+          "file": "PR-S15-S12/02-part-sale.png",
+          "caption": "Part sale P2-3106 for PR-S15-S12 Customer (Approved) with PR-S15-S12-A Awaiting",
+          "takenAt": "2026-12-22T10:03:03.030Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S12 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/parts/part-sale/7c794f13-6b10-4bf5-a7b6-c0c8fc387e80/part-requests"
+        }
+      ]
+    },
+    "PR-S15-S13": {
+      "tmsCaseId": 10007427,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007427",
+      "title": "Deleting a release-day PO with an inventory line puts nothing on Tasks",
+      "status": "DONE (record from 21 Dec 2026 re-used, checked still open today; per-case user made today)",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S15-S13 Role",
+        "roleId": "73c7e2a4-4d98-48bf-b95c-8cfddd38db01",
+        "createdAt": "2026-12-22T09:48:24.950Z",
+        "signInLineInCase": "'Vendor and order management \u2192 View', 'Vendor and order management \u2192 Create & Edit', 'Vendor and order management \u2192 Delete' and 'See Financial Data'",
+        "rightsAsked": [
+          "vendorOrderManagementView",
+          "vendorOrderManagementCreateAndEdit",
+          "vendorOrderManagementDelete",
+          "seeFinancialData"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "seeFinancialData",
+            "seeLaborFinancials",
+            "vendorOrderManagementCreateAndEdit",
+            "vendorOrderManagementDelete",
+            "vendorOrderManagementView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": true,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": null
+        },
+        "user": "PR-S15-S13 Tester",
+        "userEmail": "pr.s15.s13.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919"
+      },
+      "records": {
+        "madeOn": "2026-12-21 15:23 UTC",
+        "vendor": "PR-S15-S13 Vendor",
+        "po": "inventory PO I2-1684 (I-1684 inside the app)",
+        "line": "PR-S15-S13-A, quantity 2, cost $10.00, ordered, nothing received",
+        "minQuantity": "no inventory part \"PR-S15-S13-A\" exists at the location, so no Min quantity is set"
+      },
+      "readBack": {
+        "po": {
+          "number": "I-1684",
+          "displayNumber": null,
+          "status": "ordered",
+          "statusLabel": "Ordered",
+          "vendor": [
+            "PR-S15-S13 Vendor"
+          ],
+          "remainingItems": [
+            {
+              "pn": "PR-S15-S13-A",
+              "desc": "PR-S15-S13-A",
+              "ordered": "2.00",
+              "received": "0.00",
+              "remaining": 2,
+              "cost": 10
+            }
+          ],
+          "deliveries": []
+        },
+        "inventoryPart": []
+      },
+      "settingsChanged": [],
+      "couldNotSetUp": null,
+      "sentencesForCase": [
+        "Sign in as \"PR-S15-S13 Tester\" (role \"PR-S15-S13 Role\").",
+        "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+        "On staging, before the feature was deployed there, inventory PO I2-1684 was made for \"PR-S15-S13 Vendor\" with one line \"PR-S15-S13-A\", quantity 2, cost $10.00, ordered, nothing received. No inventory part \"PR-S15-S13-A\" exists at the location, so it has no Min quantity."
+      ],
+      "pictures": [
+        {
+          "file": "PR-S15-S13/01-po-detail.png",
+          "caption": "Inventory PO I2-1684 for PR-S15-S13 Vendor: PR-S15-S13-A, quantity 2 at $10.00, ordered, nothing received - open",
+          "takenAt": "2026-12-22T10:03:42.850Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S13 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/order/89015fb3-1ca6-4dc2-a27f-652f92247eda"
+        }
+      ]
+    },
+    "PR-S5-42": {
+      "tmsCaseId": 10006895,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10006895",
+      "title": "Release-day PO: Delete PO keeps the received part, rest goes to Auth To Order",
+      "status": "DONE (records from 21 Dec 2026 re-used, checked still open today; per-case user made today) - one name in the case differs",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S5-42 Role",
+        "roleId": "bbba1ef0-5307-44c5-b54b-10352078a368",
+        "createdAt": "2026-12-22T09:48:15.664Z",
+        "signInLineInCase": "'Vendor and order management \u2192 View', 'Vendor and order management \u2192 Delete', 'Work orders \u2192 View', 'Work orders \u2192 Order parts' and 'See Financial Data'",
+        "rightsAsked": [
+          "vendorOrderManagementView",
+          "vendorOrderManagementDelete",
+          "workOrdersView",
+          "woOrderParts",
+          "seeFinancialData"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "seeFinancialData",
+            "seeLaborFinancials",
+            "vendorOrderManagementCreateAndEdit",
+            "vendorOrderManagementDelete",
+            "vendorOrderManagementView",
+            "woFullViewMode",
+            "woOrderParts",
+            "woViewStats",
+            "workOrdersView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": true,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": "full"
+        },
+        "user": "PR-S5-42 Tester",
+        "userEmail": "pr.s5.42.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919",
+        "appAddedRights": "The app added \"Vendor and order management \u2192 Create & Edit\" when the role was saved with \"Delete\" (the case names View + Delete only). Work orders \u2192 View also brings the full view mode and Stats rights; See Financial Data brings labor financials (app behaviour, not asked)."
+      },
+      "records": {
+        "madeOn": "2026-12-21 15:58 UTC",
+        "vendor": "PR-S5-42 Vendor",
+        "customer": "PR-S5-42 Customer",
+        "workOrder": "S2-48295",
+        "po": "shown as S2-48295 (S-48295 inside the app), status Partial delivery",
+        "parts": [
+          "PR-S5-42 Radiator (PR-S5-42-RAD), quantity 1, cost $300.00, received on vendor invoice PR-S5-42-1",
+          "PR-S5-42 Hose (PR-S5-42-HOSE), quantity 1, cost $20.00, ordered, not received"
+        ]
+      },
+      "readBack": {
+        "workOrder": {
+          "number": "S2-48295",
+          "status": "Approved",
+          "lines": [
+            {
+              "status": "authorized",
+              "parts": [
+                {
+                  "desc": "PR-S5-42 Hose",
+                  "pn": "PR-S5-42-HOSE",
+                  "qty": 1,
+                  "status": "waiting_to_receive",
+                  "cost": 20,
+                  "vendor": "PR-S5-42 Vendor"
+                }
+              ]
+            }
+          ]
+        },
+        "po": {
+          "number": "S-48295",
+          "displayNumber": "S2-48295",
+          "status": "partial_delivery",
+          "statusLabel": "Partial delivery",
+          "vendor": [
+            "PR-S5-42 Vendor"
+          ],
+          "remainingItems": [
+            {
+              "pn": "PR-S5-42-HOSE",
+              "desc": "PR-S5-42 Hose",
+              "ordered": "1.00",
+              "received": "0.00",
+              "remaining": 1,
+              "cost": 20
+            }
+          ],
+          "deliveries": [
+            {
+              "invoice": "PR-S5-42-1"
+            }
+          ]
+        },
+        "vendorInvoices": [
+          {
+            "invoice": "PR-S5-42-1"
+          }
+        ]
+      },
+      "settingsChanged": [],
+      "couldNotSetUp": "The case names the vendor invoice \"PR-S5-42-INV\"; the radiator was received on 21 Dec 2026 on vendor invoice \"PR-S5-42-1\". No step checks the invoice number, so the sentence below names PR-S5-42-1 rather than making a second work order (a second \"PR-S5-42 Hose\" on the Receive tab would make step 6 fail). The role also carries Vendor and order management \u2192 Create & Edit, which the app adds whenever Delete is on.",
+      "sentencesForCase": [
+        "Sign in as \"PR-S5-42 Tester\" (role \"PR-S5-42 Role\"; the app also gives it \"Vendor and order management \u2192 Create & Edit\", which it adds with \"Delete\").",
+        "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+        "On staging, before the feature was deployed there, work order S2-48295 was made for customer \"PR-S5-42 Customer\" with one approved line whose PO S2-48295 holds \"PR-S5-42 Radiator\" (received on vendor invoice \"PR-S5-42-1\") and \"PR-S5-42 Hose\" (ordered, not received) from \"PR-S5-42 Vendor\"; the PO is still open."
+      ],
+      "pictures": [
+        {
+          "file": "PR-S5-42/01-po-detail.png",
+          "caption": "PO S-48295 (work order S2-48295) for PR-S5-42 Vendor: PR-S5-42 Radiator received on vendor invoice PR-S5-42-1, PR-S5-42 Hose ordered and not received - open (partial delivery)",
+          "takenAt": "2026-12-22T10:04:23.061Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S5-42 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/order/570bc095-3f27-47fa-be1b-e497f56d8fe8"
+        },
+        {
+          "file": "PR-S5-42/02-work-order-parts.png",
+          "caption": "Work order S2-48295 for PR-S5-42 Customer, Parts tab: Radiator received, Hose Awaiting",
+          "takenAt": "2026-12-22T10:04:34.529Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S5-42 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/workorders/88f63e27-c286-40fc-bb25-be19efc729a6/part-requests"
+        }
+      ]
+    },
+    "PR-S15-S19": {
+      "tmsCaseId": 10007790,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007790",
+      "title": "A PO closed short as fulfilled stays off Tasks and never turns Overdue",
+      "status": "DONE (made today)",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S15-S19 Role",
+        "roleId": "4708381f-169a-44e5-be2b-8b45c9fd2cf9",
+        "createdAt": "2026-12-22T09:48:30.713Z",
+        "signInLineInCase": "'Vendor and order management \u2192 View', 'Part Library and Inventory \u2192 View' and 'See Financial Data'",
+        "rightsAsked": [
+          "vendorOrderManagementView",
+          "catalogInventoryView",
+          "seeFinancialData"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "catalogInventoryView",
+            "seeFinancialData",
+            "seeLaborFinancials",
+            "vendorOrderManagementView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": true,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": null
+        },
+        "user": "PR-S15-S19 Tester",
+        "userEmail": "pr.s15.s19.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919"
+      },
+      "records": {
+        "madeAt": "PO made 2026-12-22 09:49:47 UTC; 1 of 3 received through the Receive Parts screen at 09:52 UTC",
+        "vendor": "PR-S15-S19 Vendor",
+        "po": "inventory PO I2-1719 (I-1719 inside the app)",
+        "line": "PR-S15-S19-A, quantity 3, cost $10.00",
+        "receipt": "1 received on vendor invoice PR-S15-S19-INV ($10.00) with \"Receive As Order Fulfilled\"; the PO is Fulfilled with 2 never received",
+        "receiveScreen": {
+          "questionShown": "Delivery status close Delivered quantities of one or more order items are less than expected Receive As Order Fulfilled Receive As Partial Delivery",
+          "saveAnswer": 201
+        }
+      },
+      "readBack": {
+        "po": {
+          "number": "I-1719",
+          "displayNumber": null,
+          "status": "fulfilled",
+          "statusLabel": "Fulfilled",
+          "remainingItems": [
+            {
+              "pn": "PR-S15-S19-A",
+              "desc": "PR-S15-S19-A",
+              "ordered": "3.00",
+              "received": "1.00",
+              "remaining": 2,
+              "cost": 10
+            }
+          ],
+          "deliveries": [
+            {
+              "invoice": "PR-S15-S19-INV"
+            }
+          ]
+        },
+        "vendorInvoices": [
+          {
+            "invoice": "PR-S15-S19-INV"
+          }
+        ]
+      },
+      "settingsChanged": [],
+      "couldNotSetUp": null,
+      "sentencesForCase": [
+        "Sign in as \"PR-S15-S19 Tester\" (role \"PR-S15-S19 Role\").",
+        "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+        "On staging, before the feature was deployed there (22 Dec 2026), inventory PO I2-1719 was made for \"PR-S15-S19 Vendor\" with one line \"PR-S15-S19-A\", quantity 3, cost $10.00; 1 was received on vendor invoice \"PR-S15-S19-INV\" with \"Receive As Order Fulfilled\", so the PO closed with 2 never received. The PO number is I2-1719."
+      ],
+      "pictures": [
+        {
+          "file": "PR-S15-S19/01-receive-parts-filled.png",
+          "caption": "Receive Parts for inventory PO I2-1719: Qty Received 1 of 3, Vendor Invoice # \"PR-S15-S19-INV\", before clicking the receive button (set-up step, as Admin)",
+          "takenAt": "2026-12-22T09:52:02.294466Z",
+          "version": "v26.50.3-b388dda",
+          "user": "Admin Shopview",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/order/0a0281c2-560e-4159-83b5-86229e5b40d5?receive=1"
+        },
+        {
+          "file": "PR-S15-S19/02-order-status-question.png",
+          "caption": "The \"Delivery status\" question after clicking receive: \"Delivered quantities of one or more order items are less than expected\" with \"Receive As Order Fulfilled\" and \"Receive As Partial Delivery\"; \"Receive As Order Fulfilled\" was clicked (set-up step, as Admin)",
+          "takenAt": "2026-12-22T09:52:05.689086Z",
+          "version": "v26.50.3-b388dda",
+          "user": "Admin Shopview",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/order/0a0281c2-560e-4159-83b5-86229e5b40d5?receive=1"
+        },
+        {
+          "file": "PR-S15-S19/03-po-detail.png",
+          "caption": "Inventory PO I2-1719 for PR-S15-S19 Vendor after receiving 1 of 3 PR-S15-S19-A on PR-S15-S19-INV with \"Receive as order fulfilled\": closed, 2 never received",
+          "takenAt": "2026-12-22T10:05:13.685Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S19 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/order/0a0281c2-560e-4159-83b5-86229e5b40d5"
+        }
+      ]
+    },
+    "PR-S15-S20": {
+      "tmsCaseId": 10007791,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007791",
+      "title": "A job part still Awaiting on a PO closed as fulfilled shows on the Receive tab",
+      "status": "BLOCKED - the required state cannot be made on today's staging",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S15-S20 Role",
+        "roleId": "a79a2370-5345-4b7d-b47f-8c11c9b0e24d",
+        "createdAt": "2026-12-22T09:48:34.760Z",
+        "signInLineInCase": "'Vendor and order management \u2192 View', 'Work orders \u2192 View' and 'See Financial Data'",
+        "rightsAsked": [
+          "vendorOrderManagementView",
+          "workOrdersView",
+          "seeFinancialData"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "seeFinancialData",
+            "seeLaborFinancials",
+            "vendorOrderManagementView",
+            "woFullViewMode",
+            "woViewStats",
+            "workOrdersView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": true,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": "full"
+        },
+        "user": "PR-S15-S20 Tester",
+        "userEmail": "pr.s15.s20.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919"
+      },
+      "records": {
+        "madeAt": "2026-12-22 09:49:52 UTC (ordered 09:49:54)",
+        "vendor": "PR-S15-S20 Vendor",
+        "customer": "PR-S15-S20 Customer",
+        "workOrder": "S2-48459",
+        "po": "S2-48459 (S-48459 inside the app), Ordered",
+        "part": "PR-S15-S20-A, quantity 3, cost $10.00, ordered, nothing received (left as it is)"
+      },
+      "readBack": {
+        "workOrder": {
+          "number": "S2-48459",
+          "status": "Approved",
+          "lines": [
+            {
+              "status": "authorized",
+              "parts": [
+                {
+                  "desc": "PR-S15-S20-A",
+                  "pn": "PR-S15-S20-A",
+                  "qty": 3,
+                  "status": "waiting_to_receive",
+                  "cost": 10,
+                  "vendor": "PR-S15-S20 Vendor"
+                }
+              ]
+            }
+          ]
+        },
+        "po": {
+          "number": "S-48459",
+          "displayNumber": "S2-48459",
+          "status": "ordered",
+          "statusLabel": "Ordered",
+          "vendor": [
+            "PR-S15-S20 Vendor"
+          ],
+          "remainingItems": [
+            {
+              "pn": "PR-S15-S20-A",
+              "desc": "PR-S15-S20-A",
+              "ordered": "3.00",
+              "received": "0.00",
+              "remaining": 3,
+              "cost": 10
+            }
+          ],
+          "deliveries": []
+        },
+        "vendorInvoices": []
+      },
+      "settingsChanged": [],
+      "couldNotSetUp": "Today's app offers \"Receive As Order Fulfilled\" only on an inventory PO: the Receive Parts screen asks the fulfilled/partial question only when the PO has no work order (app code useReceiveView needsDeliveryStatusConfirm = no work order and short-received; seen on screen for PR-S15-S19). A work-order PO is received through a different save with no fulfilled choice. Two tries to close PO S2-48459 as fulfilled through the receive save the inventory screen uses answered 500 and changed nothing (read back: still Ordered, 0 received); the same 500 happened for PR-S5-42 on 21 Dec. The old \"Accept Delivery\" page (/accept-delivery/<id>) opens empty for this PO, and its fulfilled button would mark every part Received, not Awaiting. So no screen today leaves a job part \"Awaiting\" on a PO closed as fulfilled, and no \"before\" picture of that state could be taken. Second finding: the sign-in line (Vendor and order management \u2192 View, Work orders \u2192 View, See Financial Data) gives no \"Parts\" tab on the work order (picture 01): the Parts tab needs \"Work orders \u2192 Order parts\" too, so step 2 cannot be done as written.",
+      "sentencesForCase": null,
+      "pictures": [
+        {
+          "file": "PR-S15-S20/01-work-order-no-parts-tab.png",
+          "caption": "Work order S2-48459: this user has no Parts tab: PR-S15-S20-A, quantity 3, ordered on PO S-48459, nothing received. NOT the case's required state (the PO could not be closed as \"order fulfilled\")",
+          "takenAt": "2026-12-22T10:05:53.931Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S20 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/workorders/3ec0b368-4afa-4590-ad82-ea15baeb8169/lines"
+        }
+      ]
+    },
+    "PR-S15-S21": {
+      "tmsCaseId": 10007792,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007792",
+      "title": "With ordering off, a part left at Auth To Order before release is on Receive",
+      "status": "PARTLY DONE - records made; \"Require Ordering Parts\" NOT turned off (needs the QA lead's decision)",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S15-S21 Role",
+        "roleId": "721ccb7e-7e66-4782-8a2e-bdfde38654b5",
+        "createdAt": "2026-12-22T09:48:37.055Z",
+        "signInLineInCase": "'Vendor and order management \u2192 View', 'Work orders \u2192 View' and 'See Financial Data'",
+        "rightsAsked": [
+          "vendorOrderManagementView",
+          "workOrdersView",
+          "seeFinancialData"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "seeFinancialData",
+            "seeLaborFinancials",
+            "vendorOrderManagementView",
+            "woFullViewMode",
+            "woViewStats",
+            "workOrdersView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": true,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": "full"
+        },
+        "user": "PR-S15-S21 Tester",
+        "userEmail": "pr.s15.s21.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919"
+      },
+      "records": {
+        "madeAt": "2026-12-22 09:49:59 UTC",
+        "vendor": "PR-S15-S21 Vendor",
+        "customer": "PR-S15-S21 Customer",
+        "workOrder": "S2-48460",
+        "part": "PR-S15-S21-A, quantity 1, cost $25.00, sell $37.50, vendor PR-S15-S21 Vendor, line approved, not ordered: status \"Auth To Order\" read back from the app; the case user (no Order parts right) sees the \"Auth To Order\" pill and no Order button (picture 01). The Order button for a user with Order parts was not checked today"
+      },
+      "readBack": {
+        "workOrder": {
+          "number": "S2-48460",
+          "status": "Approved",
+          "lines": [
+            {
+              "status": "authorized",
+              "parts": [
+                {
+                  "desc": "PR-S15-S21-A",
+                  "pn": "PR-S15-S21-A",
+                  "qty": 1,
+                  "status": "authorized_to_order",
+                  "cost": 25,
+                  "vendor": "PR-S15-S21 Vendor"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "settingsChanged": [],
+      "couldNotSetUp": "The case needs Require Ordering Parts turned off before the deployment and still off when it runs (the release-day move of S15-R32 reads the setting at deployment). On staging this setting belongs to the whole organisation (Foothills Group Inc.: Settings \u2192 Work Orders, one value for every location), so it cannot be turned off \"at a location used only by these cases\". Turning it off now, until an unknown deployment day, would change ordering for every staging user and every other case (most need it on). It was left ON and nothing was toggled. Options for the QA lead: (a, recommended) turn it off just before the deployment, once the deployment time is known, and keep it off until PR-S15-S21 and, 11 days later, PR-S15-S22 have run, telling the other testers; (b) turn it off now and leave it off until then; (c) use a second staging organisation (we have no sign-in for one).",
+      "sentencesForCase": [
+        "Sign in as \"PR-S15-S21 Tester\" (role \"PR-S15-S21 Role\").",
+        "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+        "On staging, before the feature was deployed there, with 'Require Ordering Parts' on, work order S2-48460 was made for customer \"PR-S15-S21 Customer\" with one approved line holding vendor part \"PR-S15-S21-A\" (quantity 1, cost $25.00, vendor \"PR-S15-S21 Vendor\"), not ordered (status \"Auth To Order\"); then 'Require Ordering Parts' was turned off on [date and time], still before the deployment."
+      ],
+      "pictures": [
+        {
+          "file": "PR-S15-S21/01-work-order-lines.png",
+          "caption": "Work order S2-48460 for PR-S15-S21 Customer: approved line with PR-S15-S21-A, quantity 1 at $25.00, vendor PR-S15-S21 Vendor, not ordered (Require Ordering Parts on)",
+          "takenAt": "2026-12-22T10:06:33.565Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S21 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/workorders/5280569f-d695-4750-9922-e8e70dcd70a3/lines"
+        }
+      ]
+    },
+    "PR-S15-S22": {
+      "tmsCaseId": 10007793,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007793",
+      "title": "With ordering off, a part left at Auth To Order turns Overdue after release",
+      "status": "PARTLY DONE - records made; \"Require Ordering Parts\" NOT turned off (needs the QA lead's decision)",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S15-S22 Role",
+        "roleId": "9f82cdb1-e455-4f7e-8d07-d7b5c3a8c3fc",
+        "createdAt": "2026-12-22T09:48:39.452Z",
+        "signInLineInCase": "'Vendor and order management \u2192 View', 'Work orders \u2192 View' and 'See Financial Data'",
+        "rightsAsked": [
+          "vendorOrderManagementView",
+          "workOrdersView",
+          "seeFinancialData"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "seeFinancialData",
+            "seeLaborFinancials",
+            "vendorOrderManagementView",
+            "woFullViewMode",
+            "woViewStats",
+            "workOrdersView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": true,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": "full"
+        },
+        "user": "PR-S15-S22 Tester",
+        "userEmail": "pr.s15.s22.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919"
+      },
+      "records": {
+        "madeAt": "2026-12-22 09:50:07 UTC",
+        "vendor": "PR-S15-S22 Vendor",
+        "customer": "PR-S15-S22 Customer",
+        "workOrder": "S2-48461",
+        "part": "PR-S15-S22-A, quantity 1, cost $25.00, sell $37.50, vendor PR-S15-S22 Vendor, line approved, not ordered: status \"Auth To Order\" read back from the app; the case user (no Order parts right) sees the \"Auth To Order\" pill and no Order button (picture 01). The Order button for a user with Order parts was not checked today"
+      },
+      "readBack": {
+        "workOrder": {
+          "number": "S2-48461",
+          "status": "Approved",
+          "lines": [
+            {
+              "status": "authorized",
+              "parts": [
+                {
+                  "desc": "PR-S15-S22-A",
+                  "pn": "PR-S15-S22-A",
+                  "qty": 1,
+                  "status": "authorized_to_order",
+                  "cost": 25,
+                  "vendor": "PR-S15-S22 Vendor"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "settingsChanged": [],
+      "couldNotSetUp": "The case needs Require Ordering Parts turned off before the deployment and still off when it runs (the release-day move of S15-R32 reads the setting at deployment). On staging this setting belongs to the whole organisation (Foothills Group Inc.: Settings \u2192 Work Orders, one value for every location), so it cannot be turned off \"at a location used only by these cases\". Turning it off now, until an unknown deployment day, would change ordering for every staging user and every other case (most need it on). It was left ON and nothing was toggled. Options for the QA lead: (a, recommended) turn it off just before the deployment, once the deployment time is known, and keep it off until PR-S15-S21 and, 11 days later, PR-S15-S22 have run, telling the other testers; (b) turn it off now and leave it off until then; (c) use a second staging organisation (we have no sign-in for one).",
+      "sentencesForCase": [
+        "Sign in as \"PR-S15-S22 Tester\" (role \"PR-S15-S22 Role\").",
+        "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+        "On staging, before the feature was deployed there, with 'Require Ordering Parts' on, work order S2-48461 was made for customer \"PR-S15-S22 Customer\" with one approved line holding vendor part \"PR-S15-S22-A\" (quantity 1, cost $25.00, vendor \"PR-S15-S22 Vendor\"), not ordered (status \"Auth To Order\"); then 'Require Ordering Parts' was turned off on [date and time], still before the deployment."
+      ],
+      "pictures": [
+        {
+          "file": "PR-S15-S22/01-work-order-lines.png",
+          "caption": "Work order S2-48461 for PR-S15-S22 Customer: approved line with PR-S15-S22-A, quantity 1 at $25.00, vendor PR-S15-S22 Vendor, not ordered (Require Ordering Parts on)",
+          "takenAt": "2026-12-22T10:07:13.349Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S22 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/workorders/0b7e72a8-bd0f-49e6-bb3d-3025e6aa9fc9/lines"
+        }
+      ]
+    },
+    "PR-S14-48": {
+      "tmsCaseId": 10007787,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007787",
+      "title": "The duplicate part number message reads as before the release",
+      "status": "DONE WITH A FINDING - \"before\" pictures taken as PR-S14-48b Tester, because PR-S14-48 Tester cannot reach Save",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S14-48 Role",
+        "roleId": "4ed934bd-b22b-4f1a-94a2-a102af076b96",
+        "createdAt": "2026-12-22T09:48:41.691Z",
+        "signInLineInCase": "'Part Library and Inventory \u2192 View' and 'Part Library and Inventory \u2192 Create & Edit'",
+        "rightsAsked": [
+          "catalogInventoryView",
+          "catalogInventoryCreateAndEdit"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "catalogInventoryCreateAndEdit",
+            "catalogInventoryView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": false,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": null
+        },
+        "user": "PR-S14-48 Tester",
+        "userEmail": "pr.s14.48.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919"
+      },
+      "records": {
+        "part": "inventory part PR-S14-48-AB12 \"PR-S14-48 Seal\" at Staging Heavy Duty - 9919 (cost $10.00, sell $15.00, quantity 0), made 2026-12-22 09:50:17 UTC",
+        "afterSaveCheck": "still exactly one PR-S14-48 part at the location (the refused save made nothing)"
+      },
+      "readBack": {
+        "inventoryParts": [
+          {
+            "pn": "PR-S14-48-AB12",
+            "min": 0,
+            "max": 0,
+            "qty": 0
+          }
+        ]
+      },
+      "settingsChanged": [],
+      "asNamedTester": {
+        "user": "PR-S14-48 Tester",
+        "what": "With only Part Library and Inventory \u2192 View and \u2192 Create & Edit, typing the part number in New Inventory Part starts a part-number lookup that the app refuses (403 on the work-order part lookup), and the page changes to \"Access restricted\" (picture 03). Save cannot be reached, so the case cannot run with that sign-in line today.",
+        "calls": [
+          "NAV https://app.staging.shopview.com/parts",
+          "NAV https://app.staging.shopview.com/parts",
+          "NAV https://app.staging.shopview.com/parts/inventory",
+          "POST 200 6364962/envelope/?sentry_version=7&sentry_key=43e86c02badd4630957b07da4aebf15a&sentry_client=sentry.javascript.vue%2F11.23.0",
+          "POST 200 6364962/envelope/?sentry_version=7&sentry_key=43e86c02badd4630957b07da4aebf15a&sentry_client=sentry.javascript.vue%2F11.23.0",
+          "POST 204 undefined",
+          "POST 204 undefined",
+          "POST 204 undefined",
+          "GET 403 work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?search=pr-s14-48%20ab%2A12&pagination%5BrowsPerPage%5D=200",
+          "after pn url https://app.staging.shopview.com/parts/inventory",
+          "NAV https://app.staging.shopview.com/parts/inventory",
+          "NAV https://app.staging.shopview.com/access-denied",
+          "POST 200 6364962/envelope/?sentry_version=7&sentry_key=43e86c02badd4630957b07da4aebf15a&sentry_client=sentry.javascript.vue%2F11.23.0",
+          "POST 200 6364962/envelope/?sentry_version=7&sentry_key=43e86c02badd4630957b07da4aebf15a&sentry_client=sentry.javascript.vue%2F11.23.0",
+          "POST 204 undefined",
+          "after desc url https://app.staging.shopview.com/access-denied",
+          "POST 200 exit-switch-user"
+        ]
+      },
+      "diagnosticTester": {
+        "user": "PR-S14-48b Tester",
+        "role": {
+          "name": "PR-S14-48b Role",
+          "id": "e1e3612d-102c-41c6-bbd6-f3e404dcf014",
+          "asked": [
+            "catalogInventoryView",
+            "catalogInventoryCreateAndEdit",
+            "workOrdersView"
+          ],
+          "readBack": [
+            "catalogInventoryCreateAndEdit",
+            "catalogInventoryView",
+            "woFullViewMode",
+            "woViewStats",
+            "workOrdersView"
+          ],
+          "why": "diagnostic copy: PR-S14-48 Role plus the fewest extra rights that let New Inventory Part get past the part-number lookup",
+          "at": "2026-12-22T09:59:50.953Z"
+        },
+        "why": "PR-S14-48 Role plus Work orders \u2192 View, the one right that let the form work. The case's \"before\" pictures are in PR-S14-48b/.",
+        "toastRead": "warning PR-S14-48-AB12 already exists at this location. Please try to resolve this. Close",
+        "saveAnswer": {
+          "status": 400,
+          "body": "{\"errors\":[{\"error\":\"PR-S14-48-AB12 already exists at this location.\"}]}",
+          "at": "2026-12-22T10:00:50.467Z"
+        }
+      },
+      "couldNotSetUp": "The before/after comparison must use the same user on both sides (Rule 141). PR-S14-48 Tester (exactly the two rights the case names) hits \"Access restricted\" after typing the part number, so the \"before\" duplicate message was captured as PR-S14-48b Tester (the same two rights plus Work orders \u2192 View). Decision for the QA lead: (recommended) change the case to sign in as \"PR-S14-48b Tester\" and add Work orders \u2192 View to its sign-in line, so the after side matches these pictures; or keep the case as it is, knowing it cannot reach step 5 on today's staging. Today's message reads \"PR-S14-48-AB12 already exists at this location.\" with \"Please try to resolve this.\" below it, at the bottom right; it names the stored number in capitals with dashes, not the typed \"pr-s14-48 ab*12\".",
+      "sentencesForCase": [
+        "Sign in as the user \"PR-S14-48b Tester\" whose role has 'Part Library and Inventory \u2192 View', 'Part Library and Inventory \u2192 Create & Edit' and 'Work orders \u2192 View'.",
+        "Use the staging site for both sides, at Staging Heavy Duty - 9919, signed in as \"PR-S14-48b Tester\" as when the \"before\" screenshots were taken (22 Dec 2026), with the app time zone of the location (America/Edmonton, Mountain Time) and the browser and computer time zone America/Edmonton.",
+        "The inventory part \"PR-S14-48-AB12\", description \"PR-S14-48 Seal\", was made on staging at Staging Heavy Duty - 9919 on 22 Dec 2026, before the deployment."
+      ],
+      "pictures": [
+        {
+          "file": "PR-S14-48/01-inventory-list.png",
+          "caption": "Inventory list opened from \"Inventory\" in the Parts left navigation (signed in as PR-S14-48 Tester)",
+          "takenAt": "2026-12-22T09:58:31.259Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S14-48 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/parts/inventory"
+        },
+        {
+          "file": "PR-S14-48/02-new-inventory-part-form.png",
+          "caption": "The empty \"New Inventory Part\" form",
+          "takenAt": "2026-12-22T09:58:35.236Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S14-48 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/parts/inventory"
+        },
+        {
+          "file": "PR-S14-48/03-form-filled.png",
+          "caption": "After typing \"pr-s14-48 ab*12\" in Part Number, the app looked the number up (that lookup was refused for this user) and opened the \"Access restricted\" page instead of the form. Today PR-S14-48 Tester, with only the two Part Library and Inventory rights the case names, cannot reach Save.",
+          "takenAt": "2026-12-22T09:58:38.314Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S14-48 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/access-denied"
+        },
+        {
+          "file": "PR-S14-48b/01-inventory-list.png",
+          "caption": "Inventory list opened from \"Inventory\" in the Parts left navigation (signed in as PR-S14-48b Tester)",
+          "takenAt": "2026-12-22T10:00:42.882Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S14-48b Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/parts/inventory"
+        },
+        {
+          "file": "PR-S14-48b/02-new-inventory-part-form.png",
+          "caption": "The empty \"New Inventory Part\" form",
+          "takenAt": "2026-12-22T10:00:46.904Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S14-48b Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/parts/inventory"
+        },
+        {
+          "file": "PR-S14-48b/03-form-filled.png",
+          "caption": "Part number \"pr-s14-48 ab*12\" and description \"PR-S14-48 Seal Copy\" typed, before saving",
+          "takenAt": "2026-12-22T10:00:50.154Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S14-48b Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/parts/inventory"
+        },
+        {
+          "file": "PR-S14-48b/04-duplicate-message.png",
+          "caption": "\"Before\" picture: after Save, a red message at the bottom right reads \"PR-S14-48-AB12 already exists at this location. Please try to resolve this.\" and the form stays open (nothing saved). The message names the stored number PR-S14-48-AB12 in capitals with dashes, not the typed \"pr-s14-48 ab*12\".",
+          "takenAt": "2026-12-22T10:00:52.155Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S14-48b Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/parts/inventory"
+        }
+      ]
+    },
+    "PR-S15-S18": {
+      "tmsCaseId": 10007789,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007789",
+      "title": "A second vendor's part goes on the newest PO of a work order with several",
+      "status": "BLOCKED - a work order with two open POs for one vendor cannot be made on today's staging",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": {
+        "role": "PR-S15-S18 Role",
+        "roleId": "86a29a29-92b5-4f1d-91b0-8dfbd738e1eb",
+        "createdAt": "2026-12-22T09:48:27.487Z",
+        "signInLineInCase": "'Vendor and order management \u2192 Create & Edit', 'Work orders \u2192 View', 'Work orders \u2192 Create & Edit', 'Work orders \u2192 Order parts' and 'See Financial Data'",
+        "rightsAsked": [
+          "vendorOrderManagementCreateAndEdit",
+          "workOrdersView",
+          "workOrdersCreateAndEdit",
+          "woOrderParts",
+          "seeFinancialData"
+        ],
+        "rightsReadBackFromApp": {
+          "perms": [
+            "seeFinancialData",
+            "seeLaborFinancials",
+            "vendorOrderManagementCreateAndEdit",
+            "vendorOrderManagementView",
+            "woFullViewMode",
+            "woOrderParts",
+            "woViewStats",
+            "workOrdersCreateAndEdit",
+            "workOrdersView"
+          ],
+          "crossToggles": {
+            "seeFinancialData": true,
+            "seeApArData": false,
+            "viewHistoryLogs": false
+          },
+          "viewMode": "full"
+        },
+        "user": "PR-S15-S18 Tester",
+        "userEmail": "pr.s15.s18.tester.zzautotest@staging.shopview.local",
+        "location": "Staging Heavy Duty - 9919",
+        "appAddedRights": "The app added \"Vendor and order management \u2192 View\" with \"Create & Edit\" (not asked)."
+      },
+      "records": {
+        "madeAt": "2026-12-22 09:50:23 UTC (A ordered 09:50:25)",
+        "vendors": [
+          "PR-S15-S18 Napa",
+          "PR-S15-S18 Valley"
+        ],
+        "customer": "PR-S15-S18 Customer",
+        "workOrder": "S2-48462",
+        "po": "S2-48462 (S-48462 inside the app) for PR-S15-S18 Napa, Ordered",
+        "partA": "PR-S15-S18-A, quantity 1, cost $30.00, ordered",
+        "partB": "not made"
+      },
+      "readBack": {
+        "workOrder": {
+          "number": "S2-48462",
+          "status": "Approved",
+          "lines": [
+            {
+              "status": "authorized",
+              "parts": [
+                {
+                  "desc": "PR-S15-S18-A",
+                  "pn": "PR-S15-S18-A",
+                  "qty": 1,
+                  "status": "waiting_to_receive",
+                  "cost": 30,
+                  "vendor": "PR-S15-S18 Napa"
+                }
+              ]
+            }
+          ]
+        },
+        "po": {
+          "number": "S-48462",
+          "displayNumber": "S2-48462",
+          "status": "ordered",
+          "statusLabel": "Ordered",
+          "vendor": [
+            "PR-S15-S18 Napa"
+          ],
+          "remainingItems": [
+            {
+              "pn": "PR-S15-S18-A",
+              "desc": "PR-S15-S18-A",
+              "ordered": "1.00",
+              "received": "0.00",
+              "remaining": 1,
+              "cost": 30
+            }
+          ],
+          "deliveries": []
+        }
+      },
+      "settingsChanged": [],
+      "couldNotSetUp": "Today every part ordered on a work order goes on that work order's one open PO (proven on 21 Dec 2026 for PR-S15-S17: ordering the second part put it on the older PO S2-48309). Today's New PO cannot send a line to a work order. So \"an older and a newer PO for PR-S15-S18 Napa, both ordered\" cannot exist before the deployment, and part B was not ordered (it would only join PO S2-48462). Way round for the QA lead: receive PR-S15-S18-A in full so S2-48462 closes, then order PR-S15-S18-B onto a new PO. But then the older PO is received, not ordered, and a fully received PO leaves the Purchase Orders list, so step 5 (\"Only the two noted POs are listed\") would change. Recommended: hold the case with PR-S15-S17 as a PO question (\"can a work order have two open POs for one vendor before the release?\"), not the way round. If the QA lead chooses the way round, it must be done before the deployment.",
+      "sentencesForCase": null,
+      "pictures": [
+        {
+          "file": "PR-S15-S18/01-work-order-parts.png",
+          "caption": "Work order S2-48462 for PR-S15-S18 Customer, Parts tab: PR-S15-S18-A (PR-S15-S18 Napa) ordered on the work order's only PO; the second Napa PO could not be made",
+          "takenAt": "2026-12-22T10:07:56.539Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S18 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/workorders/fdedbe59-8dbd-44fe-a5dc-66aaa4340965/part-requests"
+        },
+        {
+          "file": "PR-S15-S18/02-po-detail.png",
+          "caption": "The work order's PO S-48462 for PR-S15-S18 Napa holding PR-S15-S18-A, quantity 1 at $30.00, ordered",
+          "takenAt": "2026-12-22T10:08:04.690Z",
+          "version": "v26.50.3-b388dda",
+          "user": "PR-S15-S18 Tester",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/order/544354f3-0604-4196-858b-246d7c0ec72f"
+        }
+      ]
+    },
+    "PR-INV-097": {
+      "tmsCaseId": 10007779,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007779",
+      "title": "A US QuickBooks company gets its bill with no tax from ShopView",
+      "status": "READY ON THE SHOPVIEW SIDE - received and sent 22 Dec 2026 11:10 UTC; the QuickBooks picture of the bill is still to be taken",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": null,
+      "records": {
+        "location": "Las Goku (US, America/Detroit) - the only US staging location connected to QuickBooks",
+        "vendor": "PR-INV-97 Vendor (tax Exempt)",
+        "part": "PRINV97-BRK \"PR-INV-97 Brake Pad\", cost $40.00",
+        "po": "IGOKU-1 for PR-INV-97 Vendor: 3 x $40.00 = $120.00, was Ordered, now fully received",
+        "receipt": "vendor invoice PRINV97-1, Qty 3, Tax $6.00, Total $126.00, received 11:10:25 UTC by PR-INV-97 Tester",
+        "user": "PR-INV-97 Tester, role PR-INV-97 Role",
+        "detailFile": "PR-INV-097/pr-inv-097-staging-snapshot-2026-12-22.json"
+      },
+      "readBack": {
+        "mapping": "all 33 Accounts rows read back mapped; Taxes row Exempt read back mapped to Exempt; toggles unchanged",
+        "vendorInvoice": "PRINV97-1, PR-INV-97 Vendor, Received by PR-INV-97 Tester, items cost $120.00, Tax $6.00, Total $126.00, due Jan 21, 2027",
+        "unexportedItems": "Reports > Unexported Items at Las Goku: Customers (0), Vendors (0), Journal Entries (0) - no failed send logged",
+        "vendorInQuickBooks": "32 QuickBooks vendors, including PR-INV-97 Vendor (QuickBooks id 200000021)"
+      },
+      "settingsChanged": [
+        {
+          "setting": "Las Goku: Settings > QuickBooks > every Accounts row (33) and the Taxes row \"Exempt\"",
+          "before": "all unmapped",
+          "after": "mapped (see the detail file for each row)",
+          "at": "2026-12-22T11:02:19.595Z",
+          "leftOnPurpose": "YES - kept for PR-INV-097 after the deployment (QA lead approved 22 Dec: \"OK you can do that\")"
+        }
+      ],
+      "lookOnly": {
+        "quickBooksSide": {
+          "status": "NOT SEEN YET",
+          "what": "At 11:12 UTC the QA lead's sandbox session opened https://sandbox.qbo.intuit.com and switched to \"Sandbox Company US f5a8\" (company id 9341457694439760). The session was not saved after that first browser run, so the next run landed on Intuit's \"Let's get you in to QuickBooks\" sign-in page; stopped there, no password typed. The bill was not found yet, so which company holds it is NOT proved (playbook \u00a7T guessed \"QA 2 US\" for Las Goku from customer names only).",
+          "lookFor": "At https://sandbox.qbo.intuit.com, in each US sandbox company (start with \"Sandbox Company US f5a8\", then \"QA 2 US\"): Expenses > Vendors > PR-INV-97 Vendor (QuickBooks vendor id 200000021) > the Bill with Bill no. PRINV97-1, bill date 12/22/2026, due 01/21/2027; one line \"PR-INV-97 Brake Pad\" (PRINV97-BRK) for $120.00 on the Inventory Asset account; total $120.00, NOT $126.00; no tax amount and no tax line from ShopView. The company that holds it is the proof (record + amount), never the company name alone.",
+          "needs": "A fresh QuickBooks sandbox session export from the QA lead; the next run keeps one browser for the whole check and saves the session back."
+        },
+        "feature": {
+          "answer": "no",
+          "checkedAt": "2026-12-22T11:09:46.397Z",
+          "how": "Parts menu has no Tasks; /parts/tasks is a not-found page; the Purchase Orders list has no Draft status and no Receive Selected button",
+          "note": "Staging moved from v26.50.3-b388dda (09:47 UTC) to v26.50.4-9ad9e84 during this work; the checks above were re-run on the new version."
+        }
+      },
+      "couldNotSetUp": "The QuickBooks picture of bill PRINV97-1 is not taken yet: the QA lead's QuickBooks sandbox session worked for one browser run (it opened \"Sandbox Company US f5a8\"), but it was not saved back after that run, so the next run met Intuit's sign-in page and stopped (no password typed). Needs a fresh sandbox session export. What to look for is in lookOnly.quickBooksSide.lookFor. ShopView itself shows no QuickBooks status for a vendor invoice; the evidence that the bill went out is that Unexported Items stayed empty and PR-INV-97 Vendor appeared in QuickBooks (id 200000021) after the receive.",
+      "sentencesForCase": [
+        "Work at a US location connected to QuickBooks (Settings > QuickBooks shows it connected, and every row in its Accounts section is mapped). On staging the snapshot used Las Goku, whose mapping was left on purpose for this test on 22 Dec 2026.",
+        "Sign in as the user \"PR-INV-97 Tester\" whose role has 'Vendor and order management > View', 'Vendor and order management > Create & Edit' and 'See Financial Data'.",
+        "Use the staging site for both sides, at the same US location, signed in as \"PR-INV-97 Tester\", with the location's time zone and the same browser time zone, as when the \"before\" pictures were taken (22 Dec 2026).",
+        "The \"before\" side was taken on staging on 22 Dec 2026 before the deployment: purchase order IGOKU-1 for \"PR-INV-97 Vendor\" (3 \"PR-INV-97 Brake Pad\" at $40.00) was received as vendor invoice PRINV97-1 with Tax 6.00 at 11:10 UTC; its QuickBooks bill is in the QuickBooks company that location is connected to.",
+        "For the \"after\" side, create a new vendor invoice the same way after the deployment (a new PO for \"PR-INV-97 Vendor\" with 3 \"PR-INV-97 Brake Pad\" at $40.00, a new Vendor Invoice # such as PRINV97-2), and open its bill in the QuickBooks company your US location is connected to."
+      ],
+      "pictures": [
+        {
+          "file": "PR-INV-097/01-quickbooks-staging-heavy-duty-9919.png",
+          "caption": "Earlier look (Canadian location, for comparison only): Settings > QuickBooks at Staging Heavy Duty - 9919, as Admin",
+          "takenAt": "2026-12-22T10:10:10.414Z",
+          "version": "v26.50.3-b388dda",
+          "user": "Admin Shopview",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/administration/QuickBooks"
+        },
+        {
+          "file": "PR-INV-097/02-las-goku-quickbooks-accounts-before.png",
+          "caption": "Las Goku, Settings > QuickBooks BEFORE mapping: Accounts rows show \"Select Account\" (unmapped), as Admin",
+          "takenAt": "2026-12-22T11:02:17.784Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "Admin Shopview",
+          "browserTimeZone": "America/Detroit",
+          "route": "/administration/QuickBooks"
+        },
+        {
+          "file": "PR-INV-097/03-las-goku-quickbooks-accounts-after.png",
+          "caption": "Las Goku, Settings > QuickBooks AFTER mapping (left on purpose): every Accounts row mapped, Taxes row Exempt mapped, as Admin",
+          "takenAt": "2026-12-22T11:16:51.899Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "Admin Shopview",
+          "browserTimeZone": "America/Detroit",
+          "route": "/administration/QuickBooks"
+        },
+        {
+          "file": "PR-INV-097/04-step1-purchase-orders-list.png",
+          "caption": "Step 1: Parts \u203a Purchase Orders as PR-INV-97 Tester at Las Goku; the row IGOKU-1 for PR-INV-97 Vendor, Ordered, $120.00, with its Receive button",
+          "takenAt": "2026-12-22T11:10:13.422Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "PR-INV-97 Tester (Account Access Mode)",
+          "browserTimeZone": "America/Detroit",
+          "route": ""
+        },
+        {
+          "file": "PR-INV-097/05-step2-receive-screen.png",
+          "caption": "Step 2: after clicking Receive on the IGOKU-1 row: the receive screen for PR-INV-97 Vendor with 3 PR-INV-97 Brake Pad at $40.00",
+          "takenAt": "2026-12-22T11:10:21.655Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "PR-INV-97 Tester (Account Access Mode)",
+          "browserTimeZone": "America/Detroit",
+          "route": ""
+        },
+        {
+          "file": "PR-INV-097/06-step3-vendor-invoice-number.png",
+          "caption": "Step 3: Vendor invoice # typed as PRINV97-1",
+          "takenAt": "2026-12-22T11:10:22.294Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "PR-INV-97 Tester (Account Access Mode)",
+          "browserTimeZone": "America/Detroit",
+          "route": ""
+        },
+        {
+          "file": "PR-INV-097/07-step4-qty-received-3.png",
+          "caption": "Step 4: Qty received 3",
+          "takenAt": "2026-12-22T11:10:22.936Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "PR-INV-97 Tester (Account Access Mode)",
+          "browserTimeZone": "America/Detroit",
+          "route": ""
+        },
+        {
+          "file": "PR-INV-097/08-step5-tax-field-selected.png",
+          "caption": "Step 5: the Tax field under Subtotal clicked",
+          "takenAt": "2026-12-22T11:10:23.536Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "PR-INV-97 Tester (Account Access Mode)",
+          "browserTimeZone": "America/Detroit",
+          "route": ""
+        },
+        {
+          "file": "PR-INV-097/09-step6-tax-6-00.png",
+          "caption": "Step 6: Tax 6.00 typed; Subtotal $120.00, Total shown",
+          "takenAt": "2026-12-22T11:10:24.488Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "PR-INV-97 Tester (Account Access Mode)",
+          "browserTimeZone": "America/Detroit",
+          "route": ""
+        },
+        {
+          "file": "PR-INV-097/11-step7-after-receive-parts.png",
+          "caption": "Step 7: after clicking Receive parts (1): the screen ShopView shows once the 3 brake pads are received",
+          "takenAt": "2026-12-22T11:10:33.709Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "PR-INV-97 Tester (Account Access Mode)",
+          "browserTimeZone": "America/Detroit",
+          "route": ""
+        },
+        {
+          "file": "PR-INV-097/12-vendor-invoices-list.png",
+          "caption": "Parts \u203a Vendor Invoices as PR-INV-97 Tester: the row for vendor invoice PRINV97-1, PR-INV-97 Vendor",
+          "takenAt": "2026-12-22T11:10:43.198Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "PR-INV-97 Tester (Account Access Mode)",
+          "browserTimeZone": "America/Detroit",
+          "route": ""
+        },
+        {
+          "file": "PR-INV-097/13-vendor-invoice-PRINV97-1.png",
+          "caption": "The vendor invoice PRINV97-1 opened as PR-INV-97 Tester",
+          "takenAt": "2026-12-22T11:10:51.406Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "PR-INV-97 Tester (Account Access Mode)",
+          "browserTimeZone": "America/Detroit",
+          "route": ""
+        },
+        {
+          "file": "PR-INV-097/14-unexported-items-report-admin.png",
+          "caption": "Reports > Unexported Items at Las Goku after the receive: Customers (0), Vendors (0), Journal Entries (0), as Admin",
+          "takenAt": "2026-12-22T11:11:06.783Z",
+          "version": "v26.50.4-9ad9e84",
+          "user": "Admin Shopview",
+          "browserTimeZone": "America/Detroit",
+          "route": "/reports/unexported-items"
+        }
+      ],
+      "quickbooks_snapshot": {
+        "taken_utc": "2026-12-22 ~11:45",
+        "host": "https://sandbox.qbo.intuit.com",
+        "session": "QA lead's Intuit session export of 22 Dec (~11:35 UTC), /tmp only",
+        "company_holding_bill": "QA 2 US (company id 9341457600987037)",
+        "proved_by": "vendor 'PR-INV-97 Vendor' and Bill #PRINV97-1 (12/22/2026, $120.00) found only in QA 2 US; searched and NOT found in STAGING Canada and Sandbox Company US f5a8",
+        "bill_seen": {
+          "bill_no": "PRINV97-1",
+          "vendor": "PR-INV-97 Vendor",
+          "bill_date": "12/22/2026",
+          "due": "01/21/2027",
+          "terms": "Net 30",
+          "lines": [
+            {
+              "category": "Inventory Asset",
+              "description": "PRINV97-BRK-PR-INV-97 Brake Pad",
+              "amount": "$120.00",
+              "tax_box": "unticked"
+            }
+          ],
+          "total": "$120.00",
+          "balance_due": "$120.00",
+          "memo": "I-1",
+          "shopview_tax_6_00_sent": "no \u2014 QuickBooks total $120.00 vs ShopView total $126.00"
+        },
+        "pictures": [
+          "PR-INV-097/15-quickbooks-qa2us-vendor-PR-INV-97-transactions.png",
+          "PR-INV-097/16-quickbooks-qa2us-bill-PRINV97-1-no-tax.png",
+          "PR-INV-097/17-quickbooks-staging-canada-vendor-not-found.png",
+          "PR-INV-097/18-quickbooks-sandbox-us-f5a8-vendor-not-found.png"
+        ],
+        "privacy": "QA lead's name/email masked; nothing saved in QuickBooks (bill opened read-only, closed without saving)"
+      }
+    },
+    "PR-S19-12": {
+      "tmsCaseId": 10007796,
+      "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007796",
+      "title": "API: vendor invoice total is the amount owed, with freight and each charge",
+      "status": "LOOK ONLY - Open API is on for the staging organisation",
+      "location": "Staging Heavy Duty - 9919",
+      "locationTimeZone": "America/Edmonton (Mountain Time)",
+      "appTimeZoneSetting": "location time zone America/Edmonton",
+      "browserTimeZone": "America/Edmonton",
+      "userAndRole": null,
+      "records": null,
+      "settingsChanged": [],
+      "lookOnly": {
+        "where": "Settings (Administration) left menu \u2192 \"Open API\" (route /administration/open-api), tabs API Keys / Activity Log, link API Documentation, button Create API Key",
+        "orgFeature": "organisation feature \"openapi\" is on",
+        "existingKeys": 35,
+        "note": "The picture blurs the Key Prefix column. No key was made or changed. A tester needs their own key from Create API Key (or an existing one from its owner), and the vendor invoice PRS19-12-INV still has to be made (not asked in this task).",
+        "checkedAt": "2026-12-22T10:10:25.863Z"
+      },
+      "couldNotSetUp": null,
+      "sentencesForCase": [
+        "Have Open API access for the test company: on staging, Settings \u2192 \"Open API\" \u2192 \"Create API Key\" (Open API is on for the staging organisation)."
+      ],
+      "pictures": [
+        {
+          "file": "PR-S19-12/01-open-api-page.png",
+          "caption": "Settings \u2192 Open API page (API Keys tab) at Staging Heavy Duty - 9919, as Admin; the Key Prefix column is blurred",
+          "takenAt": "2026-12-22T10:10:25.863Z",
+          "version": "v26.50.3-b388dda",
+          "user": "Admin Shopview",
+          "browserTimeZone": "America/Edmonton",
+          "route": "/administration/open-api"
+        }
+      ]
+    }
   }
- },
- "cases": {
-  "PR-S15-S11": {
-   "tmsCaseId": 10007425,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007425",
-   "title": "Deleting a release-day PO sends its work-order part back to Auth To Order",
-   "status": "DONE (records from 21 Dec 2026 re-used, checked still open today; per-case user made today)",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S15-S11 Role",
-    "roleId": "0bce3229-1a99-43ad-87eb-dea036aa9ddd",
-    "createdAt": "2026-12-22T09:48:18.158Z",
-    "signInLineInCase": "'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'",
-    "rightsAsked": [
-     "vendorOrderManagementView",
-     "vendorOrderManagementCreateAndEdit",
-     "vendorOrderManagementDelete",
-     "workOrdersView",
-     "woOrderParts",
-     "seeFinancialData"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "seeFinancialData",
-      "seeLaborFinancials",
-      "vendorOrderManagementCreateAndEdit",
-      "vendorOrderManagementDelete",
-      "vendorOrderManagementView",
-      "woFullViewMode",
-      "woOrderParts",
-      "woViewStats",
-      "workOrdersView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": true,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": "full"
-    },
-    "user": "PR-S15-S11 Tester",
-    "userEmail": "pr.s15.s11.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919"
-   },
-   "records": {
-    "madeOn": "2026-12-21 15:23 UTC (staging-before-2026-12-21)",
-    "vendor": "PR-S15-S11 Vendor",
-    "customer": "PR-S15-S11 Customer",
-    "workOrder": "S2-48307",
-    "po": "the work order's PO, shown as S2-48307 on the Purchase Orders list (S-48307 inside the app)",
-    "part": "PR-S15-S11-A, quantity 2, cost $10.00, ordered from PR-S15-S11 Vendor, nothing received, line approved"
-   },
-   "readBack": {
-    "workOrder": {
-     "number": "S2-48307",
-     "status": "Approved",
-     "lines": [
-      {
-       "status": "authorized",
-       "parts": [
-        {
-         "desc": "PR-S15-S11-A",
-         "pn": "PR-S15-S11-A",
-         "qty": 2,
-         "status": "waiting_to_receive",
-         "cost": 10,
-         "vendor": "PR-S15-S11 Vendor"
-        }
-       ]
-      }
-     ]
-    },
-    "po": {
-     "number": "S-48307",
-     "displayNumber": "S2-48307",
-     "status": "ordered",
-     "statusLabel": "Ordered",
-     "vendor": [
-      "PR-S15-S11 Vendor"
-     ],
-     "remainingItems": [
-      {
-       "pn": "PR-S15-S11-A",
-       "desc": "PR-S15-S11-A",
-       "ordered": "2.00",
-       "received": "0.00",
-       "remaining": 2,
-       "cost": 10
-      }
-     ],
-     "deliveries": []
-    }
-   },
-   "settingsChanged": [],
-   "couldNotSetUp": null,
-   "sentencesForCase": [
-    "Sign in as \"PR-S15-S11 Tester\" (role \"PR-S15-S11 Role\").",
-    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
-    "On staging, before the feature was deployed there, work order S2-48307 was made for customer \"PR-S15-S11 Customer\" with one approved line holding vendor part \"PR-S15-S11-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S11 Vendor\" on PO S2-48307, nothing received."
-   ],
-   "pictures": [
-    {
-     "file": "PR-S15-S11/01-po-detail.png",
-     "caption": "PO S-48307 (work order S2-48307) for PR-S15-S11 Vendor: PR-S15-S11-A, quantity 2 at $10.00, ordered, nothing received - open",
-     "takenAt": "2026-12-22T10:02:03.948Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S11 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/order/d6c81edb-e40b-40ec-b068-df7b858e61cf"
-    },
-    {
-     "file": "PR-S15-S11/02-work-order-parts.png",
-     "caption": "Work order S2-48307 for PR-S15-S11 Customer, Parts tab: PR-S15-S11-A Awaiting",
-     "takenAt": "2026-12-22T10:02:15.655Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S11 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/workorders/acc3d549-578b-4d99-a8d4-44ffb6773836/part-requests"
-    }
-   ]
-  },
-  "PR-S15-S12": {
-   "tmsCaseId": 10007426,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007426",
-   "title": "Deleting a release-day PO sends its part-sale part back to Auth To Order",
-   "status": "DONE (records from 21 Dec 2026 re-used, checked still open today; per-case user made today)",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S15-S12 Role",
-    "roleId": "f957635b-590d-450e-beb6-01716dd99eb8",
-    "createdAt": "2026-12-22T09:48:20.770Z",
-    "signInLineInCase": "'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Part sales → Create & Edit' and 'See Financial Data'",
-    "rightsAsked": [
-     "vendorOrderManagementView",
-     "vendorOrderManagementCreateAndEdit",
-     "vendorOrderManagementDelete",
-     "partSalesCreateAndEdit",
-     "seeFinancialData"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "partSalesCreateAndEdit",
-      "partSalesView",
-      "seeFinancialData",
-      "seeLaborFinancials",
-      "vendorOrderManagementCreateAndEdit",
-      "vendorOrderManagementDelete",
-      "vendorOrderManagementView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": true,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": null
-    },
-    "user": "PR-S15-S12 Tester",
-    "userEmail": "pr.s15.s12.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919",
-    "appAddedRights": "The app added \"Part sales → View\" with \"Part sales → Create & Edit\" (not asked)."
-   },
-   "records": {
-    "madeOn": "2026-12-21 15:38 UTC",
-    "vendor": "PR-S15-S12 Vendor",
-    "customer": "PR-S15-S12 Customer",
-    "partSale": "P2-3106 (Approved)",
-    "po": "shown as P2-3106 (P-3106 inside the app)",
-    "part": "PR-S15-S12-A, quantity 2, cost $10.00, ordered, nothing received"
-   },
-   "readBack": {
-    "workOrder": {
-     "number": "P2-3106",
-     "status": "Approved",
-     "lines": [
-      {
-       "status": "authorized",
-       "parts": [
-        {
-         "desc": "PR-S15-S12-A",
-         "pn": "PR-S15-S12-A",
-         "qty": 2,
-         "status": "waiting_to_receive",
-         "cost": 10,
-         "vendor": "PR-S15-S12 Vendor"
-        }
-       ]
-      }
-     ]
-    },
-    "po": {
-     "number": "P-3106",
-     "displayNumber": "P2-3106",
-     "status": "ordered",
-     "statusLabel": "Ordered",
-     "vendor": [
-      "PR-S15-S12 Vendor"
-     ],
-     "remainingItems": [
-      {
-       "pn": "PR-S15-S12-A",
-       "desc": "PR-S15-S12-A",
-       "ordered": "2.00",
-       "received": "0.00",
-       "remaining": 2,
-       "cost": 10
-      }
-     ],
-     "deliveries": []
-    }
-   },
-   "settingsChanged": [],
-   "couldNotSetUp": null,
-   "sentencesForCase": [
-    "Sign in as \"PR-S15-S12 Tester\" (role \"PR-S15-S12 Role\").",
-    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
-    "On staging, before the feature was deployed there, part sale P2-3106 was made for customer \"PR-S15-S12 Customer\", authorized, with vendor part \"PR-S15-S12-A\", quantity 2, cost $10.00, ordered from \"PR-S15-S12 Vendor\" on PO P2-3106, nothing received."
-   ],
-   "pictures": [
-    {
-     "file": "PR-S15-S12/01-po-detail.png",
-     "caption": "PO P-3106 (part sale P2-3106) for PR-S15-S12 Vendor: PR-S15-S12-A, quantity 2 at $10.00, ordered, nothing received - open",
-     "takenAt": "2026-12-22T10:02:54.597Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S12 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/order/b01bfdf6-68da-46a1-bdd8-d79ade3c3f86"
-    },
-    {
-     "file": "PR-S15-S12/02-part-sale.png",
-     "caption": "Part sale P2-3106 for PR-S15-S12 Customer (Approved) with PR-S15-S12-A Awaiting",
-     "takenAt": "2026-12-22T10:03:03.030Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S12 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/parts/part-sale/7c794f13-6b10-4bf5-a7b6-c0c8fc387e80/part-requests"
-    }
-   ]
-  },
-  "PR-S15-S13": {
-   "tmsCaseId": 10007427,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007427",
-   "title": "Deleting a release-day PO with an inventory line puts nothing on Tasks",
-   "status": "DONE (record from 21 Dec 2026 re-used, checked still open today; per-case user made today)",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S15-S13 Role",
-    "roleId": "73c7e2a4-4d98-48bf-b95c-8cfddd38db01",
-    "createdAt": "2026-12-22T09:48:24.950Z",
-    "signInLineInCase": "'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data'",
-    "rightsAsked": [
-     "vendorOrderManagementView",
-     "vendorOrderManagementCreateAndEdit",
-     "vendorOrderManagementDelete",
-     "seeFinancialData"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "seeFinancialData",
-      "seeLaborFinancials",
-      "vendorOrderManagementCreateAndEdit",
-      "vendorOrderManagementDelete",
-      "vendorOrderManagementView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": true,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": null
-    },
-    "user": "PR-S15-S13 Tester",
-    "userEmail": "pr.s15.s13.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919"
-   },
-   "records": {
-    "madeOn": "2026-12-21 15:23 UTC",
-    "vendor": "PR-S15-S13 Vendor",
-    "po": "inventory PO I2-1684 (I-1684 inside the app)",
-    "line": "PR-S15-S13-A, quantity 2, cost $10.00, ordered, nothing received",
-    "minQuantity": "no inventory part \"PR-S15-S13-A\" exists at the location, so no Min quantity is set"
-   },
-   "readBack": {
-    "po": {
-     "number": "I-1684",
-     "displayNumber": null,
-     "status": "ordered",
-     "statusLabel": "Ordered",
-     "vendor": [
-      "PR-S15-S13 Vendor"
-     ],
-     "remainingItems": [
-      {
-       "pn": "PR-S15-S13-A",
-       "desc": "PR-S15-S13-A",
-       "ordered": "2.00",
-       "received": "0.00",
-       "remaining": 2,
-       "cost": 10
-      }
-     ],
-     "deliveries": []
-    },
-    "inventoryPart": []
-   },
-   "settingsChanged": [],
-   "couldNotSetUp": null,
-   "sentencesForCase": [
-    "Sign in as \"PR-S15-S13 Tester\" (role \"PR-S15-S13 Role\").",
-    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
-    "On staging, before the feature was deployed there, inventory PO I2-1684 was made for \"PR-S15-S13 Vendor\" with one line \"PR-S15-S13-A\", quantity 2, cost $10.00, ordered, nothing received. No inventory part \"PR-S15-S13-A\" exists at the location, so it has no Min quantity."
-   ],
-   "pictures": [
-    {
-     "file": "PR-S15-S13/01-po-detail.png",
-     "caption": "Inventory PO I2-1684 for PR-S15-S13 Vendor: PR-S15-S13-A, quantity 2 at $10.00, ordered, nothing received - open",
-     "takenAt": "2026-12-22T10:03:42.850Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S13 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/order/89015fb3-1ca6-4dc2-a27f-652f92247eda"
-    }
-   ]
-  },
-  "PR-S5-42": {
-   "tmsCaseId": 10006895,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10006895",
-   "title": "Release-day PO: Delete PO keeps the received part, rest goes to Auth To Order",
-   "status": "DONE (records from 21 Dec 2026 re-used, checked still open today; per-case user made today) - one name in the case differs",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S5-42 Role",
-    "roleId": "bbba1ef0-5307-44c5-b54b-10352078a368",
-    "createdAt": "2026-12-22T09:48:15.664Z",
-    "signInLineInCase": "'Vendor and order management → View', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'",
-    "rightsAsked": [
-     "vendorOrderManagementView",
-     "vendorOrderManagementDelete",
-     "workOrdersView",
-     "woOrderParts",
-     "seeFinancialData"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "seeFinancialData",
-      "seeLaborFinancials",
-      "vendorOrderManagementCreateAndEdit",
-      "vendorOrderManagementDelete",
-      "vendorOrderManagementView",
-      "woFullViewMode",
-      "woOrderParts",
-      "woViewStats",
-      "workOrdersView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": true,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": "full"
-    },
-    "user": "PR-S5-42 Tester",
-    "userEmail": "pr.s5.42.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919",
-    "appAddedRights": "The app added \"Vendor and order management → Create & Edit\" when the role was saved with \"Delete\" (the case names View + Delete only). Work orders → View also brings the full view mode and Stats rights; See Financial Data brings labor financials (app behaviour, not asked)."
-   },
-   "records": {
-    "madeOn": "2026-12-21 15:58 UTC",
-    "vendor": "PR-S5-42 Vendor",
-    "customer": "PR-S5-42 Customer",
-    "workOrder": "S2-48295",
-    "po": "shown as S2-48295 (S-48295 inside the app), status Partial delivery",
-    "parts": [
-     "PR-S5-42 Radiator (PR-S5-42-RAD), quantity 1, cost $300.00, received on vendor invoice PR-S5-42-1",
-     "PR-S5-42 Hose (PR-S5-42-HOSE), quantity 1, cost $20.00, ordered, not received"
-    ]
-   },
-   "readBack": {
-    "workOrder": {
-     "number": "S2-48295",
-     "status": "Approved",
-     "lines": [
-      {
-       "status": "authorized",
-       "parts": [
-        {
-         "desc": "PR-S5-42 Hose",
-         "pn": "PR-S5-42-HOSE",
-         "qty": 1,
-         "status": "waiting_to_receive",
-         "cost": 20,
-         "vendor": "PR-S5-42 Vendor"
-        }
-       ]
-      }
-     ]
-    },
-    "po": {
-     "number": "S-48295",
-     "displayNumber": "S2-48295",
-     "status": "partial_delivery",
-     "statusLabel": "Partial delivery",
-     "vendor": [
-      "PR-S5-42 Vendor"
-     ],
-     "remainingItems": [
-      {
-       "pn": "PR-S5-42-HOSE",
-       "desc": "PR-S5-42 Hose",
-       "ordered": "1.00",
-       "received": "0.00",
-       "remaining": 1,
-       "cost": 20
-      }
-     ],
-     "deliveries": [
-      {
-       "invoice": "PR-S5-42-1"
-      }
-     ]
-    },
-    "vendorInvoices": [
-     {
-      "invoice": "PR-S5-42-1"
-     }
-    ]
-   },
-   "settingsChanged": [],
-   "couldNotSetUp": "The case names the vendor invoice \"PR-S5-42-INV\"; the radiator was received on 21 Dec 2026 on vendor invoice \"PR-S5-42-1\". No step checks the invoice number, so the sentence below names PR-S5-42-1 rather than making a second work order (a second \"PR-S5-42 Hose\" on the Receive tab would make step 6 fail). The role also carries Vendor and order management → Create & Edit, which the app adds whenever Delete is on.",
-   "sentencesForCase": [
-    "Sign in as \"PR-S5-42 Tester\" (role \"PR-S5-42 Role\"; the app also gives it \"Vendor and order management → Create & Edit\", which it adds with \"Delete\").",
-    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
-    "On staging, before the feature was deployed there, work order S2-48295 was made for customer \"PR-S5-42 Customer\" with one approved line whose PO S2-48295 holds \"PR-S5-42 Radiator\" (received on vendor invoice \"PR-S5-42-1\") and \"PR-S5-42 Hose\" (ordered, not received) from \"PR-S5-42 Vendor\"; the PO is still open."
-   ],
-   "pictures": [
-    {
-     "file": "PR-S5-42/01-po-detail.png",
-     "caption": "PO S-48295 (work order S2-48295) for PR-S5-42 Vendor: PR-S5-42 Radiator received on vendor invoice PR-S5-42-1, PR-S5-42 Hose ordered and not received - open (partial delivery)",
-     "takenAt": "2026-12-22T10:04:23.061Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S5-42 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/order/570bc095-3f27-47fa-be1b-e497f56d8fe8"
-    },
-    {
-     "file": "PR-S5-42/02-work-order-parts.png",
-     "caption": "Work order S2-48295 for PR-S5-42 Customer, Parts tab: Radiator received, Hose Awaiting",
-     "takenAt": "2026-12-22T10:04:34.529Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S5-42 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/workorders/88f63e27-c286-40fc-bb25-be19efc729a6/part-requests"
-    }
-   ]
-  },
-  "PR-S15-S19": {
-   "tmsCaseId": 10007790,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007790",
-   "title": "A PO closed short as fulfilled stays off Tasks and never turns Overdue",
-   "status": "DONE (made today)",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S15-S19 Role",
-    "roleId": "4708381f-169a-44e5-be2b-8b45c9fd2cf9",
-    "createdAt": "2026-12-22T09:48:30.713Z",
-    "signInLineInCase": "'Vendor and order management → View', 'Part Library and Inventory → View' and 'See Financial Data'",
-    "rightsAsked": [
-     "vendorOrderManagementView",
-     "catalogInventoryView",
-     "seeFinancialData"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "catalogInventoryView",
-      "seeFinancialData",
-      "seeLaborFinancials",
-      "vendorOrderManagementView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": true,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": null
-    },
-    "user": "PR-S15-S19 Tester",
-    "userEmail": "pr.s15.s19.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919"
-   },
-   "records": {
-    "madeAt": "PO made 2026-12-22 09:49:47 UTC; 1 of 3 received through the Receive Parts screen at 09:52 UTC",
-    "vendor": "PR-S15-S19 Vendor",
-    "po": "inventory PO I2-1719 (I-1719 inside the app)",
-    "line": "PR-S15-S19-A, quantity 3, cost $10.00",
-    "receipt": "1 received on vendor invoice PR-S15-S19-INV ($10.00) with \"Receive As Order Fulfilled\"; the PO is Fulfilled with 2 never received",
-    "receiveScreen": {
-     "questionShown": "Delivery status close Delivered quantities of one or more order items are less than expected Receive As Order Fulfilled Receive As Partial Delivery",
-     "saveAnswer": 201
-    }
-   },
-   "readBack": {
-    "po": {
-     "number": "I-1719",
-     "displayNumber": null,
-     "status": "fulfilled",
-     "statusLabel": "Fulfilled",
-     "remainingItems": [
-      {
-       "pn": "PR-S15-S19-A",
-       "desc": "PR-S15-S19-A",
-       "ordered": "3.00",
-       "received": "1.00",
-       "remaining": 2,
-       "cost": 10
-      }
-     ],
-     "deliveries": [
-      {
-       "invoice": "PR-S15-S19-INV"
-      }
-     ]
-    },
-    "vendorInvoices": [
-     {
-      "invoice": "PR-S15-S19-INV"
-     }
-    ]
-   },
-   "settingsChanged": [],
-   "couldNotSetUp": null,
-   "sentencesForCase": [
-    "Sign in as \"PR-S15-S19 Tester\" (role \"PR-S15-S19 Role\").",
-    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
-    "On staging, before the feature was deployed there (22 Dec 2026), inventory PO I2-1719 was made for \"PR-S15-S19 Vendor\" with one line \"PR-S15-S19-A\", quantity 3, cost $10.00; 1 was received on vendor invoice \"PR-S15-S19-INV\" with \"Receive As Order Fulfilled\", so the PO closed with 2 never received. The PO number is I2-1719."
-   ],
-   "pictures": [
-    {
-     "file": "PR-S15-S19/01-receive-parts-filled.png",
-     "caption": "Receive Parts for inventory PO I2-1719: Qty Received 1 of 3, Vendor Invoice # \"PR-S15-S19-INV\", before clicking the receive button (set-up step, as Admin)",
-     "takenAt": "2026-12-22T09:52:02.294466Z",
-     "version": "v26.50.3-b388dda",
-     "user": "Admin Shopview",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/order/0a0281c2-560e-4159-83b5-86229e5b40d5?receive=1"
-    },
-    {
-     "file": "PR-S15-S19/02-order-status-question.png",
-     "caption": "The \"Delivery status\" question after clicking receive: \"Delivered quantities of one or more order items are less than expected\" with \"Receive As Order Fulfilled\" and \"Receive As Partial Delivery\"; \"Receive As Order Fulfilled\" was clicked (set-up step, as Admin)",
-     "takenAt": "2026-12-22T09:52:05.689086Z",
-     "version": "v26.50.3-b388dda",
-     "user": "Admin Shopview",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/order/0a0281c2-560e-4159-83b5-86229e5b40d5?receive=1"
-    },
-    {
-     "file": "PR-S15-S19/03-po-detail.png",
-     "caption": "Inventory PO I2-1719 for PR-S15-S19 Vendor after receiving 1 of 3 PR-S15-S19-A on PR-S15-S19-INV with \"Receive as order fulfilled\": closed, 2 never received",
-     "takenAt": "2026-12-22T10:05:13.685Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S19 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/order/0a0281c2-560e-4159-83b5-86229e5b40d5"
-    }
-   ]
-  },
-  "PR-S15-S20": {
-   "tmsCaseId": 10007791,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007791",
-   "title": "A job part still Awaiting on a PO closed as fulfilled shows on the Receive tab",
-   "status": "BLOCKED - the required state cannot be made on today's staging",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S15-S20 Role",
-    "roleId": "a79a2370-5345-4b7d-b47f-8c11c9b0e24d",
-    "createdAt": "2026-12-22T09:48:34.760Z",
-    "signInLineInCase": "'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'",
-    "rightsAsked": [
-     "vendorOrderManagementView",
-     "workOrdersView",
-     "seeFinancialData"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "seeFinancialData",
-      "seeLaborFinancials",
-      "vendorOrderManagementView",
-      "woFullViewMode",
-      "woViewStats",
-      "workOrdersView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": true,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": "full"
-    },
-    "user": "PR-S15-S20 Tester",
-    "userEmail": "pr.s15.s20.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919"
-   },
-   "records": {
-    "madeAt": "2026-12-22 09:49:52 UTC (ordered 09:49:54)",
-    "vendor": "PR-S15-S20 Vendor",
-    "customer": "PR-S15-S20 Customer",
-    "workOrder": "S2-48459",
-    "po": "S2-48459 (S-48459 inside the app), Ordered",
-    "part": "PR-S15-S20-A, quantity 3, cost $10.00, ordered, nothing received (left as it is)"
-   },
-   "readBack": {
-    "workOrder": {
-     "number": "S2-48459",
-     "status": "Approved",
-     "lines": [
-      {
-       "status": "authorized",
-       "parts": [
-        {
-         "desc": "PR-S15-S20-A",
-         "pn": "PR-S15-S20-A",
-         "qty": 3,
-         "status": "waiting_to_receive",
-         "cost": 10,
-         "vendor": "PR-S15-S20 Vendor"
-        }
-       ]
-      }
-     ]
-    },
-    "po": {
-     "number": "S-48459",
-     "displayNumber": "S2-48459",
-     "status": "ordered",
-     "statusLabel": "Ordered",
-     "vendor": [
-      "PR-S15-S20 Vendor"
-     ],
-     "remainingItems": [
-      {
-       "pn": "PR-S15-S20-A",
-       "desc": "PR-S15-S20-A",
-       "ordered": "3.00",
-       "received": "0.00",
-       "remaining": 3,
-       "cost": 10
-      }
-     ],
-     "deliveries": []
-    },
-    "vendorInvoices": []
-   },
-   "settingsChanged": [],
-   "couldNotSetUp": "Today's app offers \"Receive As Order Fulfilled\" only on an inventory PO: the Receive Parts screen asks the fulfilled/partial question only when the PO has no work order (app code useReceiveView needsDeliveryStatusConfirm = no work order and short-received; seen on screen for PR-S15-S19). A work-order PO is received through a different save with no fulfilled choice. Two tries to close PO S2-48459 as fulfilled through the receive save the inventory screen uses answered 500 and changed nothing (read back: still Ordered, 0 received); the same 500 happened for PR-S5-42 on 21 Dec. The old \"Accept Delivery\" page (/accept-delivery/<id>) opens empty for this PO, and its fulfilled button would mark every part Received, not Awaiting. So no screen today leaves a job part \"Awaiting\" on a PO closed as fulfilled, and no \"before\" picture of that state could be taken. Second finding: the sign-in line (Vendor and order management → View, Work orders → View, See Financial Data) gives no \"Parts\" tab on the work order (picture 01): the Parts tab needs \"Work orders → Order parts\" too, so step 2 cannot be done as written.",
-   "sentencesForCase": null,
-   "pictures": [
-    {
-     "file": "PR-S15-S20/01-work-order-no-parts-tab.png",
-     "caption": "Work order S2-48459: this user has no Parts tab: PR-S15-S20-A, quantity 3, ordered on PO S-48459, nothing received. NOT the case's required state (the PO could not be closed as \"order fulfilled\")",
-     "takenAt": "2026-12-22T10:05:53.931Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S20 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/workorders/3ec0b368-4afa-4590-ad82-ea15baeb8169/lines"
-    }
-   ]
-  },
-  "PR-S15-S21": {
-   "tmsCaseId": 10007792,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007792",
-   "title": "With ordering off, a part left at Auth To Order before release is on Receive",
-   "status": "PARTLY DONE - records made; \"Require Ordering Parts\" NOT turned off (needs the QA lead's decision)",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S15-S21 Role",
-    "roleId": "721ccb7e-7e66-4782-8a2e-bdfde38654b5",
-    "createdAt": "2026-12-22T09:48:37.055Z",
-    "signInLineInCase": "'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'",
-    "rightsAsked": [
-     "vendorOrderManagementView",
-     "workOrdersView",
-     "seeFinancialData"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "seeFinancialData",
-      "seeLaborFinancials",
-      "vendorOrderManagementView",
-      "woFullViewMode",
-      "woViewStats",
-      "workOrdersView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": true,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": "full"
-    },
-    "user": "PR-S15-S21 Tester",
-    "userEmail": "pr.s15.s21.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919"
-   },
-   "records": {
-    "madeAt": "2026-12-22 09:49:59 UTC",
-    "vendor": "PR-S15-S21 Vendor",
-    "customer": "PR-S15-S21 Customer",
-    "workOrder": "S2-48460",
-    "part": "PR-S15-S21-A, quantity 1, cost $25.00, sell $37.50, vendor PR-S15-S21 Vendor, line approved, not ordered: status \"Auth To Order\" read back from the app; the case user (no Order parts right) sees the \"Auth To Order\" pill and no Order button (picture 01). The Order button for a user with Order parts was not checked today"
-   },
-   "readBack": {
-    "workOrder": {
-     "number": "S2-48460",
-     "status": "Approved",
-     "lines": [
-      {
-       "status": "authorized",
-       "parts": [
-        {
-         "desc": "PR-S15-S21-A",
-         "pn": "PR-S15-S21-A",
-         "qty": 1,
-         "status": "authorized_to_order",
-         "cost": 25,
-         "vendor": "PR-S15-S21 Vendor"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   "settingsChanged": [],
-   "couldNotSetUp": "The case needs Require Ordering Parts turned off before the deployment and still off when it runs (the release-day move of S15-R32 reads the setting at deployment). On staging this setting belongs to the whole organisation (Foothills Group Inc.: Settings → Work Orders, one value for every location), so it cannot be turned off \"at a location used only by these cases\". Turning it off now, until an unknown deployment day, would change ordering for every staging user and every other case (most need it on). It was left ON and nothing was toggled. Options for the QA lead: (a, recommended) turn it off just before the deployment, once the deployment time is known, and keep it off until PR-S15-S21 and, 11 days later, PR-S15-S22 have run, telling the other testers; (b) turn it off now and leave it off until then; (c) use a second staging organisation (we have no sign-in for one).",
-   "sentencesForCase": [
-    "Sign in as \"PR-S15-S21 Tester\" (role \"PR-S15-S21 Role\").",
-    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
-    "On staging, before the feature was deployed there, with 'Require Ordering Parts' on, work order S2-48460 was made for customer \"PR-S15-S21 Customer\" with one approved line holding vendor part \"PR-S15-S21-A\" (quantity 1, cost $25.00, vendor \"PR-S15-S21 Vendor\"), not ordered (status \"Auth To Order\"); then 'Require Ordering Parts' was turned off on [date and time], still before the deployment."
-   ],
-   "pictures": [
-    {
-     "file": "PR-S15-S21/01-work-order-lines.png",
-     "caption": "Work order S2-48460 for PR-S15-S21 Customer: approved line with PR-S15-S21-A, quantity 1 at $25.00, vendor PR-S15-S21 Vendor, not ordered (Require Ordering Parts on)",
-     "takenAt": "2026-12-22T10:06:33.565Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S21 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/workorders/5280569f-d695-4750-9922-e8e70dcd70a3/lines"
-    }
-   ]
-  },
-  "PR-S15-S22": {
-   "tmsCaseId": 10007793,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007793",
-   "title": "With ordering off, a part left at Auth To Order turns Overdue after release",
-   "status": "PARTLY DONE - records made; \"Require Ordering Parts\" NOT turned off (needs the QA lead's decision)",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S15-S22 Role",
-    "roleId": "9f82cdb1-e455-4f7e-8d07-d7b5c3a8c3fc",
-    "createdAt": "2026-12-22T09:48:39.452Z",
-    "signInLineInCase": "'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'",
-    "rightsAsked": [
-     "vendorOrderManagementView",
-     "workOrdersView",
-     "seeFinancialData"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "seeFinancialData",
-      "seeLaborFinancials",
-      "vendorOrderManagementView",
-      "woFullViewMode",
-      "woViewStats",
-      "workOrdersView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": true,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": "full"
-    },
-    "user": "PR-S15-S22 Tester",
-    "userEmail": "pr.s15.s22.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919"
-   },
-   "records": {
-    "madeAt": "2026-12-22 09:50:07 UTC",
-    "vendor": "PR-S15-S22 Vendor",
-    "customer": "PR-S15-S22 Customer",
-    "workOrder": "S2-48461",
-    "part": "PR-S15-S22-A, quantity 1, cost $25.00, sell $37.50, vendor PR-S15-S22 Vendor, line approved, not ordered: status \"Auth To Order\" read back from the app; the case user (no Order parts right) sees the \"Auth To Order\" pill and no Order button (picture 01). The Order button for a user with Order parts was not checked today"
-   },
-   "readBack": {
-    "workOrder": {
-     "number": "S2-48461",
-     "status": "Approved",
-     "lines": [
-      {
-       "status": "authorized",
-       "parts": [
-        {
-         "desc": "PR-S15-S22-A",
-         "pn": "PR-S15-S22-A",
-         "qty": 1,
-         "status": "authorized_to_order",
-         "cost": 25,
-         "vendor": "PR-S15-S22 Vendor"
-        }
-       ]
-      }
-     ]
-    }
-   },
-   "settingsChanged": [],
-   "couldNotSetUp": "The case needs Require Ordering Parts turned off before the deployment and still off when it runs (the release-day move of S15-R32 reads the setting at deployment). On staging this setting belongs to the whole organisation (Foothills Group Inc.: Settings → Work Orders, one value for every location), so it cannot be turned off \"at a location used only by these cases\". Turning it off now, until an unknown deployment day, would change ordering for every staging user and every other case (most need it on). It was left ON and nothing was toggled. Options for the QA lead: (a, recommended) turn it off just before the deployment, once the deployment time is known, and keep it off until PR-S15-S21 and, 11 days later, PR-S15-S22 have run, telling the other testers; (b) turn it off now and leave it off until then; (c) use a second staging organisation (we have no sign-in for one).",
-   "sentencesForCase": [
-    "Sign in as \"PR-S15-S22 Tester\" (role \"PR-S15-S22 Role\").",
-    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
-    "On staging, before the feature was deployed there, with 'Require Ordering Parts' on, work order S2-48461 was made for customer \"PR-S15-S22 Customer\" with one approved line holding vendor part \"PR-S15-S22-A\" (quantity 1, cost $25.00, vendor \"PR-S15-S22 Vendor\"), not ordered (status \"Auth To Order\"); then 'Require Ordering Parts' was turned off on [date and time], still before the deployment."
-   ],
-   "pictures": [
-    {
-     "file": "PR-S15-S22/01-work-order-lines.png",
-     "caption": "Work order S2-48461 for PR-S15-S22 Customer: approved line with PR-S15-S22-A, quantity 1 at $25.00, vendor PR-S15-S22 Vendor, not ordered (Require Ordering Parts on)",
-     "takenAt": "2026-12-22T10:07:13.349Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S22 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/workorders/0b7e72a8-bd0f-49e6-bb3d-3025e6aa9fc9/lines"
-    }
-   ]
-  },
-  "PR-S14-48": {
-   "tmsCaseId": 10007787,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007787",
-   "title": "The duplicate part number message reads as before the release",
-   "status": "DONE WITH A FINDING - \"before\" pictures taken as PR-S14-48b Tester, because PR-S14-48 Tester cannot reach Save",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S14-48 Role",
-    "roleId": "4ed934bd-b22b-4f1a-94a2-a102af076b96",
-    "createdAt": "2026-12-22T09:48:41.691Z",
-    "signInLineInCase": "'Part Library and Inventory → View' and 'Part Library and Inventory → Create & Edit'",
-    "rightsAsked": [
-     "catalogInventoryView",
-     "catalogInventoryCreateAndEdit"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "catalogInventoryCreateAndEdit",
-      "catalogInventoryView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": false,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": null
-    },
-    "user": "PR-S14-48 Tester",
-    "userEmail": "pr.s14.48.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919"
-   },
-   "records": {
-    "part": "inventory part PR-S14-48-AB12 \"PR-S14-48 Seal\" at Staging Heavy Duty - 9919 (cost $10.00, sell $15.00, quantity 0), made 2026-12-22 09:50:17 UTC",
-    "afterSaveCheck": "still exactly one PR-S14-48 part at the location (the refused save made nothing)"
-   },
-   "readBack": {
-    "inventoryParts": [
-     {
-      "pn": "PR-S14-48-AB12",
-      "min": 0,
-      "max": 0,
-      "qty": 0
-     }
-    ]
-   },
-   "settingsChanged": [],
-   "asNamedTester": {
-    "user": "PR-S14-48 Tester",
-    "what": "With only Part Library and Inventory → View and → Create & Edit, typing the part number in New Inventory Part starts a part-number lookup that the app refuses (403 on the work-order part lookup), and the page changes to \"Access restricted\" (picture 03). Save cannot be reached, so the case cannot run with that sign-in line today.",
-    "calls": [
-     "NAV https://app.staging.shopview.com/parts",
-     "NAV https://app.staging.shopview.com/parts",
-     "NAV https://app.staging.shopview.com/parts/inventory",
-     "POST 200 6364962/envelope/?sentry_version=7&sentry_key=43e86c02badd4630957b07da4aebf15a&sentry_client=sentry.javascript.vue%2F11.23.0",
-     "POST 200 6364962/envelope/?sentry_version=7&sentry_key=43e86c02badd4630957b07da4aebf15a&sentry_client=sentry.javascript.vue%2F11.23.0",
-     "POST 204 undefined",
-     "POST 204 undefined",
-     "POST 204 undefined",
-     "GET 403 work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?search=pr-s14-48%20ab%2A12&pagination%5BrowsPerPage%5D=200",
-     "after pn url https://app.staging.shopview.com/parts/inventory",
-     "NAV https://app.staging.shopview.com/parts/inventory",
-     "NAV https://app.staging.shopview.com/access-denied",
-     "POST 200 6364962/envelope/?sentry_version=7&sentry_key=43e86c02badd4630957b07da4aebf15a&sentry_client=sentry.javascript.vue%2F11.23.0",
-     "POST 200 6364962/envelope/?sentry_version=7&sentry_key=43e86c02badd4630957b07da4aebf15a&sentry_client=sentry.javascript.vue%2F11.23.0",
-     "POST 204 undefined",
-     "after desc url https://app.staging.shopview.com/access-denied",
-     "POST 200 exit-switch-user"
-    ]
-   },
-   "diagnosticTester": {
-    "user": "PR-S14-48b Tester",
-    "role": {
-     "name": "PR-S14-48b Role",
-     "id": "e1e3612d-102c-41c6-bbd6-f3e404dcf014",
-     "asked": [
-      "catalogInventoryView",
-      "catalogInventoryCreateAndEdit",
-      "workOrdersView"
-     ],
-     "readBack": [
-      "catalogInventoryCreateAndEdit",
-      "catalogInventoryView",
-      "woFullViewMode",
-      "woViewStats",
-      "workOrdersView"
-     ],
-     "why": "diagnostic copy: PR-S14-48 Role plus the fewest extra rights that let New Inventory Part get past the part-number lookup",
-     "at": "2026-12-22T09:59:50.953Z"
-    },
-    "why": "PR-S14-48 Role plus Work orders → View, the one right that let the form work. The case's \"before\" pictures are in PR-S14-48b/.",
-    "toastRead": "warning PR-S14-48-AB12 already exists at this location. Please try to resolve this. Close",
-    "saveAnswer": {
-     "status": 400,
-     "body": "{\"errors\":[{\"error\":\"PR-S14-48-AB12 already exists at this location.\"}]}",
-     "at": "2026-12-22T10:00:50.467Z"
-    }
-   },
-   "couldNotSetUp": "The before/after comparison must use the same user on both sides (Rule 141). PR-S14-48 Tester (exactly the two rights the case names) hits \"Access restricted\" after typing the part number, so the \"before\" duplicate message was captured as PR-S14-48b Tester (the same two rights plus Work orders → View). Decision for the QA lead: (recommended) change the case to sign in as \"PR-S14-48b Tester\" and add Work orders → View to its sign-in line, so the after side matches these pictures; or keep the case as it is, knowing it cannot reach step 5 on today's staging. Today's message reads \"PR-S14-48-AB12 already exists at this location.\" with \"Please try to resolve this.\" below it, at the bottom right; it names the stored number in capitals with dashes, not the typed \"pr-s14-48 ab*12\".",
-   "sentencesForCase": [
-    "Sign in as the user \"PR-S14-48b Tester\" whose role has 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' and 'Work orders → View'.",
-    "Use the staging site for both sides, at Staging Heavy Duty - 9919, signed in as \"PR-S14-48b Tester\" as when the \"before\" screenshots were taken (22 Dec 2026), with the app time zone of the location (America/Edmonton, Mountain Time) and the browser and computer time zone America/Edmonton.",
-    "The inventory part \"PR-S14-48-AB12\", description \"PR-S14-48 Seal\", was made on staging at Staging Heavy Duty - 9919 on 22 Dec 2026, before the deployment."
-   ],
-   "pictures": [
-    {
-     "file": "PR-S14-48/01-inventory-list.png",
-     "caption": "Inventory list opened from \"Inventory\" in the Parts left navigation (signed in as PR-S14-48 Tester)",
-     "takenAt": "2026-12-22T09:58:31.259Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S14-48 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/parts/inventory"
-    },
-    {
-     "file": "PR-S14-48/02-new-inventory-part-form.png",
-     "caption": "The empty \"New Inventory Part\" form",
-     "takenAt": "2026-12-22T09:58:35.236Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S14-48 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/parts/inventory"
-    },
-    {
-     "file": "PR-S14-48/03-form-filled.png",
-     "caption": "After typing \"pr-s14-48 ab*12\" in Part Number, the app looked the number up (that lookup was refused for this user) and opened the \"Access restricted\" page instead of the form. Today PR-S14-48 Tester, with only the two Part Library and Inventory rights the case names, cannot reach Save.",
-     "takenAt": "2026-12-22T09:58:38.314Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S14-48 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/access-denied"
-    },
-    {
-     "file": "PR-S14-48b/01-inventory-list.png",
-     "caption": "Inventory list opened from \"Inventory\" in the Parts left navigation (signed in as PR-S14-48b Tester)",
-     "takenAt": "2026-12-22T10:00:42.882Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S14-48b Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/parts/inventory"
-    },
-    {
-     "file": "PR-S14-48b/02-new-inventory-part-form.png",
-     "caption": "The empty \"New Inventory Part\" form",
-     "takenAt": "2026-12-22T10:00:46.904Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S14-48b Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/parts/inventory"
-    },
-    {
-     "file": "PR-S14-48b/03-form-filled.png",
-     "caption": "Part number \"pr-s14-48 ab*12\" and description \"PR-S14-48 Seal Copy\" typed, before saving",
-     "takenAt": "2026-12-22T10:00:50.154Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S14-48b Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/parts/inventory"
-    },
-    {
-     "file": "PR-S14-48b/04-duplicate-message.png",
-     "caption": "\"Before\" picture: after Save, a red message at the bottom right reads \"PR-S14-48-AB12 already exists at this location. Please try to resolve this.\" and the form stays open (nothing saved). The message names the stored number PR-S14-48-AB12 in capitals with dashes, not the typed \"pr-s14-48 ab*12\".",
-     "takenAt": "2026-12-22T10:00:52.155Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S14-48b Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/parts/inventory"
-    }
-   ]
-  },
-  "PR-S15-S18": {
-   "tmsCaseId": 10007789,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007789",
-   "title": "A second vendor's part goes on the newest PO of a work order with several",
-   "status": "BLOCKED - a work order with two open POs for one vendor cannot be made on today's staging",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": {
-    "role": "PR-S15-S18 Role",
-    "roleId": "86a29a29-92b5-4f1d-91b0-8dfbd738e1eb",
-    "createdAt": "2026-12-22T09:48:27.487Z",
-    "signInLineInCase": "'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'",
-    "rightsAsked": [
-     "vendorOrderManagementCreateAndEdit",
-     "workOrdersView",
-     "workOrdersCreateAndEdit",
-     "woOrderParts",
-     "seeFinancialData"
-    ],
-    "rightsReadBackFromApp": {
-     "perms": [
-      "seeFinancialData",
-      "seeLaborFinancials",
-      "vendorOrderManagementCreateAndEdit",
-      "vendorOrderManagementView",
-      "woFullViewMode",
-      "woOrderParts",
-      "woViewStats",
-      "workOrdersCreateAndEdit",
-      "workOrdersView"
-     ],
-     "crossToggles": {
-      "seeFinancialData": true,
-      "seeApArData": false,
-      "viewHistoryLogs": false
-     },
-     "viewMode": "full"
-    },
-    "user": "PR-S15-S18 Tester",
-    "userEmail": "pr.s15.s18.tester.zzautotest@staging.shopview.local",
-    "location": "Staging Heavy Duty - 9919",
-    "appAddedRights": "The app added \"Vendor and order management → View\" with \"Create & Edit\" (not asked)."
-   },
-   "records": {
-    "madeAt": "2026-12-22 09:50:23 UTC (A ordered 09:50:25)",
-    "vendors": [
-     "PR-S15-S18 Napa",
-     "PR-S15-S18 Valley"
-    ],
-    "customer": "PR-S15-S18 Customer",
-    "workOrder": "S2-48462",
-    "po": "S2-48462 (S-48462 inside the app) for PR-S15-S18 Napa, Ordered",
-    "partA": "PR-S15-S18-A, quantity 1, cost $30.00, ordered",
-    "partB": "not made"
-   },
-   "readBack": {
-    "workOrder": {
-     "number": "S2-48462",
-     "status": "Approved",
-     "lines": [
-      {
-       "status": "authorized",
-       "parts": [
-        {
-         "desc": "PR-S15-S18-A",
-         "pn": "PR-S15-S18-A",
-         "qty": 1,
-         "status": "waiting_to_receive",
-         "cost": 30,
-         "vendor": "PR-S15-S18 Napa"
-        }
-       ]
-      }
-     ]
-    },
-    "po": {
-     "number": "S-48462",
-     "displayNumber": "S2-48462",
-     "status": "ordered",
-     "statusLabel": "Ordered",
-     "vendor": [
-      "PR-S15-S18 Napa"
-     ],
-     "remainingItems": [
-      {
-       "pn": "PR-S15-S18-A",
-       "desc": "PR-S15-S18-A",
-       "ordered": "1.00",
-       "received": "0.00",
-       "remaining": 1,
-       "cost": 30
-      }
-     ],
-     "deliveries": []
-    }
-   },
-   "settingsChanged": [],
-   "couldNotSetUp": "Today every part ordered on a work order goes on that work order's one open PO (proven on 21 Dec 2026 for PR-S15-S17: ordering the second part put it on the older PO S2-48309). Today's New PO cannot send a line to a work order. So \"an older and a newer PO for PR-S15-S18 Napa, both ordered\" cannot exist before the deployment, and part B was not ordered (it would only join PO S2-48462). Way round for the QA lead: receive PR-S15-S18-A in full so S2-48462 closes, then order PR-S15-S18-B onto a new PO. But then the older PO is received, not ordered, and a fully received PO leaves the Purchase Orders list, so step 5 (\"Only the two noted POs are listed\") would change. Recommended: hold the case with PR-S15-S17 as a PO question (\"can a work order have two open POs for one vendor before the release?\"), not the way round. If the QA lead chooses the way round, it must be done before the deployment.",
-   "sentencesForCase": null,
-   "pictures": [
-    {
-     "file": "PR-S15-S18/01-work-order-parts.png",
-     "caption": "Work order S2-48462 for PR-S15-S18 Customer, Parts tab: PR-S15-S18-A (PR-S15-S18 Napa) ordered on the work order's only PO; the second Napa PO could not be made",
-     "takenAt": "2026-12-22T10:07:56.539Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S18 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/workorders/fdedbe59-8dbd-44fe-a5dc-66aaa4340965/part-requests"
-    },
-    {
-     "file": "PR-S15-S18/02-po-detail.png",
-     "caption": "The work order's PO S-48462 for PR-S15-S18 Napa holding PR-S15-S18-A, quantity 1 at $30.00, ordered",
-     "takenAt": "2026-12-22T10:08:04.690Z",
-     "version": "v26.50.3-b388dda",
-     "user": "PR-S15-S18 Tester",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/order/544354f3-0604-4196-858b-246d7c0ec72f"
-    }
-   ]
-  },
-  "PR-INV-097": {
-   "tmsCaseId": 10007779,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007779",
-   "title": "A US QuickBooks company gets its bill with no tax from ShopView",
-   "status": "READY ON THE SHOPVIEW SIDE - received and sent 22 Dec 2026 11:10 UTC; the QuickBooks picture of the bill is still to be taken",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": null,
-   "records": {
-    "location": "Las Goku (US, America/Detroit) - the only US staging location connected to QuickBooks",
-    "vendor": "PR-INV-97 Vendor (tax Exempt)",
-    "part": "PRINV97-BRK \"PR-INV-97 Brake Pad\", cost $40.00",
-    "po": "IGOKU-1 for PR-INV-97 Vendor: 3 x $40.00 = $120.00, was Ordered, now fully received",
-    "receipt": "vendor invoice PRINV97-1, Qty 3, Tax $6.00, Total $126.00, received 11:10:25 UTC by PR-INV-97 Tester",
-    "user": "PR-INV-97 Tester, role PR-INV-97 Role",
-    "detailFile": "PR-INV-097/pr-inv-097-staging-snapshot-2026-12-22.json"
-   },
-   "readBack": {
-    "mapping": "all 33 Accounts rows read back mapped; Taxes row Exempt read back mapped to Exempt; toggles unchanged",
-    "vendorInvoice": "PRINV97-1, PR-INV-97 Vendor, Received by PR-INV-97 Tester, items cost $120.00, Tax $6.00, Total $126.00, due Jan 21, 2027",
-    "unexportedItems": "Reports > Unexported Items at Las Goku: Customers (0), Vendors (0), Journal Entries (0) - no failed send logged",
-    "vendorInQuickBooks": "32 QuickBooks vendors, including PR-INV-97 Vendor (QuickBooks id 200000021)"
-   },
-   "settingsChanged": [
-    {
-     "setting": "Las Goku: Settings > QuickBooks > every Accounts row (33) and the Taxes row \"Exempt\"",
-     "before": "all unmapped",
-     "after": "mapped (see the detail file for each row)",
-     "at": "2026-12-22T11:02:19.595Z",
-     "leftOnPurpose": "YES - kept for PR-INV-097 after the deployment (QA lead approved 22 Dec: \"OK you can do that\")"
-    }
-   ],
-   "lookOnly": {
-    "quickBooksSide": {
-     "status": "NOT SEEN YET",
-     "what": "At 11:12 UTC the QA lead's sandbox session opened https://sandbox.qbo.intuit.com and switched to \"Sandbox Company US f5a8\" (company id 9341457694439760). The session was not saved after that first browser run, so the next run landed on Intuit's \"Let's get you in to QuickBooks\" sign-in page; stopped there, no password typed. The bill was not found yet, so which company holds it is NOT proved (playbook §T guessed \"QA 2 US\" for Las Goku from customer names only).",
-     "lookFor": "At https://sandbox.qbo.intuit.com, in each US sandbox company (start with \"Sandbox Company US f5a8\", then \"QA 2 US\"): Expenses > Vendors > PR-INV-97 Vendor (QuickBooks vendor id 200000021) > the Bill with Bill no. PRINV97-1, bill date 12/22/2026, due 01/21/2027; one line \"PR-INV-97 Brake Pad\" (PRINV97-BRK) for $120.00 on the Inventory Asset account; total $120.00, NOT $126.00; no tax amount and no tax line from ShopView. The company that holds it is the proof (record + amount), never the company name alone.",
-     "needs": "A fresh QuickBooks sandbox session export from the QA lead; the next run keeps one browser for the whole check and saves the session back."
-    },
-    "feature": {
-     "answer": "no",
-     "checkedAt": "2026-12-22T11:09:46.397Z",
-     "how": "Parts menu has no Tasks; /parts/tasks is a not-found page; the Purchase Orders list has no Draft status and no Receive Selected button",
-     "note": "Staging moved from v26.50.3-b388dda (09:47 UTC) to v26.50.4-9ad9e84 during this work; the checks above were re-run on the new version."
-    }
-   },
-   "couldNotSetUp": "The QuickBooks picture of bill PRINV97-1 is not taken yet: the QA lead's QuickBooks sandbox session worked for one browser run (it opened \"Sandbox Company US f5a8\"), but it was not saved back after that run, so the next run met Intuit's sign-in page and stopped (no password typed). Needs a fresh sandbox session export. What to look for is in lookOnly.quickBooksSide.lookFor. ShopView itself shows no QuickBooks status for a vendor invoice; the evidence that the bill went out is that Unexported Items stayed empty and PR-INV-97 Vendor appeared in QuickBooks (id 200000021) after the receive.",
-   "sentencesForCase": [
-    "Work at a US location connected to QuickBooks (Settings > QuickBooks shows it connected, and every row in its Accounts section is mapped). On staging the snapshot used Las Goku, whose mapping was left on purpose for this test on 22 Dec 2026.",
-    "Sign in as the user \"PR-INV-97 Tester\" whose role has 'Vendor and order management > View', 'Vendor and order management > Create & Edit' and 'See Financial Data'.",
-    "Use the staging site for both sides, at the same US location, signed in as \"PR-INV-97 Tester\", with the location's time zone and the same browser time zone, as when the \"before\" pictures were taken (22 Dec 2026).",
-    "The \"before\" side was taken on staging on 22 Dec 2026 before the deployment: purchase order IGOKU-1 for \"PR-INV-97 Vendor\" (3 \"PR-INV-97 Brake Pad\" at $40.00) was received as vendor invoice PRINV97-1 with Tax 6.00 at 11:10 UTC; its QuickBooks bill is in the QuickBooks company that location is connected to.",
-    "For the \"after\" side, create a new vendor invoice the same way after the deployment (a new PO for \"PR-INV-97 Vendor\" with 3 \"PR-INV-97 Brake Pad\" at $40.00, a new Vendor Invoice # such as PRINV97-2), and open its bill in the QuickBooks company your US location is connected to."
-   ],
-   "pictures": [
-    {
-     "file": "PR-INV-097/01-quickbooks-staging-heavy-duty-9919.png",
-     "caption": "Earlier look (Canadian location, for comparison only): Settings > QuickBooks at Staging Heavy Duty - 9919, as Admin",
-     "takenAt": "2026-12-22T10:10:10.414Z",
-     "version": "v26.50.3-b388dda",
-     "user": "Admin Shopview",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/administration/QuickBooks"
-    },
-    {
-     "file": "PR-INV-097/02-las-goku-quickbooks-accounts-before.png",
-     "caption": "Las Goku, Settings > QuickBooks BEFORE mapping: Accounts rows show \"Select Account\" (unmapped), as Admin",
-     "takenAt": "2026-12-22T11:02:17.784Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "Admin Shopview",
-     "browserTimeZone": "America/Detroit",
-     "route": "/administration/QuickBooks"
-    },
-    {
-     "file": "PR-INV-097/03-las-goku-quickbooks-accounts-after.png",
-     "caption": "Las Goku, Settings > QuickBooks AFTER mapping (left on purpose): every Accounts row mapped, Taxes row Exempt mapped, as Admin",
-     "takenAt": "2026-12-22T11:16:51.899Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "Admin Shopview",
-     "browserTimeZone": "America/Detroit",
-     "route": "/administration/QuickBooks"
-    },
-    {
-     "file": "PR-INV-097/04-step1-purchase-orders-list.png",
-     "caption": "Step 1: Parts › Purchase Orders as PR-INV-97 Tester at Las Goku; the row IGOKU-1 for PR-INV-97 Vendor, Ordered, $120.00, with its Receive button",
-     "takenAt": "2026-12-22T11:10:13.422Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "PR-INV-97 Tester (Account Access Mode)",
-     "browserTimeZone": "America/Detroit",
-     "route": ""
-    },
-    {
-     "file": "PR-INV-097/05-step2-receive-screen.png",
-     "caption": "Step 2: after clicking Receive on the IGOKU-1 row: the receive screen for PR-INV-97 Vendor with 3 PR-INV-97 Brake Pad at $40.00",
-     "takenAt": "2026-12-22T11:10:21.655Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "PR-INV-97 Tester (Account Access Mode)",
-     "browserTimeZone": "America/Detroit",
-     "route": ""
-    },
-    {
-     "file": "PR-INV-097/06-step3-vendor-invoice-number.png",
-     "caption": "Step 3: Vendor invoice # typed as PRINV97-1",
-     "takenAt": "2026-12-22T11:10:22.294Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "PR-INV-97 Tester (Account Access Mode)",
-     "browserTimeZone": "America/Detroit",
-     "route": ""
-    },
-    {
-     "file": "PR-INV-097/07-step4-qty-received-3.png",
-     "caption": "Step 4: Qty received 3",
-     "takenAt": "2026-12-22T11:10:22.936Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "PR-INV-97 Tester (Account Access Mode)",
-     "browserTimeZone": "America/Detroit",
-     "route": ""
-    },
-    {
-     "file": "PR-INV-097/08-step5-tax-field-selected.png",
-     "caption": "Step 5: the Tax field under Subtotal clicked",
-     "takenAt": "2026-12-22T11:10:23.536Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "PR-INV-97 Tester (Account Access Mode)",
-     "browserTimeZone": "America/Detroit",
-     "route": ""
-    },
-    {
-     "file": "PR-INV-097/09-step6-tax-6-00.png",
-     "caption": "Step 6: Tax 6.00 typed; Subtotal $120.00, Total shown",
-     "takenAt": "2026-12-22T11:10:24.488Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "PR-INV-97 Tester (Account Access Mode)",
-     "browserTimeZone": "America/Detroit",
-     "route": ""
-    },
-    {
-     "file": "PR-INV-097/11-step7-after-receive-parts.png",
-     "caption": "Step 7: after clicking Receive parts (1): the screen ShopView shows once the 3 brake pads are received",
-     "takenAt": "2026-12-22T11:10:33.709Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "PR-INV-97 Tester (Account Access Mode)",
-     "browserTimeZone": "America/Detroit",
-     "route": ""
-    },
-    {
-     "file": "PR-INV-097/12-vendor-invoices-list.png",
-     "caption": "Parts › Vendor Invoices as PR-INV-97 Tester: the row for vendor invoice PRINV97-1, PR-INV-97 Vendor",
-     "takenAt": "2026-12-22T11:10:43.198Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "PR-INV-97 Tester (Account Access Mode)",
-     "browserTimeZone": "America/Detroit",
-     "route": ""
-    },
-    {
-     "file": "PR-INV-097/13-vendor-invoice-PRINV97-1.png",
-     "caption": "The vendor invoice PRINV97-1 opened as PR-INV-97 Tester",
-     "takenAt": "2026-12-22T11:10:51.406Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "PR-INV-97 Tester (Account Access Mode)",
-     "browserTimeZone": "America/Detroit",
-     "route": ""
-    },
-    {
-     "file": "PR-INV-097/14-unexported-items-report-admin.png",
-     "caption": "Reports > Unexported Items at Las Goku after the receive: Customers (0), Vendors (0), Journal Entries (0), as Admin",
-     "takenAt": "2026-12-22T11:11:06.783Z",
-     "version": "v26.50.4-9ad9e84",
-     "user": "Admin Shopview",
-     "browserTimeZone": "America/Detroit",
-     "route": "/reports/unexported-items"
-    }
-   ]
-  },
-  "PR-S19-12": {
-   "tmsCaseId": 10007796,
-   "tmsLink": "https://shopview.testrail.io/index.php?/cases/view/10007796",
-   "title": "API: vendor invoice total is the amount owed, with freight and each charge",
-   "status": "LOOK ONLY - Open API is on for the staging organisation",
-   "location": "Staging Heavy Duty - 9919",
-   "locationTimeZone": "America/Edmonton (Mountain Time)",
-   "appTimeZoneSetting": "location time zone America/Edmonton",
-   "browserTimeZone": "America/Edmonton",
-   "userAndRole": null,
-   "records": null,
-   "settingsChanged": [],
-   "lookOnly": {
-    "where": "Settings (Administration) left menu → \"Open API\" (route /administration/open-api), tabs API Keys / Activity Log, link API Documentation, button Create API Key",
-    "orgFeature": "organisation feature \"openapi\" is on",
-    "existingKeys": 35,
-    "note": "The picture blurs the Key Prefix column. No key was made or changed. A tester needs their own key from Create API Key (or an existing one from its owner), and the vendor invoice PRS19-12-INV still has to be made (not asked in this task).",
-    "checkedAt": "2026-12-22T10:10:25.863Z"
-   },
-   "couldNotSetUp": null,
-   "sentencesForCase": [
-    "Have Open API access for the test company: on staging, Settings → \"Open API\" → \"Create API Key\" (Open API is on for the staging organisation)."
-   ],
-   "pictures": [
-    {
-     "file": "PR-S19-12/01-open-api-page.png",
-     "caption": "Settings → Open API page (API Keys tab) at Staging Heavy Duty - 9919, as Admin; the Key Prefix column is blurred",
-     "takenAt": "2026-12-22T10:10:25.863Z",
-     "version": "v26.50.3-b388dda",
-     "user": "Admin Shopview",
-     "browserTimeZone": "America/Edmonton",
-     "route": "/administration/open-api"
-    }
-   ]
-  }
- }
 }
