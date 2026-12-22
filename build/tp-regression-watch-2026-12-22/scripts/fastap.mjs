@@ -1,5 +1,5 @@
 import fs from 'fs';
-const [u,pw]=fs.readFileSync('/tmp/prod/creds','utf8').trim().split('\n'); const WO='0e599dd8-7c74-43ca-9192-a70a2aa9da56', LN='2ea69e10-930c-42a2-94e0-ab533a91fa2b';
+const [u,pw]=fs.readFileSync('/tmp/prod/creds','utf8').trim().split('\n'); const WO=process.argv[2], LN=process.argv[3];
 const H={Accept:'application/json','Content-Type':'application/json',Origin:'https://app.shopview.com',Referer:'https://app.shopview.com/'};
 const r=await fetch('https://api.shopview.com/api/login',{method:'POST',headers:H,body:JSON.stringify({username:u,password:pw})}); const ck=(r.headers.get('set-cookie')||'').match(/PHPSESSID=[^;]+/)[0]; console.log('login',r.status);
 const A=async(m,p,b)=>{const x=await fetch('https://api.shopview.com'+p,{method:m,headers:{...H,Cookie:ck},body:b?JSON.stringify(b):undefined}); return [x.status,(await x.text()).slice(0,250)];};
