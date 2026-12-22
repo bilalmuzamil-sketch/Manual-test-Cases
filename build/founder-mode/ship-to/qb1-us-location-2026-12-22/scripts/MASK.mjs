@@ -1,0 +1,1 @@
+export const MASK=()=>{ const re=/(Welcome|Good (morning|afternoon|evening)|Hi|Hello),?\s+\S|[\w.+-]+@[\w-]+\.[\w.]+/; const all=[...document.querySelectorAll('body *')].filter(el=>re.test(el.textContent||'')); for(const el of all){ if(![...el.children].some(c=>re.test(c.textContent||''))) el.style.filter='blur(7px)'; } };

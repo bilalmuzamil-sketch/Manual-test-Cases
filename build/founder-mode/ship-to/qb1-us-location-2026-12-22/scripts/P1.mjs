@@ -1,0 +1,22 @@
+import {boot,obs,saveObs,X} from './U.mjs'; import fs from 'fs';
+const H=await boot(); const p=H.p; const o=obs(); const US='fa9c21cd-8dcb-433f-9823-0644aae803ea'; const SF=X+'/proof-state.json';
+const S=fs.existsSync(SF)?JSON.parse(fs.readFileSync(SF)):{}; const save=()=>fs.writeFileSync(SF,JSON.stringify(S,null,1)); S.log=S.log||[];
+const C=async(m,path,body)=>{ const r=await H.call(m,path,body,US); S.log.push({t:new Date().toISOString(),m,path,status:r.status,resp:JSON.stringify(r.body).slice(0,250)}); save(); if(r.status>=300) throw new Error(path+' '+r.status+' '+JSON.stringify(r.body).slice(0,300)); return r.body; };
+try{
+  for(let t=0;t<2;t++){ await p.goto('https://qb1.qa.shopview.com/dashboard'); await p.waitForTimeout(5000); await p.locator('[data-test-id=profile_menu_button]').click(); await p.waitForTimeout(1200); const it=p.locator('.q-menu .q-item',{hasText:'Change Location'}).first(); const ml=(await it.innerText()).replace(/\s+/g,' '); if(/ZZAUTOTEST Ship To US/.test(ml)){ await p.keyboard.press('Escape'); break; } await it.click(); await p.waitForTimeout(2000); await p.getByText('ZZAUTOTEST Ship To US',{exact:true}).locator('visible=true').first().click(); await p.waitForTimeout(7000); }
+  if(!S.company){ const b=await C('POST','/customers/create',{name:'ZZAUTOTEST ST-QBUS Proof',notes:'ZZAUTOTEST Ship To US QuickBooks proof 22 Dec 2026',credit_term:'Net 30',country_code:'US',address_1:'1 Frank H Ogawa Plaza',city:'Oakland',state_or_province:'California',postal_code:'94612'}); S.company=b?.data?.id||b?.data?.company_id; save(); }
+  if(!S.contact){ const b=await C('POST','/contacts/create',{company_id:S.company,first_name:'ZZAUTOTEST',last_name:'QBUS Proof'}); S.contact=b?.data?.id||b?.data?.contact_id; save(); }
+  if(!S.vehicle){ const b=await C('POST','/vehicles/create',{company_id:S.company,customer_id:S.contact,unit:'ZZAUTOTEST QBUS',vin:'1FTBR3U84RKA22231'}); S.vehicle=b?.data?.id||b?.data?.vehicle_id; save(); }
+  if(!S.wo){ const b=await C('POST','/work-orders/create',{company_id:S.company,vehicle_id:S.vehicle,workplace_id:US,start_date:new Date().toISOString().slice(0,10),is_vehicle_here:true,type:'service',mileage:1000}); S.wo=b?.data?.id||b?.data?.work_order_id; save(); }
+  let v=(await C('GET','/work-orders/view/'+S.wo)).data; S.woNumber=v.work_order?.display_number; S.woWorkplace=v.work_order?.workplace_id||v.work_order?.work_place_id; save();
+  if(!S.contactSet){ await C('POST','/work-orders/change-contact',{work_order_id:S.wo,contact_id:S.contact}); S.contactSet=1; save(); }
+  if(!S.line){ const l=await C('POST','/work-orders/lines/create',{work_order_id:S.wo,line_name:'ZZAUTOTEST QBUS Labor',description:'ZZAUTOTEST labor for the QuickBooks proof',status:'authorized',is_authorized_to_repair:true,is_diagnosis:false,is_parts_required_are_authorized:true,is_warranty:false,time_estimate:1,fixed_price:1,fixed_line_total:100,fixed_line_labor_price:100,fixed_line_parts_price:0}); S.line=l?.data?.line_id; save();
+  }
+  v=(await C('GET','/work-orders/view/'+S.wo)).data; const ln=(v.lines||v.work_order?.lines||[]).find(x=>(x.id||x.line_id)===S.line)||{}; S.lineNow={total:ln.line_total??ln.total, fixed:ln.fixed_price, status:ln.status, keys:Object.keys(ln).slice(0,40).join(',')}; save();
+  if(!S.story){ await C('POST','/work-orders/lines/change-story',{line_id:S.line,tech_story:'ZZAUTOTEST labor',work_order_id:S.wo}); S.story=1; save(); }
+  if(!S.lineDone){ await C('POST','/work-orders/lines/change-status',{line_id:S.line,work_order_id:S.wo,status:'complete'}); S.lineDone=1; save(); }
+  v=(await C('GET','/work-orders/view/'+S.wo)).data; S.before={status:v.work_order?.status,sub_total:v.work_order?.sub_total,tax:v.work_order?.tax_total??v.work_order?.tax,total:v.work_order?.total,shipTo:JSON.stringify(v.work_order?.ship_to||v.ship_to||null).slice(0,300)}; save();
+  await p.goto(`https://qb1.qa.shopview.com/workorders/${S.wo}/lines`); await p.waitForTimeout(8000); await H.shot(o,'p01-proof-work-order-before-invoice.png','ZZAUTOTEST Ship To US: work order for ZZAUTOTEST ST-QBUS Proof, one Labor line $100.00, before the invoice',{fullPage:true});
+  S.buttons=await p.evaluate(()=>[...document.querySelectorAll('[data-test-id*=invoice i],[data-test-id*=review i]')].filter(e=>e.offsetParent).map(e=>e.getAttribute('data-test-id')+' = '+(e.innerText||'').replace(/\s+/g,' ').trim())); save();
+}catch(e){ S.err=String(e).slice(0,400); save(); }
+console.log(JSON.stringify({...S,log:S.log.slice(-6)},null,1).slice(0,3500)); await H.b.browser.close();
