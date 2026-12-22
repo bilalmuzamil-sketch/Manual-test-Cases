@@ -291,6 +291,8 @@ exec(open(os.path.join(HERE, "drafts_after_labels.py")).read()) if os.path.exist
 # QuickBooks, Canada and US: needs us-addresses.json, written from the US location set-up
 if os.path.exists(os.path.join(HERE, "us-addresses.json")): exec(open(os.path.join(HERE, "drafts_quickbooks.py")).read())
 
+exec(open(os.path.join(HERE, "drafts_staging_qb.py")).read())
+
 # proposals for the readiness check. V35-9 and V35-10 cannot be run by hand and FAIL that gate on purpose ("not manual"): they are left out of the
 # gate file, are never written by the normal route, and wait for the QA lead's own yes to go into "Not runnable by a manual tester".
 NOT_MANUAL = {"V35-9", "V35-10"}
