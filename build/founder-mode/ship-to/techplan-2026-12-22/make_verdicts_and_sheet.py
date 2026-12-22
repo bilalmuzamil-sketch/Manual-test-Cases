@@ -1,0 +1,273 @@
+"""Ship To (FM), tech plan revisions 8-10 (file of 22 Dec 2026): a verdict for every live case and the sheet rows (TP-76 on).
+Read only. Inputs: source-check-2026-12-22/tms-live-2026-12-22.json (423 live cases, read 22 Dec), source-check DRAFTS, this folder's DRAFTS."""
+import json, os, re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SUITE = os.path.dirname(HERE)
+live = json.load(open(os.path.join(SUITE, "source-check-2026-12-22", "tms-live-2026-12-22.json")))
+sc_drafts = json.load(open(os.path.join(SUITE, "source-check-2026-12-22", "DRAFTS-2026-12-22.json")))
+mine = json.load(open(os.path.join(HERE, "DRAFTS-TECHPLAN-2026-12-22.json")))
+
+GEN = ("Tech plan revisions 8-10 change nothing this case checks: the plan's Section 1 is PRD v33 word for word (188/188, script), and none of "
+       "the 76 changed blocks (260 new lines, all read) touches this behaviour.")
+# PRD code -> what the new plan says, for the codes the 260 changed lines touch
+CODE = {
+    "S5-E3": "Plan D40/Phase 10 builds Create Invoice as busy during a save (Continue waits). The case follows the PRD's 'waits' and stays (Rule 144); PO question 35 revised to name the plan's lines. New sister cases TP22-N2 (part sale) and TP22-N15 (button at the top).",
+    "S5-E4": "Plan D40 locks the field while a pick saves. The case follows the PRD; PO question 35.",
+    "S5-E5": "Plan D40 keeps the Edit Address window up until the edit and re-read finish. The case follows the PRD; PO question 35.",
+    "S11-R9": "Plan Phase 9/10: Print Work Order hides a Ship To equal to the customer's own address (same as the PRD) and is unavailable during a save (PO question 35, revised to name S11-R9). Case agrees with the PRD; stays.",
+    "S9-N2": "Plan Phase 9 builds v33 S9-N2 (charges-nothing customer keeps own tax; no toast, no tax entry, L1264). Agrees with the case.",
+    "S9-R8": "Plan Phase 9 builds S9-R8 (turned-off settings). Agrees with the case.",
+    "S1-N2": "Plan Phase 9 hides the field and help line on Counter Sale (S1-N2 v28). Agrees.",
+    "S5-N2": "Plan Phase 9 fixes history mode comparing with the customer's address. Case agrees; new case TP22-N1 adds a Ship To equal to the customer's own address; fallback for old versions is PO question 39.",
+    "S5-N6": "Plan D38/Phase 9 uses one same-address rule for the card, the printouts and Print Work Order. Agrees.",
+    "S9-E1": "Plan SR-16 refreshes the in-use flag at creation, invoice and reversal; not on deletion (PO question 38). Case agrees; new cases TP22-N3/N4/N5.",
+    "S4-R2": "Plan limits the pre-select to Add Address (PO question 37). This case uses Add Address, so both readings agree; new held case TP22-N13 covers Edit Address.",
+    "S10-R7": "Plan bug fix B2: deleting a saved address no longer stamps documents. Case agrees; new case TP22-N12 checks the Public API update time.",
+    "S10-R3": "Plan SR-2: the field names the document's own copy while the list shows live names. Case agrees; new case TP22-N14 covers a rename.",
+    "S1-R11": "Plan D11 amendment (window never closes on a route change) and the close-guard race fix. Case agrees; new cases TP22-N7, N8, N10.",
+    "S3-N6": "Plan SR-11 asset-save lock and fix b6a895811f. Case agrees; new case TP22-N9 and CHANGE 10005613.",
+    "S7-R5": "Plan SR-11 asset-save lock. Case agrees; new case TP22-N9.",
+    "S11-R10": "Plan develop merge: a sent invoice email version replays the printed Ship To. Case agrees; new case TP22-N11.",
+    "S11-R5": "Plan Phase 4 review: the banner keeps the phone on one line too. See CHANGE 10005936; other banner cases agree.",
+    "S12-R3": "Plan Phase 9 'already built' S12-R3 (one tax entry, row lock). Agrees.",
+    "S2-R2": "Plan Phase 9 'already built' S2-R2 v27. Agrees.",
+    "S8-R5": "Plan Phase 9 'already built' S8-R5 v29. Agrees.",
+    "S15-R2": "Plan: Public API unchanged; B2 keeps its update time still. Agrees; new case TP22-N12.",
+}
+SPECIAL = {
+    "10005546": "CONFIRMED (still held on PO question 34, which the new plan does not settle: Section 1 keeps Edit Work Order in S1-R11).",
+    "10005547": "CONFIRMED (still held on PO question 34, which the new plan does not settle).",
+    "10006550": "CONFIRMED. Plan D40 'Create Invoice shows busy and can't be pressed while a Ship To change saves' (L751, L1376) differs from the PRD's 'waits'; the case follows the PRD and is not held (Rule 144); PO question 35 revised. Plan L1336 names this exact gap (old Ship To invoiced, then M1): risk-map row 1336.",
+    "10006551": "CONFIRMED. Plan D40 keeps the PRD's wait for Continue in 'Discount exceeds subtotal' (L751): plan and PRD agree; the two failure messages are PO question 36 (revised).",
+    "10006552": "CONFIRMED. Plan locks the field during a pick (D40); the case follows the PRD's S5-E4; PO question 35.",
+    "10006557": "CONFIRMED. Plan keeps the Edit Address window up until the edit and re-read finish (D40); the case follows the PRD's S5-E5; PO question 35.",
+    "10006553": "CONFIRMED. Plan: Print Work Order 'unavailable until the save and the re-read finish' (L751, L1369, L1605) vs the PRD's S11-R9 'waits'; the case follows the PRD and is not held; PO question 35 revised to name S11-R9.",
+    "10006538": "CONFIRMED. Plan SR-16 recomputes the flag on InvoiceCreatedEvent ('Create Invoice and Close'), so the Invoiced state frees the tax whichever way it was invoiced; this case checks that state.",
+    "10005710": "CONFIRMED (in use while Open, set by a pick). New sister cases TP22-N3 (starts on a default), TP22-N4 (after reversal), TP22-N5 (after deleting the work order).",
+    "10005629": "CONFIRMED. Risk-map rows 651, 730, 1026, 1437 (row-lock re-check race).",
+    "10006556": "CONFIRMED. Risk-map rows 651, 1199 (409 refetch keeps the old value). New sister case TP22-N6 (a pick refused because the address was deleted in another tab).",
+    "10005717": "CONFIRMED. Plan SR-2 (field shows the document's own copy) agrees; the case checks the street. New sister case TP22-N14 checks a rename.",
+    "10005623": "CONFIRMED. Plan Phase 9 history-mode fix: a different Ship To is still shown. New sister case TP22-N1 (equal address hidden).",
+    "10005624": "CONFIRMED. Plan Phase 9: This customer still not shown in history mode.",
+}
+
+verd = {}
+for c in sorted(live, key=lambda x: x["id"]):
+    cid = str(c["id"])
+    codes = re.findall(r"S\d{1,2}-[A-Z]{1,2}\d{1,2}", c.get("refs") or "")
+    if cid in mine:
+        v, why = "CHANGE", mine[cid]["why"]
+    elif cid in SPECIAL:
+        v, why = "CONFIRMED", SPECIAL[cid]
+    else:
+        hits = [f"{k}: {CODE[k]}" for k in dict.fromkeys(codes) if k in CODE]
+        v, why = "CONFIRMED", (" ".join(hits) if hits else GEN)
+    if cid in sc_drafts:
+        why += (" Already has a v33 draft in source-check-2026-12-22/DRAFTS-2026-12-22.json; the new plan agrees with that draft, "
+                "so no further change is drafted here.")
+    verd[cid] = {"verdict": v, "title": c["title"], "section": c["_path"], "refs": c.get("refs"),
+                 "link": f"https://tms.shopview.com/cases/{cid}", "last_edit": c["updated_at"], "reason": why}
+
+new = {k: {"verdict": "NEW", "title": d["title"], "section": d["section"], "refs": d["refs"], "held_on": d.get("held_on"), "reason": d["why"]}
+       for k, d in mine.items() if d["kind"] == "NEW"}
+counts = {x: sum(1 for v in verd.values() if v["verdict"] == x) for x in ("CONFIRMED", "CHANGE", "RETIRE")}
+counts["NEW"] = len(new)
+out = {
+    "feature_squad": "Ship To (FM)",
+    "source": "sources/TECH-PLAN-Ship-To-2026-12-22.md (revisions 8-10, readiness 21 Dec 2026, PRD v33), 267,374 bytes, 1,654 lines, read 100% (READING-NOTES.md)",
+    "against": "PRD v33 (21 Dec 2026, Chris Ward); 423 live TMS cases read 22 Dec 2026 (all created and last edited by TMS user 4; none edited by anyone else in the last 5 days)",
+    "counts": counts,
+    "retire_note": "No case is retired or merged, so no Rule 155 coverage proof is needed.",
+    "source_check_drafts": {k: "CONFIRMED: the new plan agrees with this draft (Phase 9 builds v33 S9-N2/S9-R8; Rule 149/151 staging moves untouched by the plan)"
+                            for k in sc_drafts},
+    "questions": {"34": "unchanged (not settled by the plan)", "35": "revised (adds S11-R9 Print Work Order, part sale and top-of-work-order Create Invoice; Continue keeps the wait)",
+                  "36": "revised (carries both 'Invoice not created ...' messages)", "37": "NEW (S4-R2 pre-select in Edit Address)",
+                  "38": "NEW (S9-E1 tax flag after a document is deleted)", "39": "NEW (S5-N2 history mode when the saved version has no customer address)"},
+    "cases": verd, "new_cases": new,
+}
+json.dump(out, open(os.path.join(HERE, "VERDICTS-TECHPLAN-2026-12-22.json"), "w"), indent=1, ensure_ascii=False)
+print(counts)
+
+# ------------------------------------------------------------------ sheet rows (skill 23, neutral wording)
+W = "Waiting on the PO (question {})"
+A_ = "D. Same meaning in both documents; the tech plan gives the detail a tester needs"
+C_ = "C. The tech plan covered a detail the PRD did not mention yet (not yet confirmed by the PO; the case cites the plan)"
+rows = [
+ dict(finding="TP-76", group=W.format(35), topic="A click or a second pick while the Ship To is still saving",
+      example="Work order, Ship To 'This customer', $100.00 part. Pick 'North Yard' (tax 12%) and click Create Invoice within a second. PRD: the click is taken, the invoice waits and shows $112.00. Plan: the button is busy, the click is not taken; click again after the save, then $112.00.",
+      what_the_prd_said="S5-E3: \"If Create Invoice ... is clicked while a Ship To change is still saving, the invoice waits for the save and takes the newly picked Ship To and its tax.\" S11-R9: Print Work Order waits the same way.",
+      what_the_tech_plan_said="D40 (rev 9-10): \"Create Invoice shows busy and can't be pressed while a Ship To change saves; Continue ... waits\"; \"Print Work Order stays unavailable until the save and the re-read finish\"; held on the Finance tab, the button at the top of the work order, the lines' bar and the part sale.",
+      how_settled="Waiting on the PO (question 35, revised 22 Dec).",
+      if_only_prd="Cases expect the click to be taken; a build that greys the button would be reported as a bug.",
+      if_only_tech_plan="Cases would expect a greyed button the PRD does not describe.",
+      what_we_changed_in_the_cases="No live case changed (Rule 144: the PRD is clear, the cases follow it, not held). NEW drafts TP22-N2 (part sale) and TP22-N15 (button at the top).",
+      what_the_update_protects_against="An invoice made with the old Ship To and tax (plan L1336) passing unnoticed on the part sale and the top button.",
+      risk="Medium", kind_of_difference="tech plan describes it differently from the PRD"),
+ dict(finding="TP-77", group=W.format(36), topic="The two messages when Create Invoice cannot go ahead",
+      example="Turn off the network, pick a Ship To, click Create Invoice: no invoice, message 'Invoice not created. The Ship To change is waiting for a connection.'",
+      what_the_prd_said="S5-E3: \"If the change cannot be saved or the invoice cannot be created, a message says why.\"",
+      what_the_tech_plan_said="D40 and Phase 10: \"Invoice not created. The Ship To change could not be saved.\" / \"Invoice not created. The Ship To change is waiting for a connection.\"",
+      how_settled="Waiting on the PO (question 36, revised to carry both messages).",
+      if_only_prd="Cases check that 'a message says why', without exact words.",
+      if_only_tech_plan="Cases would check two exact texts the PRD does not hold.",
+      what_we_changed_in_the_cases="None yet; a case is added for the offline message once answered.",
+      what_the_update_protects_against="A silent failure (no invoice and no message) passing.", risk="Low",
+      kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-78", group=W.format(37), topic="Tax pre-fill in Edit Address on a saved address set to Default Tax Settings",
+      example="Saved address 'North Yard' on Default Tax Settings; in Edit Address change the street to one another document uses with 'HST BC (12%)'. PRD as we read it: Taxes changes to HST BC (12%). Plan: stays Default Tax Settings and shows the 'Used before' hint.",
+      what_the_prd_said="S4-R2: \"... the most recently updated one's tax is pre-selected, only if no tax is picked yet.\" S4-R1: \"'Default Tax Settings' means no Ship To tax.\"",
+      what_the_tech_plan_said="Phase 6 (SR-10/SR-1): \"pre-select only when empty — in Add Address only; on Edit Address a saved 'Default Tax Settings' is a choice and gets the hint alone\".",
+      how_settled="Waiting on the PO (question 37).",
+      if_only_prd="A case would expect the pre-fill in Edit Address; the plan's build would be reported as a bug.",
+      if_only_tech_plan="No case would check the PRD's reading.",
+      what_we_changed_in_the_cases="NEW draft TP22-N13, held on question 37 (the PRD sentence reads both ways for a saved address, Rule 58). The four live pre-fill cases use Add Address: both readings agree.",
+      what_the_update_protects_against="A saved tax choice changing without the user noticing, or a correct build reported as a bug.",
+      risk="Medium", kind_of_difference="tech plan describes it differently from the PRD"),
+ dict(finding="TP-79", group=W.format(38), topic="Deleting a tax after the only open work order using it was deleted",
+      example="Tax 'HST 12%' used only by open work order WO-1's Ship To. Delete WO-1, open Settings → Taxes, click the tax. PRD: Delete can be clicked. Plan: Delete may stay greyed out until the next Ship To tax change in the organization.",
+      what_the_prd_said="S9-E1: \"A tax used by an Open document's Ship To counts as in use and cannot be deleted in Settings.\"",
+      what_the_tech_plan_said="§9 D20: \"**Not** on document deletion (SR-5, accepted) ... a stale flag only ever blocks a delete ... The flag corrects itself at the next recompute in the organization.\"",
+      how_settled="Waiting on the PO (question 38).",
+      if_only_prd="The case expects Delete to be available straight away; the plan's build would fail it.",
+      if_only_tech_plan="No case would check that an unused tax can be deleted.",
+      what_we_changed_in_the_cases="NEW draft TP22-N5, follows the PRD, not held (Rule 144).",
+      what_the_update_protects_against="A user unable to delete an unused tax with no way to tell why.", risk="Medium",
+      kind_of_difference="tech plan describes it differently from the PRD"),
+ dict(finding="TP-80", group=W.format(39), topic="History mode when an old saved version holds no customer address",
+      example="Work order saved before the release, Ship To equal to the customer's own address; open an old version in history mode. PRD: no Ship To field. Plan: the address counts as 'not loaded', so the Ship To may show.",
+      what_the_prd_said="S5-N2: \"In history mode the field is read-only and shown only when it differs from the customer's own address.\"",
+      what_the_tech_plan_said="Phase 9: keep the address fields \"when the history payload's company carries them ... If it doesn't, treat a company with no address fields as 'not loaded'\".",
+      how_settled="Waiting on the PO (question 39).",
+      if_only_prd="Old versions would be expected to hide an equal Ship To.",
+      if_only_tech_plan="A case would accept the Ship To showing on old versions.",
+      what_we_changed_in_the_cases="NEW draft TP22-N1 uses versions made after the release (both readings agree), so it is not held.",
+      what_the_update_protects_against="The customer's own address showing as a separate Ship To in history.", risk="Low",
+      kind_of_difference="tech plan's rule covers more than the PRD's wording did"),
+ dict(finding="TP-81", group=A_, topic="History mode hides a Ship To equal to the customer's own address",
+      example="Customer at 1301 Ellis Street, V1Y 1Z3; work order Ship To '1301 ELLIS STREET,' V1Y1Z3. Open an earlier version: no Ship To field.",
+      what_the_prd_said="S5-N2 and S5-N6 (capitals, commas, extra spaces and the ZIP space ignored).",
+      what_the_tech_plan_said="Phase 9: narrowCompany() \"keeps only id, name and the credit fields, so sameAddress() never matches there and the card shows every Ship To as different\" (fixed); walk: \"a Ship To equal to the customer's address isn't shown on the card (S5-N2)\".",
+      how_settled="Same meaning; no question.", if_only_prd="The rule was there, but no case checked an equal address in history mode.",
+      if_only_tech_plan="Same case.", what_we_changed_in_the_cases="NEW draft TP22-N1.",
+      what_the_update_protects_against="Every Ship To showing as different in history mode.", risk="Medium",
+      kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-82", group=A_, topic="Create Invoice timing on a part sale and from the button at the top of the work order",
+      example="Part sale, pick 'Yard' (12%), click Create Invoice within a second: invoice $112.00 with 'Yard'.",
+      what_the_prd_said="S5-E3 covers every Create Invoice on a Story 5 document.",
+      what_the_tech_plan_said="Phase 10: held \"(work order and part sale)\"; \"the header button and the lines bulk bar are held\".",
+      how_settled="Same meaning (the waiting behaviour itself is question 35).", if_only_prd="Only the Finance tab's button had a case.",
+      if_only_tech_plan="Same cases, with the busy reading.", what_we_changed_in_the_cases="NEW drafts TP22-N2 and TP22-N15; the lines' bar is listed for Build Verification (label not traced).",
+      what_the_update_protects_against="An invoice made with the old Ship To and tax.", risk="High",
+      kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-83", group=A_, topic="When a Ship To tax counts as in use: new document and after reversal",
+      example="Customer default Ship To with tax 'HST 12%'; create a work order: Settings → Taxes greys out Delete. Invoice, then reverse: greyed out again.",
+      what_the_prd_said="S9-E1 and the State by action table (\"Reverse the invoice ... The work order is Open again\").",
+      what_the_tech_plan_said="SR-16: recompute \"at creation (opener and part-sale create), and from the two invoice subscribers\" (created; reversed and Close reopen).",
+      how_settled="Same meaning; no question.", if_only_prd="Only a pick and an invoice were tested.", if_only_tech_plan="Same cases.",
+      what_we_changed_in_the_cases="NEW drafts TP22-N3, TP22-N4.", what_the_update_protects_against="An in-use tax being deleted from under an open document.",
+      risk="Medium", kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-84", group=A_, topic="A Customer card pick refused because the address was deleted in another tab",
+      example="Tab 2 deletes 'Depot'; tab 1 picks 'Depot': red toast, field back to 'Yard', list no longer shows 'Depot'.",
+      what_the_prd_said="Story 5 Error Handling: \"If a save fails, the app's standard error toast shows and the field keeps its previous value.\"",
+      what_the_tech_plan_said="Phase 7 SR-14/SR-13: the toast shows the server's text \"(e.g. \"'Ship To address' was not found.\")\", the address book re-reads, \"a refused card pick puts the previous value back in the field\".",
+      how_settled="Same meaning; the toast text is the plan's example.", if_only_prd="Only the invoiced refusal had a case.",
+      if_only_tech_plan="Same case, with the exact text.", what_we_changed_in_the_cases="NEW draft TP22-N6.",
+      what_the_update_protects_against="A silent failure or a field showing an address that no longer exists.", risk="Medium",
+      kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-85", group=C_, topic="The browser's Back button does not close Edit Customer or New Work Order",
+      example="Open Edit Customer, press the browser's Back button: the window stays open.",
+      what_the_prd_said="Silent (S1-R11 names the close X, Cancel and Escape only).",
+      what_the_tech_plan_said="D11 amendment: \"the two windows add no-route-dismiss ... to keep today's 'never closes on a route change'\".",
+      how_settled="Kept as today (the PRD is silent; Rule 96).", if_only_prd="No case; a window closing on Back would lose typed changes unnoticed.",
+      if_only_tech_plan="Two cases.", what_we_changed_in_the_cases="NEW drafts TP22-N7, TP22-N8.",
+      what_the_update_protects_against="Typed changes lost when the page changes.", risk="Low",
+      kind_of_difference="tech plan covers a detail the PRD did not mention yet"),
+ dict(finding="TP-86", group=A_, topic="Edit Asset and Edit Customer adding the same Name at the same time",
+      example="Tab 1 Edit Customer adds 'Yard' and saves; tab 2 Edit Asset added 'Yard' and saves: 'Name already used', nothing kept.",
+      what_the_prd_said="S3-N6 and Story 3 Error Handling (server refuses \"Name already used\"; the window stays open).",
+      what_the_tech_plan_said="D31 / SR-11: the asset save takes the customer's ShipToAddressBookLock \"before any read it decides on\".",
+      how_settled="Same meaning; no question.", if_only_prd="Two windows of one customer were never tested together.",
+      if_only_tech_plan="Same case.", what_we_changed_in_the_cases="NEW draft TP22-N9.",
+      what_the_update_protects_against="Two saved addresses with one Name.", risk="Medium",
+      kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-87", group=A_, topic="A change typed as Edit Customer opens still counts for the close question",
+      example="Open Edit Customer and type straight away; click X: 'Are you sure you want to close this dialog?'",
+      what_the_prd_said="S1-R11: with a change, it asks first.",
+      what_the_tech_plan_said="Section 0, fix c1859e7e4a: \"CustomerDialog's close guard waits for beforeShow (race with the lazy dialog shell)\".",
+      how_settled="Same meaning; no question.", if_only_prd="No case acted as the window opened.", if_only_tech_plan="Same case.",
+      what_we_changed_in_the_cases="NEW draft TP22-N10.", what_the_update_protects_against="Typed changes lost without the question.",
+      risk="Medium", kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-88", group=A_, topic="A new address saved from the Customer card never flags itself",
+      example="Card → Add Address 'Yard', save box ticked, Save: closes with no 'Name already used' or 'Already saved as' flash.",
+      what_the_prd_said="S3-N6/S3-N3 compare with another saved address.",
+      what_the_tech_plan_said="Section 0, fix b6a895811f: \"a new address saved to the customer no longer flags itself ... while the Customer card re-reads\".",
+      how_settled="Same meaning; no question.", if_only_prd="The case ended at 'the window closes'.", if_only_tech_plan="Same change.",
+      what_we_changed_in_the_cases="CHANGE 10005613 (result extended; one step added).",
+      what_the_update_protects_against="A false 'Name already used' on a brand new address.", risk="Medium",
+      kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-89", group=A_, topic="The History version of an emailed invoice shows the printed Ship To",
+      example="Invoice emailed with Ship To 'Yard'; open that History version: Ship To 'Yard'.",
+      what_the_prd_said="S11-R10: \"An invoice prints the Ship To it was created with\".",
+      what_the_tech_plan_said="Section 0, develop merge: \"a sent version replays the Ship To it printed\".",
+      how_settled="Same meaning; no question.", if_only_prd="No case opened a sent version.", if_only_tech_plan="Same case.",
+      what_we_changed_in_the_cases="NEW draft TP22-N11 (entry label to be confirmed by Build Verification).",
+      what_the_update_protects_against="A sent invoice's record losing its Ship To.", risk="Medium",
+      kind_of_difference="tech plan names a specific printout"),
+ dict(finding="TP-90", group=A_, topic="Deleting a saved address leaves invoiced work orders' API update time alone",
+      example="Note the Public API updated_at of invoiced WO-6; delete its saved Ship To address; the time is unchanged.",
+      what_the_prd_said="S10-R7: \"Deleting a saved address never changes a document\"; S15-R2: the Public API is unchanged.",
+      what_the_tech_plan_said="Bug fix B2: the delete \"also stamps wo.updatedAt ... Invoiced and Paid ones included\" (fixed; manual checklist step 8).",
+      how_settled="Same meaning; no question.", if_only_prd="No case looked at the update time.", if_only_tech_plan="Same case.",
+      what_we_changed_in_the_cases="NEW draft TP22-N12 (Public API folder, REST client like the other Public API cases).",
+      what_the_update_protects_against="Integrations re-pulling old invoiced documents for nothing.", risk="High",
+      kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-91", group=C_, topic="The Ship To banner keeps the phone number on one line",
+      example="Long Ship To name and city; the banner wraps; '(250) 555-0127' prints whole on one line.",
+      what_the_prd_said="S11-R5: name · street · city line · phone, wrapping onto a second line (no rule for where it breaks).",
+      what_the_tech_plan_said="Phase 4 review: \"the phone is kept on one line too ... so '(250) 555-0100' never splits.\"",
+      how_settled="Tech plan detail, not yet confirmed by the PO; the case cites the plan.", if_only_prd="No case looked at the phone.",
+      if_only_tech_plan="Same change.", what_we_changed_in_the_cases="CHANGE 10005936 (phone check added).",
+      what_the_update_protects_against="A phone number split across lines on a printed invoice.", risk="Low",
+      kind_of_difference="tech plan covers a detail the PRD did not mention yet"),
+ dict(finding="TP-92", group=A_, topic="After 'Just The Saved Address' renames an address, the work order keeps the old name",
+      example="Rename 'Yard' to 'North Yard' with Just The Saved Address: the work order still reads 'Yard'; the list shows 'North Yard'.",
+      what_the_prd_said="S10-R3: documents keep their copy.",
+      what_the_tech_plan_said="Phase 7 SR-2: \"the field names the document's own (frozen) Ship To while list rows show the live names\".",
+      how_settled="Same meaning; no question.", if_only_prd="Only the street was checked.", if_only_tech_plan="Same case.",
+      what_we_changed_in_the_cases="NEW draft TP22-N14.", what_the_update_protects_against="A document showing a name it does not hold.",
+      risk="Medium", kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-93", group=C_, topic="Ship To address lines keep the customer address length (255)",
+      example="Address 1 of 255 characters saves on a Ship To as on a customer.", what_the_prd_said="Silent on lengths.",
+      what_the_tech_plan_said="D8 amendment: match keys hashed \"so the column width never limits the address fields, which keep the customer address lengths (255)\".",
+      how_settled="Listed for the PO's awareness; no question (same as today's customer address).", if_only_prd="No length case.",
+      if_only_tech_plan="A 255-character case.", what_we_changed_in_the_cases="None: the PRD is silent and 255 is the customer address length today; long lines wrapping on the printout are checked by 10005936; no 255-character boundary case added (named in the report).",
+      what_the_update_protects_against="n/a", risk="Low", kind_of_difference="tech plan covers a detail the PRD did not mention yet"),
+ dict(finding="TP-94", group=A_, topic="Other-customer suggestions stop after 1,000 customers",
+      example="Not reachable by hand (needs more than 1,000 matching customers filtered out before 5 survive).",
+      what_the_prd_said="S6-R7: at most 5 suggestions.", what_the_tech_plan_said="\"a safety cap of 20 batches (1,000 customers)\".",
+      how_settled="Same meaning; no question.", if_only_prd="5-cap cases.", if_only_tech_plan="Same.",
+      what_we_changed_in_the_cases="None.", what_the_update_protects_against="n/a", risk="Low",
+      kind_of_difference="tech plan gives the detail a tester needs"),
+ dict(finding="TP-95", group=A_, topic="Design copy the plan names",
+      example="n/a", what_the_prd_said="n/a", what_the_tech_plan_said="Design baseline 1796614122-dde8.",
+      how_settled="Our design check uses the newer copy 1797919764-a259; no plan behaviour depends on the difference.",
+      if_only_prd="n/a", if_only_tech_plan="n/a", what_we_changed_in_the_cases="None.", what_the_update_protects_against="n/a", risk="Low",
+      kind_of_difference="documents written at different times"),
+ dict(finding="TP-96", group=A_, topic="Close also frees a Ship To tax",
+      example="Close a work order with a Ship To tax (it invoices): the tax can then be deleted.",
+      what_the_prd_said="S9-E1: once Invoiced, the Ship To no longer blocks deleting the tax.",
+      what_the_tech_plan_said="SR-16: subscribers on InvoiceCreatedEvent (\"Create Invoice and Close\").",
+      how_settled="Same meaning; no question.", if_only_prd="The Invoiced-state case covers it.", if_only_tech_plan="Same.",
+      what_we_changed_in_the_cases="None (C10006538 checks the Invoiced state).", what_the_update_protects_against="n/a", risk="Low",
+      kind_of_difference="tech plan gives the detail a tester needs"),
+]
+sheet = {"sheet": "Ship To – PRD and tech plan differences and how each was settled (tech plan revisions 8-10, 22 Dec 2026)",
+         "continues": "TP-01 to TP-75 (answers-2026-12-07 and techplan-2026-12-09)",
+         "tms_link_pattern": "https://tms.shopview.com/cases/NUMBER",
+         "summary": {"rows": len(rows), "waiting_on_po": [r["finding"] for r in rows if r["group"].startswith("Waiting")],
+                     "risk_counts": {k: sum(1 for r in rows if r["risk"] == k) for k in ("High", "Medium", "Low")},
+                     "note": "A PRD and a tech plan are written at different times and for different readers, so differences are expected."},
+         "rows": rows}
+json.dump(sheet, open(os.path.join(HERE, "TECH-PLAN-SHEET-ROWS-2026-12-22.json"), "w"), indent=1, ensure_ascii=False)
+print(len(rows), "sheet rows", sheet["summary"]["risk_counts"])

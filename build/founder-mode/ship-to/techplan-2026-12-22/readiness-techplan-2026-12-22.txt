@@ -1,0 +1,147 @@
+cases 17 | hard problems 0 | 'does not / never' results to read for a control 14
+READ-CONTROL 10005613: - Neither "Name already used" nor "Already saved as ST-S5-7 Yard" shows under Name or Address 1 at any moment before the window closes: the new address is never
+READ-CONTROL 10005936: - The banner wraps onto a second line, and "Lake Country & Oyama Okanagan Centre" is never split across the two lines.
+READ-CONTROL 10005936: - The phone number "(250) 555-0127" prints whole on one line; it is never split across the two lines.
+READ-CONTROL TP22-N2: - If the Ship To change cannot be saved or the invoice cannot be created, a message says why. The page never stays as it was with no invoice and no message.
+READ-CONTROL TP22-N3: - The "Edit Tax" window opens and its "Delete" button can be clicked (it is not greyed out): a tax held only by a saved address is not in use.
+READ-CONTROL TP22-N4: - The "Edit Tax" window opens and its "Delete" button can be clicked (it is not greyed out): an invoiced work order's Ship To no longer blocks the tax.
+READ-CONTROL TP22-N5: - The "Edit Tax" window opens and its "Delete" button can be clicked (it is not greyed out): no open document uses the tax any more.
+READ-CONTROL TP22-N6: - The list shows "ST-TP-6 Yard" and no longer shows "ST-TP-6 Depot": the list was read again.
+READ-CONTROL TP22-N7: - The Edit Customer window stays open: going back a page never closes it.
+READ-CONTROL TP22-N8: - The New Work Order window stays open: going back a page never closes it.
+READ-CONTROL TP22-N9: - Nothing from this save is kept.
+READ-CONTROL TP22-N10: - Edit Customer does not close at once.
+READ-CONTROL TP22-N12: - "ST-API-6 Yard" is no longer listed (held until Save).
+READ-CONTROL TP22-N15: - If the Ship To change cannot be saved or the invoice cannot be created, a message says why. The page never stays as it was with no invoice and no message.
+
+=== SAMPLE for the coordinator to read in full (4 cases) ===
+
+----- TP22-N11: The History version of an emailed invoice shows the Ship To it printed
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-TP-11 Shop", with an email address you can read, whose own address is 1311 Bernard Avenue, Kelowna, British Columbia V1Y 6N3, with a saved Ship To address "ST-TP-11 Yard" at 2311 Water Street, Kelowna, British Columbia V1Y 9R8.
+ - Have a work order for "ST-TP-11 Shop" created for this test whose Ship To is "ST-TP-11 Yard", invoiced, and whose invoice was emailed to the customer from the app (work order ST-TP-11).
+STEPS
+- Open work order ST-TP-11 in history mode on the version saved when its invoice was emailed.
+ - Open that version's invoice.
+Step 1:
+ - That version of work order ST-TP-11 opens in history mode.
+Step 2:
+ - The invoice shows a "Ship To" block with "ST-TP-11 Yard" and "2311 Water Street", as the emailed invoice printed it.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+----- TP22-N14: A work order keeps its Ship To name after Just The Saved Address renames it
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-TP-14 Shop", with a saved Ship To address "ST-TP-14 Yard" at 1314 Richter Street, Kelowna, British Columbia V1Y 2T6.
+ - Have an Estimate work order for "ST-TP-14 Shop" created for this test whose Ship To is "ST-TP-14 Yard" (work order ST-TP-14).
+STEPS
+- Open the customer page of "ST-TP-14 Shop".
+ - Click "Edit Customer".
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-TP-14 Yard".
+ - Change Name to "ST-TP-14 North Yard".
+ - Click "Save" in the Edit Address window.
+ - Click "Just The Saved Address".
+ - Click "Save" in the Edit Customer window.
+ - Open work order ST-TP-14.
+ - Expand the Customer card.
+ - Click the "Ship To" field.
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Edit Address window opens.
+Step 5:
+ - Name reads "ST-TP-14 North Yard".
+Step 6:
+ - The update question shows.
+Step 7:
+ - The Edit Address window closes.
+Step 8:
+ - The window closes.
+Step 9:
+ - Work order ST-TP-14 opens.
+Step 10:
+ - The "Ship To" field still reads "ST-TP-14 Yard" with "1314 Richter Street, Kelowna" under it: the work order keeps its own copy.
+Step 11:
+ - The list shows the saved address as "ST-TP-14 North Yard".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+----- 10005613: A ticked new address is saved to the customer and used on the work order
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S5-7 Shop", in Canada, with no saved Ship To addresses.
+ - Have an Estimate work order for "ST-S5-7 Shop" created for this test (work order ST-S5-7).
+STEPS
+- Open work order ST-S5-7.
+ - Expand the Customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S5-7 Yard" in Name.
+ - Type "507 Ellis Street" in Address 1.
+ - Type "Kelowna" in City.
+ - Type "V1Y 9A7" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save".
+ - Click the "Ship To" field.
+ - Open the customer page of "ST-S5-7 Shop".
+ - Click "Edit Customer".
+ - Click the "Ship To" field.
+Step 1:
+ - Work order ST-S5-7 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens with the save box ticked.
+Step 5:
+ - Name shows "ST-S5-7 Yard".
+Step 6:
+ - Address 1 shows "507 Ellis Street".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - ZIP/Postal Code shows "V1Y 9A7".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - The window closes and the "Ship To" field reads "ST-S5-7 Yard" with "507 Ellis Street, Kelowna" under it.
+ - Neither "Name already used" nor "Already saved as ST-S5-7 Yard" shows under Name or Address 1 at any moment before the window closes: the new address is never compared with itself.
+Step 11:
+ - The list shows "ST-S5-7 Yard" once, with a check mark.
+Step 12:
+ - The customer page opens.
+Step 13:
+ - The Edit Customer window opens.
+Step 14:
+ - "ST-S5-7 Yard" is listed once as a saved address: it was saved at once.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+----- TP22-N2: Create Invoice right after a Ship To change on a part sale uses the new Ship To
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-TP-2 HST" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.
+ - Have a customer created for this test, "ST-TP-2 Shop", whose own address is 1302 Bernard Avenue, Kelowna, British Columbia V1Y 6N2, with Taxes on "Default Tax Settings" and a saved Ship To address "ST-TP-2 Yard" (2302 Water Street, Kelowna, British Columbia V1Y 9R2) with Taxes "ST-TP-2 HST".
+ - Have a part sale for "ST-TP-2 Shop" created for this test with one part sold at $100.00, no fees or discounts, ready to invoice, whose Ship To reads "This customer" (part sale ST-TP-2).
+ - This test needs quick hands: do the steps marked "straight away" one after the other without pausing, within about a second.
+STEPS
+- Open part sale ST-TP-2.
+ - Expand the Customer card.
+ - Pick "ST-TP-2 Yard" in the "Ship To" field.
+ - Straight away, before the Ship To change finishes saving, click "Create Invoice".
+ - Open the invoice's PDF.
+Step 1:
+ - The part sale shows "Create Invoice", the location's tax of $5.00 and a total of $105.00.
+Step 2:
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The field reads "ST-TP-2 Yard".
+Step 4:
+ - The invoice is created with "ST-TP-2 Yard" and its tax "ST-TP-2 HST": tax $12.00, total $112.00.
+ - If the Ship To change cannot be saved or the invoice cannot be created, a message says why. The page never stays as it was with no invoice and no message.
+Step 5:
+ - The Ship To box prints "ST-TP-2 Yard" and "2302 Water Street".
+ - The tax line is "ST-TP-2 HST" $12.00 and the total is $112.00.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
