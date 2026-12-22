@@ -1,0 +1,10 @@
+import {boot} from './a.mjs'; import {PROD,BASE,EV} from './lib.mjs';
+const s=await boot('555206ea-2a33-4ca1-a29a-5431b0f7648c'); const p=s.page; const net=[];
+p.on('response',async r=>{ if(/categor/i.test(r.url())&&r.request().method()!=='GET'){ let b=''; try{b=(await r.text()).slice(0,200)}catch(e){} net.push(r.status()+' '+r.request().method()+' '+r.url().replace(/^https:\/\/[^/]+/,'')+' '+(r.request().postData()||'').slice(0,150)+' -> '+b);} });
+await p.goto(BASE+'/administration/categories',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(7000);
+await p.getByText('ZZAUTOTEST TP tax exempt 32719',{exact:true}).click(); await p.waitForTimeout(2500);
+const n=p.locator('[data-test-id="category_name_input"]'); await n.fill('Uncategorized'); await p.waitForTimeout(500);
+await p.locator('[data-test-id="category_save_button"]').click(); await p.waitForTimeout(3000);
+console.log('dlg',(await p.evaluate(()=>{const d=document.querySelector('.q-dialog');return d?d.innerText:'none'})).replace(/\s+/g,' ').slice(0,300));
+console.log('toast',(await p.evaluate(()=>[...document.querySelectorAll('.q-notification')].map(e=>e.innerText).join(' | '))));
+await p.screenshot({path:EV+'/prod-item8-rename.png'}); console.log(net.join('\n')); await s.close();

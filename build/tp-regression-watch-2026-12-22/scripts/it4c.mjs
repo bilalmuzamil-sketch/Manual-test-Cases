@@ -1,0 +1,14 @@
+import fs from 'fs'; import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
+const EV='/home/user/Manual-test-Cases/build/tp-regression-watch-2026-12-22/ev'; const {woId,lineId}=JSON.parse(fs.readFileSync(EV+'/stg-item4.json','utf8'));
+fs.mkdirSync('/tmp/qa4s',{recursive:true});
+const s=await open({env:'staging',dir:'/tmp/qa4s',cookies:JSON.parse(fs.readFileSync('/tmp/cln/cookies.json','utf8')),quick:'admin',vp:{width:1600,height:1000},dpr:2}); const p=s.page;
+const A=async(m,u,b)=>{const x=await s.api(u,m==='GET'?null:{method:m,headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}); return {st:x.status,j:x.json||x.text};};
+const row=(await A('GET','/api/staff?search=tech%40shopview.com')).j.data.collection.find(x=>x.email==='tech@shopview.com'); console.log('tech user',row.id,row.role_label);
+const sw=await A('POST','/api/switch-user',{user_id:row.id}); console.log('switch',sw.st);
+await A('POST','/api/iam/change-location',{workplace_id:'b3c8c820-f815-4cf1-8938-10956c5ee71a',workplace_timezone:'America/Edmonton'});
+const fe=(await A('GET','/api/auth/me/fe-permissions')).j.data; console.log('as',fe.view_mode,fe.fe_permissions.sort().join(','));
+await p.evaluate(()=>{localStorage.setItem('location','b3c8c820-f815-4cf1-8938-10956c5ee71a');localStorage.setItem('timezone','America/Edmonton');}); await p.goto(s.host.app+'/workorders/'+woId+'/lines',{waitUntil:'domcontentloaded'}); const ok=await p.waitForSelector('[data-test-id="line_title"]',{timeout:60000}).then(()=>1,()=>0); console.log('url',p.url(),'ok',ok); if(!ok){ await p.screenshot({path:EV+'/stg-item4-switch-fail.png'}); await p.reload({waitUntil:'domcontentloaded'}); await p.waitForSelector('[data-test-id="line_title"]',{timeout:60000}); } await p.waitForTimeout(3000);
+const bb=await p.locator('[data-test-id="line_title"]').first().boundingBox(); await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2); await p.waitForTimeout(3000);
+console.log('dialog after click',(await p.evaluate(()=>(document.querySelector('.q-dialog')?.innerText||'none').replace(/\s+/g,' ').slice(0,160))));
+await p.screenshot({path:EV+'/stg-item4-tech-switchuser.png'});
+await s.browser.close();

@@ -1,0 +1,14 @@
+import fs from 'fs'; import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
+const PROD=process.env.ENV==='prod', E=PROD?'prod':'stg', EV='/home/user/Manual-test-Cases/build/tp-regression-watch-2026-12-22/ev';
+const {woId,lineId}=JSON.parse(fs.readFileSync(EV+`/${E}-item4.json`,'utf8'));
+fs.mkdirSync('/tmp/qa4t',{recursive:true});
+const t=await open({env:'staging',dir:'/tmp/qa4t',cookies:JSON.parse(fs.readFileSync('/tmp/cln/cookies.json','utf8')),quick:process.env.Q||'tech',vp:{width:1600,height:1000},dpr:1}); const p=t.page;
+await p.goto(t.host.app+'/workorders/'+woId+'/lines',{waitUntil:'domcontentloaded'}); await p.waitForSelector('[data-test-id="line_title"]',{timeout:90000}); await p.waitForTimeout(3000);
+const ids=await p.$$eval('[data-test-id]',els=>els.filter(e=>e.offsetParent!==null).map(e=>e.getAttribute('data-test-id')+'«'+(e.innerText||'').trim().replace(/\s+/g,' ').slice(0,30)+'»'));
+console.log(ids.filter(x=>/line|labou?r|rate|total|edit/i.test(x)).join(' | ').slice(0,1500));
+await p.screenshot({path:EV+`/${E}-item4-tech-lines${process.env.Q?'-'+process.env.Q:''}.png`});
+const lt=p.locator('[data-test-id="line_title"]').first(); const bb=await lt.boundingBox(); console.log('title box',JSON.stringify(bb), await lt.innerText());
+await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2); await p.waitForTimeout(3000);
+console.log('dialog after click',(await p.evaluate(()=>(document.querySelector('.q-dialog')?.innerText||'none').replace(/\s+/g,' ').slice(0,300))));
+await p.screenshot({path:EV+`/${E}-item4-tech-click${process.env.Q?'-'+process.env.Q:''}.png`});
+await t.browser.close();

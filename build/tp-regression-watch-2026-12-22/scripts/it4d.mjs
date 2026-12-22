@@ -1,0 +1,20 @@
+import fs from 'fs'; import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
+import {shotWithRects} from '/home/user/Manual-test-Cases/build/testing-tools/mark_rects.mjs';
+const PROD=process.env.ENV==='prod', E=PROD?'prod':'stg', EV='/home/user/Manual-test-Cases/build/tp-regression-watch-2026-12-22/ev';
+const {woId,lineId,wo}=JSON.parse(fs.readFileSync(EV+`/${E}-item4-custom.json`,'utf8')); fs.mkdirSync('/tmp/qa4t',{recursive:true});
+let t; if(PROD){ const [tu,tp]=fs.readFileSync('/tmp/prod/creds.tptech','utf8').trim().split('\n'); t=await open({env:'prod',dir:'/tmp/qa4t',user:tu,pw:tp,vp:{width:1600,height:1000},dpr:2}); }
+else t=await open({env:'staging',dir:'/tmp/qa4t',cookies:JSON.parse(fs.readFileSync('/tmp/cln/cookies.json','utf8')),quick:'tech',vp:{width:1600,height:1000},dpr:2});
+const p=t.page; const net=[];
+p.on('request',r=>{ if(/lines\/change/.test(r.url())) net.push('REQ '+(r.postData()||'').match(/"(fixed_line[^"]*|line_name)":[^,}]*/g)); });
+p.on('response',async r=>{ if(/lines\/change/.test(r.url())){ let b=''; try{b=(await r.text()).slice(0,300)}catch(e){} net.push('RES '+r.status()+' '+b); } });
+await p.goto(t.host.app+'/workorders/'+woId+'/lines',{waitUntil:'domcontentloaded'}); await p.waitForSelector('[data-test-id="line_title"]',{timeout:90000}); await p.waitForTimeout(2500);
+await p.click('[data-test-id="line_title"]'); await p.waitForTimeout(3000);
+const ti=p.locator('.q-dialog input').first(); const old=await ti.inputValue(); await ti.fill(old+' renamed'); await p.waitForTimeout(500);
+await p.click('[data-test-id="button_save_close"]'); await p.waitForTimeout(4000);
+const toast=await p.evaluate(()=>[...document.querySelectorAll('.q-notification')].map(e=>e.innerText.trim()).join(' | '));
+const dlg=(await p.evaluate(()=>(document.querySelector('.q-dialog')?.innerText||'none').replace(/\s+/g,' ').slice(0,200)));
+console.log('toast',JSON.stringify(toast)); console.log('dialog after save',dlg); console.log(net.join('\n'));
+await shotWithRects(p,EV+`/${E}-item4-rename-after-save.png`,{dlg:{sel:'.q-dialog .q-card'},toast:{sel:'.q-notification'}},2).catch(e=>console.log('shot',e.message));
+await p.goto(t.host.app+'/workorders/'+woId+'/lines',{waitUntil:'domcontentloaded'}); await p.waitForSelector('[data-test-id="line_title"]',{timeout:90000}); await p.waitForTimeout(2000);
+console.log('title after reload',await p.locator('[data-test-id="line_title"]').first().innerText());
+await t.browser.close();

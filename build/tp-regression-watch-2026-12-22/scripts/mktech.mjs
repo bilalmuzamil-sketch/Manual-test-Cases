@@ -1,0 +1,11 @@
+import fs from 'fs';
+const API='https://api.shopview.com', APP='https://app.shopview.com'; const H={Accept:'application/json','Content-Type':'application/json',Origin:APP,Referer:APP+'/'}; let ck;
+const cookie=r=>{const m=(r.headers.getSetCookie?.()||[]).map(c=>c.split(';')[0]).filter(c=>/PHPSESSID/.test(c)); if(m.length) ck=m[0];};
+const [u,pw]=fs.readFileSync('/tmp/prod/creds','utf8').trim().split('\n'); cookie(await fetch(API+'/api/login',{method:'POST',headers:H,body:JSON.stringify({username:u,password:pw})}));
+const call=async(m,p,b)=>{const r=await fetch(API+p,{method:m,headers:{...H,Cookie:ck},body:b?JSON.stringify(b):undefined}); const t=await r.text(); let j; try{j=JSON.parse(t)}catch(e){j=t} return {st:r.status,j};};
+const ex=(await call('GET','/api/staff?search=bilal.muzamil%2Btech%40shopview.com')).j.data.collection[0]; console.log('template staff',JSON.stringify({deps:ex.departments,wp:ex.workplace_id,role:ex.role_id}).slice(0,400));
+const email=process.argv[2]; const WP='b2fa63d5-02c8-46b1-95cf-ab44d96cdbbd';
+console.log('loc',(await call('POST','/api/iam/change-location',{workplace_id:WP,workplace_timezone:'Africa/Abidjan'})).st);
+const deps=(await call('GET','/api/departments')).j.data.collection; const d1=deps.find(d=>d.name==='Department1')||deps[0]; console.log('dep',d1.name,d1.id);
+const r=await call('POST','/api/iam/create',{email,first_name:'ZZAUTOTEST',last_name:'TP Tech 1222',role_id:'31e70dbe-8d9f-485b-9e32-457acd069743',departments:[d1.id],work_place_id:WP,workplace_id:WP});
+console.log('create',r.st,JSON.stringify(r.j).slice(0,300));
