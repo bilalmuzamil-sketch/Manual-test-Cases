@@ -4152,4 +4152,8 @@ some helpful anchors"*. Made permanent the same day ("Yes, make it permanent (Re
 2. A step is described by what the tester does there ("the last part, opening QuickBooks to look at the bill"), never as "step N".
 3. Record numbers, setting names and question numbers get the same anchor: what the record is for, where the setting lives, what the question
    asks.
-4. Applies with Rules 7, 9, 70, 139, 150 and 154 (feature named first, recommendation given).
+4. Every reference number says what kind of thing it is, every time: "test case PR-INV-097 (TMS C10007779)", "work order S2-48460",
+   "PO S2-48307", "vendor invoice PR-S5-42-1", "PO question 118", "PRD rule S9-N2". A bare label such as "PR-INV-097" does not say it
+   is a test case (QA lead, 22 Dec 2026, verbatim: *"When you said step 8 of PR-INV-097 it does not tell you are referring to a test case
+   number."*).
+5. Applies with Rules 7, 9, 70, 139, 150 and 154 (feature named first, recommendation given).
