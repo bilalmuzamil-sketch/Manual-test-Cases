@@ -70,3 +70,11 @@ new("V35-ST6", title="In the US invoices made before the release are not sent to
     auto=HOLD_STG, why="C10005772 checks this for the Canadian company only.", driving_line=N3)
 D["V35-ST6"]["before_pictures"] = [{"name": x, "file": x} for x in (p1, p2)]
 D["V35-ST6"]["preconditions"] += '<p><strong>&#34;Before&#34; pictures (staging, taken before Ship To reached it)</strong></p><p>pictures: staging-before-2026-12-22/quickbooks</p>' + "".join(f"<p>{x}</p>" for x in (p1, p2))
+p1, p2, p3 = "st-qb6-02-quickbooks-customer-list.png", "st-qb6-03-quickbooks-credit-memo.png", "st-qb6-04-quickbooks-refund-check.png"
+stg("V35-ST7", "In the US a cash refund reaches QuickBooks as before Ship To", "SV-13639 (S13-R2)", 6, GOK,
+    [cust(6), swo(6).replace("Complete and ready to invoice (total $105.00)", "invoiced and paid in cash (total $105.00)"), f"The attached pictures {p1}, {p2} and {p3} show what a cash refund of the same part sent for the same customer before Ship To reached staging."], [p1, p2, p3],
+    ["Open the work order's Finance tab.", 'Click "Issue Credit" in the invoice\'s ⋮ menu.', 'Choose "Issue Refund" with the whole part returned.', 'Choose the payment method "Cash".', 'Type the reason "ZZAUTOTEST part returned, cash refund".', "Confirm the window.",
+     'In QuickBooks, open the "ST-QB-6 Customer" Transaction List.', "Open the credit memo with that number.", "Open the check for the same refund."],
+    ["The invoice shows as paid.", 'The "Issue Credit" window opens.', "The window shows total $105.00.", '"Cash" is selected.', "The reason shows.", "The credit is created and refunded; note its number.",
+     f"The refund added the same kinds of rows, with the same amounts, as in {p1}: a credit memo of -$105.00, a check of $105.00 and a payment of $0.00.",
+     SAME.format(p=p2, v="billing address in San Pablo, no shipping address, tax $5.00, total $105.00"), SAME.format(p=p3, v="mailing address in San Pablo, no tax, $105.00")], R2s, NEWST)

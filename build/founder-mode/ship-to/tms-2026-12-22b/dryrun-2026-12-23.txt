@@ -1,0 +1,97 @@
+Ship To (FM) - TMS write of the 22 Dec 2026 source check (DRY RUN, nothing written to TMS) - 2026-12-22T17:56:37+00:00
+GATES: {"readiness": "exit 0", "timing": "PASS (exit 0)"} -> PASS
+plan-time Rule 142 snapshot reused (dry run only): build/founder-mode/ship-to/tms-2026-12-22b/results-snapshot-after-2026-12-22.json
+
+COUNTS: update 21 (of 21 drafted) | create 29 (of 29) | identical 0 | refused 0 | move to "To be Run On Staging" 0 | uploads 14
+
+REFUSED (listed, not written):
+  none
+
+UPDATES (case, fields that change):
+  C10005540  steps, expected
+  C10005542  steps, expected
+  C10005544  preconditions, steps, expected
+  C10006550  title, preconditions, steps, expected
+  C10007804  title, steps, expected
+  C10007817  title, preconditions, steps, expected
+  C10006552  title, preconditions, steps, expected
+  C10006557  title, preconditions, steps, expected
+  C10006553  title, preconditions, steps, expected
+  C10007815  title, expected
+  C10007807  title, steps, expected
+  C10006551  title, steps, expected
+  C10005761  title, preconditions, expected
+  C10005762  title, preconditions, expected
+  C10005763  title, preconditions, expected
+  C10005764  title, preconditions, expected
+  C10005765  title, preconditions, steps, expected
+  C10005766  title, preconditions, expected
+  C10005770  title, preconditions, expected
+  C10005767  title, preconditions, expected
+  C10005768  title, preconditions, expected
+
+SKIP IDENTICAL: none
+
+CREATES (folder, draft, title, held?):
+  10000179 V35-1     "Reversing an invoice whose Ship To tax was deleted falls back quietly"
+  10000179 V35-2     "Deleting one of two work orders on a Ship To tax keeps the tax in use"
+  10000179 V35-3     "Picking This customer on the only work order frees its Ship To tax"
+  10000181 V35-6     "A credit whose Ship To equals its Credit To address prints no Ship To"
+  10000181 V35-7     "A credit billed to another payer still prints the shop's own Ship To address"
+  10000186 V35-8     "Changing a work order's customer through the Public API resets its Ship To"
+  10000175 V35-11    "With no internet, Create Invoice after a Ship To change says why"  [HELD: waiting for the product owner&#039;s answer to Ship To question 40 (when the two messages ]
+  10000175 V35-13    "Create invoice in the work order's menu uses the Ship To just picked"
+  10000179 V35-14    "A Ship To tax can be deleted straight after its only part sale is deleted"
+  10000175 V35-15    "In history an older version with no customer address uses the current one"
+  10000183 V35-US1   "In the US an invoice reaches QuickBooks with its Ship To address"
+  10000183 V35-US2   "In the US a credit memo reaches QuickBooks with its Ship To and tax"
+  10000183 V35-US3   "In the US a part sale credit reaches QuickBooks with its Ship To"
+  10000183 V35-US4   "In the US the refund of a credit sends no Ship To address of its own"
+  10000183 V35-US5   "In the US an invoice with This customer keeps ShopView's tax total"
+  10000183 V35-US6   "In the US a part sale invoice reaches QuickBooks with its Ship To"
+  10000183 V35-US7   "In the US a Ship To in Canada keeps its address and ShopView's tax total"
+  10000258 V35-ST1   "In Canada a This customer invoice still shows the customer's own shipping"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
+  10000258 V35-ST2   "In Canada a credit with This customer reaches QuickBooks as before Ship To"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
+  10000258 V35-ST3   "In the US a part sale and its credit reach QuickBooks as before Ship To"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
+  10000258 V35-ST4   "In Canada a cash refund reaches QuickBooks as before Ship To"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
+  10000258 V35-ST5   "In the US a This customer invoice reaches QuickBooks as before Ship To"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
+  10000258 V35-ST6   "In the US invoices made before the release are not sent to QuickBooks again"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
+  10000258 V35-ST7   "In the US a cash refund reaches QuickBooks as before Ship To"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
+  10000180 V36-1     "The update question lists the documents you can't edit first"
+  10000180 V36-2     "More than 10 documents show the first 10 and a blue Show all link"
+  10000180 V36-3     "Exactly 10 documents are all listed, with no Show all link"
+  10000180 V36-4     "Update All is refused when more than 500 documents use the address"
+  10000180 V36-5     "Update All still works with exactly 500 documents"
+
+FOLDER "To be Run On Staging" under 10000170: exists (id 10000258)
+MOVES into it (only cases written in this run):
+  none
+  staging cases refused this run (stay where they are until their pictures exist): none
+
+BEFORE PICTURES to upload:
+  CV35-ST1 st-qb1-02-quickbooks-customer-addresses.png <- st-qb1-02-quickbooks-customer-addresses.png | QuickBooks customer ST-QB-1 Customer, Customer Details: billing address in Calgary and its own, different shipping address in Edmonton (set in QuickBooks after the first invoice) - taken 2026-12-22 15:13:39 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST1 st-qb1-04-quickbooks-invoice.png <- st-qb1-04-quickbooks-invoice.png | QuickBooks invoice S2-48488 (22/12/2026, $100.00 + 5% tax $5.00 = $105.00) opened in its full form: Billing address = the ShopView customer address (Calgary); Shipping to = the QuickBooks customer's own shipping address (Edmonton), filled in by QuickBooks - taken 2026-12-22 15:13:58 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST2 st-qb2-03-quickbooks-credit-memo.png <- st-qb2-03-quickbooks-credit-memo.png | QuickBooks credit memo CM-4925(S2-48489) (22/12/2026, $100.00 + 5% tax $5.00 = $105.00) opened in its full form: Billing Address = the ShopView customer address; the form has no shipping address box - taken 2026-12-22 15:12:36 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST3 st-qb3-03-quickbooks-invoice.png <- st-qb3-03-quickbooks-invoice.png | QuickBooks invoice PGOKU-3112 in QA 2 US (12/22/2026): Bill to = the ShopView customer address; Location of Sale = the QuickBooks company's own address; no shipping address ("Add shipping info"); subtotal $100.00, sales tax $5.00 (the ShopView tax), invoice total $105.00 - taken 2026-12-22 15:30:03 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST3 st-qb3-05-quickbooks-credit-memo.png <- st-qb3-05-quickbooks-credit-memo.png | QuickBooks credit memo CM-4927(PGOKU-3112) in QA 2 US (12/22/2026), for the whole part sale: Billing Address = the ShopView customer address; no shipping address ("+ Shipping information"); subtotal $100.00, tax $5.00 (equal to the ShopView tax, although the QuickBooks rate shown is California 8%), total $105.00 - taken 2026-12-22 15:31:06 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST4 st-qb4-02-quickbooks-customer-list.png <- st-qb4-02-quickbooks-customer-list.png | QuickBooks customer ST-QB-4 Customer, Transaction List: Invoice S2-48490 $105.00 Paid; Payment "ST-QB-4 cash" $105.00; Credit Memo CM-4926(S2-48490) -$105.00 Applied; Cheque Expense $105.00 and Payment $0.00, both with memo "Refund of credit CM-4926" - taken 2026-12-22 15:19:06 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST4 st-qb4-03-quickbooks-credit-memo.png <- st-qb4-03-quickbooks-credit-memo.png | QuickBooks credit memo CM-4926(S2-48490) ($100.00 + 5% tax $5.00 = $105.00) opened in its full form: Billing Address = the ShopView customer address; no shipping address box - taken 2026-12-22 15:21:11 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST4 st-qb4-04-quickbooks-refund-cheque.png <- st-qb4-04-quickbooks-refund-cheque.png | QuickBooks Cheque of 22/12/2026 for $105.00 to ST-QB-4 Customer, Chequing, line "Customer Credit Refund: CM-4926" to Accounts Receivable: Mailing address = the ShopView customer address; Amounts are Out of Scope of Tax, no tax - taken 2026-12-22 15:20:17 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST5 st-qb5-03-quickbooks-invoice.png <- st-qb5-03-quickbooks-invoice.png | QuickBooks invoice SGOKU-48491 in QA 2 US (12/22/2026) opened in its full form: Bill to = the ShopView customer address; Location of Sale = the QuickBooks company's own address; no shipping address ("Add shipping info"); subtotal $100.00, sales tax $5.00 (the ShopView tax, although the QuickBooks rate shown is California 8%), invoice total $105.00 - taken 2026-12-22 15:24:09 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST6 st-qb3-04-quickbooks-customer-list.png <- st-qb3-04-quickbooks-customer-list.png | QuickBooks customer ST-QB-3 Customer in QA 2 US, Transaction List: Invoice PGOKU-3112 and its Credit Memo - taken 2026-12-22 15:30:39 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST6 st-qb5-02-quickbooks-customer-list.png <- st-qb5-02-quickbooks-customer-list.png | QuickBooks customer ST-QB-5 Customer in QA 2 US, Transaction List: Invoice SGOKU-48491 $105.00, Due in 30 days - taken 2026-12-22 15:22:15 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST7 st-qb6-02-quickbooks-customer-list.png <- st-qb6-02-quickbooks-customer-list.png | QuickBooks customer ST-QB-6 Customer in QA 2 US, Transaction List: Invoice SGOKU-48564 $105.00 Paid; Payment "ST-QB-6 cash" $105.00; Credit Memo CM-4928(SGOKU-48564) -$105.00 Applied; Check $105.00 Paid and Payment $0.00 Closed, both with memo "Refund of credit CM-4928 — ZZAUTOTEST part returned, cash refund — ST-QB-6 Tester" - taken 2026-12-22 17:26:02 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-a60a7db, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST7 st-qb6-03-quickbooks-credit-memo.png <- st-qb6-03-quickbooks-credit-memo.png | QuickBooks credit memo CM-4928(SGOKU-48564) in QA 2 US (12/22/2026) opened in its full form: Refund status PAID; Billing Address = the ShopView customer address (600 ZZAUTOTEST Street, San Pablo); no shipping address, only the link "+ Shipping information"; Location of Sale = the QuickBooks company address (123 Sierra Way, San Pablo); line "ST-QB-6 Part" $100.00 taxable; tax rate California (8%) but tax $5.00 (the ShopView tax); total $105.00 - taken 2026-12-22 17:26:19 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-a60a7db, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+  CV35-ST7 st-qb6-04-quickbooks-refund-check.png <- st-qb6-04-quickbooks-refund-check.png | QuickBooks Check of 12/22/2026 in QA 2 US for $105.00 to ST-QB-6 Customer from Checking: Mailing address = the ShopView customer address; one category line Accounts Receivable "Customer Credit Refund: CM-4928" $105.00, Tax not ticked; memo "Refund of credit CM-4928 — ZZAUTOTEST part returned, cash refund — ST-QB-6 Tester" - taken 2026-12-22 17:27:11 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-a60a7db, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+
+RUN 70 (currently 441 items): add new cases after create ['V35-1', 'V35-2', 'V35-3', 'V35-6', 'V35-7', 'V35-8', 'V35-11', 'V35-13', 'V35-14', 'V35-15', 'V35-US1', 'V35-US2', 'V35-US3', 'V35-US4', 'V35-US5', 'V35-US6', 'V35-US7', 'V35-ST1', 'V35-ST2', 'V35-ST3', 'V35-ST4', 'V35-ST5', 'V35-ST6', 'V35-ST7', 'V36-1', 'V36-2', 'V36-3', 'V36-4', 'V36-5']; update-version (no result, Untested) ['C10005540', 'C10005542', 'C10005544', 'C10006550', 'C10007804', 'C10007817', 'C10006552', 'C10006557', 'C10006553', 'C10007815', 'C10007807', 'C10006551', 'C10005761', 'C10005762', 'C10005763', 'C10005764', 'C10005765', 'C10005766', 'C10005770', 'C10005767', 'C10005768']
+  other runs holding written cases keep their pinned versions, untouched: [71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 93, 94, 95, 96, 97, 98, 102, 105]
+
+RETIRE (out of run 70, then soft delete, restorable): [10005546, 10005547]
+LEFT OUT (skip.json): ['10007813', 'V35-10', 'V35-12', 'V35-9']
+
+CURRENCY NOTE on 10000170: set to "Test cases are current as of 12/22/2026. Before you start testing, check whether the PRD, design or any other source has changed since then; if it has, update the test cases first."
+
+Rule 142 plan-time snapshot: 441 cases, 24 runs, 9268 items, items with a result: 0
+
+DRY RUN: nothing written to TMS.

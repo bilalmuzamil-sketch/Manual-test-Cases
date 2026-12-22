@@ -18,4 +18,4 @@ Keys V35-... are drafts waiting for the QA lead's yes; their C-ids replace them 
 | Before the release: records are not sent again | S13-N3 | C10005772 | V35-ST6 |
 | Staging, compared with 22 Dec: "This customer" invoice | S13-N1 | V35-ST1 | V35-ST5 |
 | Staging, compared with 22 Dec: credit on "This customer" | S13-R2 | V35-ST2 | V35-ST3 (part sale and its credit) |
-| Staging, compared with 22 Dec: cash refund | S13-R2 | V35-ST4 | No 22 Dec record in the US company; V35-US4 covers the US refund on the test site |
+| Staging, compared with 22 Dec: cash refund | S13-R2 | V35-ST4 | V35-ST7 |
