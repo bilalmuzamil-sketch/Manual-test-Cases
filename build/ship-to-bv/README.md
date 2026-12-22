@@ -9,7 +9,9 @@ start and in the meantime tell me if you need anything to be prepared." QuickBoo
 |---|---|
 | Main site | https://sv13430.qa.shopview.com — v26.50.3-2d2209a; sign-in proved (administrator, 60 permissions), opens on South Dallas Service Center |
 | QuickBooks site | https://qb1.qa.shopview.com — same build; same sign-in works; QuickBooks settings page shows account and tax mappings (Canadian: GST, HST, Chequing) for South Dallas, on both sites. It warns "1 mapping points to QuickBooks items that no longer exist": the tax HST BC |
-| QuickBooks itself | NOT signed in: the handed-over session is not accepted, Intuit asks for the password or a texted code (`probe/prep03_intuit_select.mjs`). Company to expect for a Canadian location on qb1: "QA 1 CA" (playbook, QuickBooks guide) — not confirmed |
+| QuickBooks itself | The QA lead's second session (22 Dec) opened **QA 1 CA** on sandbox.qbo.intuit.com at ~15:21 UTC. Minutes later it was signed out: most likely because that first look closed without saving the moved-on session (guide: "always start from the NEWEST saved session"). A new sign-in is needed when the 9 tests are reached; open it ONLY with `probe/prep05_intuit_keep.mjs`, which saves the newest session each time and blocks QuickBooks' sign-out requests |
+| qb1 sign-in | qb1's screens call **sv13430api** (same data server as the main site, seen 22 Dec), so qb1 needs the sv13430 sign-in value; the value handed over under the qb1 link was refused (Google sign-in). `qb1-sso.txt` now holds the sv13430 value and opens |
+| Public API key | ShopView makes these under Administration → Integrations → "Open API" → "Create API Key" (product code), but "Open API" is not in the menu on sv13430: the feature is off for this organization |
 | AccountingHub | opens on both sites at /accounting; whether Ship To invoices reach it not looked at |
 | Staging | v26.50.4-9a3b493: Ship To NO, Bill To YES (`build/testing-tools/shipto_on_site.py`, `billto_on_staging.py`, positive controls passed) |
 | Customer portal | recorded address is staging's; no portal known for sv13430 |
@@ -31,3 +33,7 @@ start and in the meantime tell me if you need anything to be prepared." QuickBoo
 2. Re-read both build markers; `git worktree` the product code at the new commit if it moved.
 3. Write `state-check/rules-ship-to.json` + controls from the requirements and run `state_step_check.py` (Rule 126).
 4. Walk every folder; own records only, named "Test-SV-13430 …" (Rule 122).
+
+## QA lead's answers (22 Dec 2026, later)
+1. "I will tell you when to start". 2. QuickBooks code: yes, but keep the supplied session. 3. Portal "will be enable shortly, but you can do the build verification for the tests
+related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a Public API key). Questions 5 (same choices as Bill To) and 6 (the two Bill To checks) not answered yet.

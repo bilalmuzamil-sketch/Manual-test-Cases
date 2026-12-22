@@ -56,6 +56,7 @@ documented or independently verified.
 |---|---|---|---|---|
 | qb1 · Fort Worth Fleet Center (f8a8b802) | CA | yes | QA 1 CA (9341457601009222) | rule + customer data (invoices S11401-17580…83); no current qb1 invoice exported yet |
 | qb1 · South Dallas Service Center (b3c8c820) | CA | no | — | |
+| **22 Dec 2026:** qb1 · South Dallas Service Center | CA | yes (QuickBooks settings show its mappings) | QA 1 CA by the rule; not matched to an exported invoice | qb1 now runs on sv13430api: use the sv13430 sign-in value |
 | qb2 · US 2 Location (14af58f0) | US | yes | QA 2 US (9341457600987037) | proved: P13102-436 $100.00, S13102-19852 $135.00 |
 | qb2 · South Dallas Service Center (b3c8c820) | CA | yes | QA 2 CA (9341457601005884) | proved: S13102-17727 $1,956.21 |
 | qb2 · US Location (a04fc593) | US | no (was: P13102-435 $22.22 in QA 2 US) | — | |
