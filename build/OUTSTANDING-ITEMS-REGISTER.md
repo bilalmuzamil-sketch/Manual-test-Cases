@@ -3254,3 +3254,7 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 5. C724144 (blank new vendor invoice not offered by the build) — question for Chris Ward's sheet? (A recommended)
 - **Closed 3 Dec 2026 (QA lead):** asks 1–5 above answered ("Option B", "OK", "Option A" with a reviewable folder name, "OK", "Option B") and carried out — see `build/credit-terms-bv/README.md`. Follow-up asks: C724021, C724024, C724038 (have results, still "not yet build-verified") → "Option B": left as they are, out of the hand-over; Vladimir's C10005197, C10005198 stay where they are → "OK". Nothing open for Credit Terms build verification.
 - **Credit Terms, 3 Dec 2026 (amended):** the whole QuickBooks release check (C724099) is ChatGPT's task, before and after the release reaches staging (QA lead); script `build/credit-terms-bv/staging-before/HANDOFF-CHATGPT-QUICKBOOKS.md`. Nothing comes back to this session unless a step fails or is blocked.
+
+## 2026-12-22 — Ship To build verification prepared, waiting for the go-ahead (details: `build/ship-to-bv/README.md`)
+- Waiting on the QA lead: go-ahead (after the writing session has applied the answers to questions 34-39, PRD v35) · QuickBooks sign-in (texted code) · customer portal and Public API access · setup / documents / release-day choices.
+- **Bill To IS ON STAGING** (seen 22 Dec 2026 ~15:20 UTC, v26.50.4-9a3b493; control qb1 YES). The daily check had been off since 11 Dec; its restart was turned off on 14 Dec 07:24 UTC, before it was due. The Bill To release-day tests can now run there.
