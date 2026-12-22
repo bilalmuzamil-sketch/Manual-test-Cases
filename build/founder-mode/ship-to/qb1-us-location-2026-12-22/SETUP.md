@@ -230,20 +230,125 @@ The credit memo and check forms themselves were not opened (the run stopped at t
 |---|---|---|
 | QA 1 CA, invoice (classic form) | **Yes, a "Shipping to" box** (filled from ShopView's Ship To), plus Ship via / Shipping date / Tracking no. | Sales → Invoices → the row's View/Edit, or the customer's Transaction List → View/Edit |
 | QA 1 CA, credit memo | **No shipping box**, only "Billing Address" (the same on a blank Create → Credit memo) | customer → Transaction List → the credit memo's View/Edit |
-| QA 1 US, invoice (new layout) | **No box until you press the link "Add shipping info"** under "Location of Sale (hidden)" | Sales → Invoices → View/Edit |
-| QA 1 US, credit memo | **A link "+ Shipping information"** under Billing Address on the form | + Create → Credit memo (blank form seen; ShopView's CM-4409 form was not opened) |
+| QA 1 US, invoice (new layout) | **No box until you press the link "Add shipping info"** under "Location of Sale (hidden)". **Corrected in section 9.2:** that was the proof invoice, which has no Ship To. When ShopView sends a Ship To, the "Ship to" box shows at once | Sales → Invoices → View/Edit |
+| QA 1 US, credit memo | **A link "+ Shipping information"** under Billing Address on the form | + Create → Credit memo (blank form seen; ShopView's CM-4409 form was not opened). **Section 9.2:** ShopView's saved credit memo CM-4411 has no Ship to box and no such link |
 
 **Company Shipping setting** (Settings (gear) → Account and settings → **Sales** → Sales form content → **Shipping**):
 - It is **Off in both QA 1 CA and QA 1 US** (`f09-qa1ca-settings-sales.png`, `f09-qa1us-settings-sales.png`).
 - Even so, QA 1 CA's invoice shows the "Shipping to" box and QA 1 US offers the links.
-- I did **not** turn it on, so I have not seen whether turning it on adds a box to QA 1 CA's credit memo.
+- I did **not** turn it on, so I have not seen whether turning it on adds a box to QA 1 CA's credit memo. **Section 9.1:** turned On later and checked: it adds no box; put back Off.
 
 **Tax split by agency for one invoice:**
 - **On the invoice:** QA 1 US's "See the math" shows only "Sales tax rate / Enter sales tax manually" with California (8%). No agency split, as on staging's QA 2 US.
 - **QA 1 CA:** the invoice shows one line "GST/HST @ 5% on 110.50".
-- **In reports:** Sales Tax → Sales tax settings lists each agency, and Sales Tax → Sales tax returns are per agency. I did not find a screen that splits **one** invoice's tax by agency. The Reports search for "tax" did not finish loading in the time allowed, so a report such as "Sales Tax Liability" was not opened. **Not verified.**
+- **In reports:** Sales Tax → Sales tax settings lists each agency, and Sales Tax → Sales tax returns are per agency. I did not find a screen that splits **one** invoice's tax by agency. The Reports search for "tax" did not finish loading in the time allowed, so a report such as "Sales Tax Liability" was not opened. **Not verified.** **Section 9.4:** the Sales Tax Liability Report was opened later; it splits by agency for the whole period, not per invoice.
 
-## 9. US vs Canada on the path of these tests (ShopView labels, look only)
+## 9. Follow-ups (22 Dec 2026, 17:55–19:10 UTC): where a tester can see the Ship To and the tax agency in QuickBooks
+
+Signed in to QuickBooks sandbox with the stored session only (no password typed, nobody signed out). Browser time zone America/Edmonton. ShopView qb1 v26.50.3-2d2209a.
+
+### 9.1 Canada: the shipping address on a credit memo (CM-4408-13430, QA 1 CA)
+
+**Short answer: ShopView did send the shipping address, and QuickBooks keeps it, but QuickBooks never shows it on a credit memo.** A tester cannot see it on the credit memo itself; they can only see it on the invoice.
+
+What QuickBooks holds: while the credit memo form loads, QuickBooks' own page data for CM-4408-13430 (type "SALE_CREDIT") contains
+`shipAddress: "1435 Water Street / Kelowna British Columbia / V1Y 1J4"`.
+That is the ShopView Ship To of its invoice S13430-19873 (ZZAUTOTEST QBCA Yard). So the app did send it.
+
+What I tried, in the order asked:
+
+| Try | Click path in QuickBooks QA 1 CA | Result |
+|---|---|---|
+| (a) Print or Preview / PDF | Customers → ZZAUTOTEST ST-QBCA Labor → Transaction List → the credit memo's **View/Edit** → **Print or Preview** (bottom bar) | **Not shown.** The PDF has "CREDIT TO" (the Montréal billing address), CREDIT # CM-4408-13430, DATE 22/12/2026, one line "Customer Credit" 100.00, TOTAL CREDIT CAD 100.00. No ship-to block. (`s91-qa1ca-cm4408-print-preview.png`) |
+| (b) The gear on the form | the same credit memo → the **gear** at the top right of the form | **Not offered.** The panel "Choose what you use — Changes you make here apply to all sales forms." has one choice only: **Tags**. No Shipping field. (`s92-qa1ca-cm4408-form-gear.png`) |
+| (c) Company Shipping setting | Settings (gear, top right) → **Account and settings** → **Sales** → Sales form content → **Shipping** | Before: **Off**. I turned it **On** and pressed **Save**, then reopened the credit memo: **still no shipping box** (only a "Shipping" amount line near the totals, which was there before too). So it did not help, and **I turned it back Off** (read back "Shipping Off"). (`s93a-…` before, `s93-…` and `s94-…` On, `s95-qa1ca-cm4408-form-after-shipping-on.png`, `s96-qa1ca-invoice-19873-with-shipping-on.png`) |
+| (d) A report column | see the line below | **Not offered.** Reports → Standard reports → **Transaction List by Date** (QA 1 CA has no "Transaction List by Customer" in its list) → **Customize** (right of the date range) → Data → **Columns** → "Select columns to add to the report": the only column with "ship" in its name is **Ship via**. There is no Ship to or Shipping address column. (`s99a-qa1ca-transaction-list-by-date-customize.png`) |
+
+**What a tester should do instead:** check the Ship To on the **invoice** the credit belongs to. In QA 1 CA: customer → Transaction List → the invoice's **View/Edit**. The box **"Shipping to"** under "Billing address" shows the street, city with province, and postal code, each on its own line. A test case cannot ask a manual tester to read QuickBooks' page data, so a case that needs "the credit memo carries the Ship To" can only be judged by a developer or an automated check.
+
+### 9.2 US: what a tester presses to see the address (QA 1 US)
+
+New ShopView records at **ZZAUTOTEST Ship To US** (all synced to QA 1 US; Unexported Items shows only another session's three old credit memos):
+- Customer **ZZAUTOTEST ST-QBUS Oakland ShipTo**, own address 1221 SW 4th Ave, Portland, Oregon 97204 (a state QA 1 US does not collect in).
+- Work order **S-20901**, one-off Ship To **"ZZAUTOTEST QBUS Oakland Yard", 1 Frank H Ogawa Plaza, Address 2 "Suite 300", Oakland, California 94612, United States**, tax ZZAUTOTEST Ship To US CA 7.25%.
+- Labor $100.00 + tax $7.25 = **$107.25**, invoiced.
+- Finance → ⋮ → **Issue Credit**: "Parts are being returned" unticked, Amount 100, **Issue Store Credit**, reason "ZZAUTOTEST store credit, Ship To QuickBooks check" → **CM-4411** ($100.00, Open).
+
+| QuickBooks QA 1 US | How to open it | What to press to see the address | How it reads |
+|---|---|---|---|
+| Invoice **S-20901-13430** | Sales → Invoices → the row's **View/Edit** | **Nothing.** The box **"Ship to"** (with an ⓘ) is already shown, between "Bill to" and "Ship from (hidden)", with a link "Remove shipping info" under it | `1 Frank H Ogawa Plaza` / `Suite 300` / `Oakland, California  94612 USA` |
+| Credit memo **CM-4411-13430** | Sales → All sales → the row's **View/Edit** (or the customer's Transaction List) | **There is nothing to press.** The form has "Billing Address" and **"Shipping From"** (123 Sierra Way, San Pablo, CA 87999, the company address) only. No "Ship to" box and no "+ Shipping information" link on this saved credit memo | not shown. QuickBooks' page data holds `1 Frank H Ogawa Plaza / Suite 300 / Oakland, California  94612 USA`, so the app did send it |
+
+How the US address reads (invoice and stored data alike):
+- **State: the full name "California"**, not "CA".
+- **Country: "USA"** at the end of the city line.
+- **Address 2: its own line** ("Suite 300").
+- The Ship To **name** ("ZZAUTOTEST QBUS Oakland Yard") is **not** shown.
+- The company's own address in "Ship from (hidden)" and "Shipping From" uses "CA", because that one was typed in QuickBooks.
+
+The tax on the US invoice: "Select sales tax rate" shows **California (8%)** while the Sales tax amount is ShopView's **$7.25**. "See the math" (`s103-…`) shows how QuickBooks would work it out; no agency split for this invoice. The credit memo has no tax: TAX box unticked, "Select tax rate: Automated based on location", $0.00.
+
+Pictures: `s101-oakInv-as-opened.png`, `s103-oakInv-see-the-math.png`, `s104-oakCm-as-opened.png`.
+
+**This corrects section 8's US rows.** Section 8 said a US invoice shows no box until "Add shipping info" is pressed. That was the proof invoice S-19872, which had **no** Ship To. When ShopView sends a Ship To, the "Ship to" box is there at once.
+
+### 9.3 A part sale and its credit (Canada, QA 1 CA)
+
+New ShopView records at **South Dallas Service Center**:
+- Customer **ZZAUTOTEST ST-QBCA PartSale** (275 Rue Notre-Dame Est, Montréal, Quebec H2Y 1C6), contact ZZAUTOTEST QBCA PartSale.
+- Part sale **P13430-438**: one-off Ship To **"ZZAUTOTEST QBCA PS Yard", 1435 Ellis Street, Address 2 "Unit 5", Kelowna, British Columbia V1Y 2A3**; one stock part 4--N66-HYD003 (#04 - #12 STEEL NPT JUMP SIZE HYD ADAPTER ASSORTMENT), qty 1, sell price $100.00 → GST $5.00 → **$105.00**.
+- Path used: **Authorize** → the part's **Pick** → Finance tab → **Create Invoice** → ⋮ (next to New Payment) → **Issue Credit** → keep "Parts are being returned" ticked, **Issue Store Credit**, reason "ZZAUTOTEST part sale credit QA 1 CA ship to check" → **Issue Credit** → credit **CM-4410** ($105.00, Open).
+
+| QuickBooks QA 1 CA | How to open it | What to press | How it reads |
+|---|---|---|---|
+| Invoice **P13430-438** | Customers → ZZAUTOTEST ST-QBCA PartSale → Transaction List → the invoice's **View/Edit** | **Nothing.** Box **"Shipping to"** under "Billing address" | `1435 Ellis Street` / `Unit 5` / `Kelowna British Columbia` / `V1Y 2A3` |
+| Credit memo **CM-4410(P13430-438)** (QuickBooks shows the number this way) | the same Transaction List → the credit memo's **View/Edit** | nothing helps (as in 9.1) | **no shipping box**. QuickBooks' page data holds `1435 Ellis Street / Unit 5 / Kelowna British Columbia / V1Y 2A3` |
+
+How the Canadian address reads: **province as the full name** ("British Columbia"), **no country**, **Address 2 on its own line**, no Ship To name. The invoice lines: "Labor" $0.00 ("Default - Default", the part sale's empty labor line) and "Parts" $100.00, "GST/HST @ 5% on 100.00" 5.00, total 105.00.
+
+Pictures: `s97-qa1ca-part-sale-invoice-P13430-438.png`, `s98-qa1ca-part-sale-credit-memo-CM-4410.png`.
+
+### 9.4 Tax split by agency (PRD S13-R4, S13-R5)
+
+**The test record:**
+- New organisation tax **ZZAUTOTEST Ship To US TX 12%** (Settings → Taxes → New Tax; one rate "Texas test tax 12%", 12%; Labor and Parts on). (`t01-new-tax-tx-12-filled.png`)
+- Mapped at ZZAUTOTEST Ship To US → Settings → QuickBooks → Taxes → **"Out of scope"** → Save; read back after reload. (`m07-…`, `m08-…`, `m09-…`)
+- Customer **ZZAUTOTEST ST-QBUS Austin TX12** (own address Portland, Oregon). Work order **S-20902**, one-off Ship To **"ZZAUTOTEST QBUS Austin Yard", 301 W 2nd St, Austin, Texas 78701**, tax ZZAUTOTEST Ship To US TX 12%. Labor $100.00 + **$12.00** = **$112.00**, invoiced, synced.
+
+**On the invoice in QA 1 US** (Sales → Invoices → S-20902-13430 → View/Edit, `s106-txInv-as-opened.png`):
+- "Ship to" shows `301 W 2nd St` / `Austin, Texas  78701 USA`.
+- "Select sales tax rate" reads **"Automatic Calculation"**, Sales tax **$12.00**, Invoice total $112.00. The line's tax column says **"Manually overridden"**.
+- **See the math** (`s108-txInv-see-the-math.png`): "You are not set up to collect sales tax for this sale. Based on the address you are shipping from and shipping to, you might need to collect sales tax for these agencies." → **Texas State Comptroller** — "Do you collect sales tax for this agency?" Yes / No (nothing chosen; I did not answer). Below: "Enter sales tax manually — $12.00 sales tax applied".
+- So QuickBooks does not name "Out of scope" anywhere on the invoice.
+
+**Screens that show the agency, with their click paths:**
+
+| Screen | Click path | What it showed |
+|---|---|---|
+| Sales Tax → Overview | left menu **Sales Tax** → **Overview** | totals only: "Sales tax due $0", "Unpaid sales tax returns 0", "Registered 2". No agency per invoice (`s111-…`) |
+| Sales Tax → Sales tax returns | **Sales Tax** → **Sales tax returns** | a list "1 - 2 of 2 items" with columns Status, Tax amount, Balance, Due date, Tax period, Agency, Actions, but the rows did not draw in the test browser (`s112-…`). The green **Reports** button there only offers "Standard reports / Custom reports / Management reports" (`s113-…`) |
+| **Sales Tax Liability Report** (the one that shows agencies) | the search box at the top ("Navigate. Find transactions, contacts, help, reports, and more.") → type **Sales tax liability** → under "Reports" pick **Standard \| Sales Tax Liability Report** | 1 Jan–22 Dec 2026, by **Tax agency** and **Tax jurisdiction**: California Department of Tax and Fee Administration (tax collected $438.44), Arizona Department of Revenue ($38.40), and **"No Tax Agency — NO TAX SALES: Total sales $200.00, Tax collected $20.25"**. **There is no "Out of scope" row** (`s114-qa1us-sales-tax-liability-report.png`) |
+| Taxable Sales Detail | top search → **Taxable sales detail** → Standard \| Taxable Sales Detail → From 12/22/2026, To 12/22/2026 → Run report | lists S-20902-13430 under "Services" as a $100.00 taxable sale. It has **no agency column** (`s116-qa1us-taxable-sales-detail-22-dec.png`) |
+| Invoice history | the clock icon left of "Invoice S-20902-13430" | only a "Recent Transactions" list, not an audit of the tax. Not useful |
+
+**What this means for the "Out of scope" agency:**
+- QuickBooks QA 1 US does **not** show an "Out of scope" agency for S-20902 on any screen I found.
+- The $12.00 most likely sits under **"No Tax Agency / NO TAX SALES"** in the Sales Tax Liability Report. Its $20.25 equals S-20902's $12.00 plus the $8.25 on another session's Texas invoice S-19868-13430 ($108.25), and its $200.00 equals those two $100.00 sales. The amount was not clickable, so I could **not open the list behind it to prove which invoices are in it. Not verified.**
+- So a manual tester can check S13-R4/S13-R5 on the **Sales Tax Liability Report** (agency rows), but cannot see a per-invoice agency split. A Texas sale with "Out of scope" lands in "No Tax Agency", not under a California or Arizona agency.
+
+### 9.5 Settings changed in this follow-up
+
+| Where | Change | Left as |
+|---|---|---|
+| QA 1 CA → Account and settings → Sales → Shipping | Off → On → **Off** | **Off** (put back; it did not help) |
+| qb1 organisation → Settings → Taxes | new tax ZZAUTOTEST Ship To US TX 12% | kept (test data) |
+| ZZAUTOTEST Ship To US → Settings → QuickBooks → Taxes | ZZAUTOTEST Ship To US TX 12% → "Out of scope" | kept |
+| ST-V36-2 / -4 / -5 Shop (South Dallas) own address | 3602/3604/3605 Richter Street → 1000 KLO Road, Kelowna, British Columbia V1Y 4X8 | kept; see `../seeding/BULK-SHIP-TO.md` |
+
+Seen in passing, not mine: another session mapped "ZZ PRDVAL US TX 8.25% 9757" to "TAX" at the US location.
+
+
+## 10. US vs Canada on the path of these tests (ShopView labels, look only)
 
 Edit Customer (Customers → the customer → Edit), US customer vs Canadian customer (`l11-us-edit-customer.png`, `l12-ca-edit-customer.png`):
 - **The same labels:** Name *, Phone, Address 1, Address 2, City, ZIP/Postal Code, State/Province, Country, Credit Terms, Credit Limit, Bill Invoices To, **Ship To** (a dropdown, "This customer"), Sales Representative, Default Labor Rate, Default Shop Supplies (Min/Max), Notes, Website, IBS, **Taxes** ("Default Tax Settings"), PO is required, Pin notes?
@@ -257,6 +362,7 @@ Settings → Taxes is organisation-wide and lists the same taxes at both locatio
 **What differs on the QuickBooks side (sections 5–8):**
 - **US:** the invoice carries "Location of Sale" (the company address), and the tax rate comes from the US agency set-up. The sales tax amount is ShopView's ($7.25) while the rate shown is California 8%. A cash refund adds a $0.00 tax-adjustment credit memo.
 - **Canada:** the tax line is GST/HST, and the credit memo has no shipping box at all.
+- **Both (section 9):** the invoice shows the Ship To at once (Canada "Shipping to", US "Ship to"); the credit memo never shows it, although QuickBooks stores it. Canada writes the province in full with no country; the US writes the state in full and ends with "USA".
 
 ## Records left in place (all ZZAUTOTEST, qb1)
 
@@ -266,12 +372,17 @@ Settings → Taxes is organisation-wide and lists the same taxes at both locatio
 | ZZAUTOTEST ST-QBUS Proof, work order S-19872, invoice INV-S-19872 ($107.25, unpaid) | ZZAUTOTEST Ship To US → QA 1 US S-19872-13430 |
 | ZZAUTOTEST ST-QBUS Refund, work order S-19874, paid in cash, credit CM-4409 refunded in cash | ZZAUTOTEST Ship To US → QA 1 US |
 | ZZAUTOTEST ST-QBCA Labor, work order S13430-19873, invoice $116.03, store credit CM-4408 $100.00 | South Dallas Service Center → QA 1 CA |
+| ZZAUTOTEST ST-QBCA PartSale, part sale P13430-438 (Ship To ZZAUTOTEST QBCA PS Yard, 1435 Ellis Street, Unit 5, Kelowna), invoice $105.00, store credit CM-4410 $105.00 (part returned) | South Dallas Service Center → QA 1 CA |
+| ZZAUTOTEST ST-QBUS Oakland ShipTo, work order S-20901 (Ship To 1 Frank H Ogawa Plaza, Suite 300, Oakland CA), invoice $107.25, store credit CM-4411 $100.00 | ZZAUTOTEST Ship To US → QA 1 US |
+| ZZAUTOTEST ST-QBUS Austin TX12, work order S-20902 (Ship To 301 W 2nd St, Austin TX), invoice $112.00 with tax ZZAUTOTEST Ship To US TX 12% | ZZAUTOTEST Ship To US → QA 1 US |
+| Tax ZZAUTOTEST Ship To US TX 12%, mapped to QuickBooks "Out of scope" at the US location | qb1, organisation |
 
 **Settings changed and not put back** (needed for these tests):
 - QA 1 US Automation, "apply credits" and "apply bill payments" both Off.
 - QA 1 US sales tax centre set up.
-- The US location's QuickBooks mapping.
+- The US location's QuickBooks mapping (now also the 12% Texas tax → "Out of scope").
+- QA 1 CA's Sales → Shipping was turned On for one check and **put back Off** (section 9.1).
 
-No ShopView organisation setting was changed.
+No ShopView organisation setting was changed; the organisation tax list gained one tax (ZZAUTOTEST Ship To US TX 12%).
 
 Scripts: `scripts/`. They read the sign-ins from /tmp; no secret is in them.

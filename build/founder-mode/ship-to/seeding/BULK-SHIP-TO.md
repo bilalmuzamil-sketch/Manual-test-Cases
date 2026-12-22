@@ -21,41 +21,22 @@ Testing those rules needs a customer whose saved address is used by 25, 500 and 
 - The numbers run on without gaps in each set.
 - Every id is in `results/<key>.json`. Each work order's line there has its id, number, status "Estimate", Ship To "<key> Yard" and its label <key>-n.
 
-**Each customer's own address is the same as its yard.** For example, ST-V36-4 Shop is at 3604 Richter Street.
-- So when a tester edits the yard and presses Save, the app first asks "This is the customer's own address. Use This customer instead?".
-- Press **Keep This Address** to reach the "Update them too?" question.
-- The script now gives new customers a different own address by default (1000 KLO Road, V1Y 4X8), so later runs do not get this extra question.
+**Each customer's own address is now different from its yard (changed 22 Dec 2026, 17:57–17:59 UTC).**
+- All three customers (ST-V36-2 Shop, ST-V36-4 Shop, ST-V36-5 Shop) now have their own address at **1000 KLO Road, Kelowna, British Columbia V1Y 4X8, Canada**.
+- How: Customers → the customer → **Edit Customer** (pencil) → Address 1 "1000 KLO Road", ZIP/Postal Code "V1Y 4X8" → **Save**. City, province and country were already Kelowna, British Columbia, Canada and were not touched. Nothing else in the window changed.
+- Why: before this, the own address and the yard were the same street. Saving an edit to the yard then asked "This is the customer's own address. Use This customer instead?" before the "Update them too?" question. Testers will no longer meet that extra question; the yard edit goes straight to "Update them too?".
+- Checked afterwards (read back from the app at 17:59 UTC, and again at 18:25 UTC on v26.50.3-2d2209a; the second read-back is in `results/own-address-change-2026-12-22.json`, and every first and last estimate still has the same saved-address id as its yard):
 
-## How it was made
-
-Script: `bulk_ship_to_orders.mjs`, in this folder. It uses only the app's own API, signed in the way a tester's browser is.
-
-| Run | Started (UTC) | Finished (UTC) | Median call time | Pauses for a slow site |
+| Customer | Own address after | Saved Ship To (unchanged) | First estimate's Ship To | Last estimate's Ship To |
 |---|---|---|---|---|
-| ST-V36-2, 25 | 17:31:35 | 17:32:02 | 668 ms | 0 |
-| ST-V36-4, 501 | 17:32:40 | 17:40:12 | 634 ms | 0 |
-| ST-V36-5, 500 | 17:40:30 | 17:48:02 | 604 ms | 0 |
+| ST-V36-2 Shop | 1000 KLO Road, Kelowna, British Columbia V1Y 4X8 | ST-V36-2 Yard, 3602 Richter Street, V1Y 3T7 | S13430-19875: ST-V36-2 Yard, 3602 Richter Street | S13430-19899: ST-V36-2 Yard, 3602 Richter Street |
+| ST-V36-4 Shop | 1000 KLO Road, Kelowna, British Columbia V1Y 4X8 | ST-V36-4 Yard, 3604 Richter Street, V1Y 3T9 | S13430-19900: ST-V36-4 Yard, 3604 Richter Street | S13430-20400: ST-V36-4 Yard, 3604 Richter Street |
+| ST-V36-5 Shop | 1000 KLO Road, Kelowna, British Columbia V1Y 4X8 | ST-V36-5 Yard, 3605 Richter Street, V1Y 3V1 | S13430-20401: ST-V36-5 Yard, 3605 Richter Street | S13430-20900: ST-V36-5 Yard, 3605 Richter Street |
 
-- 3 at a time; no failures.
-- The site's home page answered in about 0.4 s throughout.
-
-**What the script does:**
-1. Customer "<key> Shop", contact "<key> Contact" and unit "<key> Unit".
-2. The saved address, with the same call the Customer page makes: `customers/{customer}/ship-to-addresses`, which answered 201.
-3. Each work order: create, then set its Ship To with the same call the work order's Customer card makes: `work-orders/{id}/ship-to`, mode "saved". **Work-order create has no Ship To field**, so Ship To is always set right after create.
-4. It reads each work order back and records its number, status and Ship To name.
-
-Running it again with the same key carries on where it stopped; nothing is made twice.
-
-```
-source build/testing-tools/ensure_bridge.sh
-CHROME_BIN=/usr/bin/google-chrome node build/founder-mode/ship-to/seeding/bulk_ship_to_orders.mjs \
-  --app https://sv13430.qa.shopview.com --api sv13430api.qa.shopview.com --sso /tmp/cln-qa13430/sso.txt \
-  --location b3c8c820-f815-4cf1-8938-10956c5ee71a --key ST-V36-4 --count 501 \
-  --street "3604 Richter Street" --city Kelowna --province "British Columbia" --postal "V1Y 3T9" --parallel 3
-```
-
-The sign-in file stays in /tmp and is never written to the results.
+- So changing the customer's own address did not move any estimate off its yard. Each estimate still names the saved yard address (same saved-address id as in `results/<key>.json`).
+- The script that made the change is `change_bulk_own_address.mjs` (Edit Customer → Save in the browser, one customer at a time).
+- The script gives new customers this own address by default (`--shop-street`, `--shop-postal`), so a rebuilt set needs no change.
+- The pictures `bulk-st-v36-*-own-address-question.png` below were taken BEFORE this change, when the extra question still appeared.
 
 ## Look only: is the PRD v36 behaviour on the branch yet? **No**, on v26.50.3-2d2209a at 17:50–17:56 UTC
 
@@ -64,7 +45,7 @@ Path for each customer:
 2. Open the **Ship To** dropdown.
 3. Press the **edit** pencil beside "<key> Yard". The "Edit Address" window opens.
 4. Type a Contact Phone (2505550136) and press **Save**.
-5. Press **Keep This Address**. The question appears.
+5. (Only before 22 Dec 17:57 UTC, when the own address was the yard:) press **Keep This Address**. The "Update them too?" question appears. Now Save goes straight to it.
 
 | Customer | What the question shows | "Show all" | Message refusing more than 500 | Buttons |
 |---|---|---|---|---|
