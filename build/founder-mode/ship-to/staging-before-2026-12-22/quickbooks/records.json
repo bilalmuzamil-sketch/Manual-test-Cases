@@ -1,0 +1,416 @@
+{
+ "feature": "Ship To (epic SV-13430)",
+ "purpose": "What QuickBooks receives BEFORE Ship To reaches staging",
+ "date": "2026-12-22",
+ "shipToOnStaging": false,
+ "shipToAbsentCheckedUtc": [
+  "2026-12-22 14:53 (v26.50.4-0ea8598)",
+  "2026-12-22 15:08 (v26.50.4-9a3b493)"
+ ],
+ "version": "v26.50.4-9a3b493",
+ "setupMethod": "roles, testers, customers, contacts, units, stock parts, work orders, their line and part request were made through the ShopView API; the QB-3 part sale and every pick, completion, invoice, payment and credit was done on the screens as the test user",
+ "records": {
+  "QB-1": {
+   "customer": "ST-QB-1 Customer",
+   "user": "ST-QB-1 Tester",
+   "userEmail": "st.qb.1.tester.zzautotest@staging.shopview.local",
+   "role": "ST-QB-1 Role",
+   "permissionCodes": [
+    "customersView",
+    "workOrdersView",
+    "workOrdersCreateAndEdit",
+    "workOrderLinesCreateAndEdit",
+    "woPickParts",
+    "catalogInventoryView",
+    "invoicingPaymentsView",
+    "invoicingPaymentsCreateAndEdit",
+    "seeFinancialData"
+   ],
+   "address": {
+    "address_1": "100 ZZAUTOTEST Avenue SE",
+    "city": "Calgary",
+    "state_or_province": "Alberta",
+    "postal_code": "T2G 0P6",
+    "country_code": "CA",
+    "telephone": "4035550101"
+   },
+   "part": "ST-QB-1-P \"ST-QB-1 Part\"",
+   "quickBooksCustomerId": "1710",
+   "shopviewLocation": "Staging Heavy Duty - 9919",
+   "quickBooksCompany": "STAGING Canada",
+   "quickBooksCompanyId": "9341456794918254",
+   "appTimeZone": "America/Edmonton",
+   "shopViewBrowserTimeZone": "America/Edmonton",
+   "quickBooksBrowserTimeZone": "America/Edmonton",
+   "documents": [
+    {
+     "type": "invoice",
+     "shopViewNumber": "S2-48487",
+     "quickBooksNumber": "S2-48487",
+     "quickBooksTxnId": null,
+     "madeAtUtc": "2026-12-22 15:02:55 (approx.)",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "note": "made before the QuickBooks customer had its own shipping address; not opened in its full form"
+    },
+    {
+     "type": "invoice",
+     "shopViewNumber": "S2-48488",
+     "quickBooksNumber": "S2-48488",
+     "quickBooksTxnId": "4564",
+     "madeAtUtc": "2026-12-22 15:05:10",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "billing": "100 ZZAUTOTEST Avenue SE, Calgary, Alberta T2G 0P6",
+     "shipping": "101 Shipping Lane NW, Edmonton, Alberta T5J 0N3 (QuickBooks customer's own)"
+    }
+   ],
+   "shopViewIds": {
+    "customer": "35513508-1fd1-41cd-8d66-a365a7d9b2ea",
+    "contact": "28cbeecc-06d2-4107-9819-1651a0777e38",
+    "unit": "4c22cd81-2f84-4b6d-b949-b15fdc80fddc",
+    "part": "e34b18ed-485e-442b-86d1-81170665be89",
+    "role": "4464e255-9996-42ac-bd7d-c5188f3e86c7",
+    "testerUser": "304370c7-2870-4c82-a9d3-d81e38957a16",
+    "workOrders": {
+     "S2-48487": "c7875600-591e-4555-824d-ed04b0c56b82",
+     "S2-48488": "4600ae03-8663-4777-a741-c6fa6408b64a"
+    }
+   },
+   "pictures": [
+    "st-qb1-01-shopview-invoice.png",
+    "st-qb1-02-quickbooks-customer-addresses.png",
+    "st-qb1-03-quickbooks-customer-list.png",
+    "st-qb1-04-quickbooks-invoice.png"
+   ]
+  },
+  "QB-2": {
+   "customer": "ST-QB-2 Customer",
+   "user": "ST-QB-2 Tester",
+   "userEmail": "st.qb.2.tester.zzautotest@staging.shopview.local",
+   "role": "ST-QB-2 Role",
+   "permissionCodes": [
+    "customersView",
+    "workOrdersView",
+    "workOrdersCreateAndEdit",
+    "workOrderLinesCreateAndEdit",
+    "woPickParts",
+    "catalogInventoryView",
+    "invoicingPaymentsView",
+    "invoicingPaymentsCreateAndEdit",
+    "seeFinancialData"
+   ],
+   "address": {
+    "address_1": "200 ZZAUTOTEST Avenue SE",
+    "city": "Calgary",
+    "state_or_province": "Alberta",
+    "postal_code": "T2G 0P6",
+    "country_code": "CA",
+    "telephone": "4035550102"
+   },
+   "part": "ST-QB-2-P \"ST-QB-2 Part\"",
+   "quickBooksCustomerId": "1711",
+   "shopviewLocation": "Staging Heavy Duty - 9919",
+   "quickBooksCompany": "STAGING Canada",
+   "quickBooksCompanyId": "9341456794918254",
+   "appTimeZone": "America/Edmonton",
+   "shopViewBrowserTimeZone": "America/Edmonton",
+   "quickBooksBrowserTimeZone": "America/Edmonton",
+   "documents": [
+    {
+     "type": "invoice",
+     "shopViewNumber": "S2-48489",
+     "quickBooksNumber": "S2-48489",
+     "quickBooksTxnId": null,
+     "madeAtUtc": "2026-12-22 15:08:39",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0
+    },
+    {
+     "type": "credit memo",
+     "shopViewNumber": "CM2-4925",
+     "quickBooksNumber": "CM-4925(S2-48489)",
+     "quickBooksTxnId": "4568",
+     "madeAtUtc": "2026-12-22 15:09:20 (approx.)",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "status": "Unapplied",
+     "billing": "200 ZZAUTOTEST Avenue SE, Calgary",
+     "shipping": "no shipping address box on the form"
+    }
+   ],
+   "shopViewIds": {
+    "customer": "49343db3-c993-4a83-9778-85d84d282731",
+    "contact": "f1200659-12f7-4071-960b-818e0111a152",
+    "unit": "64018aa2-9f1e-4160-b040-a6452e37c8db",
+    "part": "676d4a10-f8f1-4b07-a8e0-92da4f07bf1c",
+    "role": "514f56e6-308b-46a4-905a-04177bd2fb30",
+    "testerUser": "b371d3b0-8cd7-4efe-9e6e-9e938dda6b3e",
+    "workOrders": {
+     "S2-48489": "cc3b9e7c-40f7-4329-9714-d0e25f6e553f"
+    }
+   },
+   "pictures": [
+    "st-qb2-01-shopview-issue-credit.png",
+    "st-qb2-02-quickbooks-customer-list.png",
+    "st-qb2-03-quickbooks-credit-memo.png",
+    "st-qb2-04-shopview-customer-invoices-tab.png"
+   ]
+  },
+  "QB-3": {
+   "customer": "ST-QB-3 Customer",
+   "user": "ST-QB-3 Tester",
+   "userEmail": "st.qb.3.tester.zzautotest@staging.shopview.local",
+   "role": "ST-QB-3 Role",
+   "permissionCodes": [
+    "customersView",
+    "partSalesView",
+    "partSalesCreateAndEdit",
+    "woPickParts",
+    "catalogInventoryView",
+    "invoicingPaymentsView",
+    "invoicingPaymentsCreateAndEdit",
+    "seeFinancialData"
+   ],
+   "address": {
+    "address_1": "300 ZZAUTOTEST Street",
+    "city": "San Pablo",
+    "state_or_province": "California",
+    "postal_code": "94806",
+    "country_code": "US",
+    "telephone": "5105550103",
+    "tax_id": "819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b"
+   },
+   "part": "ST-QB-3-P \"ST-QB-3 Part\"",
+   "quickBooksCustomerId": "76",
+   "shopviewLocation": "Las Goku",
+   "quickBooksCompany": "QA 2 US",
+   "quickBooksCompanyId": "9341457600987037",
+   "appTimeZone": "America/Detroit",
+   "shopViewBrowserTimeZone": "America/Detroit",
+   "quickBooksBrowserTimeZone": "America/Edmonton",
+   "documents": [
+    {
+     "type": "part sale invoice",
+     "shopViewNumber": "PGOKU-3112",
+     "quickBooksNumber": "PGOKU-3112",
+     "quickBooksTxnId": "898",
+     "madeAtUtc": "2026-12-22 15:28:49",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "billing": "300 ZZAUTOTEST Street, San Pablo",
+     "shipping": "none (\"Add shipping info\")"
+    },
+    {
+     "type": "credit memo",
+     "shopViewNumber": "CMGOKU-4927",
+     "quickBooksNumber": "CM-4927(PGOKU-3112)",
+     "quickBooksTxnId": "900",
+     "madeAtUtc": "2026-12-22 15:29:57",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "status": "Unapplied",
+     "billing": "300 ZZAUTOTEST Street, San Pablo",
+     "shipping": "none (\"+ Shipping information\")"
+    }
+   ],
+   "shopViewIds": {
+    "customer": "1d9e63eb-c809-4916-b565-c4dbbd463bb6",
+    "contact": "8ca1df97-cb11-439d-9ba0-a27d2481550d",
+    "unit": "007bbfc6-3e0b-40ca-9fce-ef627f7ea8ce",
+    "part": "62b4b265-b7e5-4e1e-b1fb-87633681af6a",
+    "role": "c5b74b27-2ac4-40aa-b5bf-bff422025510",
+    "testerUser": "3e937f3a-cf19-4820-95b4-975335c7e5aa",
+    "workOrders": {},
+    "partSale": "da5161b2-6ba5-48bb-b098-33f6bb64ff3f"
+   },
+   "pictures": [
+    "st-qb3-01-shopview-part-sale-invoice.png",
+    "st-qb3-02-shopview-issue-credit.png",
+    "st-qb3-03-quickbooks-invoice.png",
+    "st-qb3-04-quickbooks-customer-list.png",
+    "st-qb3-05-quickbooks-credit-memo.png",
+    "st-qb3-06-shopview-customer-invoices-tab.png"
+   ]
+  },
+  "QB-4": {
+   "customer": "ST-QB-4 Customer",
+   "user": "ST-QB-4 Tester",
+   "userEmail": "st.qb.4.tester.zzautotest@staging.shopview.local",
+   "role": "ST-QB-4 Role",
+   "permissionCodes": [
+    "customersView",
+    "workOrdersView",
+    "workOrdersCreateAndEdit",
+    "workOrderLinesCreateAndEdit",
+    "woPickParts",
+    "catalogInventoryView",
+    "invoicingPaymentsView",
+    "invoicingPaymentsCreateAndEdit",
+    "seeFinancialData"
+   ],
+   "address": {
+    "address_1": "400 ZZAUTOTEST Avenue SE",
+    "city": "Calgary",
+    "state_or_province": "Alberta",
+    "postal_code": "T2G 0P6",
+    "country_code": "CA",
+    "telephone": "4035550104"
+   },
+   "part": "ST-QB-4-P \"ST-QB-4 Part\"",
+   "quickBooksCustomerId": "1712",
+   "shopviewLocation": "Staging Heavy Duty - 9919",
+   "quickBooksCompany": "STAGING Canada",
+   "quickBooksCompanyId": "9341456794918254",
+   "appTimeZone": "America/Edmonton",
+   "shopViewBrowserTimeZone": "America/Edmonton",
+   "quickBooksBrowserTimeZone": "America/Edmonton",
+   "documents": [
+    {
+     "type": "invoice",
+     "shopViewNumber": "S2-48490",
+     "quickBooksNumber": "S2-48490",
+     "quickBooksTxnId": null,
+     "madeAtUtc": "2026-12-22 15:14:47",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "status": "Paid"
+    },
+    {
+     "type": "payment",
+     "shopViewNumber": "ST-QB-4 cash",
+     "quickBooksNumber": "ST-QB-4 cash",
+     "quickBooksTxnId": null,
+     "madeAtUtc": "2026-12-22 15:16:44",
+     "total": 105.0
+    },
+    {
+     "type": "credit memo",
+     "shopViewNumber": "CM2-4926",
+     "quickBooksNumber": "CM-4926(S2-48490)",
+     "quickBooksTxnId": "4572",
+     "madeAtUtc": "2026-12-22 15:17:20",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "status": "Applied (ShopView: Refunded)",
+     "billing": "400 ZZAUTOTEST Avenue SE, Calgary",
+     "shipping": "no shipping address box on the form"
+    },
+    {
+     "type": "refund",
+     "shopViewNumber": "CM2-4926 Issue Refund, Cash",
+     "quickBooksNumber": "Cheque Expense (no number)",
+     "quickBooksTxnId": "4573",
+     "madeAtUtc": "2026-12-22 15:17:20",
+     "total": 105.0,
+     "tax": "Out of Scope of Tax",
+     "note": "a cheque, NOT a refund receipt; a $0.00 Payment links it to the credit memo"
+    }
+   ],
+   "shopViewIds": {
+    "customer": "b78e0e67-b36e-4aa7-9aef-92668e41998c",
+    "contact": "f5cc331c-a1b2-4d70-97f3-7406e91d942d",
+    "unit": "b83421ec-da56-4c8f-b9df-a8b208f7fce4",
+    "part": "71ce2e79-5696-4076-b35b-b161e42bbdff",
+    "role": "9ab0f140-0949-47f8-905e-42c15e24f594",
+    "testerUser": "bc8665a0-42bc-4d51-87e2-a527c05f1d2a",
+    "workOrders": {
+     "S2-48490": "89e8dcb2-8659-482a-95a7-2415cf717043"
+    }
+   },
+   "pictures": [
+    "st-qb4-01-shopview-issue-refund.png",
+    "st-qb4-02-quickbooks-customer-list.png",
+    "st-qb4-03-quickbooks-credit-memo.png",
+    "st-qb4-04-quickbooks-refund-cheque.png",
+    "st-qb4-05-shopview-customer-invoices-tab.png"
+   ]
+  },
+  "QB-5": {
+   "customer": "ST-QB-5 Customer",
+   "user": "ST-QB-5 Tester",
+   "userEmail": "st.qb.5.tester.zzautotest@staging.shopview.local",
+   "role": "ST-QB-5 Role",
+   "permissionCodes": [
+    "customersView",
+    "workOrdersView",
+    "workOrdersCreateAndEdit",
+    "workOrderLinesCreateAndEdit",
+    "woPickParts",
+    "catalogInventoryView",
+    "invoicingPaymentsView",
+    "invoicingPaymentsCreateAndEdit",
+    "seeFinancialData"
+   ],
+   "address": {
+    "address_1": "500 ZZAUTOTEST Street",
+    "city": "San Pablo",
+    "state_or_province": "California",
+    "postal_code": "94806",
+    "country_code": "US",
+    "telephone": "5105550105",
+    "tax_id": "819f3c25-5d9b-4bc6-9ddc-4e284ebe2f6b"
+   },
+   "part": "ST-QB-5-P \"ST-QB-5 Part\"",
+   "quickBooksCustomerId": "75",
+   "shopviewLocation": "Las Goku",
+   "quickBooksCompany": "QA 2 US",
+   "quickBooksCompanyId": "9341457600987037",
+   "appTimeZone": "America/Detroit",
+   "shopViewBrowserTimeZone": "America/Detroit",
+   "quickBooksBrowserTimeZone": "America/Edmonton",
+   "documents": [
+    {
+     "type": "invoice",
+     "shopViewNumber": "SGOKU-48491",
+     "quickBooksNumber": "SGOKU-48491",
+     "quickBooksTxnId": "893",
+     "madeAtUtc": "2026-12-22 15:19:48",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "billing": "500 ZZAUTOTEST Street, San Pablo",
+     "shipping": "none (\"Add shipping info\")",
+     "quickBooksRateShown": "California 8%",
+     "automatedSalesTax": true,
+     "agencySplitShown": false
+    }
+   ],
+   "shopViewIds": {
+    "customer": "9088a233-142e-4f42-89b1-cacfdffe8ec3",
+    "contact": "6c4b88bb-46d1-4901-9796-25108602ae60",
+    "unit": "52ecfa25-3775-417f-9905-26f143a19c52",
+    "part": "4c738fbd-b07f-49dd-91f5-65191037dbf0",
+    "role": "aa242206-21fb-4108-9308-8b0b5e3ed835",
+    "testerUser": "ec39cbf2-722d-4c6d-aadf-1a05b10f316d",
+    "workOrders": {
+     "SGOKU-48491": "f9bbf63d-5669-4898-a89e-39448c8ec32b"
+    }
+   },
+   "pictures": [
+    "st-qb5-01-shopview-invoice.png",
+    "st-qb5-02-quickbooks-customer-list.png",
+    "st-qb5-03-quickbooks-invoice.png",
+    "st-qb5-04-quickbooks-invoice-see-the-math.png",
+    "st-qb5-05-quickbooks-sales-tax-settings.png",
+    "st-qb5-06-shopview-invoice-totals.png"
+   ]
+  }
+ },
+ "settingsChanged": [
+  {
+   "what": "Las Goku QuickBooks mapping: Labor to Services, Shop Supplies to Maintenance & Repair, Part to Pump, tax GST to California",
+   "changedUtc": "2026-12-22 14:57",
+   "restoredUtc": "2026-12-22 15:34:20",
+   "readBack": "same as before (all four unmapped)"
+  }
+ ]
+}
