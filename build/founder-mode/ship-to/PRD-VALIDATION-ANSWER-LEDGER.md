@@ -13,10 +13,13 @@ Page: https://claude.ai/artifact/D96vmL5PwxUjYoHpeFc8CP (PRD Review session shee
 | Q7 | S8-R5 | (a). The new job gets the Ship To's tax. A tax picked by hand stays on its own job and is not copied, as today. | keep-today (hand-picked tax not copied) | 10006560 | CASED |
 | Q8 | S12-R4 | (a). Right after Customer, in the export too ... the release notes say so. No build change. | decision | 10005758 | CASED |
 | Q9 | S12-R4 | (b). Not in this release. Search still finds invoice number and customer name only. | keep-today (search unchanged) | 10006561 | CASED |
-| Q10 | S13-R3, S13-R4, Release day | (not answered) | pending | - | PENDING |
-| Q11 | S7-R10 | (not answered) | pending | 10005891 (watch) | PENDING |
-| Q12 | S8-R5, S9-E1, Reverse | (not answered) | pending | - | PENDING |
+| Q10 | S13-R3, S13-R4, Release day | Taken back by the PRD Review session, 22 Dec 2026 (page LBx2vbYk8jbWT5DFmtd8EK): the claim was wrong, a part sale credit already sends ShopView's tax. No answer needed | withdrawn | - | CLOSED, no case |
+| Q11 | S7-R10 | Taken back by the PRD Review session, 22 Dec 2026 (same page): the build follows S7-R10. No answer needed | withdrawn | 10005891 (unchanged) | CLOSED |
+| Q12 | S8-R5, S9-E1, Reverse | A. "Go back to the usual tax quietly, same as Q4 for split and reopen. Added to S8-R5 (PRD v34). No build change." (Chris Ward, 22 Dec 2026) | keep-today (quiet fallback) | V35-1 (draft 22 Dec, answers-34-39-2026-12-22/) | DRAFTED, waits for the TMS write |
 | Stays-same row 2 | S9-R8 | Kept, by your answer in S9-R8. | keep-today | 10006535 | CASED |
 | Stays-same row 8 | S1-R11 | Changes as S1-R11 says. | decision | 10005540, 10005541, 10005542, 10005543, 10005544, 10005545 | CASED |
 | Stays-same row 9 | S3-R12 | Changes as S3-R12 says. | decision | 10005791, 10005792, 10005793, 10005794, 10005795, 10005796 | CASED |
 | Stays-same row 13 | S9-N2 | Same as today, as S9-N2 says since v33. | keep-today (taxable fee taxed at the customer's own tax) | N1 (draft 22 Dec), N2 (draft 22 Dec) | CASED |
+
+
+**22 Dec 2026, afternoon:** newer copy of the review page read: https://claude.ai/artifact/LBx2vbYk8jbWT5DFmtd8EK (raw copy in answers-34-39-2026-12-22/prd-review/). Its ten PRD wording fixes are all in PRD v35: S1-R7/S1-R11 no Cancel (C10005540, C10005542, C10005544 change), S9-N2 wording (cases unchanged), S15-R2 Public API customer change (V35-8), S11-N2 credit compared with Credit To (V35-6, V35-7), S5-E3/E4/E5 and S11-R9 while a change saves (six timing cases change).
