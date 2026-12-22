@@ -1,0 +1,5 @@
+import fs from 'fs';
+const API='https://api.staging.shopview.com', APP='https://app.staging.shopview.com'; const H={Accept:'application/json','Content-Type':'application/json',Origin:APP,Referer:APP+'/'}; let ck;
+const c=JSON.parse(fs.readFileSync('/tmp/cln/cookies.json','utf8')); ck=Object.entries(c).filter(([n])=>n!=='PHPSESSID').map(([n,v])=>n+'='+v).join('; ');
+const r=await fetch(API+'/api/quick-login',{method:'POST',headers:{...H,Cookie:ck},body:JSON.stringify({key:'admin'})}); ck+='; '+r.headers.getSetCookie().map(x=>x.split(';')[0]).find(x=>/PHPSESSID/.test(x));
+for(const q of ['','?limit=500','?pagination[rowsPerPage]=500','?search=ZZAUTOTEST%20TP%20SBC']){ const j=await (await fetch(API+'/api/organizations/d55bc308-e61a-438d-b5f1-c7a73c89d49f/roles'+q,{headers:{...H,Cookie:ck}})).json(); const a=j.data?.collection||j.data||j; console.log(q,Array.isArray(a)?a.length:typeof a, Array.isArray(a)?a.filter(x=>/SBC/.test(x.name)).map(x=>x.name).join(','):'' , JSON.stringify(j.data?.pagination||''));}

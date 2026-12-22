@@ -1,0 +1,23 @@
+import fs from 'fs'; import {open} from '/home/user/Manual-test-Cases/build/testing-tools/qa-session.mjs';
+const PROD=process.env.ENV==='prod', E=PROD?'prod':'stg', EV='/home/user/Manual-test-Cases/build/tp-regression-watch-2026-12-22/ev'; const D=PROD?'/tmp/qa8p':'/tmp/qa8s'; fs.mkdirSync(D,{recursive:true});
+const [u,pw]=fs.readFileSync('/tmp/prod/creds','utf8').trim().split('\n');
+const s=PROD?await open({env:'prod',dir:D,user:u,pw,vp:{width:1600,height:1000},dpr:2}):await open({env:'staging',dir:D,cookies:JSON.parse(fs.readFileSync('/tmp/cln/cookies.json','utf8')),quick:'admin',vp:{width:1600,height:1000},dpr:2});
+const p=s.page; const net=[]; p.on('response',async r=>{ if(/categor/i.test(r.url())&&r.request().method()!=='GET'){ let b=''; try{b=(await r.text()).slice(0,160)}catch(e){} net.push(r.status()+' '+r.url().replace(/^https:\/\/[^/]+/,'')+' '+(r.request().postData()||'').slice(0,80)+' -> '+b);} });
+const txt=async()=>p.evaluate(()=>{const d=document.querySelector('.q-dialog'); return (d?'[dialog] '+d.innerText:'[page] '+(document.querySelector('main')||document.body).innerText).replace(/\s+/g,' ').slice(0,260)});
+const btns=async()=>p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&/delete|save|create/i.test(b.innerText)).map(b=>b.innerText.trim()+(b.disabled||b.classList.contains('disabled')?' [greyed]':' [enabled]')+' id='+(b.getAttribute('data-test-id')||'')));
+const list=async()=>{ await p.goto(s.host.app+'/administration/categories',{waitUntil:'domcontentloaded'}); await p.waitForTimeout(7000);
+  const si=p.locator('input[type=search], input[placeholder*="earch"]').first(); if(await si.count()){ await si.fill(''); await si.type('Uncategorized'); await p.waitForTimeout(3000);} };
+await list();
+const rows=await p.evaluate(()=>[...document.querySelectorAll('tbody tr,.q-item')].map(e=>e.innerText.replace(/\s+/g,' ').slice(0,90)).filter(t=>/uncateg/i.test(t)));
+console.log('rows matching',rows.length,JSON.stringify(rows));
+await p.screenshot({path:EV+`/${E}-item8-list.png`});
+const cell=p.locator('tbody tr').filter({hasText:/^\s*Uncategorized/}).first(); await cell.click().catch(e=>console.log('row click failed')); await p.waitForTimeout(3500);
+console.log('after clicking the Uncategorized row:',p.url().replace(s.host.app,''),'|',await txt()); console.log('buttons',JSON.stringify(await btns()));
+const del=p.locator('button').filter({hasText:/delete/i}).first(); if(await del.count()){ await del.hover({force:true}).catch(()=>{}); await p.waitForTimeout(1500); console.log('tooltip',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.q-tooltip')].map(e=>e.innerText).join('|')))); }
+await p.screenshot({path:EV+`/${E}-item8-uncategorized-opened.png`});
+await list(); await p.locator('button').filter({hasText:/new category/i}).first().click(); await p.waitForTimeout(3000);
+console.log('new category view:',p.url().replace(s.host.app,''),'|',await txt());
+const name=p.locator('[data-test-id="category_name_input"] input, input[data-test-id="category_name_input"], .q-dialog input[type=text], main input[type=text]').first(); await name.fill('Uncategorized'); await p.waitForTimeout(1500);
+console.log('typed "Uncategorized":',await txt()); console.log('buttons',JSON.stringify(await btns()));
+await p.screenshot({path:EV+`/${E}-item8-new-uncategorized.png`});
+console.log(net.join('\n')||'(no category writes sent)'); await s.browser.close();

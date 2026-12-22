@@ -1,0 +1,13 @@
+import fs from 'fs'; import {boot} from './a.mjs'; import {PROD,BASE,EV} from './lib.mjs';
+const d=JSON.parse(fs.readFileSync(EV+'/prod-item3.json','utf8')); const PO='3017c6ec-561f-4657-a98d-fc14f8b180c0';
+const s=await boot('555206ea-2a33-4ca1-a29a-5431b0f7648c'); const p=s.page; const L=(...a)=>console.log(...a);
+const net=[]; p.on('console',m=>{ if(m.type()==='error'||m.type()==='warning') net.push('CONSOLE '+m.type()+' '+m.text().slice(0,200)); }); p.on('pageerror',e=>net.push('PAGEERROR '+e.message.slice(0,200))); p.on('response',async r=>{ if(/\/api\//.test(r.url())&&r.request().method()!=='GET'&&!/sentry|preferences/.test(r.url())){ let b=''; try{b=(await r.text()).slice(0,200)}catch(e){} net.push(r.status()+' '+r.url().replace(/^https:\/\/[^/]+/,'')+' -> '+b);} });
+await p.goto(BASE+`/order/${PO}?receive=1&workOrderId=${d.W}`,{waitUntil:'domcontentloaded'}); await p.waitForTimeout(8000);
+const inv=p.locator(`[data-test-id="input_invoice_${PO}"]`); const i=(await inv.evaluate(e=>e.tagName))==='INPUT'?inv:inv.locator('input'); await i.fill('ZZ3INV'+d.PN.slice(-6)); await p.waitForTimeout(800);
+const ci=p.locator('[data-test-id^="input_cost_"]').first(); const cin=(await ci.evaluate(e=>e.tagName))==='INPUT'?ci:ci.locator('input'); await cin.click({clickCount:3}); await p.keyboard.type(process.env.COST||'0.00'); await p.keyboard.press('Tab'); await p.waitForTimeout(800);
+const rb=p.locator(`[data-test-id="button_receive_po_${PO}"]`); L('receive button disabled',await rb.isDisabled());
+await rb.hover({force:true}); await p.waitForTimeout(1200); L('tooltip',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.q-tooltip')].map(e=>e.innerText).join('|'))));
+await p.screenshot({path:EV+'/prod-item3-receive-screen.png'});
+const bb=await rb.boundingBox(); L('btn box',JSON.stringify(bb)); await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2); await p.waitForTimeout(300); await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2); await p.waitForTimeout(5000); L('after click buttons',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&/receive|sure|confirm|yes/i.test(b.innerText)).map(b=>b.innerText.trim()+' '+(b.getAttribute('data-test-id')||''))))); L('toast',JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.q-notification')].map(e=>e.innerText.trim()).join(' | '))));
+L('dialog',(await p.evaluate(()=>(document.querySelector('.q-dialog')?.innerText||'none').replace(/\s+/g,' ').slice(0,250))));
+L(net.join('\n')); await s.close();

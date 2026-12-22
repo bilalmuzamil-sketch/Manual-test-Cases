@@ -1,0 +1,10 @@
+import fs from 'fs';
+const API='https://api.shopview.com', APP='https://app.shopview.com'; const H={Accept:'application/json','Content-Type':'application/json',Origin:APP,Referer:APP+'/'}; let ck;
+const [u,pw]=fs.readFileSync('/tmp/prod/creds','utf8').trim().split('\n'); const r0=await fetch(API+'/api/login',{method:'POST',headers:H,body:JSON.stringify({username:u,password:pw})}); ck=r0.headers.getSetCookie().map(c=>c.split(';')[0]).find(c=>/PHPSESSID/.test(c));
+const call=async(m,p,b)=>{const r=await fetch(API+p,{method:m,headers:{...H,Cookie:ck},body:b?JSON.stringify(b):undefined}); const t=await r.text(); let j; try{j=JSON.parse(t)}catch(e){j=t} return {st:r.status,j};};
+const dep=async(wp,tz)=>{ await call('POST','/api/iam/change-location',{workplace_id:wp,workplace_timezone:tz}); const d=(await call('GET','/api/departments')).j.data.collection; return (d.find(x=>x.name==='Department1')||d[0]).id; };
+const dFR=await dep('b2fa63d5-02c8-46b1-95cf-ab44d96cdbbd','Africa/Abidjan'), dTH=await dep('555206ea-2a33-4ca1-a29a-5431b0f7648c','Asia/Karachi'); console.log('deps',dFR,dTH);
+const st=(await call('GET','/api/staff?search='+encodeURIComponent('bilal.muzamil+tptech1222@shopview.com'))).j.data.collection[0];
+const body={first_name:st.first_name,last_name:st.last_name,email:st.email,workplace_id:'b2fa63d5-02c8-46b1-95cf-ab44d96cdbbd',role_id:st.role_id,departments:[dFR,dTH],job_title:st.job_title,salary_type:st.salary_type,salary:st.salary,billable:st.billable,clockable:st.clockable};
+const r=await call('POST',`/api/staff/${st.staff_id}/change`,body); console.log('change',r.st,JSON.stringify(r.j).slice(0,200));
+const st2=(await call('GET','/api/staff?search='+encodeURIComponent('bilal.muzamil+tptech1222@shopview.com'))).j.data.collection[0]; console.log('departments now',JSON.stringify(st2.departments));
