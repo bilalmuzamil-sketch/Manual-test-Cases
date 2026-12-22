@@ -1,0 +1,25 @@
+import {boot,obs,saveObs,st,saveSt,API} from './L.mjs';
+const H=await boot(); const o=obs(); const S=st(); const p=H.p; const X='/tmp/claude-0/s/009377708766/scratchpad/qa13430/x';
+const reqs=[]; const t0={};
+p.on('request',r=>{ if(r.method()!=='GET'&&r.url().startsWith(API)){ t0[r.url()+r.method()+reqs.length]=Date.now(); r._t=Date.now(); } });
+p.on('requestfinished',async r=>{ if(r.method()!=='GET'&&r.url().startsWith(API)){ const res=await r.response(); reqs.push({m:r.method(),u:r.url().replace(API,''),status:res?.status(),ms:r.timing().responseEnd>0?Math.round(r.timing().responseEnd):null,body:(r.postData()||'').slice(0,300)}); } });
+await H.go(`/workorders/${S.woA.id}/lines`,7000);
+const addrs=[['ZZAUTOTEST ST22b Yard','2311 Water Street','Kelowna','V1Y 9R8'],['ZZAUTOTEST ST22b North','2313 Water Street','Kelowna','V1Y 9S2']];
+S.addresses=S.addresses||[];
+for(const [name,a1,city,pc] of addrs){ if(S.addresses.includes(name)) continue;
+  await p.locator('[data-test-id=select_ship_to]').click(); await H.wait(1200);
+  await p.locator('[data-test-id=item_ship_to_add_address]').click(); await H.wait(2000);
+  await p.locator('[data-test-id=input_ship_to_name] input, input[data-test-id=input_ship_to_name]').first().fill(name);
+  await p.locator('input[aria-label="Address 1 *"]').fill(a1); await p.locator('input[aria-label="City *"]').fill(city); await p.locator('input[aria-label="ZIP/Postal Code *"]').fill(pc);
+  const sp=p.locator('input[aria-label="State/Province *"]'); await sp.click(); await sp.fill('British'); await H.wait(1200);
+  await p.locator('.q-menu .q-item',{hasText:'British Columbia'}).first().click(); await H.wait(800);
+  await p.screenshot({path:X+`/add-${name.split(' ').pop()}.png`});
+  await p.locator('[data-test-id=button_save_ship_to_address]').click(); await H.wait(5000);
+  S.addresses.push(name); saveSt(S);
+  o.seed.push({t:new Date().toISOString(),op:'savedShipTo',name,a1,city,pc,customer:'ZZAUTOTEST ST22b Shop'}); saveObs(o);
+}
+await p.locator('[data-test-id=select_ship_to]').click(); await H.wait(1500);
+const opts=await H.vis('.q-menu .q-item, [role=option]'); await p.screenshot({path:X+'/shipto-list.png'}); await p.keyboard.press('Escape');
+o.notes.shipToSaveRequests=reqs; saveObs(o);
+console.log(JSON.stringify({opts,reqs},null,1).slice(0,4000));
+await H.b.browser.close();
