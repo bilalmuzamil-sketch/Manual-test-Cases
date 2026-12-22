@@ -3363,3 +3363,19 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
   Fleet") → Save. The dialog says "Existing work orders and Part Sales keep their prices and tier." It posts `/api/customers/change` with
   `workOrderPricingTierId` (and `partSalesPricingTierId`); the customer view returns `workOrderPricingTier` / `partSalesPricingTier`.
 - `GET /api/pricing/matrices/{id}` returns `workOrderSide.defaultColumn.cells` and `tierColumns[].cells` (`ruleType`, `value` in hundredths).
+
+## QuickBooks: US and Canada side by side (facts, 22 Dec 2026; rule 158)
+
+| | Canada | United States |
+|---|---|---|
+| Staging | Staging Heavy Duty - 9919 → "STAGING Canada" (9341456794918254) | Las Goku → "QA 2 US" (9341457600987037), Automated Sales Tax on |
+| Ship To test site (qb1 / sv13430) | South Dallas Service Center → "QA 1 CA" (9341457601009222), proven by ids and counts | US location being connected to "QA 1 US" (9341457601040853): see `build/founder-mode/ship-to/qb1-us-location-2026-12-22/` |
+| How the app sends tax (source 9bacf397) | one tax line per rate, amounts "exclusive of tax" | one tax code plus the total tax |
+| Refund of a new credit | credit memo + Cheque + $0.00 payment | same route in the source (credit memo + Check); not yet seen live |
+| Invoice form | "Billing address", "Shipping to" | "Bill to"; "Add shipping info" when there is none |
+| Credit memo form | STAGING Canada: no shipping box at all | QA 2 US: "+ Shipping information" link |
+
+- Las Goku has four empty matches (Labor, Shop Supplies, Part, Tax GST). Set them before a US staging test and empty them after; values in
+  `build/founder-mode/ship-to/staging-before-2026-12-22/quickbooks/MANIFEST-QB.md`.
+- Part sale: closing "New Customer Payment" with its X removes the invoice. Use "Charge Account".
+- "See the math" on a US invoice shows the rate, not a split by tax agency.

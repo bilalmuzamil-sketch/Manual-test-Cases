@@ -4164,3 +4164,39 @@ apended to whatever you post in your session, so that I may know what feature is
 are active in the session, every message, status update, question (including each pick-an-option question and each option that is about one
 feature), reminder, OUTSTANDING line and "Waiting on the PO" line carries the feature's name (e.g. "PO and Receiving:", "Ship To:"). A message
 covering both features names each one at the start of its own part. Strengthens Rules 150, 154 and 157.
+
+---
+
+### Rule 158 — QuickBooks US and QuickBooks Canada are both covered, always (QA lead, 22 Dec 2026, PERMANENT)
+
+**His words, verbatim:** *"But you have tests for Quickbooks US and Canada both right? make sure that the tests work well with both US and
+Canada in that case."* and *"Save with you how you will handle going forward Quickbooks US and Quick books Canada both."*
+
+**Why:** the app sends tax to QuickBooks one way for a US company and another way for every other country (product source 9bacf397,
+`InvoiceEntityMap.php`, `CreditMemoEntityMap.php`), so a pass in one country proves nothing about the other. Ship To had 7 Canadian QuickBooks
+cases, 2 US ones, and the rest named no country (L-30).
+
+1. **Both countries by default.** Any feature that changes what reaches QuickBooks gets cases for both. This is never asked and never dropped;
+   only the QA lead can limit a suite to one country.
+2. **One matrix per suite.** Every QuickBooks behaviour is a row (invoice, part sale invoice, credit memo, part sale credit, refund, payment,
+   deposit, vendor bill, vendor credit, sync failure, "not sent again"; only the ones the feature touches), with a Canada and a US column. Each cell
+   names its case, or says why the behaviour cannot differ by country. An empty cell means the suite is not finished.
+3. **The country is in the title and the preconditions.** Titles start "In Canada …" / "In the US …"; the precondition reads "Work at a location in
+   Canada / the United States that is connected to a Canadian / US QuickBooks Online company you can open in a second tab". No sandbox company or QA
+   site is named in a QA case (the developer says which QA site to use); a staging case names them, because its "before" records live there.
+4. **Real addresses of the right country**, with the full state or province name and the right postal format, and one case across the border
+   each way (Canadian location with a US address, US location with a Canadian address) when the feature sends an address.
+5. **Tax is tested the way each country works.** Canada: the tax code and amount on the invoice, line by line where the source says so. US: Automated Sales Tax on, one
+   state where the company collects tax and one where it does not. Exact numbers from seeded amounts (Rule 116).
+6. **Expected results still come only from the sources (57).** When the PRD does not say whether the two countries differ, the case follows the PRD
+   for both and the gap goes to the PO.
+7. **What QuickBooks really receives is looked at first**, on one real record per document type and country, before a case names a document or a field
+   (a new cash refund arrives as a credit memo plus a cheque / check, not a "refund receipt"). The steps say where the tester sees the value.
+8. **Before the suite goes to build verification, both sides are ready:** a Canadian and a US location connected on the feature's QA site, accounts and
+   taxes matched, and one invoice with a part and a labor line plus one credit proven in QuickBooks for each. A missing side is set up (QA lead's
+   sign-in, asked for with the exact company) or named in the handover as not ready, never left silent.
+9. **Staging "before" records are taken for both countries** when an after-release case compares (Rules 149, 151).
+10. **Every report on a suite with QuickBooks shows Canada and US side by side.** A pass in one country is never reported as a pass for QuickBooks.
+
+Facts (companies, locations, traps): `build/APP-ACTIONS-PLAYBOOK.md`, section "QuickBooks: US and Canada side by side". Worked example:
+`build/founder-mode/ship-to/answers-34-39-2026-12-22/drafts_quickbooks.py`.

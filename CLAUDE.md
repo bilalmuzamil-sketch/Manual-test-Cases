@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–157** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–158** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -198,6 +198,10 @@ These are stated here **in full** because a session that gets only this far must
 - **🔴 EXPLAIN IN A MANUAL TESTER'S TERMS, WITH CONTEXT AND ANCHORS (157, 22 Dec 2026, PERMANENT).** Never a bare case key, C-id or
   "step N": first what the test checks in plain words, the screen with the app's menu path, and why it matters; numbers only as a reference
   after that. Read Rule 157 in `build/rules/RULES-61-96.md`.
+- **🔴 QUICKBOOKS US AND QUICKBOOKS CANADA ARE BOTH COVERED, ALWAYS (158, 22 Dec 2026, PERMANENT).** The app sends tax to a US company and to a
+  Canadian one in different ways, so one country never proves the other. Every QuickBooks behaviour has a Canada and a US case in a matrix (or the
+  reason it cannot differ), the country is in the title and preconditions, addresses and tax fit the country, both locations are connected, matched and proven
+  before handover, and staging "before" records and reports show both. Read Rule 158 in `build/rules/RULES-61-96.md`.
 - **🔴 KEEP TEST RUNS IN STEP WITH THE CASES — ALWAYS (123).** New and changed cases go into the project's run in the
   same pass, union only (34). Before editing a case someone else created: give the QA lead the list with C-ids, links,
   who created each and when, and ask permission. No edit until he says yes.
