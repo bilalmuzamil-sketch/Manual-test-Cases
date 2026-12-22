@@ -173,6 +173,8 @@ not shared yet).
 ## 22 Dec 2026 — Ship To QA environment named by the QA lead
 - QA lead (22 Dec 2026): "Qa environment for ship to. https://sv13430.qa.shopview.com".
 - App https://sv13430.qa.shopview.com, API host https://sv13430api.qa.shopview.com (branch SV-13430). Build marker read 22 Dec ~12:40 UTC: **v26.50.3-2d2209a**.
+- **QuickBooks tests for Ship To run on https://qb1.qa.shopview.com** (settings page https://qb1.qa.shopview.com/administration/QuickBooks). QA lead, 22 Dec 2026: "From the back end it is connected to the same Shipto environment. Location which is connected to Quickbooks is South Dallas Service center." Site answers (HTTP 200) and shows the same build marker as sv13430, v26.50.3-2d2209a, read 22 Dec. Not signed in yet: the QuickBooks connection itself is not seen by us. The PRD review page's line "the Ship To test site isn't connected to QuickBooks" is about sv13430.
+- It covers the QuickBooks sync cases C10005761 to C10005768 and C10005770. C10005769 needs an organization with no QuickBooks, C10005771 is not runnable by hand, C10005772 runs on staging. Case text stays general (no site or company named), as the QA lead asked on 22 Dec.
 - Sign-in proved: dev quick-login {"key":"admin"} with the QA lead's sv_sso_session answers 200 + PHPSESSID (session kept in /tmp/cln-qa13430 only).
 - Use: labels and navigation only (Rule 57) and Build Verification; never a source of expected results. A QA hostname serves whatever branch is deployed — re-read the marker before relying on anything seen there.
 
