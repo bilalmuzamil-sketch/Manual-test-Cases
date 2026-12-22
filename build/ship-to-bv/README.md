@@ -14,7 +14,7 @@ start and in the meantime tell me if you need anything to be prepared." QuickBoo
 | Public API key | ShopView makes these under Administration → Integrations → "Open API" → "Create API Key" (product code), but "Open API" is not in the menu on sv13430: the feature is off for this organization |
 | AccountingHub | opens on both sites at /accounting; whether Ship To invoices reach it not looked at |
 | Staging | v26.50.4-9a3b493: Ship To NO, Bill To YES (`build/testing-tools/shipto_on_site.py`, `billto_on_staging.py`, positive controls passed) |
-| Customer portal | recorded address is staging's; no portal known for sv13430 |
+| Customer portal | ENABLED (QA lead, 22 Dec; call it "customer portal", never "Bill To portal"). Seen: sv13430, menu under the initials top right → "Customer Portal New" opens a new tab, the staff side, listing this site's own invoices (S13430-…, P13430-…); `probe/prep06_portal.mjs`. Signing in as a customer's contact not tried here yet |
 | Product code | /home/user/shopview-shipto at 2d2209a634 (finding aid only, Rule 117) |
 
 ## The tests (read live 22 Dec ~15:00 UTC; last change 12:49 UTC)
@@ -40,3 +40,4 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
 5. (22 Dec, later) The four choices: **"YES"** — no requirements comparison in this pass; say what must exist, no setup clicks; the 9 release-day tests wait for Ship To on staging;
    tests that get a result meanwhile are updated anyway, results kept (Rule 125 fence). QuickBooks turn-taking: "OK". Open API switch and Nikola's portal answer: explained to him, waiting.
    **Nothing else is needed to start except his "start".**
+6. (22 Dec, later) "I will tell you when to start"; the message asking Dipesh to switch on "Open API" **has been sent by the QA lead**; customer portal "is already enabled here https://sv13430.qa.shopview.com".
