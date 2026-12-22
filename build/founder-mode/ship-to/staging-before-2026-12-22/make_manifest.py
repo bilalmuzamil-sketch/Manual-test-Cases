@@ -41,25 +41,24 @@ case("10005785", "Without a Ship To an invoice prints as it did before Ship To, 
      [f"Have the customer \"ST-S-10005785 Customer\" (785 ZZAUTOTEST Avenue SE, Calgary, Alberta T2G 0P6, Canada), set up on staging before Ship To reached it.",
       f"The attached pictures show the invoice PDF of work order {wo('10005785')['number']} for \"ST-S-10005785 Customer\" (one line, Line total $100.00), opened on staging before Ship To reached it, in the modern and the legacy design."],
      finding="The case changes the organization's document design setting, which needs 'Settings — App' (Settings › Invoice tab). The case's sign-in line does not name it; the role made today has it. Recommendation: add 'Settings — App' to the sign-in line.")
-case("10005786", "Without a Ship To a work order's tax and total stay as before Ship To", "RECORDS DONE — PICTURE NOT TAKEN",
+case("10005786", "Without a Ship To a work order's tax and total stay as before Ship To", "DONE",
      {"customer": f"{r('10005786')['customer']} (786 ZZAUTOTEST Avenue SE, Calgary, Alberta T2G 0P6, Canada; Taxes default = Default Tax Settings; shop supplies 0)",
       "contact": r("10005786")["contact"], "asset": r("10005786")["asset"],
-      "workOrder": f"{wo('10005786')['number']}, status read back Estimate, one line \"ST-S-10005786 Part line\" with no labor (fixed price $0.00) and one part ST-S-10005786-P \"ST-S-10005786 Part\", quantity 1, sell $100.00 (cost $60.00); no fees or shop supplies; read back: subtotal $100.00, GST (5%) $5.00, total $105.00; left open"},
-     [f"Have the customer \"ST-S-10005786 Customer\" (Taxes on \"Default Tax Settings\") and its Estimate work order {wo('10005786')['number']}, with one part sold at $100.00 and no labor, fees or shop supplies, both set up on staging before Ship To reached it."],
-     missing="Finance tab picture. " + SIGNIN_LOST)
-case("10005787", "On release day existing work orders read This customer", "RECORDS DONE — PICTURE NOT TAKEN",
+      "workOrder": f"{wo('10005786')['number']}, Estimate, one line \"ST-S-10005786 Part line\" with no labor and one part ST-S-10005786-P \"ST-S-10005786 Part\" sold at $100.00; Finance tab read back: Labor $0.00, Parts $100.00, Subtotal $100.00, GST (5%) $5.00, Total $105.00"},
+     [f"Have the customer \"ST-S-10005786 Customer\" (Taxes on \"Default Tax Settings\") and its Estimate work order {wo('10005786')['number']}, with one part sold at $100.00 and no labor, fees or shop supplies, both set up on staging before Ship To reached it."])
+case("10005787", "On release day existing work orders read This customer", "DONE",
      {"customer": r("10005787")["customer"], "contact": r("10005787")["contact"], "asset": r("10005787")["asset"],
-      "workOrder": f"{wo('10005787')['number']}, one approved line {LINE}, left open"},
+      "workOrder": f"{wo('10005787')['number']}, status Approved, one approved line {LINE}, left open"},
      [f"Have work order {wo('10005787')['number']} for \"ST-S-10005787 Customer\", set up on staging before Ship To reached it."],
-     missing="Customer card picture. " + SIGNIN_LOST)
+     finding="Before Ship To the work order's Customer card (left side: Customer, Contact, Phone, Authorizer, Bill To \"This Customer\") is always shown open; it has no expand control today. The case's step 'Expand the Customer card' comes from the PRD/design for after the release; if the card has no expand control after the release either, the tester skips that click. Picture taken of the card as it shows.")
 case("10005788", "On release day no customer has saved Ship To addresses", "DONE (record only; no picture needed)",
      {"customer": f"{r('10005788')['customer']} (788 ZZAUTOTEST Avenue SE, Calgary, Alberta T2G 0P6, Canada)", "contact": r("10005788")["contact"], "asset": r("10005788")["asset"]},
      ["Have the customer \"ST-S-10005788 Customer\", set up on staging before Ship To reached it."])
-case("10005789", "On release day the Sales Tax report's Ship To column is blank", "RECORDS DONE — PICTURE AND EXPORT NOT TAKEN",
+case("10005789", "On release day the Sales Tax report's Ship To column is blank", "DONE",
      {"customer": r("10005789")["customer"], "contact": r("10005789")["contact"], "asset": r("10005789")["asset"],
-      "invoices": [f"INV-{wo('10005789', s)['number']} (work order {wo('10005789', s)['number']}, one line {LINE}, GST $5.53, {money('10005789', s)}, Dec 22, 2026)" for s in ("A", "B")]},
-     [f"Have two invoices for the customer \"ST-S-10005789 Customer\" (INV-{wo('10005789','A')['number']} and INV-{wo('10005789','B')['number']}, both dated Dec 22, 2026), made on staging before Ship To reached it."],
-     missing="Sales Tax report picture (date range 12/01/2026 to 12/22/2026, search \"ST-S-10005789\") and the export file. " + SIGNIN_LOST)
+      "invoices": [f"{wo('10005789', s)['number']} (work order {wo('10005789', s)['number']}, one line {LINE}, shop supplies $10.50, GST $5.53, total $116.03, Dec 22, 2026; paid in full in cash 12:01 UTC by ST-S-10005789 Tester)" for s in ("A", "B")]},
+     ["Have two invoices for the customer \"ST-S-10005789 Customer\", S2-48473 and S2-48474 ($116.03 each), dated Dec 22, 2026 and paid in full the same day, made on staging before Ship To reached it."],
+     finding="The report is named \"Sales Tax Collected\" in Reports and lists only Paid and Partially Paid invoices, so both invoices were paid in cash (payments 12:01:55 and 12:01:58 UTC). A date range typed into the address bar as range=custom&from=…&to=… is ignored (the report then shows nothing); the tester sets the range with the Date Range filter. The export file of the same view is kept beside the picture (not attachable in TMS, which takes images only).")
 case("10005790", "Invoices made before the release never print a Ship To", "DONE (PDF); customer Invoices tab picture not taken",
      {"customer": r("10005790")["customer"], "contact": r("10005790")["contact"], "asset": r("10005790")["asset"],
       "invoice": f"INV-{wo('10005790')['number']} (work order {wo('10005790')['number']}, one line {LINE}, {money('10005790')}, Dec 22, 2026)"},
@@ -67,30 +66,34 @@ case("10005790", "Invoices made before the release never print a Ship To", "DONE
       f"The attached picture is invoice INV-{wo('10005790')['number']}'s PDF, opened on staging before Ship To reached it (the PDF file is attached too)."],
      missing="Optional picture of the customer's Invoices tab. " + SIGNIN_LOST,
      finding="The case's user has no Work orders rights; opening the work order sends them to the Customers list. They reach the invoice from the customer page's Invoices tab. Recommendation: the step says 'Open \"ST-S-10005790 Customer\", open its Invoices tab, open invoice INV-… and open its PDF'.")
-case("10005797", "Windows outside Ship To keep today's closing behavior", "RECORDS DONE — PICTURE NOT TAKEN",
-     {"customer": r("10005797")["customer"], "contact": r("10005797")["contact"], "asset": f"{r('10005797')['asset']} (an asset of ST-S-10005797 Customer)"},
+case("10005797", "Windows outside Ship To keep today's closing behavior", "DONE",
+     {"customer": r("10005797")["customer"], "contact": r("10005797")["contact"], "asset": f"{r('10005797')['asset']} (an asset of ST-S-10005797 Customer)",
+      "beforeBehaviour": "Clicking the close X of Edit Asset with \"ST-S-10005797 change\" typed in Notes closed the window at once, with no question; Save was never clicked, so nothing was saved."},
      ["Have the customer \"ST-S-10005797 Customer\" with an asset \"ST-S-10005797 Unit\", set up on staging before Ship To reached it."],
-     missing="Edit Asset close picture and screen recording. " + SIGNIN_LOST)
-case("10005776", "A This customer invoice reaches AccountingHub exactly as before Ship To", "RECORDS DONE — PICTURE NOT TAKEN",
+     finding="The asset is reached from the customer page: Customers → ST-S-10005797 Customer → Assets tab → ST-S-10005797 Unit (it opens on the asset's Work Orders tab; Edit Asset is the edit icon on the asset card).")
+case("10005776", "A This customer invoice reaches AccountingHub exactly as before Ship To", "DONE",
      {"customer": r("10005776")["customer"], "contact": r("10005776")["contact"], "asset": r("10005776")["asset"],
-      "invoice": f"INV-{wo('10005776')['number']} (work order {wo('10005776')['number']}, one line {LINE}, {money('10005776')}, Dec 22, 2026); AccountingHub is on for staging (organization setting read back: accountingHubEnabled true)"},
+      "invoice": f"work order {wo('10005776')['number']}, AccountingHub shows it as invoice S-48476, Posted, Location Staging Heavy Duty - 9919, invoice date 12/22/2026, due 01/21/2027, lines: Labor · Service - Wheels off single axle medium duty $100.00 and Shop Supplies $10.50, Subtotal $110.50, GST 5% $5.53, Total $116.03, journal entry #26832"},
      ["Have the customer \"ST-S-10005776 Customer\", set up on staging before Ship To reached it.",
-      f"The attached picture shows, in AccountingHub, invoice INV-{wo('10005776')['number']} for \"ST-S-10005776 Customer\" (one line, Line total $100.00), made on staging before Ship To reached it."],
-     missing="AccountingHub invoice picture. " + SIGNIN_LOST,
-     finding="Opening an invoice in AccountingHub needs 'Accounting — Page Access' and 'Accounting Sales — View'; the case's sign-in line does not name them. The role made today has them. Recommendation: add both to the sign-in line.")
-C["10005772"] = {"tms": TMS + "10005772", "title": "Invoices made before the release are not sent to QuickBooks again", "status": "LOOK ONLY",
-    "lookOnly": "Not re-measured (sign-in lost). Today's PO and Receiving staging job read at 10:08 UTC that Staging Heavy Duty - 9919 and QB Location (both Canada) are connected to QuickBooks, plus Las Goku (US). Playbook §T (9 Dec, proven): Heavy Duty's invoices land in the sandbox company \"STAGING Canada\" (sandbox.qbo.intuit.com), which only the QA lead's Intuit login opens. No integration was touched and no invoice was made for this case.",
-    "notPossibleYet": "A picture of the invoice in QuickBooks needs the QA lead's Intuit session. Note: every invoice made at Heavy Duty today (S2-48471, S2-48473 to S2-48476) is exported to QuickBooks by the app on its own.",
-    "recommendation": "Make invoice for \"ST-S-10005772 Customer\" at Staging Heavy Duty - 9919 (it goes to STAGING Canada) and picture it in QuickBooks with the QA lead's Intuit session, once he agrees."}
-C["10005595"] = {"tms": TMS + "10005595", "title": "(look only) New Customer without Country", "status": "LOOK ONLY — NOT DONE",
-    "lookOnly": "New Customer on staging (10:21 UTC, admin) opens with Country pre-filled \"Canada\" (deployment check picture 02). Whether Country can be cleared and the customer saved with a Canadian postal code was not tried before the sign-in was lost.",
-    "notPossibleYet": SIGNIN_LOST}
+      "The attached picture shows, in AccountingHub, invoice S-48476 (from work order S2-48476) for \"ST-S-10005776 Customer\", made on staging before Ship To reached it."],
+     finding="Opening an invoice in AccountingHub needs 'Accounting — Page Access' and 'Accounting Sales — View'; the role made today has them and the draft's sign-in line now names them.")
+case("10005772", "Invoices made before the release are not sent to QuickBooks again", "DONE",
+     {"customer": f"{r('10005772')['customer']} (772 ZZAUTOTEST Avenue SE, Calgary, Alberta T2G 0P6, Canada)", "contact": r("10005772")["contact"], "asset": r("10005772")["asset"],
+      "invoice": f"{wo('10005772')['number']} (work order {wo('10005772')['number']}, one line {LINE}, shop supplies $10.50, GST $5.53, subtotal $110.50, total $116.03), made 2026-12-22 11:22:43 UTC at Staging Heavy Duty - 9919 by the staging admin",
+      "sentToQuickBooks": "ShopView: not in Reports → QB Unexported at Heavy Duty (all 3,995 Customers rows checked at 11:24 UTC and pictured 12:11 UTC). QuickBooks STAGING Canada (12:14 UTC): one invoice S2-48482, 22/12/2026, $116.03, billing address only, status 'Due in 30 days (Not sent)' = not e-mailed to the customer. Nothing saved in QuickBooks."},
+     ["Have invoice S2-48482 for \"ST-S-10005772 Customer\" ($116.03, dated Dec 22, 2026), made at Staging Heavy Duty - 9919 and sent to QuickBooks before Ship To reached staging."])
+C["10005595"] = {"tms": TMS + "10005595", "title": "An address saved without a country opens in Canada or United States (look only)", "status": "LOOK DONE — a customer CAN be saved with no Country",
+    "user": {"name": "ST-S-10005797 Tester", "role": "ST-S-10005797 Role", "rights": ["Customers — View", "Customers — Create & Edit"], "email": st["10005797"]["tester"]["email"]},
+    "pictures": [x for x in shots.get("10005595", []) if x.get("file")],
+    "lookOnly": "New Customer opens with Country pre-filled \"Canada\". Its Clear icon empties it; with Name \"ST-S-10005595 Shop\" and ZIP/Postal Code \"T2G 0P6\" Save worked (12:09 UTC): the customer was saved with no country (country empty, postal code T2G 0P6, no province) and a New Contact window opened next.",
+    "records": {"customer": "ST-S-10005595 Shop (id 1a21ae69-9039-4e9d-84f4-fe90d8efeaba), no Country, ZIP/Postal Code T2G 0P6 — KEPT on staging"},
+    "recommendation": "Keep \"ST-S-10005595 Shop\": after Ship To reaches staging, copying its main address into Add Address gives the 'address with no country' this case needs, so the case could move to the To be Run On Staging folder. It is not in this write (its own currency change). If the QA lead prefers, it can be deleted."}
 M = {"suite": "Ship To (FM)", "job": "staging 'before' records and pictures", "date": "2026-12-22",
      "approval": "QA lead, 22 Dec 2026: \"Yes, staging only (Recommended)\"",
-     "staging": {"version": dep["version"], "checkedAt": dep["at"], "shipToOnStaging": False,
+     "staging": {"version": dep["version"], "checkedAt": dep["at"], "shipToOnStaging": False, "recheck": json.load(open(f"{H}/_deployment-check/deployment-recheck.json")),
                  "evidence": f"app-version {dep['version']}; New Customer window has no \"Ship To\" field (has 'Bill Invoices To'); pictures _deployment-check/01, 02"},
      "location": LOC, "appTimeZone": LOCTZ, "browserTimeZone": "America/Edmonton",
-     "signIn": "10:21-10:37 UTC: API through staging-admin.mjs quick-login (one per script run, from the 21 Dec cookies); browser through qa-branch-boot.mjs bootOrigin and impersonation of each case's user. After 10:50: the QA lead's fresh shared session, used read-only (readback-shared-cookie.json). " + SIGNIN_LOST,
+     "signIn": "Part B 10:21-10:37 UTC: quick-login per script from the 21 Dec cookies, then the QA lead's shared session read-only (10:52). Part C (coordinator's go-ahead, PO and Receiving worker off staging): private sign-ins from the shared sv_sso_session into /tmp/cln-st (never the shared file) at 11:22:08, 11:44:14, 11:45:47, 11:52:02, 11:54:04, 11:57:51, 12:05:52 and 12:11:19 UTC. Why more than one: switching to a case's user rotates the session cookie (a copy held outside the browser then answers session_expired), and the app's Exit button ends the session (measured 11:50 and 11:59), so each case's user got its own sign-in. Each sign-in was made only after the API answered session_expired.",
      "readBackSharedSession": json.load(open(f"{H}/readback-shared-cookie.json")),
      "settingChanges": settings, "settingsRestored": all(s.get("after") == "modern" for s in settings if "restore" in s.get("why", "")),
      "cases": C}
@@ -99,7 +102,7 @@ L = ["# Ship To (FM) — staging \"before\" records and pictures, 22 Dec 2026", 
      f"Approved by the QA lead today: *\"Yes, staging only (Recommended)\"*. Staging **{dep['version']}**; Ship To **not on staging** (checked {dep['at']}: no \"Ship To\" field in New Customer). "
      f"Location **{LOC}**, app time zone {LOCTZ}, browser time zone America/Edmonton. Every picture carries a yellow strip naming user, location, app time zone, browser time zone, time and version.", "",
      f"**Settings changed and restored:** " + "; ".join(f"{s['key']} {s['before']} → {s['after']} at {s['at']} ({s['why']})" for s in settings) + ". Read back modern at the end. No integration touched.", "",
-     f"**⚠ Pictures still to take:** {SIGNIN_LOST}", "",
+     "**Pictures:** all taken (Part B 10:21-10:37 UTC, Part C 11:46-12:14 UTC). Staging moved from v26.50.3-b388dda to v26.50.4-9ad9e84 in between; Ship To is still absent on v26.50.4 (re-check 11:46 UTC, picture _deployment-check/03).", "",
      "| Case | Status | User (role) | Records (real numbers) | Pictures |", "|---|---|---|---|---|"]
 for k, c in C.items():
     recs = "<br>".join(f"{a}: {b if isinstance(b,str) else '; '.join(map(str,b)) if isinstance(b,list) and b and isinstance(b[0],str) else ''}" for a, b in (c.get("records") or {}).items() if a != "settingChanges") or c.get("lookOnly", "—")

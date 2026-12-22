@@ -53,13 +53,33 @@ def gates():
     r = subprocess.run([sys.executable, T + '/tester_readiness_check.py', SUITE + '/source-check-2026-12-22', '--sample', '0'], capture_output=True, text=True, cwd=SUITE)
     res['readiness'] = 'exit %d' % r.returncode; ok &= r.returncode == 0
     r = subprocess.run([sys.executable, T + '/timing_coverage_check.py', SUITE, '--prd', SUITE + '/sources/CONFLUENCE-1044676610-v33-read-2026-12-22.md',
-                        '--tech-plan', SUITE + '/sources/TECH-PLAN-Ship-To-2026-12-09.md', '--cases', SC + '/tms-live-2026-12-22.json',
+                        '--tech-plan', SUITE + '/sources/TECH-PLAN-Ship-To-2026-12-22.md', '--cases', SC + '/tms-live-2026-12-22.json',
                         '--cases', SC + '/drafts-as-cases.json'], capture_output=True, text=True)
     res['timing'] = ('PASS' if 'PASS' in r.stdout[-400:] and r.returncode == 0 else 'FAIL') + ' (exit %d)' % r.returncode; ok &= res['timing'].startswith('PASS')
     if APPLY:
         import tester_readiness_check as R
         R.require(SC)
     return ok, res
+
+OFFLINE = '--offline' in sys.argv
+class OfflineTMS:
+    """Dry run only, when this container has no TMS key: answers the plan's reads from TMS reads already taken on 22 Dec
+    (cases: source-check-2026-12-22/tms-live-2026-12-22.json; run items: the --plan-snapshot file). Never used with --apply."""
+    def __init__(self, snap):
+        self.cases = {c['id']: c for c in json.load(open(SC + '/tms-live-2026-12-22.json'))}; self.snap = snap
+    def call(self, m, path, *a, **k):
+        cid = int(path.rstrip('/').split('/')[-1]); c = self.cases.get(cid); return (200, {'data': c}) if c else (404, None)
+    def case(self, cid): return {'data': self.cases[cid]}
+    def versions(self, cid): return []   # not in the morning read; the 12:00 tech-plan check found no other person's version on any of the 423 cases in the last 5 days
+    def tree(self, project):
+        secs = {}
+        for c in self.cases.values(): secs.setdefault(c['section_id'], (c.get('_path') or '').split(' / ')[-1])
+        return [{'id': TOP, 'name': 'Ship To', 'description': None, 'children': [{'id': i, 'name': n, 'children': []} for i, n in secs.items() if i != TOP]}]
+    def get_all(self, path, params=None):
+        if path.startswith('/runs/%d/items' % RUN):
+            return [{'case_id': i['case'], 'latest_result': i.get('latest'), 'current_status': i.get('status')} for i in self.snap['items'].values() if i['run'] == RUN]
+        if path.endswith('/cases'): return [c for c in self.cases.values() if c['section_id'] == (params or {}).get('section_id')]
+        return []
 
 def flat(t):
     acc = []
@@ -93,10 +113,13 @@ def main():
     out('Ship To (FM) - TMS write of the 22 Dec 2026 source check (%s) - %s' % ('APPLY' if APPLY else 'DRY RUN, nothing written to TMS', NOW.isoformat(timespec='seconds')))
     ok, g = gates(); out('GATES:', json.dumps(g), '->', 'PASS' if ok else 'FAIL')
     if not ok: out('REFUSED: gates failed'); open(OUTF, 'w').write('\n'.join(lines) + '\n'); sys.exit(1)
-    t = TMS(log_path=LOG)
+    if OFFLINE and APPLY: out('REFUSED: --offline is for a dry run only'); sys.exit(2)
     ps = sys.argv[sys.argv.index('--plan-snapshot') + 1] if '--plan-snapshot' in sys.argv else None
+    if OFFLINE and not ps: out('REFUSED: --offline needs --plan-snapshot'); sys.exit(2)
+    t = None if OFFLINE else TMS(log_path=LOG)
     if ps and not APPLY:   # dry run only: a snapshot already taken today (the full one takes 10+ minutes); --apply always takes a fresh one
         snap = json.load(open(ps)); out('plan-time Rule 142 snapshot reused (dry run only):', os.path.relpath(ps, REPO))
+        if OFFLINE: t = OfflineTMS(snap); out('OFFLINE DRY RUN: no TMS key in this container; case, folder and run-70 reads come from the 22 Dec morning TMS reads (tms-live-2026-12-22.json and the snapshot above), not from TMS now. --apply reads TMS live and takes a fresh snapshot.')
     else:
         snap = snapshot(f'results-snapshot-plan-{TAG}.json')
     items_by_case = collections.defaultdict(list)

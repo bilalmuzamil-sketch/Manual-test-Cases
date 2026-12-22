@@ -1,0 +1,12 @@
+cases 18 | hard problems 0 | 'does not / never' results to read for a control 9
+READ-CONTROL 10006533: - Where the Finance tab names a tax, it is still "ST-S9-22 Zero Rated", never "ST-S9-22 HST".
+READ-CONTROL 10006534: - Where the Finance tab names a tax, it is still "ST-S9-23 PST", never "ST-S9-23 HST".
+READ-CONTROL N1: - The tax is "ST-S9-25 GST": $5.00, which is 5% of the $100.00 fee only. The $100.00 part is not taxed.
+READ-CONTROL N1: - It is not $0.00: the Ship To's 0% tax "ST-S9-25 Zero" is not used.
+READ-CONTROL N2: - It is not $12.00 or more: the Ship To's 12% tax "ST-S9-26 HST" is not used, and the untaxed fee stays untaxed.
+READ-CONTROL 10005535: - The Edit Address window closes and "ST-S1-10 Yard" is no longer in the Ship To list.
+READ-CONTROL 10005539: - The Ship To reads "ST-S1-14 Yard" with "114 Orchard Road, Kelowna" under it: nothing changed.
+READ-CONTROL 10005649: - "Silo Road" is not listed: nothing was saved.
+READ-CONTROL 10005666: - "ST-S7-6 Site" is not a saved address: nothing was saved.
+
+=== SAMPLE for the coordinator to read in full (0 cases) ===

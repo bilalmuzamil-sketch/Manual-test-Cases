@@ -7,12 +7,18 @@
   "version": "v26.50.3-b388dda",
   "checkedAt": "2026-12-22T10:21:31.024Z",
   "shipToOnStaging": false,
+  "recheck": {
+   "checkedAt": "2026-12-22T11:46:15.015Z",
+   "version": "v26.50.4-9ad9e84",
+   "newCustomerHasShipTo": false,
+   "newCustomerWindowText": "New Customer close Name * Phone Address 1 add Address 2 City ZIP/Postal Code State/Province arrow_drop_down Country Canada arrow_drop_down Credit Terms COD arrow_drop_down $ Credit Limit Bill Invoices To This Customer arrow_drop_down Sales Representative Unassigned arrow_drop_down Work Order Tier 1 · Default arrow_drop_down Part Sales Tier 1 · Default arrow_drop_down Notes Website IBS Save"
+  },
   "evidence": "app-version v26.50.3-b388dda; New Customer window has no \"Ship To\" field (has 'Bill Invoices To'); pictures _deployment-check/01, 02"
  },
  "location": "Staging Heavy Duty - 9919",
  "appTimeZone": "America/Edmonton (Mountain Time)",
  "browserTimeZone": "America/Edmonton",
- "signIn": "10:21-10:37 UTC: API through staging-admin.mjs quick-login (one per script run, from the 21 Dec cookies); browser through qa-branch-boot.mjs bootOrigin and impersonation of each case's user. After 10:50: the QA lead's fresh shared session, used read-only (readback-shared-cookie.json). Not taken yet. The 21 Dec staging sign-in expired at about 10:37 UTC (every stored cookie answered 401, signin_check.mjs 10:41). The QA lead's fresh sign-in arrived about 10:50 as ONE shared session that another worker also uses, with the instruction not to sign in again. The remaining pictures need that session switched to Staging Heavy Duty - 9919 and to each case's own user (impersonation), which would switch it for the other worker too, so it was not done. A read-only check with the shared session at 10:52 UTC found every customer and per-case user still present and the document design setting still modern.",
+ "signIn": "Part B 10:21-10:37 UTC: quick-login per script from the 21 Dec cookies, then the QA lead's shared session read-only (10:52). Part C (coordinator's go-ahead, PO and Receiving worker off staging): private sign-ins from the shared sv_sso_session into /tmp/cln-st (never the shared file) at 11:22:08, 11:44:14, 11:45:47, 11:52:02, 11:54:04, 11:57:51, 12:05:52 and 12:11:19 UTC. Why more than one: switching to a case's user rotates the session cookie (a copy held outside the browser then answers session_expired), and the app's Exit button ends the session (measured 11:50 and 11:59), so each case's user got its own sign-in. Each sign-in was made only after the API answered session_expired.",
  "readBackSharedSession": {
   "at": "2026-12-22T10:52:30.829Z",
   "method": "GET only, shared cookie set as given (no quick-login, no location change, no impersonation)",
@@ -196,7 +202,7 @@
   "10005786": {
    "tms": "https://tms.shopview.com/cases/10005786",
    "title": "Without a Ship To a work order's tax and total stay as before Ship To",
-   "status": "RECORDS DONE — PICTURE NOT TAKEN",
+   "status": "DONE",
    "user": {
     "name": "ST-S-10005786 Tester",
     "email": "st.s.10005786.tester.zzautotest@staging.shopview.local",
@@ -216,20 +222,32 @@
     "customer": "ST-S-10005786 Customer (786 ZZAUTOTEST Avenue SE, Calgary, Alberta T2G 0P6, Canada; Taxes default = Default Tax Settings; shop supplies 0)",
     "contact": "ST-S-10005786 Contact",
     "asset": "ST-S-10005786 Unit",
-    "workOrder": "S2-48477, status read back Estimate, one line \"ST-S-10005786 Part line\" with no labor (fixed price $0.00) and one part ST-S-10005786-P \"ST-S-10005786 Part\", quantity 1, sell $100.00 (cost $60.00); no fees or shop supplies; read back: subtotal $100.00, GST (5%) $5.00, total $105.00; left open"
+    "workOrder": "S2-48477, Estimate, one line \"ST-S-10005786 Part line\" with no labor and one part ST-S-10005786-P \"ST-S-10005786 Part\" sold at $100.00; Finance tab read back: Labor $0.00, Parts $100.00, Subtotal $100.00, GST (5%) $5.00, Total $105.00"
    },
-   "pictures": [],
+   "pictures": [
+    {
+     "file": "10005786/02-finance-tab.png",
+     "what": "Work order S2-48477 Finance tab scrolled to the estimate SUMMARY: tax name (GST), tax amount and total",
+     "url": "/workorders/52ed5ee3-5be6-4d39-b1bd-51f9946c8446/finance",
+     "takenAt": "2026-12-22 11:48:03 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "ST-S-10005786 Tester",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    }
+   ],
    "notes": [],
    "sentencesForCase": [
     "Have the customer \"ST-S-10005786 Customer\" (Taxes on \"Default Tax Settings\") and its Estimate work order S2-48477, with one part sold at $100.00 and no labor, fees or shop supplies, both set up on staging before Ship To reached it."
    ],
-   "notPossibleYet": "Finance tab picture. Not taken yet. The 21 Dec staging sign-in expired at about 10:37 UTC (every stored cookie answered 401, signin_check.mjs 10:41). The QA lead's fresh sign-in arrived about 10:50 as ONE shared session that another worker also uses, with the instruction not to sign in again. The remaining pictures need that session switched to Staging Heavy Duty - 9919 and to each case's own user (impersonation), which would switch it for the other worker too, so it was not done. A read-only check with the shared session at 10:52 UTC found every customer and per-case user still present and the document design setting still modern.",
+   "notPossibleYet": null,
    "finding": null
   },
   "10005787": {
    "tms": "https://tms.shopview.com/cases/10005787",
    "title": "On release day existing work orders read This customer",
-   "status": "RECORDS DONE — PICTURE NOT TAKEN",
+   "status": "DONE",
    "user": {
     "name": "ST-S-10005787 Tester",
     "email": "st.s.10005787.tester.zzautotest@staging.shopview.local",
@@ -246,15 +264,27 @@
     "customer": "ST-S-10005787 Customer",
     "contact": "ST-S-10005787 Contact",
     "asset": "ST-S-10005787 Unit",
-    "workOrder": "S2-48472, one approved line \"Service - Wheels off single axle medium duty\" (canned job \"Wheels off Driving Force\"), Line total $100.00, left open"
+    "workOrder": "S2-48472, status Approved, one approved line \"Service - Wheels off single axle medium duty\" (canned job \"Wheels off Driving Force\"), Line total $100.00, left open"
    },
-   "pictures": [],
+   "pictures": [
+    {
+     "file": "10005787/02-customer-card.png",
+     "what": "Work order S2-48472 for ST-S-10005787 Customer: the customer card at the left (Customer, Contact, Phone, Authorizer, Bill To) as it shows before Ship To; today it has no expand control",
+     "url": "/workorders/04490ce9-f9d7-46e8-9bdb-7d65e8cc759e/lines",
+     "takenAt": "2026-12-22 11:55:32 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "ST-S-10005787 Tester",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    }
+   ],
    "notes": [],
    "sentencesForCase": [
     "Have work order S2-48472 for \"ST-S-10005787 Customer\", set up on staging before Ship To reached it."
    ],
-   "notPossibleYet": "Customer card picture. Not taken yet. The 21 Dec staging sign-in expired at about 10:37 UTC (every stored cookie answered 401, signin_check.mjs 10:41). The QA lead's fresh sign-in arrived about 10:50 as ONE shared session that another worker also uses, with the instruction not to sign in again. The remaining pictures need that session switched to Staging Heavy Duty - 9919 and to each case's own user (impersonation), which would switch it for the other worker too, so it was not done. A read-only check with the shared session at 10:52 UTC found every customer and per-case user still present and the document design setting still modern.",
-   "finding": null
+   "notPossibleYet": null,
+   "finding": "Before Ship To the work order's Customer card (left side: Customer, Contact, Phone, Authorizer, Bill To \"This Customer\") is always shown open; it has no expand control today. The case's step 'Expand the Customer card' comes from the PRD/design for after the release; if the card has no expand control after the release either, the tester skips that click. Picture taken of the card as it shows."
   },
   "10005788": {
    "tms": "https://tms.shopview.com/cases/10005788",
@@ -288,7 +318,7 @@
   "10005789": {
    "tms": "https://tms.shopview.com/cases/10005789",
    "title": "On release day the Sales Tax report's Ship To column is blank",
-   "status": "RECORDS DONE — PICTURE AND EXPORT NOT TAKEN",
+   "status": "DONE",
    "user": {
     "name": "ST-S-10005789 Tester",
     "email": "st.s.10005789.tester.zzautotest@staging.shopview.local",
@@ -309,17 +339,40 @@
     "contact": "ST-S-10005789 Contact",
     "asset": "ST-S-10005789 Unit",
     "invoices": [
-     "INV-S2-48473 (work order S2-48473, one line \"Service - Wheels off single axle medium duty\" (canned job \"Wheels off Driving Force\"), Line total $100.00, GST $5.53, subtotal $110.50, total $116.03, Dec 22, 2026)",
-     "INV-S2-48474 (work order S2-48474, one line \"Service - Wheels off single axle medium duty\" (canned job \"Wheels off Driving Force\"), Line total $100.00, GST $5.53, subtotal $110.50, total $116.03, Dec 22, 2026)"
+     "S2-48473 (work order S2-48473, one line \"Service - Wheels off single axle medium duty\" (canned job \"Wheels off Driving Force\"), Line total $100.00, shop supplies $10.50, GST $5.53, total $116.03, Dec 22, 2026; paid in full in cash 12:01 UTC by ST-S-10005789 Tester)",
+     "S2-48474 (work order S2-48474, one line \"Service - Wheels off single axle medium duty\" (canned job \"Wheels off Driving Force\"), Line total $100.00, shop supplies $10.50, GST $5.53, total $116.03, Dec 22, 2026; paid in full in cash 12:01 UTC by ST-S-10005789 Tester)"
     ]
    },
-   "pictures": [],
+   "pictures": [
+    {
+     "file": "10005789/02-sales-tax-report.png",
+     "what": "Reports → Sales Tax Collected, Invoices view, date range 12/01/2026 to 12/22/2026, searched for ST-S-10005789: the two paid invoices of ST-S-10005789 Customer (S2-48473 and S2-48474, $116.03 each, paid in cash 12:01 UTC), before Ship To",
+     "url": "/reports/sales-tax/invoices?range=custom&range=2026-12-01&range=2026-12-22&search=ST-S-10005789",
+     "takenAt": "2026-12-22 12:05:05 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "ST-S-10005789 Tester",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    },
+    {
+     "file": "10005789/03-sales-tax-export-sales_tax_report.csv",
+     "what": "Export file of the same Sales Tax Collected view (12/01/2026 to 12/22/2026, search ST-S-10005789): the two rows S2-48473 and S2-48474",
+     "url": "/reports/sales-tax/invoices (Export)",
+     "takenAt": "2026-12-22 12:05:07 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "ST-S-10005789 Tester",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    }
+   ],
    "notes": [],
    "sentencesForCase": [
-    "Have two invoices for the customer \"ST-S-10005789 Customer\" (INV-S2-48473 and INV-S2-48474, both dated Dec 22, 2026), made on staging before Ship To reached it."
+    "Have two invoices for the customer \"ST-S-10005789 Customer\", S2-48473 and S2-48474 ($116.03 each), dated Dec 22, 2026 and paid in full the same day, made on staging before Ship To reached it."
    ],
-   "notPossibleYet": "Sales Tax report picture (date range 12/01/2026 to 12/22/2026, search \"ST-S-10005789\") and the export file. Not taken yet. The 21 Dec staging sign-in expired at about 10:37 UTC (every stored cookie answered 401, signin_check.mjs 10:41). The QA lead's fresh sign-in arrived about 10:50 as ONE shared session that another worker also uses, with the instruction not to sign in again. The remaining pictures need that session switched to Staging Heavy Duty - 9919 and to each case's own user (impersonation), which would switch it for the other worker too, so it was not done. A read-only check with the shared session at 10:52 UTC found every customer and per-case user still present and the document design setting still modern.",
-   "finding": null
+   "notPossibleYet": null,
+   "finding": "The report is named \"Sales Tax Collected\" in Reports and lists only Paid and Partially Paid invoices, so both invoices were paid in cash (payments 12:01:55 and 12:01:58 UTC). A date range typed into the address bar as range=custom&from=…&to=… is ignored (the report then shows nothing); the tester sets the range with the Date Range filter. The export file of the same view is kept beside the picture (not attachable in TMS, which takes images only)."
   },
   "10005790": {
    "tms": "https://tms.shopview.com/cases/10005790",
@@ -373,7 +426,7 @@
   "10005797": {
    "tms": "https://tms.shopview.com/cases/10005797",
    "title": "Windows outside Ship To keep today's closing behavior",
-   "status": "RECORDS DONE — PICTURE NOT TAKEN",
+   "status": "DONE",
    "user": {
     "name": "ST-S-10005797 Tester",
     "email": "st.s.10005797.tester.zzautotest@staging.shopview.local",
@@ -389,20 +442,55 @@
    "records": {
     "customer": "ST-S-10005797 Customer",
     "contact": "ST-S-10005797 Contact",
-    "asset": "ST-S-10005797 Unit (an asset of ST-S-10005797 Customer)"
+    "asset": "ST-S-10005797 Unit (an asset of ST-S-10005797 Customer)",
+    "beforeBehaviour": "Clicking the close X of Edit Asset with \"ST-S-10005797 change\" typed in Notes closed the window at once, with no question; Save was never clicked, so nothing was saved."
    },
-   "pictures": [],
+   "pictures": [
+    {
+     "file": "10005797/01-asset-page.png",
+     "what": "Asset ST-S-10005797 Unit page for ST-S-10005797 Customer",
+     "url": "/customers/vehicle/bfb7e0df-aee0-447b-919e-deaf16de211f/work-orders?companyId=e24a9080-1197-4e16-81ba-0e5259aee902",
+     "takenAt": "2026-12-22 12:08:47 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "ST-S-10005797 Tester",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    },
+    {
+     "file": "10005797/01b-edit-asset-notes-typed.png",
+     "what": "Edit Asset window with \"ST-S-10005797 change\" typed in Notes, not saved",
+     "url": "/customers/vehicle/bfb7e0df-aee0-447b-919e-deaf16de211f/work-orders?companyId=e24a9080-1197-4e16-81ba-0e5259aee902",
+     "takenAt": "2026-12-22 12:08:52 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "ST-S-10005797 Tester",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    },
+    {
+     "file": "10005797/02-edit-asset-after-close.png",
+     "what": "What happens right after clicking the close X of Edit Asset with unsaved Notes, before Ship To",
+     "url": "/customers/vehicle/bfb7e0df-aee0-447b-919e-deaf16de211f/work-orders?companyId=e24a9080-1197-4e16-81ba-0e5259aee902",
+     "takenAt": "2026-12-22 12:08:55 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "ST-S-10005797 Tester",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    }
+   ],
    "notes": [],
    "sentencesForCase": [
     "Have the customer \"ST-S-10005797 Customer\" with an asset \"ST-S-10005797 Unit\", set up on staging before Ship To reached it."
    ],
-   "notPossibleYet": "Edit Asset close picture and screen recording. Not taken yet. The 21 Dec staging sign-in expired at about 10:37 UTC (every stored cookie answered 401, signin_check.mjs 10:41). The QA lead's fresh sign-in arrived about 10:50 as ONE shared session that another worker also uses, with the instruction not to sign in again. The remaining pictures need that session switched to Staging Heavy Duty - 9919 and to each case's own user (impersonation), which would switch it for the other worker too, so it was not done. A read-only check with the shared session at 10:52 UTC found every customer and per-case user still present and the document design setting still modern.",
-   "finding": null
+   "notPossibleYet": null,
+   "finding": "The asset is reached from the customer page: Customers → ST-S-10005797 Customer → Assets tab → ST-S-10005797 Unit (it opens on the asset's Work Orders tab; Edit Asset is the edit icon on the asset card)."
   },
   "10005776": {
    "tms": "https://tms.shopview.com/cases/10005776",
    "title": "A This customer invoice reaches AccountingHub exactly as before Ship To",
-   "status": "RECORDS DONE — PICTURE NOT TAKEN",
+   "status": "DONE",
    "user": {
     "name": "ST-S-10005776 Tester",
     "email": "st.s.10005776.tester.zzautotest@staging.shopview.local",
@@ -424,31 +512,138 @@
     "customer": "ST-S-10005776 Customer",
     "contact": "ST-S-10005776 Contact",
     "asset": "ST-S-10005776 Unit",
-    "invoice": "INV-S2-48476 (work order S2-48476, one line \"Service - Wheels off single axle medium duty\" (canned job \"Wheels off Driving Force\"), Line total $100.00, subtotal $110.50, total $116.03, Dec 22, 2026); AccountingHub is on for staging (organization setting read back: accountingHubEnabled true)"
+    "invoice": "work order S2-48476, AccountingHub shows it as invoice S-48476, Posted, Location Staging Heavy Duty - 9919, invoice date 12/22/2026, due 01/21/2027, lines: Labor · Service - Wheels off single axle medium duty $100.00 and Shop Supplies $10.50, Subtotal $110.50, GST 5% $5.53, Total $116.03, journal entry #26832"
    },
-   "pictures": [],
+   "pictures": [
+    {
+     "file": "10005776/02-accountinghub-invoice.png",
+     "what": "AccountingHub → Sales → Invoices: invoice S-48476 (from work order S2-48476) for ST-S-10005776 Customer, Posted, lines Labor $100.00 and Shop Supplies $10.50, GST $5.53, total $116.03, before Ship To",
+     "url": "/accounting/sales/invoices/01a29d4b-3b12-7312-ac31-f99e7f2758ce",
+     "takenAt": "2026-12-22 12:12:26 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "ST-S-10005776 Tester",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    }
+   ],
    "notes": [],
    "sentencesForCase": [
     "Have the customer \"ST-S-10005776 Customer\", set up on staging before Ship To reached it.",
-    "The attached picture shows, in AccountingHub, invoice INV-S2-48476 for \"ST-S-10005776 Customer\" (one line, Line total $100.00), made on staging before Ship To reached it."
+    "The attached picture shows, in AccountingHub, invoice S-48476 (from work order S2-48476) for \"ST-S-10005776 Customer\", made on staging before Ship To reached it."
    ],
-   "notPossibleYet": "AccountingHub invoice picture. Not taken yet. The 21 Dec staging sign-in expired at about 10:37 UTC (every stored cookie answered 401, signin_check.mjs 10:41). The QA lead's fresh sign-in arrived about 10:50 as ONE shared session that another worker also uses, with the instruction not to sign in again. The remaining pictures need that session switched to Staging Heavy Duty - 9919 and to each case's own user (impersonation), which would switch it for the other worker too, so it was not done. A read-only check with the shared session at 10:52 UTC found every customer and per-case user still present and the document design setting still modern.",
-   "finding": "Opening an invoice in AccountingHub needs 'Accounting — Page Access' and 'Accounting Sales — View'; the case's sign-in line does not name them. The role made today has them. Recommendation: add both to the sign-in line."
+   "notPossibleYet": null,
+   "finding": "Opening an invoice in AccountingHub needs 'Accounting — Page Access' and 'Accounting Sales — View'; the role made today has them and the draft's sign-in line now names them."
   },
   "10005772": {
    "tms": "https://tms.shopview.com/cases/10005772",
    "title": "Invoices made before the release are not sent to QuickBooks again",
-   "status": "LOOK ONLY",
-   "lookOnly": "Not re-measured (sign-in lost). Today's PO and Receiving staging job read at 10:08 UTC that Staging Heavy Duty - 9919 and QB Location (both Canada) are connected to QuickBooks, plus Las Goku (US). Playbook §T (9 Dec, proven): Heavy Duty's invoices land in the sandbox company \"STAGING Canada\" (sandbox.qbo.intuit.com), which only the QA lead's Intuit login opens. No integration was touched and no invoice was made for this case.",
-   "notPossibleYet": "A picture of the invoice in QuickBooks needs the QA lead's Intuit session. Note: every invoice made at Heavy Duty today (S2-48471, S2-48473 to S2-48476) is exported to QuickBooks by the app on its own.",
-   "recommendation": "Make invoice for \"ST-S-10005772 Customer\" at Staging Heavy Duty - 9919 (it goes to STAGING Canada) and picture it in QuickBooks with the QA lead's Intuit session, once he agrees."
+   "status": "DONE",
+   "user": {
+    "name": "ST-S-10005772 Tester",
+    "email": "st.s.10005772.tester.zzautotest@staging.shopview.local",
+    "role": "ST-S-10005772 Role",
+    "rights": [
+     "Customers — View",
+     "Invoicing & Payments — View",
+     "Invoicing & Payments — Create & Edit",
+     "See Financial Data"
+    ]
+   },
+   "location": "Staging Heavy Duty - 9919",
+   "appTimeZone": "America/Edmonton (Mountain Time)",
+   "browserTimeZone": "America/Edmonton",
+   "records": {
+    "customer": "ST-S-10005772 Customer (772 ZZAUTOTEST Avenue SE, Calgary, Alberta T2G 0P6, Canada)",
+    "contact": "ST-S-10005772 Contact",
+    "asset": "ST-S-10005772 Unit",
+    "invoice": "S2-48482 (work order S2-48482, one line \"Service - Wheels off single axle medium duty\" (canned job \"Wheels off Driving Force\"), Line total $100.00, shop supplies $10.50, GST $5.53, subtotal $110.50, total $116.03), made 2026-12-22 11:22:43 UTC at Staging Heavy Duty - 9919 by the staging admin",
+    "sentToQuickBooks": "ShopView: not in Reports → QB Unexported at Heavy Duty (all 3,995 Customers rows checked at 11:24 UTC and pictured 12:11 UTC). QuickBooks STAGING Canada (12:14 UTC): one invoice S2-48482, 22/12/2026, $116.03, billing address only, status 'Due in 30 days (Not sent)' = not e-mailed to the customer. Nothing saved in QuickBooks."
+   },
+   "pictures": [
+    {
+     "file": "10005772/01-unexported-items.png",
+     "what": "Reports → QB Unexported at Staging Heavy Duty - 9919, as the staging admin, about 45 minutes after invoice S2-48482 was made (11:22:43 UTC): S2-48482 is not listed",
+     "url": "/reports/unexported-items",
+     "takenAt": "2026-12-22 12:11:40 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "Admin Shopview (staging admin)",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    },
+    {
+     "file": "10005772/02-quickbooks-invoice.png",
+     "what": "QuickBooks STAGING Canada: invoice S2-48482 for ST-S-10005772 Customer, dated 22/12/2026, total $116.03, one copy, billing address only (no shipping address); nothing saved",
+     "url": "sandbox.qbo.intuit.com customer detail, invoice drawer",
+     "takenAt": "2026-12-22 12:14:20 UTC",
+     "location": "QuickBooks sandbox company STAGING Canada (connected to Staging Heavy Duty - 9919)",
+     "appTimeZone": "n/a (QuickBooks)",
+     "browserTimeZone": "America/Edmonton",
+     "version": "QuickBooks Online sandbox",
+     "user": "the QA lead's QuickBooks sandbox login (name hidden in the picture)"
+    },
+    {
+     "file": "10005772/02a-quickbooks-customer.png",
+     "what": "QuickBooks STAGING Canada: customer ST-S-10005772 Customer, Transaction List with the one invoice S2-48482 ($116.03, due in 30 days)",
+     "url": "sandbox.qbo.intuit.com customer detail",
+     "takenAt": "2026-12-22 12:14 UTC",
+     "location": "QuickBooks sandbox company STAGING Canada (connected to Staging Heavy Duty - 9919)",
+     "appTimeZone": "n/a (QuickBooks)",
+     "browserTimeZone": "America/Edmonton",
+     "version": "QuickBooks Online sandbox",
+     "user": "the QA lead's QuickBooks sandbox login (name hidden in the picture)"
+    }
+   ],
+   "notes": [],
+   "sentencesForCase": [
+    "Have invoice S2-48482 for \"ST-S-10005772 Customer\" ($116.03, dated Dec 22, 2026), made at Staging Heavy Duty - 9919 and sent to QuickBooks before Ship To reached staging."
+   ],
+   "notPossibleYet": null,
+   "finding": null
   },
   "10005595": {
    "tms": "https://tms.shopview.com/cases/10005595",
-   "title": "(look only) New Customer without Country",
-   "status": "LOOK ONLY — NOT DONE",
-   "lookOnly": "New Customer on staging (10:21 UTC, admin) opens with Country pre-filled \"Canada\" (deployment check picture 02). Whether Country can be cleared and the customer saved with a Canadian postal code was not tried before the sign-in was lost.",
-   "notPossibleYet": "Not taken yet. The 21 Dec staging sign-in expired at about 10:37 UTC (every stored cookie answered 401, signin_check.mjs 10:41). The QA lead's fresh sign-in arrived about 10:50 as ONE shared session that another worker also uses, with the instruction not to sign in again. The remaining pictures need that session switched to Staging Heavy Duty - 9919 and to each case's own user (impersonation), which would switch it for the other worker too, so it was not done. A read-only check with the shared session at 10:52 UTC found every customer and per-case user still present and the document design setting still modern."
+   "title": "An address saved without a country opens in Canada or United States (look only)",
+   "status": "LOOK DONE — a customer CAN be saved with no Country",
+   "user": {
+    "name": "ST-S-10005797 Tester",
+    "role": "ST-S-10005797 Role",
+    "rights": [
+     "Customers — View",
+     "Customers — Create & Edit"
+    ],
+    "email": "st.s.10005797.tester.zzautotest@staging.shopview.local"
+   },
+   "pictures": [
+    {
+     "file": "10005595/01-new-customer-no-country.png",
+     "what": "New Customer window as ST-S-10005797 Tester (Customers → View and Customers → Create & Edit): name ST-S-10005595 Shop, ZIP/Postal Code T2G 0P6, Country cleared with its Clear icon, before Save",
+     "url": "/customers",
+     "takenAt": "2026-12-22 12:10:32 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "Admin Shopview (staging admin)",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    },
+    {
+     "file": "10005595/02-after-save.png",
+     "what": "Right after clicking Save in New Customer with Country cleared",
+     "url": "/customers",
+     "takenAt": "2026-12-22 12:10:37 UTC",
+     "version": "v26.50.4-9ad9e84",
+     "user": "Admin Shopview (staging admin)",
+     "location": "Staging Heavy Duty - 9919",
+     "appTimeZone": "America/Edmonton (Mountain Time)",
+     "browserTimeZone": "America/Edmonton"
+    }
+   ],
+   "lookOnly": "New Customer opens with Country pre-filled \"Canada\". Its Clear icon empties it; with Name \"ST-S-10005595 Shop\" and ZIP/Postal Code \"T2G 0P6\" Save worked (12:09 UTC): the customer was saved with no country (country empty, postal code T2G 0P6, no province) and a New Contact window opened next.",
+   "records": {
+    "customer": "ST-S-10005595 Shop (id 1a21ae69-9039-4e9d-84f4-fe90d8efeaba), no Country, ZIP/Postal Code T2G 0P6 — KEPT on staging"
+   },
+   "recommendation": "Keep \"ST-S-10005595 Shop\": after Ship To reaches staging, copying its main address into Add Address gives the 'address with no country' this case needs, so the case could move to the To be Run On Staging folder. It is not in this write (its own currency change). If the QA lead prefers, it can be deleted."
   }
  }
 }

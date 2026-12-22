@@ -22,7 +22,8 @@
   "updated_by": 4,
   "created_at": "2026-12-18T03:45:04+00:00",
   "updated_at": "2026-12-18T03:45:04+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / Ship To and the document's tax"
  },
  "10006534": {
   "id": 10006534,
@@ -47,7 +48,8 @@
   "updated_by": 4,
   "created_at": "2026-12-18T03:45:04+00:00",
   "updated_at": "2026-12-18T03:45:04+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / Ship To and the document's tax"
  },
  "10005532": {
   "id": 10005532,
@@ -72,7 +74,8 @@
   "updated_by": 4,
   "created_at": "2026-12-07T05:09:18+00:00",
   "updated_at": "2026-12-07T16:42:37+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / Ship To in New Customer and Edit Customer"
  },
  "10005535": {
   "id": 10005535,
@@ -97,7 +100,8 @@
   "updated_by": 4,
   "created_at": "2026-12-07T05:09:20+00:00",
   "updated_at": "2026-12-07T05:09:20+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / Ship To in New Customer and Edit Customer"
  },
  "10005539": {
   "id": 10005539,
@@ -122,7 +126,8 @@
   "updated_by": 4,
   "created_at": "2026-12-07T05:09:21+00:00",
   "updated_at": "2026-12-07T05:09:21+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / Ship To in New Customer and Edit Customer"
  },
  "10005649": {
   "id": 10005649,
@@ -147,7 +152,8 @@
   "updated_by": 4,
   "created_at": "2026-12-07T05:10:08+00:00",
   "updated_at": "2026-12-07T05:10:08+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / The Ship To list and copying another customer's address"
  },
  "10005666": {
   "id": 10005666,
@@ -172,7 +178,8 @@
   "updated_by": 4,
   "created_at": "2026-12-07T05:10:15+00:00",
   "updated_at": "2026-12-07T16:42:48+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / Ship To on the asset"
  },
  "10005785": {
   "id": 10005785,
@@ -197,7 +204,60 @@
   "updated_by": 4,
   "created_at": "2026-12-07T05:11:05+00:00",
   "updated_at": "2026-12-07T05:11:05+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / Release day and what must not change"
+ },
+ "10005786": {
+  "id": 10005786,
+  "project_id": 1,
+  "section_id": 10000187,
+  "title": "Without a Ship To the work order's tax and total match production",
+  "template": 1,
+  "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers → View&#039;, &#039;Work orders → Create &amp; Edit&#039;, &#039;Invoicing &amp; payments → View&#039;, &#039;Invoicing &amp; payments → Create &amp; Edit&#039; and &#039;See Financial Data&#039;.</li><li>Use the build under test and production, at locations with the same tax setup.</li><li>On each side, have a customer created for this test, &#34;ST-REL-2 Shop&#34;, with Taxes on &#34;Default Tax Settings&#34;, and an Estimate work order for it with one part sold at $100.00 and no labor, fees or shop supplies (Ship To &#34;This customer&#34; on the build).</li><li>Use the same user and the same location on both sides, and make sure the app&#039;s time-zone setting and your computer&#039;s time zone are the same on both sides (and the same as-of date, where one applies).</li><li>Open both sides in the same sitting, side by side, and take screenshots of both.</li></ul><p><strong>Attached pictures</strong></p><p>st-p05-tax-on-1-new.png</p><p><img src=\"/api/v1/attachments/6282\" alt=\"st-p05-tax-on-1-new.png\" /></p><p>st-p05-tax-on-2-new.png</p><p><img src=\"/api/v1/attachments/6283\" alt=\"st-p05-tax-on-2-new.png\" /></p><p>st-p05-tax-hand-1-new.png</p><p><img src=\"/api/v1/attachments/6279\" alt=\"st-p05-tax-hand-1-new.png\" /></p>",
+  "steps": "<ol><li>On both sides, open the work order&#039;s Finance tab.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>Both show the same tax name, the same tax amount and the same total.</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-13635, SV-13430 (S9-R3)",
+  "display_order": 2,
+  "version_no": 1,
+  "created_by": 4,
+  "updated_by": 4,
+  "created_at": "2026-12-07T05:11:05+00:00",
+  "updated_at": "2026-12-07T05:11:05+00:00",
+  "deleted_at": null,
+  "_path": "Ship To / Release day and what must not change"
+ },
+ "10005787": {
+  "id": 10005787,
+  "project_id": 1,
+  "section_id": 10000187,
+  "title": "On release day existing work orders read This customer",
+  "template": 1,
+  "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers → View&#039; and &#039;Work orders → Create &amp; Edit&#039;.</li><li>Use the production test account at the test location, right after the Ship To release.</li><li>Have a work order made before the release (work order ST-REL-3), with a screenshot of its Customer card from before the release.</li><li>Use the same user and the same location on both sides, and make sure the app&#039;s time-zone setting and your computer&#039;s time zone are the same on both sides (and the same as-of date, where one applies).</li><li>Open both sides in the same sitting, side by side, and take screenshots of both.</li></ul><p><strong>Attached pictures</strong></p><p>st-p04-wo-card-2-after.png</p><p><img src=\"/api/v1/attachments/6261\" alt=\"st-p04-wo-card-2-after.png\" /></p><p>st-p06-ps-card-2-after.png</p><p><img src=\"/api/v1/attachments/6286\" alt=\"st-p06-ps-card-2-after.png\" /></p><p>st-p06-ps-list-1-new.png</p><p><img src=\"/api/v1/attachments/6289\" alt=\"st-p06-ps-list-1-new.png\" /></p>",
+  "steps": "<ol><li>Open work order ST-REL-3.</li><li>Expand the Customer card.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-REL-3 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>A &#34;Ship To&#34; field under Bill To reads &#34;This customer&#34;.</li><li>Every other field matches the screenshot from before the release.</li></ul><p></p><p>AUTOMATION: HOLD - runs on production after the Ship To release, against records made before it</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-13631, SV-13430 (S5-R1)",
+  "display_order": 3,
+  "version_no": 1,
+  "created_by": 4,
+  "updated_by": 4,
+  "created_at": "2026-12-07T05:11:06+00:00",
+  "updated_at": "2026-12-07T05:11:06+00:00",
+  "deleted_at": null,
+  "_path": "Ship To / Release day and what must not change"
  },
  "10005788": {
   "id": 10005788,
@@ -222,7 +282,34 @@
   "updated_by": 4,
   "created_at": "2026-12-07T05:11:06+00:00",
   "updated_at": "2026-12-07T05:11:06+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / Release day and what must not change"
+ },
+ "10005789": {
+  "id": 10005789,
+  "project_id": 1,
+  "section_id": 10000187,
+  "title": "On release day the Sales Tax report's Ship To column is blank",
+  "template": 1,
+  "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers → View&#039;, &#039;Reports&#039; page access, &#039;Invoicing &amp; payments → View&#039;, &#039;Invoicing &amp; payments → Create &amp; Edit&#039; and &#039;See Financial Data&#039;.</li><li>Use the production test account right after the Ship To release.</li><li>Have invoices made before the release in last month&#039;s Sales Tax report, with a screenshot of the report from before the release.</li><li>Use the same user and the same location on both sides, and make sure the app&#039;s time-zone setting and your computer&#039;s time zone are the same on both sides (and the same as-of date, where one applies).</li><li>Open both sides in the same sitting, side by side, and take screenshots of both.</li></ul><p><strong>Attached pictures</strong></p><p>st-p09-report-sales-tax-2-after.png</p><p><img src=\"/api/v1/attachments/6330\" alt=\"st-p09-report-sales-tax-2-after.png\" /></p><p>st-p09-report-sales-tax-1-before.png</p><p><img src=\"/api/v1/attachments/6329\" alt=\"st-p09-report-sales-tax-1-before.png\" /></p>",
+  "steps": "<ol><li>Open Reports → Sales Tax for last month.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>A &#34;Ship To&#34; column sits after Customer and is blank on every invoice.</li><li>Every other column and total matches the screenshot from before the release.</li></ul><p></p><p>AUTOMATION: HOLD - runs on production after the Ship To release, against records made before it</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-13638, SV-13430 (S12-R4 S12-N2)",
+  "display_order": 5,
+  "version_no": 1,
+  "created_by": 4,
+  "updated_by": 4,
+  "created_at": "2026-12-07T05:11:07+00:00",
+  "updated_at": "2026-12-07T05:11:07+00:00",
+  "deleted_at": null,
+  "_path": "Ship To / Release day and what must not change"
  },
  "10005790": {
   "id": 10005790,
@@ -247,6 +334,85 @@
   "updated_by": 4,
   "created_at": "2026-12-07T05:11:07+00:00",
   "updated_at": "2026-12-07T05:11:07+00:00",
-  "deleted_at": null
+  "deleted_at": null,
+  "_path": "Ship To / Release day and what must not change"
+ },
+ "10005797": {
+  "id": 10005797,
+  "project_id": 1,
+  "section_id": 10000187,
+  "title": "Windows outside Ship To keep today's closing behavior",
+  "template": 1,
+  "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers → View&#039; and &#039;Customers → Create &amp; Edit&#039;, and can open Edit Asset.</li><li>Use the build under test and production.</li><li>On each side, have a customer created for this test, &#34;ST-REL-13 Shop&#34;, with an asset &#34;ST-REL-13 Unit&#34;.</li><li>Use the same user and the same location on both sides, and make sure the app&#039;s time-zone setting and your computer&#039;s time zone are the same on both sides (and the same as-of date, where one applies).</li><li>Open both sides in the same sitting, side by side, and take screenshots of both.</li></ul>",
+  "steps": "<ol><li>On both sides, open asset &#34;ST-REL-13 Unit&#34;.</li><li>On both sides, open Edit Asset.</li><li>On both sides, type &#34;ST-REL-13 change&#34; in Notes.</li><li>On both sides, click the close X.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>The asset page opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Edit Asset window opens.</li></ul><p><strong>Step 3:</strong></p><ul><li>Notes shows the text.</li></ul><p><strong>Step 4:</strong></p><ul><li>The build behaves exactly as production does for this window (asks or closes in the same way).</li></ul><p></p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/7/2026</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-13627, SV-13523 (S1-R11)",
+  "display_order": 13,
+  "version_no": 1,
+  "created_by": 4,
+  "updated_by": 4,
+  "created_at": "2026-12-07T05:11:10+00:00",
+  "updated_at": "2026-12-07T05:11:10+00:00",
+  "deleted_at": null,
+  "_path": "Ship To / Release day and what must not change"
+ },
+ "10005776": {
+  "id": 10005776,
+  "project_id": 1,
+  "section_id": 10000184,
+  "title": "A This customer invoice reaches AccountingHub exactly as today",
+  "template": 1,
+  "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers → View&#039;, &#039;Work orders → Create &amp; Edit&#039;, &#039;Invoicing &amp; payments → View&#039;, &#039;Invoicing &amp; payments → Create &amp; Edit&#039; and &#039;See Financial Data&#039;.</li><li>Use the build under test and production, each sending invoices to an AccountingHub company you can open.</li><li>On each side, have a customer created for this test, &#34;ST-S14-4 Shop&#34;, and a work order for it with Ship To &#34;This customer&#34; (on production there is no Ship To), with the same single line at $100.00, Complete and ready to invoice.</li><li>Use the same user and the same location on both sides, and make sure the app&#039;s time-zone setting and your computer&#039;s time zone are the same on both sides (and the same as-of date, where one applies).</li><li>Open both sides in the same sitting, side by side, and take screenshots of both.</li></ul>",
+  "steps": "<ol><li>On both sides, invoice the work order.</li><li>On both sides, open the invoice in AccountingHub.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>Both invoices are created.</li></ul><p><strong>Step 2:</strong></p><ul><li>The two AccountingHub invoices show the same fields, in the same places, with the same customer, lines, tax and total.</li></ul><p></p><p>AUTOMATION: HOLD - runs on production after the Ship To release, against records made before it</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-13640 (S14-N1 S14-R1)",
+  "display_order": 4,
+  "version_no": 1,
+  "created_by": 4,
+  "updated_by": 4,
+  "created_at": "2026-12-07T05:11:01+00:00",
+  "updated_at": "2026-12-07T05:11:01+00:00",
+  "deleted_at": null,
+  "_path": "Ship To / AccountingHub"
+ },
+ "10005772": {
+  "id": 10005772,
+  "project_id": 1,
+  "section_id": 10000183,
+  "title": "Invoices made before the release are not sent to QuickBooks again",
+  "template": 1,
+  "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers → View&#039;, &#039;Invoicing &amp; payments → View&#039;, &#039;Invoicing &amp; payments → Create &amp; Edit&#039; and &#039;See Financial Data&#039;.</li><li>Use the production test account connected to its QuickBooks company, right after the Ship To release.</li><li>Have an invoice made and synced before the release (invoice ST-S13-12), whose QuickBooks copy was screenshotted before the release.</li><li>Use the same user and the same location on both sides, and make sure the app&#039;s time-zone setting and your computer&#039;s time zone are the same on both sides (and the same as-of date, where one applies).</li><li>Open both sides in the same sitting, side by side, and take screenshots of both.</li></ul>",
+  "steps": "<ol><li>In QuickBooks, open invoice ST-S13-12.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>It is the same single invoice as in the screenshot from before the release, with no shipping address added and no second copy.</li></ul><p></p><p>AUTOMATION: HOLD - runs on production after the Ship To release, against records made before it</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-13639 (S13-N3)",
+  "display_order": 11,
+  "version_no": 1,
+  "created_by": 4,
+  "updated_by": 4,
+  "created_at": "2026-12-07T05:10:59+00:00",
+  "updated_at": "2026-12-07T05:10:59+00:00",
+  "deleted_at": null,
+  "_path": "Ship To / QuickBooks sync"
  }
 }
