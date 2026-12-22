@@ -1,5 +1,5 @@
-const lab=await G.p.locator('[data-test-id=profile_menu_button]').innerText(); if(lab.trim()!=='Las Goku') return 'wrong loc '+lab;
-const before=JSON.parse(fs.readFileSync(G.W+'/LG-map-before.json')); const cur=(await G.f('GET','/api/bookkeeping/integration')).body.data;
+const lab=await G.p.locator('[data-test-id=profile_menu_button]').innerText(); if(!lab.trim().startsWith('Las Goku')) return 'wrong loc '+lab;
+const before=JSON.parse(fs.readFileSync('/tmp/claude-0/s/009377708766/scratchpad/stqb/LG-map-before-qb6.json')); const cur=(await G.f('GET','/api/bookkeeping/integration')).body.data;
 const sel=x=>x.collection.flatMap(g=>g.options.map(o=>g.groupKey+'|'+o.key+'|'+o.name+'->'+(o.selected?o.selected.id+' '+o.selected.name:'none')+(o.class?JSON.stringify(o.class):'')));
 const diff=(a,b)=>sel(a).filter(x=>!sel(b).includes(x)); const o={cur_vs_before:diff(cur,before)}; const T=before.toggles;
 const toggles={advancedModeEnabled:T.advancedModeEnabled, allocateShopSuppliesByClass:T.allocateShopSuppliesByClass, fallbacks:Object.fromEntries(Object.entries(T.fallbacks).filter(([k])=>k!=='issues'))};

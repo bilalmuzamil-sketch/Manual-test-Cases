@@ -5,7 +5,8 @@
  "shipToOnStaging": false,
  "shipToAbsentCheckedUtc": [
   "2026-12-22 14:53 (v26.50.4-0ea8598)",
-  "2026-12-22 15:08 (v26.50.4-9a3b493)"
+  "2026-12-22 15:08 (v26.50.4-9a3b493)",
+  "2026-12-22 17:20:54 (v26.50.4-a60a7db), before QB-6"
  ],
  "version": "v26.50.4-9a3b493",
  "setupMethod": "roles, testers, customers, contacts, units, stock parts, work orders, their line and part request were made through the ShopView API; the QB-3 part sale and every pick, completion, invoice, payment and credit was done on the screens as the test user",
@@ -403,6 +404,102 @@
     "st-qb5-05-quickbooks-sales-tax-settings.png",
     "st-qb5-06-shopview-invoice-totals.png"
    ]
+  },
+  "QB-6": {
+   "customer": "ST-QB-6 Customer",
+   "user": "ST-QB-6 Tester",
+   "userEmail": "st.qb.6.tester.zzautotest@staging.shopview.local",
+   "role": "ST-QB-6 Role",
+   "permissionCodes": [
+    "customersView",
+    "workOrdersView",
+    "workOrdersCreateAndEdit",
+    "workOrderLinesCreateAndEdit",
+    "woPickParts",
+    "catalogInventoryView",
+    "invoicingPaymentsView",
+    "invoicingPaymentsCreateAndEdit",
+    "seeFinancialData"
+   ],
+   "address": {
+    "address_1": "600 ZZAUTOTEST Street",
+    "city": "San Pablo",
+    "state_or_province": "California",
+    "postal_code": "94806",
+    "country_code": "US",
+    "telephone": "5105550106"
+   },
+   "customerTax": "GST (5%), chosen in Edit Customer",
+   "part": "ST-QB-6-P \"ST-QB-6 Part\"",
+   "quickBooksCustomerId": "77",
+   "shopviewLocation": "Las Goku",
+   "quickBooksCompany": "QA 2 US",
+   "quickBooksCompanyId": "9341457600987037",
+   "appTimeZone": "America/Detroit",
+   "shopViewBrowserTimeZone": "America/Detroit",
+   "quickBooksBrowserTimeZone": "America/Edmonton",
+   "version": "v26.50.4-a60a7db",
+   "twinOf": "QB-4 (the same cash refund, at a US location connected to a US QuickBooks company)",
+   "documents": [
+    {
+     "type": "invoice",
+     "shopViewNumber": "SGOKU-48564",
+     "quickBooksNumber": "SGOKU-48564",
+     "quickBooksTxnId": null,
+     "madeAtUtc": "2026-12-22 17:22:44",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "status": "Paid"
+    },
+    {
+     "type": "payment",
+     "shopViewNumber": "ST-QB-6 cash",
+     "quickBooksNumber": "ST-QB-6 cash",
+     "quickBooksTxnId": null,
+     "madeAtUtc": "2026-12-22 17:23:09",
+     "total": 105.0
+    },
+    {
+     "type": "credit memo",
+     "shopViewNumber": "CMGOKU-4928",
+     "quickBooksNumber": "CM-4928(SGOKU-48564)",
+     "quickBooksTxnId": "904",
+     "madeAtUtc": "2026-12-22 17:23:44",
+     "subtotal": 100.0,
+     "tax": 5.0,
+     "total": 105.0,
+     "status": "Applied, refund status PAID (ShopView: Refunded)",
+     "billing": "600 ZZAUTOTEST Street, San Pablo, California 94806",
+     "shipping": "no shipping address; the form shows the link \"+ Shipping information\"",
+     "taxRateShown": "California (8%), tax amount $5.00"
+    },
+    {
+     "type": "refund",
+     "shopViewNumber": "CMGOKU-4928 Issue Refund, Cash",
+     "quickBooksNumber": "Check (no number)",
+     "quickBooksTxnId": "905",
+     "madeAtUtc": "2026-12-22 17:23:44",
+     "total": 105.0,
+     "tax": "Tax not ticked",
+     "note": "a Check from Checking, NOT a refund receipt; a $0.00 Payment links it to the credit memo. No $0.00 tax-adjustment credit memo appeared"
+    }
+   ],
+   "shopViewIds": {
+    "customer": "4d30ef68-99e1-44d7-a5fd-5b6d8f99f501",
+    "contact": "589697f2-7209-4097-853f-403a043072b7",
+    "unit": "bce2cc7a-fc3d-47e1-a966-b98714e35532",
+    "part": "1ef1a025-2837-4e84-9fe7-ed701342c3d3",
+    "role": "689b2135-7312-47ab-b1af-34a6437f728d",
+    "testerUser": "c81f5267-82c2-4c84-b7dd-cabe76c4a4c4",
+    "workOrders": {
+     "SGOKU-48564": "69c749e0-970c-4f0d-b143-82f57295174c"
+    },
+    "invoice": "fff04783-2b1c-46b8-93ed-a7e8982543c7",
+    "creditMemo": "36459beb-7581-4266-866d-7da555cbda00",
+    "refundPayment": "b3efb0e7-0dbd-4ab2-844b-ff3bc758ce38"
+   },
+   "vin": "STQB6ZZAUTOTEST01"
   }
  },
  "settingsChanged": [
@@ -411,6 +508,12 @@
    "changedUtc": "2026-12-22 14:57",
    "restoredUtc": "2026-12-22 15:34:20",
    "readBack": "same as before (all four unmapped)"
+  },
+  {
+   "what": "Las Goku QuickBooks mapping for QB-6: Labor to Services, Shop Supplies to Maintenance & Repair, Part to Pump, tax GST to California",
+   "changedUtc": "2026-12-22 17:21:59",
+   "restoredUtc": "2026-12-22 17:28:16",
+   "readBack": "same as before (all four unmapped), toggles unchanged"
   }
  ]
 }
