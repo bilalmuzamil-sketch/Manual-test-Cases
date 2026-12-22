@@ -1,0 +1,37 @@
+{
+ "area": "PO and Receiving",
+ "story": "Story 1 — Tasks (picking)",
+ "title": "Does clicking Pick change the work order's totals?",
+ "stem": "With Require Picking Inventory Parts on, does an In Stock part count in the line total and Total Price before it is picked, or only after Pick?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Today's screen is the rule: clicking Pick doesn't change the line total or the Total Price. The review-decisions note on open question OQ-40 is corrected.",
+   "rec": true,
+   "why": "S1-R50 keeps picking \"as today\", and nothing in the PRD plans a change to how totals are worked out. This is what the app shows today."
+  },
+  {
+   "k": "b",
+   "t": "The OQ-40 note is the rule: an unpicked In Stock part isn't in the line total or the Total Price until Pick. Then that is listed in \"Changes from today\".",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The PRD says: S1-R50: \"Follow the client's existing Require Picking Inventory Parts setting, as today. With it off, inventory parts on an approved line need no Pick step.\" The review decisions page, open question OQ-40 (answered for Engineering from the code), says: \"an unpicked In Stock part has no work-order part yet, so it isn't in the line's billed parts or the Total Price until Pick.\" What we saw on staging, release 26.50.3 (the same release as production), before this feature, 21 Dec 2026, location Staging Heavy Duty - 9919, with Require Picking on: work order S2-48440, one approved line holding an In Stock wiper at $25.00, quantity 1. Before Pick: line total $375.00, Total $432.34. After Pick: still $375.00 and $432.34. Clicking Pick changed neither total, which doesn't match the OQ-40 note. Why it matters: the \"must not change\" test needs one agreed answer for what today is.",
+ "where": "PRD v146 S1-R50; review decisions OQ-40; staging, 21 Dec 2026",
+ "waiting": 0,
+ "n": 113,
+ "pictures": [
+  {
+   "src": "img/staging-2026-12-21-s2-48440-before-pick.png",
+   "board": "",
+   "label": "Staging today, 21 Dec 2026: work order S2-48440 before Pick"
+  },
+  {
+   "src": "img/staging-2026-12-21-s2-48440-after-pick.png",
+   "board": "",
+   "label": "Staging today, 21 Dec 2026: work order S2-48440 after Pick"
+  }
+ ],
+ "held_cases": []
+}

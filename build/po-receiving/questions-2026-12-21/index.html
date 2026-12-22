@@ -224,7 +224,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:500}
     c.appendChild(el('div',{class:'know'},[el('span',{class:'lbl',text:'What we know today'}),q.context]));
     if(q.pictures&&q.pictures.length){
       const g=el('div',{class:'thumbs'});
-      q.pictures.forEach(p=>{ const b=el('button',{type:'button',class:'thumb','aria-label':'Open design picture '+p.board,onclick:()=>openLb(p)},[el('img',{src:p.src,alt:'Design picture '+p.board,loading:'lazy'}),el('span',{text:'Design picture '+p.board})]); g.appendChild(b); });
+      q.pictures.forEach(p=>{ const b=el('button',{type:'button',class:'thumb','aria-label':'Open '+(p.label||('design picture '+p.board)),onclick:()=>openLb(p)},[el('img',{src:p.src,alt:p.label||('Design picture '+p.board),loading:'lazy'}),el('span',{text:p.label||('Design picture '+p.board)})]); g.appendChild(b); });
       c.appendChild(g);
     }
     c.appendChild(el('div',{class:'where'},[el('span',{class:'lbl',text:'Where we found it'}),q.where]));
@@ -264,7 +264,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:500}
 
   async function discuss(cardEl){ try{ await comments.openComposer({element:cardEl}); }catch(e){} }
 
-  function openLb(p){ $('lbImg').src=p.src; $('lbImg').alt='Design picture '+p.board; $('lbCap').textContent='Design picture '+p.board; $('lightbox').hidden=false; $('lbClose').focus(); }
+  function openLb(p){ $('lbImg').src=p.src; $('lbImg').alt=p.label||('Design picture '+p.board); $('lbCap').textContent=p.label||('Design picture '+p.board); $('lightbox').hidden=false; $('lbClose').focus(); }
   function closeLb(){ $('lightbox').hidden=true; $('lbImg').removeAttribute('src'); }
   $('lbClose').addEventListener('click',closeLb);
   $('lightbox').addEventListener('click',(e)=>{ if(e.target===$('lightbox')) closeLb(); });

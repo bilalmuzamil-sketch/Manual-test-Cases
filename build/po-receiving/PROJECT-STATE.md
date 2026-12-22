@@ -52,6 +52,16 @@ Intake done; Rule 153 answers recorded below.
 
 QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1–111), 39 withdrawn (the QA lead's reviewer restored 7 of a first 46: old 21, 34, 47, 48, 61, 99, 102). Held drafts on withdrawn questions: released, rewritten and released, or (5 design-version cases) marked `remove`; 130 drafts stay held on 94 questions with new numbers. Report `QUESTION-FILTER-2026-12-21.md`; map `QUESTION-RENUMBER-MAP-2026-12-21.json`; before copy `questions-withdrawn-2026-12-21/`. **Not yet done (local files only):** TMS (`tms-2026-12-21/apply_filter_por.py`, dry run first), the question page, `build/PO-QUESTIONS-OPEN.md`.
 
+## QA lead's answers, 22 Dec 2026
+
+- "1. Yes" — Rule 154 recorded (feature first in every reminder; quote a late answer's question; recommended option always marked). "5 … make it a permanent rule" — Rule 155 recorded (shortening never costs coverage; proof file per reduction).
+- "2. Yes" — fix the same gaps in 145 more cases (worker editing drafts; 5 staging pictures being retaken: PR-INV-015, 021, 041-3, 054-3, 093). PR-S1-42 and PR-S5-42 have no tester role in their before pictures (taken as Admin), so no retake.
+- "3. Yes" — questions 112 (Create Invoice not blocked, S8-R4) and 113 (Pick doesn't change totals, S1-R50 vs review decision OQ-40) added to the question page with staging pictures. Page code: pictures may carry their own label ("Staging today …").
+- "4. YES" — PR-S15-S17 (C10007431) and PR-INV-083 (C10007646) stay as they are until we know whether that data can exist in real accounts.
+- "5" — the questions are NOT sent yet. Ammar first answers the PRD Review session's page https://claude.ai/artifact/C8sYzCrSx6ttkPBh9YvCDn (PRD v146, 84 decisions + 4 wording fixes; answers saved in its database). When the QA lead asks, I review his answers: changes needed to our cases and to our questions; then one final question page goes to Ammar.
+- Coverage audit of the 21 Dec shortening (39 withdrawn questions, 5 deleted design-version cases) running as an independent worker; proof file COVERAGE-PROOF-2026-12-22.*.
+- "6" — tech plan to come from the QA lead.
+
 ## Case fixes after the staging picture run (22 Dec 2026)
 
 - QA lead: "yes fix the 8 cases and PR-S18-26" (9 cases were listed, all fixed). Script, before-copies and results: build/po-receiving/tms-2026-12-22/case-fixes/.

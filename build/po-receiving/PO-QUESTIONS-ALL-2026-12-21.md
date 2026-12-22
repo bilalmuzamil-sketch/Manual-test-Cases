@@ -1798,6 +1798,34 @@ Also: does "Choose Vendor Charges Account" open Accounting settings and return t
 
 ---
 
+## Question 112 — With Require Receiving on, is Create Invoice blocked while a part is not received?
+
+- Added 22 Dec 2026 (QA lead: "3. Yes").
+- PRD ids: PRD v146 S8-R4; staging, 21 Dec 2026
+- Held cases: none
+
+The PRD says: S8-R4: "For service work orders, follow Require Receiving Parts Before Completion. When on, an outstanding vendor receipt blocks work-order completion, review and customer invoicing unless staff receive the part or an employee with Work orders › Receive later uses the existing exception." What we saw on staging, release 26.50.3 (the same release as production), before this feature, 21 Dec 2026, location Staging Heavy Duty - 9919: approved work order S2-48341, setting on, its ordered pump not received, signed in as a user with Invoicing and payments › Create & Edit and See Financial Data. The Finance tab shows "Create Invoice" in blue, with no tooltip, and it can be clicked. We didn't click it, so we don't know whether saving the invoice would be refused. "Changes from today" doesn't mention invoicing. We used staging because it already had this set-up from our before-release pictures. Why it matters: one test checks that invoicing is blocked (S8-R4); the before-and-after test checks that invoicing matches today. If today's app lets staff invoice, the two tests expect opposite things, so we need to know which is intended.
+
+Possible answers:
+- a) Blocked, as S8-R4 says: "Create Invoice" can't be used (or is refused with a message) until the part is received or someone with Work orders › Receive later uses the exception. If today's app allows invoicing, this is listed in "Changes from today".  (Recommended: S8-R4 says invoicing waits for the receipt. Invoicing first bills the customer for a part the shop hasn't received.)
+- b) Invoicing stays as today: only completion and review wait for the receipt, and S8-R4 is reworded to drop "customer invoicing".
+
+---
+
+## Question 113 — Does clicking Pick change the work order's totals?
+
+- Added 22 Dec 2026 (QA lead: "3. Yes").
+- PRD ids: PRD v146 S1-R50; review decisions OQ-40; staging, 21 Dec 2026
+- Held cases: none
+
+The PRD says: S1-R50: "Follow the client's existing Require Picking Inventory Parts setting, as today. With it off, inventory parts on an approved line need no Pick step." The review decisions page, open question OQ-40 (answered for Engineering from the code), says: "an unpicked In Stock part has no work-order part yet, so it isn't in the line's billed parts or the Total Price until Pick." What we saw on staging, release 26.50.3 (the same release as production), before this feature, 21 Dec 2026, location Staging Heavy Duty - 9919, with Require Picking on: work order S2-48440, one approved line holding an In Stock wiper at $25.00, quantity 1. Before Pick: line total $375.00, Total $432.34. After Pick: still $375.00 and $432.34. Clicking Pick changed neither total, which doesn't match the OQ-40 note. Why it matters: the "must not change" test needs one agreed answer for what today is.
+
+Possible answers:
+- a) Today's screen is the rule: clicking Pick doesn't change the line total or the Total Price. The review-decisions note on open question OQ-40 is corrected.  (Recommended: S1-R50 keeps picking "as today", and nothing in the PRD plans a change to how totals are worked out. This is what the app shows today.)
+- b) The OQ-40 note is the rule: an unpicked In Stock part isn't in the line total or the Total Price until Pick. Then that is listed in "Changes from today".
+
+---
+
 ## Appendix A — Withdrawn (not for the page; kept for the record)
 
 Raised by the "What must not change" worker and withdrawn the same day because the sources already answer them (copied from `drafts/PO-QUESTIONS-W8.md`):

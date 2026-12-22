@@ -4085,3 +4085,34 @@ Q2 includes the tech plan question when none was supplied (Rule 30).
 - Before re-running any verification or ordered task (Rule 80).
 
 The skill copy is `build/skills/15-NEW-PROJECT-INTAKE.md` §1d.
+
+### Rule 154 — EVERY REMINDER NAMES ITS FEATURE FIRST; A LATE ANSWER QUOTES THE QUESTION FIRST; EVERY OPTION LIST SAYS WHICH IS RECOMMENDED (QA lead, 22 Dec 2026, permanent)
+
+**Ordered by the QA lead, 22 Dec 2026, verbatim:** *"always make a rule that whenever you give me the reminder/s Always first tell which
+Feature you are referring to and also if you are giving me the answer of my own question a few minutes after I asked it then first
+quiote my question first and then give me the answer. Andwhenevr you give me the options to select one always tell me what is
+reccomended to selected."* Wording approved by him the same day ("1. Yes").
+
+1. Every reminder (OUTSTANDING items, "Waiting on the PO", open questions, follow-ups) starts with the feature it is about, e.g.
+   "PO and Receiving: …". Strengthens Rule 150 (which applied only when more than one squad is in play): now always.
+2. When I answer one of his questions later rather than straight away, I first quote his question word for word, then answer.
+3. Every set of options I give him says which one I recommend and why; the recommended option comes first and is marked
+   "(Recommended)". Strengthens Rule 139.
+
+### Rule 155 — SHORTENING A LIST OF TEST CASES OR QUESTIONS NEVER COSTS COVERAGE; EVERY REDUCTION IS PROVEN ITEM BY ITEM (QA lead, 22 Dec 2026, permanent)
+
+**Ordered by the QA lead, 22 Dec 2026, verbatim:** *"you must re confirm me that when you shortened the number of test cases and the
+questions for ammar are you sure that you did NOT miss anything, i do not want to shorten the list of test cases or questions at the cost
+of compromising on testing coverage - make it a permanent rule with you."*
+
+1. A case is removed, merged or retired, or a question withdrawn, only when every behaviour it checked or asked about is still covered:
+   - a removed/merged case: each behaviour it checked is checked by a named surviving case (key, C-id, step, result);
+   - a withdrawn question: the line that settles it is quoted word for word from a named source, it settles EVERY point the question
+     raised (a half-settled question stays), and a named, non-held case tests the settled behaviour with a result that agrees with it.
+2. Fewer cases or questions is never a goal in itself. When in doubt, the case or question stays.
+3. Every reduction writes a coverage proof file (one row per removed item: verdict PROVEN or GAP, the evidence) before the change is
+   reported, and an independent worker tries to find a loss. A GAP is fixed (case restored or added, question put back) before the
+   reduction counts.
+4. Every report of a reduction states the proof: counts PROVEN/GAP, the proof file, and what was restored.
+5. Applies to every suite and every kind of work (filters, merges, dedupes, retire passes, "covered by" decisions, Rule 136 splits that
+   fold steps). Worked example: build/po-receiving/COVERAGE-PROOF-2026-12-22.* (PO and Receiving question filter of 21 Dec 2026).
