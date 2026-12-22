@@ -52,6 +52,16 @@ Intake done; Rule 153 answers recorded below.
 
 QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1–111), 39 withdrawn (the QA lead's reviewer restored 7 of a first 46: old 21, 34, 47, 48, 61, 99, 102). Held drafts on withdrawn questions: released, rewritten and released, or (5 design-version cases) marked `remove`; 130 drafts stay held on 94 questions with new numbers. Report `QUESTION-FILTER-2026-12-21.md`; map `QUESTION-RENUMBER-MAP-2026-12-21.json`; before copy `questions-withdrawn-2026-12-21/`. **Not yet done (local files only):** TMS (`tms-2026-12-21/apply_filter_por.py`, dry run first), the question page, `build/PO-QUESTIONS-OPEN.md`.
 
+## Case fixes after the staging picture run (22 Dec 2026)
+
+- QA lead: "yes fix the 8 cases and PR-S18-26" (9 cases were listed, all fixed). Script, before-copies and results: build/po-receiving/tms-2026-12-22/case-fixes/.
+- Add step: PR-INV-009 C10007548, PR-INV-009-2 C10007549, PR-INV-035 C10007581, PR-INV-036 C10007583 (PRD v146 S3-R13 keeps today's New Purchase Order window; the design's New PO shows "Add").
+- Roles (ShopView develop 9bacf397: Parts tab = Order parts + See Financial Data; Finance tab = Invoicing and payments view + See Financial Data; Pick = Pick parts; Part History = View History Logs): PR-INV-003-2 C10007537, PR-INV-040-3 C10007588 (now clicks the Parts tab), PR-INV-041-4 C10007592, PR-INV-095 C10007669, PR-INV-094 C10007668. Staging roles corrected and before pictures retaken (build/po-receiving/staging-before-2026-12-22/, staging v26.50.3-b388dda); the old blocks were replaced.
+- PR-S18-26 C10007518: legacy number now PRS18-26-LEGACY-LONG1 (21 characters, staging's limit), received on I2-1714, Accounting Hub bill posted (one bill with that number); pictures attached.
+- Rule 142: run 99 1,024 before and after both writes, nothing outside the named cases changed, no result touched.
+- Open, waiting on the QA lead: the same gaps in 145 more cases (133 roles with Order parts but no See Financial Data, 11 New PO cases without Add, 4 Finance tab, 2 Part History; 8 staging cases need pictures retaken).
+- Seen on staging, recorded only (not expected results): with Require Receiving on, Create Invoice is still clickable before the receipt; a picked inventory part shows "Received"; an In Stock part already counts in the line total before Pick.
+
 ## Staging "before" pictures attached (21 Dec 2026)
 
 - Taken on staging v26.50.3-f7114a1 (feature not deployed; DEPLOYMENT-CHECK.md), Staging Heavy Duty - 9919, America/Edmonton: build/po-receiving/staging-before-2026-12-21/ (MANIFEST.json/.md). 75 DONE, 3 BLOCKED.

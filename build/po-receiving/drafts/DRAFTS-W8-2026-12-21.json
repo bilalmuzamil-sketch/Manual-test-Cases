@@ -139,7 +139,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Part History page keeps the same layout and entry names",
   "preconditions": [
-   "Sign in as the user \"PR-INV-3b Tester\" whose role has 'Part Library and Inventory → View', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as the user \"PR-INV-3b Tester\" whose role has 'Part Library and Inventory → View', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'View History Logs'.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-3b Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
    "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result.",
@@ -3620,7 +3620,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "With Require Receiving off the Receive control stays as before",
   "preconditions": [
-   "Sign in as the user \"PR-INV-40c Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later' and 'Vendor and order management → View'.",
+   "Sign in as the user \"PR-INV-40c Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-40c Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
@@ -3629,7 +3629,8 @@
   ],
   "steps": [
    "Open the work order.",
-   "Put the attached \"before\" screenshot side by side with the screen."
+   "Click the \"Parts\" tab.",
+   "Put the attached \"before\" screenshots side by side with the screen."
   ],
   "expected": [
    {
@@ -3641,7 +3642,13 @@
    {
     "step": 2,
     "results": [
-     "The \"Receive\" control on the \"PR-INV-40c Pump\" row, with or without an arrow and \"Receive Later\", matches the \"before\" screenshot."
+     "The Parts tab opens and lists \"PR-INV-40c Pump\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The \"Receive\" control on the \"PR-INV-40c Pump\" row, with or without an arrow and \"Receive Later\", matches the \"before\" screenshot of the Parts tab."
     ]
    }
   ],
@@ -3854,12 +3861,12 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "With Require Receiving on invoicing waits for the receipt as before",
   "preconditions": [
-   "Sign in as the user \"PR-INV-41d Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Invoicing and payments → Create & Edit', but not 'Work orders → Receive later'.",
+   "Sign in as the user \"PR-INV-41d Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Invoicing and payments → View', 'Invoicing and payments → Create & Edit' and 'See Financial Data', but not 'Work orders → Receive later'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-41d Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
    "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result.",
-   "Have a work order created for this test for the customer \"PR-INV-41d Customer\", with one approved line, its work done, holding the vendor part \"PR-INV-41d Pump\" (part number PRINV41D-PMP, vendor \"PR-INV-41d Vendor\", quantity 1) ordered on its PO and not received."
+   "Have a work order created for this test for the customer \"PR-INV-41d Customer\" (the customer and its contact set on the work order), with one approved line, its work done, holding the vendor part \"PR-INV-41d Pump\" (part number PRINV41D-PMP, vendor \"PR-INV-41d Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
    "Open the work order.",
@@ -8741,7 +8748,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "An In Stock part counts in the line total only after Pick",
   "preconditions": [
-   "Sign in as the user \"PR-INV-94 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Sign in as the user \"PR-INV-94 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Pick parts' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Picking Inventory Parts' is on.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-94 Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
@@ -8802,7 +8809,7 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "A received vendor part and a picked stock part show the same status as before",
   "preconditions": [
-   "Sign in as the user \"PR-INV-95 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+   "Sign in as the user \"PR-INV-95 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Picking Inventory Parts' is on.",
    "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-95 Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
    "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",

@@ -4,11 +4,16 @@ four New PO cases get the missing 'Click "Add"' step (PRD v146 S3-R13 keeps toda
 above the parts table). Usage: python3 fix_cases.py KEY [KEY...]  (APPLY=1 writes). Rule 142 photo of run 99 before and after."""
 import sys, os, json, re, html
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.abspath(H + '/../..'); REPO = os.path.abspath(P + '/../..')
-sys.path.insert(0, REPO + '/build/testing-tools'); sys.path.insert(0, P + '/tms-2026-12-21')
+sys.path.insert(0, REPO + '/build/testing-tools'); sys.path.insert(0, P + '/tms-2026-12-21'); sys.path.insert(0, H)
 from tms_client import TMS, case_payload
 FIELDS = ('title','template','preconditions','steps','steps_separated','expected','priority','is_deferred','type','automation_status','automation_type','test_layer','refs')
 e = lambda s: html.escape(s or '', quote=False)
 ALL = json.load(open(P + '/drafts/ALL-DRAFTS-2026-12-21.json')); BY = {c['key']: c for c in ALL}
+BM = os.environ.get('BEFORE_MANIFEST')
+if BM:
+    import before_block as BB
+    BB.DATE = os.environ['BEFORE_DATE']; BB.VERSION = os.environ['BEFORE_VERSION']
+    BMAN = json.load(open(BM))['cases']; BDIR = os.path.dirname(os.path.abspath(BM)) + '/'
 EXTRA = json.load(open(H + '/extra-edits.json')) if os.path.exists(H + '/extra-edits.json') else {}
 def render(c):
     pre = '<ul>' + ''.join('<li>%s</li>' % e(p) for p in c['preconditions']) + '</ul>'
@@ -31,6 +36,11 @@ for k in keys:
     pre, steps, exp = render(c)
     lp = live['preconditions']; m = re.match(r'(?s)<ul>.*?</ul>', lp); assert m, k
     newpre = pre + lp[m.end():]
+    if BM and k in BMAN:
+        i = newpre.find('<p><strong>Before files</strong>')
+        if i >= 0: newpre = newpre[:i]
+        h, caps = BB.block(k, BMAN[k]); newpre += '@@BEFORE@@'
+        for f, cap in caps: assert os.path.exists(BDIR + f), f
     for old, new in EXTRA.get(k, []):
         assert newpre.count(old) == 1, (k, old[:60]); newpre = newpre.replace(old, new)
     new = {x: live[x] for x in FIELDS if x in live}; new.update(title=c['title'], preconditions=newpre, steps=steps, expected=exp, refs=c.get('refs') or live['refs'])
@@ -41,6 +51,15 @@ json.dump({k: v[1] for k, v in plan.items()}, open(H + '/before-copy-%s.json' % 
 if os.environ.get('APPLY') != '1': sys.exit('dry run ok')
 res = {}
 for k, (cid, live, new) in plan.items():
+    if '@@BEFORE@@' in new['preconditions']:
+        h, caps = BB.block(k, BMAN[k]); blk = h
+        for f, cap in caps:
+            with open(BDIR + f, 'rb') as fh:
+                r = t.s.post(t.base + '/projects/1/case-images', files={'file': (os.path.basename(f).replace('.png', '') + '-' + k + '-1222.png', fh, 'image/png')}, timeout=180)
+            dd = r.json() if r.content else {}; dd = dd.get('data', dd); t.log('upload_case_image', f, r.status_code, str(dd.get('id')))
+            assert r.status_code < 300 and dd.get('id'), (f, r.status_code)
+            blk += '<p>%s</p><p><img src="/api/v1/attachments/%s" alt="%s" /></p>' % (e(cap), dd['id'], e(os.path.basename(f)))
+        new['preconditions'] = new['preconditions'].replace('@@BEFORE@@', blk)
     code, _ = t.update_case(cid, case_payload(**new))
     b = t.case(cid); b = b.get('data', b)
     ok = all(html.unescape(b.get(x) or '') == html.unescape(new.get(x) or '') for x in ('title', 'preconditions', 'steps', 'expected', 'refs')) and \

@@ -5074,14 +5074,14 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Accounting Hub bills from before release are unchanged after release",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location.",
+   "Sign in as Admin Shopview, the user who received the vendor invoice below before the release (a role with at least 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location).",
    "Use the staging site, at a location whose books are in Accounting Hub.",
-   "Before the feature is deployed to staging: receive 1 \"PR-S18-26 Pump\" at $88.00 from vendor \"PR-S18-26 Vendor\" with \"Vendor Invoice #\" \"PRS18-26-LEGACY-LONG-NUMBER-01\", let it post, and take screenshots of the vendor invoice and its Accounting Hub bill.",
+   "Before the feature is deployed to staging: receive 1 \"PR-S18-26 Pump\" at $88.00 from vendor \"PR-S18-26 Vendor\" with \"Vendor Invoice #\" \"PRS18-26-LEGACY-LONG1\" (21 characters, the longest number staging accepts before the release), let it post, and take screenshots of the vendor invoice and its Accounting Hub bill.",
    "Use the same user, the same location and the same browser time zone for the before and the after check.",
    "The feature is now deployed to staging."
   ],
   "steps": [
-   "Open vendor invoice \"PRS18-26-LEGACY-LONG-NUMBER-01\".",
+   "Open vendor invoice \"PRS18-26-LEGACY-LONG1\".",
    "In Accounting Hub, open its bill."
   ],
   "expected": [
