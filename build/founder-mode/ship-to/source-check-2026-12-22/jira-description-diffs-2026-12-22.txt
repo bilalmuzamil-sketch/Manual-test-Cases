@@ -1,0 +1,109 @@
+SV-13430 returned range 2026-12-01T11:29:22.702-0500 2026-12-21T09:42:13.718-0500
+===== SV-13627 Ship To - Ship To in New Customer and Edit Customer | 1 description edits 2026-12-17T09:28:38.203-0500 .. 2026-12-17T09:28:38.203-0500
+-* S1-N2: On Counter Sale, Edit Customer shows the field disabled, reading "This customer"; Counter Sale keeps no saved addresses.
++* S1-N2: On Counter Sale, Edit Customer shows no Ship To field; Counter Sale keeps no saved addresses.
+===== SV-13628 Ship To - Default Ship To on the customer page | 1 description edits 2026-12-17T08:52:03.097-0500 .. 2026-12-17T08:52:03.097-0500
+-* S2-R2: Users who may change it see "Change" beside the address; it opens a window titled "Ship To".
++* S2-R2: Users who may change it see "Change" on its own line under the address, on a computer and on a phone; it opens a window titled "Ship To".
+===== SV-13631 Ship To - Ship To on the work order and part sale Customer card | 1 description edits 2026-12-18T10:59:51.617-0500 .. 2026-12-18T10:59:51.617-0500
++*Added in PRD v32 (2026-12-18), a Ship To change still saving:*
++* S5-E3: If Create Invoice (or Continue in the "Discount exceeds subtotal" window) is clicked while a Ship To change is still saving, the invoice waits for the save and takes the newly picked Ship To and its tax.
++If the change cannot be saved or the invoice cannot be created, a message says why.
++* S5-E4: If a second Ship To is picked before the first has finished saving, the last pick is kept: the field, the tax and the printouts show the second address.
++A tax toast shows for each pick that moves the tax; the last one names the final tax.
++* S5-E5: If a saved address is edited on the Customer card and picked before the edit has finished saving, the work order takes the edited address and its tax, the tax toast names the new tax, and a reload shows the same.
++If that cannot happen, a message says why.
+===== SV-13634 Ship To - Which Ship To a new document starts with | 2 description edits 2026-12-17T12:40:52.727-0500 .. 2026-12-18T08:18:20.210-0500
++If that tax was deleted since, the new document has no Ship To tax and its tax falls back as in S9-R3, with no message and no extra Work Order Log entry.
++A tax picked by hand on the parent is not copied, as today: the new document takes the copied Ship To's tax.
+===== SV-13635 Ship To - Ship To and the document's tax | 2 description edits 2026-12-17T12:40:54.081-0500 .. 2026-12-21T08:02:20.885-0500
+-* S9-R3: The document's tax is, in order: a manual tax change on the document, the customer's Exempt tax, the Ship To's tax, the customer's tax, then the location's tax, then the organization's default tax, as today without Ship To.
++* S9-R3: The document's tax is, in order: a manual tax change on the document, the customer's own tax when it charges nothing (S9-N2), the Ship To's tax (S9-R8), the customer's tax, then the location's tax, then the organization's default tax.
++The manual, customer, location and organization steps work as today; the charges-nothing step and the Ship To step are new.
++* S9-R8: When the Ship To's tax applies, it uses its own Tax Labor, Tax Parts and Tax Shop Supplies settings, except that anything turned off for the customer stays untaxed.
++Turned off means the setting is on in the customer's own tax and off on the customer.
++A setting that is off in both is not turned off for the customer, so the Ship To's tax decides it.
++Example: the customer's own tax charges labor and the customer has Tax Labor off, so labor stays untaxed at every Ship To.
++(PRD: Story 9, R8)
+-* S9-N2: A customer whose tax is Exempt stays exempt whatever the Ship To.
++* S9-N2: A customer whose own tax charges nothing keeps their own tax whatever the Ship To, so they are taxed exactly as they are without a Ship To.
++That is a customer whose own tax is Exempt, or has a total rate of 0% under any name, or who has Tax Labor, Tax Parts and Tax Shop Supplies all off.
++A customer with no tax of their own is not included.
++A fee or discount is taxed or not as set on that fee or discount, as today: a taxable fee on a customer with Tax Labor, Tax Parts and Tax Shop Supplies all off is still taxed at the customer’s own tax (customer tax 5%, Ship To tax 0%, $100 taxable fee: tax $5.00).
+-* S9-E1: A tax used by an Open document's Ship To counts as in use and cannot be deleted in Settings, as for any tax in use.
++* S9-E1: A tax used by an Open document's Ship To counts as in use and cannot be deleted in Settings.
++Once the document is Invoiced, its Ship To no longer blocks deleting the tax; the invoice keeps the tax it was created with.
+===== SV-13637 Ship To - Ship To on printed documents | 2 description edits 2026-12-17T12:40:55.202-0500 .. 2026-12-18T10:59:52.314-0500
+-* S11-R9: The Print Work Order printout shows a "Ship To" row after Company, only when a Ship To is set: the address as one line, which wraps beside the label when long.
++* S11-R9: The Print Work Order printout shows a "Ship To" row after Company, only when a Ship To is set and it differs from the customer's own address (S5-N6): the address as one line.
++One that matches only the Bill To still prints, because this printout shows no Bill To.
++In the printout's header every label stays on one line and a long value wraps beside it, with or without a Ship To.
++*Added in PRD v32 (2026-12-18), a Ship To change still saving:*
++* S11-R9 (added): If Print Work Order is clicked while a Ship To change is still saving, the printout waits for the save and shows the newly picked Ship To.
+===== SV-13638 Ship To - Work Order Log and Sales Tax report | 2 description edits 2026-12-17T12:40:56.387-0500 .. 2026-12-18T08:18:21.162-0500
++When the tax moves, one tax change entry covers the whole change, from the tax before Change Customer to the tax after, including any part caused by the new customer's own tax.
++When the Ship To does not change, Change Customer writes no tax change entry, as today.
++In the export, every column from Labor Total on moves one place right.
++The report's search still finds invoices by invoice number and customer name only; it does not search the Ship To.
+===== SV-13639 Ship To - QuickBooks sync | 1 description edits 2026-12-18T08:18:22.076-0500 .. 2026-12-18T08:18:22.076-0500
+-* S13-R3: The tax code and tax amount sent are exactly what ShopView sends without a Ship To; the shipping address never changes ShopView's tax.
++* S13-R3: The tax code and tax amount sent are the invoice's own tax, worked out by ShopView as in Story 9; the shipping address never changes ShopView's tax.
+===== SV-13641 Ship To - Customer portal and Public API | 1 description edits 2026-12-18T09:10:54.323-0500 .. 2026-12-18T09:10:54.323-0500
+-Showing it in the portal is out of scope (portal follow-up).
++The portal's invoice page shows the printed invoice, so it includes the Ship To when the invoice prints one.
++A Ship To field or column of its own in the portal is out of scope (portal follow-up).
+===== SV-13852 Ship To - Verify Phase 2 - The document's Ship To, its tax, the starting Ship To and the Work Order Log | 2 description edits 2026-12-18T05:30:44.463-0500 .. 2026-12-21T11:01:52.453-0500
+-*Covers:* Phase 2 / S1-R5, S5-R3, S5-R5, S5-R7, S5-R9, S5-R10, S5-N3, S5-E1, S5-E2 (server side), S4-R2, S4-R3 (lookup), S8-R1, S8-R2, S8-R3, S8-R4, S8-R5, S8-R7, S8-R8, S8-R10, S8-N1, S8-N2, S8-N3, S8-R9, S10-R7, S9-R1, S9-R2, S9-R3, S9-R4, S9-R5, S9-R6, S9-R7, S9-N1, S9-N2, S9-N3, S9-N4, S9-N5, S9-E1, S3-N6 (a one-off may use any Name; saving it to the customer is name-checked), S12-R1, S12-R2, S12-R3, S12-N1 (server side), S11-R9 / S11-R10 estimate data (view payload), S4-N1 (one-off side: editing a one-off keeps its tax)
++Updated 2026-12-18 for PRD v29 (plan revision 8).
++Updated 2026-12-21 for PRD v33 (plan revision 10): S9-N2's fee rule.
++*Covers:* Phase 2 / S1-R5, S5-R3, S5-R5, S5-R7, S5-R9, S5-R10, S5-N3, S5-E1, S5-E2 (server side), S4-R2, S4-R3 (lookup), S8-R1, S8-R2, S8-R3, S8-R4, S8-R5, S8-R7, S8-R8, S8-R10, S8-N1, S8-N2, S8-N3, S8-R9, S10-R7, S9-R1, S9-R2, S9-R3, S9-R4, S9-R5, S9-R6, S9-R7, S9-N1, S9-N2, S9-N3, S9-N4, S9-N5, S9-E1, S3-N6 (a one-off may use any Name; saving it to the customer is name-checked), S12-R1, S12-R2, S12-R3, S12-N1 (server side), S11-R9 / S11-R10 estimate data (view payload), S4-N1 (one-off side: editing a one-off keeps its tax).
++Plan Phase 9 (PRD v29): S9-R8, S9-N2, bug fix B2 (S10-R7).
+-* Tax: a saved address's tax becomes the document's tax; a manual tax change still wins after a later Ship To change; an Exempt customer stays exempt; an address whose tax was deleted falls back to the customer's tax; on a document holding a deposit only the balance moves.
+-* The tax change the response reports: when the document's tax changes, the Ship To's tax by name and total rate, or a fall back to the usual tax; nothing when the tax stays the same (a Ship To whose tax is already applied, This customer on a document already on its usual tax, a manual tax, an Exempt customer).
++* Tax: a saved address's tax becomes the document's tax; a manual tax change still wins after a later Ship To change; a customer whose own tax charges nothing keeps their own tax, so they're taxed as without a Ship To: Exempt, a 0% tax under any name, or Tax Labor, Tax Parts and Tax Shop Supplies all off (a customer with no tax of their own doesn't count); with all three off, a taxable fee is still taxed at the customer's tax (customer tax 5%, Ship To tax 0%, $100 taxable fee: $5.00 tax); anything turned off for the customer stays untaxed under a Ship To's tax (the customer's tax charges labor and the customer has Tax Labor off → labor untaxed at every Ship To); an address whose tax was deleted falls back to the customer's tax; on a document holding a deposit only the balance moves.
++* The tax change the response reports: when the document's tax changes, the Ship To's tax by name and total rate, or a fall back to the usual tax; nothing when the tax stays the same (a Ship To whose tax is already applied, This customer on a document already on its usual tax, a manual tax, a customer whose own tax charges nothing).
+-Split and reopen copy the parent's Ship To.
++Split and reopen copy the parent's Ship To; if its tax was deleted since, the new document falls back to its usual tax with no message and no extra log entry.
+-* Deleting a saved address leaves each document's copy in place as a one-off.
+-* A tax used as an Open document's Ship To tax can't be deleted; a tax held only by a saved address can.
++Change Customer writes one tax entry, from the tax before to the tax after.
++* Deleting a saved address leaves each document's copy in place as a one-off, and the documents' last-updated time doesn't move, Invoiced and Paid ones included.
++* A tax used as an Open document's Ship To tax can't be deleted; once the document is Invoiced, it no longer blocks the delete; a tax held only by a saved address can.
+===== SV-13857 Ship To - Verify Phase 7 - Customer card, customer windows, customer page and asset | 2 description edits 2026-12-18T05:31:11.249-0500 .. 2026-12-19T01:02:45.016-0500
+-*Covers:* Phase 7 / S1-R1, S1-R2, S1-R3, S1-R4, S1-R5, S1-R6, S1-R7, S1-R8, S1-R9, S1-R10, S1-N1, S1-N2, S1-N3, S2-R1, S2-R2, S2-R3, S2-R4, S2-R5, S2-R6, S2-R7, S2-N1, S2-N2, S2-N3, S5-R1, S5-R2, S5-R3, S5-R4, S5-R5, S5-R6, S5-R7, S5-R8, S5-R9, S5-R10, S5-R11, S5-N1, S5-N2, S5-N3, S5-N4, S5-N5, S5-N6, S5-E1, S5-E2, S8-R6, S9-R4, S9-R5, S9-N4, S7-R1, S7-R1a, S7-R2, S7-R3, S7-R5, S7-R6, S7-R8, S7-N1, S7-N2, S7-N3, S7-N4, S10-R1, S10-R2, S10-R3, S10-R4, S10-N1, S10-N2, S10-N3, S1-R11 (held changes count as a change)
++Updated 2026-12-18 for PRD v29 (plan revision 8).
++Updated 2026-12-19 for PRD v32 (plan revision 9, Phase 10).
++*Covers:* Phase 7 / S1-R1, S1-R2, S1-R3, S1-R4, S1-R5, S1-R6, S1-R7, S1-R8, S1-R9, S1-R10, S1-N1, S1-N2, S1-N3, S2-R1, S2-R2, S2-R3, S2-R4, S2-R5, S2-R6, S2-R7, S2-N1, S2-N2, S2-N3, S5-R1, S5-R2, S5-R3, S5-R4, S5-R5, S5-R6, S5-R7, S5-R8, S5-R9, S5-R10, S5-R11, S5-N1, S5-N2, S5-N3, S5-N4, S5-N5, S5-N6, S5-E1, S5-E2, S8-R6, S9-R4, S9-R5, S9-N4, S7-R1, S7-R1a, S7-R2, S7-R3, S7-R5, S7-R6, S7-R8, S7-N1, S7-N2, S7-N3, S7-N4, S10-R1, S10-R2, S10-R3, S10-R4, S10-N1, S10-N2, S10-N3, S1-R11 (held changes count as a change).
++Plan Phase 9 (PRD v28/v29): S1-N2 (field hidden on Counter Sale), S5-N2 (history view).
++Plan Phase 10 (PRD v32): S5-E3, S5-E4, S5-E5.
+-* Work order and part sale Customer card: Ship To under Bill To; pick a saved address, add a one-off, add one and save it to the customer, edit the one-off; a pick that changes the document's tax shows its toast and one that leaves the tax the same shows none; Change Customer shows no tax toast; once invoiced the field is read-only with the M1 message; Counter Sale.
+-* New/Edit Customer: the Ship To field's place and help line; add, edit and delete addresses before saving, and the changes are sent in the order made (adding "North Yard", deleting "Yard", then renaming "North Yard" to "Yard" saves); Cancel discards, Save keeps; a held change makes closing ask; the field is hidden without Customers edit.
+-* Customer page: the Ship To line and its "Change" window.
++* Work order and part sale Customer card: Ship To under Bill To; pick a saved address, add a one-off, add one and save it to the customer, edit the one-off; a pick that changes the document's tax shows its toast and one that leaves the tax the same shows none; Change Customer shows no tax toast; once invoiced the field is read-only with the M1 message; Counter Sale; in a work order's history view, a Ship To equal to the customer's address isn't shown.
++* New/Edit Customer: the Ship To field's place and help line; add, edit and delete addresses before saving, and the changes are sent in the order made (adding "North Yard", deleting "Yard", then renaming "North Yard" to "Yard" saves); Cancel discards, Save keeps; a held change makes closing ask; the field is hidden without Customers edit; on Counter Sale, Edit Customer shows no Ship To field (PRD v28).
++* Customer page: the Ship To line, "Change" on its own line under it, and its window.
++* (PRD v32) Work order: pick a saved Ship To with a different tax and try Create Invoice at once, from the header button and the lines bulk bar.
++The button is busy and takes no click until the pick has saved.
++Press it then, and the invoice shows the new Ship To and its tax (S5-E3).
++* (PRD v32) Same on a part sale, with the Finance tab's Create Invoice.
++* (PRD v32) Discount larger than the subtotal: pick, press Create Invoice, then Continue in "Discount exceeds subtotal".
++The invoice is created once, with the new Ship To and tax.
++* (PRD v32) With the browser offline, pick and then Continue: "Invoice not created.
++The Ship To change is waiting for a connection." No invoice is created.
++* (PRD v32) The Ship To field is locked while a Create Invoice run holds the page.
++* (PRD v32) A second pick right after the first: the field stays locked until the first has saved.
++Then the second pick saves, each tax move shows a toast, and the field reads the second (S5-E4).
++* (PRD v32) Edit a saved address on the Customer card: the window stays up until the edit has saved.
++Picking it then takes the edited address and its tax, and a reload shows the same (S5-E5).
+===== SV-13858 Ship To - Verify Phase 8 - Work Order Log, Sales Tax report and Print Work Order | 2 description edits 2026-12-18T05:31:13.035-0500 .. 2026-12-19T01:02:46.712-0500
+-*Covers:* Phase 8 / S11-R9, S12-R1, S12-R2, S12-R3, S12-R4, S12-N1, S12-N2
++Updated 2026-12-18 for PRD v29 (plan revision 8).
++Updated 2026-12-19 for PRD v32 (plan revision 9, Phase 10).
++*Covers:* Phase 8 / S11-R9, S12-R1, S12-R2, S12-R3, S12-R4, S12-N1, S12-N2.
++Plan Phase 9 (PRD v29): S11-R9 and S5-N6 (the printout's same-address rule).
++Plan Phase 10 (PRD v32): S11-R9 (Print Work Order during a Ship To save).
++Change Customer writes one tax entry covering the whole change.
+-* Print Work Order: "Ship To" right after Company, and nothing when there is none.
++* Print Work Order: "Ship To" right after Company only when it differs from the customer's own address (same street, Address 2, city, State/Province and ZIP/Postal, ignoring capitals, commas and spaces → no row; one that matches only the Bill To still prints); nothing when there is none; header labels stay on one line and long values wrap beside them.
++* (PRD v32) Print Work Order right after a Ship To pick: unavailable until the save finishes.
++Press it then, and the printout shows the new Ship To (S11-R9).

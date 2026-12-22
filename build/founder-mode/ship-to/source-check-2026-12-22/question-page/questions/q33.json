@@ -1,0 +1,28 @@
+{
+  "area": "Ship To",
+  "context": "PRD S5-R9 saves a saved-address edit at once, S5-R3 saves a pick at once, and the document keeps its own copy of the address. The PRD does not say which version is copied when the pick starts before the edit has finished saving. If the old version were copied, the work order could keep the old street and the old tax while the list shows the edited address. One new test waits on this answer; it follows (a) until you answer.",
+  "held_cases": [
+    "C10006557"
+  ],
+  "n": 33,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The edited address: the work order takes the new street and the new tax, the tax toast names the new tax, and a reload shows the same. If that cannot happen, a message says why.",
+      "why": "the user saved the edit before picking, so the work order should match what the user just saved and sees on screen"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "When a user edits a saved Ship To address on the work order card (for example its street and its tax), clicks Save, and picks that address before the edit has finished saving, which version should the work order take?",
+  "story": "Story 5 (Ship To on the work order)",
+  "title": "A saved address picked right after it was edited",
+  "waiting": 1,
+  "where": "Ship To PRD version 29 S5-R9, S5-R3, S9-R4, S10-N3"
+}

@@ -1,0 +1,34 @@
+{
+  "area": "Ship To",
+  "context": "PRD S11-R9: \"The Print Work Order printout shows a \"Ship To\" row after Company, only when a Ship To is set and it differs from the customer's own address\". S5-R3 saves a pick at once. The PRD does not say what prints when the save is still running. One new test waits on this answer; it follows (a) until you answer.",
+  "held_cases": [
+    "C10006553"
+  ],
+  "n": 32,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The printout waits for the save and shows the newly picked Ship To.",
+      "why": "the printout then matches the screen the user printed from"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The printout shows whatever Ship To was saved at the moment Print Work Order was clicked.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "When a user picks a Ship To and clicks Print Work Order before the change has finished saving, what should the printout show?",
+  "story": "Story 11 (printed documents)",
+  "title": "Print Work Order clicked before a Ship To change finishes saving",
+  "waiting": 1,
+  "where": "Ship To PRD version 29 S11-R9 and S5-R3"
+}

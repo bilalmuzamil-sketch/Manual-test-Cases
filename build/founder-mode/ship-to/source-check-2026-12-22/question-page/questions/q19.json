@@ -1,0 +1,32 @@
+{
+  "area": "Ship To",
+  "context": "PRD S9-R3 and Key Decisions: \"a manual tax change, then the customer's Exempt tax, then the Ship To's tax, then the customer's tax, then the location's tax.\" Tech plan D4: \"... customer tax → location tax → organization default.\" Our test follows the PRD; its setup makes sure the organization has no default tax, so both readings give $100.00 with no tax.",
+  "held_cases": [],
+  "n": 19,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Yes, the organization's default tax applies last, as the tech plan says (and as without Ship To).",
+      "why": "the plan says this is where today's tax lookup already ends, so Ship To changes nothing there"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "No: the order ends at the location's tax and the document has no tax.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "A document whose customer and location have no tax of their own: does the organization's default tax apply?",
+  "story": "Story 9 (the document's tax)",
+  "title": "Tax when neither the customer nor the location has a tax",
+  "waiting": 0,
+  "where": "PRD S9-R3; tech plan D4"
+}

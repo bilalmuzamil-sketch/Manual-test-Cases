@@ -1,0 +1,32 @@
+{
+  "area": "Ship To",
+  "context": "PRD S3-R11 (since version 23): \"Contact Phone is optional and uses the app's phone format for Canada, the United States, New Zealand and Australia; any other country keeps the digits as typed.\" The updated tech plan (8 Dec) agrees in decision D22 (\"CA, US, NZ, AU\"), but its Phase 6 tests say \"phone masked for CA/US and not for another country\", and the developer check SV-13856 says \"phone format for Canada and the United States (plain for other countries)\". Our tests follow the PRD and none is held; this is asked so the PRD, the plan and the developer checks read the same.",
+  "held_cases": [],
+  "n": 29,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Canada, the United States, New Zealand and Australia, as PRD S3-R11 says; any other country keeps the digits as typed. Dipesh's Phase 6 checks and SV-13856 are brought in line.",
+      "why": "it is what the PRD and the tech plan's own decision D22 say, and our tests already check New Zealand and Australia"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Canada and the United States only, as the tech plan's Phase 6 tests and SV-13856 say; S3-R11 changes to match.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "In the Add Address and Edit Address window, for which countries is Contact Phone shown in the app's phone format: Canada and the United States only, or also New Zealand and Australia?",
+  "story": "Story 3 (Add Address window)",
+  "title": "Which countries get the phone format in the Ship To window",
+  "waiting": 0,
+  "where": "PRD version 26 S3-R11; tech plan (8 Dec) D22 and Phase 6 tests; Jira SV-13856"
+}

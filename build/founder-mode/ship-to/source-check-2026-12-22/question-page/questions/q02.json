@@ -1,0 +1,34 @@
+{
+  "area": "Ship To",
+  "context": "S9-R3 orders the document's tax: a manual change, the customer's Exempt tax, the Ship To's tax, the customer's tax, the location's tax. S9-N3: \"A Ship To with no tax (\"Default Tax Settings\") never changes the tax.\" S9-R6: \"This customer\" removes the Ship To's tax and the tax falls back. Example: \"Penticton job site\" (HST 12%) changed to \"Calgary Yard\" (Default Tax Settings) on a $100.00 work order gives $12.00 tax with (b) and $5.00 (GST) with (a).",
+  "held_cases": [
+    10005713
+  ],
+  "n": 2,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The tax falls back as with \"This customer\" (the customer's tax, else the location's), with the toast \"Tax changed to [tax] ([rate]%).\"",
+      "why": "the new Ship To carries no tax of its own, so the old address's tax should not stay behind"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The tax stays at HST 12%, with no toast (S9-N3: an address with no tax never changes the tax).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "A work order's Ship To carries HST 12%. The user picks another Ship To that has \"Default Tax Settings\". What tax does the work order end up with?",
+  "story": "Story 9 (the document's tax)",
+  "title": "Picking a Ship To that has no tax of its own",
+  "waiting": 1,
+  "where": "PRD Story 9: S9-R3, S9-R6, S9-N3"
+}

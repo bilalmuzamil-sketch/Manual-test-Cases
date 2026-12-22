@@ -159,3 +159,9 @@ not shared yet).
 ## 22 Dec 2026: V1 source check + staging "before" data (QA lead: "Once you are done ensure that the Ship To test cases are source verified and have the STaging Snapshot/Before data if needed by any test case.")
 - Answers: "V1 (Recommended)"; scope "Rewrite only what needs it (Recommended)" (every case checked against every source in full; CHANGE cases rewritten top to bottom); state check "From the requirements only (Recommended)"; staging "Yes, staging only (Recommended)" (TMS moves/pictures wait for his yes on the change list).
 - Last full source check 15 Dec 2026 (PRD v26); named-set passes since for PRD v27-v32 (last 18 Dec). Run 70 = 423.
+- 22 Dec result (read only, `source-check-2026-12-22/REPORT-2026-12-22.md`): PRD v33 (S9-N2 fee rule), design unchanged (1797919764-a259, 66 files hash-identical),
+  review sheet rev 14 (Q10-Q12 open with Chris), plan revisions 8-10 not held. 423 cases: CONFIRMED 396 + 9 watch, CHANGE 16 drafted
+  (S9-N2: 10006533/34; close X instead of a missing "Cancel": 10005532/35/39/649/666; staging both sides: 10005772/76/85-90/97),
+  CHANGE held 2 (10005546/47 Edit Work Order, question 34), NEW 2 (S9-N2 taxable fee). Draft questions 34-36. Staging before data for 9 cases
+  (`STAGING-NEEDS-2026-12-22.json`); no "To be Run On Staging" folder yet. Readiness 0 hard problems; timing PASS; ticket sweep exit 0.
+  Rule 142 photo: 24 runs, 9,250 items, 0 results. Waiting on the QA lead's yes for the TMS write and the staging job.

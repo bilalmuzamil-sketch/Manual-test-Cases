@@ -1,0 +1,32 @@
+{
+  "area": "Ship To",
+  "context": "S3-R11: \"Contact Phone is optional and uses the app's phone format for the country.\" The developer verification task SV-13856: \"phone format for Canada and the United States (plain for other countries)\". Our tests follow the PRD with a Canadian number and are not held.",
+  "held_cases": [],
+  "n": 8,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Canada and the United States use the app's phone format; other countries keep the digits as typed.",
+      "why": "this is what both the PRD and the developer verification task describe"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Other countries get a format too (please say which).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "How is Contact Phone formatted for a country other than Canada and the United States?",
+  "story": "Story 3 (Add Address window)",
+  "title": "Contact Phone format outside Canada and the United States",
+  "waiting": 0,
+  "where": "PRD S3-R11; Jira SV-13856"
+}

@@ -1,0 +1,34 @@
+{
+  "area": "Ship To",
+  "context": "S11-R7 lists where the Ship To prints: \"the modern and legacy invoice and estimate, the part sale invoice, the batch invoice, the credit memo and the part sale credit.\" The developer verification task SV-13854 also lists \"the no-charge document\" and says \"in a package of several invoices each one is styled\".",
+  "held_cases": [
+    10005749
+  ],
+  "n": 3,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Yes, like the invoice. A package of several invoices is the batch invoice (S11-R6), each invoice in it showing its own Ship To.",
+      "why": "the developer verification task lists the no-charge document, and nothing in the PRD excludes it"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "No: the PRD's list in S11-R7 is complete and the no-charge document prints no Ship To.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Does the no-charge document print the Ship To?",
+  "story": "Story 11 (printed documents)",
+  "title": "The no-charge document and a package of several invoices",
+  "waiting": 1,
+  "where": "PRD S11-R6, S11-R7; Jira SV-13854"
+}

@@ -1,0 +1,34 @@
+{
+  "area": "Ship To",
+  "context": "S7-R10 covers merging two assets of one customer: the asset kept keeps its Ship To and takes the merged one's only when it has none. The developer verification task SV-13853 says \"a VIN change and both merge paths keep the right Ship To\". The PRD says nothing about a VIN change and names one merge rule.",
+  "held_cases": [
+    10005679
+  ],
+  "n": 6,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "A VIN change keeps the asset's Ship To, and both merge paths follow S7-R10 (please name the two paths, for example merging from the asset page and merging by matching VIN).",
+      "why": "a VIN change does not change where the asset's work goes"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Something else happens on a VIN change (please say what).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "What happens to an asset's Ship To when its VIN changes, and which are the two merge paths?",
+  "story": "Story 7 (Ship To on the asset)",
+  "title": "An asset's Ship To after a VIN change, and the two merge paths",
+  "waiting": 1,
+  "where": "PRD S7-R10; Jira SV-13853"
+}

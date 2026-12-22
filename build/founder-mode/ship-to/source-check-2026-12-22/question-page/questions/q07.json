@@ -1,0 +1,34 @@
+{
+  "area": "Ship To",
+  "context": "S4-N1: \"Without 'Work orders → Create & Edit', Taxes is disabled.\" S4-R2 pre-selects a tax used before at the same address; S4-R3 shows a gray \"Used before in [ZIP/Postal]: [tax]\" hint. The developer verification task SV-13856 says the field is \"disabled, with no suggestion\" for such a user.",
+  "held_cases": [
+    10005606
+  ],
+  "n": 7,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "No: no tax is pre-selected and no hint shows; Taxes stays on \"Default Tax Settings\".",
+      "why": "otherwise a user who may not set a tax would still save one"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Yes: the tax is still pre-selected (and saved) even though the user cannot change it.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "For a user without 'Work orders → Create & Edit' (Taxes is disabled), is a tax still pre-selected or hinted in Add Address?",
+  "story": "Story 4 (tax on a saved address)",
+  "title": "A user without the permission: is a tax still pre-selected or hinted?",
+  "waiting": 1,
+  "where": "PRD S4-R2, S4-R3, S4-N1; Jira SV-13856"
+}

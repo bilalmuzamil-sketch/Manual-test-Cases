@@ -1,0 +1,34 @@
+{
+  "area": "Ship To",
+  "context": "S12-R1 defines the \"Ship To changed\" entry. The developer verification task SV-13852 adds \"the log's search finds the entry\". The PRD does not mention searching the log.",
+  "held_cases": [
+    10005759
+  ],
+  "n": 5,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Yes: searching for \"Ship To\" or a word of the address finds the entry, like other entries.",
+      "why": "the developer verification task expects it, and other log entries can be searched"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "No, search is not part of this release; no test.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Should searching the Work Order Log find a \"Ship To changed\" entry?",
+  "story": "Story 12 (Work Order Log)",
+  "title": "Can the Work Order Log's search find a \"Ship To changed\" entry?",
+  "waiting": 1,
+  "where": "PRD S12-R1; Jira SV-13852"
+}

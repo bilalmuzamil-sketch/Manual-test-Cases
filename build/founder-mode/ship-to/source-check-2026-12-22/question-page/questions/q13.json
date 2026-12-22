@@ -1,0 +1,34 @@
+{
+  "area": "Ship To",
+  "context": "S6-R2: each saved address shows \"[City], [State/Province] · [tax]\", for example \"Kelowna, BC · HST BC (12%)\". S5-R6 uses the same line for the one-off row. The PRD does not say what shows when the address has \"Default Tax Settings\".",
+  "held_cases": [
+    10005660
+  ],
+  "n": 13,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "\"Kelowna, BC\" with nothing after it (no \" · \").",
+      "why": "an empty tax adds nothing a user needs to read"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "\"Kelowna, BC · Default Tax Settings\".",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "What shows under the name of a saved address whose Taxes is \"Default Tax Settings\"?",
+  "story": "Story 6 (the Ship To list)",
+  "title": "The line under a saved address that has no tax",
+  "waiting": 1,
+  "where": "PRD S6-R2, S5-R6"
+}

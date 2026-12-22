@@ -1,0 +1,32 @@
+{
+  "area": "Ship To",
+  "context": "PRD S1-N1: \"Without 'Customers → Create & Edit', the window does not open, as today.\" Answer 12 (a): such a user cannot open New or Edit Customer, as today. Tech plan D27: \"On develop, New Customer also opens from New Work Order and New Part Sale for Work-orders editors ... so S1-N1's \"the window does not open\" doesn't hold there; hiding the field gives the outcome the PRD describes.\" The plan adds a fact answer 12 did not have.",
+  "held_cases": [],
+  "n": 20,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The window opens as it does today and the Ship To field is hidden; S1-N1 is reworded to say so.",
+      "why": "the plan says this path exists today, and hiding the field keeps saved addresses with 'Customers → Create & Edit' (Key Decisions)"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The window must not open for that user from anywhere (S1-N1 as written).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "A user with 'Work orders → Create & Edit' but not 'Customers → Create & Edit' can open New Customer from New Work Order or New Part Sale. What does the Ship To field do there?",
+  "story": "Story 1 (New and Edit Customer)",
+  "title": "New Customer opened from New Work Order by a user without Customers access",
+  "waiting": 0,
+  "where": "PRD S1-N1, Release day; tech plan D27"
+}

@@ -1,0 +1,32 @@
+{
+  "area": "Ship To",
+  "context": "S6-N1: \"An address this customer already has (same street, city and ZIP/Postal ...) is never suggested.\" The developer verification task SV-13851: \"addresses at this customer's own locations and incomplete addresses are left out before counting to 5\". Our tests follow the PRD and are not held.",
+  "held_cases": [],
+  "n": 10,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The addresses this customer already has: its own address and its saved Ship To addresses, as S6-N1 says.",
+      "why": "it matches S6-N1's same street, city and ZIP/Postal rule"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Something more (please say what).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Which addresses are left out of the suggestions as \"this customer's own\"?",
+  "story": "Story 6 (copying another customer's address)",
+  "title": "What \"addresses at this customer's own locations\" means",
+  "waiting": 0,
+  "where": "PRD S6-N1; Jira SV-13851"
+}

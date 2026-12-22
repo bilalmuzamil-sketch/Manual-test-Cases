@@ -1,0 +1,28 @@
+{
+  "area": "Ship To",
+  "context": "Story SV-13636's engineering note: \"deleting a customer leaves its saved Ship To addresses behind (no foreign key); they never show anywhere. Clean them up on customer delete.\" The PRD does not say what happens to saved addresses when a customer is deleted.",
+  "held_cases": [
+    10005800
+  ],
+  "n": 11,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "They are removed with it and are never suggested under \"From other customers\"; documents that used them keep their copies.",
+      "why": "a deleted customer's addresses should not be offered to other customers"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Something else (please say what a user should see).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "When a customer is deleted, what happens to its saved Ship To addresses?",
+  "story": "Story 10 (saved addresses that documents use)",
+  "title": "Deleting a customer: what happens to its saved Ship To addresses?",
+  "waiting": 1,
+  "where": "Jira SV-13636 engineering note; PRD Stories 6 and 10"
+}

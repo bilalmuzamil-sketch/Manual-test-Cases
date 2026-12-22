@@ -1,0 +1,35 @@
+{
+  "area": "Ship To",
+  "context": "PRD S5-R3: \"Picking a saved address or the customer's own row saves at once.\" The release table says \"Create the invoice: The invoice keeps a copy of the Ship To\". The PRD does not say what happens when Create Invoice is clicked while the Ship To is still saving. Bill To found exactly this problem on 17 Dec: SV-14445 \"Invoice creation silently fails when the discount warning is confirmed while Bill To is saving\" (no invoice and no message). Its expected result: \"Wait for the Bill To change to finish saving, then create the invoice using the saved Bill To. If the change cannot be saved or the invoice cannot be created, explain why so the user can take action.\" Ship To saves the same way, on the same card, so the same can happen. Two new tests wait on this answer; they follow (a) until you answer.",
+  "held_cases": [
+    "C10006550",
+    "C10006551"
+  ],
+  "n": 30,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The app waits for the Ship To change to finish saving, then creates the invoice with the newly picked Ship To and its tax. If the change cannot be saved or the invoice cannot be created, a message says why.",
+      "why": "it matches what the developers set as the expected result for the same problem in Bill To (SV-14445), and the user gets the address they just picked"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The invoice takes whatever Ship To was saved when Create Invoice reached the server; the late Ship To change is then refused as invoiced (\"This document is invoiced, so its Ship To can no longer change.\") and the field goes back.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "When a user picks a Ship To and clicks Create Invoice (or Continue in the \"Discount exceeds subtotal\" window) before the Ship To change has finished saving, which Ship To and tax should the invoice get?",
+  "story": "Story 5 (Ship To on the work order)",
+  "title": "Create Invoice clicked before a Ship To change finishes saving",
+  "waiting": 2,
+  "where": "Ship To PRD version 29 S5-R3 and the release table; Jira SV-14445 (Bill To); Discounts PRD S6-R12 (the \"Discount exceeds subtotal\" window)"
+}

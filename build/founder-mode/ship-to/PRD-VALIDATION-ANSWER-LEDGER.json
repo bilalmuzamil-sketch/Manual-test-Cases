@@ -1,0 +1,189 @@
+{
+ "project": "Ship To (FM)",
+ "page": "https://claude.ai/artifact/D96vmL5PwxUjYoHpeFc8CP (PRD Review session sheet \"Ship To PRD review: decisions for Product\"), revision 14 read 22 Dec 2026",
+ "answered_by": "Chris Ward (PO), answers recorded for PRD v29/v30",
+ "rule": "Rule 156: every answer gets a case; a keep-today answer gets a case whose expected result is the PO answer",
+ "answers": [
+  {
+   "question": "Q1",
+   "prd": "S9-R8",
+   "answer": "Neither (a) nor (b) exactly ... Added as S9-R8. Needs a build change.",
+   "kind": "decision",
+   "cases": [
+    "10006535",
+    "10006536",
+    "10006537"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Q2",
+   "prd": "S9-N2",
+   "answer": "(a). Any customer whose own tax charges nothing stays tax-free ... Updated in S9-N2 and S9-R3. Needs a build change. (reworded in PRD v33: keeps their own tax; taxable fees still taxed)",
+   "kind": "decision",
+   "cases": [
+    "10005704",
+    "10006533",
+    "10006534",
+    "N1 (draft 22 Dec)",
+    "N2 (draft 22 Dec)"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Q3",
+   "prd": "S9-E1",
+   "answer": "(a). Only open documents block deleting the tax. Updated in S9-E1. No build change.",
+   "kind": "decision",
+   "cases": [
+    "10005710",
+    "10006538"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Q4",
+   "prd": "S8-R5",
+   "answer": "(a). It goes back to the usual tax quietly. Added to S8-R5. No build change.",
+   "kind": "keep-today (quiet fallback, as for defaults)",
+   "cases": [
+    "10006539"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Q5",
+   "prd": "S12-R3",
+   "answer": "(a). One entry for the whole change is right. Added to S12-R3. No build change.",
+   "kind": "decision",
+   "cases": [
+    "10006543",
+    "10006544",
+    "10005752",
+    "10005842",
+    "10005918"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Q6",
+   "prd": "S11-R9",
+   "answer": "(a), with one difference from invoices ... still print it when it only matches the Bill To ... Needs a build change.",
+   "kind": "decision",
+   "cases": [
+    "10006540",
+    "10006541",
+    "10005743",
+    "10005865"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Q7",
+   "prd": "S8-R5",
+   "answer": "(a). The new job gets the Ship To's tax. A tax picked by hand stays on its own job and is not copied, as today.",
+   "kind": "keep-today (hand-picked tax not copied)",
+   "cases": [
+    "10006560"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Q8",
+   "prd": "S12-R4",
+   "answer": "(a). Right after Customer, in the export too ... the release notes say so. No build change.",
+   "kind": "decision",
+   "cases": [
+    "10005758"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Q9",
+   "prd": "S12-R4",
+   "answer": "(b). Not in this release. Search still finds invoice number and customer name only.",
+   "kind": "keep-today (search unchanged)",
+   "cases": [
+    "10006561"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Q10",
+   "prd": "S13-R3, S13-R4, Release day",
+   "answer": "(not answered)",
+   "kind": "pending",
+   "cases": [],
+   "status": "PENDING"
+  },
+  {
+   "question": "Q11",
+   "prd": "S7-R10",
+   "answer": "(not answered)",
+   "kind": "pending",
+   "cases": [
+    "10005891 (watch)"
+   ],
+   "status": "PENDING"
+  },
+  {
+   "question": "Q12",
+   "prd": "S8-R5, S9-E1, Reverse",
+   "answer": "(not answered)",
+   "kind": "pending",
+   "cases": [],
+   "status": "PENDING"
+  },
+  {
+   "question": "Stays-same row 2",
+   "prd": "S9-R8",
+   "answer": "Kept, by your answer in S9-R8.",
+   "kind": "keep-today",
+   "cases": [
+    "10006535"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Stays-same row 8",
+   "prd": "S1-R11",
+   "answer": "Changes as S1-R11 says.",
+   "kind": "decision",
+   "cases": [
+    "10005540",
+    "10005541",
+    "10005542",
+    "10005543",
+    "10005544",
+    "10005545"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Stays-same row 9",
+   "prd": "S3-R12",
+   "answer": "Changes as S3-R12 says.",
+   "kind": "decision",
+   "cases": [
+    "10005791",
+    "10005792",
+    "10005793",
+    "10005794",
+    "10005795",
+    "10005796"
+   ],
+   "status": "CASED"
+  },
+  {
+   "question": "Stays-same row 13",
+   "prd": "S9-N2",
+   "answer": "Same as today, as S9-N2 says since v33.",
+   "kind": "keep-today (taxable fee taxed at the customer's own tax)",
+   "cases": [
+    "N1 (draft 22 Dec)",
+    "N2 (draft 22 Dec)"
+   ],
+   "status": "CASED"
+  }
+ ]
+}

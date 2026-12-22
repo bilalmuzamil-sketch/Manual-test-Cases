@@ -1,0 +1,34 @@
+{
+  "area": "Ship To",
+  "context": "PRD S3-R8: \"For a country without a list, State/Province is free text and optional.\" Tech plan D23: \"Every country in countryRegion.ts has a region list (S3-R8) ... No QA scenario for S3-R8 or S3-E1.\"",
+  "held_cases": [
+    10005574
+  ],
+  "n": 22,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Yes: every country has a list; S3-R8 stays as a safeguard and is not tested by hand.",
+      "why": "a tester cannot reach a country without a list, so a manual test would always be blocked"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "No: some countries should have a free-text State/Province (please name one).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "The tech plan says every country in the app's list has a State/Province list, so the free-text State/Province of S3-R8 never shows. Is that right, and should S3-R8 stay?",
+  "story": "Story 3 (Add Address window)",
+  "title": "A country with no State/Province list",
+  "waiting": 1,
+  "where": "PRD S3-R8; tech plan D23"
+}

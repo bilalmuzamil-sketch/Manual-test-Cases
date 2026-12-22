@@ -1,0 +1,32 @@
+{
+  "area": "Ship To",
+  "context": "Answer 2: \"Falls back as with \"This customer\": the customer's tax, else the location's. The toast is \"Tax changed back to your usual tax.\"\" Version 22 S9-N3: \"...the tax falls back as in S9-R6 (toasts S9-R4, S9-R5).\" S9-R5: \"If the change leaves the document with no tax, the toast reads \"Tax changed back to your usual tax.\"\" The design picture \"Tax follows the Ship To · This customer\" shows \"Tax changed to GST (5%).\" Example: a work order at \"Penticton job site\" (HST 12%), customer on Default Tax Settings, location GST 5%, $100.00 of parts: picking \"This customer\" gives $5.00 tax either way; only the toast differs.",
+  "held_cases": [],
+  "n": 17,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "\"Tax changed back to your usual tax.\" in every fallback, as answer 2 and the tech plan say; S9-R5 reworded and the \"This customer\" design picture updated.",
+      "why": "one message for one rule, and it is what you chose in answer 2 and what the plan builds"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "\"Tax changed to [tax] ([rate]%).\" whenever a tax remains (S9-R4), and \"Tax changed back to your usual tax.\" only when no tax remains (S9-R5 as written).",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "When picking \"This customer\" (or a Ship To with no tax) moves the tax back to the customer's or the location's tax, which toast shows?",
+  "story": "Story 9 (the document's tax)",
+  "title": "The toast when the tax falls back to the customer's or the location's tax",
+  "waiting": 0,
+  "where": "PRD S9-R4, S9-R5, S9-N3; Ship To design, page 5; tech plan section 5"
+}

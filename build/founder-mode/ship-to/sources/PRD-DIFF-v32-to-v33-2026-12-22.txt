@@ -1,0 +1,10 @@
+--- v32
++++ v33
+@@ -481,3 +481,3 @@
+ - **S9-N1:** A document whose tax was changed by hand keeps that tax whatever the Ship To.
+-- **S9-N2:** A customer whose own tax charges nothing stays tax-free whatever the Ship To. That is a customer whose own tax is Exempt, or has a total rate of 0% under any name, or who has Tax Labor, Tax Parts and Tax Shop Supplies all off. A customer with no tax of their own is not included.
++- **S9-N2:** A customer whose own tax charges nothing keeps their own tax whatever the Ship To, so they are taxed exactly as they are without a Ship To. That is a customer whose own tax is Exempt, or has a total rate of 0% under any name, or who has Tax Labor, Tax Parts and Tax Shop Supplies all off. A customer with no tax of their own is not included. A fee or discount is taxed or not as set on that fee or discount, as today: a taxable fee on a customer with Tax Labor, Tax Parts and Tax Shop Supplies all off is still taxed at the customer’s own tax (customer tax 5%, Ship To tax 0%, $100 taxable fee: tax $5.00).
+ - **S9-N3:** A Ship To with no tax ("Default Tax Settings") has no tax of its own: picking it removes the previous Ship To's tax, and the tax falls back as in S9-R6 (toast S9-R5).
+@@ -708 +708,2 @@
+ | 2026-12-18 | Chris Ward | S5-E3, S5-E4, S5-E5 added and S11-R9 extended: a click or a second pick while a Ship To change is still saving waits for the save and uses the newest pick (Create Invoice, a second pick, an edited address, Print Work Order). v32. | QA questions 30 to 33 (Bilal), 2026-12-18. Same rule as the Bill To fix SV-14445. |
++| 2026-12-21 | Chris Ward | S9-N2 reworded: a customer whose own tax charges nothing keeps their own tax at a Ship To, so a fee or discount set as taxable is still taxed, as today. v33. | Tech plan question (Dipesh), 2026-12-17. No build change. |

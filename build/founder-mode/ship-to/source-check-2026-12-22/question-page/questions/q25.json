@@ -1,0 +1,34 @@
+{
+  "area": "Ship To",
+  "context": "Version 22 S7-R10: \"Merging two assets of one customer keeps the kept asset's Ship To; it takes the merged asset's only when it has none. This holds on all three merges: ..., editing an asset's VIN to one another asset has, and changing the VIN on a work order.\" To check that the kept asset's Ship To is not overwritten, a tester must know which asset is kept.",
+  "held_cases": [
+    10005891
+  ],
+  "n": 25,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The asset that already had that VIN is kept; the edited asset is merged into it.",
+      "why": "it already holds the VIN, so its history stays where it is"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "The edited asset is kept; the other one is merged into it.",
+      "why": ""
+    },
+    {
+      "k": "c",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "When an asset's VIN is changed (in Edit Asset or on a work order) to the VIN another asset of the customer already has, which asset is kept?",
+  "story": "Story 7 (Ship To on the asset)",
+  "title": "Which asset is kept when a VIN is changed to another asset's VIN",
+  "waiting": 1,
+  "where": "PRD S7-R10; answer 6"
+}

@@ -1,0 +1,128 @@
+===== SV-12289 Bill To | changelog total 19 returned 19
+  2026-12-21T04:17:32.381-0500 Mudassir Qamar Task :  -> SV-14683
+  2026-12-17T23:25:33.503-0500 Dipesh Changawala Bug :  -> SV-14445
+  2026-12-16T23:22:16.623-0500 Dipesh Changawala Bug :  -> SV-14207
+  2026-12-16T15:37:46.494-0500 Chris Ward Link :  -> This work item relates to SV-14313
+  2026-12-16T04:58:56.540-0500 Mudassir Qamar Attachment :  -> M7_reverse_blocked_deposit_S12289-21263.jpg
+  2026-12-16T04:58:40.090-0500 Mudassir Qamar Attachment :  -> M6_reverse_blocked_paid_S12289-21261.jpg
+  COMMENT 2026-12-16T04:56:40.711-0500 Mudassir Qamar **QA question from the Demo Day pass (PM input needed):** PRD cases M6/M7 say a paid/deposit invoice can be reversed after a Bill To change. On qb1 AND staging, Reverse is always blocked: "This action is blocked because this transaction is linked to other accounting activity" — so M6/M7 cannot happen in the app at all (tried on S12289-21261 paid $10 cash, S12289-21263 with $50 deposit). Should the PRD drop these cases, or is the Reverse block itself the bug? Everything else on the epic passed QA (17/19 stories; Public API and IBS still blocked by environment). Screenshots attached.
+  COMMENT 2026-12-20T07:17:40.122-0500 Mudassir Qamar <custom data-type="mention" data-id="id-0">@Chris Ward</custom> friendly bump on the M6/M7 question above — it's the last open item on the Bill To epic from the Demo Day pass. Should the PRD drop the reverse-after-Bill-To-change cases, or is the Reverse block the bug?
+  COMMENT 2026-12-20T09:39:34.721-0500 Chris Ward <custom data-type="mention" data-id="id-0">@Mudassir Qamar</custom> sorry for the delay on this one, and thanks for the nudge. Good catch.
+
+Neither one: the reverse being blocked is correct. M6 and M7 are the block messages, not cases where Reverse goes through. qb1 and staging are organizations with AccountingHub live, and there AccountingHub shows its own message ("This action is blocked because this transaction is linked to other accounting activity.") in place of ours. That is how every paid invoice behaves there today, not only Bill To.
+
+Please check M6 and M7 on an organization without AccountingHub live, where the "Warning" window with "Open Payments" should show. I added S11-R5b to the PRD (v38) saying this, so the PRD and the build match. No build change.
+===== SV-13430 Ship To | changelog total 43 returned 20
+  2026-12-21T09:42:13.718-0500 Dipesh Changawala Story :  -> SV-14691
+  2026-12-16T23:22:16.640-0500 Dipesh Changawala Bug : SV-14207 -> 
+  2026-12-16T23:21:06.658-0500 Dipesh Changawala Bug :  -> SV-14207
+  2026-12-16T15:37:47.070-0500 Chris Ward Link :  -> This work item relates to SV-14313
+===== SV-13627 Ship To - Ship To in New Customer and Edit Customer | changelog total 9 returned 9
+  2026-12-17T09:28:38.203-0500 Chris Ward DESCRIPTION changed (len 4063 -> 4036)
+===== SV-13628 Ship To - Default Ship To on the customer page | changelog total 8 returned 8
+  2026-12-17T08:52:03.097-0500 Chris Ward DESCRIPTION changed (len 2673 -> 2718)
+===== SV-13629 Ship To - Add Address and Edit Address window | changelog total 12 returned 12
+  2026-12-16T04:20:52.639-0500 Dipesh Changawala status : Open -> In Progress
+===== SV-13630 Ship To - Tax on a Ship To address | changelog total 8 returned 8
+  2026-12-16T08:10:27.434-0500 Dipesh Changawala status : Open -> In Progress
+===== SV-13631 Ship To - Ship To on the work order and part sale Customer card | changelog total 9 returned 9
+  2026-12-18T10:59:51.617-0500 Chris Ward DESCRIPTION changed (len 3922 -> 4798)
+  2026-12-17T00:39:47.834-0500 Dipesh Changawala status : Open -> In Progress
+===== SV-13632 Ship To - The Ship To picker and copying another customer's address | changelog total 7 returned 7
+  2026-12-17T04:24:18.619-0500 Dipesh Changawala status : Open -> In Progress
+===== SV-13633 Ship To - Ship To on the asset | changelog total 7 returned 7
+  2026-12-17T06:08:51.160-0500 Dipesh Changawala status : Open -> In Progress
+===== SV-13634 Ship To - Which Ship To a new document starts with | changelog total 7 returned 7
+  2026-12-18T08:18:20.210-0500 Chris Ward DESCRIPTION changed (len 2573 -> 2682)
+  2026-12-17T12:40:52.727-0500 Chris Ward DESCRIPTION changed (len 2419 -> 2573)
+  2026-12-17T08:08:51.822-0500 Dipesh Changawala status : Open -> In Progress
+===== SV-13635 Ship To - Ship To and the document's tax | changelog total 10 returned 10
+  2026-12-21T08:02:20.885-0500 Chris Ward DESCRIPTION changed (len 3714 -> 4041)
+  2026-12-18T08:23:19.248-0500 Dipesh Changawala status : Open -> In Progress
+  2026-12-17T12:40:54.081-0500 Chris Ward DESCRIPTION changed (len 2762 -> 3714)
+===== SV-13636 Ship To - Editing or deleting a saved address that documents use | changelog total 8 returned 8
+  2026-12-21T02:13:49.318-0500 Dipesh Changawala status : Open -> In Progress
+===== SV-13637 Ship To - Ship To on printed documents | changelog total 12 returned 12
+  2026-12-21T02:13:50.942-0500 Dipesh Changawala status : Open -> In Progress
+  2026-12-18T10:59:52.314-0500 Chris Ward DESCRIPTION changed (len 3613 -> 3836)
+  2026-12-17T12:40:55.202-0500 Chris Ward DESCRIPTION changed (len 3394 -> 3613)
+===== SV-13638 Ship To - Work Order Log and Sales Tax report | changelog total 11 returned 11
+  2026-12-21T02:13:52.445-0500 Dipesh Changawala status : Open -> In Progress
+  2026-12-18T08:18:21.162-0500 Chris Ward DESCRIPTION changed (len 2295 -> 2481)
+  2026-12-17T12:40:56.387-0500 Chris Ward DESCRIPTION changed (len 2030 -> 2295)
+===== SV-13639 Ship To - QuickBooks sync | changelog total 3 returned 3
+  2026-12-21T02:13:54.022-0500 Dipesh Changawala status : Open -> In Progress
+  2026-12-18T08:18:22.076-0500 Chris Ward DESCRIPTION changed (len 2271 -> 2285)
+===== SV-13640 Ship To - AccountingHub | changelog total 2 returned 2
+  2026-12-21T05:50:23.036-0500 Dipesh Changawala status : Open -> In Progress
+===== SV-13641 Ship To - Customer portal and Public API | changelog total 5 returned 5
+  2026-12-21T07:24:15.270-0500 Dipesh Changawala status : Open -> In Progress
+  2026-12-18T09:10:54.323-0500 Chris Ward DESCRIPTION changed (len 1003 -> 1138)
+===== SV-13851 Ship To - Verify Phase 1 - Address book, region list and address matching | changelog total 11 returned 11
+  2026-12-21T08:11:28.154-0500 Dipesh Changawala resolution :  -> Done
+  2026-12-21T08:11:28.154-0500 Dipesh Changawala status : Board Backlog -> Done
+  COMMENT 2026-12-21T08:10:38.074-0500 Dipesh Changawala Verified locally through the UI and the API. All checks pass. The migration ran, the Ship To tables match the schema, and the smoke test is clean.
+
+* Pending: none.
+* Automated tests only: a State/Province sent as a short code is stored as the full name.
+
+
+===== SV-13852 Ship To - Verify Phase 2 - The document's Ship To, its tax, the starting Ship To and the Work Order Log | changelog total 12 returned 12
+  2026-12-21T11:01:52.453-0500 Dipesh Changawala DESCRIPTION changed (len 4677 -> 4926)
+  2026-12-18T05:30:44.463-0500 Dipesh Changawala DESCRIPTION changed (len 3865 -> 4677)
+===== SV-13853 Ship To - Verify Phase 3 - Customer and asset saves, and editing addresses that documents use | changelog total 8 returned 8
+  2026-12-21T08:11:29.253-0500 Dipesh Changawala resolution :  -> Done
+  2026-12-21T08:11:29.253-0500 Dipesh Changawala status : Board Backlog -> Done
+  COMMENT 2026-12-21T08:10:39.540-0500 Dipesh Changawala Verified locally through the UI and the API. All checks pass. The smoke test is clean; this phase has no migration.
+
+* Pending: none.
+* Automated tests only: two held addresses with the same Name in one save (the window refuses it first), and an asset VIN change saved without the merge question.
+
+
+===== SV-13854 Ship To - Verify Phase 4 - Invoice copy, printed documents, QuickBooks, Sales Tax report and customer portal | changelog total 7 returned 7
+  2026-12-21T08:48:58.727-0500 Dipesh Changawala resolution :  -> Done
+  2026-12-21T08:48:58.727-0500 Dipesh Changawala status : Board Backlog -> Done
+  COMMENT 2026-12-21T08:48:54.580-0500 Dipesh Changawala Verified locally: invoices, including reversing and invoicing again; Modern and Legacy printouts, including a statement package of several invoices; QuickBooks, on the Canada and US sandbox companies; the Sales Tax report; AccountingHub; and the customer portal. The migration ran and the smoke test is clean.
+
+* Pending: none locally.
+* QA env only: QuickBooks Automated Sales Tax, meaning the tax split by agency and "Out of scope" for an out-of-state Ship To. The local US sandbox uses the old manual sales tax.
+
+
+===== SV-13855 Ship To - Verify Phase 5 - Country picker, close prompt and address helpers | changelog total 4 returned 4
+  2026-12-21T08:11:30.324-0500 Dipesh Changawala resolution :  -> Done
+  2026-12-21T08:11:30.324-0500 Dipesh Changawala status : Board Backlog -> Done
+  COMMENT 2026-12-21T08:10:41.238-0500 Dipesh Changawala Verified locally from the UI. All checks pass: the country picker in all seven forms, the close prompt, and the ZIP/postal checks. The Escape exception is in the dialogs pattern doc.
+
+* Pending: none.
+* Note: no screen opens the Edit Work Order window, so only New Work Order was checked.
+
+
+===== SV-13856 Ship To - Verify Phase 6 - Add/Edit Address window, Ship To picker and other-customer suggestions | changelog total 7 returned 7
+  2026-12-21T09:11:28.794-0500 Dipesh Changawala resolution :  -> Done
+  2026-12-21T09:11:28.794-0500 Dipesh Changawala status : Board Backlog -> Done
+  COMMENT 2026-12-21T09:11:23.538-0500 Dipesh Changawala Verified locally from the UI. All local checks pass: the Add/Edit Address window (field order, Address 2, Country and State/Province lists, ZIP/postal rules, phone formats), the tax list, other-customer suggestions, the own-address question, "Already saved as" (also when editing a one-off), "Name already used" (save box ticked, Edit Address, customer and asset windows), one-offs with any Name, Delete, the close prompt and the picker.
+
+* Pending: none locally.
+* QA env only: Google address suggestions on Address 1 and on Name in Edit Address (no Google key locally); addresses saved before release, where a State/Province outside the list opens empty and an address with no country opens as Canada/US.
+
+
+===== SV-13857 Ship To - Verify Phase 7 - Customer card, customer windows, customer page and asset | changelog total 11 returned 11
+  2026-12-19T01:02:45.016-0500 Dipesh Changawala DESCRIPTION changed (len 3274 -> 4543)
+  2026-12-18T05:31:11.249-0500 Dipesh Changawala DESCRIPTION changed (len 2955 -> 3274)
+===== SV-13858 Ship To - Verify Phase 8 - Work Order Log, Sales Tax report and Print Work Order | changelog total 6 returned 6
+  2026-12-21T08:11:31.459-0500 Dipesh Changawala resolution :  -> Done
+  2026-12-21T08:11:31.459-0500 Dipesh Changawala status : Board Backlog -> Done
+  2026-12-19T01:02:46.712-0500 Dipesh Changawala DESCRIPTION changed (len 1600 -> 1893)
+  2026-12-18T05:31:13.035-0500 Dipesh Changawala DESCRIPTION changed (len 1136 -> 1600)
+  COMMENT 2026-12-21T08:10:42.452-0500 Dipesh Changawala Verified locally from the UI. All checks pass, including Print Work Order while a Ship To saves (PRD v32).
+
+* Pending: none.
+* The full vue-tsc run for the latest changes runs in CI on the PR.
+
+
+===== SV-13940 Ship To - Phase 0 - Customers list prep (release before Ship To) | changelog total 10 returned 10
+  2026-12-18T03:43:18.456-0500 Stefan Mitrovic resolution :  -> Done
+  2026-12-18T03:43:18.456-0500 Stefan Mitrovic status : Ready for Production -> Done
+===== SV-14691 Ship To - Build the Ship To feature (one PR) | changelog total 2 returned 2
+  2026-12-21T09:43:47.179-0500 Dipesh Changawala status : In Progress -> Code Review
+  2026-12-21T09:43:43.533-0500 Dipesh Changawala status : Open -> In Progress

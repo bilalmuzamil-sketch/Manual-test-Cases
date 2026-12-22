@@ -1,0 +1,28 @@
+{
+  "area": "Ship To",
+  "context": "PRD S5-R3 saves each pick at once, and S9-R4 shows a toast when a pick moves the tax. The PRD does not say which pick wins when the first save is still running as the second starts. If the first save finished last, the document could keep the first address while the screen shows the second. One new test waits on this answer; it follows (a) until you answer.",
+  "held_cases": [
+    "C10006552"
+  ],
+  "n": 31,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "The last pick is kept: the field, the tax and the printouts show the second address. A tax toast shows for each change that moves the tax, the last one naming the final tax.",
+      "why": "it is what the user sees last on the screen, so the saved document matches the page"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Something else (please say).",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "When a user picks one Ship To and then a second one before the first has finished saving, which one should the document keep?",
+  "story": "Story 5 (Ship To on the work order)",
+  "title": "Two Ship To addresses picked one after the other",
+  "waiting": 1,
+  "where": "Ship To PRD version 29 S5-R3, S9-R4, S9-N4"
+}

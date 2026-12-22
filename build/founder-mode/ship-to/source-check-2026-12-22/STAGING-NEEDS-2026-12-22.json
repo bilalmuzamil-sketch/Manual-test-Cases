@@ -1,0 +1,173 @@
+{
+ "suite": "Ship To (FM)",
+ "made": "2026-12-22",
+ "folder": "\"To be Run On Staging\" does not exist under Ship To (TMS 10000170) yet; create it when the QA lead approves the write (Rule 151)",
+ "existing_before_pictures": "none: no live case carries a staging \"before\" picture (only design before/after pictures from the design canvas)",
+ "why": "Rule 149: before-and-after pictures on staging, both sides, never production after the release. Rule 151: records made before the release are set up on staging and the case moves to \"To be Run On Staging\". Rule 141: same user, location, app and computer time zones, both sides screenshotted.",
+ "not_needed": {
+  "10006542": "Print Work Order header: the result is absolute (labels on one line), not a comparison",
+  "10005758": "export column order is stated absolutely; the before export from 10005789 is kept as backing",
+  "10005870": "compares with design pictures, not live screens",
+  "10005791-10005796": "country picker: absolute expected result",
+  "10005540-10005547": "closing behaviour: absolute expected result"
+ },
+ "cases": [
+  {
+   "case": 10005785,
+   "records": [
+    "customer \"ST-REL-1 Shop\" (full Canadian address)",
+    "work order for it, one line at $100.00, invoiced"
+   ],
+   "pictures": [
+    "st-rel-1-before-modern.png: that invoice's PDF with the organization document design setting on modern",
+    "st-rel-1-before-legacy.png: the same PDF with the setting on legacy (set it back to modern after)"
+   ],
+   "screen": "work order > invoice PDF",
+   "note": "Compared later with a new identical work order made after Ship To reaches staging.",
+   "link": "https://tms.shopview.com/cases/10005785",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  },
+  {
+   "case": 10005786,
+   "records": [
+    "customer \"ST-REL-2 Shop\", Taxes \"Default Tax Settings\"",
+    "Estimate work order ST-REL-2 with one part sold at $100.00, no labor, fees or shop supplies (left open)"
+   ],
+   "pictures": [
+    "st-rel-2-before-finance.png: work order ST-REL-2's Finance tab showing tax name, tax amount and total"
+   ],
+   "screen": "work order > Finance tab",
+   "note": "The same work order is opened again after deployment.",
+   "link": "https://tms.shopview.com/cases/10005786",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  },
+  {
+   "case": 10005787,
+   "records": [
+    "work order ST-REL-3 (any customer made for it, e.g. \"ST-REL-3 Shop\"), left open"
+   ],
+   "pictures": [
+    "st-rel-3-before-card.png: ST-REL-3 with the Customer card expanded"
+   ],
+   "screen": "work order > Customer card",
+   "link": "https://tms.shopview.com/cases/10005787",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  },
+  {
+   "case": 10005788,
+   "records": [
+    "customer \"ST-REL-4 Shop\""
+   ],
+   "pictures": [],
+   "screen": "customer page",
+   "note": "Record only; no picture needed.",
+   "link": "https://tms.shopview.com/cases/10005788",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  },
+  {
+   "case": 10005789,
+   "records": [
+    "customer \"ST-REL-5 Shop\" with two invoiced work orders"
+   ],
+   "pictures": [
+    "st-rel-5-before-sales-tax.png: Reports > Sales Tax for a fixed date range written on the picture (ending the day it is taken), searched for \"ST-REL-5\"",
+    "also save the export file of the same filtered report (column order before release; supports 10005758)"
+   ],
+   "screen": "Reports > Sales Tax",
+   "link": "https://tms.shopview.com/cases/10005789",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  },
+  {
+   "case": 10005790,
+   "records": [
+    "invoice ST-REL-6 (a work order for \"ST-REL-6 Shop\", invoiced)"
+   ],
+   "pictures": [
+    "st-rel-6-before-pdf.png: invoice ST-REL-6's PDF (and the PDF file itself)"
+   ],
+   "screen": "invoice PDF",
+   "link": "https://tms.shopview.com/cases/10005790",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  },
+  {
+   "case": 10005797,
+   "records": [
+    "customer \"ST-REL-13 Shop\" with asset \"ST-REL-13 Unit\""
+   ],
+   "pictures": [
+    "st-rel-13-before-close.png: Edit Asset after typing \"ST-REL-13 change\" in Notes and clicking the close X (what appears: a confirmation or the window closing); a short screen recording if possible"
+   ],
+   "screen": "asset page > Edit Asset",
+   "link": "https://tms.shopview.com/cases/10005797",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  },
+  {
+   "case": 10005776,
+   "records": [
+    "customer \"ST-S14-4 Shop\"",
+    "work order for it, one line at $100.00, invoiced and sent to AccountingHub"
+   ],
+   "pictures": [
+    "st-s14-4-before-ah.png: that invoice opened in AccountingHub"
+   ],
+   "screen": "AccountingHub invoice",
+   "note": "Staging sends invoices to AccountingHub (SV-12289 comment, 16 Dec: \"qb1 and staging are organizations with AccountingHub live\").",
+   "link": "https://tms.shopview.com/cases/10005776",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  },
+  {
+   "case": 10005772,
+   "records": [
+    "invoice ST-S13-12 made and sent to QuickBooks from a staging location connected to a QuickBooks company"
+   ],
+   "pictures": [
+    "st-s13-12-before-qb.png: invoice ST-S13-12 in QuickBooks"
+   ],
+   "screen": "QuickBooks company > invoice",
+   "note": "Check first that a staging location is connected to a QuickBooks company the tester can open. If none is, this is the one item that needs the QA lead.",
+   "link": "https://tms.shopview.com/cases/10005772",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  },
+  {
+   "case": 10005595,
+   "records": [
+    "(look only) whether New Customer on staging still lets a customer be saved with no Country and a Canadian postal code"
+   ],
+   "pictures": [],
+   "screen": "New Customer",
+   "note": "If it can, make \"ST-S3-E2 Shop\" that way now; the case could then move to the staging folder (copying that main address in Add Address after deployment). If not, the case stays not runnable.",
+   "link": "https://tms.shopview.com/cases/10005595",
+   "environment": "staging (feature not there yet on 22 Dec: release 26.52.0 has no Ship To; PR #5170 open, Code Review)",
+   "user": "one staging test user with the permissions named in the case; the same user later runs the \"after\" side",
+   "location": "one named staging location (same for before and after); write the location, user, app time-zone setting and computer time zone on each picture",
+   "deadline": "before the Ship To PR reaches staging"
+  }
+ ]
+}

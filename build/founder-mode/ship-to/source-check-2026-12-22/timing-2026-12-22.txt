@@ -1,0 +1,16 @@
+cases read: 441
+PRD immediate-save lines: 2
+  L318: - **S5-R3:** The list is the picker in Story 6. Picking a saved address or the customer's own row saves at once.
+  L324: - **S5-R9:** On the Customer card, adding, editing or deleting a saved address saves at once.
+timing cases on one page: 6
+  10006550 Create Invoice right after a Ship To change invoices the new Ship To and tax
+  10006551 Changing the Ship To as the discount warning opens still creates the invoice
+  10006552 Picking two Ship To addresses quickly keeps the last one and its tax
+  10006557 Picking a saved address right after editing it uses the edited address
+  10006554 Change Customer right after a Ship To change resets the Ship To
+  10006553 Print Work Order right after a Ship To change prints the new Ship To
+double-click cases: 1
+  10006555 Double-clicking a Ship To address makes one change and one log entry
+failure-message cases: 23
+tech-plan risk lines: 11, mapped: 11
+RESULT: PASS
