@@ -39,6 +39,8 @@ Copies of the QuickBooks scripts it names: `build/bill-to-bv/qbo/from-test-exec/
 - **Keep the session alive:** block QuickBooks' own sign-out/logout requests in the browser (`qblib.mjs` routes `/sign-?out|\/logout/` to abort)
   and use his locale/time zone (en-CA or en-US, Asia/Karachi). Always start from the NEWEST saved session: using a company moves his session on,
   and an older copy then lands on "Let's get you in to QuickBooks".
+- **ONE SESSION AT A TIME (QA lead, 22 Dec 2026):** "Quick books is auto signing you out because the other session is using it and when other session signs it it signs you out".
+  All sessions share one Intuit login: before using QuickBooks, ask the QA lead whether another session is on it; a sudden sign-out is usually this, not a bad cookie.
 - Switching company: `https://<host>/login?deeplinkcompanyid=1` (an invalid id) shows "Choose your company" → click the name. The sandbox gear
   menu has no "Switch company" and `/app/switchCompany` answers "not authorized".
 - Customers list: its own search box is `input[placeholder="Search"]` (last visible); the top bar search does not filter it.
