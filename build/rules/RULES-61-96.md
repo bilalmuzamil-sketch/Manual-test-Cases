@@ -4136,3 +4136,20 @@ same day ("Yes, record Rule 156").
 5. Each suite keeps an answer ledger (`build/<project>/PRD-VALIDATION-ANSWER-LEDGER.json` and `.md`): one row per answer — question number,
    choice, keeps today / changes, the cases that test it (key, C-id). An answer with no case is unfinished and every report says so.
 Worked example: PO and Receiving, PRD Validation page question 5 (core charge on Edit Vendor Invoice, Ammar Mughamis, 21 Dec 2026).
+
+---
+
+### Rule 157 — Explain in a manual tester's terms, with context and anchors; never a bare case or step number (QA lead, 22 Dec 2026, PERMANENT)
+
+**His words, verbatim:** *"When you say something like this "step 8 of PR-INV-097" that does not make any sense, I dont know what step 8 of
+PR-INV-097 is and whats the context of this. Always say something which is understandable for a manual QA tester with some context and with
+some helpful anchors"*. Made permanent the same day ("Yes, make it permanent (Recommended)").
+
+1. In every report, question, reminder and OUTSTANDING item, a case is never named only by its key, C-id or a step number. First say, in plain
+   words, what the test checks (the feature behaviour, e.g. "the test that checks the QuickBooks bill has no tax"), then the screen it is on
+   with the app's own menu path (e.g. Administration › Integrations › QuickBooks › Accounts), and why the point matters; the key and C-id
+   follow only as a reference.
+2. A step is described by what the tester does there ("the last part, opening QuickBooks to look at the bill"), never as "step N".
+3. Record numbers, setting names and question numbers get the same anchor: what the record is for, where the setting lives, what the question
+   asks.
+4. Applies with Rules 7, 9, 70, 139, 150 and 154 (feature named first, recommendation given).
