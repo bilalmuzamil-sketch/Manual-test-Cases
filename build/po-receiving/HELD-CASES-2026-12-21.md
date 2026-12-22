@@ -98,7 +98,7 @@
 | 109 | PR-D-85 → C10007754 |
 | 110 | PR-D-86 → C10007755 |
 | 111 | PR-D-87 → C10007756 |
-| 118 | PR-S15-S20 → C10007791 (held 22 Dec 2026, staging-cases write; leaves run 99) |
+| 118 | PR-S15-S20 → C10007791 (held 22 Dec 2026; taken out of run 99 by the staging-cases write on 22 Dec 2026, no result lost; question 118 on the question page since 22 Dec 2026) |
 
 ## Released or removed by the 21 Dec 2026 pre-send filter (not yet applied in TMS)
 

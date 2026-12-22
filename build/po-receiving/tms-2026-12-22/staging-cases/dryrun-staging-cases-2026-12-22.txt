@@ -1,7 +1,7 @@
-PO and Receiving - "To be Run On Staging" named set (DRY RUN, nothing written to TMS) - 2026-12-22T10:24:23+00:00
+PO and Receiving - "To be Run On Staging" named set (DRY RUN, nothing written to TMS) - 2026-12-22T12:24:15+00:00
 GATES: {"merge": "problems 0", "readiness": "exit 0", "timing": "PASS (exit 0)"} -> PASS
 
-COUNTS: update 10 (of 10 named) | skip identical 0 | refused 0
+COUNTS: update 11 (of 11 named) | skip identical 0 | refused 0
 
 REFUSED (listed, not written):
   none
@@ -17,12 +17,12 @@ UPDATES (key, TMS id, fields that change):
   PR-S15-S21  C10007792 v1 -> v2  preconditions
   PR-S15-S22  C10007793 v1 -> v2  preconditions
   PR-S19-12   C10007796 v1 -> v2  preconditions
+  PR-INV-097  C10007779 v1 -> v2  title,preconditions,steps,expected,before pictures,move to "To be Run On Staging" (from section 10000254)
 
 SKIP IDENTICAL: none
 
 NO CHANGE (read only; must be identical):
   PR-S15-S18  C10007789 differs from draft: no (identical) | refusal checks: none
-  PR-INV-097  C10007779 differs from draft: no (identical) | refusal checks: none
 
 BEFORE PICTURES:
   PR-S14-48 C10007787: replaces an existing "Before files" block: False (0 pictures there now); attaches 4:
@@ -31,11 +31,24 @@ BEFORE PICTURES:
     PR-S14-48b/02-new-inventory-part-form.png - The empty "New Inventory Part" form
     PR-S14-48b/03-form-filled.png - Part number "pr-s14-48 ab*12" and description "PR-S14-48 Seal Copy" typed, before saving
     PR-S14-48b/04-duplicate-message.png - "Before" picture: after Save, a red message at the bottom right reads "PR-S14-48-AB12 already exists at this location. Please try to resolve this." and the form stays open (nothing saved). The message names the stored number PR-S14-48-AB12 in capitals with dashes, not the typed "pr-s14-48 ab*12".
+  PR-INV-097 C10007779: replaces an existing "Before files" block: False (0 pictures there now); attaches 11:
+    header: Before files (taken on staging on 12/22/2026, before the PO and Receiving release reached staging; staging version v26.50.4-9ad9e84; a US location connected to QuickBooks; app time zone setting and browser time zone America/Detroit (Eastern Time), the location's time zone; signed in as PR-INV-97 Tester (role PR-INV-97 Role). The two QuickBooks pictures were taken the same day in the QuickBooks company that location is connected to): Records made for this test on staging: Purchase order: IGOKU-1; Vendor invoice: PRINV97-1; Vendor: PR-INV-97 Vendor; Part: PR-INV-97 Brake Pad (PRINV97-BRK).
+    PR-INV-097/04-step1-purchase-orders-list.png - Parts → Purchase Orders as PR-INV-97 Tester: the PO for PR-INV-97 Vendor (number IGOKU-1 that day), Ordered, Total Cost $120.00, with its Receive button
+    PR-INV-097/05-step2-receive-screen.png - After clicking Receive on that row: the receive screen for PR-INV-97 Vendor with PR-INV-97 Brake Pad (PRINV97-BRK), Cost $40.00, Qty ordered 3.00
+    PR-INV-097/06-step3-vendor-invoice-number.png - Vendor Invoice # typed as PRINV97-1
+    PR-INV-097/07-step4-qty-received-3.png - Qty received 3: line total and Subtotal $120.00
+    PR-INV-097/08-step5-tax-field-selected.png - The Tax box under Subtotal clicked
+    PR-INV-097/09-step6-tax-6-00.png - Tax 6.00 typed: Subtotal $120.00, Total $126.00
+    PR-INV-097/11-step7-after-receive-parts.png - After clicking Receive Parts (1): the green message "Parts received for I-1." on Purchase Orders
+    PR-INV-097/12-vendor-invoices-list.png - Parts → Vendor Invoices: the row for vendor invoice PRINV97-1, PR-INV-97 Vendor
+    PR-INV-097/13-vendor-invoice-PRINV97-1.png - Vendor invoice PRINV97-1 opened: PR-INV-97 Brake Pad, Quantity Delivered 3.00, Items cost $120.00, Tax $6.00, Total $126.00, Received by PR-INV-97 Tester
+    PR-INV-097/15-quickbooks-qa2us-vendor-PR-INV-97-transactions.png - QuickBooks, Expenses & Bills → Vendors → PR-INV-97 Vendor: one Bill PRINV97-1, 12/22/2026, $120.00, open balance $120.00
+    PR-INV-097/16-quickbooks-qa2us-bill-PRINV97-1-no-tax.png - QuickBooks, Bill PRINV97-1: one line PRINV97-BRK-PR-INV-97 Brake Pad, Inventory Asset, $120.00, TAX box not ticked; Total and Balance due $120.00 (ShopView had Tax $6.00, Total $126.00)
 
 RUN 99 (currently 1042 items):
   remove (held, no result, Untested) (1): PR-S15-S20(C10007791 status 3 latest_result None)
   held but KEPT because the item has a result or a status (0): none
   add (named, not held, missing from the run) (0): none
-  updated cases moved to their new version (no result) (9): C10007787 C10007425 C10007426 C10007427 C10006895 C10007790 C10007792 C10007793 C10007796
+  updated cases moved to their new version (no result) (10): C10007787 C10007425 C10007426 C10007427 C10006895 C10007790 C10007792 C10007793 C10007796 C10007779
 
 DRY RUN: nothing written to TMS.

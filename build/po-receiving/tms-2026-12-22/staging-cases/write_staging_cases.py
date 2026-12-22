@@ -4,7 +4,10 @@
 Writes ONLY these cases, from the drafts (DRAFTS-W* -> merge_drafts.py), after edit_staging_cases.py put the staging seed
 (staging-seed-2026-12-22/SEED-MANIFEST.json) and the QA lead's four choices of 22 Dec 2026 into them:
   PR-S14-48, PR-S15-S11, PR-S15-S12, PR-S15-S13, PR-S5-42, PR-S15-S19, PR-S15-S20, PR-S15-S21, PR-S15-S22, PR-S19-12
-PR-S15-S18 ("Keep it as it is") and PR-INV-097 (no usable US QuickBooks location on staging) are only READ and must be identical: no change.
+PR-S15-S18 ("Keep it as it is") is only READ and must be identical: no change.
+PR-INV-097 (QA lead's approval 22 Dec 2026, "Yes, write both to TMS"): now in the write, rewritten as a before/after staging case (kept general:
+no staging location or QuickBooks company name in tester text); it MOVES to "To be Run On Staging" (section 10000256, Rule 151) and gets its
+"Before files" block (ShopView 04-09, 11-13 as PR-INV-97 Tester; QuickBooks 15, 16), version v26.50.4-9ad9e84.
 Same rules as write-all/write_all.py (whose helpers it imports): gates first (merge problems 0, readiness exit 0, timing PASS); a case is REFUSED
 when another person edited it (updated_by not 4, or another person's version in the last 5 days), it has a run-99 result or a status other than
 Untested, TMS flags it Automated, or it is deleted; only fields that differ are written; "only ours" is proved again just before each write.
@@ -27,10 +30,58 @@ D8 = '2026-12-22'
 WA.LOG = LOG = H + '/ops-staging-cases-%s.jsonl' % D8
 STATE = H + '/staging-cases-state-%s.json' % D8; RESULT = H + '/result-staging-cases-%s.json' % D8
 OUTF = H + ('/apply-output-staging-cases-%s.txt' % D8 if APPLY else '/dryrun-staging-cases-%s.txt' % D8)
-KEYS = ['PR-S14-48', 'PR-S15-S11', 'PR-S15-S12', 'PR-S15-S13', 'PR-S5-42', 'PR-S15-S19', 'PR-S15-S20', 'PR-S15-S21', 'PR-S15-S22', 'PR-S19-12']
-NO_CHANGE = ['PR-S15-S18', 'PR-INV-097']
+KEYS = ['PR-S14-48', 'PR-S15-S11', 'PR-S15-S12', 'PR-S15-S13', 'PR-S5-42', 'PR-S15-S19', 'PR-S15-S20', 'PR-S15-S21', 'PR-S15-S22', 'PR-S19-12',
+        'PR-INV-097']
+NO_CHANGE = ['PR-S15-S18']
+STAGING_FOLDER = 10000256   # "To be Run On Staging" (tms-2026-12-21/write-result-2026-12-21.json); PR-INV-097 moves here (Rule 151)
 SEED = P + '/staging-seed-2026-12-22/SEED-MANIFEST.json'; SDIR = os.path.dirname(SEED) + '/'
-BEFORE = {'PR-S14-48': lambda f: f.startswith('PR-S14-48b/')}
+BEFORE = {'PR-S14-48': lambda f: f.startswith('PR-S14-48b/'),
+          'PR-INV-097': lambda f: f.split('/')[0] == 'PR-INV-097' and f.split('/')[1][:2] in ('04', '05', '06', '07', '08', '09', '11', '12', '13', '15', '16')}
+# PR-INV-097 (QA lead, 22 Dec 2026): tester text stays GENERAL - no staging location name and no QuickBooks company name in the header,
+# captions, upload names or alt texts. Pictures: ShopView 04-09, 11-13 taken as PR-INV-97 Tester; QuickBooks 15 (vendor page) and 16 (the
+# bill). Not attached: 01-03 and 14 (Admin), 17-18 (other QuickBooks companies, not found there).
+INV97 = {
+    '04': ('PR-INV-097-before-04-purchase-orders-list.png', 'Parts → Purchase Orders as PR-INV-97 Tester: the PO for PR-INV-97 Vendor (number IGOKU-1 that day), Ordered, Total Cost $120.00, with its Receive button'),
+    '05': ('PR-INV-097-before-05-receive-screen.png', 'After clicking Receive on that row: the receive screen for PR-INV-97 Vendor with PR-INV-97 Brake Pad (PRINV97-BRK), Cost $40.00, Qty ordered 3.00'),
+    '06': ('PR-INV-097-before-06-vendor-invoice-number.png', 'Vendor Invoice # typed as PRINV97-1'),
+    '07': ('PR-INV-097-before-07-qty-received-3.png', 'Qty received 3: line total and Subtotal $120.00'),
+    '08': ('PR-INV-097-before-08-tax-box-clicked.png', 'The Tax box under Subtotal clicked'),
+    '09': ('PR-INV-097-before-09-tax-6-00.png', 'Tax 6.00 typed: Subtotal $120.00, Total $126.00'),
+    '11': ('PR-INV-097-before-11-after-receive-parts.png', 'After clicking Receive Parts (1): the green message "Parts received for I-1." on Purchase Orders'),
+    '12': ('PR-INV-097-before-12-vendor-invoices-list.png', 'Parts → Vendor Invoices: the row for vendor invoice PRINV97-1, PR-INV-97 Vendor'),
+    '13': ('PR-INV-097-before-13-vendor-invoice.png', 'Vendor invoice PRINV97-1 opened: PR-INV-97 Brake Pad, Quantity Delivered 3.00, Items cost $120.00, Tax $6.00, Total $126.00, Received by PR-INV-97 Tester'),
+    '15': ('PR-INV-097-before-15-quickbooks-vendor-page.png', 'QuickBooks, Expenses & Bills → Vendors → PR-INV-97 Vendor: one Bill PRINV97-1, 12/22/2026, $120.00, open balance $120.00'),
+    '16': ('PR-INV-097-before-16-quickbooks-bill-no-tax.png', 'QuickBooks, Bill PRINV97-1: one line PRINV97-BRK-PR-INV-97 Brake Pad, Inventory Asset, $120.00, TAX box not ticked; Total and Balance due $120.00 (ShopView had Tax $6.00, Total $126.00)')}
+INV97_VERSION = 'v26.50.4-9ad9e84'   # SEED-MANIFEST PR-INV-097 pictures 04-14 (staging moved from v26.50.3-b388dda during the set-up)
+
+
+def inv97_block(man):
+    v = man['cases']['PR-INV-097']; qb = v['quickbooks_snapshot']
+    files = sorted({p['file'] for p in v['pictures']} | set(qb['pictures']))
+    files = [f for f in files if BEFORE['PR-INV-097'](f)]
+    assert [f.split('/')[1][:2] for f in files] == sorted(INV97), files
+    for p in v['pictures']:
+        if p['file'] in files: assert p['user'].startswith('PR-INV-97 Tester') and p['version'] == INV97_VERSION, p   # Rule 141: one user
+    h = ('<p><strong>Before files</strong> (taken on staging on 12/22/2026, before the PO and Receiving release reached staging; staging version '
+         '%s; a US location connected to QuickBooks; app time zone setting and browser time zone America/Detroit (Eastern Time), the location\'s '
+         'time zone; signed in as PR-INV-97 Tester (role PR-INV-97 Role). The two QuickBooks pictures were taken the same day in the QuickBooks '
+         'company that location is connected to):</p>' % INV97_VERSION)
+    h += '<p>Records made for this test on staging: Purchase order: IGOKU-1; Vendor invoice: PRINV97-1; Vendor: PR-INV-97 Vendor; Part: PR-INV-97 Brake Pad (PRINV97-BRK).</p>'
+    return h, [(f, INV97[f.split('/')[1][:2]][1]) for f in files]
+
+
+def block_for(k, man):
+    if k == 'PR-INV-097': return inv97_block(man)
+    return BB.block(k, before_entry(k, man))
+
+
+def upload_name(k, f):
+    if k == 'PR-INV-097': return INV97[f.split('/')[1][:2]][0]
+    return f.replace('/', '-').replace('.png', '') + '-' + k + '-1222s.png'
+
+
+def alt_name(k, f):
+    return INV97[f.split('/')[1][:2]][0] if k == 'PR-INV-097' else os.path.basename(f)
 NOW = datetime.datetime.now(datetime.timezone.utc); FIVE_DAYS = NOW - datetime.timedelta(days=5)
 lines = []
 
@@ -93,7 +144,7 @@ def main():
         if not m: refused.append((k, cid, 'live Preconditions do not start with a list')); continue
         rest = lp[m.end():]
         if k in BEFORE:
-            sp = before_span(rest); v = before_entry(k, MAN); h, caps = BB.block(k, v)
+            sp = before_span(rest); h, caps = block_for(k, MAN)
             for f, _ in caps: assert os.path.exists(SDIR + f), f
             existing = rest[sp[0]:sp[1]].count('<img') if sp else 0
             rest = (rest[:sp[0]] + '@@BEFORE@@' + rest[sp[1]:]) if sp else rest + '@@BEFORE@@'
@@ -102,6 +153,8 @@ def main():
         new = {x: live[x] for x in FIELDS if x in live}
         new.update(title=c['title'], preconditions=pre + rest, steps=steps, expected=exp, refs=c.get('refs') or live.get('refs') or '')
         diff = [f for f in TEXT if plain(live.get(f)) != plain(new[f])] + (['before pictures'] if '@@BEFORE@@' in new['preconditions'] else [])
+        if c['folder_path'].endswith('> To be Run On Staging') and live.get('section_id') != STAGING_FOLDER:
+            diff.append('move to "To be Run On Staging" (from section %s)' % live.get('section_id'))
         if k in NO_CHANGE:
             nochange[k] = {'id': cid, 'differs_from_draft': diff, 'refusal_checks': why or 'none'}; continue
         if why: refused.append((k, cid, '; '.join(why))); continue
@@ -157,10 +210,10 @@ def main():
         if now.get('updated_at') != live.get('updated_at') or str(now.get('updated_by')) != str(ME):
             problems.append((k, cid, 'changed since the plan: not written')); continue
         if '@@BEFORE@@' in new['preconditions']:
-            h, caps = BB.block(k, before_entry(k, MAN)); blk = h; bp = st['before_pics'].setdefault(k, {})
+            h, caps = block_for(k, MAN); blk = h; bp = st['before_pics'].setdefault(k, {})
             for f, cap in caps:
-                if f not in bp: bp[f] = upload(SDIR + f, f.replace('/', '-').replace('.png', '') + '-' + k + '-1222s.png'); save()
-                blk += '<p>%s</p><p><img src="/api/v1/attachments/%s" alt="%s" /></p>' % (e(cap), bp[f], e(os.path.basename(f)))
+                if f not in bp: bp[f] = upload(SDIR + f, upload_name(k, f)); save()
+                blk += '<p>%s</p><p><img src="/api/v1/attachments/%s" alt="%s" /></p>' % (e(cap), bp[f], e(alt_name(k, f)))
             new['preconditions'] = new['preconditions'].replace('@@BEFORE@@', blk)
         code, _ = t.update_case(cid, case_payload(**new))
         b = t.case(cid); b = b.get('data', b)
@@ -172,6 +225,12 @@ def main():
             t.log('verify_before_block', cid, 200, '%s blocks %d pictures %d' % (k, nb, ni))
         t.log('verify_update', cid, code, '%s OK v%s' % (k, b.get('version_no')) if okv else '%s MISMATCH' % k)
         if not okv: problems.append((k, cid, 'read-back mismatch')); continue
+        if any(d.startswith('move to') for d in diff):
+            code, _ = t.move_case(cid, STAGING_FOLDER); b = t.case(cid); b = b.get('data', b)
+            okm = code < 300 and b.get('section_id') == STAGING_FOLDER
+            t.log('verify_move', cid, code, '%s now in section %s' % (k, b.get('section_id')))
+            if not okm: problems.append((k, cid, 'move to "To be Run On Staging" failed (HTTP %s)' % code)); continue
+            st.setdefault('moved', {})[k] = cid
         st['updated'][k] = cid; save()
     items_now = {i['case_id']: i for i in t.get_all('/runs/%d/items' % RUN)}
     ad = [cid for k, cid in add if cid not in items_now]

@@ -6,7 +6,7 @@ and apply the QA lead's four choices of 22 Dec 2026 (verbatim):
   PR-S15-S20 "Ask Ammar (Recommended)"                   -> held on PO question 118, sign-in fixed for the Parts tab
   PR-S15-S21 / PR-S15-S22 "Just before deployment (Recommended)"
 Ready cases get the manifest's Rule 151 sentences: PR-S15-S11, PR-S15-S12, PR-S15-S13, PR-S5-42, PR-S15-S19, PR-S19-12.
-PR-INV-097: no change (coordinator). Edits the DRAFTS-W* sources; then run drafts/merge_drafts.py. Each case is rewritten top to bottom
+PR-INV-097 (added 22 Dec 2026, its staging before pictures now exist): rewritten as a before/after staging case, kept general (QA lead). Edits the DRAFTS-W* sources; then run drafts/merge_drafts.py. Each case is rewritten top to bottom
 (Rule 134): the per-part record is CHANGE-LIST-STAGING-CASES-2026-12-22.md. Idempotent (sets whole fields)."""
 import os, json, glob
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.abspath(H + '/../..')
@@ -116,10 +116,83 @@ EDIT['PR-S19-12'] = dict(preconditions=[
     'Have vendor invoice "PRS19-12-INV" from "PR-S19-12 Vendor" (no tax rate) with 1 "PR-S19-12 Filter" at $100.00, freight $15.00 and a '
     'vendor charge "Fuel surcharge" of $5.00 (amount owed $120.00).'])
 
+# ---- PR-INV-097: QuickBooks US bill with no tax, now a before/after staging case (QA lead, 22 Dec 2026: keep it GENERAL; the staging
+# location and QuickBooks company names stay in the setup notes only: staging-seed-2026-12-22/SEED-MANIFEST.json, quickbooks_snapshot)
+EDIT['PR-INV-097'] = dict(
+    title='A US QuickBooks company still gets its bill with no tax, as before',
+    folder_path='PO and Receiving > To be Run On Staging',
+    preconditions=[
+        STG,
+        signin('PR-INV-97 Tester', 'PR-INV-97 Role',
+               "'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'"),
+        'Work at the US location "PR-INV-97 Tester" works at. It is a US location connected to QuickBooks (Settings → QuickBooks shows it '
+        'connected).',
+        'Make sure every row in the Accounts section of Settings → QuickBooks is mapped for that location (they were mapped for this test on '
+        '22 Dec 2026 and left mapped).',
+        'Use the staging site for both sides, at the same location (the US location above) and signed in as the same user ("PR-INV-97 Tester") as when the '
+        '"before" pictures were taken (22 Dec 2026), with the same app time-zone setting (the location\'s time zone, America/Detroit, '
+        'Eastern Time) and the same browser and computer time zone (America/Detroit).',
+        'Have the "before" pictures attached to this test: they were taken on staging before this feature was deployed there. They show '
+        'vendor invoice "PRINV97-1" (3 "PR-INV-97 Brake Pad" at $40.00, Tax $6.00, Total $126.00) and its bill in QuickBooks ($120.00, no tax).',
+        'Keep both screenshots of each screen (the attached "before" one and one you take of the same screen now) with the test result.',
+        'The vendor "PR-INV-97 Vendor" (tax Exempt) and the inventory part "PR-INV-97 Brake Pad" (part number PRINV97-BRK, cost $40.00) '
+        'were made on staging at that location on 22 Dec 2026, before the deployment. "PR-INV-97 Vendor" also exists in the QuickBooks '
+        'company your US location is connected to.',
+        'After the deployment, have an inventory PO made for this test for "PR-INV-97 Vendor" with 3 "PR-INV-97 Brake Pad" at $40.00 each '
+        '(Total Cost $120.00), ordered, nothing received.',
+        'If vendor invoice "PRINV97-2" already exists (from an earlier run), use the next free number (PRINV97-3, PRINV97-4 …) wherever this '
+        'test says PRINV97-2.',
+        'Have the QuickBooks company your US location is connected to open in a second browser tab, signed in with a QuickBooks user who '
+        'can see its bills.',
+        'Start on the Parts page (top menu "Parts").'],
+    steps=[
+        'Click "Purchase Orders" under "Supply Chain" in the left navigation.',
+        'Click "Receive" on the row of the PO for "PR-INV-97 Vendor" with Total Cost $120.00.',
+        'Type "PRINV97-2" in "Vendor Invoice #".',
+        'Type 3 in "Qty received".',
+        'Click the "Tax" box under "Subtotal".',
+        'Type 6.00 in "Tax".',
+        'Click "Receive Parts (1)".',
+        'Click "Vendor Invoices" under "Supply Chain" in the left navigation.',
+        'Open vendor invoice "PRINV97-2".',
+        'In the QuickBooks tab, open "Expenses & Bills" → "Vendors".',
+        'Click "PR-INV-97 Vendor".',
+        'Click the bill "PRINV97-2" in its Transaction List.',
+        'Put the attached "before" pictures side by side with the screens you took.'],
+    expected=[
+        {'step': 1, 'results': ['The Purchase Orders list opens and shows the PO for "PR-INV-97 Vendor", status "Ordered", Total Cost $120.00, '
+                                'with a "Receive" button on its row.']},
+        {'step': 2, 'results': ['The receive screen opens for "PR-INV-97 Vendor" with "PR-INV-97 Brake Pad" (PRINV97-BRK), Cost $40.00, Qty '
+                                'ordered 3.00.']},
+        {'step': 3, 'results': ['"Vendor Invoice #" shows "PRINV97-2".']},
+        {'step': 4, 'results': ['The line total and "Subtotal" read $120.00 (3 × $40.00).']},
+        {'step': 5, 'results': ['The cursor is in the "Tax" box.']},
+        {'step': 6, 'results': ['"Total" reads $126.00 ($120.00 + $6.00 tax).']},
+        {'step': 7, 'results': ['A green message says the parts were received.', 'No error message shows.']},
+        {'step': 8, 'results': ['The Vendor Invoices list shows "PRINV97-2" for "PR-INV-97 Vendor".']},
+        {'step': 9, 'results': ['The vendor invoice shows "PR-INV-97 Brake Pad", Quantity Delivered 3.00, Items cost $120.00, Tax $6.00 and '
+                                'Total $126.00.']},
+        {'step': 10, 'results': ['The QuickBooks vendor list shows "PR-INV-97 Vendor".']},
+        {'step': 11, 'results': ['The vendor page\'s Transaction List shows one Bill "PRINV97-2" for $120.00, besides the Bill "PRINV97-1" '
+                                 'for $120.00 from the "before" side.']},
+        {'step': 12, 'results': ['Bill "PRINV97-2" opens with one line, "PRINV97-BRK-PR-INV-97 Brake Pad", amount $120.00, and its TAX box '
+                                 'not ticked.',
+                                 'The bill\'s Total and Balance due read $120.00, not $126.00.',
+                                 'No $6.00 tax amount or tax line from ShopView shows on the bill.']},
+        {'step': 13, 'results': ['Each ShopView screen matches its "before" picture: the receipt has Tax $6.00 and Total $126.00.',
+                                 'The new bill matches the "before" bill "PRINV97-1": one $120.00 line, TAX box not ticked, Total $120.00, '
+                                 'no tax from ShopView.']}],
+    refs='SV-13730 (S17-R2) PRD Validation Q9',
+    basis=['S17-R2',
+           'PRD Validation page (PRD Review session), question 9, Ammar Mughamis, 21 Dec 2026: "For US QuickBooks companies we keep '
+           'today\'s behaviour: no tax is sent, since US bills have no tax."',
+           'staging before pictures 22 Dec 2026 (staging-seed-2026-12-22/PR-INV-097 pictures 04-09, 11-13 as PR-INV-97 Tester, QuickBooks 15-16)'])
+
 
 def apply(c):
     k = c['key']; e = EDIT[k]; before = json.loads(json.dumps(c))
-    if 'preconditions' in e: c['preconditions'] = e['preconditions']
+    for f in ('title', 'folder_path', 'preconditions', 'steps', 'expected', 'refs', 'basis'):
+        if f in e: c[f] = e[f]
     for n, (st, rs) in e.get('step_edits', {}).items():
         if st is not None: c['steps'][n - 1] = st
         if rs is not None: c['expected'][n - 1]['results'] = rs
@@ -136,5 +209,9 @@ for f in sorted(glob.glob(P + '/drafts/DRAFTS-W*-2026-12-21.json')):
         if c['key'] in EDIT: rec[c['key']] = apply(c); n += 1
     if n: open(f, 'w').write(json.dumps(d, indent=1, ensure_ascii=False) + ('\n' if raw.endswith('\n') else ''))
 assert set(rec) == set(EDIT), set(EDIT) - set(rec)
-json.dump(rec, open(H + '/per-part-record-2026-12-22.json', 'w'), indent=1)
+RF = H + '/per-part-record-2026-12-22.json'; old = json.load(open(RF)) if os.path.exists(RF) else {}
+# a re-run finds the earlier cases already edited (all CONFIRMED); keep their first-pass record, take every new CHANGED record
+for k, v in rec.items():
+    if k not in old or 'CHANGED' in v.values(): old[k] = v
+json.dump(old, open(RF, 'w'), indent=1)
 for k, v in rec.items(): print(k, {f: s for f, s in v.items() if s == 'CHANGED'})

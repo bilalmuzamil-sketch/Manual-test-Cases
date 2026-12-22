@@ -1,0 +1,255 @@
+{
+ "mode": "apply",
+ "gates": {
+  "merge": "problems 0",
+  "readiness": "exit 0",
+  "timing": "PASS (exit 0)"
+ },
+ "updates": {
+  "PR-S14-48": {
+   "id": 10007787,
+   "fields": [
+    "preconditions",
+    "expected",
+    "before pictures"
+   ]
+  },
+  "PR-S15-S11": {
+   "id": 10007425,
+   "fields": [
+    "preconditions",
+    "steps",
+    "expected"
+   ]
+  },
+  "PR-S15-S12": {
+   "id": 10007426,
+   "fields": [
+    "preconditions",
+    "steps",
+    "expected"
+   ]
+  },
+  "PR-S15-S13": {
+   "id": 10007427,
+   "fields": [
+    "preconditions",
+    "steps",
+    "expected"
+   ]
+  },
+  "PR-S5-42": {
+   "id": 10006895,
+   "fields": [
+    "preconditions",
+    "steps"
+   ]
+  },
+  "PR-S15-S19": {
+   "id": 10007790,
+   "fields": [
+    "preconditions",
+    "steps"
+   ]
+  },
+  "PR-S15-S20": {
+   "id": 10007791,
+   "fields": [
+    "preconditions",
+    "expected"
+   ]
+  },
+  "PR-S15-S21": {
+   "id": 10007792,
+   "fields": [
+    "preconditions"
+   ]
+  },
+  "PR-S15-S22": {
+   "id": 10007793,
+   "fields": [
+    "preconditions"
+   ]
+  },
+  "PR-S19-12": {
+   "id": 10007796,
+   "fields": [
+    "preconditions"
+   ]
+  },
+  "PR-INV-097": {
+   "id": 10007779,
+   "fields": [
+    "title",
+    "preconditions",
+    "steps",
+    "expected",
+    "before pictures",
+    "move to \"To be Run On Staging\" (from section 10000254)"
+   ]
+  }
+ },
+ "identical": [],
+ "refused": [],
+ "no_change": {
+  "PR-S15-S18": {
+   "id": 10007789,
+   "differs_from_draft": [],
+   "refusal_checks": "none"
+  }
+ },
+ "before_pictures": {
+  "PR-S14-48": {
+   "id": 10007787,
+   "replaces_existing_block": false,
+   "existing_pictures": 0,
+   "pictures": [
+    "PR-S14-48b/01-inventory-list.png",
+    "PR-S14-48b/02-new-inventory-part-form.png",
+    "PR-S14-48b/03-form-filled.png",
+    "PR-S14-48b/04-duplicate-message.png"
+   ],
+   "captions": [
+    "Inventory list opened from \"Inventory\" in the Parts left navigation (signed in as PR-S14-48b Tester)",
+    "The empty \"New Inventory Part\" form",
+    "Part number \"pr-s14-48 ab*12\" and description \"PR-S14-48 Seal Copy\" typed, before saving",
+    "\"Before\" picture: after Save, a red message at the bottom right reads \"PR-S14-48-AB12 already exists at this location. Please try to resolve this.\" and the form stays open (nothing saved). The message names the stored number PR-S14-48-AB12 in capitals with dashes, not the typed \"pr-s14-48 ab*12\"."
+   ],
+   "header": "Before files (taken on staging on 12/22/2026, before the PO and Receiving release reached staging; staging version v26.50.3-b388dda; location Staging Heavy Duty - 9919; app time zone setting and browser time zone America/Edmonton (Mountain Time); signed in as PR-S14-48b Tester (role PR-S14-48b Role)): Records made for this test on staging: Parts: PR-S14-48-AB12 (\"PR-S14-48 Seal\").",
+   "date": "12/22/2026",
+   "version": "v26.50.3-b388dda"
+  },
+  "PR-INV-097": {
+   "id": 10007779,
+   "replaces_existing_block": false,
+   "existing_pictures": 0,
+   "pictures": [
+    "PR-INV-097/04-step1-purchase-orders-list.png",
+    "PR-INV-097/05-step2-receive-screen.png",
+    "PR-INV-097/06-step3-vendor-invoice-number.png",
+    "PR-INV-097/07-step4-qty-received-3.png",
+    "PR-INV-097/08-step5-tax-field-selected.png",
+    "PR-INV-097/09-step6-tax-6-00.png",
+    "PR-INV-097/11-step7-after-receive-parts.png",
+    "PR-INV-097/12-vendor-invoices-list.png",
+    "PR-INV-097/13-vendor-invoice-PRINV97-1.png",
+    "PR-INV-097/15-quickbooks-qa2us-vendor-PR-INV-97-transactions.png",
+    "PR-INV-097/16-quickbooks-qa2us-bill-PRINV97-1-no-tax.png"
+   ],
+   "captions": [
+    "Parts \u2192 Purchase Orders as PR-INV-97 Tester: the PO for PR-INV-97 Vendor (number IGOKU-1 that day), Ordered, Total Cost $120.00, with its Receive button",
+    "After clicking Receive on that row: the receive screen for PR-INV-97 Vendor with PR-INV-97 Brake Pad (PRINV97-BRK), Cost $40.00, Qty ordered 3.00",
+    "Vendor Invoice # typed as PRINV97-1",
+    "Qty received 3: line total and Subtotal $120.00",
+    "The Tax box under Subtotal clicked",
+    "Tax 6.00 typed: Subtotal $120.00, Total $126.00",
+    "After clicking Receive Parts (1): the green message \"Parts received for I-1.\" on Purchase Orders",
+    "Parts \u2192 Vendor Invoices: the row for vendor invoice PRINV97-1, PR-INV-97 Vendor",
+    "Vendor invoice PRINV97-1 opened: PR-INV-97 Brake Pad, Quantity Delivered 3.00, Items cost $120.00, Tax $6.00, Total $126.00, Received by PR-INV-97 Tester",
+    "QuickBooks, Expenses & Bills \u2192 Vendors \u2192 PR-INV-97 Vendor: one Bill PRINV97-1, 12/22/2026, $120.00, open balance $120.00",
+    "QuickBooks, Bill PRINV97-1: one line PRINV97-BRK-PR-INV-97 Brake Pad, Inventory Asset, $120.00, TAX box not ticked; Total and Balance due $120.00 (ShopView had Tax $6.00, Total $126.00)"
+   ],
+   "header": "Before files (taken on staging on 12/22/2026, before the PO and Receiving release reached staging; staging version v26.50.4-9ad9e84; a US location connected to QuickBooks; app time zone setting and browser time zone America/Detroit (Eastern Time), the location's time zone; signed in as PR-INV-97 Tester (role PR-INV-97 Role). The two QuickBooks pictures were taken the same day in the QuickBooks company that location is connected to): Records made for this test on staging: Purchase order: IGOKU-1; Vendor invoice: PRINV97-1; Vendor: PR-INV-97 Vendor; Part: PR-INV-97 Brake Pad (PRINV97-BRK).",
+   "date": "12/22/2026",
+   "version": "v26.50.3-b388dda"
+  }
+ },
+ "run99": {
+  "items_before": 1042,
+  "remove": [
+   [
+    "PR-S15-S20",
+    10007791
+   ]
+  ],
+  "kept_held": [],
+  "add": [],
+  "reversion": [
+   10007787,
+   10007425,
+   10007426,
+   10007427,
+   10006895,
+   10007790,
+   10007792,
+   10007793,
+   10007796,
+   10007779
+  ]
+ },
+ "applied": {
+  "updated": {
+   "PR-S14-48": 10007787,
+   "PR-S15-S11": 10007425,
+   "PR-S15-S12": 10007426,
+   "PR-S15-S13": 10007427,
+   "PR-S5-42": 10006895,
+   "PR-S15-S19": 10007790,
+   "PR-S15-S20": 10007791,
+   "PR-S15-S21": 10007792,
+   "PR-S15-S22": 10007793,
+   "PR-S19-12": 10007796,
+   "PR-INV-097": 10007779
+  },
+  "before_pics": {
+   "PR-S14-48": {
+    "PR-S14-48b/01-inventory-list.png": 13151,
+    "PR-S14-48b/02-new-inventory-part-form.png": 13152,
+    "PR-S14-48b/03-form-filled.png": 13153,
+    "PR-S14-48b/04-duplicate-message.png": 13154
+   },
+   "PR-INV-097": {
+    "PR-INV-097/04-step1-purchase-orders-list.png": 13155,
+    "PR-INV-097/05-step2-receive-screen.png": 13156,
+    "PR-INV-097/06-step3-vendor-invoice-number.png": 13157,
+    "PR-INV-097/07-step4-qty-received-3.png": 13158,
+    "PR-INV-097/08-step5-tax-field-selected.png": 13159,
+    "PR-INV-097/09-step6-tax-6-00.png": 13160,
+    "PR-INV-097/11-step7-after-receive-parts.png": 13161,
+    "PR-INV-097/12-vendor-invoices-list.png": 13162,
+    "PR-INV-097/13-vendor-invoice-PRINV97-1.png": 13163,
+    "PR-INV-097/15-quickbooks-qa2us-vendor-PR-INV-97-transactions.png": 13164,
+    "PR-INV-097/16-quickbooks-qa2us-bill-PRINV97-1-no-tax.png": 13165
+   }
+  },
+  "run_removed": [
+   10007791
+  ],
+  "reversioned": [
+   10007787,
+   10007425,
+   10007426,
+   10007427,
+   10006895,
+   10007790,
+   10007792,
+   10007793,
+   10007796,
+   10007779
+  ],
+  "run_added": [],
+  "moved": {
+   "PR-INV-097": 10007779
+  },
+  "problems": []
+ },
+ "rule142": {
+  "run99_items": [
+   1042,
+   1041
+  ],
+  "changed_outside": {},
+  "other_runs_changed": [],
+  "results_lost": [],
+  "tree_lost": [],
+  "tree_added": [
+   [
+    10000258,
+    "To be Run On Staging",
+    10000170
+   ]
+  ],
+  "snapshot_compare_exit": 1,
+  "snapshot_compare_tail": "': 10000256, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:55:14+00:00', 'section_id': 10000256, 'deleted_at': None} (expected only if WE edited it; check the op log)\n   case 10007791 changed: {'version_no': 1, 'updated_by': 4, 'updated_at': '2026-12-22T08:45:01+00:00', 'section_id': 10000256, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:55:15+00:00', 'section_id': 10000256, 'deleted_at': None} (expected only if WE edited it; check the op log)\n   case 10007792 changed: {'version_no': 1, 'updated_by': 4, 'updated_at': '2026-12-22T08:45:01+00:00', 'section_id': 10000256, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:55:15+00:00', 'section_id': 10000256, 'deleted_at': None} (expected only if WE edited it; check the op log)\n   case 10007793 changed: {'version_no': 1, 'updated_by': 4, 'updated_at': '2026-12-22T08:45:02+00:00', 'section_id': 10000256, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:55:16+00:00', 'section_id': 10000256, 'deleted_at': None} (expected only if WE edited it; check the op log)\n   case 10007796 changed: {'version_no': 1, 'updated_by': 4, 'updated_at': '2026-12-22T08:45:03+00:00', 'section_id': 10000253, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:55:17+00:00', 'section_id': 10000253, 'deleted_at': None} (expected only if WE edited it; check the op log)\n"
+ }
+}

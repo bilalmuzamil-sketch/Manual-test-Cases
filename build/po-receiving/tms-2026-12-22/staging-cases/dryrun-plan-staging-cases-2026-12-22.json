@@ -76,6 +76,17 @@
    "fields": [
     "preconditions"
    ]
+  },
+  "PR-INV-097": {
+   "id": 10007779,
+   "fields": [
+    "title",
+    "preconditions",
+    "steps",
+    "expected",
+    "before pictures",
+    "move to \"To be Run On Staging\" (from section 10000254)"
+   ]
   }
  },
  "identical": [],
@@ -83,11 +94,6 @@
  "no_change": {
   "PR-S15-S18": {
    "id": 10007789,
-   "differs_from_draft": [],
-   "refusal_checks": "none"
-  },
-  "PR-INV-097": {
-   "id": 10007779,
    "differs_from_draft": [],
    "refusal_checks": "none"
   }
@@ -112,6 +118,40 @@
    "header": "Before files (taken on staging on 12/22/2026, before the PO and Receiving release reached staging; staging version v26.50.3-b388dda; location Staging Heavy Duty - 9919; app time zone setting and browser time zone America/Edmonton (Mountain Time); signed in as PR-S14-48b Tester (role PR-S14-48b Role)): Records made for this test on staging: Parts: PR-S14-48-AB12 (\"PR-S14-48 Seal\").",
    "date": "12/22/2026",
    "version": "v26.50.3-b388dda"
+  },
+  "PR-INV-097": {
+   "id": 10007779,
+   "replaces_existing_block": false,
+   "existing_pictures": 0,
+   "pictures": [
+    "PR-INV-097/04-step1-purchase-orders-list.png",
+    "PR-INV-097/05-step2-receive-screen.png",
+    "PR-INV-097/06-step3-vendor-invoice-number.png",
+    "PR-INV-097/07-step4-qty-received-3.png",
+    "PR-INV-097/08-step5-tax-field-selected.png",
+    "PR-INV-097/09-step6-tax-6-00.png",
+    "PR-INV-097/11-step7-after-receive-parts.png",
+    "PR-INV-097/12-vendor-invoices-list.png",
+    "PR-INV-097/13-vendor-invoice-PRINV97-1.png",
+    "PR-INV-097/15-quickbooks-qa2us-vendor-PR-INV-97-transactions.png",
+    "PR-INV-097/16-quickbooks-qa2us-bill-PRINV97-1-no-tax.png"
+   ],
+   "captions": [
+    "Parts \u2192 Purchase Orders as PR-INV-97 Tester: the PO for PR-INV-97 Vendor (number IGOKU-1 that day), Ordered, Total Cost $120.00, with its Receive button",
+    "After clicking Receive on that row: the receive screen for PR-INV-97 Vendor with PR-INV-97 Brake Pad (PRINV97-BRK), Cost $40.00, Qty ordered 3.00",
+    "Vendor Invoice # typed as PRINV97-1",
+    "Qty received 3: line total and Subtotal $120.00",
+    "The Tax box under Subtotal clicked",
+    "Tax 6.00 typed: Subtotal $120.00, Total $126.00",
+    "After clicking Receive Parts (1): the green message \"Parts received for I-1.\" on Purchase Orders",
+    "Parts \u2192 Vendor Invoices: the row for vendor invoice PRINV97-1, PR-INV-97 Vendor",
+    "Vendor invoice PRINV97-1 opened: PR-INV-97 Brake Pad, Quantity Delivered 3.00, Items cost $120.00, Tax $6.00, Total $126.00, Received by PR-INV-97 Tester",
+    "QuickBooks, Expenses & Bills \u2192 Vendors \u2192 PR-INV-97 Vendor: one Bill PRINV97-1, 12/22/2026, $120.00, open balance $120.00",
+    "QuickBooks, Bill PRINV97-1: one line PRINV97-BRK-PR-INV-97 Brake Pad, Inventory Asset, $120.00, TAX box not ticked; Total and Balance due $120.00 (ShopView had Tax $6.00, Total $126.00)"
+   ],
+   "header": "Before files (taken on staging on 12/22/2026, before the PO and Receiving release reached staging; staging version v26.50.4-9ad9e84; a US location connected to QuickBooks; app time zone setting and browser time zone America/Detroit (Eastern Time), the location's time zone; signed in as PR-INV-97 Tester (role PR-INV-97 Role). The two QuickBooks pictures were taken the same day in the QuickBooks company that location is connected to): Records made for this test on staging: Purchase order: IGOKU-1; Vendor invoice: PRINV97-1; Vendor: PR-INV-97 Vendor; Part: PR-INV-97 Brake Pad (PRINV97-BRK).",
+   "date": "12/22/2026",
+   "version": "v26.50.3-b388dda"
   }
  },
  "run99": {
@@ -133,7 +173,8 @@
    10007790,
    10007792,
    10007793,
-   10007796
+   10007796,
+   10007779
   ]
  }
 }
