@@ -1,0 +1,10 @@
+import {boot} from './a.mjs'; import {BASE,EV} from './lib.mjs';
+const [,,wp,wo,line,tag]=process.argv; const s=await boot(wp); const p=s.page;
+const r=await s.A('POST','/api/work-orders/lines/change-status',{line_id:line,status:'authorization_required',workOrderId:wo,work_order_id:wo}); console.log('status',r.status,JSON.stringify(r.j).slice(0,120));
+await p.goto(`${BASE}/workorders/${wo}/lines`,{waitUntil:'domcontentloaded'}); await p.waitForSelector('[data-test-id="button_send_to_portal"]',{timeout:60000}); await p.waitForTimeout(1500);
+const b=p.locator('[data-test-id="button_send_to_portal"]'); console.log('btn disabled',await b.getAttribute('disabled'),await b.getAttribute('aria-disabled'));
+await p.keyboard.press('Escape'); await b.click({timeout:15000}).catch(async e=>{console.log('click fail; dispatch'); await b.dispatchEvent('click');}); await p.waitForTimeout(3000);
+console.log('dlg',(await p.evaluate(()=>{const d=document.querySelector('.q-dialog');return d?d.innerText:'none'})).replace(/\s+/g,' ').slice(0,500));
+await p.screenshot({path:EV+`/${tag}-send-to-portal-dialog.png`});
+await p.locator('[data-test-id="button_confirm_dialog"]').click({timeout:15000}); await p.waitForTimeout(6000);
+console.log('log',s.log.filter(x=>/approval/.test(x)).join(' ; ')); await s.close();

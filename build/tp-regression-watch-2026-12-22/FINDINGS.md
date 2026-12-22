@@ -1,0 +1,19 @@
+# Tiered Pricing regression watch list — checked 22 Dec 2026 (Nebojsa's "Bug found" items first)
+
+List: QA lead's artifact "Tiered Pricing: what to check before release" (12 items). Nebojsa's saved results: r1 Bug "Confirmed regression. 1 cent difference in total (originated from tax)", r2 Bug "Existing issue on production", r5 Bug "Confirmed regression"; r3/4/6/10/11/12 "Not reproduced"; r7/8/9 "Expected behaviour".
+Builds: Production v26.50.3-108db2b (front end; server has no Tiered Pricing — `/api/pricing/tiers` 404, parts carry no `pricedBy`); Staging v26.50.3-b388dda (redeployed 21 Dec 23:35 UTC; `/api/pricing/tiers` 200, parts carry `pricedBy`).
+Duplicate search done first (epic SV-11692 children + JQL on portal / decimal / cent): nothing covering items 1 or 5. Related but different: SV-14499 / SV-14507 (fixed-total cent split inside the app, Done).
+
+## Result: NO story defect created — none met "reproduced, happens on Staging and not on Production, 100% sure".
+
+| # | Item | What I did (live) | Verdict |
+|---|---|---|---|
+| 5 | Cost typed with three decimals saves a different sell price ("confirmed regression") | On the work order Lines tab, Add Part inline row, typed 1.005 in Cost on BOTH sites. The box keeps only two decimals: it shows **1.00**. Price before saving = saved price: Staging $4.00 / $4.00 (S2 work order for Test-SV-12289 BT-REL-3 Fleet), Production $9.00 / $9.00 (Truck Hill 1, @QA11885). | **Not reproducible from the screen.** The list's mismatch came from sending 1.005 to the server directly. No defect. |
+| 1a | Portal Price Summary vs app — the **$50** part | Staging S2-48328 sent to the portal (Send to Portal) and opened as the customer: portal Parts $428.27 / Total $535.94 vs app Parts $478.27 / Total $588.45. Cause: line "ZZ PRDVAL TP c3 labor0" (fixed line total $60, labor $10, no parts) — app counts $50 parts, portal counts none. Production S1-2073, same kind of line: app Parts $50.00, portal Price Summary shows Labor $10.00 only, Total $10.50 (line Cost $60.00). Production portal also leaves out the work order fee ($50 flat fee) that the app includes. | **Same on Production → not new.** No defect. |
+| 1b | Portal Price Summary vs app — the **1 cent** ("confirmed regression") | Staging S2-48445, one fixed-total line only ($100.01: labor $10, parts $90.01; part ZZC1-TA cost $100 taxed, ZZC1-TB cost $40 in a tax-exempt category): app tax **$3.77**, Total **$104.83**; customer portal tax **$3.76**, Total **$104.82**. **Confirmed on Staging.** Production S1-2074, same line (new tax-exempt category "ZZAUTOTEST TP tax exempt 32719", Tax Exempt switch on): app splits the parts **$64.30 / $25.71 — the same as Staging** (tax $3.72 on the 2%+3% VAT, Total $103.73). The Production portal side could NOT be read: every Production sign-in was ended within seconds ("Session expired" / `session_expired`), most likely another user or session on the same Production account. | **Not filed**: Staging-only is NOT proven, and Production's app already gives the same split on this line, so the cent may differ on Production too. Needs one Production portal read of S1-2074. |
+| 2 | Invoice still shows old Parts total after a part credit | Done 21 Dec (Bill To review): Production S1-2070 shows the same. | **Same on Production → not new.** |
+| 3,4,6,10,11,12 | — | Nebojsa: not reproduced. Not re-run. | No defect. |
+| 7,8,9 | — | Nebojsa: expected behaviour. | No defect. |
+
+Test data left: Staging S2-48426, S2-48445 (+ approvals), portal customer contact registered for "ZZ PRDVAL TP fixed-total portal stg-93605" (bilal.muzamil+tp1222@); Production S1-2073, S1-2074, category "ZZAUTOTEST TP tax exempt 32719", portal contact @Test Vdds registered (bilal.muzamil+tpprod1222@), work order fee removed on S1-2074. Passwords in /tmp only.
+Learning: Production allows ONE signed-in session per account — two of my runs at once signed each other out (playbook §R.0), and an outside sign-in does the same.
