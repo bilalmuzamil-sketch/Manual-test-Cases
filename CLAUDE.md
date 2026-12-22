@@ -185,7 +185,8 @@ These are stated here **in full** because a session that gets only this far must
   in every kind of work (update passes and currency checks too, e.g. V1 or V2, Rule 125), named or not.**
 - **🔴 FEATURE FIRST, QUOTE A LATE ANSWER'S QUESTION, ALWAYS A RECOMMENDED OPTION (154, 22 Dec 2026, PERMANENT).** Every reminder starts
   with its feature ("PO and Receiving: …"); an answer given later than his question first quotes the question word for word; every option
-  list marks the recommended one first, with why. Strengthens Rules 150 and 139. Read Rule 154 in `build/rules/RULES-61-96.md`.
+  list marks the recommended one first, with why. Strengthens Rules 150 and 139. **Amended 22 Dec 2026 (permanent): while two or more features are in play, EVERY post, question, option and
+  status line carries its feature's name.** Read Rule 154 and its amendment in `build/rules/RULES-61-96.md`.
 - **🔴 SHORTENING NEVER COSTS COVERAGE (155, 22 Dec 2026, PERMANENT).** A case is removed/merged or a question withdrawn only when every
   behaviour it covered is proven still covered (surviving case named, or the settling line quoted AND a case testing it named); when in
   doubt it stays; every reduction writes a coverage proof checked by an independent worker, and any GAP is restored first. Read Rule 155

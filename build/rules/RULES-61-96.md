@@ -4157,3 +4157,10 @@ some helpful anchors"*. Made permanent the same day ("Yes, make it permanent (Re
    is a test case (QA lead, 22 Dec 2026, verbatim: *"When you said step 8 of PR-INV-097 it does not tell you are referring to a test case
    number."*).
 5. Applies with Rules 7, 9, 70, 139, 150 and 154 (feature named first, recommendation given).
+
+**Rule 154 AMENDMENT (QA lead, 22 Dec 2026, PERMANENT): the feature name goes on everything I post while more than one feature is in play.**
+His words, verbatim: *"Also, when I have given you two features to work on always ask your question or status update with the feature named
+apended to whatever you post in your session, so that I may know what feature is being discussed/worked on."* Whenever two or more features
+are active in the session, every message, status update, question (including each pick-an-option question and each option that is about one
+feature), reminder, OUTSTANDING line and "Waiting on the PO" line carries the feature's name (e.g. "PO and Receiving:", "Ship To:"). A message
+covering both features names each one at the start of its own part. Strengthens Rules 150, 154 and 157.
