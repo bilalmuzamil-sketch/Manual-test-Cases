@@ -102,6 +102,7 @@
 >   `AUTOMATION: READY` · `AUTOMATION: READY - EXPECT FAIL (SV-xxxx)` · `AUTOMATION: HOLD - <reason>`.
 >   A tool flag NEVER justifies HOLD — only a genuinely unobtainable thing (a real physical device, an
 >   external account we do not have) does.**
+> - **BEFORE \"CAN'T BE REACHED\" OR \"NOT REPRODUCED\", TRY EVERY SCREEN THAT EDITS OR SHOWS THE SAME VALUE — quick row AND full dialog, edit dialog, receive, inventory, portal (Standing Rule 132).**
 > - **SCREENSHOT ANNOTATIONS: ZERO MARGIN OF ERROR — boxes only from measured element positions (`mark_rects.mjs`), drawn by `annotate_exact.py` (refuses to save if a line touches content), every mark viewed full size before posting (Standing Rule 131).**
 > - **"DIFFERENT FROM PRODUCTION" MUST BE READ ON PRODUCTION THE SAME DAY, SAME RECORD/LOCATION/TIME ZONE, ONLY THE BUILD CHANGED (Standing Rule 130).**
 > - **EVERY SENTENCE IN A TICKET IS A CLAIM — PROVE THE "SUPPORTING" LINES TOO; CLICK A BUTTON BEFORE SAYING WHAT IT CAN'T DO (Standing Rule 129).**
@@ -5872,6 +5873,11 @@ deliver the 7-tab management report.
     **(e) A WRONG PICTURE ALREADY POSTED IS REPLACED, NOT LEFT:** upload the corrected image as a new attachment, edit the comment in place to point at it with a dated note (Rule 100), and read the comment back.
     **(f) THE PRE-POST GATE (Rule 72) CHECKS IT** (item 3b).
     **RATIONALE (18 Dec 2026, SV-13947 / SV-14000 / SV-14053):** all three QA comments carried pictures whose boxes were placed at coordinates I estimated by eye. On SV-13947 the "$60.00" box overlapped the blue Receive button and the next row, a row box ran past the table, and the column box cut through the Cost values and the header with a badge on top of numbers. I posted them without looking at them full size; the QA lead found it. Ties to Rules 12, 50, 64, 65, 72, 73, 81, 100 and 101.
+
+132. **BEFORE SAYING A BUG "CAN'T BE REACHED FROM THE SCREEN" OR "DOESN'T REPRODUCE", TRY EVERY SCREEN THAT EDITS OR SHOWS THE SAME VALUE (all projects).**
+    USER DIRECTIVE (2026-12-22, verbatim): *"Learn from your mistakes and make sure you do not repeat similar mistakes in while testing other tickets/artifacts."*
+    **THE RULE:** a value can usually be entered or seen in more than one place, and each place has its own limits. Before writing "not reachable from the screen", "not reproduced" or "the box doesn't allow it", **list every screen that edits or shows that value and try each one**: the quick inline row AND its **More options** / full dialog, the edit dialog of an existing record, the Parts tab, the receive screen, the inventory part editor, the Part Sale, the customer portal, imports. Write the list and the result per screen in the findings doc. Only when every one refuses it may the verdict be "not reachable". **When another tester or session reports it as reproduced, assume they found a path I haven't tried, and look for it (or ask for their exact steps) before disagreeing.**
+    **RATIONALE (2026-12-22, Tiered Pricing item 5 → SV-14728, my mistake):** Nebojsa and another session reported that a cost typed with three decimals saves a different sell price. I tried only the quick **Add Part** row (which keeps two decimals), saw preview = saved, and reported "not reachable from the screen". The full **New Part Request** dialog (Add Part → More options) accepts three decimals and reproduced it at once: $4.04 shown, $4.00 saved on Staging, $9.09 / $9.09 on Production. Ties to Rules 12, 50, 85, 87, 88, 89, 91 and 93.
 
 ## Project purpose (Custom Roles project)
 Manual test-case authoring + live staging (Verify-in-UI) verification + TestRail
