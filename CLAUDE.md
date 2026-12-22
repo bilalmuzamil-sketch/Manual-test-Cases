@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–155** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–156** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -190,6 +190,10 @@ These are stated here **in full** because a session that gets only this far must
   behaviour it covered is proven still covered (surviving case named, or the settling line quoted AND a case testing it named); when in
   doubt it stays; every reduction writes a coverage proof checked by an independent worker, and any GAP is restored first. Read Rule 155
   in `build/rules/RULES-61-96.md`.
+- **🔴 EVERY PRD VALIDATION ANSWER GETS A CASE; "KEEP AS TODAY" GETS A CASE PROVING IT DID NOT CHANGE (156, 22 Dec 2026, PERMANENT).**
+  Read every PO answer on the PRD Review session's validation page; a keep-today answer gets a case whose expected result is the PO's answer
+  (page, question, name, date); other decisions get a case proving they were built; contradicting cases are rewritten (134); each suite keeps
+  `PRD-VALIDATION-ANSWER-LEDGER`. Read Rule 156 in `build/rules/RULES-61-96.md`.
 - **🔴 KEEP TEST RUNS IN STEP WITH THE CASES — ALWAYS (123).** New and changed cases go into the project's run in the
   same pass, union only (34). Before editing a case someone else created: give the QA lead the list with C-ids, links,
   who created each and when, and ask permission. No edit until he says yes.

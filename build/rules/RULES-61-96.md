@@ -4116,3 +4116,23 @@ of compromising on testing coverage - make it a permanent rule with you."*
 4. Every report of a reduction states the proof: counts PROVEN/GAP, the proof file, and what was restored.
 5. Applies to every suite and every kind of work (filters, merges, dedupes, retire passes, "covered by" decisions, Rule 136 splits that
    fold steps). Worked example: build/po-receiving/COVERAGE-PROOF-2026-12-22.* (PO and Receiving question filter of 21 Dec 2026).
+
+### Rule 156 — EVERY ANSWER ON A PRD VALIDATION PAGE GETS A TEST CASE; A "KEEP AS TODAY" ANSWER GETS A CASE PROVING IT DID NOT CHANGE (QA lead, 22 Dec 2026, permanent)
+
+**Ordered by the QA lead, 22 Dec 2026, verbatim:** *"create a test cases from such example for other features too where we are asking the PO
+to confirm that his PRD is going to change an existing behavior and we ask them to confirm if this is intended and the PO says that it shuold
+stay as it is and this behavior should not be changed, when you get such an answer for a question asked in the PRD validation artifact which
+is created by aother session for the POs make sure that you create a test case to ensure that POs decision has been taken care of and
+something which the PO has asked to not change we have a test case for it to ensure that it was really not changed."* Wording approved the
+same day ("Yes, record Rule 156").
+
+1. Every answer the PO gives on the PRD Validation page made by the PRD Review session is read, for every feature (facts only from that
+   session, Rule 118; the answer itself is a source, Rule 57).
+2. An answer that keeps today's behaviour gets at least one case proving it did not change: the steps show that behaviour after the release;
+   the expected result is the PO's answer, citing the page, the question number, the PO's name and the date. A before/after comparison takes
+   its "before" on staging before the feature reaches staging (Rules 149, 151).
+3. Any other decision gets a case proving the decision was built.
+4. An existing case that contradicts an answer is rewritten top to bottom (Rule 134), or retired only with proof (Rule 155).
+5. Each suite keeps an answer ledger (`build/<project>/PRD-VALIDATION-ANSWER-LEDGER.json` and `.md`): one row per answer — question number,
+   choice, keeps today / changes, the cases that test it (key, C-id). An answer with no case is unfinished and every report says so.
+Worked example: PO and Receiving, PRD Validation page question 5 (core charge on Edit Vendor Invoice, Ammar Mughamis, 21 Dec 2026).
