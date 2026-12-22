@@ -1,0 +1,85 @@
+Ship To (FM) - TMS write of the 22 Dec 2026 source check (APPLY) - 2026-12-22T12:23:04+00:00
+GATES: {"readiness": "exit 0", "readiness_techplan": "exit 0", "timing": "PASS (exit 0)"} -> PASS
+
+COUNTS: update 18 (of 18 drafted) | create 17 (of 17) | identical 0 | refused 0 | move to "To be Run On Staging" 9 | uploads 11
+
+REFUSED (listed, not written):
+  none
+
+UPDATES (case, fields that change):
+  C10006533  title, steps, expected
+  C10006534  title, steps, expected
+  C10005532  title, steps, expected
+  C10005535  title, steps, expected
+  C10005539  title, steps, expected
+  C10005649  title, steps, expected
+  C10005666  steps, expected
+  C10005785  title, preconditions, steps, expected, before pictures (4)
+  C10005786  title, preconditions, steps, expected, before pictures (1)
+  C10005787  preconditions, steps, expected, before pictures (1)
+  C10005788  preconditions, steps, expected
+  C10005789  preconditions, steps, expected, before pictures (1)
+  C10005790  preconditions, steps, expected, before pictures (1)
+  C10005797  preconditions, steps, expected, before pictures (1)
+  C10005776  title, preconditions, steps, expected, before pictures (1)
+  C10005772  preconditions, steps, expected, before pictures (1)
+  C10005613  steps, expected, refs
+  C10005936  title, preconditions, expected
+
+SKIP IDENTICAL: none
+
+CREATES (folder, draft, title, held?):
+  10000179 N1        "A taxable fee is still taxed at the customer's own tax when all settings are off"
+  10000179 N2        "At a taxed Ship To, fees keep their Taxable setting for an all-off customer"
+  10000175 TP22-N1   "In history mode a Ship To equal to the customer's own address is not shown"
+  10000175 TP22-N2   "Create Invoice right after a Ship To change on a part sale uses the new Ship To"
+  10000179 TP22-N3   "A new work order that starts on a default Ship To puts that tax in use"
+  10000179 TP22-N4   "Reversing an invoice puts the work order's Ship To tax back in use"
+  10000179 TP22-N5   "Deleting the only work order that uses a Ship To tax frees the tax"
+  10000175 TP22-N6   "Picking a Ship To deleted in another tab is refused and keeps the old one"
+  10000171 TP22-N7   "The browser's Back button does not close Edit Customer"
+  10000171 TP22-N8   "The browser's Back button does not close New Work Order"
+  10000177 TP22-N9   "Edit Asset is refused when Edit Customer saved the same new Name first"
+  10000171 TP22-N10  "Edit Customer asks before closing after a change made right as it opens"
+  10000181 TP22-N11  "The History version of an emailed invoice shows the Ship To it printed"
+  10000186 TP22-N12  "Deleting a saved address does not move an invoiced work order's API update time"
+  10000174 TP22-N13  "Edit Address on a no-tax saved address pre-selects the tax used before there"  [HELD: waiting on the PO&#039;s answer to Ship To question 37 (is a saved address on Default Tax ]
+  10000180 TP22-N14  "A work order keeps its Ship To name after Just The Saved Address renames it"
+  10000175 TP22-N15  "Create Invoice at the top of the work order right after a Ship To change"
+
+FOLDER "To be Run On Staging" under 10000170: MISSING - will be created
+MOVES into it (only cases written in this run):
+  C10005785 from section 10000187
+  C10005786 from section 10000187
+  C10005787 from section 10000187
+  C10005788 from section 10000187
+  C10005789 from section 10000187
+  C10005790 from section 10000187
+  C10005797 from section 10000187
+  C10005776 from section 10000184
+  C10005772 from section 10000183
+  staging cases refused this run (stay where they are until their pictures exist): none
+
+BEFORE PICTURES to upload:
+  C10005785 st-10005785-01-work-order-modern.png <- 10005785/01-work-order-modern.png | Work order S2-48471 for ST-S-10005785 Customer (Invoiced), opened by ST-S-10005785 Tester; document design setting: modern - taken 2026-12-22 10:35:01 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005785 st-10005785-02-invoice-pdf-modern.png <- 10005785/02-invoice-pdf-modern.png | Invoice PDF of work order S2-48471 (ST-S-10005785 Customer), document design setting modern, page 1 - taken 2026-12-22 10:35:05 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005785 st-10005785-01-work-order-legacy.png <- 10005785/01-work-order-legacy.png | Work order S2-48471 for ST-S-10005785 Customer (Invoiced), opened by ST-S-10005785 Tester; document design setting: legacy - taken 2026-12-22 10:36:05 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005785 st-10005785-02-invoice-pdf-legacy.png <- 10005785/02-invoice-pdf-legacy.png | Invoice PDF of work order S2-48471 (ST-S-10005785 Customer), document design setting legacy, page 1 - taken 2026-12-22 10:36:06 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005786 st-10005786-02-finance-tab.png <- 10005786/02-finance-tab.png | Work order S2-48477 Finance tab scrolled to the estimate SUMMARY: tax name (GST), tax amount and total - taken 2026-12-22 11:48:03 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005786 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005787 st-10005787-02-customer-card.png <- 10005787/02-customer-card.png | Work order S2-48472 for ST-S-10005787 Customer: the customer card at the left (Customer, Contact, Phone, Authorizer, Bill To) as it shows before Ship To; today it has no expand control - taken 2026-12-22 11:55:32 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005787 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005789 st-10005789-02-sales-tax-report.png <- 10005789/02-sales-tax-report.png | Reports → Sales Tax Collected, Invoices view, date range 12/01/2026 to 12/22/2026, searched for ST-S-10005789: the two paid invoices of ST-S-10005789 Customer (S2-48473 and S2-48474, $116.03 each, paid in cash 12:01 UTC), before Ship To - taken 2026-12-22 12:05:05 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005789 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005790 st-10005790-02-invoice-pdf-modern.png <- 10005790/02-invoice-pdf-modern.png | Invoice PDF of work order S2-48475 (ST-S-10005790 Customer), document design setting modern, page 1 - taken 2026-12-22 10:37:06 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005790 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005797 st-10005797-02-edit-asset-after-close.png <- 10005797/02-edit-asset-after-close.png | What happens right after clicking the close X of Edit Asset with unsaved Notes, before Ship To - taken 2026-12-22 12:08:55 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005797 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005776 st-10005776-02-accountinghub-invoice.png <- 10005776/02-accountinghub-invoice.png | AccountingHub → Sales → Invoices: invoice S-48476 (from work order S2-48476) for ST-S-10005776 Customer, Posted, lines Labor $100.00 and Shop Supplies $10.50, GST $5.53, total $116.03, before Ship To - taken 2026-12-22 12:12:26 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005776 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
+  C10005772 st-10005772-02-quickbooks-invoice.png <- 10005772/02-quickbooks-invoice.png | QuickBooks STAGING Canada: invoice S2-48482 for ST-S-10005772 Customer, dated 22/12/2026, total $116.03, one copy, billing address only (no shipping address); nothing saved - taken 2026-12-22 12:14:20 UTC on staging QuickBooks Online sandbox, signed in as the QA lead's QuickBooks sandbox login (name hidden in the picture), location QuickBooks sandbox company STAGING Canada (connected to Staging Heavy Duty - 9919), app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+
+RUN 70 (currently 423 items): add new cases after create ['N1', 'N2', 'TP22-N1', 'TP22-N2', 'TP22-N3', 'TP22-N4', 'TP22-N5', 'TP22-N6', 'TP22-N7', 'TP22-N8', 'TP22-N9', 'TP22-N10', 'TP22-N11', 'TP22-N12', 'TP22-N13', 'TP22-N14', 'TP22-N15']; update-version (no result, Untested) ['C10006533', 'C10006534', 'C10005532', 'C10005535', 'C10005539', 'C10005649', 'C10005666', 'C10005785', 'C10005786', 'C10005787', 'C10005788', 'C10005789', 'C10005790', 'C10005797', 'C10005776', 'C10005772', 'C10005613', 'C10005936']
+  other runs holding written cases keep their pinned versions, untouched: [71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 93, 94, 95, 96, 97, 98, 102, 105]
+
+CURRENCY NOTE on 10000170: set to "Test cases are current as of 12/22/2026. Before you start testing, check whether the PRD, design or any other source has changed since then; if it has, update the test cases first."
+
+Rule 142 plan-time snapshot: 423 cases, 24 runs, 9250 items, items with a result: 0
+
+APPLIED: {"created": {"N1": 10007801, "N2": 10007802, "TP22-N1": 10007803, "TP22-N2": 10007804, "TP22-N3": 10007805, "TP22-N4": 10007806, "TP22-N5": 10007807, "TP22-N6": 10007808, "TP22-N7": 10007809, "TP22-N8": 10007810, "TP22-N9": 10007811, "TP22-N10": 10007812, "TP22-N11": 10007813, "TP22-N12": 10007814, "TP22-N13": 10007815, "TP22-N14": 10007816, "TP22-N15": 10007817}, "updated": {"10006533": 10006533, "10006534": 10006534, "10005532": 10005532, "10005535": 10005535, "10005539": 10005539, "10005649": 10005649, "10005666": 10005666, "10005785": 10005785, "10005786": 10005786, "10005787": 10005787, "10005788": 10005788, "10005789": 10005789, "10005790": 10005790, "10005797": 10005797, "10005776": 10005776, "10005772": 10005772, "10005613": 10005613, "10005936": 10005936}, "moved": [10005785, 10005786, 10005787, 10005788, 10005789, 10005790, 10005797, 10005776, 10005772], "folder": 10000258, "run_added": [10007801, 10007802, 10007803, 10007804, 10007805, 10007806, 10007807, 10007808, 10007809, 10007810, 10007811, 10007812, 10007813, 10007814, 10007815, 10007816, 10007817], "reversioned": [10006533, 10006534, 10005532, 10005535, 10005539, 10005649, 10005666, 10005785, 10005786, 10005787, 10005788, 10005789, 10005790, 10005797, 10005776, 10005772, 10005613, 10005936], "currency": 200}
+problems: none
+Rule 142: {"changed_outside": {}, "other_runs_changed": [], "results_lost": [], "tree_lost": [], "snapshot_compare_exit": 1, "snapshot_compare_tail": "': 10000187, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:49:47+00:00', 'section_id': 10000258, 'deleted_at': None} (expected only if WE edited it; check the op log)\n   case 10005797 changed: {'version_no': 1, 'updated_by': 4, 'updated_at': '2026-12-07T05:11:10+00:00', 'section_id': 10000187, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:49:48+00:00', 'section_id': 10000258, 'deleted_at': None} (expected only if WE edited it; check the op log)\n   case 10005936 changed: {'version_no': 1, 'updated_by': 4, 'updated_at': '2026-12-09T11:53:39+00:00', 'section_id': 10000181, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:49:51+00:00', 'section_id': 10000181, 'deleted_at': None} (expected only if WE edited it; check the op log)\n   case 10006533 changed: {'version_no': 1, 'updated_by': 4, 'updated_at': '2026-12-18T03:45:04+00:00', 'section_id': 10000179, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:49:37+00:00', 'section_id': 10000179, 'deleted_at': None} (expected only if WE edited it; check the op log)\n   case 10006534 changed: {'version_no': 1, 'updated_by': 4, 'updated_at': '2026-12-18T03:45:04+00:00', 'section_id': 10000179, 'deleted_at': None} -> {'version_no': 2, 'updated_by': 4, 'updated_at': '2026-12-22T12:49:38+00:00', 'section_id': 10000179, 'deleted_at': None} (expected only if WE edited it; check the op log)\n"}

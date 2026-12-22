@@ -643,7 +643,8 @@
    "records": {
     "customer": "ST-S-10005595 Shop (id 1a21ae69-9039-4e9d-84f4-fe90d8efeaba), no Country, ZIP/Postal Code T2G 0P6 — KEPT on staging"
    },
-   "recommendation": "Keep \"ST-S-10005595 Shop\": after Ship To reaches staging, copying its main address into Add Address gives the 'address with no country' this case needs, so the case could move to the To be Run On Staging folder. It is not in this write (its own currency change). If the QA lead prefers, it can be deleted."
+   "recommendation": "Keep \"ST-S-10005595 Shop\": after Ship To reaches staging, copying its main address into Add Address gives the 'address with no country' this case needs, so the case could move to the To be Run On Staging folder. It is not in this write (its own currency change).",
+   "decision": "KEPT on staging (coordinator, 22 Dec 2026 12:25 UTC: \"Keeping 'ST-S-10005595 Shop' is fine\"). Why: this case needs a customer address saved without a country, and this customer, made on staging before Ship To, is exactly that record; keeping it means the case can run on staging after deployment without making one again (Rule 151). It holds no documents, money or settings and touches nothing else."
   }
  }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ship To (FM) - write the 22 Dec 2026 source check to TMS. DRY RUN by default; --apply writes. NOT APPLIED: needs the QA lead's go-ahead.
+"""Ship To (FM) - write the 22 Dec 2026 source check to TMS. DRY RUN by default; --apply writes. Approved by the QA lead 22 Dec 2026.
 
 Modelled on build/po-receiving/tms-2026-12-22/write-all/write_all.py. Nothing else is touched.
   0. GATES (refuse on failure): tester_readiness_check (Rule 138, R.require on source-check-2026-12-22); timing_coverage_check PASS (Rule 147,
@@ -12,6 +12,10 @@ Modelled on build/po-receiving/tms-2026-12-22/write-all/write_all.py. Nothing el
   2. BEFORE PICTURES: each staging case's block "pictures: staging-before-2026-12-22" gets its pictures uploaded from
      ../staging-before-2026-12-22/<case>/ under the name st-<case>-<file>, each with a caption (taken when, staging version, user, location,
      app time zone, browser time zone) from that folder's shots.json.
+  1b. MERGED 22 Dec (QA lead approved the write, "Yes, write both to TMS and add the questions"): the tech plan rev 8-10 check's drafts
+     techplan-2026-12-22/DRAFTS-TECHPLAN-2026-12-22.json - CHANGE C10005613 (refs take the draft's), C10005936; NEW TP22-N1..N15 each into
+     the folder named in its draft (N12 Public API 10000186; N13 is created held on PO question 37, as the held 18 Dec cases were). Both
+     readiness gates and the timing gate cover both sets. Refused if the two sets overlap.
   3. CREATES: N1, N2 into section 10000179 "Ship To and the document's tax"; design pictures st-p05-tax-on-1/2-new.png reuse the attachment
      ids already on C10006534 (no upload). Refused if a case with the same title is already there.
   4. FOLDER: "To be Run On Staging" under Ship To (10000170) - created only if missing; the staging cases written in step 1 are moved there.
@@ -26,6 +30,7 @@ Modelled on build/po-receiving/tms-2026-12-22/write-all/write_all.py. Nothing el
   TMS_API_KEY=dummy python3 write_all.py --apply    write (only with the QA lead's explicit go-ahead)"""
 import sys, os, json, re, html, subprocess, datetime, collections
 H = os.path.dirname(os.path.abspath(__file__)); SUITE = os.path.dirname(H); SC = SUITE + '/source-check-2026-12-22'
+TP = SUITE + '/techplan-2026-12-22'   # tech plan rev 8-10 check (commit 64bb1b085): C10005613, C10005936, TP22-N1..N15, merged 22 Dec
 STG = SUITE + '/staging-before-2026-12-22'; REPO = os.path.abspath(SUITE + '/../../..'); T = REPO + '/build/testing-tools'
 sys.path.insert(0, T)
 from tms_client import TMS, case_payload
@@ -50,15 +55,16 @@ def plain(h):
 
 def gates():
     res, ok = {}, True
-    r = subprocess.run([sys.executable, T + '/tester_readiness_check.py', SUITE + '/source-check-2026-12-22', '--sample', '0'], capture_output=True, text=True, cwd=SUITE)
-    res['readiness'] = 'exit %d' % r.returncode; ok &= r.returncode == 0
+    for nm, d in (('readiness', SC), ('readiness_techplan', TP)):
+        r = subprocess.run([sys.executable, T + '/tester_readiness_check.py', d, '--sample', '0'], capture_output=True, text=True, cwd=SUITE)
+        res[nm] = 'exit %d' % r.returncode; ok &= r.returncode == 0
     r = subprocess.run([sys.executable, T + '/timing_coverage_check.py', SUITE, '--prd', SUITE + '/sources/CONFLUENCE-1044676610-v33-read-2026-12-22.md',
                         '--tech-plan', SUITE + '/sources/TECH-PLAN-Ship-To-2026-12-22.md', '--cases', SC + '/tms-live-2026-12-22.json',
-                        '--cases', SC + '/drafts-as-cases.json'], capture_output=True, text=True)
+                        '--cases', SC + '/drafts-as-cases.json', '--cases', TP + '/drafts-as-cases.json'], capture_output=True, text=True)
     res['timing'] = ('PASS' if 'PASS' in r.stdout[-400:] and r.returncode == 0 else 'FAIL') + ' (exit %d)' % r.returncode; ok &= res['timing'].startswith('PASS')
     if APPLY:
         import tester_readiness_check as R
-        R.require(SC)
+        R.require(SC); R.require(TP)
     return ok, res
 
 OFFLINE = '--offline' in sys.argv
@@ -107,7 +113,14 @@ def captions():
     return cap
 
 def main():
-    D = json.load(open(SC + '/DRAFTS-2026-12-22.json'))
+    D = json.load(open(SC + '/DRAFTS-2026-12-22.json')); D2 = json.load(open(TP + '/DRAFTS-TECHPLAN-2026-12-22.json'))
+    clash = set(D) & set(D2) | ({v['id'] for v in D.values() if v.get('id')} & {v['id'] for v in D2.values() if v.get('id')})
+    if clash: raise SystemExit('REFUSED: the two draft sets overlap: %s' % sorted(clash, key=str))
+    for k, v in D2.items():
+        v['_set'] = 'techplan'; v['section_id'] = int(re.search(r'\((\d+)\)', v['section']).group(1)) if v['kind'] == 'NEW' else None
+    for k, v in D.items():
+        v['_set'] = 'source-check'; v['section_id'] = NEW_SECTION if v['kind'] == 'NEW' else None
+    D.update(D2)
     st = json.load(open(STATE)) if os.path.exists(STATE) else {'uploads': {}, 'created': {}, 'updated': {}, 'moved': [], 'folder': None, 'run_added': [], 'reversioned': [], 'currency': None}
     save = lambda: json.dump(st, open(STATE, 'w'), indent=1)
     out('Ship To (FM) - TMS write of the 22 Dec 2026 source check (%s) - %s' % ('APPLY' if APPLY else 'DRY RUN, nothing written to TMS', NOW.isoformat(timespec='seconds')))
@@ -149,9 +162,10 @@ def main():
         if why: refused.append((k, '; '.join(why))); continue
         new = {x: live[x] for x in FIELDS if x in live}
         new.update(title=c['title'], preconditions=c['preconditions'], steps=c['steps'], expected=c['expected'])
+        if c.get('refs') and c['refs'] != (live.get('refs') or ''): new['refs'] = c['refs']   # Rule 134: refs change with the case
         pics = [p for p in c.get('before_pictures', []) if p['name'] not in st['uploads']]
         uploads += [(k, p['name'], p['file']) for p in pics]
-        diff = [f for f in TEXT if plain(live.get(f)) != plain(new[f])] + (['before pictures (%d)' % len(c['before_pictures'])] if c.get('before_pictures') else [])
+        diff = [f for f in TEXT if plain(live.get(f)) != plain(new[f])] + (['refs'] if new.get('refs') != live.get('refs') else []) + (['before pictures (%d)' % len(c['before_pictures'])] if c.get('before_pictures') else [])
         if c.get('move_to') and (not stg_folder or live.get('section_id') != stg_folder[0][0]): moves.append((k, cid, live.get('section_id')))
         if not diff: identical.append((k, cid)); continue
         plan_upd[k] = (cid, live, new, diff)
@@ -160,14 +174,19 @@ def main():
     ref = t.case(10006534); ref = ref.get('data', ref); ids = dict(re.findall(r'<img src="/api/v1/attachments/(\d+)" alt="([^"]+)"', ref['preconditions'] or ''))
     by_name = {v: k for k, v in ids.items()}
     plan_cre = {}
-    existing_titles = {x.get('title') for x in t.get_all('/projects/%d/cases' % PROJECT, {'section_id': NEW_SECTION})}
+    existing_titles = {}
+    for sid in sorted({c['section_id'] for c in news.values()}):
+        existing_titles[sid] = {x.get('title') for x in t.get_all('/projects/%d/cases' % PROJECT, {'section_id': sid})}
     for k, c in news.items():
         if k in st['created']: continue
-        if c['title'] in existing_titles: refused.append((k, 'a case with this title already exists in section %d' % NEW_SECTION)); continue
+        if c['title'] in existing_titles[c['section_id']]: refused.append((k, 'a case with this title already exists in section %d' % c['section_id'])); continue
+        if c['_set'] == 'techplan':   # no design pictures named in these drafts
+            plan_cre[k] = dict(title=c['title'], preconditions=c['preconditions'], steps=c['steps'], expected=c['expected'], refs=c.get('refs') or '', _section=c['section_id'])
+            continue
         want = ['st-p05-tax-on-1-new.png', 'st-p05-tax-on-2-new.png']; miss = [w for w in want if w not in by_name]
         if miss: refused.append((k, 'design picture not found on C10006534: %s' % miss)); continue
         pre = c['preconditions'] + '<p><strong>Attached pictures</strong></p>' + ''.join('<p>%s</p><p><img src="/api/v1/attachments/%s" alt="%s" /></p>' % (w, by_name[w], w) for w in want)
-        plan_cre[k] = dict(title=c['title'], preconditions=pre, steps=c['steps'], expected=c['expected'], refs=c.get('refs') or '')
+        plan_cre[k] = dict(title=c['title'], preconditions=pre, steps=c['steps'], expected=c['expected'], refs=c.get('refs') or '', _section=c['section_id'])
     run70 = {i['case_id']: i for i in t.get_all('/runs/%d/items' % RUN)}
     reversion = [v[0] for v in plan_upd.values() if v[0] in run70 and not run70[v[0]].get('latest_result') and run70[v[0]].get('current_status') in (None, 3)]
     pinned_elsewhere = sorted({i['run'] for k, v in plan_upd.items() for i in items_by_case.get(v[0], []) if i['run'] != RUN})
@@ -179,7 +198,7 @@ def main():
     out('\nREFUSED (listed, not written):'); [out('  %-9s %s' % r) for r in refused] or out('  none')
     out('\nUPDATES (case, fields that change):'); [out('  C%-9s %s' % (cid, ', '.join(diff))) for k, (cid, live, new, diff) in plan_upd.items()]
     out('\nSKIP IDENTICAL:', ' '.join('C%s' % c for _, c in identical) or 'none')
-    out('\nCREATES -> section %d:' % NEW_SECTION); [out('  %s "%s"' % (k, v['title'])) for k, v in plan_cre.items()]
+    out('\nCREATES (folder, draft, title, held?):'); [out('  %s %-9s "%s"%s' % (v['_section'], k, v['title'], '  [HELD: ' + re.search(r'AUTOMATION: HOLD - ([^<]*)', v['expected']).group(1)[:90] + ']' if 'AUTOMATION: HOLD' in v['expected'] else '')) for k, v in plan_cre.items()]
     out('\nFOLDER "%s" under %d: %s' % (STG_NAME, TOP, 'exists (id %s)' % stg_folder[0][0] if stg_folder else 'MISSING - will be created'))
     out('MOVES into it (only cases written in this run):'); [out('  C%s from section %s' % (cid, sec)) for k, cid, sec in moves if k in plan_upd] or out('  none')
     out('  staging cases refused this run (stay where they are until their pictures exist): %s' % (' '.join(k for k, _ in refused if D.get(k, {}).get('move_to')) or 'none'))
@@ -223,7 +242,7 @@ def main():
             pre = pre.replace('<p>%s</p>' % p['name'], '<p>%s</p><p>%s</p><p><img src="/api/v1/attachments/%s" alt="%s" /></p>' % (p['name'], e(cap.get(p['file'], '')), st['uploads'][p['name']], p['name']), 1)
         new['preconditions'] = pre
         code, _ = t.update_case(cid, case_payload(**new)); b = t.case(cid); b = b.get('data', b)
-        okv = code < 300 and all(plain(b.get(x)) == plain(new.get(x)) for x in TEXT) and all(b.get(x) == live.get(x) for x in FIELDS if x not in TEXT)
+        okv = code < 300 and all(plain(b.get(x)) == plain(new.get(x)) for x in TEXT) and all(b.get(x) == new.get(x) for x in FIELDS if x not in TEXT)
         okv &= (b.get('preconditions') or '').count('<img') == (new['preconditions']).count('<img')
         t.log('verify_update', cid, code, '%s OK v%s' % (k, b.get('version_no')) if okv else '%s MISMATCH' % k)
         if not okv: problems.append((k, 'read-back mismatch')); continue
@@ -234,10 +253,11 @@ def main():
             else: st['moved'].append(cid); save()
     for k, body in plan_cre.items():
         if k in st['created']: continue
-        code, d = t.create_case(NEW_SECTION, case_payload(template=1, priority=2, type=7, test_layer=1, **body)); d = (d or {}).get('data', d) or {}
+        body = dict(body); sec = body.pop('_section')
+        code, d = t.create_case(sec, case_payload(template=1, priority=2, type=7, test_layer=1, **body)); d = (d or {}).get('data', d) or {}
         if code >= 300 or not d.get('id'): problems.append((k, 'create %s' % code)); continue
         st['created'][k] = d['id']; save(); got = t.case(d['id']); got = got.get('data', got)
-        miss = [x for x in TEXT if plain(got.get(x)) != plain(body[x])]; t.log('verify_create', d['id'], 200, 'OK' if not miss else 'MISMATCH %s' % miss)
+        miss = [x for x in TEXT if plain(got.get(x)) != plain(body[x])] + (['section'] if got.get('section_id') != sec else []); t.log('verify_create', d['id'], 200, 'OK' if not miss else 'MISMATCH %s' % miss)
         if miss: problems.append((k, d['id'], miss))
     items_now = {i['case_id']: i for i in t.get_all('/runs/%d/items' % RUN)}
     add = [c for c in st['created'].values() if c not in items_now and c not in st['run_added']]

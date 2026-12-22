@@ -1,9 +1,8 @@
-Ship To (FM) - TMS write of the 22 Dec 2026 source check (DRY RUN, nothing written to TMS) - 2026-12-22T12:18:15+00:00
-GATES: {"readiness": "exit 0", "timing": "PASS (exit 0)"} -> PASS
+Ship To (FM) - TMS write of the 22 Dec 2026 source check (DRY RUN, nothing written to TMS) - 2026-12-22T12:22:29+00:00
+GATES: {"readiness": "exit 0", "readiness_techplan": "exit 0", "timing": "PASS (exit 0)"} -> PASS
 plan-time Rule 142 snapshot reused (dry run only): build/founder-mode/ship-to/source-check-2026-12-22/results-snapshot-2026-12-22.json
-OFFLINE DRY RUN: no TMS key in this container; case, folder and run-70 reads come from the 22 Dec morning TMS reads (tms-live-2026-12-22.json and the snapshot above), not from TMS now. --apply reads TMS live and takes a fresh snapshot.
 
-COUNTS: update 16 (of 16 drafted) | create 2 (of 2) | identical 0 | refused 0 | move to "To be Run On Staging" 9 | uploads 11
+COUNTS: update 18 (of 18 drafted) | create 17 (of 17) | identical 0 | refused 0 | move to "To be Run On Staging" 9 | uploads 11
 
 REFUSED (listed, not written):
   none
@@ -25,12 +24,29 @@ UPDATES (case, fields that change):
   C10005797  preconditions, steps, expected, before pictures (1)
   C10005776  title, preconditions, steps, expected, before pictures (1)
   C10005772  preconditions, steps, expected, before pictures (1)
+  C10005613  steps, expected, refs
+  C10005936  title, preconditions, expected
 
 SKIP IDENTICAL: none
 
-CREATES -> section 10000179:
-  N1 "A taxable fee is still taxed at the customer's own tax when all settings are off"
-  N2 "At a taxed Ship To, fees keep their Taxable setting for an all-off customer"
+CREATES (folder, draft, title, held?):
+  10000179 N1        "A taxable fee is still taxed at the customer's own tax when all settings are off"
+  10000179 N2        "At a taxed Ship To, fees keep their Taxable setting for an all-off customer"
+  10000175 TP22-N1   "In history mode a Ship To equal to the customer's own address is not shown"
+  10000175 TP22-N2   "Create Invoice right after a Ship To change on a part sale uses the new Ship To"
+  10000179 TP22-N3   "A new work order that starts on a default Ship To puts that tax in use"
+  10000179 TP22-N4   "Reversing an invoice puts the work order's Ship To tax back in use"
+  10000179 TP22-N5   "Deleting the only work order that uses a Ship To tax frees the tax"
+  10000175 TP22-N6   "Picking a Ship To deleted in another tab is refused and keeps the old one"
+  10000171 TP22-N7   "The browser's Back button does not close Edit Customer"
+  10000171 TP22-N8   "The browser's Back button does not close New Work Order"
+  10000177 TP22-N9   "Edit Asset is refused when Edit Customer saved the same new Name first"
+  10000171 TP22-N10  "Edit Customer asks before closing after a change made right as it opens"
+  10000181 TP22-N11  "The History version of an emailed invoice shows the Ship To it printed"
+  10000186 TP22-N12  "Deleting a saved address does not move an invoiced work order's API update time"
+  10000174 TP22-N13  "Edit Address on a no-tax saved address pre-selects the tax used before there"  [HELD: waiting on the PO&#039;s answer to Ship To question 37 (is a saved address on Default Tax ]
+  10000180 TP22-N14  "A work order keeps its Ship To name after Just The Saved Address renames it"
+  10000175 TP22-N15  "Create Invoice at the top of the work order right after a Ship To change"
 
 FOLDER "To be Run On Staging" under 10000170: MISSING - will be created
 MOVES into it (only cases written in this run):
@@ -58,7 +74,7 @@ BEFORE PICTURES to upload:
   C10005776 st-10005776-02-accountinghub-invoice.png <- 10005776/02-accountinghub-invoice.png | AccountingHub → Sales → Invoices: invoice S-48476 (from work order S2-48476) for ST-S-10005776 Customer, Posted, lines Labor $100.00 and Shop Supplies $10.50, GST $5.53, total $116.03, before Ship To - taken 2026-12-22 12:12:26 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005776 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.
   C10005772 st-10005772-02-quickbooks-invoice.png <- 10005772/02-quickbooks-invoice.png | QuickBooks STAGING Canada: invoice S2-48482 for ST-S-10005772 Customer, dated 22/12/2026, total $116.03, one copy, billing address only (no shipping address); nothing saved - taken 2026-12-22 12:14:20 UTC on staging QuickBooks Online sandbox, signed in as the QA lead's QuickBooks sandbox login (name hidden in the picture), location QuickBooks sandbox company STAGING Canada (connected to Staging Heavy Duty - 9919), app time zone n/a (QuickBooks), browser time zone America/Edmonton.
 
-RUN 70 (currently 423 items): add new cases after create ['N1', 'N2']; update-version (no result, Untested) ['C10006533', 'C10006534', 'C10005532', 'C10005535', 'C10005539', 'C10005649', 'C10005666', 'C10005785', 'C10005786', 'C10005787', 'C10005788', 'C10005789', 'C10005790', 'C10005797', 'C10005776', 'C10005772']
+RUN 70 (currently 423 items): add new cases after create ['N1', 'N2', 'TP22-N1', 'TP22-N2', 'TP22-N3', 'TP22-N4', 'TP22-N5', 'TP22-N6', 'TP22-N7', 'TP22-N8', 'TP22-N9', 'TP22-N10', 'TP22-N11', 'TP22-N12', 'TP22-N13', 'TP22-N14', 'TP22-N15']; update-version (no result, Untested) ['C10006533', 'C10006534', 'C10005532', 'C10005535', 'C10005539', 'C10005649', 'C10005666', 'C10005785', 'C10005786', 'C10005787', 'C10005788', 'C10005789', 'C10005790', 'C10005797', 'C10005776', 'C10005772', 'C10005613', 'C10005936']
   other runs holding written cases keep their pinned versions, untouched: [71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 93, 94, 95, 96, 97, 98, 102, 105]
 
 CURRENCY NOTE on 10000170: set to "Test cases are current as of 12/22/2026. Before you start testing, check whether the PRD, design or any other source has changed since then; if it has, update the test cases first."

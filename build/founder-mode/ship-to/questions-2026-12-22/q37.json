@@ -1,0 +1,28 @@
+{
+ "area": "Ship To",
+ "n": 37,
+ "pictures": [],
+ "story": "Story 4 (tax on a saved address)",
+ "title": "Edit Address on a saved address set to \"Default Tax Settings\": should the tax be pre-filled? (tech plan vs PRD)",
+ "stem": "In Edit Address, is a saved address set to \"Default Tax Settings\" treated as \"no tax picked yet\", so changing its street to one already used on a document pre-fills that document's tax?",
+ "context": "S4-R2: when the same street, city and ZIP/Postal is already the Ship To of a document with a Ship To tax, \"the most recently updated one's tax is pre-selected, only if no tax is picked yet.\" S4-R1: \"'Default Tax Settings' means no Ship To tax.\" On our reading, a saved address on \"Default Tax Settings\" has no tax picked yet, so changing its street in Edit Address to one already used would pre-fill that tax. Tech plan revision 10 (Phase 6) says the pre-fill happens \"in Add Address only; on Edit Address a saved 'Default Tax Settings' is a choice and gets the hint alone\": the user sees only the grey hint \"Used before in [ZIP/Postal]: [tax]\" and the tax stays on \"Default Tax Settings\". Example: customer \"Kelowna Shop\" has a saved address \"North Yard\" on \"Default Tax Settings\"; in Edit Address the user changes its street to 2313 Water Street, V1Y 9S2, which another document already uses with tax \"HST BC (12%)\". Under the PRD as we read it, Taxes changes to \"HST BC (12%)\"; under the plan it stays \"Default Tax Settings\" and shows the hint. One new test waits on this answer; our four pre-fill tests use Add Address and do not change.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "No: in Edit Address the saved choice is kept and only the hint shows (the plan's way); add \"in Add Address\" to S4-R2.",
+   "why": "it never changes a tax that someone saved on purpose without them noticing, and the developer has built it"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "Yes: Edit Address also pre-fills (the PRD's words as we read them). The build then needs a change.",
+   "why": ""
+  }
+ ],
+ "held_cases": [
+  "C10007815"
+ ],
+ "waiting": 1,
+ "where": "Ship To PRD version 33 S4-R2, S4-R1; tech plan revision 10 (21 Dec 2026) Phase 6"
+}

@@ -1,0 +1,26 @@
+{
+ "area": "Ship To",
+ "n": 35,
+ "pictures": [],
+ "story": "Story 5 (Ship To on the work order)",
+ "title": "A click or a second pick while the Ship To is still saving (tech plan vs PRD)",
+ "stem": "When the user clicks Create Invoice, clicks Continue in \"Discount exceeds subtotal\", picks a second address, picks an address right after editing it, or prints with Print Work Order while the Ship To change is still saving, which should the PRD say?",
+ "context": "The PRD (S5-E3, S5-E4, S5-E5, added in v32 from questions 30-33, and S11-R9) says each of these waits for the save and then uses the newest pick. Tech plan revision 10 builds the Bill To way instead (decision D40, \"Not asked of Product\"): \"Create Invoice shows busy and can't be pressed while a Ship To change saves\", \"Print Work Order stays unavailable until the save and the re-read finish\", \"the Ship To field stays locked while a pick saves and during a Create Invoice run\", and \"the Edit Address window stays over the page until the edit and the re-read finish\". The user then presses again after the save. This applies to all three Create Invoice buttons the plan names (the Finance tab; the button at the top of the work order and the work order lines' bar; a part sale). Only Continue in \"Discount exceeds subtotal\" works the PRD's way: it waits, then creates the invoice. The end result is the same either way (the newest pick and its tax), but with the plan's way a click made during the save is not taken. Our timing tests follow the PRD as it reads now and are not held.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "The plan's way: Create Invoice and Print Work Order are greyed out and the Ship To field is locked until the save has finished; Continue in \"Discount exceeds subtotal\" still waits. We then change six timing tests to check the wait and then the result.",
+   "why": "it is how the Bill To fix you pointed us to (SV-14445) works, the developer has built it, and the user still gets the newest pick and its tax"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "The PRD's way: the click or pick is taken during the save and acted on after it. The build then needs a change in all three Create Invoice places and in Print Work Order.",
+   "why": ""
+  }
+ ],
+ "held_cases": [],
+ "waiting": 0,
+ "where": "Ship To PRD version 33 S5-E3, S5-E4, S5-E5, S11-R9; tech plan revision 10 (21 Dec 2026) D40, Phase 10"
+}

@@ -1,0 +1,29 @@
+{
+ "area": "Ship To",
+ "n": 34,
+ "pictures": [],
+ "story": "Story 1 (New and Edit Customer)",
+ "title": "Edit Work Order: where does a user open it?",
+ "stem": "S1-R11 and the release-day list say Edit Work Order closes at once when nothing changed. No screen opens an Edit Work Order window today. Should Edit Work Order come out of S1-R11 and the release-day list?",
+ "context": "S1-R11 and the release-day list say New Customer, Edit Customer, New Work Order and Edit Work Order close at once when nothing changed. The developer's check on SV-13855 (21 Dec) says: \"no screen opens the Edit Work Order window, so only New Work Order was checked.\" The work order's menu has no such item. On 2 Dec you told us the same for Bill To (\"ShopView has no Edit Work Order screen ... Please drop this test.\"). The tech plan (revision 10) still lists Edit Work Order, copied from the PRD, and adds nothing about where the window opens. Two tests wait on this answer: \"Edit Work Order closes at once when nothing changed\" and \"Edit Work Order asks before closing after a change\".",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Yes, remove it. We then retire our two Edit Work Order tests once we show New Work Order still covers the behaviour.",
+   "why": "it matches your Bill To answer and what the developer found"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "No: tell us which screen opens it, and we write the steps from there.",
+   "why": ""
+  }
+ ],
+ "held_cases": [
+  "C10005546",
+  "C10005547"
+ ],
+ "waiting": 2,
+ "where": "Ship To PRD version 33 S1-R11 and the release-day list; Jira SV-13855 developer check (21 Dec 2026); Bill To answer of 2 Dec 2026"
+}

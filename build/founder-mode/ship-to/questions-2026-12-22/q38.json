@@ -1,0 +1,26 @@
+{
+ "area": "Ship To",
+ "n": 38,
+ "pictures": [],
+ "story": "Story 9 (the document's tax)",
+ "title": "Can a tax be deleted once the only open work order using it is deleted? (tech plan vs PRD)",
+ "stem": "After the only open document whose Ship To uses a tax is deleted, must the tax be deletable in Settings → Taxes straight away?",
+ "context": "S9-E1: \"A tax used by an Open document's Ship To counts as in use and cannot be deleted in Settings.\" So once the only open work order using the tax is deleted, no open document uses it and it can be deleted. Tech plan revision 10 (Section 9, accepted by the developer's reviewer) does not refresh the \"can this tax be deleted\" flag when a document is deleted: \"a stale flag only ever blocks a delete ... The flag corrects itself at the next recompute in the organization.\" So after the work order is deleted, the tax may stay in use in Settings → Taxes until some other Ship To tax change in the organization refreshes the flag. The plan notes the hand-set tax on a work order has the same gap today. Our new test \"Deleting the only work order that uses a Ship To tax frees the tax\" follows the PRD and is not held.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Yes, straight away, as S9-E1 says. The build then needs the flag refreshed when a document is deleted.",
+   "why": "a user who deletes a work order and then cannot delete an unused tax has no way to know why, and no way to fix it themselves"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "No: the short delay the plan accepts is fine, and it matches today's behaviour for a hand-set tax. We then add \"until the next tax change in the organization\" to S9-E1 and change the test.",
+   "why": ""
+  }
+ ],
+ "held_cases": [],
+ "waiting": 0,
+ "where": "Ship To PRD version 33 S9-E1; tech plan revision 10 (21 Dec 2026) Section 9"
+}

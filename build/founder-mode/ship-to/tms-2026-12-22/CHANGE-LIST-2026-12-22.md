@@ -42,3 +42,7 @@
 - The two cases waiting on PO question 34 (Edit Work Order removal): C10005546 and C10005547.
 - The tech-plan revision 8-10 check's own drafts: 2 changes (C10005613, C10005936) and 15 new cases, in `../techplan-2026-12-22/`. They need their own go-ahead, or they can be merged into this write.
 - The look-only result for C10005595 (an address with no country). A customer can still be saved with no Country today: "ST-S-10005595 Shop" was made and kept on staging. That case would move to staging in a later write.
+
+## Applied 22 Dec 2026 12:23-13:03 UTC (with the tech plan rev 8-10 drafts merged)
+- 18 cases updated, 17 created (C10007801-C10007817), new folder 10000258 "To be Run On Staging" with 9 cases moved in, 11 pictures,
+  run 70 423 -> 440, currency note 12/22/2026. Rule 142: nothing of anyone else's changed. Details: result-2026-12-22.json, readback-2026-12-22.json.

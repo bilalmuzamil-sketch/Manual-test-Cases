@@ -87,7 +87,8 @@ C["10005595"] = {"tms": TMS + "10005595", "title": "An address saved without a c
     "pictures": [x for x in shots.get("10005595", []) if x.get("file")],
     "lookOnly": "New Customer opens with Country pre-filled \"Canada\". Its Clear icon empties it; with Name \"ST-S-10005595 Shop\" and ZIP/Postal Code \"T2G 0P6\" Save worked (12:09 UTC): the customer was saved with no country (country empty, postal code T2G 0P6, no province) and a New Contact window opened next.",
     "records": {"customer": "ST-S-10005595 Shop (id 1a21ae69-9039-4e9d-84f4-fe90d8efeaba), no Country, ZIP/Postal Code T2G 0P6 — KEPT on staging"},
-    "recommendation": "Keep \"ST-S-10005595 Shop\": after Ship To reaches staging, copying its main address into Add Address gives the 'address with no country' this case needs, so the case could move to the To be Run On Staging folder. It is not in this write (its own currency change). If the QA lead prefers, it can be deleted."}
+    "recommendation": "Keep \"ST-S-10005595 Shop\": after Ship To reaches staging, copying its main address into Add Address gives the 'address with no country' this case needs, so the case could move to the To be Run On Staging folder. It is not in this write (its own currency change).",
+    "decision": "KEPT on staging (coordinator, 22 Dec 2026 12:25 UTC: \"Keeping 'ST-S-10005595 Shop' is fine\"). Why: this case needs a customer address saved without a country, and this customer, made on staging before Ship To, is exactly that record; keeping it means the case can run on staging after deployment without making one again (Rule 151). It holds no documents, money or settings and touches nothing else."}
 M = {"suite": "Ship To (FM)", "job": "staging 'before' records and pictures", "date": "2026-12-22",
      "approval": "QA lead, 22 Dec 2026: \"Yes, staging only (Recommended)\"",
      "staging": {"version": dep["version"], "checkedAt": dep["at"], "shipToOnStaging": False, "recheck": json.load(open(f"{H}/_deployment-check/deployment-recheck.json")),
@@ -114,7 +115,7 @@ for k, c in C.items():
     L += [f"### C{k} — {c['title']}", f"[{c['tms']}]({c['tms']}) · **{c['status']}**", ""]
     u = c.get("user")
     if u: L += [f"- **User:** {u['name']} ({u['email']}) · role **{u['role']}** · rights: {', '.join(u['rights'])}"]
-    for a in ("lookOnly", "finding", "notPossibleYet", "recommendation"):
+    for a in ("lookOnly", "finding", "notPossibleYet", "recommendation", "decision"):
         if c.get(a): L += [f"- **{a}:** {c[a]}"]
     if c.get("sentencesForCase"): L += ["- **Sentences for the case text (Rule 151):**"] + [f"  - {s}" for s in c["sentencesForCase"]]
     if c.get("pictures"):

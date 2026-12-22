@@ -139,7 +139,8 @@ Approved by the QA lead today: *"Yes, staging only (Recommended)"*. Staging **v2
 
 - **User:** ST-S-10005797 Tester (st.s.10005797.tester.zzautotest@staging.shopview.local) · role **ST-S-10005797 Role** · rights: Customers — View, Customers — Create & Edit
 - **lookOnly:** New Customer opens with Country pre-filled "Canada". Its Clear icon empties it; with Name "ST-S-10005595 Shop" and ZIP/Postal Code "T2G 0P6" Save worked (12:09 UTC): the customer was saved with no country (country empty, postal code T2G 0P6, no province) and a New Contact window opened next.
-- **recommendation:** Keep "ST-S-10005595 Shop": after Ship To reaches staging, copying its main address into Add Address gives the 'address with no country' this case needs, so the case could move to the To be Run On Staging folder. It is not in this write (its own currency change). If the QA lead prefers, it can be deleted.
+- **recommendation:** Keep "ST-S-10005595 Shop": after Ship To reaches staging, copying its main address into Add Address gives the 'address with no country' this case needs, so the case could move to the To be Run On Staging folder. It is not in this write (its own currency change).
+- **decision:** KEPT on staging (coordinator, 22 Dec 2026 12:25 UTC: "Keeping 'ST-S-10005595 Shop' is fine"). Why: this case needs a customer address saved without a country, and this customer, made on staging before Ship To, is exactly that record; keeping it means the case can run on staging after deployment without making one again (Rule 151). It holds no documents, money or settings and touches nothing else.
 
 | Picture | What it shows | User | Taken (UTC) |
 |---|---|---|---|

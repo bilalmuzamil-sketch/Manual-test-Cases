@@ -175,3 +175,21 @@ not shared yet).
 - App https://sv13430.qa.shopview.com, API host https://sv13430api.qa.shopview.com (branch SV-13430). Build marker read 22 Dec ~12:40 UTC: **v26.50.3-2d2209a**.
 - Sign-in proved: dev quick-login {"key":"admin"} with the QA lead's sv_sso_session answers 200 + PHPSESSID (session kept in /tmp/cln-qa13430 only).
 - Use: labels and navigation only (Rule 57) and Build Verification; never a source of expected results. A QA hostname serves whatever branch is deployed — re-read the marker before relying on anything seen there.
+
+## 22 Dec 2026: TMS write applied (QA lead: "Yes, write both to TMS and add the questions") — source check + tech plan rev 8-10 merged
+- Rule 59: PRD Confluence 1044676610 still v33 (Chris Ward, 21 Dec 13:02 UTC) just before the write. TMS reached through the proxy (TMS_API_KEY=dummy).
+- Writer `tms-2026-12-22/write_all.py` (merged `techplan-2026-12-22/DRAFTS-TECHPLAN-2026-12-22.json`; new cases to their own folders; refs take the
+  draft's). Gates: readiness (both draft sets) exit 0, timing PASS. Live dry run then `--apply` 12:23-13:03 UTC.
+- **Updated 18** (all ours, user 4; read back equal): C10006533, C10006534, C10005532, C10005535, C10005539, C10005649, C10005666, C10005613
+  (refs + SV-13629), C10005936, and the 9 staging cases C10005785-C10005790, C10005797, C10005776, C10005772 with 11 staging "before" pictures
+  (captions: when, staging version, user, location, app and browser time zones), moved to the NEW folder **10000258 "To be Run On Staging"**.
+- **Created 17** (into run 70): C10007801 N1, C10007802 N2 (10000179); tech plan drafts TP22-N1..N15 = C10007803..C10007817
+  (N12 = C10007814 in Public API 10000186; **N13 = C10007815 held on question 37**, AUTOMATION: HOLD, as the 18 Dec held cases were).
+- Run 70: 423 -> **440** (union only); the 18 updated cases' untested items moved to the new versions; every other run (71-85, 93-98, 102, 105)
+  kept its pinned versions. Folder note "current as of 12/22/2026".
+- **Rule 142:** before/after snapshots 9,250 items: 0 results before, 0 after, none lost or added; the only differences are the 18 cases we
+  edited and run 70's 17 additions (`result-2026-12-22.json`, `readback-2026-12-22.json`).
+- Question page: questions **34-39 added** (`questions-2026-12-22/`; page intro dated line, as for 29 and 30-33 — the page has no colours);
+  1-33 untouched and still answered. `build/PO-QUESTIONS-OPEN.md` row added.
+- Sheet rows TP-76..TP-96 kept locally only (`TECH-PLAN-SHEET-ROWS-LOCAL.json`, drafts replaced by their C-ids); no Google Sheet write.
+- "ST-S-10005595 Shop" kept on staging (coordinator OK; reason in `staging-before-2026-12-22/MANIFEST.*`).
