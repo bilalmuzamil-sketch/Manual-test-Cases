@@ -1,0 +1,26 @@
+{
+  "area": "Ship To",
+  "context": "S5-N2: \"In history mode the field is read-only and shown only when it differs from the customer's own address.\" Tech plan revision 10 (Phase 9) fixes a defect where history mode showed every Ship To as different. The fix compares with the customer's address only \"when the history payload's company carries them\"; if it does not, it treats the company \"as 'not loaded'\". For older versions saved without the customer's address, a Ship To that is really the customer's own address may then show on the card in history mode. The PRD gives no exception. Our new test \"In history mode a Ship To equal to the customer's own address is not shown\" uses a work order whose versions are made after the release, so it does not depend on this answer and is not held.",
+  "held_cases": [],
+  "n": 39,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Compare with the customer's address as it is today, so a Ship To equal to it is still hidden.",
+      "why": "it keeps S5-N2 true for every version, and the customer's current address is the best thing available"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Show the Ship To (the plan's \"not loaded\" way). Add \"when the saved version holds the customer's address\" to S5-N2.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "When an old saved version of a work order does not hold the customer's address, what should history mode do with the Ship To?",
+  "story": "Story 5 (Ship To on the work order)",
+  "title": "History mode when the saved version has no customer address (tech plan vs PRD)",
+  "waiting": 0,
+  "where": "Ship To PRD version 33 S5-N2; tech plan revision 10 (21 Dec 2026) Phase 9"
+}

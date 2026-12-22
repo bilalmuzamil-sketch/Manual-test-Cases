@@ -1,0 +1,26 @@
+{
+  "area": "Ship To",
+  "context": "PRD S5-E3: \"If the change cannot be saved or the invoice cannot be created, a message says why.\" The PRD gives no wording. Tech plan revision 10 (D40; Phase 10) gives two exact messages, and in both cases no invoice is created: when the Ship To save failed, \"Invoice not created. The Ship To change could not be saved.\"; when the save is paused because there is no connection, \"Invoice not created. The Ship To change is waiting for a connection.\" Our Create Invoice timing tests check that \"a message says why\", the PRD's words; no test names the exact text until this is answered.",
+  "held_cases": [],
+  "n": 36,
+  "options": [
+    {
+      "k": "a",
+      "rec": true,
+      "t": "Yes, add both to S5-E3. A tester can produce the second one by turning off the computer's network just before clicking Create Invoice, and we add a test for that.",
+      "why": "they say exactly what happened, so the user knows what to do"
+    },
+    {
+      "k": "b",
+      "rec": false,
+      "t": "Different words: please give them.",
+      "why": ""
+    }
+  ],
+  "pictures": [],
+  "stem": "Are these the two messages users should see when Create Invoice cannot go ahead because of the Ship To change: \"Invoice not created. The Ship To change could not be saved.\" and \"Invoice not created. The Ship To change is waiting for a connection.\"?",
+  "story": "Story 5 (Ship To on the work order)",
+  "title": "The two messages when Create Invoice cannot go ahead",
+  "waiting": 0,
+  "where": "Ship To PRD version 33 S5-E3; tech plan revision 10 (21 Dec 2026) D40, Phase 10"
+}
