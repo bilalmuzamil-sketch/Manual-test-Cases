@@ -1883,6 +1883,23 @@ Possible answers:
 
 ---
 
+## Question 118 — Can a PO with a work order be closed as "Receive As Order Fulfilled" after the release?
+
+- Added 22 Dec 2026 (QA lead, PR-S15-S20: "Ask Ammar (Recommended)"). Drafted; not on the question page yet.
+- PRD ids: PRD v146 S15-R5, S1-R29, S5-R5, Changes from today; PRD Validation page question 6 (21 Dec 2026); staging 22 Dec 2026
+- Held cases: PR-S15-S20
+
+Today only an inventory PO can be closed short with "Receive As Order Fulfilled": Receive Parts asks for the Delivery status only when the PO has no work order. After the release, can a PO with a work order be closed as fulfilled at all? And if it can, does its job part that is still not received show "Awaiting" and appear on the Tasks Receive tab?
+
+Your answer to PRD Validation question 6 (21 Dec 2026) keeps today's behaviour and adds: "A job part that still shows Awaiting shows on the Receive tab under S1-R29, as any Awaiting part does." The PRD says: S15-R5: "At release, existing open POs retain their numbers, vendors, recorded quantities and purchasing commitments and remain treated as placed until resolved. Their unreceived parts show on the Tasks Receive tab like any PO’s. Staff can sort by PO Created to find them (S1-R54)." S1-R29, Receive: "ordered (Awaiting), until it is received. A part whose PO line is placed stays here until it is received or its placement is undone or cancelled, even if its line is no longer approved. On the work order it shows Awaiting with Receive while its PO line is placed." S5-R5: "Neither Receive Parts nor the bulk receive page asks for today’s Delivery status after a short receipt; the rest stays on the PO until it arrives or is cancelled with Cancel." Changes from today: "Today a short receipt asks for the Delivery status, and Fulfilled writes the shortfall off and closes the PO." On staging (22 Dec 2026, before the release) we found that Receive Parts offers "Receive As Order Fulfilled" only on an inventory PO; a PO with a work order is received with no fulfilled choice, so no job part can be left "Awaiting" on a PO closed as fulfilled. Why it matters: one test checks that such a part shows on the Receive tab after the release. It is on hold until you answer, because the record it needs can't be made today.
+
+Possible answers:
+- a) No. Only an inventory PO can be closed as fulfilled, as today, so a job part is never left "Awaiting" on a PO closed as fulfilled. A job part stays on the Receive tab until it is received or cancelled.  (Recommended: This matches today's app and S5-R5 (no Delivery status question after the release). The test for an "Awaiting" job part on a fulfilled PO would then be removed, because that state can't happen; "Awaiting" parts on the Receive tab are already tested elsewhere.)
+- b) Yes. Staff can close a PO with a work order as fulfilled (please name the screen); its job part keeps "Awaiting" and shows on the Receive tab, as your answer to PRD Validation question 6 says.
+- c) Yes, but closing it as fulfilled marks the job part Received, so it does not show on the Receive tab.
+
+---
+
 ## Appendix A — Withdrawn (not for the page; kept for the record)
 
 Raised by the "What must not change" worker and withdrawn the same day because the sources already answer them (copied from `drafts/PO-QUESTIONS-W8.md`):

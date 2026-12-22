@@ -8754,12 +8754,12 @@
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Release-day PO: Delete PO keeps the received part, rest goes to Auth To Order",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
-   "Work at one location on staging.",
+   "Sign in as the user \"PR-S5-42 Tester\" (role \"PR-S5-42 Role\") whose role has 'Vendor and order management → View', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'; the app also gives it 'Vendor and order management → Create & Edit', which it adds with 'Delete'.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-42 Vendor\".",
-   "On staging, before the feature is deployed there, have a work order created for this test for customer \"PR-S5-42 Customer\" with one approved line whose PO holds \"PR-S5-42 Radiator\" (received on vendor invoice \"PR-S5-42-INV\") and \"PR-S5-42 Hose\" (ordered, not received) from \"PR-S5-42 Vendor\", still open when the feature is deployed.",
-   "Start on staging, after the feature is deployed, on the work order's PO detail page."
+   "On staging, before the feature was deployed there, work order S2-48295 was made for customer \"PR-S5-42 Customer\" with one approved line whose PO S2-48295 holds \"PR-S5-42 Radiator\" (received on vendor invoice \"PR-S5-42-1\") and \"PR-S5-42 Hose\" (ordered, not received) from \"PR-S5-42 Vendor\"; the PO is still open.",
+   "Start on staging, after the feature is deployed, on the detail page of PO S2-48295."
   ],
   "steps": [
    "Open the PO's ⋮ menu.",
@@ -8768,7 +8768,7 @@
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Auth To Order\" tab.",
    "Click the \"Receive\" tab.",
-   "Open the work order for \"PR-S5-42 Customer\".",
+   "Open work order S2-48295.",
    "Click the \"Parts\" tab."
   ],
   "expected": [

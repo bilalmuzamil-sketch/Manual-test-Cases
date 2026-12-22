@@ -1,0 +1,139 @@
+{
+ "mode": "dry-run",
+ "gates": {
+  "merge": "problems 0",
+  "readiness": "exit 0",
+  "timing": "PASS (exit 0)"
+ },
+ "updates": {
+  "PR-S14-48": {
+   "id": 10007787,
+   "fields": [
+    "preconditions",
+    "expected",
+    "before pictures"
+   ]
+  },
+  "PR-S15-S11": {
+   "id": 10007425,
+   "fields": [
+    "preconditions",
+    "steps",
+    "expected"
+   ]
+  },
+  "PR-S15-S12": {
+   "id": 10007426,
+   "fields": [
+    "preconditions",
+    "steps",
+    "expected"
+   ]
+  },
+  "PR-S15-S13": {
+   "id": 10007427,
+   "fields": [
+    "preconditions",
+    "steps",
+    "expected"
+   ]
+  },
+  "PR-S5-42": {
+   "id": 10006895,
+   "fields": [
+    "preconditions",
+    "steps"
+   ]
+  },
+  "PR-S15-S19": {
+   "id": 10007790,
+   "fields": [
+    "preconditions",
+    "steps"
+   ]
+  },
+  "PR-S15-S20": {
+   "id": 10007791,
+   "fields": [
+    "preconditions",
+    "expected"
+   ]
+  },
+  "PR-S15-S21": {
+   "id": 10007792,
+   "fields": [
+    "preconditions"
+   ]
+  },
+  "PR-S15-S22": {
+   "id": 10007793,
+   "fields": [
+    "preconditions"
+   ]
+  },
+  "PR-S19-12": {
+   "id": 10007796,
+   "fields": [
+    "preconditions"
+   ]
+  }
+ },
+ "identical": [],
+ "refused": [],
+ "no_change": {
+  "PR-S15-S18": {
+   "id": 10007789,
+   "differs_from_draft": [],
+   "refusal_checks": "none"
+  },
+  "PR-INV-097": {
+   "id": 10007779,
+   "differs_from_draft": [],
+   "refusal_checks": "none"
+  }
+ },
+ "before_pictures": {
+  "PR-S14-48": {
+   "id": 10007787,
+   "replaces_existing_block": false,
+   "existing_pictures": 0,
+   "pictures": [
+    "PR-S14-48b/01-inventory-list.png",
+    "PR-S14-48b/02-new-inventory-part-form.png",
+    "PR-S14-48b/03-form-filled.png",
+    "PR-S14-48b/04-duplicate-message.png"
+   ],
+   "captions": [
+    "Inventory list opened from \"Inventory\" in the Parts left navigation (signed in as PR-S14-48b Tester)",
+    "The empty \"New Inventory Part\" form",
+    "Part number \"pr-s14-48 ab*12\" and description \"PR-S14-48 Seal Copy\" typed, before saving",
+    "\"Before\" picture: after Save, a red message at the bottom right reads \"PR-S14-48-AB12 already exists at this location. Please try to resolve this.\" and the form stays open (nothing saved). The message names the stored number PR-S14-48-AB12 in capitals with dashes, not the typed \"pr-s14-48 ab*12\"."
+   ],
+   "header": "Before files (taken on staging on 12/22/2026, before the PO and Receiving release reached staging; staging version v26.50.3-b388dda; location Staging Heavy Duty - 9919; app time zone setting and browser time zone America/Edmonton (Mountain Time); signed in as PR-S14-48b Tester (role PR-S14-48b Role)): Records made for this test on staging: Parts: PR-S14-48-AB12 (\"PR-S14-48 Seal\").",
+   "date": "12/22/2026",
+   "version": "v26.50.3-b388dda"
+  }
+ },
+ "run99": {
+  "items_before": 1042,
+  "remove": [
+   [
+    "PR-S15-S20",
+    10007791
+   ]
+  ],
+  "kept_held": [],
+  "add": [],
+  "reversion": [
+   10007787,
+   10007425,
+   10007426,
+   10007427,
+   10006895,
+   10007790,
+   10007792,
+   10007793,
+   10007796
+  ]
+ }
+}
