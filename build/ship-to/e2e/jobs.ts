@@ -1,6 +1,7 @@
 // jobs.ts — makes the work orders / part sales a precondition sentence describes: customer, Ship To, one part line, labor, Bill To, state (Approved, Complete, invoiced, paid …).
 import * as H from './st.js';
 import * as A from '../../bill-to/e2e/fixtures/api.js';
+import * as Parts from '../../bill-to/e2e/fixtures/parts.js';
 import { addPart } from '../../bill-to/e2e/fixtures/parts.js';
 import { settleAfterCreateInvoice, clickCreateInvoice, counterSale } from '../../bill-to/e2e/fixtures/ui.js';
 import { X, pre, shipOn, custId } from './engine.js';
@@ -36,5 +37,5 @@ pre(/^Work at a location whose own tax rate is 5%/, async (x) => { x.vars.loc = 
 pre(/^Make sure ["“]Require Review Before Completion["”] is off/, async (x) => { const d = (await H.call(x.s, '/api/organizations/work-order-settings/view')).j?.data; x.notes.push('work order settings ' + JSON.stringify(d).slice(0, 200)); });
 /** A part sale's part must be authorized on screen before it can be sold (Bill To playbook). */
 export async function partSalePart(x: X, id: string, price: number) { const p = x.s.page; let L = (await H.call(x.s, '/api/work-orders/lines/' + id)).j?.data?.collection || []; if (!L.length) { await A.fixedLine(x.s, id, '0.00'); L = (await H.call(x.s, '/api/work-orders/lines/' + id)).j?.data?.collection || []; }
-  await addPart(x.s, id, L[0].line_id, price, false); const pr = (await import('../../bill-to/e2e/fixtures/parts.js')).lastPartRequestId;
+  await addPart(x.s, id, L[0].line_id, price, false); const pr = Parts.lastPartRequestId;
   await H.openJob(p, id, true); await p.getByRole('tab', { name: /^\s*Parts/ }).first().click(); await p.waitForTimeout(3000); await p.locator('main thead [role=checkbox], main thead .q-checkbox').first().click(); await p.waitForTimeout(800); await p.getByRole('button', { name: /^Authorize$/ }).first().click(); await p.waitForTimeout(3500); return pr; }

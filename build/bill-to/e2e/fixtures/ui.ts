@@ -83,7 +83,7 @@ export async function openJob(page: Page, id: string, partSale = false) {
   // ignored it and the window stayed for 20 s. closeNewLine() lets it finish opening, clicks, and checks it really went (up to 4 tries).
   await page.addLocatorHandler(nl, async (d) => { await closeNewLine(d); }); autoNewLine.set(page, nl);
   await page.locator('.q-dialog:visible').first().waitFor({ state: 'visible', timeout: 2500 }).catch(() => {});
-  for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click().catch(() => {}); await page.waitForTimeout(600); } }
+  for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click({ timeout: 3_000 }).catch(() => {}); await page.waitForTimeout(600); } }   // 23 Dec 2026: 3 s, not the page's 60 s — the handler above may already have closed the window
 }
 export const dlg = (page: Page) => page.locator('.q-dialog:visible').last();
 export const menuItems = (page: Page) => page.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));

@@ -69,7 +69,7 @@ export async function type(page: Page, k: keyof typeof AF, v: string) { const f 
 export async function shutMenu(page: Page) { await page.keyboard.press('Tab'); await page.waitForTimeout(300); }
 export const sel = (page: Page, k: 'state_or_province' | 'country' | 'tax') => page.locator(`[data-test-id=select_ship_to_${k}]`).last();
 export async function selText(page: Page, k: 'state_or_province' | 'country' | 'tax') { return sel(page, k).evaluate((e) => ((e as HTMLInputElement).value || (e.closest('label') as HTMLElement)?.querySelector('.q-field__native')?.textContent || (e as HTMLElement).innerText || '').trim()); }
-export async function choose(page: Page, k: 'state_or_province' | 'country' | 'tax', v: string) { await sel(page, k).click(); await page.waitForTimeout(400); await page.keyboard.type(v.slice(0, 22), { delay: 15 }); await page.waitForTimeout(700);
+export async function choose(page: Page, k: 'state_or_province' | 'country' | 'tax', v: string) { await sel(page, k).click(); await page.waitForTimeout(400); await page.keyboard.type(v.replace(/ \([\d.]+%\)$/, ''), { delay: 15 }); await page.waitForTimeout(700);
   await page.locator('.q-menu:visible .q-item').filter({ hasText: v }).first().click(); await page.waitForTimeout(400); expect(await selText(page, k)).toContain(v); }
 export async function saveAddr(page: Page) { await page.locator('[data-test-id=button_save_ship_to_address]').last().click(); await page.waitForTimeout(1200); }
 /** Steps Name, Address 1, City, ZIP, State/Province starting at number n (five steps, five pictures). */
@@ -78,3 +78,6 @@ export async function fillAddr(page: Page, n: number, a: { name: string; a1: str
   await step(page, n + 4, () => choose(page, 'state_or_province', a.prov ?? BC));
 }
 export const saveCust = async (page: Page) => { await page.locator('[data-test-id=button_save_customer]').last().click(); await expect(page.locator('[data-test-id=dialog_customer]')).toBeHidden({ timeout: 20_000 }); await page.waitForTimeout(1500); };
+
+/** A second browser tab with the same time limits as the first (a new tab has none, so a click on something already gone would wait for ever). */
+export async function newTab(page: Page): Promise<Page> { const p = await page.context().newPage(); p.setDefaultTimeout(25_000); return p; }

@@ -30,6 +30,8 @@ export const ROLE_USERS = {
   noinvview:  { role: 'ZZ BT NoInvView',  off: ['invView'],          email: 'zz.bt.noinvview@qa.shopview.local' },
   nocustview: { role: 'ZZ BT NoCustView', off: ['custView'],         email: 'zz.bt.nocustview@qa.shopview.local' },
   noinvsfd:   { role: 'ZZ BT NoInvSFD',   off: ['invView', 'sfd'],   email: 'zz.bt.noinvsfd@qa.shopview.local' },
+  // Ship To (23 Dec 2026): a full-permission person who can reach the test location only; and one with the other permission gaps its tests name
+  oneloc:     { role: 'ZZ ST OneLoc',     off: [],                   email: 'zz.st.oneloc@qa.shopview.local' },
   noaparcust: { role: 'ZZ BT NoAPARCust', off: ['apar', 'custView'], email: 'zz.bt.noaparcust@qa.shopview.local' },
 } as const;
 export type RoleKey = keyof typeof ROLE_USERS;

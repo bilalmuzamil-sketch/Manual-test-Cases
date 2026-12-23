@@ -13,6 +13,7 @@ def c(a):
     r = subprocess.run(['curl', '-s', '--max-time', '90', '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + a, capture_output=True, text=True)
     try: return json.loads(r.stdout)
     except Exception: return {'raw': r.stdout[:300]}
+def cut(t, n): return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + ' …'
 TYPED = re.compile(r'^(Name|Address 1|Address 2|City|ZIP/Postal Code|State/Province|Country|Contact Phone) (shows|reads) ')
 def one(d):
     j = json.load(open(f'{d}/result.json')); cid = j['id']
@@ -41,8 +42,8 @@ def one(d):
             f = alt[0]
         k += 1; pic[s] = k; ls = [l for l in L if share[l['step']] == s]; marks = []
         for l in ls:
-            if l.get('box') and l['step'] == s or (l.get('box') and TYPED.match(l['was'])): b = l['box']; marks += ['--mark', f"{b[0]},{b[1]},{b[2]},{b[3]}:good:Step {l['step']}: {l['was'][:170]}"]
-        ttl = f"Screenshot {k} · Step {ls[0]['step'] if ls[0]['step'] == s else str(ls[0]['step']) + '–' + str(s)} · Ship To test site: " + ' '.join(l['was'] for l in (ls[:2] if ls[0]['step'] == s else ls[-1:]))[:150]
+            if l.get('box') and l['step'] == s or (l.get('box') and TYPED.match(l['was'])): b = l['box']; marks += ['--mark', f"{b[0]},{b[1]},{b[2]},{b[3]}:good:Step {l['step']}: {cut(l['was'], 170)}"]
+        ttl = f"Screenshot {k} · Step {ls[0]['step'] if ls[0]['step'] == s else str(ls[0]['step']) + '–' + str(s)} · Ship To test site: " + cut(' '.join(l['was'] for l in (ls[:2] if ls[0]['step'] == s else ls[-1:])), 150)
         out = f'{PICS}/{cid}-Screenshot-{k}.png'; jobs.append((f, out, ttl, marks[:12]))
     for f, out, ttl, marks in jobs:
         if os.path.exists(out): os.remove(out)
@@ -51,7 +52,7 @@ def one(d):
     when = datetime.fromtimestamp(os.path.getmtime(f'{d}/result.json'), timezone.utc).strftime('%d %b %Y, %H:%M UTC'); title = re.sub(r'^SV-\d+ - ', '', cs['title'])
     site = plan.get(cid, {}).get('site', 'sv13430'); body = [f'Passed - Ship To test site ({site}.qa.shopview.com), build v26.52.0-4188232, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
     for l in L:
-        o = J.get(f"{l['step']}.{l['k']}"); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + o + ' ') if o else ''}→ Verified (Screenshot {pic[share[l['step']]]})")
+        o = J.get(f"{l['step']}.{l['k']}") or l.get('seen'); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + o + ' ') if o else ''}→ Verified (Screenshot {pic[share[l['step']]]})")
     sx = 'x' + j['stamp']; body.append(f'- Names on the screenshots carry "{sx}" after the number, because every run makes its own records.')
     for n in j.get('notes', []):
         if 'slowed by 5 seconds' in n: body.append('- To see the short moment while the change is saving, the save was slowed by 5 seconds in the test browser only.')
