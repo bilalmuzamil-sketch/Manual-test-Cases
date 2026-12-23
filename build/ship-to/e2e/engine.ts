@@ -137,7 +137,7 @@ export async function makeCustomer(x: X, t: string, name: string) {
   const rest = t.slice(t.indexOf(name) + name.length + 1); const extra: any = { ...H.CA, address_1: `${++addrNo} Orchard Road` }; const before = rest.split(/saved Ship To address/)[0];
   const own = before.match(new RegExp(`(?:own (?:full )?address(?: is| at)?|with the address|with address|its address is) ${ADR}`)); const cc = rest.match(/^,? ?(?:whose own address is )?in (?:the )?(Canada|United States|Australia|New Zealand)/);
   if (own) Object.assign(extra, { address_1: own[2] || own[1], address_2: own[3] || null, city: own[4], state_or_province: own[5], postal_code: own[6], country_code: own[7] ? CC[own[7]] : isUS(own[5]) ? 'US' : 'CA' });
-  else if (cc && cc[1] !== 'Canada') extra.country_code = CC[cc[1]];
+  if (cc && cc[1] !== 'Canada' && !own?.[7]) extra.country_code = CC[cc[1]];
   const us = before.match(/in the United States \(([A-Za-z ]+), ([A-Za-z ]+) (\d{5})\)/); if (us) Object.assign(extra, { address_1: '500 Main Avenue', city: us[1], state_or_province: us[2], postal_code: us[3], country_code: 'US' });
   const ph = before.match(/Phone (?:typed as )?["“]?([()\d -]{7,})["”]?/); if (ph) extra.telephone = ph[1].trim(); const nt = before.match(/Notes ["“]([^"”]+)["”]/); if (nt) extra.notes = nt[1];
   if (x.c.pre.some((l) => /part sold at|labor/.test(l))) Object.assign(extra, { shop_supplies_charge: 0, min_shop_supplies_charge: 0, max_shop_supplies_charge: 0 });

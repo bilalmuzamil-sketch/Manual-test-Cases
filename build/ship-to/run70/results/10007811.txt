@@ -1,0 +1,28 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:37 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Edit Asset is refused when Edit Customer saved the same new Name first. → Passed
+- Step 1: The customer page opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2)
+- Step 3: The Ship To list opens. → Verified (Screenshot 3)
+- Step 4: The Add Address window opens. → Verified (Screenshot 4)
+- Step 5: Name shows "ST-TP-9 Yard". → Verified (Screenshot 5)
+- Step 6: Address 1 shows "1309 Main Street". → Verified (Screenshot 5)
+- Step 7: City shows "Vernon". → Verified (Screenshot 5)
+- Step 8: State/Province shows "British Columbia". → Verified (Screenshot 5)
+- Step 9: ZIP/Postal Code shows "V1T 3D9". → Verified (Screenshot 5)
+- Step 10: The Add Address window closes; "ST-TP-9 Yard" is held in Edit Customer, not saved yet. → Verified (Screenshot 6)
+- Step 11: The asset page opens in the second tab. → Verified (Screenshot 7)
+- Step 12: The Edit Asset window opens. → Verified (Screenshot 8)
+- Step 13: The list shows the customer row and "Add Address" only. → Verified (Screenshot 9)
+- Step 14: The Add Address window opens. → Verified (Screenshot 10)
+- Step 15: Name shows "ST-TP-9 Yard". → Verified (Screenshot 11)
+- Step 16: Address 1 shows "2309 Main Street". → Verified (Screenshot 11)
+- Step 17: City shows "Vernon". → Verified (Screenshot 11)
+- Step 18: State/Province shows "British Columbia". → Verified (Screenshot 11)
+- Step 19: ZIP/Postal Code shows "V1T 3E9". → Verified (Screenshot 11)
+- Step 20: The Add Address window closes and the "Ship To" field reads "ST-TP-9 Yard"; it is held until the asset is saved. → Verified (Screenshot 12)
+- Step 21: The Edit Customer window closes: "ST-TP-9 Yard" at 1309 Main Street is now a saved address. → Verified (Screenshot 13)
+- Step 22: "Name already used" shows in the Edit Asset window in red, and the window stays open: the customer already has a saved address named "ST-TP-9 Yard". → Verified (Screenshot 14)
+- Step 22: Nothing from this save is kept. → Verified (Screenshot 14)
+- Step 23: The asset's details show no "Ship To:" line: the asset was not pointed at a second "ST-TP-9 Yard". → Verified (Screenshot 15)
+- Names on the screenshots carry "x7580" after the number, because every run makes its own records.
+- Note: the message shows as the red pop-up at the bottom right of the page (the app shows two: "Name already used" and "Failed to save asset. Name already used"), and it fades after about 5 seconds. The earlier Blocked result of this test was my mistake: its picture was taken after the message had faded.

@@ -1,0 +1,24 @@
+{
+ "case": "10005852",
+ "status": 5,
+ "defects": "SV-14834, SV-14836",
+ "lines": [
+  "**Failed at step 2** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:40 UTC.",
+  "- **Step 2: the Ship To field is below Notes, under a divider line.** The test and the approved picture have it above Notes, right after Licence Plate and Color. (Screenshot 1)",
+  "- **Step 2: the line under the field is black.** It should be grey. (Screenshot 1)",
+  "- Fails against: the approved design, page 7: \"Ship To above Notes\".",
+  "- What to do: run this test again when both tickets are fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14834",
+  "The colour of the line: https://shopview.atlassian.net/browse/SV-14836"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/d3/asset.png",
+   "title": "Step 2 · Edit Asset",
+   "marks": [
+    "1030,1445,1140,90:bad:Ship To is below Notes. The approved design has it above Notes.",
+    "1030,1537,1140,85:bad:This line is black. It should be grey."
+   ]
+  }
+ ]
+}

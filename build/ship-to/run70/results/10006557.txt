@@ -1,0 +1,18 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:26 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Edit Address stays open until the edit has saved, then the new address is used. → Passed
+- Step 1: Work order ST-T8 opens. → Verified (Screenshot 1)
+- Step 2: The "Ship To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The Ship To list shows "ST-T8 Yard" with an edit icon. → Verified (Screenshot 3)
+- Step 4: The "Edit Address" window opens with Address 1 "1808 Water Street" and Taxes "ST-T8 PST". → Verified (Screenshot 4)
+- Step 5: Address 1 reads "2808 Water Street". → Verified (Screenshot 5)
+- Step 6: Taxes reads "ST-T8 HST". → Verified (Screenshot 6)
+- Step 7: The Edit Address window stays open until the edit has saved, then closes without asking about other documents. The address can't be picked before that. → Verified (Screenshot 7)
+- Step 8: The Ship To list opens with "ST-T8 Yard" in it. → Verified (Screenshot 8)
+- Step 9: The field reads "ST-T8 Yard" and its hint line reads "2808 Water Street, Kelowna". → Verified (Screenshot 9)
+- Step 9: A toast reads "Tax changed to ST-T8 HST (12%).". → Verified (Screenshot 9)
+- Step 10: The tax is "ST-T8 HST": $12.00 on $100.00, total $112.00. It is not "ST-T8 PST" ($7.00). → Verified (Screenshot 10)
+- Step 11: Work order ST-T8 opens again. → Verified (Screenshot 11)
+- Step 12: The "Ship To" field still reads "ST-T8 Yard" with the hint line "2808 Water Street, Kelowna": the edited address is the one saved on the work order. → Verified (Screenshot 12)
+- Step 12: If the work order could not take the edited address, a message said why. → Verified (Screenshot 12)
+- Names on the screenshots carry "x8509" after the number, because every run makes its own records.
+- To see the short moment while the change is saving, the save was slowed by a few seconds in the test browser only.

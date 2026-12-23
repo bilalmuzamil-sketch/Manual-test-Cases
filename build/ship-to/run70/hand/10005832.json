@@ -1,0 +1,31 @@
+{
+ "case": "10005832",
+ "status": 5,
+ "defects": "SV-14833",
+ "lines": [
+  "**Failed at step 2** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:26 UTC (work order S13430-24250).",
+  "- **Step 2: the chosen address is not the highlighted one.** The work order ships to Kelowna Yard. In the open list Kelowna Yard has the check mark, but Calgary Yard is highlighted in grey. (Screenshot 1)",
+  "- **It matters:** pressing Enter now saves Calgary Yard on the work order, although nobody picked it. (Screenshot 2)",
+  "- How to see it: give a customer three saved addresses, choose one that is not the first A to Z, reload the work order, click the Ship To field and wait until all addresses are listed.",
+  "- In Edit Customer the same list highlights the chosen address correctly.",
+  "- Fails against: the approved picture st-p04-wo-list-1-new.png attached to this test, and its expected result: the chosen row \"has the blue check mark and light-blue background\".",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14833"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/d1/a-2.png",
+   "title": "Step 2 · The Ship To list is open; Kelowna Yard is the chosen address",
+   "marks": [
+    "78,1526,644,116:bad:Calgary Yard is highlighted, but it is not the chosen address."
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/d1/a-3.png",
+   "title": "After pressing Enter · The Ship To is now Calgary Yard",
+   "marks": [
+    "78,1290,460,155:bad:Enter saved Calgary Yard. Nobody picked it."
+   ]
+  }
+ ]
+}

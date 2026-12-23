@@ -16,7 +16,7 @@ import json; HOLD = json.load(open('../run70/hold.json'))   # tests held back on
 rows = []
 for r in csv.DictReader(open('../run70/PLAN.csv')):
     if r['status'] == 'Skipped': continue
-    m = re.match(r'^\s*(SV-\d+)\s*-\s+', r['title']); ticket = m.group(1) if m else ''; title = r['title'][m.end():] if m else r['title']
+    m = re.match(r'^\s*((?:SV-\d+[,\s]*)+)-\s+', r['title']); ticket = m.group(1).strip() if m else ''; title = r['title'][m.end():] if m else r['title']
     s, w = r['status'], ''
     if s == 'Passed': st = 'Passed'
     elif s == 'Failed': st, w = 'Failed', 'Developer fix' + (f' ({ticket})' if ticket else '')

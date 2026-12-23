@@ -1,0 +1,82 @@
+{
+ "claim": "On a work order, opening the Ship To list highlights the first saved address instead of the chosen one once the addresses have loaded, and Enter then saves that other address on the work order.",
+ "title": "Ship To – Work Order List Highlights the First Address Instead of the Chosen One, and Enter Saves It",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "Full list loaded before Enter",
+    "value": "4 rows on screen before the key was pressed",
+    "why_it_could_cause_this": "pressing Enter while only the chosen address is listed changes nothing, which would hide or fake the result"
+   },
+   {
+    "setting": "Mouse position",
+    "value": "on the field, not over the list; same highlight with the mouse moved away",
+    "why_it_could_cause_this": "a hovered row is highlighted too"
+   }
+  ],
+  "what_would_make_this_my_fault": "the mouse resting on the first address, or a list still loading",
+  "how_ruled_out": "highlight read with the mouse on the field and again away from the list (19:09 UTC); list waited for until all 4 rows showed; the save request carried the other address's id and the work order read back holds it",
+  "finding_gate": "n/a: seen on the screen, in the save request and in the saved work order"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-23",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging. The nearest existing list, Bill To on Staging, highlights the chosen payer (seen 23 Dec 19:11 UTC)."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Ship To PRD (Confluence 1044676610) and the approved picture st-p04-wo-list-1-new.png attached to test 10005832",
+   "version": "38",
+   "section": "S6-R3 and the design row for the work order list",
+   "read_on": "2026-12-23",
+   "quote": "S6-R3: The current pick shows a check mark. Picture caption: The same list as Edit Customer, 320px wide, the current pick checked, Add Address last. The picture shows the current pick highlighted in light blue."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "\"Ship To\" list, since 5 Dec, 12 messages read (channel fs-bill-to-ship-to and DMs): nothing on the highlight or Enter",
+  "jira_search": "project = SV AND text ~ \"Ship To\" AND created >= -60d, Story Defect and Bug: 2 read, neither about this list",
+  "newest_po_statements": "none found on the highlight; Chris Ward's 51 + 7 answers of 23 Dec do not mention it",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Edit Customer, same Ship To list: the chosen address is the highlighted row",
+   "Bill To list on a Staging work order: the chosen payer is the highlighted row"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 5,
+  "build": "v26.52.0-4188232",
+  "last_reproduced_at": "2026-12-23T19:27:00+00:00",
+  "evidence": "S13430-24250 and S13430-24251 (save request and saved record), S13430-24232, and two probes at 19:09 and 19:10 UTC"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"Ship To\" AND created >= -60d AND issuetype in (Story Defect, Bug)",
+  "results_read": 2,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13632",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "a work order's delivery address and its tax change to an address nobody picked"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "click the Ship To field, press Enter"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the Ship To list is on the work order card in v26.52.0-4188232"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}

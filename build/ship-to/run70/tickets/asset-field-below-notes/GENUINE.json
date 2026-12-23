@@ -1,0 +1,77 @@
+{
+ "claim": "In New Asset and Edit Asset the Ship To field is below Notes, not above it.",
+ "title": "Design - Ship To – Field Is Below Notes in New Asset and Edit Asset Instead of Above It",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "window",
+    "value": "1600x1000, 100% zoom",
+    "why_it_could_cause_this": "a narrow window can reorder fields; this one keeps the order at any width"
+   }
+  ],
+  "what_would_make_this_my_fault": "an old picture, or a design that was changed later",
+  "how_ruled_out": "looked at on the screen today and compared with the design canvas read live today",
+  "finding_gate": "n/a: seen on the screen"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-23",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "the live Ship To design canvas (https://claude.ai/artifact/HC9U71xpYkPs6MA1NbPunL, version of 22 Dec 2026 15:15 UTC) and PRD v38",
+   "version": "38",
+   "section": "page 7, \"Edit Asset: Ship To field\"",
+   "read_on": "2026-12-23",
+   "quote": "Ship To above Notes: \"New work orders and part sales with this asset ship to this address. Existing ones don't change.\""
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "\"Ship To\" design words since 10 Dec: 20 messages read (fs-bill-to-ship-to and DMs); nothing about this. Chris's \"as-built is fine\" of 17 Dec is Bill To question 47 (Change under the payer's name), where two pictures disagreed; here no source disagrees",
+  "jira_search": "project = SV AND text ~ \"Ship To\" AND created >= -60d, Story Defect and Bug: 3 read, none about this",
+  "newest_po_statements": "none on this point",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Approved picture of Edit Asset: Ship To between Color and Notes",
+   "Approved picture of New Asset: the same"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 3,
+  "build": "v26.52.0-4188232",
+  "last_reproduced_at": "2026-12-23T19:41:00+00:00",
+  "evidence": "Edit Asset 18:30 and 19:40 UTC, New Asset 19:41 UTC"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"Ship To\" AND created >= -60d AND issuetype in (Story Defect, Bug)",
+  "results_read": 3,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13633",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the design says in words where the field goes"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "open the window"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the field and lists are in v26.52.0-4188232"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "case": "10005808",
+ "status": 5,
+ "defects": "SV-14835",
+ "lines": [
+  "**Failed at step 2** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:40 UTC.",
+  "- **Step 2: the check mark of the chosen address is at the right, above the pencil.** The test and the approved picture have it at the left of the name. (Screenshot 1)",
+  "- How to see it: open Edit Customer for a customer with a default Ship To address and click the Ship To field.",
+  "- Fails against: the approved design picture attached to this test (st-p02-customer-list-1-new.png).",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14835"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/d3/editlist.png",
+   "title": "Step 2 · The Ship To list in Edit Customer",
+   "marks": [
+    "2050,925,95,110:bad:The check mark is here, above the pencil. The approved picture has it at the left of the name."
+   ]
+  }
+ ]
+}

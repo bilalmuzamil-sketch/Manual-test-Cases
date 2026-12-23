@@ -1,0 +1,13 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:28 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Change Customer right after a Ship To change resets the Ship To. → Passed
+- Step 1: Work order ST-T5 opens. → Verified (Screenshot 1)
+- Step 2: The "Ship To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The field reads "ST-T5 Old Yard". → Verified (Screenshot 3)
+- Step 4: The Change Customer window opens. → Verified (Screenshot 4)
+- Step 5: "ST-T5 New" is picked. → Verified (Screenshot 5)
+- Step 6: The customer reads "ST-T5 New" and the "Ship To" field reads "This customer": the Ship To reset to the new customer, who has no default. → Verified (Screenshot 6)
+- Step 7: The tax is "ST-T5 PST": $7.00 on $100.00, total $107.00. It is not "ST-T5 HST". → Verified (Screenshot 7)
+- Step 8: A "Ship To changed" entry reads "This customer → ST-T5 Old Yard · 1805 Water Street · Kelowna, British Columbia V1Y 9P6". → Verified (Screenshot 8)
+- Step 8: A later "Ship To changed" entry reads "ST-T5 Old Yard · 1805 Water Street · Kelowna, British Columbia V1Y 9P6 → This customer", with the customer change entry. → Verified (Screenshot 8)
+- Names on the screenshots carry "x1942" after the number, because every run makes its own records.
+- To see the short moment while the change is saving, the save was slowed by a few seconds in the test browser only.
