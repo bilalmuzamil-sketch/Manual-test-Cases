@@ -43,13 +43,24 @@ AUTOMATION: HOLD - not manually testable (developer/automated check only); run f
 ### item 396652 · case 10005594 · An address saved before the checks opens with State/Province empty
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
- - This check needs a saved Ship To address stored with a State/Province outside its country's list, which only older data can hold.
+ - On the QA site sv13430, customer "Test-SV-13430 Shop A" has the saved Ship To address "Old Canada Texas": 1375 Border Road, Ottawa, K1A 0B1, stored with Country Canada and State/Province Texas. A developer put it there, because only older data can hold such an address.
+ - Do not save this address with a new State/Province: it cannot be made again on the screen.
 STEPS:
-- Open that address in Edit Address.
+- Open the customer page of "Test-SV-13430 Shop A" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click the edit icon of "Old Canada Texas", then click "Save" in the Edit Address window without picking a State/Province.
 EXPECTED:
 Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens with "Old Canada Texas" listed.
+Step 4:
  - State/Province is empty and must be picked again before Save.
-AUTOMATION: HOLD - needs an old address a developer must put on the test site; released when Dipesh adds it
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 396653 · case 10005595 · An address saved without a country opens in Canada or United States
 PRE:
@@ -266,9 +277,9 @@ Step 1:
 Step 2:
  - The credit reaches QuickBooks as a credit memo.
 Step 3:
- - Both hold their invoice's Ship To: street "1316 Ellis Street", Address 2 "Unit 5", city "Kelowna", "British Columbia" by full name, "V1Y 8F6" and the country Canada.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen yet: the shipping address QuickBooks stores on the two credit memos.
-AUTOMATION: HOLD - not manually testable (developer/automated check only); released by a new QuickBooks sign-in (asked the QA lead 12/23/2026)
+ - Both hold their invoice's Ship To: street "1316 Ellis Street", Address 2 "Unit 5", city "Kelowna", "British Columbia" by full name, "V1Y 8F6" and the country Canada. QuickBooks does not show the country of a Canadian address.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 712488 · case 10007839 · In the US QuickBooks stores the invoice's Ship To on its credit memos
 PRE:
@@ -288,5 +299,95 @@ Step 2:
  - The credit reaches QuickBooks as a credit memo.
 Step 3:
  - Both hold their invoice's Ship To: street "9 Frank H Ogawa Plaza", Address 2 "Unit 5", city "Oakland", "California" by full name, "94612" and the country United States.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen yet: the shipping address QuickBooks stores on the two credit memos.
-AUTOMATION: HOLD - not manually testable (developer/automated check only); released by a new QuickBooks sign-in (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
+
+### item 712504 · case 10007897 · Create Invoice shows why no invoice was made when the Ship To did not save
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-V37-9 Shop", with a saved Ship To address "ST-V37-9 Yard" (3709 Water Street, Kelowna, British Columbia V1Z 3B9).
+ - Have a work order and a part sale for "ST-V37-9 Shop" created for this test, each with one part sold at $100.00 and no fees or discounts, ready to invoice, whose Ship To reads "This customer" (work order ST-V37-9-1, part sale ST-V37-9-2).
+ - This check needs a Ship To change that fails to save, which a tester cannot cause by hand.
+STEPS:
+- On work order ST-V37-9-1, change the Ship To to "ST-V37-9 Yard" while the save is made to fail.
+ - Click "Create Invoice".
+ - Do the same on part sale ST-V37-9-2: change the Ship To while the save is made to fail.
+ - Click "Create Invoice" on the part sale.
+EXPECTED:
+Step 1:
+ - The app's standard error toast shows and the "Ship To" field goes back to "This customer".
+Step 2:
+ - No invoice is created.
+ - The message reads "Invoice not created. The Ship To change could not be saved."
+Step 3:
+ - The app's standard error toast shows and the "Ship To" field goes back to "This customer".
+Step 4:
+ - No invoice is created.
+ - The message reads "Invoice not created. The Ship To change could not be saved."
+AUTOMATION: HOLD - not manually testable (developer/automated check only)
+
+### item 712505 · case 10007905 · In Canada a refunded credit's credit memo keeps the invoice's Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-V37-17 Shop", with a saved Ship To address "ST-V37-17 Yard" at 3717 Ellis Street, Address 2 "Unit 7", Kelowna, British Columbia V1Z 3C7, Canada.
+ - Have a work order for "ST-V37-17 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-V37-17 Yard", invoiced, paid and sent to QuickBooks (work order ST-V37-17).
+ - QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the record's own data.
+STEPS:
+- On work order ST-V37-17's Finance tab, click the last three dots at the top right (beside the gear; a paid work order shows no "New Payment"), then "Issue Credit".
+ - Keep the part ticked with its whole quantity and pick "Issue Refund" under Outcome.
+ - Pick "Cash" in Payment Method.
+ - Type "ST-V37-17 part returned" in Reason.
+ - Click "Issue Refund".
+ - Read the shipping address QuickBooks stores on the credit memo.
+ - Read the cheque's own data.
+EXPECTED:
+Step 1:
+ - The "Issue Credit" window opens.
+Step 2:
+ - The window shows the credit's total.
+Step 3:
+ - "Cash" is selected.
+Step 4:
+ - The reason shows.
+Step 5:
+ - The credit reaches QuickBooks as a credit memo plus a cheque.
+Step 6:
+ - It holds the invoice's Ship To: street "3717 Ellis Street", Address 2 "Unit 7", city "Kelowna", "British Columbia" by full name, "V1Z 3C7" and the country Canada. QuickBooks does not show the country of a Canadian address.
+Step 7:
+ - The cheque holds no Ship To address.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
+
+### item 712506 · case 10007906 · In the US a refunded credit's credit memo keeps the invoice's Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-V37-18 Shop", with a saved Ship To address "ST-V37-18 Yard" at 10 Frank H Ogawa Plaza, Address 2 "Unit 7", Oakland, California 94612, United States.
+ - Have a work order for "ST-V37-18 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-V37-18 Yard", invoiced, paid and sent to QuickBooks (work order ST-V37-18).
+ - QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the record's own data.
+STEPS:
+- On work order ST-V37-18's Finance tab, click the last three dots at the top right (beside the gear; a paid work order shows no "New Payment"), then "Issue Credit".
+ - Keep the part ticked with its whole quantity and pick "Issue Refund" under Outcome.
+ - Pick "Cash" in Payment Method.
+ - Type "ST-V37-18 part returned" in Reason.
+ - Click "Issue Refund".
+ - Read the shipping address QuickBooks stores on the credit memo.
+ - Read the check's own data.
+EXPECTED:
+Step 1:
+ - The "Issue Credit" window opens.
+Step 2:
+ - The window shows the credit's total.
+Step 3:
+ - "Cash" is selected.
+Step 4:
+ - The reason shows.
+Step 5:
+ - The credit reaches QuickBooks as a credit memo plus a check.
+Step 6:
+ - It holds the invoice's Ship To: street "10 Frank H Ogawa Plaza", Address 2 "Unit 7", city "Oakland", "California" by full name, "94612" and the country United States.
+Step 7:
+ - The check holds no Ship To address.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026

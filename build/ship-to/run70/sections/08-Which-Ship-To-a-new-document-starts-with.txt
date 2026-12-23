@@ -424,45 +424,53 @@ PRE:
 - Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
  - Have a customer created for this test, "ST-S8-19 Shop", with two saved Ship To addresses: "ST-S8-19 Default Yard" (819 Harvey Avenue, Kelowna, British Columbia V1Y 8C1), its default Ship To, and "ST-S8-19 Job Site" (919 Harvey Avenue, Kelowna, British Columbia V1Y 8D1).
  - Have a work order for "ST-S8-19 Shop" created for this test whose Ship To is "ST-S8-19 Job Site", whose status is Complete while its invoice is Paid in full (work order ST-S8-19). Only work orders from before Create Invoice marked work orders Invoiced are like this (Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: "The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it."). New work orders can never reach this state; on a QA site ask a developer to set a paid work order back to Complete keeping its invoice and payment.
+ - On the QA site sv13430 a developer has prepared one: use work order S13430-20950 in place of ST-S8-19. Its customer is Test-SV-13430 Shop A, its Ship To is Test-SV-13430 Hint, and the customer default is Test-SV-13430 Yard. It can be used once.
 STEPS:
 - Open work order ST-S8-19.
  - On its Lines tab click "New Line", type a title (for example "Added after paid") and click "Save & Close". The app puts the new line on a new work order: open it (Work Orders in the top menu; it is the newest work order of "ST-S8-19 Shop" and holds the line you added).
  - Expand the Customer card.
 EXPECTED:
 Step 1:
- - Work order ST-S8-19 opens as Paid.
+ - Work order ST-S8-19 opens as Complete.
 Step 2:
  - A new work order opens (work order ST-S8-19-2).
 Step 3:
  - The "Ship To" field reads "ST-S8-19 Job Site", not the default.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: an old paid work order whose status is Complete (a developer has to set one).
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
-### item 371074 · case 10005699 · Change Customer on an invoiced work order keeps its Ship To
+### item 371074 · case 10005699 · An invoiced work order has no Change Customer until its invoice is reversed
 PRE:
-- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
- - Have two customers created for this test: "ST-S8-20 Old", with a saved Ship To address "ST-S8-20 Old Yard" (820 Harvey Avenue, Kelowna, British Columbia V1Y 8C2), and "ST-S8-20 New", with a saved Ship To address "ST-S8-20 New Yard" (920 Harvey Avenue, Kelowna, British Columbia V1Y 8D2), its default Ship To.
- - Have a work order for "ST-S8-20 Old" created for this test whose Ship To is "ST-S8-20 Old Yard", invoiced and not paid (work order ST-S8-20).
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have two customers created for this test: "ST-S8-20 Old", with a saved Ship To address "ST-S8-20 Old Yard" (820 Harvey Avenue, Kelowna, British Columbia V1Y 8C2), and "ST-S8-20 New", with a saved Ship To address "ST-S8-20 New Yard" (920 Harvey Avenue, Kelowna, British Columbia V1Y 8D2), its default Ship To, and with a contact (the "Change Customer" window lists only customers that have a contact).
+ - Have a work order for "ST-S8-20 Old" created for this test whose Ship To is "ST-S8-20 Old Yard", invoiced, with no payment, deposit or credit applied (so Reverse is allowed) (work order ST-S8-20).
 STEPS:
-- Open work order ST-S8-20.
- - Expand the Customer card.
+- Open work order ST-S8-20 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click the Finance tab.
+ - Click the three dots beside "New Payment" on the Finance tab, then "Reverse", then "Reverse" in the Warning window.
  - Click "Change Customer" (the two arrows at the top right of the Customer card).
- - Pick "ST-S8-20 New".
- - Confirm the change.
+ - Pick "ST-S8-20 New" in the Customer field of the "Change Customer" window.
+ - Click "Update Customer".
 EXPECTED:
 Step 1:
  - Work order ST-S8-20 opens.
 Step 2:
- - The Customer card's expanded section shows.
+ - No "Change Customer" button (the two arrows at the top right of the card) shows.
+ - The "Ship To" field reads "ST-S8-20 Old Yard" and cannot be changed.
 Step 3:
- - The customer picker opens.
+ - The Finance tab shows the invoice.
 Step 4:
- - "ST-S8-20 New" is picked.
+ - The invoice is reversed and the work order is back to Complete.
 Step 5:
+ - The button is back and the "Change Customer" window opens.
+Step 6:
+ - "ST-S8-20 New" is picked.
+Step 7:
  - The customer reads "ST-S8-20 New".
- - The "Ship To" field still reads "ST-S8-20 Old Yard".
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: the "Change Customer" button on an invoiced work order (not shown there).
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+ - The "Ship To" field reads "ST-S8-20 New Yard", the new customer's default.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 371075 · case 10005700 · A default whose tax was deleted brings no tax
 PRE:
@@ -487,7 +495,7 @@ Step 4:
  - The line shows the part at $100.00.
 Step 5:
  - The tax is the location's tax at 5%: $5.00 on $100.00, total $105.00, not 9%.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 667266 · case 10006539 · Reopening a paid work order whose Ship To tax was deleted falls back quietly
@@ -497,10 +505,11 @@ PRE:
  - Have a tax created for this test, "ST-S8-27 Gone" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.
  - Have a customer created for this test, "ST-S8-27 Shop", with Taxes on "Default Tax Settings", no default Ship To, and a saved Ship To address "ST-S8-27 Job Site" (927 Harvey Avenue, Kelowna, British Columbia V1Y 7E8) with Taxes "ST-S8-27 Gone".
  - Have a work order for "ST-S8-27 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S8-27 Job Site", whose status is Complete while its invoice is Paid in full (work order ST-S8-27). Only work orders from before Create Invoice marked work orders Invoiced are like this (Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: "The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it."). New work orders can never reach this state; on a QA site ask a developer to set a paid work order back to Complete keeping its invoice and payment.
+ - The tax "ST-S8-27 Gone" was deleted in Settings → Taxes while work order ST-S8-27 was still Paid, before the developer set it to Complete. A paid work order does not block the delete; a Complete one does.
+ - On the QA site sv13430 use work order S13430-21557 in place of ST-S8-27 (its customer is Test-SV-13430 S27 Shop, its Ship To is Test-SV-13430 S27 Job Site, its deleted tax was Test-SV-13430 S27 Gone). It can be used once.
  - No other work order or part sale uses "ST-S8-27 Gone".
 STEPS:
 - Open Settings → Taxes.
- - Delete "ST-S8-27 Gone".
  - Open work order ST-S8-27.
  - On its Lines tab click "New Line", type a title (for example "Added after paid") and click "Save & Close". The app puts the new line on a new work order: open it (Work Orders in the top menu; it is the newest work order of "ST-S8-27 Shop" and holds the line you added).
  - Expand the Customer card.
@@ -508,22 +517,20 @@ STEPS:
  - Open the Work Order Log from the work order's menu.
 EXPECTED:
 Step 1:
- - "ST-S8-27 Gone" is listed.
+ - Taxes opens and "ST-S8-27 Gone" is not listed.
 Step 2:
- - The tax is deleted: the only document using it is paid, so it does not block the delete.
+ - Work order ST-S8-27 opens as Complete.
 Step 3:
- - Work order ST-S8-27 opens as Paid.
-Step 4:
  - A new work order opens (work order ST-S8-27-2).
  - No message about the tax shows: no "Tax changed" toast and no other message.
-Step 5:
+Step 4:
  - The "Ship To" field reads "ST-S8-27 Job Site", copied from the paid work order.
-Step 6:
+Step 5:
  - The tax is the location's tax at 5%, not "ST-S8-27 Gone" at 12%: the tax amount is 5% of the subtotal shown.
-Step 7:
+Step 6:
  - The log has only the usual entries of a reopened work order: no tax change entry and no other entry about the deleted tax.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: an old paid work order whose status is Complete (a developer has to set one).
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 667288 · case 10006554 · Change Customer right after a Ship To change resets the Ship To
 PRE:
@@ -595,4 +602,27 @@ Step 6:
 Step 7:
  - The tax is still "ST-V30-1 PST": $7.00 (7% of the remaining $100.00), total $107.00.
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 712499 · case 10007904 · An invoiced part sale has no Change Customer
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-V37-16 Shop", with a saved Ship To address "ST-V37-16 Yard" (3716 Harvey Avenue, Kelowna, British Columbia V1Y 8D6).
+ - Have two part sales for "ST-V37-16 Shop" created for this test, each with one part sold at $100.00 and Ship To "ST-V37-16 Yard": part sale ST-V37-16-1, not invoiced, and part sale ST-V37-16-2, invoiced and not paid.
+STEPS:
+- Open part sale ST-V37-16-1 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Open part sale ST-V37-16-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - Part sale ST-V37-16-1 opens.
+Step 2:
+ - The "Change Customer" button (the two arrows at the top right of the card) shows.
+Step 3:
+ - Part sale ST-V37-16-2 opens as invoiced.
+Step 4:
+ - No "Change Customer" button shows.
+ - The "Ship To" field reads "ST-V37-16 Yard" and cannot be changed.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY

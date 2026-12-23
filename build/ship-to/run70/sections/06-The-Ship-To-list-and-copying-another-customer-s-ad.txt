@@ -1049,4 +1049,31 @@ Step 10:
  - Taxes reads "ST-TP11-2 HST (12%)", the tax saved on the picked address.
 Step 11:
  - Taxes still reads "ST-TP11-2 HST (12%)". It does not change to "ST-TP11-2 PST (7%)".
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 712497 · case 10007892 · Another customer's address in a different suite is still suggested
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-V37-4 Shop", in Canada, with a saved Ship To address "ST-V37-4 Suite 100" at 3704 Pandosy Street, Address 2 "Suite 100", Kelowna, British Columbia V1Y 2L4.
+ - Have another customer created for this test, "ST-V37-4 Quillon Freight", with two saved Ship To addresses at the same building, 3704 Pandosy Street, Kelowna, British Columbia V1Y 2L4: "Same Suite" with Address 2 "Suite 100", and "Other Suite" with Address 2 "Suite 200".
+STEPS:
+- Open the customer page of "ST-V37-4 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "quill" in Name and wait a moment.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - "ST-V37-4 Quillon Freight · Other Suite" is suggested.
+ - "ST-V37-4 Quillon Freight · Same Suite" is not suggested: this customer already has that suite.
+Partly checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026; not on that build yet: Address 2 counting as part of the address, so that two suites in one building are two addresses.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026

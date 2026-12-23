@@ -29,7 +29,7 @@ Step 6:
  - It lists "Work order" followed by work order ST-S10-1's number.
  - Under the list it reads "Invoiced documents never change."
  - It offers "Just The Saved Address" and "Update All".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371089 · case 10005715 · The update question counts work orders, estimates and part sales in order
@@ -61,7 +61,7 @@ Step 5:
 Step 6:
  - The window reads "2 open work orders, 1 estimate and 1 part sale use ST-S10-2 Yard. Update them too?"
  - The list shows "Work order" with the numbers of ST-S10-2-1 and ST-S10-2-2, "Estimate" with the number of ST-S10-2-3, and "Part sale" with the number of ST-S10-2-4.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371090 · case 10005716 · The update question names only the kinds present
@@ -93,7 +93,7 @@ Step 5:
 Step 6:
  - The window reads "2 open estimates use ST-S10-3 Yard. Update them too?"
  - Both are listed as "Estimate" with their numbers.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371091 · case 10005717 · Just The Saved Address leaves open documents on their old copy
@@ -133,7 +133,7 @@ Step 9:
  - Work order ST-S10-4 opens.
 Step 10:
  - The Ship To hint line still reads "104 Richter Street, Kelowna".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371092 · case 10005718 · Update All changes every open document but never an invoiced one
@@ -188,7 +188,7 @@ Step 13:
  - Work order ST-S10-5-3 opens.
 Step 14:
  - The Ship To hint line still reads "105 Richter Street, Kelowna": the invoiced work order did not change.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371093 · case 10005719 · Update All moves the tax only where it was the address's old tax
@@ -230,7 +230,7 @@ Step 9:
  - The tax is now "ST-S10-6 T2": $15.00 on $100.00, total $115.00 (its tax was the address's old tax, T1).
 Step 10:
  - The tax is still "ST-S10-6 T0": $7.00, total $107.00 (its tax was not the address's old tax).
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371094 · case 10005720 · Update All writes a Work Order Log entry on each updated work order
@@ -292,7 +292,7 @@ STEPS:
  - Click the "Ship To" field.
  - Click the edit icon of "ST-S10-8 Yard".
  - Click "Delete".
- - Click "Delete" in the Confirmation window.
+ - Click "Delete" in the Delete Address window.
  - Click "Save" in the Edit Customer window.
  - Open work order ST-S10-8 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
@@ -408,7 +408,7 @@ Step 12:
  - Work order ST-S10-10-2 opens.
 Step 13:
  - The Ship To hint line still reads "1010 Richter Street, Kelowna".
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a user who cannot reach the other location.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371098 · case 10005724 · When no listed document can be edited Update All is hidden
@@ -440,7 +440,7 @@ Step 5:
 Step 6:
  - The question lists work order ST-S10-11 with "(you can't edit it, so it keeps the old address)".
  - "Just The Saved Address" shows; "Update All" does not.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371099 · case 10005725 · Editing an address no open document uses saves without asking
@@ -513,7 +513,7 @@ Step 6:
  - The question reads "1 open estimate uses ST-S10-13 Yard. Update it too?"
 Step 7:
  - The window closes and the card's hint line reads "1113 Richter Street, Kelowna".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 667292 · case 10006562 · Deleting a saved address leaves an invoiced work order and its invoice unchanged
@@ -528,7 +528,7 @@ STEPS:
  - Click the "Ship To" field.
  - Click the edit icon of "ST-V30-3 Yard".
  - Click "Delete".
- - Click "Delete" in the Confirmation window.
+ - Click "Delete" in the Delete Address window.
  - Click "Save" in the Edit Customer window.
  - Open work order ST-V30-3 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
@@ -602,7 +602,7 @@ Step 10:
  - The "Ship To" field still reads "ST-TP-14 Yard" with "1314 Richter Street, Kelowna" under it: the work order keeps its own copy.
 Step 11:
  - The list shows the saved address as "ST-TP-14 North Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697880 · case 10007847 · The update question lists the documents you can't edit first
@@ -633,8 +633,8 @@ Step 6:
  - The question reads "3 open estimates use ST-V36-1 Yard. Update them too?"
  - Work order ST-V36-1-3 is the first in the list, with "(you can't edit it, so it keeps the old address)".
  - ST-V36-1-1 and ST-V36-1-2 follow it, without that note.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not on that build yet: documents you can't edit listed first.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 697881 · case 10007848 · More than 10 documents show the first 10 and a blue Show all link
 PRE:
@@ -670,8 +670,8 @@ Step 7:
 Step 8:
  - All 25 numbers you noted are in the list, once each.
  - "Just The Saved Address" and "Update All" stay in view the whole time.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: the "Show all" link (all documents were listed).
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 697882 · case 10007849 · Exactly 10 documents are all listed, with no Show all link
 PRE:
@@ -700,7 +700,7 @@ Step 6:
  - The question reads "10 open estimates use ST-V36-3 Yard. Update them too?"
  - All ten numbers are listed.
  - There is no "Show all" link.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697883 · case 10007850 · Update All is refused when more than 500 documents use the address
@@ -722,6 +722,7 @@ STEPS:
  - Reload work order ST-V36-4-1.
  - Look at its Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
+ - Click the edit icon of "ST-V36-4 Yard".
 EXPECTED:
 Step 1:
  - Work order ST-V36-4-1 opens.
@@ -749,9 +750,11 @@ Step 11:
 Step 12:
  - The hint line still reads "3604 Richter Street, Kelowna": the document keeps its copy.
 Step 13:
- - The list shows "ST-V36-4 Yard" with "3614 Richter Street": only the saved address changed.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not on that build yet: the message "Update All can change up to 500 documents at once. Choose Just The Saved Address.".
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+ - The Ship To list opens with "ST-V36-4 Yard" listed.
+Step 14:
+ - The Edit Address window opens and Address 1 shows "3614 Richter Street": only the saved address changed.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 697884 · case 10007851 · Update All still works with exactly 500 documents
 PRE:
@@ -793,7 +796,7 @@ Step 10:
  - Work order ST-V36-5-500 opens.
 Step 11:
  - The hint line reads "3615 Richter Street, Kelowna".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 712483 · case 10007883 · A document you can't edit is in the first 10 even when it was made last
@@ -827,7 +830,8 @@ Step 6:
  - Nine of the other work orders follow it, then a blue "Show all" link.
 Step 7:
  - All 12 work orders are listed, once each. Work order ST-TP11-3-12 is still the first.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 712484 · case 10007884 · The update question starts with 10 documents again each time it opens
 PRE:
@@ -873,4 +877,153 @@ Step 11:
  - Address 1 reads "624 Richter Street".
 Step 12:
  - Ten work orders are listed again, then the blue "Show all" link.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 712500 · case 10007899 · The 500 limit shows at once from Edit Customer too
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-V37-11 Shop", with a saved Ship To address "ST-V37-11 Yard" at 3711 Richter Street, Kelowna, British Columbia V1Y 3V4, Canada.
+ - Have 501 Estimate work orders for "ST-V37-11 Shop" created for this test, each with Ship To "ST-V37-11 Yard"; the first is work order ST-V37-11-1. The work orders are made in bulk with the script named in this feature's setup notes, not by hand.
+STEPS:
+- Open the customer page of "ST-V37-11 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-V37-11 Yard".
+ - Change Address 1 to "4711 Richter Street".
+ - Click "Save" in the Edit Address window.
+ - Click "Update All".
+ - Click "Just The Saved Address".
+ - Click "Save" in the Edit Customer window.
+ - Open work order ST-V37-11-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Edit Address window opens.
+Step 5:
+ - Address 1 reads "4711 Richter Street".
+Step 6:
+ - The question reads "501 open estimates use ST-V37-11 Yard. Update them too?"
+Step 7:
+ - The Edit Address window stays open and shows "Update All can change up to 500 documents at once. Choose Just The Saved Address." straight away, before anything is saved in the Edit Customer window.
+Step 8:
+ - The Edit Address window closes.
+Step 9:
+ - The Edit Customer window closes with no error.
+Step 10:
+ - Work order ST-V37-11-1 opens.
+Step 11:
+ - The Ship To hint line still reads "3711 Richter Street, Kelowna": the document keeps its copy.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 712501 · case 10007900 · Documents you can't edit do not count toward the 500 limit
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', with access to the test location only.
+ - Have a second location in the organization that this user cannot access; below it is called the other location.
+ - Have a customer created for this test, "ST-V37-12 Shop", with a saved Ship To address "ST-V37-12 Yard" at 3712 Richter Street, Kelowna, British Columbia V1Y 3V5, Canada.
+ - Have 505 Estimate work orders for "ST-V37-12 Shop" created for this test, each with Ship To "ST-V37-12 Yard": 500 at the test location (the first is work order ST-V37-12-1, the last is work order ST-V37-12-500) and 5 at the other location (created by a user who can reach it; the first is work order ST-V37-12-501). The work orders are made in bulk with the script named in this feature's setup notes, not by hand.
+STEPS:
+- Open work order ST-V37-12-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-V37-12 Yard".
+ - Change Address 1 to "4712 Richter Street".
+ - Click "Save" in the Edit Address window.
+ - Click "Update All".
+ - Open work order ST-V37-12-500 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Sign in as a user who can reach the other location.
+ - Open work order ST-V37-12-501 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - Work order ST-V37-12-1 opens.
+Step 2:
+ - The Ship To list opens.
+Step 3:
+ - The Edit Address window opens.
+Step 4:
+ - Address 1 reads "4712 Richter Street".
+Step 5:
+ - The question reads "505 open estimates use ST-V37-12 Yard. Update them too?"
+Step 6:
+ - No limit message shows, and the window closes once everything is saved: only 500 of them would change.
+Step 7:
+ - Work order ST-V37-12-500 opens.
+Step 8:
+ - The Ship To hint line reads "4712 Richter Street, Kelowna".
+Step 9:
+ - The app opens for that user.
+Step 10:
+ - Work order ST-V37-12-501 opens.
+Step 11:
+ - The Ship To hint line still reads "3712 Richter Street, Kelowna": it was not touched.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 712502 · case 10007901 · Two addresses saved together each have their own limit of 500
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-V37-13 Shop", with two saved Ship To addresses: "ST-V37-13 North" at 3713 Richter Street, Kelowna, British Columbia V1Y 3V6, Canada, and "ST-V37-13 South" at 5713 Richter Street, Kelowna, British Columbia V1Y 3V7, Canada.
+ - Have 600 Estimate work orders for "ST-V37-13 Shop" created for this test: 300 with Ship To "ST-V37-13 North" (the last is work order ST-V37-13-300) and 300 with Ship To "ST-V37-13 South" (the last is work order ST-V37-13-600). The work orders are made in bulk with the script named in this feature's setup notes, not by hand.
+STEPS:
+- Open the customer page of "ST-V37-13 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-V37-13 North".
+ - Change Address 1 to "4713 Richter Street".
+ - Click "Save" in the Edit Address window.
+ - Click "Update All".
+ - Click the "Ship To" field again.
+ - Click the edit icon of "ST-V37-13 South".
+ - Change Address 1 to "6713 Richter Street".
+ - Click "Save" in the Edit Address window.
+ - Click "Update All".
+ - Click "Save" in the Edit Customer window.
+ - Open work order ST-V37-13-300 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Open work order ST-V37-13-600 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Edit Address window opens.
+Step 5:
+ - Address 1 reads "4713 Richter Street".
+Step 6:
+ - The question reads "300 open estimates use ST-V37-13 North. Update them too?"
+Step 7:
+ - The Edit Address window closes with no limit message.
+Step 8:
+ - The Ship To list opens.
+Step 9:
+ - The Edit Address window opens.
+Step 10:
+ - Address 1 reads "6713 Richter Street".
+Step 11:
+ - The question reads "300 open estimates use ST-V37-13 South. Update them too?"
+Step 12:
+ - The Edit Address window closes with no limit message, although 600 documents change in all.
+Step 13:
+ - The window closes once everything is saved, with no error.
+Step 14:
+ - Work order ST-V37-13-300 opens.
+Step 15:
+ - The Ship To hint line reads "4713 Richter Street, Kelowna".
+Step 16:
+ - Work order ST-V37-13-600 opens.
+Step 17:
+ - The Ship To hint line reads "6713 Richter Street, Kelowna".
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY

@@ -456,55 +456,54 @@ Step 11:
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
-### item 371053 · case 10005674 · Merge on the asset page keeps the kept asset's Ship To
+### item 371053 · case 10005674 · The asset page offers no Merge
 PRE:
-- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can merge assets.
- - Have a customer created for this test, "ST-S7-14 Shop", with two saved Ship To addresses, "ST-S7-14 Keep Yard" (714 Main Street, Vernon, British Columbia V1T 4A4) and "ST-S7-14 Drop Yard" (814 Main Street, Vernon, British Columbia V1T 4B4).
- - "ST-S7-14 Shop" has two assets: "ST-S7-14 Destination" with Ship To "ST-S7-14 Keep Yard", and "ST-S7-14 Merged" with Ship To "ST-S7-14 Drop Yard".
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
+ - Have a customer created for this test, "ST-S7-14 Shop", with two saved Ship To addresses, "ST-S7-14 Yard A" (714 Main Street, Vernon, British Columbia V1T 4A4) and "ST-S7-14 Yard B" (814 Main Street, Vernon, British Columbia V1T 4B4).
+ - "ST-S7-14 Shop" has two assets: "ST-S7-14 Unit A" with VIN 2FMDK3GC4ABA71401 and Ship To "ST-S7-14 Yard A", and "ST-S7-14 Unit B" with VIN 2FMDK3GC4ABA71402 and Ship To "ST-S7-14 Yard B".
 STEPS:
-- Open asset "ST-S7-14 Merged".
- - Click "Merge".
- - Pick "ST-S7-14 Destination" as the asset to keep.
- - Confirm the merge.
- - Open asset "ST-S7-14 Destination".
+- Open asset "ST-S7-14 Unit A" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the close X of the Edit Asset window.
 EXPECTED:
 Step 1:
- - The asset page opens.
+ - The asset details show "Ship To: ST-S7-14 Yard A".
+ - No "Merge" button shows anywhere on the page.
 Step 2:
- - The merge window opens.
+ - The Edit Asset window opens.
+ - It has no "Merge" button either: two assets become one only when a VIN is changed to one another asset of the customer already has.
 Step 3:
- - "ST-S7-14 Destination" is picked.
-Step 4:
- - The merge completes and "ST-S7-14 Destination" remains.
-Step 5:
- - The asset details show "Ship To: ST-S7-14 Keep Yard".
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a "Merge" button on the asset page (not shown).
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+ - The window closes and both assets are still there.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
-### item 371054 · case 10005675 · Merge into an asset with no Ship To takes the merged asset's
+### item 371054 · case 10005675 · A VIN merge gives the kept asset the edited asset's Ship To when it has none
 PRE:
-- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can merge assets.
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
  - Have a customer created for this test, "ST-S7-15 Shop", with a saved Ship To address "ST-S7-15 Yard" (715 Main Street, Vernon, British Columbia V1T 4A5).
- - "ST-S7-15 Shop" has two assets: "ST-S7-15 Destination" with no Ship To, and "ST-S7-15 Merged" with Ship To "ST-S7-15 Yard".
+ - "ST-S7-15 Shop" has two assets: "ST-S7-15 Unit A" with VIN 2FMDK3GC4ABA71501 and Ship To "ST-S7-15 Yard", and "ST-S7-15 Unit B" with VIN 2FMDK3GC4ABA71502 and no Ship To.
 STEPS:
-- Open asset "ST-S7-15 Merged".
- - Click "Merge".
- - Pick "ST-S7-15 Destination" as the asset to keep.
- - Confirm the merge.
- - Open asset "ST-S7-15 Destination".
+- Open asset "ST-S7-15 Unit A" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Change the VIN to "2FMDK3GC4ABA71502".
+ - Click "Save".
+ - Click "Yes" in the "Warning!" window.
+ - Open asset "ST-S7-15 Unit B" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
 EXPECTED:
 Step 1:
- - The asset page opens.
-Step 2:
- - The merge window opens.
-Step 3:
- - "ST-S7-15 Destination" is picked.
-Step 4:
- - The merge completes and "ST-S7-15 Destination" remains.
-Step 5:
  - The asset details show "Ship To: ST-S7-15 Yard".
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a "Merge" button on the asset page (not shown).
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The VIN reads "2FMDK3GC4ABA71502".
+Step 4:
+ - The "Warning!" window asks to merge with the already existing asset.
+Step 5:
+ - The two assets become one asset.
+Step 6:
+ - The asset details show "Ship To: ST-S7-15 Yard": the kept asset had no Ship To, so it took the edited asset's.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 371252 · case 10005679 · Changing an asset's VIN keeps its Ship To
 PRE:
@@ -574,8 +573,8 @@ Step 3:
  - The two assets become one asset.
 Step 4:
  - The asset details show "Ship To: ST-S7-21 Yard": the Ship To was not cleared.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
-AUTOMATION: READY
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - waiting for the product owner's answer to Ship To question 51 (do two assets merge while completing a work order)
 
 ### item 371275 · case 10005891 · Editing a VIN onto another asset's keeps the kept asset's own Ship To
 PRE:
@@ -626,6 +625,7 @@ STEPS:
  - Open the customer page of "ST-S7-23 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
  - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
  - Click the "Ship To" field.
+ - Click the edit icon of "ST-S7-23 Site".
 EXPECTED:
 Step 1:
  - The asset page opens.
@@ -662,8 +662,10 @@ Step 16:
 Step 17:
  - The Edit Customer window opens.
 Step 18:
- - The list shows "ST-S7-23 Site" once, at "823 Main Street", and nothing at "723 Main Street".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+ - The list shows "ST-S7-23 Site" once.
+Step 19:
+ - The Edit Address window opens and Address 1 shows "823 Main Street", not "723 Main Street".
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 396625 · case 10005933 · An address added and then deleted in Edit Asset is not saved
@@ -684,7 +686,7 @@ STEPS:
  - Click the "Ship To" field.
  - Click the edit icon of "ST-S7-24 Site".
  - Click "Delete".
- - Click "Delete" in the Confirmation window.
+ - Click "Delete" in the Delete Address window.
  - Click "Save" in the Edit Asset window.
  - Open the customer page of "ST-S7-24 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
  - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
@@ -715,7 +717,7 @@ Step 11:
 Step 12:
  - The "Edit Address" window opens for "ST-S7-24 Site" with a red "Delete" at the bottom left.
 Step 13:
- - A "Confirmation" window opens asking to delete the Ship To address "ST-S7-24 Site".
+ - A "Delete Address" window opens asking to delete the Ship To address "ST-S7-24 Site".
 Step 14:
  - The Edit Address window closes and "ST-S7-24 Site" is no longer in the Ship To list.
 Step 15:
@@ -807,3 +809,33 @@ Step 23:
  - The asset's details show no "Ship To:" line: the asset was not pointed at a second "ST-TP-9 Yard".
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
+
+### item 712498 · case 10007903 · A VIN merge from a work order gives the kept asset a Ship To when it has none
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Work Orders).
+ - Have a customer created for this test, "ST-V37-15 Shop", with a saved Ship To address "ST-V37-15 Yard" (3715 Main Street, Vernon, British Columbia V1T 4C5).
+ - "ST-V37-15 Shop" has two assets: "ST-V37-15 Unit A" with no VIN and Ship To "ST-V37-15 Yard", and "ST-V37-15 Unit B" with VIN 2FMDK3GC4ABA71512 and no Ship To.
+ - Make sure "Require Review Before Completion" is off in Settings → Work Orders (it applies to the whole organization; turn it back on after the test if it was on).
+ - Have a work order for "ST-V37-15 Shop" on "ST-V37-15 Unit A" created for this test, with one line whose tech story is written, not completed yet (work order ST-V37-15).
+STEPS:
+- Open work order ST-V37-15 (type its number in the search box at the top of the page and click its row in the results).
+ - Click "Complete".
+ - Type "2FMDK3GC4ABA71512" in VIN/Serial # and any number in Mileage if it is asked.
+ - Click "Finish Work Order".
+ - Click "Yes" in the "Warning!" window.
+ - Open asset "ST-V37-15 Unit B" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+EXPECTED:
+Step 1:
+ - Work order ST-V37-15 opens on "ST-V37-15 Unit A".
+Step 2:
+ - The "Missing Details" window opens.
+Step 3:
+ - The VIN reads "2FMDK3GC4ABA71512".
+Step 4:
+ - The "Warning!" window asks to merge with the already existing asset.
+Step 5:
+ - The two assets become one asset.
+Step 6:
+ - The asset details show "Ship To: ST-V37-15 Yard": it had no Ship To, so it took the other asset's.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - waiting for the product owner's answer to Ship To question 51 (do two assets merge while completing a work order)

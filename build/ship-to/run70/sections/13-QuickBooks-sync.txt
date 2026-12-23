@@ -113,7 +113,7 @@ PRE:
  - QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts.
 STEPS:
 - Open work order ST-S13-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
- - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit".
+ - Click the last three dots at the top right of the Finance tab (beside the gear; a paid work order shows no "New Payment"), then "Issue Credit".
  - Keep the part ticked with its whole quantity and pick "Issue Refund" under Outcome.
  - Pick "Cash" in Payment Method.
  - Type "ST-S13-5 part returned" in Reason.
@@ -168,8 +168,9 @@ PRE:
  - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
  - That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on "Overview" with the sales tax due (a "Fix now" message about missing agency information may show there).
  - Work at a location whose own tax rate is 5%; below it is called the location's tax.
- - Have a tax created for this test, "ST-S13-7 Tax" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a tax under "ShopView Taxes" on Settings → QuickBooks.
+ - Have a tax created for this test, "ST-S13-7 Tax" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to QuickBooks' automatic tax, "TAX", under "ShopView Taxes" on Settings → QuickBooks (not to a rate such as "California", and not to "Out of scope").
  - Have a customer created for this test, "ST-S13-7 Shop", with a saved Ship To address "ST-S13-7 Yard" at 1 Frank H Ogawa Plaza, Oakland, California 94612, United States, with Taxes "ST-S13-7 Tax".
+ - The QuickBooks company's own address is in California (the QA company QA 1 US is in San Pablo, California).
  - California is a state where that QuickBooks company collects tax: Sales Tax → "Sales tax settings" lists a California agency.
  - Have a work order for "ST-S13-7 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S13-7 Yard", Complete and ready to invoice (work order ST-S13-7).
  - Nobody else may send invoices to that QuickBooks company during this test: it compares a report before and after one invoice.
@@ -189,8 +190,8 @@ Step 3:
 Step 4:
  - Its sales tax is $12.00 and its total $112.00, the same as ShopView's.
 Step 5:
- - The total for California's tax agency is $12.00 more than in step 1, and every other agency's total is unchanged: QuickBooks only splits ShopView's tax across the agencies of the shipping address.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+ - The total for California's tax agency is $12.00 more than in step 1, and every other agency's total is unchanged: the Ship To and the QuickBooks company's own address are both in California, so the whole split stays in California.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371139 · case 10005768 · In a US state with no tax collected ShopView's tax total stays
@@ -199,7 +200,7 @@ PRE:
  - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
  - That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on "Overview" with the sales tax due (a "Fix now" message about missing agency information may show there).
  - Work at a location whose own tax rate is 5%; below it is called the location's tax.
- - Have a tax created for this test, "ST-S13-8 Tax" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a tax under "ShopView Taxes" on Settings → QuickBooks.
+ - Have a tax created for this test, "ST-S13-8 Tax" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to QuickBooks' automatic tax, "TAX", under "ShopView Taxes" on Settings → QuickBooks (not to a rate such as "California", and not to "Out of scope").
  - Have a customer created for this test, "ST-S13-8 Shop", with a saved Ship To address "ST-S13-8 Yard" at 301 West 2nd Street, Austin, Texas 78701, United States, with Taxes "ST-S13-8 Tax".
  - Texas is a state where that QuickBooks company does not collect tax: Sales Tax → "Sales tax settings" lists no Texas agency.
  - Have a work order for "ST-S13-8 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S13-8 Yard", Complete and ready to invoice (work order ST-S13-8).
@@ -220,8 +221,8 @@ Step 3:
 Step 4:
  - Its sales tax is $12.00 and its total $112.00, the same as ShopView's.
 Step 5:
- - Every state agency's total is the one noted in step 1: the $12.00 is not filed under any state where the company collects tax.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+ - Every state agency's total is the one noted in step 1: ShopView's tax total is kept and no state's tax agency gets the $12.00.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371140 · case 10005769 · Without QuickBooks connected an invoice with a Ship To is created as usual
@@ -373,7 +374,7 @@ PRE:
  - QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts. If QuickBooks also lists a $0.00 credit memo whose number ends in "TX1", leave it: it is a tax adjustment.
 STEPS:
 - Open work order ST-US4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
- - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit".
+ - Click the last three dots at the top right of the Finance tab (beside the gear; a paid work order shows no "New Payment"), then "Issue Credit".
  - Keep the part ticked with its whole quantity and pick "Issue Refund" under Outcome.
  - Pick "Cash" in Payment Method.
  - Type "ST-US4 part returned" in Reason.
@@ -406,8 +407,8 @@ PRE:
 - Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
  - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
  - That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on "Overview" with the sales tax due (a "Fix now" message about missing agency information may show there).
- - Work at a location whose own tax rate is 5%; below it is called the location's tax.
- - Have a customer created for this test, "ST-US5 Shop", with its own address 6 Frank H Ogawa Plaza, Oakland, California 94612, United States, Taxes on "Default Tax Settings", linked to a QuickBooks customer that has no shipping address of its own.
+ - Work at a location whose own tax rate is 5%, matched to QuickBooks' automatic tax, "TAX", under "ShopView Taxes" on Settings → QuickBooks; below it is called the location's tax.
+ - Have a customer created for this test, "ST-US5 Shop", with its own address, in the same state as the QuickBooks company's own address (California), 6 Frank H Ogawa Plaza, Oakland, California 94612, United States, Taxes on "Default Tax Settings", linked to a QuickBooks customer that has no shipping address of its own.
  - Have a work order for "ST-US5 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "This customer", Complete and ready to invoice (work order ST-US5).
  - Nobody else may send invoices to that QuickBooks company during this test: it compares a report before and after one invoice.
 STEPS:
@@ -427,8 +428,8 @@ Step 4:
  - It shows no "Ship to" address.
  - Its sales tax is $5.00 and its total $105.00, the same as ShopView's.
 Step 5:
- - The total for California's tax agency is $5.00 more than in step 1, and every other agency's total is unchanged: QuickBooks splits ShopView's tax across the agencies of the customer's address.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+ - The total for California's tax agency is $5.00 more than in step 1, and every other agency's total is unchanged: no shipping address was sent, so QuickBooks picked the address itself, and both the customer and the QuickBooks company are in California.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697892 · case 10007836 · In the US a part sale invoice reaches QuickBooks with its Ship To
@@ -474,4 +475,36 @@ Step 3:
  - Its "Ship to" box reads "1307 Ellis Street", "Kelowna", "British Columbia" (the full name), "V1Y 8G7" and Canada.
  - Its sales tax is $12.00 and its total $112.00, the same as ShopView's.
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 712503 · case 10007902 · In the US a tax matched to a QuickBooks rate stays on that rate
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on "Overview" with the sales tax due (a "Fix now" message about missing agency information may show there).
+ - Have a tax created for this test, "ST-V37-14 Tax" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to the QuickBooks company's own rate "California" under "ShopView Taxes" on Settings → QuickBooks.
+ - Have a customer created for this test, "ST-V37-14 Shop", with a saved Ship To address "ST-V37-14 Yard" at 1500 Marilla Street, Dallas, Texas 75201, United States, with Taxes "ST-V37-14 Tax".
+ - Texas is a state where that QuickBooks company does not collect tax: Sales Tax → "Sales tax settings" lists no Texas agency.
+ - Have a work order for "ST-V37-14 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-V37-14 Yard", Complete and ready to invoice (work order ST-V37-14).
+ - Nobody else may send invoices to that QuickBooks company during this test: it compares a report before and after one invoice.
+STEPS:
+- In QuickBooks, type "Sales tax liability" in the search box at the top and open the "Sales Tax Liability Report" for this year to date.
+ - In ShopView, open work order ST-V37-14's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+ - Open the "Sales Tax Liability Report" again for this year to date.
+EXPECTED:
+Step 1:
+ - The report opens; note the total for each state's tax agency.
+Step 2:
+ - The estimate shows tax $12.00 and total $112.00.
+Step 3:
+ - The invoice is created; note its number.
+Step 4:
+ - Its "Ship to" address is 1500 Marilla Street, Dallas, Texas.
+ - Its sales tax rate is "California".
+ - Its sales tax is $12.00 and its total $112.00, the same as ShopView's.
+Step 5:
+ - The total for California's tax agency is $12.00 more than in step 1, and every other agency's total is unchanged: the whole tax stays on the matched rate, whatever the Ship To.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY

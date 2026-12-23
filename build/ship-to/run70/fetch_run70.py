@@ -18,14 +18,14 @@ while True:
 def body(i): d = g(f"/cases/{i['case_id']}"); d = d.get('data', d); json.dump(d, open(f"{RAW}/{i['case_id']}.json", 'w')); return d
 with cf.ThreadPoolExecutor(8) as ex: C = dict(zip([i['case_id'] for i in items], ex.map(body, items)))
 def f(s): return re.sub(r'\n\s*\n+', '\n', re.sub(r'[ \t]+', ' ', html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<img[^>]*>', '[img]', re.sub(r'<li[^>]*>', '\n - ', re.sub(r'</(p|ul|ol|h\d)>|<br ?/?>', '\n', s or ''))))))).strip()
-SIXTEEN = {10005550, 10005551, 10005564, 10005596, 10005605, 10005635, 10005658, 10005676, 10005677, 10005678, 10005771, 10005779, 10007825, 10007826, 10007838, 10007839}
+SIXTEEN = {10005550, 10005551, 10005564, 10005596, 10005605, 10005635, 10005658, 10005676, 10005677, 10005678, 10005771, 10005779, 10007825, 10007826, 10007838, 10007839, 10007905, 10007906}
 def plan(i):
     c = C[i['case_id']]; P = f(c['preconditions']); S = f(c['steps']); E = f(c['expected']); sec = i['section_id']; st = ST.get(i['current_status'])
     m = re.search(r'AUTOMATION:[^\n]*', E); mark = m.group(0)[12:] if m else ''; hold = not mark.startswith('READY')
     if st == 'Skipped': grp, site = 'Z retired', '-'
-    elif i['case_id'] in SIXTEEN: grp, site = 'G2 in my test browser (his yes 23 Dec)', ('qb1' if i['case_id'] in (10005771, 10007838, 10007839) else 'sv13430')
+    elif i['case_id'] in SIXTEEN: grp, site = 'G2 in my test browser (his yes 23 Dec)', ('qb1' if i['case_id'] in (10005771, 10007838, 10007839, 10007905, 10007906) else 'sv13430')
     elif re.search(r'runs on staging against records', mark): grp, site = 'F after release', 'staging'
-    elif st == 'Retest' or 'Not available on Build' in mark: grp, site = 'E waiting', 'sv13430'
+    elif 'Not available on Build' in mark or (st == 'Retest' and hold): grp, site = 'E waiting', 'sv13430'   # 23 Dec: a Retest whose marker is READY can run now
     elif sec == 10000183: grp, site = 'D QuickBooks', 'qb1'
     elif hold: grp, site = 'G cannot be done by hand', ('qb1' if re.search('QuickBooks', i['title']) else 'sv13430')   # QA lead 23 Dec: anything QuickBooks on qb1, all else on sv13430
     elif sec == 10000184: grp, site = 'C2 AccountingHub', 'sv13430'

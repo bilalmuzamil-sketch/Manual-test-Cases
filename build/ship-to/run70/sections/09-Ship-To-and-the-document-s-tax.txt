@@ -828,7 +828,7 @@ Step 4:
  - Work order ST-S9-27 opens as Invoiced.
 Step 5:
  - The invoice still shows the tax "ST-S9-27 Used": $12.00, and the total is still $112.00.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697864 · case 10007801 · A taxable fee is still taxed at the customer's own tax when all settings are off
@@ -935,7 +935,7 @@ Step 6:
  - "ST-TP-3 HST" is listed.
 Step 7:
  - The "Edit Tax" window opens and its "Delete" button is greyed out: the open work order's Ship To now uses the tax, so it cannot be deleted.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697867 · case 10007806 · Reversing an invoice puts the work order's Ship To tax back in use
@@ -968,7 +968,7 @@ Step 6:
  - "ST-TP-4 HST" is listed.
 Step 7:
  - The "Edit Tax" window opens and its "Delete" button is greyed out: the work order is open again and its Ship To "ST-TP-4 Yard" uses the tax.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697868 · case 10007807 · A Ship To tax can be deleted straight after its only work order is deleted
@@ -982,7 +982,7 @@ STEPS:
 - Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
  - Click "ST-TP-5 HST".
  - Click the close X of the Edit Tax window.
- - Open work order ST-TP-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Open work order ST-TP-5 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X.
  - Click the three dots at the top right of the work order (on its Lines tab), then "Delete Work Order".
  - Click "Delete" in the Confirmation window.
  - Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
@@ -1007,8 +1007,8 @@ Step 8:
  - The "Edit Tax" window opens and its "Delete" button can be clicked straight away (it is not greyed out): no open document uses the tax any more.
 Step 9:
  - The tax is deleted and is no longer listed.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not on that build yet: the tax can be deleted straight after its only work order is deleted.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 697876 · case 10007819 · Reversing an invoice whose Ship To tax was deleted falls back quietly
 PRE:
@@ -1046,7 +1046,7 @@ Step 7:
  - The "Ship To" field still reads "ST-V35-1 Yard".
 Step 8:
  - The log shows the reversed invoice, with no tax change entry and no other entry about the deleted tax.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697877 · case 10007820 · Deleting one of two work orders on a Ship To tax keeps the tax in use
@@ -1103,7 +1103,7 @@ Step 5:
  - The "Edit Tax" window opens and its "Delete" button can be clicked (it is not greyed out): no open document uses the tax any more.
 Step 6:
  - The tax is deleted and is no longer listed.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697879 · case 10007829 · A Ship To tax can be deleted straight after its only part sale is deleted
@@ -1117,7 +1117,7 @@ STEPS:
 - Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
  - Click "ST-V35-14 HST".
  - Click the close X of the Edit Tax window.
- - Open part sale ST-V35-14 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Open part sale ST-V35-14 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed). If an "Add Part" window opens by itself, close it with its X.
  - Click the three dots at the top right of the part sale, then "Delete Part Sale".
  - Click "Delete" in the Confirmation window.
  - Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
@@ -1142,5 +1142,5 @@ Step 8:
  - The "Edit Tax" window opens and its "Delete" button can be clicked straight away (it is not greyed out): no open document uses the tax any more.
 Step 9:
  - The tax is deleted and is no longer listed.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not on that build yet: the tax can be deleted straight after its only part sale is deleted.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY

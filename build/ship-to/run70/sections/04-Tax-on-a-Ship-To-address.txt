@@ -150,7 +150,7 @@ Step 9:
  - ZIP/Postal Code shows "V1Y 7A4".
  - A gray line under Taxes reads "Used before in V1Y 7A4: ST-S4-4 HST (12%)".
  - Taxes still reads "Default Tax Settings": nothing was selected.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 370987 · case 10005601 · No Used before hint shows for the tax that was pre-selected
@@ -193,7 +193,7 @@ Step 9:
  - ZIP/Postal Code shows "V1Y 7A5".
  - Taxes reads "ST-S4-5 HST (12%)", pre-selected.
  - No "Used before in V1Y 7A5" line shows under Taxes.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 370988 · case 10005602 · Without Work orders Create & Edit the Taxes field is disabled
@@ -301,7 +301,7 @@ Step 12:
 Step 13:
  - The save is refused with "That tax no longer exists. Choose another tax."
  - The Add Address window stays open.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371243 · case 10005606 · Without Work orders Create & Edit a used address gets no tax
@@ -400,7 +400,7 @@ Step 9:
  - ZIP/Postal Code shows "V1Y 8A2".
  - No gray "Used before in V1Y 8A2" line shows under Taxes.
  - Taxes is disabled and reads "Default Tax Settings".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371274 · case 10005881 · Without Work orders Create & Edit editing a taxed address keeps its tax
@@ -472,8 +472,8 @@ Step 6:
 Step 7:
  - Taxes still reads "Default Tax Settings": the saved choice is kept.
  - Under Taxes a gray hint reads "Used before in V1Y 9S2: ST-TP-13 HST (12%)".
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not on that build yet: the gray hint when a document already used the tax on the same street too.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 712480 · case 10007881 · No Used before hint when the pre-selected tax was used on two streets
 PRE:
@@ -511,4 +511,129 @@ Step 8:
 Step 9:
  - Taxes reads "ST-TP11-1 HST (12%)", pre-selected.
  - No "Used before in V1Y 7B1" line shows under Taxes, although the other street used that tax too.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 712492 · case 10007894 · Edit Address shows the Used before hint for the same street too
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-V37-6 HST" at 12%.
+ - Have a customer created for this test, "ST-V37-6 Owner", with an Estimate work order whose one-off Ship To is 3706 Water Street, Kelowna, British Columbia V1Z 3B6 with Taxes "ST-V37-6 HST"; it is the only document with a Ship To in V1Z 3B6.
+ - Have another customer created for this test, "ST-V37-6 Shop", with a saved Ship To address "ST-V37-6 Yard" at 4706 Water Street, Kelowna, British Columbia V1Y 9R9, with Taxes on "Default Tax Settings".
+STEPS:
+- Open the customer page of "ST-V37-6 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-V37-6 Yard".
+ - Change Address 1 to "3706 Water Street".
+ - Change ZIP/Postal Code to "V1Z 3B6".
+ - Click in Contact Phone.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Edit Address window opens. Taxes reads "Default Tax Settings".
+Step 5:
+ - Address 1 reads "3706 Water Street".
+Step 6:
+ - ZIP/Postal Code reads "V1Z 3B6".
+Step 7:
+ - Taxes still reads "Default Tax Settings": the saved choice is kept.
+ - A gray line under Taxes reads "Used before in V1Z 3B6: ST-V37-6 HST (12%)".
+Partly checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026; not on that build yet: the gray line "Used before in" for an address at the same street in Edit Address.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+
+### item 712493 · case 10007895 · The Used before hint appears once the user picks another tax
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-V37-7 HST" at 12%.
+ - Have a customer created for this test, "ST-V37-7 Owner", with an Estimate work order whose one-off Ship To is 3707 Quarry Lane, Kelowna, British Columbia V1Z 3B7 with Taxes "ST-V37-7 HST"; it is the only document with a Ship To in V1Z 3B7.
+ - Have a second tax created for this test, "ST-V37-7 Other" at 7%.
+ - Have another customer created for this test, "ST-V37-7 Shop", in Canada.
+STEPS:
+- Open the customer page of "ST-V37-7 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-V37-7 Yard" in Name.
+ - Type "3707 Quarry Lane" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Z 3B7" in ZIP/Postal Code.
+ - Pick "ST-V37-7 Other (7%)" in Taxes.
+ - Pick "ST-V37-7 HST (12%)" in Taxes again.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-V37-7 Yard".
+Step 6:
+ - Address 1 shows "3707 Quarry Lane".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - Taxes reads "ST-V37-7 HST (12%)", pre-selected.
+ - No "Used before in V1Z 3B7" line shows.
+Step 10:
+ - Taxes reads "ST-V37-7 Other (7%)".
+ - A gray line under Taxes now reads "Used before in V1Z 3B7: ST-V37-7 HST (12%)".
+Step 11:
+ - Taxes reads "ST-V37-7 HST (12%)".
+ - The gray line is hidden again: it is hidden while the pre-selected tax is selected.
+Partly checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026; not on that build yet: the gray line "Used before in" for an address at the same street once another tax is picked.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+
+### item 712494 · case 10007896 · A tax picked before typing the address stays, and the hint shows
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-V37-8 HST" at 12%.
+ - Have a customer created for this test, "ST-V37-8 Owner", with an Estimate work order whose one-off Ship To is 3708 Quarry Lane, Kelowna, British Columbia V1Z 3B8 with Taxes "ST-V37-8 HST"; it is the only document with a Ship To in V1Z 3B8.
+ - Have a second tax created for this test, "ST-V37-8 Other" at 7%.
+ - Have another customer created for this test, "ST-V37-8 Shop", in Canada.
+STEPS:
+- Open the customer page of "ST-V37-8 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Pick "ST-V37-8 Other (7%)" in Taxes.
+ - Type "ST-V37-8 Yard" in Name.
+ - Type "3708 Quarry Lane" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Z 3B8" in ZIP/Postal Code.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Taxes reads "ST-V37-8 Other (7%)".
+Step 6:
+ - Name shows "ST-V37-8 Yard".
+Step 7:
+ - Address 1 shows "3708 Quarry Lane".
+Step 8:
+ - City shows "Kelowna".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - Taxes still reads "ST-V37-8 Other (7%)": the app does not replace a tax the user picked.
+ - A gray line under Taxes reads "Used before in V1Z 3B8: ST-V37-8 HST (12%)", although the earlier work order was at the same street.
+Partly checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026; not on that build yet: the gray line "Used before in" for an address at the same street when a tax is picked first.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026

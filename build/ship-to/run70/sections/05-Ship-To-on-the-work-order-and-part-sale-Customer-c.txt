@@ -393,7 +393,7 @@ STEPS:
  - Click the "Ship To" field.
  - Click the edit icon of "ST-S5-11 Depot".
  - Click "Delete".
- - Click "Delete" in the Confirmation window.
+ - Click "Delete" in the Delete Address window.
  - Open the customer page of "ST-S5-11 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
  - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
  - Click the "Ship To" field.
@@ -568,9 +568,9 @@ AUTOMATION: READY
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
  - Have a customer created for this test, "ST-S5-17 Shop", with a saved Ship To address "ST-S5-17 Yard" at 517 Ellis Street, Kelowna, British Columbia V1Y 8D1.
- - Have an Estimate work order for "ST-S5-17 Shop" created for this test whose Ship To is "ST-S5-17 Yard" and that has an earlier version to open in history mode (for this test, a line was added after the Ship To was set) (work order ST-S5-17).
+ - Have a work order for "ST-S5-17 Shop" created for this test whose Ship To is "ST-S5-17 Yard" with one line that is complete, and the work order itself was set to Complete after the Ship To was set: that makes the earlier version, listed as "Reviewed" in its Audit Log (work order ST-S5-17).
 STEPS:
-- Open work order ST-S5-17 (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then "Audit Log", and click the clock icon on its earlier version.
+- Open work order ST-S5-17 (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then "Audit Log", and click the clock icon on its "Reviewed" row (the earlier version).
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
 EXPECTED:
@@ -580,23 +580,23 @@ Step 2:
  - The "Ship To" field reads "ST-S5-17 Yard".
 Step 3:
  - No list opens: the field is read-only.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371008 · case 10005624 · In history mode a This customer Ship To is not shown
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
  - Have a customer created for this test, "ST-S5-18 Shop".
- - Have an Estimate work order for "ST-S5-18 Shop" created for this test whose Ship To reads "This customer" and that has an earlier version to open in history mode (for this test, a line was added after creation) (work order ST-S5-18).
+ - Have a work order for "ST-S5-18 Shop" created for this test whose Ship To reads "This customer" with one line that is complete, and the work order itself was set to Complete: that makes the earlier version, listed as "Reviewed" in its Audit Log (work order ST-S5-18).
 STEPS:
-- Open work order ST-S5-18 (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then "Audit Log", and click the clock icon on its earlier version.
+- Open work order ST-S5-18 (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then "Audit Log", and click the clock icon on its "Reviewed" row (the earlier version).
  - Look at the Customer card at the left of the page (on a computer it is already open).
 EXPECTED:
 Step 1:
  - The earlier version opens in history mode.
 Step 2:
- - The card shows "Bill To" but no "Ship To" field.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+ - The card shows no "Ship To" field.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371009 · case 10005625 · On an invoiced work order hovering Ship To shows why it cannot change
@@ -1122,17 +1122,17 @@ AUTOMATION: READY
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
  - Have a customer created for this test, "ST-TP-1 Shop", whose own address is 1301 Ellis Street, Kelowna, British Columbia V1Y 1Z3, Canada.
- - Have an Estimate work order for "ST-TP-1 Shop" created for this test whose Ship To is a one-off address "ST-TP-1 Same Place" typed as "1301 ELLIS STREET," Kelowna, British Columbia "V1Y1Z3" (the same address as the customer's, apart from capitals, a comma and the ZIP space; kept with "Keep This Address" when the app asked) (work order ST-TP-1).
- - Work order ST-TP-1 has an earlier version to open in history mode (for this test, a line was added after the Ship To was set).
+ - Have a work order for "ST-TP-1 Shop" created for this test whose Ship To is a one-off address "ST-TP-1 Same Place" typed as "1301 ELLIS STREET," Kelowna, British Columbia "V1Y1Z3" (the same address as the customer's, apart from capitals, a comma and the ZIP space; kept with "Keep This Address" when the app asked) (work order ST-TP-1).
+ - Work order ST-TP-1 has one line that is complete, and the work order itself was set to Complete after the Ship To was set: that makes its earlier version, listed as "Reviewed" in its Audit Log.
 STEPS:
-- Open work order ST-TP-1 (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then "Audit Log", and click the clock icon on its earlier version.
+- Open work order ST-TP-1 (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then "Audit Log", and click the clock icon on its "Reviewed" row (the earlier version).
  - Look at the Customer card at the left of the page (on a computer it is already open).
 EXPECTED:
 Step 1:
  - The earlier version of work order ST-TP-1 opens in history mode.
 Step 2:
- - The card shows "Bill To" but no "Ship To" field: this Ship To counts as the customer's own address (capitals, commas, extra spaces and the ZIP space are ignored).
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+ - The card shows no "Ship To" field: this Ship To counts as the customer's own address (capitals, commas, extra spaces and the ZIP space are ignored).
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697860 · case 10007804 · On a part sale Create Invoice can't be used until a Ship To change has saved
@@ -1291,10 +1291,10 @@ PRE:
 - Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
  - Have a tax created for this test, "ST-V35-11 HST" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.
  - Have a customer created for this test, "ST-V35-11 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-V35-11 Yard" (3511 Water Street, Kelowna, British Columbia V1Y 9S7) with Taxes "ST-V35-11 HST".
- - Have a work order for "ST-V35-11 Shop" created for this test with a line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, Complete and ready to invoice, whose Ship To reads "This customer" (work order ST-V35-11).
+ - Have a work order for "ST-V35-11 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, Complete and ready to invoice, whose Ship To reads "This customer" (work order ST-V35-11).
 STEPS:
-- Open work order ST-V35-11's Finance tab.
- - Expand the Customer card.
+- Open work order ST-V35-11's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Look at the Customer card at the left of the page (on a computer it is already open) and click its "Ship To" field once, so that the list shows "ST-V35-11 Yard" (the saved addresses load only while the internet is on).
  - Turn off your computer's internet connection (for example, turn Wi-Fi off).
  - Pick "ST-V35-11 Yard" in the "Ship To" field.
  - Click "Create Invoice".
@@ -1316,7 +1316,8 @@ Step 6:
  - The computer is online again.
 Step 7:
  - Work order ST-V35-11 is not invoiced: "Create Invoice" still shows.
-AUTOMATION: HOLD - waiting for the product owner's answer to Ship To question 40 (when the two messages show)
+Partly checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026; not on that build yet: the message "Invoice not created. The Ship To change is waiting for a connection." from Create Invoice.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
 
 ### item 697874 · case 10007828 · Create invoice in the work order's menu uses the Ship To just picked
 PRE:
@@ -1361,12 +1362,12 @@ AUTOMATION: READY
 PRE:
 - Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
  - Have a customer created for this test, "ST-V35-15 Shop", saved with only its name, so it has no address yet.
- - Have an Estimate work order for "ST-V35-15 Shop" created for this test whose Ship To is a one-off address "ST-V35-15 Site" at 3515 Ellis Street, Kelowna, British Columbia V1Y 1Z5, Canada (work order ST-V35-15).
- - After the Ship To was set, a line was added to work order ST-V35-15, so it has an earlier version made while the customer had no address.
+ - Have a work order for "ST-V35-15 Shop" created for this test whose Ship To is a one-off address "ST-V35-15 Site" at 3515 Ellis Street, Kelowna, British Columbia V1Y 1Z5, Canada (work order ST-V35-15).
+ - Work order ST-V35-15 has one line that is complete, and the work order itself was set to Complete after the Ship To was set: that makes an earlier version, listed as "Reviewed" in its Audit Log, while the customer had no address.
 STEPS:
 - Open work order ST-V35-15 (type its number in the search box at the top of the page and click its row in the results).
  - Click the three dots at the top right of the work order (on its Lines tab), then "Audit Log" (the "Work Order Log" window lists the history).
- - Click the clock icon on the row for the version made just after the Ship To was set (that version of the work order opens).
+ - Click the clock icon on the "Reviewed" row (that version of the work order opens).
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - In the customer's Edit Customer window, fill in the customer's own address: 3515 Ellis Street, Kelowna, British Columbia V1Y 1Z5, Canada.
  - Click "Save".
@@ -1388,22 +1389,22 @@ Step 6:
 Step 7:
  - That version opens in history mode.
 Step 8:
- - The card shows "Bill To" but no "Ship To" field: this version holds no customer address, so the address the customer has now counts, and the Ship To is that same address.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not on that build yet: an older version compared with the customer's address as it is now.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+ - The card shows no "Ship To" field: this version holds no customer address, so the address the customer has now counts, and the Ship To is that same address.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 712481 · case 10007885 · In history an older version shows a Ship To at another place, read-only
 PRE:
 - Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
  - Have a customer created for this test, "ST-TP11-5 Shop", saved with only its name, so it has no address yet.
- - Have an Estimate work order for "ST-TP11-5 Shop" created for this test whose Ship To is a one-off address "ST-TP11-5 Site" at 615 Ellis Street, Kelowna, British Columbia V1Y 1Z7, Canada (work order ST-TP11-5).
- - After the Ship To was set, a line was added to work order ST-TP11-5, so it has an earlier version made while the customer had no address.
+ - Have a work order for "ST-TP11-5 Shop" created for this test whose Ship To is a one-off address "ST-TP11-5 Site" at 615 Ellis Street, Kelowna, British Columbia V1Y 1Z7, Canada (work order ST-TP11-5).
+ - Work order ST-TP11-5 has one line that is complete, and the work order itself was set to Complete after the Ship To was set: that makes an earlier version, listed as "Reviewed" in its Audit Log, while the customer had no address.
  - After that, the customer's own address was filled in with another place: 1615 Bernard Avenue, Kelowna, British Columbia V1Y 6R9, Canada.
 STEPS:
 - Open work order ST-TP11-5 (type its number in the search box at the top of the page and click its row in the results).
  - Click the three dots at the top right of the work order (on its Lines tab).
  - Click "Audit Log".
- - Click the clock icon on the row for the version made just after the Ship To was set.
+ - Click the clock icon on the "Reviewed" row.
  - Look at the Customer card at the left of the page (on a computer it is already open).
 EXPECTED:
 Step 1:
@@ -1416,4 +1417,92 @@ Step 4:
  - That version opens in history mode.
 Step 5:
  - The card shows a read-only "Ship To" field reading "ST-TP11-5 Site": the customer's own address is 1615 Bernard Avenue.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 712495 · case 10007891 · A one-off address in another suite is accepted on a work order
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-V37-3 Shop", in Canada, with a saved Ship To address "ST-V37-3 Suite 100" at 3703 Ellis Street, Address 2 "Suite 100", Kelowna, British Columbia V1Z 3B3.
+ - Have an Estimate work order for "ST-V37-3 Shop" created for this test (work order ST-V37-3).
+STEPS:
+- Open work order ST-V37-3 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Untick "Save to this customer's Ship To addresses".
+ - Type "ST-V37-3 One-off" in Name.
+ - Type "3703 Ellis Street" in Address 1.
+ - Click the + beside Address 1.
+ - Type "Suite 100" in Address 2.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Z 3B3" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - Change Address 2 to "Suite 200".
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - Work order ST-V37-3 opens.
+Step 2:
+ - The Ship To list opens.
+Step 3:
+ - The "Add Address" window opens.
+Step 4:
+ - The box is unticked.
+Step 5:
+ - Name shows "ST-V37-3 One-off".
+Step 6:
+ - Address 1 shows "3703 Ellis Street".
+Step 7:
+ - An "Address 2" field shows.
+Step 8:
+ - Address 2 shows "Suite 100".
+Step 9:
+ - City shows "Kelowna".
+Step 10:
+ - State/Province shows "British Columbia".
+Step 11:
+ - ZIP/Postal Code shows "V1Z 3B3".
+Step 12:
+ - "Already saved as ST-V37-3 Suite 100" shows and the window stays open.
+Step 13:
+ - Address 2 shows "Suite 200".
+Step 14:
+ - The window closes and the "Ship To" field reads "ST-V37-3 One-off" with "3703 Ellis Street, Kelowna" under it.
+Step 15:
+ - The list shows both "ST-V37-3 One-off", with a check mark, and "ST-V37-3 Suite 100".
+Partly checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026; not on that build yet: Address 2 counting as part of the address, so that two suites in one building are two addresses.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+
+### item 712496 · case 10007898 · With no internet, Create Invoice on a part sale says why
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-V37-10 Shop", with a saved Ship To address "ST-V37-10 Yard" (3710 Water Street, Kelowna, British Columbia V1Z 3C1).
+ - Have a part sale for "ST-V37-10 Shop" created for this test with one part sold at $100.00, no fees or discounts, ready to invoice, whose Ship To reads "This customer" (part sale ST-V37-10).
+STEPS:
+- Open part sale ST-V37-10 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Look at the Customer card at the left of the page (on a computer it is already open) and click its "Ship To" field once, so that the list shows "ST-V37-10 Yard" (the saved addresses load only while the internet is on).
+ - Turn off your computer's internet connection (for example, turn Wi-Fi off).
+ - Pick "ST-V37-10 Yard" in the "Ship To" field.
+ - Click "Create Invoice".
+ - Turn the internet connection back on.
+ - Reload the page.
+EXPECTED:
+Step 1:
+ - The part sale shows "Create Invoice".
+Step 2:
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The computer is offline.
+Step 4:
+ - The Ship To change cannot save yet: it waits for the connection.
+Step 5:
+ - No invoice is created.
+ - The message reads "Invoice not created. The Ship To change is waiting for a connection."
+Step 6:
+ - The computer is online again.
+Step 7:
+ - The part sale is not invoiced: "Create Invoice" still shows.
+Partly checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026; not on that build yet: the message "Invoice not created. The Ship To change is waiting for a connection." from Create Invoice on a part sale.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
