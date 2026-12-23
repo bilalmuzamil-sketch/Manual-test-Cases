@@ -3281,3 +3281,5 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 - Waiting on the QA lead: yes/no to correct the wording of 13 tests (C10005623, C10005624, C10005698, C10005827, C10005929, C10005930, C10005931, C10005932, C10006539, C10007803, C10007830, C10007850, C10007885); send the Slack draft to Dipesh (S13430-21557 to Complete, for C10006539); say when QuickBooks may go on (C10007838, C10007839).
 - Waiting on Chris Ward: questions 40 (C10007827), 44 (C10005699), 45 (C10005674, C10005675).
 - Waiting on Ship To reaching staging: 16 staging tests; one walk of C293-C299. CLOSED: the Dipesh items of 10:50 UTC (his version and the three records arrived).
+
+- 13:40 UTC: the 13 wording corrections are DONE (yes given). Still waiting on the QA lead: a fresh QuickBooks sign-in (he will give it), and sending the Slack draft to Dipesh (C10006539).

@@ -1,0 +1,4 @@
+// C10005932 on MY new customer's asset: an address added in Edit Asset, edited before the save, is saved once, as edited; street read in Edit Address.
+import { look } from './llib.mjs'; const k = await look("w217"), { step, log, q, go, page, dlg, fld, menu, put, state, save, win, edit, pencil, tax, T, done, shot } = k, u = Date.now().toString(36).slice(-4);
+await step("5932b", async () => { const r = await k.api("GET", "customers?search=" + encodeURIComponent("Test-SV-13430 S73 Shop 3flu")); const s = JSON.stringify(r.d || ""); const id = s.match(/"(?:id|company_id)":"([0-9a-f-]{36})"(?=[^{}]*S73 Shop 3flu)/)?.[1]; log("id", r.s, !!id); await edit(id); log("5932 list", T(await menu().first().innerText()).slice(0, 180)); await pencil("S73 Site"); log("street", (await tax()).v.slice(0, 2)); });
+await done();
