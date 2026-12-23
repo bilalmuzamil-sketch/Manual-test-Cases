@@ -32,3 +32,5 @@ Each was seen on the build this pass; the walk that saw it is in `build/ship-to-
 | Inspection form | OK / Not OK / N/A per item, "Mark field OK", "Mark section OK", "Mark all OK", "Save & Exit", "Submit & Generate Report" → window "Sign to complete" → "Sign & Generate Report" | w110–w112 |
 | Completed inspection | View PDF · Go To Work Order · Build lines · Reopen | w112 |
 | Asset page → Inspections tab | columns Inspection, Status, Completed, Technician, Issues, Work Order, Report, Action; "Build lines" → "Build the lines on": "This work order" / "A new work order" | w113 |
+| Settings → Open API → "Create API Key" | Name, Permissions ("Full Access", "Reports - Read"), Rate Limit, Expiry Date (Optional), Cancel, Save | w128 |
+| API Documentation, a request page | "Token", id boxes, Body box, "Send API Request", "Response Preview" ("200 OK" / "201 Created") | w121, w123, w125, w129 |

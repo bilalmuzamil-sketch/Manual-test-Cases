@@ -1036,3 +1036,8 @@ the moved-on session after every use. Tool: `build/ship-to-bv/probe/qb.mjs`. Cre
 ## L0061 — Read the build marker at the start AND the end of a pass, and before every stamp (Ship To, 2026-12-23)
 The site was redeployed 31 minutes into the walks; 436 tests then named the build that was no longer there. Read the marker right before writing the "last checked" line (`curl` the site's page, look for `v26.…`), and the page's
 last-modified time tells when it moved. Also: a label that a step clicks ("Show all") must be seen, not assumed because its window opened: seed enough records for it to appear. Evidence: `build/ship-to-bv/apply/plan_build2.py`, `probe/w116`.
+
+## L0062 — Open every page the feature names before calling a test "not doable by hand" (Ship To, 2026-12-23)
+Six outside-connection tests sat on hold as "developer only". Settings → Open API → "API Documentation" has a "Send API Request" button on every request page: paste the key in "Token", fill the boxes, read "Response Preview". Four were released the same day.
+An on-hold line must name what releases the test, and something must have been done about it (QA lead, 23 Dec 2026). Tests not on the build go to a folder "Not Available on Build - <date>" and are set to Retest; keep a record of each test's own folder (`build/ship-to-bv/not-available-folder-2026-12-23.json`).
+A new work order made through the outside connection answers "201 Created", not "200 OK".

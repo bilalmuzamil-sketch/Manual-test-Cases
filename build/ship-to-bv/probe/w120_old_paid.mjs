@@ -1,0 +1,5 @@
+// Read only: work orders in status Complete that already have an invoice ("old data", Bill To answer 42). Counts and their numbers; no customer names.
+import { start } from './lib.mjs'; const { page, step, log, done } = await start('w120', '/customers'); const urls = []; page.on('request', q => { if (/\/api\/(v\d\/)?(work-?orders|invoices)/.test(q.url())) urls.push(q.method() + ' ' + q.url().replace(/https:\/\/[^/]+/, '') + ' ' + (q.postData() || '').slice(0, 300)); });
+let resp = null; page.on('response', async r => { if (/work-?orders/.test(r.url()) && r.request().method() !== 'OPTIONS') { try { const j = await r.json(); const a = j.data || j.items || j.workOrders || j.work_orders; if (Array.isArray(a) && a.length) resp = [r.url(), Object.keys(a[0]), a.length, j.total || j.meta || null]; } catch {} } });
+await step('list', async () => { await page.getByText('Work Orders', { exact: true }).first().click(); await page.waitForTimeout(5000); log(urls.slice(0, 8)); log('SHAPE', resp); log('TABS', await page.locator('.q-tab:visible').allInnerTexts()); });
+await done();
