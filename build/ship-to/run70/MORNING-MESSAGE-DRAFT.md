@@ -41,8 +41,8 @@ I checked each fault against the requirements and the design before filing it, s
 
 **1. A new QuickBooks sign-in.**
 - What it is for: checking inside QuickBooks that the Ship To address arrives on invoices and credits.
-- What happened: the one you sent on 23 December lands on QuickBooks' own sign-in page. I tried it three ways and typed nothing.
-- What I need: sign in at https://sandbox.qbo.intuit.com, open the company "QA 1 CA", and send the cookies from that open tab.
+- What happened: the last one lands on QuickBooks' own sign-in page. I tried it six ways and typed nothing. It was copied from the sign-in page, not from an open company.
+- What I need: sign in at https://sandbox.qbo.intuit.com, open the company "QA 1 CA", wait until its home page shows, copy the cookies from that same tab and send them straight away.
 - **I recommend** sending it when you start your day, because it lasts about 5 hours. Until then only the QuickBooks tests wait.
 
 **2. May I ask Dipesh for a working Google address key?**

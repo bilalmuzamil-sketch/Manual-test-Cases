@@ -4145,6 +4145,14 @@ rule now names the status instead of leaving it to *"anything else"*.
 will eventually meet a status its author never considered. **When the letter and the stated purpose
 disagree, surface it (63) — do not quietly apply either one.**
 
+### 112.9 SHIP TO — THE STORY'S STATUS IS NOT A REASON TO WAIT (QA lead, 2026-12-23)
+
+> *"Ship to stories whether they are in code review or even if they are NOT in QA testing and even if they are showing in progress status, if something is not working as intede create the story defect becuase developers always forget to change the status of the stories."*
+
+For the **Ship To** stories (epic SV-13430) the status gate of 112 is OFF: whatever status the story shows, a fault that is
+real on the Ship To test site gets its Story Defect. The genuineness gate (140) still applies in full, and a change the
+Product Owner asked for that is not on the site yet is a wait on the build, not a fault. Other features keep 112 as written.
+
 ### 112.8 UNCHANGED
 
 Everything else in 112 stands: the status is read **live** before the ask, never from a handoff or
