@@ -1,0 +1,5 @@
+// Check the location hold, then make a work order for Shop A at South Dallas (request), read it back.
+import { start, T, TAG } from './lib.mjs'; import fs from 'fs';
+const { page, dump, step, go, log, done, OUT, api } = await start('w14', '/customers');
+await step('wo', async () => { const w = (await api('GET', 'staff/my-workplaces')).d, WP = (w.collection || w).find(x => /South Dallas/.test(x.name)); const r = await api('POST', 'work-orders/create', { is_vehicle_here: true, mileage: null, engine_hours: null, tech_assigned_id: null, vin: '', vehicle_id: '8e2306b9-811c-41ba-91be-8c4d1511658c', company_id: '7cadff4b-b3b5-4c5f-ba44-abe9b7d1cb20', customer_id: 'b6008757-0a0f-43d9-8cd3-e4fada2c2b1c', no_charge: false, workplace_id: WP.id, type: 'service', no_charge_category_key: null, original_work_order_id: null, original_not_in_shopview: false, original_line_id: null }); log('CREATE', r); fs.writeFileSync(`${OUT}/wo.id`, r.d.work_order_id); await go(`/workorders/${r.d.work_order_id}/lines`, 3500); log(page.url(), (await dump('wo')).slice(150, 900)); });
+await done();

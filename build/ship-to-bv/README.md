@@ -44,3 +44,6 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
 7. (22 Dec, evening) "Continue unattended as I am going to sleep now / I will let you know when to start": read-only preparation only. Requirements page now **v36** (15:43 UTC:
    S10-R9 "Show all", S10-N5 500 limit); at ~16:05 UTC no Ship To test had changed since 12:49 UTC. The writing session recorded a new QA lead order at 15:58 UTC, "QuickBooks US and
    Canada are both covered, always" (its Rule 158, a fact for us): the QuickBooks tests may grow; South Dallas is a Canadian location only.
+8. (23 Dec, 05:18 UTC) **"Start Now"**; then "Continue unattended". The customer portal and Open API are both switched on for sv13430. QuickBooks companies (QA lead): **Canada = South Dallas Service
+   Center → QA 1 CA; US = ZZAUTOTEST Ship To US → QA 1 US**. The Change Customer question is NOT on the "Ship To Questions" page (43 questions read 23 Dec; 40–43 open). Site sign-ins renewed 23 Dec; the
+   QuickBooks cookies handed over landed on Intuit's sign-in page (copied while signed out). The suite is now 472 tests (`tms/bodies-start-2026-12-23.json`); requirements still v36.

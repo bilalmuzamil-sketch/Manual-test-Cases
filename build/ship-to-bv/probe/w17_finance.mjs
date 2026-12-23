@@ -1,0 +1,9 @@
+// Complete work order: Finance tab before invoicing, Create Invoice, Finance tab after, Ship To locked + tooltip, Change Customer gone, invoice menu, email window, print → PDF tab.
+import { start, T, TAG } from './lib.mjs'; import fs from 'fs'; import { makeWO } from './seed.mjs';
+const { page, dump, step, go, dlg, pop, vals, fld, log, done, OUT, api, r } = await start('w17', '/customers');
+const btns = async () => page.locator('button:visible, [role=button]:visible').evaluateAll(es => es.map(e => [(e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 34), e.getAttribute('aria-label') || '', e.getAttribute('data-test-id') || ''].join('/')).slice(8, 50));
+let id; await step('seed', async () => { id = await makeWO(api, log, { complete: true }); fs.writeFileSync(`${OUT}/wo.id`, id); });
+await step('fin', async () => { await go('/workorders/' + id + '/finance', 4500); log('URL', page.url()); log((await dump('fin-before')).slice(560, 2100)); log(await btns()); });
+await step('invoice', async () => { await page.locator('button:visible').filter({ hasText: /^Create Invoice$/i }).first().click(); await page.waitForTimeout(1500); log('AFTER CLICK', await pop(700)); await dump('create-invoice'); await page.waitForTimeout(5000); log('INVOICED', page.url(), (await dump('fin-after')).slice(150, 2000), await pop(300)); log(await btns()); });
+await step('locked', async () => { const s = page.locator('[data-test-id="button_ship_to_locked"]'); log('LOCKED', await s.count()); await s.hover(); await page.waitForTimeout(800); log('TIP', await pop(200)); await dump('locked-tip'); await page.getByText(TAG + ' Shop A').first().hover(); await page.waitForTimeout(500); log('CHANGE CUSTOMER BUTTON ON INVOICED:', await page.locator('[data-test-id="customer_card_change_action"]').count()); await dump('invoiced-card'); });
+await done();

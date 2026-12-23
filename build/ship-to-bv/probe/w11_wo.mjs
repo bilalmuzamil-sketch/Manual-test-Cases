@@ -1,0 +1,8 @@
+// Make a work order without an asset for Shop A; read the work order, Customer card collapsed/expanded, three-dot menu, Finance tab.
+import { start, T, TAG } from './lib.mjs'; import fs from 'fs';
+const { page, dump, step, go, dlg, pop, vals, fld, log, done, OUT } = await start('w11', '/workorders?tab=estimate'); const N = TAG + ' Shop A';
+await step('wo', async () => { await page.locator('main button:visible').filter({ hasText: /create work order/i }).first().click(); await page.waitForTimeout(1500); const f = fld(dlg(), /Customer/); await f.click(); await page.keyboard.type(N, { delay: 40 }); await page.waitForTimeout(3000); await page.locator('.q-menu:visible .q-item').filter({ hasText: N }).first().click(); await page.waitForTimeout(1500);
+  await dlg().locator('button').filter({ hasText: /^close$/i }).first().click(); await page.waitForTimeout(900); log('AFTER X', await pop(300)); const c = page.locator('.q-dialog:visible').filter({ hasText: 'Are you sure you want to close' }); if (await c.count()) { await c.locator('button').filter({ hasText: /^Close$/ }).last().click(); await page.waitForTimeout(700); }
+  await dlg().locator('button').filter({ hasText: /^save$/i }).last().click(); await page.waitForTimeout(6000); log('WO', page.url(), await pop(400)); fs.writeFileSync(`${OUT}/wo.url`, page.url()); log((await dump('wo')).slice(150, 2200)); log(await vals('main')); });
+await step('btns', async () => { log(await page.locator('main button:visible, main [role=button]:visible').evaluateAll(es => es.map(e => [(e.innerText || '').trim().slice(0, 30), e.getAttribute('aria-label'), e.getAttribute('data-test-id')].join('/')))); });
+await done();
