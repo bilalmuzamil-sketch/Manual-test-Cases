@@ -1,0 +1,14 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 18:58 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: The Ship To field can't be used while a pick saves, then takes a second pick. → Passed
+- Step 1: Work order ST-T3 opens. → Verified (Screenshot 1)
+- Step 2: The "Ship To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The field reads "ST-T3 Yard". → Verified (Screenshot 3)
+- Step 3: A toast reads "Tax changed to ST-T3 PST (7%).". → Verified (Screenshot 3)
+- Step 4: While the change is saving, the field can't be used: its list does not open. If the change had already finished saving when you clicked, the list opens; go on to step 5. → Verified (Screenshot 4)
+- Step 5: The field reads "ST-T3 Depot". → Verified (Screenshot 5)
+- Step 5: A toast reads "Tax changed to ST-T3 HST (12%).". → Verified (Screenshot 5)
+- Step 6: The tax is "ST-T3 HST": $12.00 on $100.00, total $112.00. → Verified (Screenshot 6)
+- Step 7: Work order ST-T3 opens again. → Verified (Screenshot 7)
+- Step 8: The "Ship To" field still reads "ST-T3 Depot": the second pick is the one saved. → Verified (Screenshot 8)
+- Names on the screenshots carry "x8157" after the number, because every run makes its own records.
+- To see the short moment while the change is saving, the save was slowed by a few seconds in the test browser only.

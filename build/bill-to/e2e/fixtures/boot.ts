@@ -304,13 +304,14 @@ export function workplaceHint(): string {
  * the one the data lives in, and seeding or testing the wrong shop is silent and wrong.
  */
 export async function selectWorkplace(ctx: BrowserContext): Promise<string> {
-  const hint = workplaceHint();
+  const hint = workplaceHint() + (/^ZZAUTOTEST Ship To No Tax$/.test(workplaceHint()) ? '|ZZAUTOTEST Remit Elsewhere' : ''); // renamed 23 Dec 2026
   const r = await ctx.request.get(`https://${APIH}/api/staff/my-workplaces`,
     { headers: { Accept: 'application/json' }, ignoreHTTPSErrors: true });
   if (r.status() !== 200) throw new Error(`could not list workplaces (HTTP ${r.status()})`);
   const d = (await r.json())?.data;
   const list: any[] = Array.isArray(d) ? d : (d?.workplaces || d?.collection || []);
-  const pick = list.find((w) => String(w?.name || '').toLowerCase().includes(hint.toLowerCase()));
+  // several names may be given with "|" between them (a location renamed during a run keeps being found)
+  const pick = list.find((w) => hint.toLowerCase().split('|').some((h) => String(w?.name || '').toLowerCase().includes(h.trim())));
   if (!pick) {
     throw new Error(`no workplace on ${APP} matches "${hint}". It has: `
       + `${list.map((w) => w?.name).join(' · ')}. Set BT_WORKPLACE to one of these.`);

@@ -1871,5 +1871,131 @@
     "The part sale is not invoiced: \"Create Invoice\" still shows."
    ]
   }
+ },
+ {
+  "id": "10007910",
+  "item": "712510",
+  "title": "After the no-connection message, the next Create Invoice click works",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-V38-1 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V38-1 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V38-1 Yard\" (3801 Water Street, Kelowna, British Columbia V1Z 4A1) with Taxes \"ST-V38-1 HST\".",
+   "Have a work order for \"ST-V38-1 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-V38-1)."
+  ],
+  "steps": [
+   "Open work order ST-V38-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Turn off your computer's internet connection (for example, turn Wi-Fi off).",
+   "Pick \"ST-V38-1 Yard\" in the \"Ship To\" field.",
+   "Click \"Create Invoice\".",
+   "Turn the internet connection back on. Do not reload the page.",
+   "Click \"Create Invoice\" again.",
+   "Pick \"Cash\" in Payment Method.",
+   "Click \"Make Payment\" (closing the window with its X would remove the invoice).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows \"Create Invoice\"."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The list shows \"ST-V38-1 Yard\" (the saved addresses load only while the internet is on)."
+   ],
+   "4": [
+    "The computer is offline."
+   ],
+   "5": [
+    "The \"Ship To\" field reads \"ST-V38-1 Yard\". The change waits for the connection."
+   ],
+   "6": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change is waiting for a connection.\""
+   ],
+   "7": [
+    "The \"Ship To\" field still reads \"ST-V38-1 Yard\"."
+   ],
+   "8": [
+    "The message does not show a second time.",
+    "The invoice is created and the \"New Customer Payment\" window opens."
+   ],
+   "9": [
+    "\"Cash\" is selected."
+   ],
+   "10": [
+    "The work order is invoiced and paid."
+   ],
+   "11": [
+    "The \"Ship To\" field reads \"ST-V38-1 Yard\" and is read-only.",
+    "The invoice has the tax \"ST-V38-1 HST\" $12.00 and a total of $112.00."
+   ]
+  }
+ },
+ {
+  "id": "10007911",
+  "item": "712511",
+  "title": "On a part sale, Create Invoice works after the no-connection message",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-V38-2 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V38-2 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V38-2 Yard\" (3802 Water Street, Kelowna, British Columbia V1Z 4A2) with Taxes \"ST-V38-2 HST\".",
+   "Have a part sale for \"ST-V38-2 Shop\" created for this test with one part sold at $100.00, no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (part sale ST-V38-2)."
+  ],
+  "steps": [
+   "Open part sale ST-V38-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Turn off your computer's internet connection (for example, turn Wi-Fi off).",
+   "Pick \"ST-V38-2 Yard\" in the \"Ship To\" field.",
+   "Click \"Create Invoice\".",
+   "Turn the internet connection back on. Do not reload the page.",
+   "Click \"Create Invoice\" again.",
+   "Pick \"Cash\" in Payment Method.",
+   "Click \"Make Payment\" (closing the window with its X would remove the invoice).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The part sale shows \"Create Invoice\"."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The list shows \"ST-V38-2 Yard\" (the saved addresses load only while the internet is on)."
+   ],
+   "4": [
+    "The computer is offline."
+   ],
+   "5": [
+    "The \"Ship To\" field reads \"ST-V38-2 Yard\". The change waits for the connection."
+   ],
+   "6": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change is waiting for a connection.\""
+   ],
+   "7": [
+    "The \"Ship To\" field still reads \"ST-V38-2 Yard\"."
+   ],
+   "8": [
+    "The message does not show a second time.",
+    "The invoice is created and the \"New Customer Payment\" window opens."
+   ],
+   "9": [
+    "\"Cash\" is selected."
+   ],
+   "10": [
+    "The part sale is invoiced and paid."
+   ],
+   "11": [
+    "The \"Ship To\" field reads \"ST-V38-2 Yard\" and is read-only.",
+    "The invoice has the tax \"ST-V38-2 HST\" $12.00 and a total of $112.00."
+   ]
+  }
  }
 ]

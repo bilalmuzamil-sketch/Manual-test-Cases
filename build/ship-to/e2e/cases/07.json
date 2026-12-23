@@ -558,7 +558,7 @@
    ],
    "2": [
     "The Edit Asset window opens.",
-    "It has no \"Merge\" button either: two assets become one only when a VIN is changed to one another asset of the customer already has."
+    "It has no \"Merge\" button either: two assets become one only when the VIN is changed here to one another asset already has."
    ],
    "3": [
     "The window closes and both assets are still there."
@@ -1017,7 +1017,7 @@
  {
   "id": "10007903",
   "item": "712498",
-  "title": "A VIN merge from a work order gives the kept asset a Ship To when it has none",
+  "title": "Completing a work order with another asset's VIN does not merge the two assets",
   "pre": [
    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Work Orders).",
    "Have a customer created for this test, \"ST-V37-15 Shop\", with a saved Ship To address \"ST-V37-15 Yard\" (3715 Main Street, Vernon, British Columbia V1T 4C5).",
@@ -1047,10 +1047,175 @@
     "The \"Warning!\" window asks to merge with the already existing asset."
    ],
    "5": [
-    "The two assets become one asset."
+    "The work order moves to \"ST-V37-15 Unit B\"."
    ],
    "6": [
-    "The asset details show \"Ship To: ST-V37-15 Yard\": it had no Ship To, so it took the other asset's."
+    "The Assets tab still lists both \"ST-V37-15 Unit A\" and \"ST-V37-15 Unit B\": the two assets are not merged.",
+    "The asset details of \"ST-V37-15 Unit B\" still show no Ship To."
+   ]
+  }
+ },
+ {
+  "id": "10007907",
+  "item": "712512",
+  "title": "Completing a work order with another customer's VIN does not merge assets",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Work Orders).",
+   "Have a customer created for this test, \"ST-V38-6 Shop\", with a saved Ship To address \"ST-V38-6 Yard\" (3806 Main Street, Vernon, British Columbia V1T 4D6) and an asset \"ST-V38-6 Unit A\" with no VIN and Ship To \"ST-V38-6 Yard\".",
+   "Have another customer created for this test, \"ST-V38-6 Owner\", with an asset \"ST-V38-6 Unit B\" with VIN 2FMDK3GC4ABA73806 and no Ship To.",
+   "Make sure \"Require Review Before Completion\" is off in Settings → Work Orders (it applies to the whole organization; turn it back on after the test if it was on).",
+   "Have a work order for \"ST-V38-6 Shop\" on \"ST-V38-6 Unit A\" created for this test, with one line whose tech story is written, not completed yet (work order ST-V38-6)."
+  ],
+  "steps": [
+   "Open work order ST-V38-6 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click \"Complete\".",
+   "Type \"2FMDK3GC4ABA73806\" in VIN/Serial #.",
+   "Type any number in Mileage if it is asked.",
+   "Click \"Finish Work Order\".",
+   "Click \"Add To Customer\".",
+   "Click \"Are You Sure?\".",
+   "Open the customer page of \"ST-V38-6 Shop\" (Customers in the top menu, then click the name).",
+   "Click the Assets tab.",
+   "Click the row of \"ST-V38-6 Unit A\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V38-6 opens on \"ST-V38-6 Unit A\"."
+   ],
+   "2": [
+    "The \"Missing Details\" window opens."
+   ],
+   "3": [
+    "The VIN reads \"2FMDK3GC4ABA73806\"."
+   ],
+   "4": [
+    "Mileage shows the number, or is not asked."
+   ],
+   "5": [
+    "The \"Warning!\" window says the VIN already exists for another customer and names \"ST-V38-6 Owner\"."
+   ],
+   "6": [
+    "The button now reads \"Are You Sure?\"."
+   ],
+   "7": [
+    "The work order moves to \"ST-V38-6 Unit B\"."
+   ],
+   "8": [
+    "The customer page opens."
+   ],
+   "9": [
+    "Both \"ST-V38-6 Unit A\" and \"ST-V38-6 Unit B\" are listed: the two assets were not merged."
+   ],
+   "10": [
+    "The asset details show \"Ship To: ST-V38-6 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10007908",
+  "item": "712513",
+  "title": "Add To Customer in Edit Asset keeps the edited asset's Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.",
+   "Have a customer created for this test, \"ST-V38-4 Shop\", with a saved Ship To address \"ST-V38-4 Yard\" (3804 Main Street, Vernon, British Columbia V1T 4D4) and an asset \"ST-V38-4 Unit A\" with VIN 2FMDK3GC4ABA73904 and Ship To \"ST-V38-4 Yard\".",
+   "Have another customer created for this test, \"ST-V38-4 Owner\", with a saved Ship To address \"ST-V38-4 Owner Yard\" (3904 Main Street, Vernon, British Columbia V1T 4E4) and an asset \"ST-V38-4 Unit B\" with VIN 2FMDK3GC4ABA73804 and Ship To \"ST-V38-4 Owner Yard\"."
+  ],
+  "steps": [
+   "Open asset \"ST-V38-4 Unit A\" (Customers in the top menu, open its customer page, click the Assets tab, then click the asset's row).",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Change the VIN to \"2FMDK3GC4ABA73804\".",
+   "Click \"Save\".",
+   "Click \"Add To Customer\".",
+   "Click \"Are You Sure?\".",
+   "Open the customer page of \"ST-V38-4 Shop\" (Customers in the top menu, then click the name).",
+   "Click the Assets tab.",
+   "Click the row of \"ST-V38-4 Unit B\".",
+   "Open asset \"ST-V38-4 Unit B\" from the customer page of \"ST-V38-4 Owner\" (Customers in the top menu, open its customer page, click the Assets tab, then click the asset's row)."
+  ],
+  "exp": {
+   "1": [
+    "The asset details show \"Ship To: ST-V38-4 Yard\"."
+   ],
+   "2": [
+    "The Edit Asset window opens."
+   ],
+   "3": [
+    "The VIN reads \"2FMDK3GC4ABA73804\"."
+   ],
+   "4": [
+    "The \"Warning!\" window says the VIN already exists for another customer and names \"ST-V38-4 Owner\"."
+   ],
+   "5": [
+    "The button now reads \"Are You Sure?\"."
+   ],
+   "6": [
+    "The change is saved."
+   ],
+   "7": [
+    "The customer page opens."
+   ],
+   "8": [
+    "\"ST-V38-4 Unit B\" is listed and \"ST-V38-4 Unit A\" is not: the edited asset was merged into the asset that already had the VIN."
+   ],
+   "9": [
+    "The asset details show \"Ship To: ST-V38-4 Yard\": the asset had no Ship To for this customer, so it took the edited asset's."
+   ],
+   "10": [
+    "The asset details still show \"Ship To: ST-V38-4 Owner Yard\": the other customer's own choice did not change."
+   ]
+  }
+ },
+ {
+  "id": "10007909",
+  "item": "712514",
+  "title": "Add To Customer never brings the other customer's Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.",
+   "Have a customer created for this test, \"ST-V38-5 Shop\", with no saved Ship To address, and an asset \"ST-V38-5 Unit A\" with VIN 2FMDK3GC4ABA73905 and no Ship To.",
+   "Have another customer created for this test, \"ST-V38-5 Owner\", with a saved Ship To address \"ST-V38-5 Owner Yard\" (3905 Main Street, Vernon, British Columbia V1T 4E5) and an asset \"ST-V38-5 Unit B\" with VIN 2FMDK3GC4ABA73805 and Ship To \"ST-V38-5 Owner Yard\"."
+  ],
+  "steps": [
+   "Open asset \"ST-V38-5 Unit A\" (Customers in the top menu, open its customer page, click the Assets tab, then click the asset's row).",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Change the VIN to \"2FMDK3GC4ABA73805\".",
+   "Click \"Save\".",
+   "Click \"Add To Customer\".",
+   "Click \"Are You Sure?\".",
+   "Open the customer page of \"ST-V38-5 Shop\" (Customers in the top menu, then click the name).",
+   "Click the Assets tab.",
+   "Click the row of \"ST-V38-5 Unit B\".",
+   "Open asset \"ST-V38-5 Unit B\" from the customer page of \"ST-V38-5 Owner\" (Customers in the top menu, open its customer page, click the Assets tab, then click the asset's row)."
+  ],
+  "exp": {
+   "1": [
+    "The asset details show no Ship To."
+   ],
+   "2": [
+    "The Edit Asset window opens."
+   ],
+   "3": [
+    "The VIN reads \"2FMDK3GC4ABA73805\"."
+   ],
+   "4": [
+    "The \"Warning!\" window says the VIN already exists for another customer and names \"ST-V38-5 Owner\"."
+   ],
+   "5": [
+    "The button now reads \"Are You Sure?\"."
+   ],
+   "6": [
+    "The change is saved."
+   ],
+   "7": [
+    "The customer page opens."
+   ],
+   "8": [
+    "\"ST-V38-5 Unit B\" is listed and \"ST-V38-5 Unit A\" is not: the edited asset was merged into the asset that already had the VIN."
+   ],
+   "9": [
+    "The asset details show no Ship To: another customer's address is never used for this customer."
+   ],
+   "10": [
+    "The asset details still show \"Ship To: ST-V38-5 Owner Yard\"."
    ]
   }
  }

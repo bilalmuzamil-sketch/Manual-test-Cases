@@ -1,7 +1,7 @@
 // rules18.ts — section 18, the DESIGN tests: same screens, other wording. The steps are followed here; what the eye must judge (size, weight, colour, order against the attached picture) stays "look" and is judged from the pictures.
 import fs from 'fs'; import { execFileSync } from 'child_process';
 import * as H from './st.js'; import * as A from '../../bill-to/e2e/fixtures/api.js'; import { APP } from '../../bill-to/e2e/fixtures/boot.js';
-import { X, first, finals, custom, stampText, parseAddrs, makeAddrs, makeCustomer, makeAsset, findTax, custId, tTitle, clickText, appPhone } from './engine.js';
+import { X, first, finals, custom, stampText, parseAddrs, makeAddrs, makeCustomer, makeAsset, findTax, custId, tTitle, clickText, appPhone, typeIn } from './engine.js';
 import { buildJob, handTax } from './jobs.js'; import { doPrint, tabTo } from './rules05.js'; import { assetShip, pickNewCust } from './rules06.js'; import { openAsset } from './rules.js'; import { readPdf } from '../../bill-to/e2e/fixtures/pdf.js'; import { counterSale } from '../../bill-to/e2e/fixtures/ui.js'; import { issueCredit } from '../../bill-to/e2e/fixtures/parts.js'; import { setDesign } from '../../bill-to/e2e/fixtures/api.js'; import { legacyOff } from './rules11.js';
 const { expect } = H; const Q = '["“]([^"”]+)["”]'; const st = stampText; const LOCK = '/tmp/claude-0/shipto/design.lock';
 const P = (r: RegExp, f: (x: X, m: RegExpMatchArray, n: number) => Promise<unknown>) => first.P.push([r, f]); const S = (r: RegExp, f: (x: X, m: RegExpMatchArray, n: number) => Promise<unknown>) => first.S.push([r, f]);
@@ -9,6 +9,8 @@ const job = (x: X, n: string) => { const j = Object.values(x.jobs).find((y) => y
 const D = process.env.SECT === '18';
 if (D) {
   // ---- setup sentences
+  S(new RegExp(`^Type ${Q} in Name\\.$`), async (x, m) => { const n = (x.c.exp[String(x.vars.step)] || []).join(' '); await typeIn(x, 'Name', m[1]); await x.page.waitForTimeout(/FROM OTHER|list/i.test(n) ? 3000 : 600); if (!/FROM OTHER|list/i.test(n)) { await x.page.keyboard.press('Tab'); await x.page.waitForTimeout(400); } });
+  S(/^Click Customers in the top menu, then the ["“]New Customer["”] button/, async (x) => { await x.page.goto(`${APP}/customers`, { waitUntil: 'domcontentloaded' }); await expect(x.page.locator('main tbody tr:visible').first()).toBeVisible({ timeout: 30000 }); await x.page.waitForTimeout(1500); await H.openNew(x.page); });
   P(/^Use a desktop browser window 1440 pixels wide/, async (x) => { x.vars.w = 1440; }); P(/^Open the attached pictures? /, async () => {}); P(/^(?:Where this test writes \[less-than sign\]|If the Name field stops before)/, async () => {});
   P(/^Make sure the organization has the taxes ["“]GST["”] at 5% and ["“]HST BC["”] at 12%/, async (x) => { let id = await findTax(x, 'HST BC').catch(() => ''); if (!id) id = (await H.tax(x.s, 'HST BC', 12, undefined, true)).id; x.tax['HST BC'] = { id, name: 'HST BC', pct: 12 }; x.tax['GST'] = { id: await findTax(x, 'GST'), name: 'GST', pct: 5 }; });
   P(/^Make sure the test location has a Remit To address set\.$/, async (x) => { const l = (await H.call(x.s, '/api/workplaces')).j?.data; const a: any[] = Array.isArray(l) ? l : l?.collection ?? []; const w = a.find((y) => y.id === process.env.BT_WORKPLACE_ID); if (!w || !w.remit_to || w.remit_to === w.id) throw new Error('this location pays to itself: no Remit To address; run at the location that remits elsewhere'); });

@@ -409,7 +409,7 @@
  {
   "id": "10007897",
   "item": "712504",
-  "title": "Create Invoice shows why no invoice was made when the Ship To did not save",
+  "title": "Create Invoice shows once why the Ship To did not save, then creates it",
   "pre": [
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a customer created for this test, \"ST-V37-9 Shop\", with a saved Ship To address \"ST-V37-9 Yard\" (3709 Water Street, Kelowna, British Columbia V1Z 3B9).",
@@ -419,8 +419,10 @@
   "steps": [
    "On work order ST-V37-9-1, change the Ship To to \"ST-V37-9 Yard\" while the save is made to fail.",
    "Click \"Create Invoice\".",
-   "Do the same on part sale ST-V37-9-2: change the Ship To while the save is made to fail.",
-   "Click \"Create Invoice\" on the part sale."
+   "Click \"Create Invoice\" again.",
+   "On part sale ST-V37-9-2, change the Ship To to \"ST-V37-9 Yard\" while the save is made to fail.",
+   "Click \"Create Invoice\" on the part sale.",
+   "Click \"Create Invoice\" on the part sale again."
   ],
   "exp": {
    "1": [
@@ -431,11 +433,19 @@
     "The message reads \"Invoice not created. The Ship To change could not be saved.\""
    ],
    "3": [
-    "The app's standard error toast shows and the \"Ship To\" field goes back to \"This customer\"."
+    "The message does not show a second time.",
+    "The invoice is created with \"This customer\", the Ship To the field shows."
    ],
    "4": [
+    "The app's standard error toast shows and the \"Ship To\" field goes back to \"This customer\"."
+   ],
+   "5": [
     "No invoice is created.",
     "The message reads \"Invoice not created. The Ship To change could not be saved.\""
+   ],
+   "6": [
+    "The message does not show a second time.",
+    "The invoice is created with \"This customer\", the Ship To the field shows."
    ]
   }
  },
@@ -524,6 +534,47 @@
    ],
    "7": [
     "The check holds no Ship To address."
+   ]
+  }
+ },
+ {
+  "id": "10007912",
+  "item": "712515",
+  "title": "Continue shows the not-created message once, then creates the invoice",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a tax created for this test, \"ST-V38-3 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V38-3 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V38-3 Yard\" (3803 Water Street, Kelowna, British Columbia V1Z 4A3) with Taxes \"ST-V38-3 HST\".",
+   "Have two work orders for \"ST-V38-3 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V38-3-1 and ST-V38-3-2).",
+   "This check needs a Ship To change that is still saving when \"Continue\" is clicked and then fails, or loses its connection, which a tester cannot cause by hand."
+  ],
+  "steps": [
+   "In work order ST-V38-3-1's \"Discount exceeds subtotal\" window, click \"Continue\" while a change of the Ship To to \"ST-V38-3 Yard\" is saving and then fails.",
+   "Click \"Continue\" again (click \"Create Invoice\" first if the window closed).",
+   "In work order ST-V38-3-2's \"Discount exceeds subtotal\" window, click \"Continue\" while a change of the Ship To to \"ST-V38-3 Yard\" waits for a connection.",
+   "Bring the connection back.",
+   "Click \"Continue\" again (click \"Create Invoice\" first if the window closed)."
+  ],
+  "exp": {
+   "1": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change could not be saved.\"",
+    "The \"Ship To\" field goes back to \"This customer\"."
+   ],
+   "2": [
+    "The message does not show a second time.",
+    "The invoice is created with \"This customer\", the Ship To the field shows."
+   ],
+   "3": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change is waiting for a connection.\""
+   ],
+   "4": [
+    "The \"Ship To\" field still reads \"ST-V38-3 Yard\"."
+   ],
+   "5": [
+    "The message does not show a second time.",
+    "The invoice is created with \"ST-V38-3 Yard\", the Ship To the field shows."
    ]
   }
  }

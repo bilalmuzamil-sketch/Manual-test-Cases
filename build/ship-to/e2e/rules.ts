@@ -11,6 +11,7 @@ import './rules19.js';
 import './rules20.js';
 import './rules16.js';
 import './rules18.js';
+import './rules21.js';
 import { X, stampText, see, act, pre, custom, box, typeIn, tTitle, clickText, custId, makeJob, makeCustomer, makeAsset, type Custom } from './engine.js';
 import { APP } from '../../bill-to/e2e/fixtures/boot.js';
 import * as A from '../../bill-to/e2e/fixtures/api.js';
@@ -180,7 +181,7 @@ see(/^The Edit Address window opens with Taxes on ["“]Default Tax Settings["�
 act(new RegExp(`^Pick ${Q} in Taxes again\\.$`), async (x, m) => H.choose(x.page, 'tax', m[1]));
 see(new RegExp(`^No ${Q} line shows(?: under Taxes)?\\.$`), async (x, m) => { await x.page.waitForTimeout(1500); expect(await winText(x)).not.toContain(m[1]); });
 see(new RegExp(`^A gray line under Taxes (?:now )?reads ${Q}(?:, although .*)?\\.$`), async (x, m) => { await expect.poll(() => winText(x), { timeout: 8000 }).toContain(m[1]); return m[1]; });
-see(/^The gray line is hidden again: .*$/, async (x) => { await x.page.waitForTimeout(800); expect(await winText(x)).not.toContain('Used before in'); });
+see(/^The gray line is (?:hidden again|gone): .*$/, async (x) => { await x.page.waitForTimeout(800); expect(await winText(x)).not.toContain('Used before in'); });
 // Settings → Taxes
 export async function openTaxes(p: any) { await p.goto(`${APP}/administration/taxes`, { waitUntil: 'domcontentloaded' }); await p.locator('[data-test-id=button_new_tax]').waitFor({ timeout: 30000 }); await p.waitForTimeout(2000); }
 export async function taxRow(p: any, n: string) { const t = p.locator('[data-test-id=table_taxes]'); const s = t.locator('input').first(); if (!(await s.count())) { await t.getByText('Search').first().click().catch(() => {}); await p.waitForTimeout(500); } const i = p.locator('main input:visible').first(); if (await i.count()) { await i.fill(n); await p.waitForTimeout(1800); } return t.locator('tbody tr').filter({ hasText: n }).first(); }

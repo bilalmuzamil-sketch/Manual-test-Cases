@@ -76,13 +76,13 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371273,10005905,Add Address and Edit Address window,Contact Phone for New Zealand uses the app's New Zealand phone format,Untested,A main,sv13430,phone,READY,SV-13629
 383934,10005919,Add Address and Edit Address window,A new saved address with a Name the customer already uses is refused,Passed,A main,sv13430,,READY,SV-13629
 383935,10005920,Add Address and Edit Address window,Renaming a saved address to another saved address's Name is refused,Passed,A main,sv13430,,READY,SV-13629
-383943,10005925,Add Address and Edit Address window,A second address held in Edit Customer with the same Name is refused,Untested,A main,sv13430,,READY,SV-13629
-383944,10005926,Add Address and Edit Address window,An address held in Edit Customer with a saved address's Name is refused,Untested,A main,sv13430,,READY,SV-13629
-383945,10005927,Add Address and Edit Address window,A one-off address may use a Name a saved address already has,Untested,A main,sv13430,,READY,SV-13629
-383946,10005928,Add Address and Edit Address window,An address held in Edit Asset with a saved address's Name is refused,Untested,A main,sv13430,,READY,SV-13629
-383947,10005929,Add Address and Edit Address window,Deleting a saved address frees its Name for a new address that Save keeps,Untested,A main,sv13430,,READY,SV-13629
+383943,10005925,Add Address and Edit Address window,A second address held in Edit Customer with the same Name is refused,Passed,A main,sv13430,,READY,SV-13629
+383944,10005926,Add Address and Edit Address window,An address held in Edit Customer with a saved address's Name is refused,Passed,A main,sv13430,,READY,SV-13629
+383945,10005927,Add Address and Edit Address window,A one-off address may use a Name a saved address already has,Passed,A main,sv13430,,READY,SV-13629
+383946,10005928,Add Address and Edit Address window,An address held in Edit Asset with a saved address's Name is refused,Passed,A main,sv13430,,READY,SV-13629
+383947,10005929,Add Address and Edit Address window,Deleting a saved address frees its Name for a new address that Save keeps,Passed,A main,sv13430,,READY,SV-13629
 383948,10005930,Add Address and Edit Address window,Renaming a saved address frees its old Name for a new address that Save keeps,Untested,A main,sv13430,,READY,SV-13629
-396623,10005931,Add Address and Edit Address window,"Add, delete, then rename to the freed Name in Edit Customer all save together",Untested,A main,sv13430,,READY,SV-13629
+396623,10005931,Add Address and Edit Address window,"Add, delete, then rename to the freed Name in Edit Customer all save together",Passed,A main,sv13430,,READY,SV-13629
 712489,10007889,Add Address and Edit Address window,Two suites in the same building can both be saved,Retest,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13629
 712490,10007890,Add Address and Edit Address window,"The same suite in the same building is refused, however it is typed",Retest,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13629
 712491,10007893,Add Address and Edit Address window,"An address can't be edited onto another saved one, but another suite is fine",Retest,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13629
@@ -97,11 +97,14 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371243,10005606,Tax on a Ship To address,Without Work orders Create & Edit a used address gets no tax,Passed,A main,sv13430,,READY,SV-13630
 371244,10005880,Tax on a Ship To address,Without Work orders Create & Edit no Used before hint shows under Taxes,Passed,A main,sv13430,,READY,SV-13630
 371274,10005881,Tax on a Ship To address,Without Work orders Create & Edit editing a taxed address keeps its tax,Passed,A main,sv13430,,READY,SV-13630
-697858,10007815,Tax on a Ship To address,Edit Address keeps a saved Default Tax Settings and shows only the hint,Retest,A main,sv13430,phone,READY,SV-13630
+697858,10007815,Tax on a Ship To address,Edit Address keeps a saved Default Tax Settings and shows only the hint,Passed,A main,sv13430,phone,READY,SV-13630
 712480,10007881,Tax on a Ship To address,No Used before hint when the pre-selected tax was used on two streets,Passed,A main,sv13430,,READY,SV-13630
 712492,10007894,Tax on a Ship To address,Edit Address shows the Used before hint for the same street too,Retest,E waiting,sv13430,phone,Not available on Build to test Yet - Last checked 12/23/2026,SV-13630
 712493,10007895,Tax on a Ship To address,The Used before hint appears once the user picks another tax,Retest,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13630
 712494,10007896,Tax on a Ship To address,"A tax picked before typing the address stays, and the hint shows",Retest,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13630
+712507,10007913,Tax on a Ship To address,The Used before line shows when it names another tax than the one filled in,Untested,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13630
+712508,10007914,Tax on a Ship To address,The Used before line goes away when you pick the tax it names,Retest,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13630
+712509,10007915,Tax on a Ship To address,Edit Address hides the Used before line while its own tax is the one named,Retest,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13630
 370991,10005607,Ship To on the work order and part sale Customer card,The work order Customer card shows Ship To under Bill To reading This customer,Passed,A main,sv13430,,READY,SV-13631
 370992,10005608,Ship To on the work order and part sale Customer card,The part sale Customer card shows Ship To under Bill To,Passed,A main,sv13430,,READY,SV-13631
 370993,10005609,Ship To on the work order and part sale Customer card,A saved Ship To shows its name with street and city under it,Passed,A main,sv13430,,READY,SV-13631
@@ -115,24 +118,24 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371001,10005617,Ship To on the work order and part sale Customer card,Deleting a saved address from the card removes it from the customer,Passed,A main,sv13430,,READY,SV-13631
 371002,10005618,Ship To on the work order and part sale Customer card,A one-off address matching a saved address is refused,Passed,A main,sv13430,,READY,SV-13631
 371003,10005619,Ship To on the work order and part sale Customer card,"Typing in Ship To narrows the saved addresses by name, street or city",Passed,A main,sv13430,,READY,SV-13631
-371004,10005620,Ship To on the work order and part sale Customer card,Without the permission a This customer Ship To is hidden,Untested,A main,sv13430,,READY,SV-13631
-371005,10005621,Ship To on the work order and part sale Customer card,Without the permission a different Ship To shows read-only with its hint,Untested,A main,sv13430,,READY,SV-13631
-371006,10005622,Ship To on the work order and part sale Customer card,A Ship To equal to the customer's own address counts as not different,Untested,A main,sv13430,,READY,SV-13631
-371007,10005623,Ship To on the work order and part sale Customer card,In history mode a different Ship To shows read-only,Untested,A main,sv13430,,READY,SV-13631
-371008,10005624,Ship To on the work order and part sale Customer card,In history mode a This customer Ship To is not shown,Untested,A main,sv13430,,READY,SV-13631
+371004,10005620,Ship To on the work order and part sale Customer card,Without the permission a This customer Ship To is hidden,Passed,A main,sv13430,,READY,SV-13631
+371005,10005621,Ship To on the work order and part sale Customer card,Without the permission a different Ship To shows read-only with its hint,Passed,A main,sv13430,,READY,SV-13631
+371006,10005622,Ship To on the work order and part sale Customer card,A Ship To equal to the customer's own address counts as not different,Passed,A main,sv13430,,READY,SV-13631
+371007,10005623,Ship To on the work order and part sale Customer card,In history mode a different Ship To shows read-only,Passed,A main,sv13430,,READY,SV-13631
+371008,10005624,Ship To on the work order and part sale Customer card,In history mode a This customer Ship To is not shown,Passed,A main,sv13430,,READY,SV-13631
 371009,10005625,Ship To on the work order and part sale Customer card,On an invoiced work order hovering Ship To shows why it cannot change,Passed,A main,sv13430,,READY,SV-13631
 371010,10005626,Ship To on the work order and part sale Customer card,On a paid work order clicking Ship To shows the invoiced error toast,Passed,A main,sv13430,,READY,SV-13631
 371011,10005627,Ship To on the work order and part sale Customer card,Without Customers Create & Edit Add Address makes a one-off only,Passed,A main,sv13430,,READY,SV-13631
 371012,10005628,Ship To on the work order and part sale Customer card,A Counter Sale part sale makes Add Address a one-off,Passed,A main,sv13430,,READY,SV-13631
-371013,10005629,Ship To on the work order and part sale Customer card,Invoicing in another tab makes a Ship To change fail with the invoiced message,Untested,A main,sv13430,second tab,READY,SV-13631
+371013,10005629,Ship To on the work order and part sale Customer card,Invoicing in another tab makes a Ship To change fail with the invoiced message,Passed,A main,sv13430,second tab,READY,SV-13631
 371014,10005630,Ship To on the work order and part sale Customer card,After the invoice is reversed the Ship To can be changed again,Passed,A main,sv13430,,READY,SV-13631
 371015,10005631,Ship To on the work order and part sale Customer card,A Declined work order's Ship To can still be changed,Passed,A main,sv13430,,READY,SV-13631
 371016,10005632,Ship To on the work order and part sale Customer card,Part sales Create & Edit alone is enough to change a part sale's Ship To,Untested,A main,sv13430,,READY,SV-13631
-371017,10005633,Ship To on the work order and part sale Customer card,Work orders Create & Edit alone is enough to change a part sale's Ship To,Untested,A main,sv13430,,READY,SV-13631
-371018,10005634,Ship To on the work order and part sale Customer card,On a phone the Customer card's Ship To can be picked by tapping,Untested,A main,sv13430,phone,READY,SV-13631
+371017,10005633,Ship To on the work order and part sale Customer card,Work orders Create & Edit alone is enough to change a part sale's Ship To,Passed,A main,sv13430,,READY,SV-13631
+371018,10005634,Ship To on the work order and part sale Customer card,On a phone the Customer card's Ship To can be picked by tapping,Passed,A main,sv13430,phone,READY,SV-13631
 667283,10006550,Ship To on the work order and part sale Customer card,"Create Invoice can't be used until a Ship To change has saved, then uses it",Untested,A main,sv13430,printed document,READY,SV-13631
 667284,10006551,Ship To on the work order and part sale Customer card,A discount above the subtotal still invoices the Ship To just picked,Untested,A main,sv13430,printed document,READY,SV-13631
-667285,10006552,Ship To on the work order and part sale Customer card,"The Ship To field can't be used while a pick saves, then takes a second pick",Untested,A main,sv13430,,READY,SV-13631
+667285,10006552,Ship To on the work order and part sale Customer card,"The Ship To field can't be used while a pick saves, then takes a second pick",Passed,A main,sv13430,,READY,SV-13631
 667286,10006555,Ship To on the work order and part sale Customer card,Double-clicking a Ship To address makes one change and one log entry,Untested,A main,sv13430,,READY,SV-13631
 667287,10006556,Ship To on the work order and part sale Customer card,A refused Ship To change keeps the old Ship To and tax without a reload,Untested,A main,sv13430,second tab,READY,SV-13631
 667290,10006557,Ship To on the work order and part sale Customer card,"Edit Address stays open until the edit has saved, then the new address is used",Untested,A main,sv13430,,READY,SV-13631
@@ -147,38 +150,40 @@ run_test,case,section,title,status,group,site,needs,marker,story
 712481,10007885,Ship To on the work order and part sale Customer card,"In history an older version shows a Ship To at another place, read-only",Passed,A main,sv13430,,READY,SV-13631
 712495,10007891,Ship To on the work order and part sale Customer card,A one-off address in another suite is accepted on a work order,Retest,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13631
 712496,10007898,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice on a part sale says why",Retest,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13631
+712510,10007910,Ship To on the work order and part sale Customer card,"After the no-connection message, the next Create Invoice click works",Retest,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13631
+712511,10007911,Ship To on the work order and part sale Customer card,"On a part sale, Create Invoice works after the no-connection message",Retest,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13631
 371019,10005636,The Ship To list and copying another customer's address,The work order Ship To list shows every address with its tax,Passed,A main,sv13430,US address/location,READY,SV-13632
-371020,10005637,The Ship To list and copying another customer's address,A long saved address name ends in dots and its tax still shows,Untested,A main,sv13430,,READY,SV-13632
+371020,10005637,The Ship To list and copying another customer's address,A long saved address name ends in dots and its tax still shows,Passed,A main,sv13430,,READY,SV-13632
 371021,10005638,The Ship To list and copying another customer's address,Typing three letters in Name lists other customers' addresses,Passed,A main,sv13430,,READY,SV-13632
 371022,10005639,The Ship To list and copying another customer's address,Fewer than three letters show no suggestions,Passed,A main,sv13430,,READY,SV-13632
 371023,10005640,The Ship To list and copying another customer's address,Name suggestions match the start of a word in a customer's name,Passed,A main,sv13430,,READY,SV-13632
 371024,10005641,The Ship To list and copying another customer's address,"Name suggestions never search streets or cities, or this customer",Passed,A main,sv13430,,READY,SV-13632
 371025,10005642,The Ship To list and copying another customer's address,"At most five suggestions, customers A to Z, main address first",Passed,A main,sv13430,,READY,SV-13632
 371026,10005643,The Ship To list and copying another customer's address,Each suggestion shows the customer in bold and the address in gray,Passed,A main,sv13430,,READY,SV-13632
-371027,10005644,The Ship To list and copying another customer's address,A long suggestion cuts line 1 with dots and wraps line 2,Untested,A main,sv13430,,READY,SV-13632
+371027,10005644,The Ship To list and copying another customer's address,A long suggestion cuts line 1 with dots and wraps line 2,Passed,A main,sv13430,,READY,SV-13632
 371028,10005645,The Ship To list and copying another customer's address,Picking a saved-address suggestion fills every field and its tax,Passed,A main,sv13430,phone,READY,SV-13632
 371029,10005646,The Ship To list and copying another customer's address,Picking a customer's main address uses its name and brings no tax,Passed,A main,sv13430,,READY,SV-13632
-371030,10005647,The Ship To list and copying another customer's address,A copied address on a work order is a one-off and takes its tax,Untested,A main,sv13430,,READY,SV-13632
+371030,10005647,The Ship To list and copying another customer's address,A copied address on a work order is a one-off and takes its tax,Passed,A main,sv13430,,READY,SV-13632
 371031,10005648,The Ship To list and copying another customer's address,A copied address with the box ticked is saved to this customer,Passed,A main,sv13430,,READY,SV-13632
 371032,10005649,The Ship To list and copying another customer's address,A copy in Edit Customer is held and dropped when the window is closed unsaved,Passed,A main,sv13430,,READY,SV-13632
 371033,10005650,The Ship To list and copying another customer's address,Editing a copied address never changes the other customer,Passed,A main,sv13430,,READY,SV-13632
 371034,10005651,The Ship To list and copying another customer's address,Enter or Tab keeps the typed Name and closes the suggestions,Passed,A main,sv13430,,READY,SV-13632
-371035,10005652,The Ship To list and copying another customer's address,Arrow keys highlight a suggestion and Enter picks it,Untested,A main,sv13430,,READY,SV-13632
+371035,10005652,The Ship To list and copying another customer's address,Arrow keys highlight a suggestion and Enter picks it,Passed,A main,sv13430,,READY,SV-13632
 371036,10005653,The Ship To list and copying another customer's address,"Escape closes the suggestions, not the Add Address window",Passed,A main,sv13430,,READY,SV-13632
 371037,10005654,The Ship To list and copying another customer's address,Another customer's address at this customer's own place is not suggested,Passed,A main,sv13430,,READY,SV-13632
 371038,10005655,The Ship To list and copying another customer's address,A customer whose main address has no postal code is not suggested,Passed,A main,sv13430,,READY,SV-13632
 371039,10005657,The Ship To list and copying another customer's address,Without Work orders Create & Edit a copied address brings no tax,Passed,A main,sv13430,,READY,SV-13632
 371245,10005659,The Ship To list and copying another customer's address,Another organization's customers are never suggested,Untested,A main,sv13430,,READY,SV-13632
 371246,10005660,The Ship To list and copying another customer's address,A saved address with no tax shows its city line in the list,Passed,A main,sv13430,,READY,SV-13632
-371247,10005800,The Ship To list and copying another customer's address,A deleted customer's saved addresses are never suggested,Untested,A main,sv13430,,READY,SV-13636
-371248,10005656,The Ship To list and copying another customer's address,A main address with a region outside its country's list is not suggested,Untested,A main,sv13430,US address/location,READY,SV-13632
-371249,10005886,The Ship To list and copying another customer's address,The walk-in Counter Sale customer is never suggested,Untested,A main,sv13430,,READY,SV-13632
-371250,10005887,The Ship To list and copying another customer's address,A customer whose main address has no street is not suggested,Untested,A main,sv13430,,READY,SV-13632
-371251,10005888,The Ship To list and copying another customer's address,Left-out addresses do not use up the five suggestions,Untested,A main,sv13430,,READY,SV-13632
-383936,10005921,The Ship To list and copying another customer's address,A copied address whose Name this customer already uses is refused,Untested,A main,sv13430,,READY,SV-13632
-712482,10007882,The Ship To list and copying another customer's address,A tax that comes with a picked suggestion is not replaced by an earlier tax,Untested,A main,sv13430,,READY,SV-13632
+371247,10005800,The Ship To list and copying another customer's address,A deleted customer's saved addresses are never suggested,Passed,A main,sv13430,,READY,SV-13636
+371248,10005656,The Ship To list and copying another customer's address,A main address with a region outside its country's list is not suggested,Passed,A main,sv13430,US address/location,READY,SV-13632
+371249,10005886,The Ship To list and copying another customer's address,The walk-in Counter Sale customer is never suggested,Passed,A main,sv13430,,READY,SV-13632
+371250,10005887,The Ship To list and copying another customer's address,A customer whose main address has no street is not suggested,Passed,A main,sv13430,,READY,SV-13632
+371251,10005888,The Ship To list and copying another customer's address,Left-out addresses do not use up the five suggestions,Passed,A main,sv13430,,READY,SV-13632
+383936,10005921,The Ship To list and copying another customer's address,A copied address whose Name this customer already uses is refused,Passed,A main,sv13430,,READY,SV-13632
+712482,10007882,The Ship To list and copying another customer's address,A tax that comes with a picked suggestion is not replaced by an earlier tax,Passed,A main,sv13430,,READY,SV-13632
 712497,10007892,The Ship To list and copying another customer's address,Another customer's address in a different suite is still suggested,Retest,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13632
-371040,10005661,Ship To on the asset,Edit Asset shows Ship To reading This customer with its help line,Untested,A main,sv13430,,READY,SV-13633
+371040,10005661,Ship To on the asset,Edit Asset shows Ship To reading This customer with its help line,Passed,A main,sv13430,,READY,SV-13633
 371041,10005662,Ship To on the asset,New Asset shows Ship To reading This customer with its help line,Passed,A main,sv13430,,READY,SV-13633
 371042,10005663,Ship To on the asset,The asset list names the customer's default beside This customer,Passed,A main,sv13430,,READY,SV-13633
 371043,10005664,Ship To on the asset,Saving an asset's Ship To shows it on the asset page after Drivetrain,Passed,A main,sv13430,,READY,SV-13633
@@ -188,56 +193,59 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371047,10005668,Ship To on the asset,A copied address in Edit Asset becomes the asset's Ship To,Passed,A main,sv13430,,READY,SV-13633
 371048,10005669,Ship To on the asset,Without Customers Create & Edit an asset's Ship To can only be picked,Passed,A main,sv13430,,READY,SV-13633
 371049,10005670,Ship To on the asset,The asset's Ship To field is hidden when there is nothing to pick,Passed,A main,sv13430,,READY,SV-13633
-371050,10005671,Ship To on the asset,An asset moved to another customer has no Ship To for the new customer,Untested,A main,sv13430,,READY,SV-13633
+371050,10005671,Ship To on the asset,An asset moved to another customer has no Ship To for the new customer,Passed,A main,sv13430,,READY,SV-13633
 371051,10005672,Ship To on the asset,Changing an asset's Ship To never changes an existing work order,Passed,A main,sv13430,,READY,SV-13633
 371052,10005673,Ship To on the asset,Deleting a saved address puts its assets back on This customer,Passed,A main,sv13430,,READY,SV-13633
-371053,10005674,Ship To on the asset,The asset page offers no Merge,Retest,A main,sv13430,,READY,SV-13633
-371054,10005675,Ship To on the asset,A VIN merge gives the kept asset the edited asset's Ship To when it has none,Retest,A main,sv13430,,READY,SV-13633
+371053,10005674,Ship To on the asset,The asset page offers no Merge,Passed,A main,sv13430,,READY,SV-13633
+371054,10005675,Ship To on the asset,A VIN merge gives the kept asset the edited asset's Ship To when it has none,Passed,A main,sv13430,,READY,SV-13633
 371252,10005679,Ship To on the asset,Changing an asset's VIN keeps its Ship To,Passed,A main,sv13430,,READY,SV-13633
-371253,10005889,Ship To on the asset,Editing an asset's VIN to another asset's VIN keeps the Ship To,Untested,A main,sv13430,,READY,SV-13633
-371254,10005890,Ship To on the asset,Changing the VIN on a work order to another asset's VIN keeps the Ship To,Untested,G cannot be done by hand,sv13430,,HOLD - waiting for the product owner's answer to Ship To question 51 (do two assets merge while completing a work order),SV-13633
-371275,10005891,Ship To on the asset,Editing a VIN onto another asset's keeps the kept asset's own Ship To,Untested,A main,sv13430,,READY,SV-13633
+371253,10005889,Ship To on the asset,Editing an asset's VIN to another asset's VIN keeps the Ship To,Passed,A main,sv13430,,READY,SV-13633
+371254,10005890,Ship To on the asset,Changing the VIN on a work order to another asset's VIN keeps the Ship To,Skipped,Z retired,-,,"HOLD - retired on 12/23/2026 (QA lead): two assets no longer merge while completing a work order, so C10007903 checks this",SV-13633
+371275,10005891,Ship To on the asset,Editing a VIN onto another asset's keeps the kept asset's own Ship To,Passed,A main,sv13430,,READY,SV-13633
 396624,10005932,Ship To on the asset,"An address added and then edited in Edit Asset is saved once, as edited",Passed,A main,sv13430,,READY,SV-13633
-396625,10005933,Ship To on the asset,An address added and then deleted in Edit Asset is not saved,Untested,A main,sv13430,,READY,SV-13633
+396625,10005933,Ship To on the asset,An address added and then deleted in Edit Asset is not saved,Passed,A main,sv13430,,READY,SV-13633
 697863,10007811,Ship To on the asset,Edit Asset is refused when Edit Customer saved the same new Name first,Untested,A main,sv13430,second tab,READY,SV-13629
-712498,10007903,Ship To on the asset,A VIN merge from a work order gives the kept asset a Ship To when it has none,Untested,G cannot be done by hand,sv13430,,HOLD - waiting for the product owner's answer to Ship To question 51 (do two assets merge while completing a work order),SV-13633
+712498,10007903,Ship To on the asset,Completing a work order with another asset's VIN does not merge the two assets,Untested,A main,sv13430,,READY,SV-13633
+712512,10007907,Ship To on the asset,Completing a work order with another customer's VIN does not merge assets,Untested,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13633
+712513,10007908,Ship To on the asset,Add To Customer in Edit Asset keeps the edited asset's Ship To,Untested,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13633
+712514,10007909,Ship To on the asset,Add To Customer never brings the other customer's Ship To,Untested,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13633
 371055,10005680,Which Ship To a new document starts with,A new work order takes the asset's Ship To over the customer's default,Passed,A main,sv13430,,READY,SV-13634
 371056,10005681,Which Ship To a new document starts with,A new work order on an asset with no Ship To takes the customer's default,Passed,A main,sv13430,,READY,SV-13634
 371057,10005682,Which Ship To a new document starts with,A new work order without an asset takes the customer's default,Skipped,Z retired,-,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13634
 371058,10005683,Which Ship To a new document starts with,With no asset Ship To and no default a new work order is This customer,Passed,A main,sv13430,,READY,SV-13634
-371059,10005684,Which Ship To a new document starts with,A default Ship To filled in on a new work order brings its tax,Untested,A main,sv13430,,READY,SV-13634
+371059,10005684,Which Ship To a new document starts with,A default Ship To filled in on a new work order brings its tax,Passed,A main,sv13430,,READY,SV-13634
 371060,10005685,Which Ship To a new document starts with,An asset's Ship To filled in on a new work order brings its tax,Untested,A main,sv13430,,READY,SV-13634
 371061,10005686,Which Ship To a new document starts with,A new part sale takes the customer's default and its tax,Untested,A main,sv13430,,READY,SV-13634
 371062,10005687,Which Ship To a new document starts with,New Work Order shows no Ship To field,Passed,A main,sv13430,,READY,SV-13634
-371063,10005688,Which Ship To a new document starts with,New Part Sale shows no Ship To field,Untested,A main,sv13430,,READY,SV-13634
+371063,10005688,Which Ship To a new document starts with,New Part Sale shows no Ship To field,Passed,A main,sv13430,,READY,SV-13634
 371064,10005689,Which Ship To a new document starts with,A work order made from an appointment starts on the default,Passed,A main,sv13430,,READY,SV-13634
-371065,10005690,Which Ship To a new document starts with,A work order made from a due maintenance service starts on the asset's Ship To,Untested,A main,sv13430,,READY,SV-13634
-371066,10005691,Which Ship To a new document starts with,A work order made from an inspection starts on the default,Untested,A main,sv13430,,READY,SV-13634
+371065,10005690,Which Ship To a new document starts with,A work order made from a due maintenance service starts on the asset's Ship To,Passed,A main,sv13430,,READY,SV-13634
+371066,10005691,Which Ship To a new document starts with,A work order made from an inspection starts on the default,Passed,A main,sv13430,,READY,SV-13634
 371067,10005692,Which Ship To a new document starts with,Change Customer resets the Ship To to the new customer's default and tax,Passed,A main,sv13430,,READY,SV-13634
 371068,10005693,Which Ship To a new document starts with,Change Customer to a customer with no default resets to This customer,Passed,A main,sv13430,,READY,SV-13634
-371069,10005694,Which Ship To a new document starts with,Changing only the contact keeps the Ship To and its tax,Untested,A main,sv13430,,READY,SV-13634
-371070,10005695,Which Ship To a new document starts with,Change Customer on a part sale moved to Counter Sale resets to This customer,Untested,A main,sv13430,,READY,SV-13634
-371071,10005696,Which Ship To a new document starts with,Splitting a work order copies its Ship To and tax to the new one,Untested,A main,sv13430,,READY,SV-13634
+371069,10005694,Which Ship To a new document starts with,Changing only the contact keeps the Ship To and its tax,Passed,A main,sv13430,,READY,SV-13634
+371070,10005695,Which Ship To a new document starts with,Change Customer on a part sale moved to Counter Sale resets to This customer,Passed,A main,sv13430,,READY,SV-13634
+371071,10005696,Which Ship To a new document starts with,Splitting a work order copies its Ship To and tax to the new one,Passed,A main,sv13430,,READY,SV-13634
 371072,10005697,Which Ship To a new document starts with,Splitting a part sale copies its Ship To to the new part sale,Untested,A main,sv13430,,READY,SV-13634
 371073,10005698,Which Ship To a new document starts with,Reopening a paid work order copies its Ship To to the new work order,Retest,A main,sv13430,,READY,SV-13634
 371074,10005699,Which Ship To a new document starts with,An invoiced work order has no Change Customer until its invoice is reversed,Passed,A main,sv13430,,READY,SV-13634
-371075,10005700,Which Ship To a new document starts with,A default whose tax was deleted brings no tax,Untested,A main,sv13430,,READY,SV-13634
+371075,10005700,Which Ship To a new document starts with,A default whose tax was deleted brings no tax,Passed,A main,sv13430,,READY,SV-13634
 667266,10006539,Which Ship To a new document starts with,Reopening a paid work order whose Ship To tax was deleted falls back quietly,Retest,A main,sv13430,,READY,SV-13634
 667288,10006554,Which Ship To a new document starts with,Change Customer right after a Ship To change resets the Ship To,Untested,A main,sv13430,,READY,SV-13634
-667291,10006560,Which Ship To a new document starts with,Splitting a work order with a hand-picked tax gives the new one the Ship To tax,Untested,A main,sv13430,,READY,SV-13634
+667291,10006560,Which Ship To a new document starts with,Splitting a work order with a hand-picked tax gives the new one the Ship To tax,Passed,A main,sv13430,,READY,SV-13634
 712499,10007904,Which Ship To a new document starts with,An invoiced part sale has no Change Customer,Passed,A main,sv13430,,READY,SV-13634
 371076,10005701,Ship To and the document's tax,Picking a saved address by hand applies its tax with a toast,Passed,A main,sv13430,,READY,SV-13635
 371077,10005702,Ship To and the document's tax,A one-off address applies the tax chosen with it,Passed,A main,sv13430,,READY,SV-13635
-371078,10005703,Ship To and the document's tax,A tax changed by hand on the work order stays when the Ship To changes,Untested,A main,sv13430,,READY,SV-13635
+371078,10005703,Ship To and the document's tax,A tax changed by hand on the work order stays when the Ship To changes,Passed,A main,sv13430,,READY,SV-13635
 371079,10005704,Ship To and the document's tax,An exempt customer stays exempt whatever the Ship To,Passed,A main,sv13430,,READY,SV-13635
 371080,10005705,Ship To and the document's tax,The Ship To's tax wins over the customer's own tax,Passed,A main,sv13430,,READY,SV-13635
 371081,10005706,Ship To and the document's tax,A Ship To with no tax picked over This customer keeps the customer's tax,Passed,A main,sv13430,,READY,SV-13635
 371082,10005707,Ship To and the document's tax,This customer removes the Ship To's tax and the tax falls back,Passed,A main,sv13430,,READY,SV-13635
 371083,10005708,Ship To and the document's tax,With no tax left the toast says the tax changed back,Untested,A main,sv13430,,READY,SV-13635
-371084,10005709,Ship To and the document's tax,"A Ship To tax change moves only the balance, not the deposit",Untested,A main,sv13430,,READY,SV-13635
+371084,10005709,Ship To and the document's tax,"A Ship To tax change moves only the balance, not the deposit",Passed,A main,sv13430,,READY,SV-13635
 371085,10005710,Ship To and the document's tax,A tax used by an open document's Ship To cannot be deleted,Passed,A main,sv13430,,READY,SV-13635
 371086,10005711,Ship To and the document's tax,A part sale takes the tax of a Ship To picked by hand,Passed,A main,sv13430,,READY,SV-13635
-371087,10005712,Ship To and the document's tax,A Ship To tax rounds to the cent the same way as a hand-set tax,Untested,A main,sv13430,,READY,SV-13635
+371087,10005712,Ship To and the document's tax,A Ship To tax rounds to the cent the same way as a hand-set tax,Passed,A main,sv13430,,READY,SV-13635
 371255,10005713,Ship To and the document's tax,Switching to a Ship To with no tax brings back the location tax,Passed,A main,sv13430,,READY,SV-13635
 371256,10005892,Ship To and the document's tax,Switching to a Ship To with no tax brings back the customer's own tax,Passed,A main,sv13430,,READY,SV-13635
 371276,10005906,Ship To and the document's tax,With no customer or location tax the organization's default tax applies,Untested,A main,sv13430,,READY,SV-13635
@@ -251,75 +259,75 @@ run_test,case,section,title,status,group,site,needs,marker,story
 667269,10006535,Ship To and the document's tax,Labor turned off for the customer stays untaxed under the Ship To's tax,Passed,A main,sv13430,,READY,SV-13635
 667270,10006536,Ship To and the document's tax,A tax setting off on both the customer and their tax follows the Ship To,Passed,A main,sv13430,,READY,SV-13635
 667271,10006537,Ship To and the document's tax,The Ship To's tax uses its own Tax Parts setting,Passed,A main,sv13430,,READY,SV-13635
-667272,10006538,Ship To and the document's tax,"Once invoiced, a document's Ship To no longer blocks deleting the tax",Untested,A main,sv13430,,READY,SV-13635
-697864,10007801,Ship To and the document's tax,A taxable fee is still taxed at the customer's own tax when all settings are off,Untested,A main,sv13430,,READY,SV-13635
-697865,10007802,Ship To and the document's tax,"At a taxed Ship To, fees keep their Taxable setting for an all-off customer",Untested,A main,sv13430,,READY,SV-13635
-697866,10007805,Ship To and the document's tax,A new work order that starts on a default Ship To puts that tax in use,Untested,A main,sv13430,,READY,SV-13635
-697867,10007806,Ship To and the document's tax,Reversing an invoice puts the work order's Ship To tax back in use,Untested,A main,sv13430,,READY,SV-13635
+667272,10006538,Ship To and the document's tax,"Once invoiced, a document's Ship To no longer blocks deleting the tax",Passed,A main,sv13430,,READY,SV-13635
+697864,10007801,Ship To and the document's tax,A taxable fee is still taxed at the customer's own tax when all settings are off,Passed,A main,sv13430,,READY,SV-13635
+697865,10007802,Ship To and the document's tax,"At a taxed Ship To, fees keep their Taxable setting for an all-off customer",Passed,A main,sv13430,,READY,SV-13635
+697866,10007805,Ship To and the document's tax,A new work order that starts on a default Ship To puts that tax in use,Passed,A main,sv13430,,READY,SV-13635
+697867,10007806,Ship To and the document's tax,Reversing an invoice puts the work order's Ship To tax back in use,Passed,A main,sv13430,,READY,SV-13635
 697868,10007807,Ship To and the document's tax,A Ship To tax can be deleted straight after its only work order is deleted,Retest,A main,sv13430,,READY,SV-13635
 697876,10007819,Ship To and the document's tax,Reversing an invoice whose Ship To tax was deleted falls back quietly,Untested,A main,sv13430,,READY,SV-13634
-697877,10007820,Ship To and the document's tax,Deleting one of two work orders on a Ship To tax keeps the tax in use,Untested,A main,sv13430,,READY,SV-13635
+697877,10007820,Ship To and the document's tax,Deleting one of two work orders on a Ship To tax keeps the tax in use,Passed,A main,sv13430,,READY,SV-13635
 697878,10007821,Ship To and the document's tax,Picking This customer on the only work order frees its Ship To tax,Untested,A main,sv13430,,READY,SV-13635
 697879,10007829,Ship To and the document's tax,A Ship To tax can be deleted straight after its only part sale is deleted,Retest,A main,sv13430,,READY,SV-13635
-371088,10005714,Editing or deleting a saved address that documents use,Editing an address one open work order uses asks to update it,Untested,A main,sv13430,,READY,SV-13636
-371089,10005715,Editing or deleting a saved address that documents use,"The update question counts work orders, estimates and part sales in order",Untested,A main,sv13430,,READY,SV-13636
-371090,10005716,Editing or deleting a saved address that documents use,The update question names only the kinds present,Untested,A main,sv13430,,READY,SV-13636
-371091,10005717,Editing or deleting a saved address that documents use,Just The Saved Address leaves open documents on their old copy,Untested,A main,sv13430,,READY,SV-13636
-371092,10005718,Editing or deleting a saved address that documents use,Update All changes every open document but never an invoiced one,Untested,A main,sv13430,,READY,SV-13636
+371088,10005714,Editing or deleting a saved address that documents use,Editing an address one open work order uses asks to update it,Passed,A main,sv13430,,READY,SV-13636
+371089,10005715,Editing or deleting a saved address that documents use,"The update question counts work orders, estimates and part sales in order",Passed,A main,sv13430,,READY,SV-13636
+371090,10005716,Editing or deleting a saved address that documents use,The update question names only the kinds present,Passed,A main,sv13430,,READY,SV-13636
+371091,10005717,Editing or deleting a saved address that documents use,Just The Saved Address leaves open documents on their old copy,Passed,A main,sv13430,,READY,SV-13636
+371092,10005718,Editing or deleting a saved address that documents use,Update All changes every open document but never an invoiced one,Passed,A main,sv13430,,READY,SV-13636
 371093,10005719,Editing or deleting a saved address that documents use,Update All moves the tax only where it was the address's old tax,Untested,A main,sv13430,,READY,SV-13636
-371094,10005720,Editing or deleting a saved address that documents use,Update All writes a Work Order Log entry on each updated work order,Untested,A main,sv13430,,READY,SV-13636
-371095,10005721,Editing or deleting a saved address that documents use,Deleting a saved address leaves each document its copy as a one-off,Untested,A main,sv13430,,READY,SV-13636
-371096,10005722,Editing or deleting a saved address that documents use,Deleting the customer's default leaves the customer with no default,Untested,A main,sv13430,,READY,SV-13636
+371094,10005720,Editing or deleting a saved address that documents use,Update All writes a Work Order Log entry on each updated work order,Passed,A main,sv13430,,READY,SV-13636
+371095,10005721,Editing or deleting a saved address that documents use,Deleting a saved address leaves each document its copy as a one-off,Passed,A main,sv13430,,READY,SV-13636
+371096,10005722,Editing or deleting a saved address that documents use,Deleting the customer's default leaves the customer with no default,Passed,A main,sv13430,,READY,SV-13636
 371097,10005723,Editing or deleting a saved address that documents use,A document at a location the user cannot reach keeps the old address,Untested,A main,sv13430,,READY,SV-13636
-371098,10005724,Editing or deleting a saved address that documents use,When no listed document can be edited Update All is hidden,Untested,A main,sv13430,,READY,SV-13636
-371099,10005725,Editing or deleting a saved address that documents use,Editing an address no open document uses saves without asking,Untested,A main,sv13430,,READY,SV-13636
-371100,10005726,Editing or deleting a saved address that documents use,Editing a used address from a work order card asks to update,Untested,A main,sv13430,,READY,SV-13636
-667292,10006562,Editing or deleting a saved address that documents use,Deleting a saved address leaves an invoiced work order and its invoice unchanged,Untested,A main,sv13430,printed document,READY,SV-13636
-697869,10007816,Editing or deleting a saved address that documents use,A work order keeps its Ship To name after Just The Saved Address renames it,Untested,A main,sv13430,,READY,SV-13636
+371098,10005724,Editing or deleting a saved address that documents use,When no listed document can be edited Update All is hidden,Passed,A main,sv13430,,READY,SV-13636
+371099,10005725,Editing or deleting a saved address that documents use,Editing an address no open document uses saves without asking,Passed,A main,sv13430,,READY,SV-13636
+371100,10005726,Editing or deleting a saved address that documents use,Editing a used address from a work order card asks to update,Passed,A main,sv13430,,READY,SV-13636
+667292,10006562,Editing or deleting a saved address that documents use,Deleting a saved address leaves an invoiced work order and its invoice unchanged,Passed,A main,sv13430,printed document,READY,SV-13636
+697869,10007816,Editing or deleting a saved address that documents use,A work order keeps its Ship To name after Just The Saved Address renames it,Passed,A main,sv13430,,READY,SV-13636
 697880,10007847,Editing or deleting a saved address that documents use,The update question lists the documents you can't edit first,Retest,A main,sv13430,,READY,SV-13636
 697881,10007848,Editing or deleting a saved address that documents use,More than 10 documents show the first 10 and a blue Show all link,Retest,A main,sv13430,,READY,SV-13636
-697882,10007849,Editing or deleting a saved address that documents use,"Exactly 10 documents are all listed, with no Show all link",Untested,A main,sv13430,,READY,SV-13636
-697883,10007850,Editing or deleting a saved address that documents use,Update All is refused when more than 500 documents use the address,Retest,A main,sv13430,second tab,READY,SV-13636
+697882,10007849,Editing or deleting a saved address that documents use,"Exactly 10 documents are all listed, with no Show all link",Passed,A main,sv13430,,READY,SV-13636
+697883,10007850,Editing or deleting a saved address that documents use,Update All is refused when more than 500 documents use the address,Passed,A main,sv13430,second tab,READY,SV-13636
 697884,10007851,Editing or deleting a saved address that documents use,Update All still works with exactly 500 documents,Untested,A main,sv13430,,READY,SV-13636
 712483,10007883,Editing or deleting a saved address that documents use,A document you can't edit is in the first 10 even when it was made last,Untested,A main,sv13430,,READY,SV-13636
-712484,10007884,Editing or deleting a saved address that documents use,The update question starts with 10 documents again each time it opens,Untested,A main,sv13430,,READY,SV-13636
+712484,10007884,Editing or deleting a saved address that documents use,The update question starts with 10 documents again each time it opens,Passed,A main,sv13430,,READY,SV-13636
 712500,10007899,Editing or deleting a saved address that documents use,The 500 limit shows at once from Edit Customer too,Untested,A main,sv13430,,READY,SV-13636
 712501,10007900,Editing or deleting a saved address that documents use,Documents you can't edit do not count toward the 500 limit,Untested,A main,sv13430,,READY,SV-13636
-712502,10007901,Editing or deleting a saved address that documents use,Two addresses saved together each have their own limit of 500,Untested,A main,sv13430,,READY,SV-13636
-371101,10005727,Ship To on printed documents,"A modern invoice prints Bill To, Ship To and Remit Payment To boxes",Untested,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
+712502,10007901,Editing or deleting a saved address that documents use,Two addresses saved together each have their own limit of 500,Passed,A main,sv13430,,READY,SV-13636
+371101,10005727,Ship To on printed documents,"A modern invoice prints Bill To, Ship To and Remit Payment To boxes",Passed,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 371102,10005728,Ship To on printed documents,The Ship To box leaves out an empty Address 2 and phone,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371103,10005729,Ship To on printed documents,With a Bill To and a Ship To the modern invoice prints a Ship To banner,Untested,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
-371104,10005730,Ship To on printed documents,A long Ship To banner wraps onto a second line,Untested,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
+371103,10005729,Ship To on printed documents,With a Bill To and a Ship To the modern invoice prints a Ship To banner,Passed,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
+371104,10005730,Ship To on printed documents,A long Ship To banner wraps onto a second line,Passed,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 371105,10005731,Ship To on printed documents,A legacy invoice adds Ship To in the middle without moving other blocks,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371106,10005732,Ship To on printed documents,With a Bill To and a Ship To the legacy invoice prints a banner,Untested,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
-371107,10005733,Ship To on printed documents,A modern estimate prints the current Ship To,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371108,10005734,Ship To on printed documents,A legacy estimate prints the Ship To in the middle,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371109,10005735,Ship To on printed documents,A modern part sale invoice prints the Ship To,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371106,10005732,Ship To on printed documents,With a Bill To and a Ship To the legacy invoice prints a banner,Passed,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
+371107,10005733,Ship To on printed documents,A modern estimate prints the current Ship To,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371108,10005734,Ship To on printed documents,A legacy estimate prints the Ship To in the middle,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371109,10005735,Ship To on printed documents,A modern part sale invoice prints the Ship To,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
 371110,10005736,Ship To on printed documents,A legacy part sale invoice prints the Ship To,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
 371111,10005737,Ship To on printed documents,A batch invoice prints Ship To only on the invoice that has one,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
 371112,10005738,Ship To on printed documents,A modern credit memo prints its original invoice's Ship To,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
 371113,10005739,Ship To on printed documents,A legacy credit memo prints its original invoice's Ship To,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371114,10005740,Ship To on printed documents,A part sale credit prints its original invoice's Ship To,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371115,10005741,Ship To on printed documents,A re-invoiced work order prints the Ship To it had when invoiced again,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371116,10005742,Ship To on printed documents,Print Work Order shows a Ship To row after Company,Untested,A main,sv13430,printed document,READY,SV-13637
-371117,10005743,Ship To on printed documents,Print Work Order has no Ship To row for This customer,Untested,A main,sv13430,printed document,READY,SV-13637
-371118,10005744,Ship To on printed documents,A Ship To equal to the customer's address prints no block,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371119,10005745,Ship To on printed documents,A Ship To differing only in Address 2 still prints,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371120,10005746,Ship To on printed documents,A Ship To equal to the Bill To's address prints no block,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371121,10005747,Ship To on printed documents,A customer statement never prints a Ship To,Untested,A main,sv13430,printed document,READY,SV-13637
-371122,10005748,Ship To on printed documents,A purchase order never prints a Ship To,Untested,A main,sv13430,printed document,READY,SV-13637
-371257,10005749,Ship To on printed documents,A $0 invoice prints the Ship To like any invoice,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371114,10005740,Ship To on printed documents,A part sale credit prints its original invoice's Ship To,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371115,10005741,Ship To on printed documents,A re-invoiced work order prints the Ship To it had when invoiced again,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371116,10005742,Ship To on printed documents,Print Work Order shows a Ship To row after Company,Passed,A main,sv13430,printed document,READY,SV-13637
+371117,10005743,Ship To on printed documents,Print Work Order has no Ship To row for This customer,Passed,A main,sv13430,printed document,READY,SV-13637
+371118,10005744,Ship To on printed documents,A Ship To equal to the customer's address prints no block,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371119,10005745,Ship To on printed documents,A Ship To differing only in Address 2 still prints,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371120,10005746,Ship To on printed documents,A Ship To equal to the Bill To's address prints no block,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371121,10005747,Ship To on printed documents,A customer statement never prints a Ship To,Passed,A main,sv13430,printed document,READY,SV-13637
+371122,10005748,Ship To on printed documents,A purchase order never prints a Ship To,Passed,A main,sv13430,printed document,READY,SV-13637
+371257,10005749,Ship To on printed documents,A $0 invoice prints the Ship To like any invoice,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
 371258,10005893,Ship To on printed documents,A legacy no-charge work order document prints the Ship To,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-371259,10005894,Ship To on printed documents,A credit memo not issued from an invoice prints no Ship To,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+371259,10005894,Ship To on printed documents,A credit memo not issued from an invoice prints no Ship To,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
 371260,10005895,Ship To on printed documents,Invoices printed together each print their own Ship To box,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
 396627,10005936,Ship To on printed documents,"A Ship To banner prints a long city and the phone whole, as typed",Untested,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 667273,10006540,Ship To on printed documents,Print Work Order has no Ship To row when it is the customer's own address,Untested,A main,sv13430,printed document,READY,SV-13637
-667274,10006541,Ship To on printed documents,Print Work Order still prints a Ship To that matches only the Bill To,Untested,A main,sv13430,printed document,READY,SV-13637
+667274,10006541,Ship To on printed documents,Print Work Order still prints a Ship To that matches only the Bill To,Passed,A main,sv13430,printed document,READY,SV-13637
 667275,10006542,Ship To on printed documents,Print Work Order header labels stay on one line without a Ship To,Untested,A main,sv13430,printed document,READY,SV-13637
-667289,10006553,Ship To on printed documents,Print Work Order can't be used until a Ship To change has saved,Untested,A main,sv13430,printed document,READY,SV-13637
-697870,10007813,Ship To on printed documents,The History version of an emailed invoice shows the Ship To it printed,Untested,A main,sv13430,printed document,READY,SV-13637
-697885,10007822,Ship To on printed documents,A credit whose Ship To equals its Credit To address prints no Ship To,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
-697886,10007823,Ship To on printed documents,A credit billed to another payer still prints the shop's own Ship To address,Untested,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+667289,10006553,Ship To on printed documents,Print Work Order can't be used until a Ship To change has saved,Passed,A main,sv13430,printed document,READY,SV-13637
+697870,10007813,Ship To on printed documents,The History version of an emailed invoice shows the Ship To it printed,Passed,A main,sv13430,printed document,READY,SV-13637
+697885,10007822,Ship To on printed documents,A credit whose Ship To equals its Credit To address prints no Ship To,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
+697886,10007823,Ship To on printed documents,A credit billed to another payer still prints the shop's own Ship To address,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
 371123,10005750,Work Order Log and Sales Tax report,Picking a Ship To writes a Ship To changed entry with both sides,Passed,A main,sv13430,,READY,SV-13638
 371124,10005751,Work Order Log and Sales Tax report,A Ship To change that moves the tax also writes the tax entry,Passed,A main,sv13430,,READY,SV-13638
 371125,10005752,Work Order Log and Sales Tax report,Change Customer resetting the Ship To writes the same log entries,Passed,A main,sv13430,,READY,SV-13638
@@ -355,17 +363,17 @@ run_test,case,section,title,status,group,site,needs,marker,story
 697892,10007836,QuickBooks sync,In the US a part sale invoice reaches QuickBooks with its Ship To,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
 697893,10007837,QuickBooks sync,In the US a Ship To in Canada keeps its address and ShopView's tax total,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
 712503,10007902,QuickBooks sync,In the US a tax matched to a QuickBooks rate stays on that rate,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-371142,10005773,AccountingHub,An invoice whose tax came from the Ship To reaches AccountingHub with it,Untested,C2 AccountingHub,sv13430,second tab,READY,SV-13640
-371143,10005774,AccountingHub,AccountingHub receives no Ship To address,Untested,C2 AccountingHub,sv13430,second tab,READY,SV-13640
-371144,10005775,AccountingHub,AccountingHub manual invoices have no Ship To,Untested,C2 AccountingHub,sv13430,second tab,READY,SV-13640
+371142,10005773,AccountingHub,An invoice whose tax came from the Ship To reaches AccountingHub with it,Passed,C2 AccountingHub,sv13430,second tab,READY,SV-13640
+371143,10005774,AccountingHub,AccountingHub receives no Ship To address,Passed,C2 AccountingHub,sv13430,second tab,READY,SV-13640
+371144,10005775,AccountingHub,AccountingHub manual invoices have no Ship To,Passed,C2 AccountingHub,sv13430,second tab,READY,SV-13640
 396644,10005776,AccountingHub,A This customer invoice reaches AccountingHub exactly as before Ship To,Untested,F after release,staging,printed document,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13640
 371145,10005777,Customer portal,The portal invoice page shows the printed invoice with its Ship To,Untested,C3 customer portal,sv13430,legacy invoice + printed document,READY,SV-13641
 371146,10005778,Customer portal,Portal users cannot set or change a Ship To,Untested,C3 customer portal,sv13430,,READY,SV-13641
 371147,10005780,Public API,Public API work order and invoice responses carry no Ship To,Untested,C4 Public API,sv13430,,READY,SV-13641
 371148,10005781,Public API,The Public API documentation has no Ship To field,Untested,C4 Public API,sv13430,,READY,SV-13641
-371149,10005782,Public API,Updating an asset through the Public API keeps its Ship To,Untested,C4 Public API,sv13430,,READY,SV-13641
+371149,10005782,Public API,Updating an asset through the Public API keeps its Ship To,Passed,C4 Public API,sv13430,,READY,SV-13641
 371150,10005783,Public API,A work order created through the Public API takes the default and its tax,Untested,C4 Public API,sv13430,,READY,SV-13634
-371151,10005784,Public API,A Public API work order on an asset takes the asset's Ship To,Untested,C4 Public API,sv13430,,READY,SV-13634
+371151,10005784,Public API,A Public API work order on an asset takes the asset's Ship To,Passed,C4 Public API,sv13430,,READY,SV-13634
 697871,10007814,Public API,Deleting a saved address does not move an invoiced work order's API update time,Untested,C4 Public API,sv13430,,READY,SV-13636
 697894,10007824,Public API,Changing a work order's customer through the Public API resets its Ship To,Untested,C4 Public API,sv13430,,READY,SV-13641
 371152,10005785,Release day and what must not change,"Without a Ship To an invoice prints as it did before Ship To, on staging",Untested,F after release,staging,legacy invoice + printed document,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13637
@@ -384,23 +392,23 @@ run_test,case,section,title,status,group,site,needs,marker,story
 396646,10005788,Release day and what must not change,On release day no customer has saved Ship To addresses,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13627
 396647,10005789,Release day and what must not change,On release day the Sales Tax report's Ship To column is blank,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13638
 396648,10005790,Release day and what must not change,Invoices made before the release never print a Ship To,Untested,F after release,staging,printed document,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13637
-371163,10005801,Design — how it looks,Design: Customer page shows the default Ship To with Change on its own line,Untested,B design,sv13430,,READY,SV-13628
-371164,10005802,Design — how it looks,Design: Customer with no default Ship To shows no Ship To line,Untested,B design,sv13430,,READY,SV-13628
+371163,10005801,Design — how it looks,Design: Customer page shows the default Ship To with Change on its own line,Passed,B design,sv13430,,READY,SV-13628
+371164,10005802,Design — how it looks,Design: Customer with no default Ship To shows no Ship To line,Passed,B design,sv13430,,READY,SV-13628
 371165,10005803,Design — how it looks,Design: Without Customers Create & Edit the Ship To line shows with no Change,Untested,B design,sv13430,,READY,SV-13628
 371166,10005804,Design — how it looks,Design: Change opens the Ship To window with the help line above the field,Untested,B design,sv13430,phone,READY,SV-13628
-371167,10005805,Design — how it looks,Design: Ship To window asks before closing after a new pick,Untested,B design,sv13430,,READY,SV-13628
+371167,10005805,Design — how it looks,Design: Ship To window asks before closing after a new pick,Passed,B design,sv13430,,READY,SV-13628
 371168,10005806,Design — how it looks,Design: New Customer shows Ship To after Bill Invoices To,Untested,B design,sv13430,,READY,SV-13627
-371169,10005807,Design — how it looks,Design: Edit Customer shows Ship To with its help line,Untested,B design,sv13430,,READY,SV-13627
+371169,10005807,Design — how it looks,Design: Edit Customer shows Ship To with its help line,Passed,B design,sv13430,,READY,SV-13627
 371170,10005808,Design — how it looks,"Design: Edit Customer Ship To list shows rows, check mark and pencils",Untested,B design,sv13430,phone,READY,SV-13627
-371171,10005809,Design — how it looks,Design: Counter Sale's Edit Customer has no Ship To field,Untested,B design,sv13430,,READY,SV-13627
+371171,10005809,Design — how it looks,Design: Counter Sale's Edit Customer has no Ship To field,Passed,B design,sv13430,,READY,SV-13627
 371172,10005810,Design — how it looks,Design: Typing a name in Add Address lists other customers' addresses,Untested,B design,sv13430,,READY,SV-13632
 371173,10005811,Design — how it looks,Design: A picked suggestion fills the window and shows the Copied from line,Untested,B design,sv13430,,READY,SV-13632
-371174,10005812,Design — how it looks,Design: A new address held in Edit Customer is listed before Save,Untested,B design,sv13430,,READY,SV-13627
+371174,10005812,Design — how it looks,Design: A new address held in Edit Customer is listed before Save,Passed,B design,sv13430,,READY,SV-13627
 371175,10005813,Design — how it looks,Design: Add Address window shows its fields in order,Untested,B design,sv13430,,READY,SV-13629
-371176,10005814,Design — how it looks,Design: State/Province searches as you type and Country pins Canada and US,Untested,B design,sv13430,,READY,SV-13629
-371177,10005815,Design — how it looks,"Design: Taxes lists Default Tax Settings first, then the shop's taxes",Untested,B design,sv13430,,READY,SV-13630
+371176,10005814,Design — how it looks,Design: State/Province searches as you type and Country pins Canada and US,Passed,B design,sv13430,,READY,SV-13629
+371177,10005815,Design — how it looks,"Design: Taxes lists Default Tax Settings first, then the shop's taxes",Passed,B design,sv13430,,READY,SV-13630
 371178,10005816,Design — how it looks,Design: Taxes is disabled without Work orders Create & Edit,Untested,B design,sv13430,,READY,SV-13630
-371179,10005817,Design — how it looks,Design: Used-before hint shows in grey under Taxes,Untested,B design,sv13430,,READY,SV-13630
+371179,10005817,Design — how it looks,Design: Used-before hint shows in grey under Taxes,Passed,B design,sv13430,,READY,SV-13630
 371180,10005818,Design — how it looks,Design: Saving empty fields shows Required in red under each one,Untested,B design,sv13430,,READY,SV-13629
 371181,10005819,Design — how it looks,Design: A wrong-shape Canadian postal code shows its red message,Untested,B design,sv13430,,READY,SV-13629
 371182,10005820,Design — how it looks,Design: A wrong-shape US ZIP code shows its red message,Untested,B design,sv13430,US address/location,READY,SV-13629
@@ -484,9 +492,10 @@ run_test,case,section,title,status,group,site,needs,marker,story
 712486,10007826,Not runnable by a manual tester,Continue shows why no invoice was made when the Ship To change did not save,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13631
 712487,10007838,Not runnable by a manual tester,In Canada QuickBooks stores the invoice's Ship To on its credit memos,Passed,G2 in my test browser (his yes 23 Dec),qb1,second tab,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13639
 712488,10007839,Not runnable by a manual tester,In the US QuickBooks stores the invoice's Ship To on its credit memos,Passed,G2 in my test browser (his yes 23 Dec),qb1,US address/location + second tab,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13639
-712504,10007897,Not runnable by a manual tester,Create Invoice shows why no invoice was made when the Ship To did not save,Untested,G cannot be done by hand,sv13430,,HOLD - not manually testable (developer/automated check only),SV-13631
+712504,10007897,Not runnable by a manual tester,"Create Invoice shows once why the Ship To did not save, then creates it",Untested,G cannot be done by hand,sv13430,,HOLD - not manually testable (developer/automated check only),SV-13631
 712505,10007905,Not runnable by a manual tester,In Canada a refunded credit's credit memo keeps the invoice's Ship To,Passed,G2 in my test browser (his yes 23 Dec),qb1,second tab,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13639
 712506,10007906,Not runnable by a manual tester,In the US a refunded credit's credit memo keeps the invoice's Ship To,Passed,G2 in my test browser (his yes 23 Dec),qb1,US address/location + second tab,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13639
+712515,10007912,Not runnable by a manual tester,"Continue shows the not-created message once, then creates the invoice",Untested,G cannot be done by hand,sv13430,,HOLD - not manually testable (developer/automated check only),SV-13631
 697895,10007840,To be Run On Staging,In Canada a This customer invoice still shows the customer's own shipping,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
 697896,10007841,To be Run On Staging,In Canada a credit with This customer reaches QuickBooks as before Ship To,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
 697897,10007842,To be Run On Staging,In the US a part sale and its credit reach QuickBooks as before Ship To,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639

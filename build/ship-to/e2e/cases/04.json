@@ -762,7 +762,7 @@
    ],
    "11": [
     "Taxes reads \"ST-V37-7 HST (12%)\".",
-    "The gray line is hidden again: it is hidden while the pre-selected tax is selected."
+    "The gray line is hidden again: it names the tax that is picked now."
    ]
   }
  },
@@ -820,6 +820,161 @@
    "10": [
     "Taxes still reads \"ST-V37-8 Other (7%)\": the app does not replace a tax the user picked.",
     "A gray line under Taxes reads \"Used before in V1Z 3B8: ST-V37-8 HST (12%)\", although the earlier work order was at the same street."
+   ]
+  }
+ },
+ {
+  "id": "10007913",
+  "item": "712507",
+  "title": "The Used before line shows when it names another tax than the one filled in",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have two taxes created for this test: \"ST-V38-7 HST\" at 12% and \"ST-V38-7 Other\" at 7%.",
+   "Have a customer created for this test, \"ST-V38-7 Owner\", with two Estimate work orders created for this test, the only documents with a Ship To in V1Z 4A7: first one whose one-off Ship To is 3807 Quarry Lane, Kelowna, British Columbia V1Z 4A7 with Taxes \"ST-V38-7 HST\", then, after it, one whose one-off Ship To is 4807 Quarry Lane, Kelowna, British Columbia V1Z 4A7 with Taxes \"ST-V38-7 Other\" (so it is the most recently updated).",
+   "Have another customer created for this test, \"ST-V38-7 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V38-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V38-7 Yard\" in Name.",
+   "Type \"3807 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 4A7\" in ZIP/Postal Code."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V38-7 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"3807 Quarry Lane\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"ST-V38-7 HST (12%)\", pre-selected: this street was last used with it.",
+    "A gray line under Taxes reads \"Used before in V1Z 4A7: ST-V38-7 Other (7%)\"."
+   ]
+  }
+ },
+ {
+  "id": "10007914",
+  "item": "712508",
+  "title": "The Used before line goes away when you pick the tax it names",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have two taxes created for this test: \"ST-V38-8 HST\" at 12% and \"ST-V38-8 Other\" at 7%.",
+   "Have a customer created for this test, \"ST-V38-8 Owner\", with an Estimate work order whose one-off Ship To is 3808 Quarry Lane, Kelowna, British Columbia V1Z 4A8 with Taxes \"ST-V38-8 HST\"; it is the only document with a Ship To in V1Z 4A8.",
+   "Have another customer created for this test, \"ST-V38-8 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V38-8 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V38-8 Yard\" in Name.",
+   "Type \"4808 Water Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 4A8\" in ZIP/Postal Code.",
+   "Pick \"ST-V38-8 HST (12%)\" in Taxes.",
+   "Pick \"ST-V38-8 Other (7%)\" in Taxes."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V38-8 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"4808 Water Street\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"Default Tax Settings\".",
+    "A gray line under Taxes reads \"Used before in V1Z 4A8: ST-V38-8 HST (12%)\"."
+   ],
+   "10": [
+    "Taxes reads \"ST-V38-8 HST (12%)\".",
+    "The gray line is gone: it names the tax that is picked now."
+   ],
+   "11": [
+    "Taxes reads \"ST-V38-8 Other (7%)\".",
+    "The gray line shows again: \"Used before in V1Z 4A8: ST-V38-8 HST (12%)\"."
+   ]
+  }
+ },
+ {
+  "id": "10007915",
+  "item": "712509",
+  "title": "Edit Address hides the Used before line while its own tax is the one named",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have two taxes created for this test: \"ST-V38-9 HST\" at 12% and \"ST-V38-9 Other\" at 7%.",
+   "Have a customer created for this test, \"ST-V38-9 Owner\", with an Estimate work order whose one-off Ship To is 3809 Quarry Lane, Kelowna, British Columbia V1Z 4A9 with Taxes \"ST-V38-9 HST\"; it is the only document with a Ship To in V1Z 4A9.",
+   "Have another customer created for this test, \"ST-V38-9 Shop\", with a saved Ship To address \"ST-V38-9 Yard\" at 4809 Water Street, Kelowna, British Columbia V1Z 4A9, with Taxes \"ST-V38-9 HST\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V38-9 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V38-9 Yard\".",
+   "Look under Taxes for about 3 seconds.",
+   "Pick \"ST-V38-9 Other (7%)\" in Taxes."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Taxes reads \"ST-V38-9 HST (12%)\".",
+    "No \"Used before in V1Z 4A9\" line shows: it would name the tax that is picked now."
+   ],
+   "6": [
+    "Taxes reads \"ST-V38-9 Other (7%)\".",
+    "A gray line under Taxes now reads \"Used before in V1Z 4A9: ST-V38-9 HST (12%)\"."
    ]
   }
  }

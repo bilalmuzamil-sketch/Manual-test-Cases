@@ -6,6 +6,7 @@ case $SITE in staging) export BT_APP=https://app.staging.shopview.com;; *) expor
 [ $SITE = qb1 ] && export BT_API=sv13430api.qa.shopview.com   # qb1 is a second front door to sv13430's own API and data (read from its served code, 23 Dec 2026)
 export BT_SSO=$(cut -d= -f2 /tmp/qa-cookies/$SITE-sso.txt) BT_DPR=2 BT_STEPSHOTS=1
 [ -n "$ST_WORKPLACE" ] && export BT_WORKPLACE="$ST_WORKPLACE"
+[ "$ST_WORKPLACE" = "ZZAUTOTEST Ship To No Tax" ] && export BT_WORKPLACE="ZZAUTOTEST Ship To No Tax|ZZAUTOTEST Remit Elsewhere"   # renamed 23 Dec so a check for "no Ship To shown" does not read the location's own name
 cd "$HERE/../../bill-to/e2e" || exit 2; mkdir -p /tmp/claude-0/out
 echo "ST-$NAME-START $(date -u +%H:%M)" >> /tmp/claude-0/shipto.status
 timeout ${ST_LIMIT:-7200} npx playwright test -c "$HERE/playwright.config.ts" --trace off --output=/tmp/claude-0/out/st-$NAME --reporter=line "$@" > /tmp/claude-0/st-$NAME.log 2>&1

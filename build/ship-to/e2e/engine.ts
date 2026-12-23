@@ -14,7 +14,7 @@ export type Case = { id: string; item: string; title: string; pre: string[]; ste
 export const T3 = process.env.ST_STAMP || String(Date.now() % 9000 + 1000);
 /** The made-up words of the name-suggestion tests get two letters of this run ("Plovric" → "Pqkvric"; typed "plovric" the same), because only five suggestions show and other runs' customers with the same words would push ours out. */
 const L2 = 'bcdfghjklmnpqrstvwxz'; const V1 = L2[+T3 % 20], V2 = L2[Math.floor(+T3 / 20) % 20];
-const ROOT = /\b(zor|lumt|pirok|trimo|venix|kestil|fennor|bradso|pelvar|vextro|quilma|plovri|trelv|brovan|abvo|calver|drav|ostrel|ruvel|quenm|halvo|kemra|pimso|velmo|nozar|zelvan|wexmor|gravil|quorva|strelv|quill)/gi;
+const ROOT = /\b(zor|lumt|pirok|trimo|venix|kestil|fennor|bradso|pelvar|vextro|quilma|plovri|trelv|brovan|abvo|calver|drav|ostrel|ruvel|quenm|halvo|kemra|pimso|velmo|nozar|zelvan|wexmor|gravil|quorva|strelv|quill|abbeyf|zephyrv)/gi;
 export const words = (t: string) => t.replace(ROOT, (w) => w[0] + (w[1] === w[1].toUpperCase() ? (V1 + V2).toUpperCase() : V1 + V2) + w.slice(3)).replace(/(["“])zo( ?)(r?)(["”])/g, (_a, q, sp, r, e) => q + 'z' + V1 + sp + (r ? V2 : '') + e);
 /** VINs of the asset tests are changed per run too: the same VIN on another customer's asset would start a merge with it. */
 const vins = (t: string) => t.replace(/\b2FMDK3GC4ABA(\d{5})\b/g, (_a, n) => '2FMDK3GC4ABA' + String((+n * 7 + +T3 * 13) % 100000).padStart(5, '0'));

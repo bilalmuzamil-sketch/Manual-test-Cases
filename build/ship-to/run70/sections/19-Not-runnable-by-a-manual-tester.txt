@@ -302,7 +302,7 @@ Step 3:
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
-### item 712504 · case 10007897 · Create Invoice shows why no invoice was made when the Ship To did not save
+### item 712504 · case 10007897 · Create Invoice shows once why the Ship To did not save, then creates it
 PRE:
 - Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
  - Have a customer created for this test, "ST-V37-9 Shop", with a saved Ship To address "ST-V37-9 Yard" (3709 Water Street, Kelowna, British Columbia V1Z 3B9).
@@ -311,8 +311,10 @@ PRE:
 STEPS:
 - On work order ST-V37-9-1, change the Ship To to "ST-V37-9 Yard" while the save is made to fail.
  - Click "Create Invoice".
- - Do the same on part sale ST-V37-9-2: change the Ship To while the save is made to fail.
+ - Click "Create Invoice" again.
+ - On part sale ST-V37-9-2, change the Ship To to "ST-V37-9 Yard" while the save is made to fail.
  - Click "Create Invoice" on the part sale.
+ - Click "Create Invoice" on the part sale again.
 EXPECTED:
 Step 1:
  - The app's standard error toast shows and the "Ship To" field goes back to "This customer".
@@ -320,10 +322,16 @@ Step 2:
  - No invoice is created.
  - The message reads "Invoice not created. The Ship To change could not be saved."
 Step 3:
- - The app's standard error toast shows and the "Ship To" field goes back to "This customer".
+ - The message does not show a second time.
+ - The invoice is created with "This customer", the Ship To the field shows.
 Step 4:
+ - The app's standard error toast shows and the "Ship To" field goes back to "This customer".
+Step 5:
  - No invoice is created.
  - The message reads "Invoice not created. The Ship To change could not be saved."
+Step 6:
+ - The message does not show a second time.
+ - The invoice is created with "This customer", the Ship To the field shows.
 AUTOMATION: HOLD - not manually testable (developer/automated check only)
 
 ### item 712505 · case 10007905 · In Canada a refunded credit's credit memo keeps the invoice's Ship To
@@ -391,3 +399,34 @@ Step 7:
  - The check holds no Ship To address.
 Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
+
+### item 712515 · case 10007912 · Continue shows the not-created message once, then creates the invoice
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a tax created for this test, "ST-V38-3 HST" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.
+ - Have a customer created for this test, "ST-V38-3 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-V38-3 Yard" (3803 Water Street, Kelowna, British Columbia V1Z 4A3) with Taxes "ST-V38-3 HST".
+ - Have two work orders for "ST-V38-3 Shop" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads "This customer" (work orders ST-V38-3-1 and ST-V38-3-2).
+ - This check needs a Ship To change that is still saving when "Continue" is clicked and then fails, or loses its connection, which a tester cannot cause by hand.
+STEPS:
+- In work order ST-V38-3-1's "Discount exceeds subtotal" window, click "Continue" while a change of the Ship To to "ST-V38-3 Yard" is saving and then fails.
+ - Click "Continue" again (click "Create Invoice" first if the window closed).
+ - In work order ST-V38-3-2's "Discount exceeds subtotal" window, click "Continue" while a change of the Ship To to "ST-V38-3 Yard" waits for a connection.
+ - Bring the connection back.
+ - Click "Continue" again (click "Create Invoice" first if the window closed).
+EXPECTED:
+Step 1:
+ - No invoice is created.
+ - The message reads "Invoice not created. The Ship To change could not be saved."
+ - The "Ship To" field goes back to "This customer".
+Step 2:
+ - The message does not show a second time.
+ - The invoice is created with "This customer", the Ship To the field shows.
+Step 3:
+ - No invoice is created.
+ - The message reads "Invoice not created. The Ship To change is waiting for a connection."
+Step 4:
+ - The "Ship To" field still reads "ST-V38-3 Yard".
+Step 5:
+ - The message does not show a second time.
+ - The invoice is created with "ST-V38-3 Yard", the Ship To the field shows.
+AUTOMATION: HOLD - not manually testable (developer/automated check only)
