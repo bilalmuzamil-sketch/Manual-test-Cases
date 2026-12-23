@@ -3283,3 +3283,5 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 - Waiting on Ship To reaching staging: 16 staging tests; one walk of C293-C299. CLOSED: the Dipesh items of 10:50 UTC (his version and the three records arrived).
 
 - 13:40 UTC: the 13 wording corrections are DONE (yes given). Still waiting on the QA lead: a fresh QuickBooks sign-in (he will give it), and sending the Slack draft to Dipesh (C10006539).
+
+- 14:10 UTC, Ship To: Dipesh's work order done (C10006539 Ready); Chris owes nothing (40-49 answered, v37). Waiting: QA lead = QuickBooks sign-in, yes on C10005674/C10005675/C10005699/C10007827, who writes the tests for v37's new rules; Dipesh = four v37 build changes; release = Ship To on staging (16 tests + C293-C299).

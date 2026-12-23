@@ -1,0 +1,6 @@
+// C10006539, look only (S13430-21557 is usable once): Taxes list without its tax, New Line button on the Lines tab, Audit Log rows, the customer's default Ship To. Nothing is saved.
+import { look } from './llib.mjs'; import fs from 'fs'; const k = await look('w219'), { step, log, taxes, go, page, T, menu, edit, done } = k, S = JSON.parse(fs.readFileSync(process.env.OUT + '/s27.json'));
+await step('taxes', async () => { await taxes(); log('S27 Gone listed', await page.getByText('Test-SV-13430 S27 Gone').count(), '| control, another of mine listed', await page.getByText(/^Test-SV-13430 /).count()); });
+await step('wo', async () => { await go('/workorders/' + S.w + '/lines', 3000); log('New Line button', await page.locator('[data-test-id="button_new_line"]').isVisible(), await page.locator('[data-test-id="button_new_line"]').isEnabled()); await page.locator('[data-test-id="button_work_order_nav_bar_menu"]').click(); await page.waitForTimeout(700); await menu().getByText('Audit Log').click(); await page.waitForTimeout(2000); log('log', (await page.locator('.q-dialog:visible tbody tr').allInnerTexts()).map(x => T(x).slice(0, 45)).filter(Boolean)); });
+await step('cust', async () => { await edit(S.c); log('list', T(await menu().first().innerText()).slice(0, 200)); });
+await done();

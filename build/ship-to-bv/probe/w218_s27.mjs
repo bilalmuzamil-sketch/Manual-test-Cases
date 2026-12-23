@@ -1,0 +1,2 @@
+// Read only: state of S13430-21557 (C10006539) before its one use: status, invoice, money, Ship To.
+import { look } from './llib.mjs'; import fs from 'fs'; const k = await look('w218'), { step, log, card, page, go, T, done } = k, S = JSON.parse(fs.readFileSync(process.env.OUT + '/s27.json')); await step('state', async () => { await go('/workorders/' + S.w + '/finance', 3500); const t = T(await page.locator('body').innerText()); log('status', t.match(/S13430-\d+ (?!Ctrl)\w+/g), t.match(/Subtotal.{0,150}/)?.[0]); log('card', await card(S.w)); }); await done();

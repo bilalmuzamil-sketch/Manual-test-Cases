@@ -1,0 +1,5 @@
+# C10006539: Dipesh set S13430-21557 to Complete on 23 Dec 2026 (invoice and payment kept). Steps confirmed followable (w218, w219; New Line on such a work order seen in w197); the work order can be used once, so the run itself is the tester's. Checked line + marker only.
+import json, sys, re, os; D = os.path.abspath(sys.argv[1]); os.makedirs(D, exist_ok=True); sys.path.insert(0, os.path.abspath('../../bill-to-bv/tms')); os.chdir('../../bill-to-bv'); from tms_client import TMS
+k = TMS().case(10006539); assert k['created_by'] == 4 and k['automation_status'] != 3
+e, n = re.subn(r'<p>Partly checked against build [^<]*</p>\s*<p>AUTOMATION: [^<]*</p>\s*$', '<p>Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: READY</p>', k['expected']); assert n == 1
+json.dump({'10006539': {'expected': e}}, open(f'{D}/plan.json', 'w')); json.dump({'10006539': {'base_version': k['version_no'], 'updated_by': k['updated_by']}}, open(f'{D}/plan-info.json', 'w')); print('planned')
