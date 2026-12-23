@@ -1,0 +1,77 @@
+{
+ "claim": "In dark mode the second line of every row in the Ship To lists is the light-mode dim grey (#757575) on a near-black background; the design gives white at 80%. The pencils are blue instead of light grey.",
+ "title": "Design - Ship To – Second Lines of the Ship To Lists Are Dim Grey in Dark Mode Instead of Light Grey",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "Dark mode",
+    "value": "on, the app's own setting (header, page and list are dark)",
+    "why_it_could_cause_this": "light colours would stay if the page was only half switched"
+   }
+  ],
+  "what_would_make_this_my_fault": "colour read from a blurred picture, or a page not fully in dark mode",
+  "how_ruled_out": "the colour was read from the page itself (rgb 117,117,117 at full opacity) in two windows, with names, background and buttons in their dark colours",
+  "finding_gate": "n/a: seen on the screen"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-23",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "the live Ship To design canvas (https://claude.ai/artifact/HC9U71xpYkPs6MA1NbPunL, version of 22 Dec 2026 15:15 UTC) and PRD v38",
+   "version": "38",
+   "section": "\"Colors and exact strings\" and \"Ship To lists\" (After: this build, dark mode)",
+   "read_on": "2026-12-23",
+   "quote": "Dark mode: card hint white at 70% (#FFFFFFB3), row captions white at 80% (#FFFFFFCC)."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "\"Ship To\" design words since 10 Dec: 20 messages read (fs-bill-to-ship-to and DMs); nothing about this. Chris's \"as-built is fine\" of 17 Dec is Bill To question 47 (Change under the payer's name), where two pictures disagreed; here no source disagrees",
+  "jira_search": "project = SV AND text ~ \"Ship To\" AND created >= -60d: 9 Ship To defects read, none about dark mode",
+  "newest_po_statements": "none on this point",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "The approved dark pictures of the work order list and the Edit Asset list",
+   "The app's own dark text beside it: labels and page text are light grey or white"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 4,
+  "build": "v26.52.0-4188232",
+  "last_reproduced_at": "2026-12-23T20:29:00+00:00",
+  "evidence": "Work order S13430-25928 and Edit Customer (20:29 UTC), work order S13430-25926 and Edit Asset (20:27 UTC)"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"Ship To\" AND created >= -60d AND issuetype in (Story Defect, Bug)",
+  "results_read": 9,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13632",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the city, province and tax of each address are hard to read in dark mode (contrast 4.1 to 1, below the usual 4.5)"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Work order S13430-25928 and Edit Customer (20:29 UTC), work order S13430-25926 and Edit Asset (20:27 UTC)"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the field and lists are in v26.52.0-4188232"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}

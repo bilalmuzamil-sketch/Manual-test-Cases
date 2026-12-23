@@ -1,0 +1,7 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 20:22 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Design: A long Ship To city keeps the Sales Tax report columns in place. → Passed
+- Step 1: The report opens. → Verified (Screenshot 1)
+- Step 2: The invoice's "Ship To" cell reads "Saint-Jean-Baptiste-de-Rouville-sur-Richelieu, Quebec", wrapped inside its own cell or shortened with "…"; it never runs into the "Labor Total" column. Seen: The invoice's "Ship To" cell reads "Saint-Jean-Baptiste-de-Rouville-sur-Richelieu, Québec" on one line (the app writes "Québec" with its accent). Its column is wide enough for it, and it does not run into "Labor Total". → Verified (Screenshot 2)
+- Step 2: Every column heading through "Invoice Total" stays visible and in place. Seen: Every heading is in its place in the same order through "Invoice Total". The last ones are reached by scrolling the table sideways, as in today's app: Staging, which has no Ship To, scrolls this table sideways too. → Verified (Screenshot 2)
+- Step 3: The headings keep their order and nothing overlaps; any sideways scrolling happens inside the table, never for the whole page. Seen: At 1536 pixels the headings keep their order and nothing overlaps. Only the table scrolls sideways; the page itself does not. → Verified (Screenshot 3)
+- Names on the screenshots carry "x5657" after the number, because every run makes its own records.

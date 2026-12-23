@@ -8,6 +8,7 @@ Each passed genuine_gate.py first (tickets/<folder>/GENUINE.json).
 | [SV-14836](https://shopview.atlassian.net/browse/SV-14836) | SV-13628 | Help line black in the Ship To window and asset windows | 10005804, 10005852, 10005853 Failed |
 | [SV-14837](https://shopview.atlassian.net/browse/SV-14837) | SV-13637 | Legacy invoice: Ship To banner without its box | 10005859 Failed |
 | [SV-14838](https://shopview.atlassian.net/browse/SV-14838) | SV-13632 | Name suggestions: heading not in capitals, copied customer not bold | 10005810, 10005811, 10005835, 10005872, 10005874 Failed |
-| [SV-14839](https://shopview.atlassian.net/browse/SV-14839) | SV-13637 | Legacy credit memo: Ship To at the right edge instead of beside Credit To | 10005863 Failed |
+| [SV-14839](https://shopview.atlassian.net/browse/SV-14839) | SV-13637 | Legacy credit memo and batch invoice: Ship To at the right edge instead of beside the first address | 10005862, 10005863 Failed |
+| [SV-14840](https://shopview.atlassian.net/browse/SV-14840) | SV-13632 | Dark mode: second lines of the Ship To lists dim grey, pencils blue | 10005871 Failed (with SV-14833) |
 
 Looked at and NOT filed: Edit Asset "no message" (my picture was late: the red message does show) · "Delete Address" window title (the app uses both styles, requirements silent) · batch invoice in the older layout (the design says so).

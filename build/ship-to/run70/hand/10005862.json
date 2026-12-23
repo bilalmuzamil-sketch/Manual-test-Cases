@@ -1,0 +1,22 @@
+{
+ "case": "10005862",
+ "status": 5,
+ "defects": "SV-14839",
+ "lines": [
+  "**Failed at step 1** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026.",
+  "- **Step 1: on the page with the Ship To, it prints at the far right edge and is lined up to the right.** The approved picture has it starting in the middle of the page, lined up to the left like Bill To. (Screenshot 1)",
+  "- How to see it: at a location with no Remit To address of its own, print two invoices together from AccountingHub, one of them with a Ship To.",
+  "- Fails against: the approved picture st-p08-doc-batch-2-after.png attached to this test: \"Page 1 adds Ship To beside Bill To.\"",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14839"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s18n2-203255/run-10005862-·-Design-Batc-0bb1f-ck-beside-Bill-To-c10005862/step-1.png",
+   "title": "Step 1 · Two invoices printed together",
+   "marks": [
+    "495,182,262,118:bad:Ship To is at the right edge. The approved picture has it in the middle of the page, lined up left."
+   ]
+  }
+ ]
+}

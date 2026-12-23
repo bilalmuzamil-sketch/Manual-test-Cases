@@ -143,7 +143,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 697860,10007804,Ship To on the work order and part sale Customer card,On a part sale Create Invoice can't be used until a Ship To change has saved,Passed,A main,sv13430,printed document,READY,SV-13631
 697861,10007808,Ship To on the work order and part sale Customer card,Picking a Ship To deleted in another tab is refused and keeps the old one,Passed,A main,sv13430,second tab,READY,SV-13631
 697862,10007817,Ship To on the work order and part sale Customer card,Create Invoice at the top can't be used until a Ship To change has saved,Passed,A main,sv13430,printed document,READY,SV-13631
-697872,10007818,Ship To on the work order and part sale Customer card,Create Invoice on the lines bar uses the Ship To just picked,Untested,A main,sv13430,printed document,READY,SV-13631
+697872,10007818,Ship To on the work order and part sale Customer card,Create Invoice on the lines bar uses the Ship To just picked,Passed,A main,sv13430,printed document,READY,SV-13631
 697873,10007827,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice after a Ship To change says why",Retest,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13631
 697874,10007828,Ship To on the work order and part sale Customer card,Create invoice in the work order's menu uses the Ship To just picked,Untested,A main,sv13430,printed document,READY,SV-13631
 697875,10007830,Ship To on the work order and part sale Customer card,In history an older version with no customer address uses the current one,Passed,A main,sv13430,,READY,SV-13631
@@ -278,7 +278,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371094,10005720,Editing or deleting a saved address that documents use,Update All writes a Work Order Log entry on each updated work order,Passed,A main,sv13430,,READY,SV-13636
 371095,10005721,Editing or deleting a saved address that documents use,Deleting a saved address leaves each document its copy as a one-off,Passed,A main,sv13430,,READY,SV-13636
 371096,10005722,Editing or deleting a saved address that documents use,Deleting the customer's default leaves the customer with no default,Passed,A main,sv13430,,READY,SV-13636
-371097,10005723,Editing or deleting a saved address that documents use,A document at a location the user cannot reach keeps the old address,Untested,A main,sv13430,,READY,SV-13636
+371097,10005723,Editing or deleting a saved address that documents use,A document at a location the user cannot reach keeps the old address,Passed,A main,sv13430,,READY,SV-13636
 371098,10005724,Editing or deleting a saved address that documents use,When no listed document can be edited Update All is hidden,Passed,A main,sv13430,,READY,SV-13636
 371099,10005725,Editing or deleting a saved address that documents use,Editing an address no open document uses saves without asking,Passed,A main,sv13430,,READY,SV-13636
 371100,10005726,Editing or deleting a saved address that documents use,Editing a used address from a work order card asks to update,Passed,A main,sv13430,,READY,SV-13636
@@ -292,7 +292,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 712483,10007883,Editing or deleting a saved address that documents use,A document you can't edit is in the first 10 even when it was made last,Passed,A main,sv13430,,READY,SV-13636
 712484,10007884,Editing or deleting a saved address that documents use,The update question starts with 10 documents again each time it opens,Passed,A main,sv13430,,READY,SV-13636
 712500,10007899,Editing or deleting a saved address that documents use,The 500 limit shows at once from Edit Customer too,Untested,A main,sv13430,,READY,SV-13636
-712501,10007900,Editing or deleting a saved address that documents use,Documents you can't edit do not count toward the 500 limit,Untested,A main,sv13430,,READY,SV-13636
+712501,10007900,Editing or deleting a saved address that documents use,Documents you can't edit do not count toward the 500 limit,Passed,A main,sv13430,,READY,SV-13636
 712502,10007901,Editing or deleting a saved address that documents use,Two addresses saved together each have their own limit of 500,Passed,A main,sv13430,,READY,SV-13636
 371101,10005727,Ship To on printed documents,"A modern invoice prints Bill To, Ship To and Remit Payment To boxes",Passed,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 371102,10005728,Ship To on printed documents,The Ship To box leaves out an empty Address 2 and phone,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
@@ -352,7 +352,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371137,10005766,QuickBooks sync,In Canada an invoice with This customer sends no shipping address,Untested,D QuickBooks,qb1,second tab,READY,SV-13639
 371138,10005767,QuickBooks sync,In the US QuickBooks keeps ShopView's tax total and only splits it,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
 371139,10005768,QuickBooks sync,In a US state with no tax collected ShopView's tax total stays,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-371140,10005769,QuickBooks sync,Without QuickBooks connected an invoice with a Ship To is created as usual,Untested,D QuickBooks,qb1,,READY,SV-13639
+371140,10005769,QuickBooks sync,Without QuickBooks connected an invoice with a Ship To is created as usual,Passed,D QuickBooks,qb1,,READY,SV-13639
 371141,10005770,QuickBooks sync,In Canada a part sale invoice reaches QuickBooks with its Ship To,Untested,D QuickBooks,qb1,second tab,READY,SV-13639
 396643,10005772,QuickBooks sync,Invoices made before the release are not sent to QuickBooks again,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
 697887,10007831,QuickBooks sync,In the US an invoice reaches QuickBooks with its Ship To address,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
@@ -375,7 +375,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371150,10005783,Public API,A work order created through the Public API takes the default and its tax,Passed,C4 Public API,sv13430,,READY,SV-13634
 371151,10005784,Public API,A Public API work order on an asset takes the asset's Ship To,Passed,C4 Public API,sv13430,,READY,SV-13634
 697871,10007814,Public API,Deleting a saved address does not move an invoiced work order's API update time,Passed,C4 Public API,sv13430,,READY,SV-13636
-697894,10007824,Public API,Changing a work order's customer through the Public API resets its Ship To,Untested,C4 Public API,sv13430,,READY,SV-13641
+697894,10007824,Public API,Changing a work order's customer through the Public API resets its Ship To,Passed,C4 Public API,sv13430,,READY,SV-13641
 371152,10005785,Release day and what must not change,"Without a Ship To an invoice prints as it did before Ship To, on staging",Untested,F after release,staging,legacy invoice + printed document,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13637
 371153,10005786,Release day and what must not change,Without a Ship To a work order's tax and total stay as before Ship To,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13635
 371154,10005791,Release day and what must not change,In the Customer window typing after a country pick starts a new search,Passed,A main,sv13430,,READY,SV-13629
@@ -453,27 +453,27 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371221,10005859,Design — how it looks,"SV-14837 - Design: Customer, Bill To and Ship To print a full-width Ship To banner",Failed,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 371222,10005860,Design — how it looks,Design: Modern and legacy estimates print the current Ship To,Passed,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 371223,10005861,Design — how it looks,Design: Part sale invoice prints the Ship To box and block,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
-371224,10005862,Design — how it looks,Design: Batch invoice adds the Ship To block beside Bill To,Untested,B design,sv13430,phone + printed document,READY,SV-13637
+371224,10005862,Design — how it looks,Design: Batch invoice adds the Ship To block beside Bill To,Failed,B design,sv13430,phone + printed document,READY,SV-13637
 371225,10005863,Design — how it looks,SV-14839 - Design: Credit memo prints Credit To and Ship To side by side,Failed,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 371226,10005864,Design — how it looks,Design: Part sale credit prints Credit To and Ship To boxes,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
 371227,10005865,Design — how it looks,Design: Print Work Order shows a Ship To row after Company,Passed,B design,sv13430,phone + printed document,READY,SV-13637
-371228,10005866,Design — how it looks,Design: Long and special-character Ship To names stay inside printed blocks,Untested,B design,sv13430,legacy invoice + printed document,READY,SV-13637
+371228,10005866,Design — how it looks,Design: Long and special-character Ship To names stay inside printed blocks,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
 371229,10005867,Design — how it looks,Design: Finance tab estimate shows Ship To in the middle block,Passed,B design,sv13430,,READY,SV-13637
-371230,10005868,Design — how it looks,Design: Sales Tax Collected shows a Ship To column after Customer,Untested,B design,sv13430,,READY,SV-13638
+371230,10005868,Design — how it looks,Design: Sales Tax Collected shows a Ship To column after Customer,Passed,B design,sv13430,,READY,SV-13638
 371231,10005869,Design — how it looks,Design: Edit Customer with no saved addresses shows both fields on This customer,Passed,B design,sv13430,,READY,SV-13627
 371232,10005870,Design — how it looks,Design: Documents with no Ship To print as they did before,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
-371233,10005871,Design — how it looks,Design: Ship To lists are readable in dark mode,Untested,B design,sv13430,phone,READY,SV-13632
+371233,10005871,Design — how it looks,Design: Ship To lists are readable in dark mode,Failed,B design,sv13430,phone,READY,SV-13632
 371234,10005872,Design — how it looks,SV-14838 - Design: Add Address and the customer card are readable in dark mode,Failed,B design,sv13430,,READY,SV-13632
 371235,10005873,Design — how it looks,Design: Opening and closing the card Ship To list leaves the card in place,Passed,B design,sv13430,phone,READY,SV-13631
 371236,10005874,Design — how it looks,SV-14838 - Design: Long and special-character customer names stay inside the suggestions,Failed,B design,sv13430,,READY,SV-13632
-371237,10005875,Design — how it looks,Design: A long Ship To city keeps the Sales Tax report columns in place,Untested,B design,sv13430,,READY,SV-13638
+371237,10005875,Design — how it looks,Design: A long Ship To city keeps the Sales Tax report columns in place,Passed,B design,sv13430,,READY,SV-13638
 371238,10005878,Design — how it looks,Design: Add Address from New Customer starts on the Country picked there,Passed,B design,sv13430,US address/location,READY,SV-13629
 371264,10005876,Design — how it looks,Design: Printed Ship To city line keeps the postal code whole,Passed,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 371265,10005877,Design — how it looks,Design: Customer page Ship To address wraps inside the card,Passed,B design,sv13430,,READY,SV-13628
 371266,10005897,Design — how it looks,Design: Printed Bill To city line keeps the postal code whole on invoices,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
 371267,10005898,Design — how it looks,Design: Printed Bill To city line keeps the postal code whole on estimates,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
 371268,10005899,Design — how it looks,Design: Printed Bill To city line keeps the postal code whole on part sales,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
-371269,10005900,Design — how it looks,Design: A long Ship To city line on a credit memo keeps the postal code whole,Untested,B design,sv13430,legacy invoice + printed document,READY,SV-13637
+371269,10005900,Design — how it looks,Design: A long Ship To city line on a credit memo keeps the postal code whole,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
 396649,10005550,Not runnable by a manual tester,Saving a Ship To address on Counter Sale is refused,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13627
 396650,10005551,Not runnable by a manual tester,If saving a customer fails its new addresses are not kept,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13627
 396651,10005564,Not runnable by a manual tester,If saving the Ship To window fails an error toast shows,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13628

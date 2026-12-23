@@ -23,3 +23,12 @@ Read against PRD v38 (Confluence 1044676610, read live 23 Dec 2026, 18:40 UTC). 
 
 ## 23 Dec ~20:22 UTC — tax "changed by hand" to the tax it already has (10005847)
 At South Dallas (own tax GST) choosing GST again in Financial Info and saving is no change for the app: a Ship To picked afterwards still brings its own tax. Changing to HST BC first and then to GST keeps GST, as S9-N1 asks. Not a fault: nothing was changed by hand in the first case.
+
+## 23 Dec ~20:43 UTC — 10007907: "Add To Customer" while completing a work order DOES merge the units (held, no ticket)
+- Test site 20:41 UTC (S13430-25944) and Staging 20:42 UTC (S3-48873, no Ship To there): after "Add To Customer" > "Are You Sure?" the customer's Assets tab lists only Unit B; Unit A is gone (its address answers 404). Same on both, so not caused by Ship To (Rules 121, 146).
+- PRD v38 S7-R10 says the opposite: "Changing the VIN while completing a work order moves the work order to the other asset but does not merge the two assets." Changelog: "No build change: S7-R10".
+- For a unit of the SAME customer ("Yes" in the Warning window, 10007903) both units stay, as the PRD says.
+- Decision needed: keep today's behaviour (then the requirement and the test change) or fix it (then a ticket). Pictures: findings/10007907-*.png. Proof script: e2e/tests/19-merge-on-complete.spec.ts.
+
+## 23 Dec ~20:40 UTC — 10007828: "Create invoice" in the menu is not greyed out while a Ship To change saves
+Clicking it then does nothing (nothing sent, no window, no invoice), so it "can't be used" as S5-E3 asks. "Print Work Order" beside it is greyed out. Not a fault; noted in the result.

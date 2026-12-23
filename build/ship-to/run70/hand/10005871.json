@@ -1,0 +1,32 @@
+{
+ "case": "10005871",
+ "status": 5,
+ "defects": "SV-14840, SV-14833",
+ "lines": [
+  "**Failed at step 2** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026.",
+  "- **Step 2: the second line of each row is dim grey on the nearly black list, hard to read, and the pencils are blue.** The design has white at 80% and light grey pencils. (Screenshot 1)",
+  "- **Step 2: the lighter band is on the first saved address, Calgary Yard, not on the current one, Kelowna Yard.** That part is SV-14833. (Screenshot 1)",
+  "- How to see it: in dark mode, open a work order whose customer has saved addresses and click the Ship To field.",
+  "- Fails against: the Ship To design, \"Dark mode: … row captions white at 80%\", and the approved picture st-p11-dark-lists-1-dark.png.",
+  "- The same dim second lines show in the Edit Asset list. (Screenshot 2)",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14840 and https://shopview.atlassian.net/browse/SV-14833"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s18z3-202210/run-10005871-·-Design-Ship-938dc-able-in-dark-mode-c10005871/step-2.png",
+   "title": "Step 2 · The Ship To list on a work order in dark mode",
+   "marks": [
+    "100,1210,385,46:bad:Second lines are dim grey. The design has white at 80%.",
+    "76,934,648,114:bad:The lighter band is on the first address, not on the current one (SV-14833)."
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-s18z3-202210/run-10005871-·-Design-Ship-938dc-able-in-dark-mode-c10005871/step-4.png",
+   "title": "Step 4 · The Ship To list in Edit Asset in dark mode",
+   "marks": [
+    "905,1084,375,44:bad:The same dim grey here."
+   ]
+  }
+ ]
+}
