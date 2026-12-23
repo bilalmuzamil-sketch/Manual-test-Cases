@@ -1,0 +1,59 @@
+{
+ "question": "While completing a work order, a user types the VIN of the customer's other asset and answers Yes to the merge question. The work order moves to the other asset, but both assets stay. Should they be merged?",
+ "for": "product owner",
+ "facts": [
+  {
+   "fact": "the VIN is asked in Missing Details while completing",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q51-evidence.txt",
+   "words": "WINDOW Missing Details close S13430-21634 · Test-SV-13430 Contact VIN/Serial #"
+  },
+  {
+   "fact": "the app asks about merging",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q51-evidence.txt",
+   "words": "Would you like to merge with the already existing asset?"
+  },
+  {
+   "fact": "the work order is on the other asset afterwards",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q51-evidence.txt",
+   "words": "WORK ORDER ASSET 2020 Freightliner TSV-V315-B"
+  },
+  {
+   "fact": "both assets stay in the customer's list (second walk)",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q51-evidence.txt",
+   "words": "TSV-V315-B TESTSV3315GNUKB content_copy 123,456 Toda\",\"2020 Freightliner TSV-V315-A Unknown Today"
+  }
+ ],
+ "times_seen": 2,
+ "control": {
+  "what": "Edit Asset: the same warning leaves one asset, with the right Ship To",
+  "file": "build/ship-to-bv/questions/q51-evidence.txt",
+  "words": "TSV-S715-Dest TESTSV3715947164A content_cop"
+ },
+ "requirement": {
+  "file": "build/ship-to-bv/state-check/PRD-ship-to-v37.md",
+  "words": "by editing an asset's VIN or by changing the VIN on a work order. The asset that already had the VIN is kept and the edited asset is merged into it."
+ },
+ "searched": {
+  "notes": "FINDINGS, README, LEARNINGS-LOG, the test-writing session's folder: only earlier wording of the rule",
+  "requirements": "v37 whole text for merge and VIN: S7-R10 and the change log rows only",
+  "answered questions": "all 50 on the page and all 50 answers: 6, 24, 25, 45 name the merge, none says what completing a work order does",
+  "slack": "merge+VIN, S7-R10, Dipesh's chat: nothing"
+ },
+ "without_the_feature": {
+  "does_the_same": true,
+  "how_checked": "code of production and staging read; production screen not looked at",
+  "where": "origin/main 2ef1e9edb3 and origin/develop, VehicleDuplicateWarningDialog.vue resolveVehicle()"
+ },
+ "deliberate": {
+  "is_deliberate": true,
+  "how_checked": "comment and unit test in the product code",
+  "where": "VehicleDuplicateWarningDialog.spec.ts:173: on a work order Yes switches the asset instead of merging"
+ },
+ "why_this_person": "The requirement names a merge the app was built not to do; only the product owner can change the requirement or ask for a change.",
+ "why_i_could_be_wrong": "A different screen could change a work order's VIN and merge.",
+ "how_ruled_out": "All openers of the VIN warning were read: from a work order it always switches; the VIN is plain text on the work order page; no screen calls the server's change-vin."
+}

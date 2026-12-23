@@ -4,7 +4,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
 g,N=json.load(open(sys.argv[1])); W=Workbook(); W.remove(W.active); L='https://tms.shopview.com/cases/%s'
 NEW={10006539,10005698,10007830,10007850,10007885,10007807,10007815,10007829,10007847,10007848,10007881,10007882,10007883,10007884,10005594,10005674,10005675,10005699,10007899,10007900,10007901,10007902,10007904}
-FAILS={10005890:'Do not run yet: step 3 expects a merge the app does not make when a work order is completed. Needs a decision by Chris'}
+FAILS={}
 def tab(name,head,rows,w):
     s=W.create_sheet(name); s.append(head)
     for c in s[1]: c.font=Font(bold=True,color='FFFFFF'); c.fill=PatternFill('solid',fgColor='1F4E78')
@@ -18,6 +18,7 @@ R=sorted(g['ready'],key=lambda x:(x[3],x[0])); n={}
 n['run']=tab('Run now',['Test','Title','Folder','Note'],[(x[0],x[4],N[str(x[3])],FAILS.get(x[0]) or ('New: can be run since 12/23/2026' if x[0] in NEW else '')) for x in R],[13,75,48,22])
 def why(i,m):
     if 'run for the tester' in m: return ('Nothing: done','A tester can\'t do it by hand. Claude ran it on 12/23/2026: Passed','Nobody')
+    if i in (10007903,10005890): return ('On hold','Question 51: do two assets merge while completing a work order?','Chris')
     if i==10007897: return ('On hold','The message "Invoice not created. The Ship To change could not be saved." from Create Invoice. When it is on the site, Claude runs this test: a tester can\'t make a save fail','Dipesh')
     return ('On hold','Ship To must reach staging; the "before" values are already saved','The release to staging')
 n['hold']=tab('On hold',['Test','Title','State','Waiting for what','By whom'],[(x[0],x[4],*why(x[0],x[2])) for x in sorted(g['hold'])],[13,75,16,60,24])

@@ -1,0 +1,41 @@
+Walk 1, work order S13430-21631 (w225, 23 Dec 2026 14:32 UTC, v26.52.0-4188232)
+LOCATION South Dallas Service Center
+rows ["2020 Freightliner TSV-V315-A Unknown Today","2020 Freightliner TSV-615999178 TESTSV16159991780 content_copy Today","2020 Freightliner TSV-V315-B TESTSV3315AZDBB content_copy 123,456 Toda"]
+AFTER Ship To: Test-SV-13430 V315 Yard Test-SV-13430 V315 azdb Address 10
+LOCATION South Dallas Service Center
+WORK ORDER ASSET 2020 Freightliner TSV-V315-B Unit # TSV-V315-B VIN/Serial # TESTSV3315AZDBB content_copy Mileage Engine Hours License Plate Valid VIN Required Not on a maintenance schedule Enro
+count []
+
+Walk 2, work order S13430-21634 (w225, 14:35-14:38 UTC)
+LOCATION South Dallas Service Center
+WINDOW Missing Details close S13430-21631 · Test-SV-13430 Contact VIN/Serial # Mileage Cancel Finish Work Order
+["close","Cancel","Finish Work Order"]
+DUP Warning! close The VIN/Serial # you are trying to choose already exists for this customer. Would you like to merge with the already existing asset? Change VIN/Serial # Yes ["close","Change VIN/Serial #","Yes"]
+windows 0 S13430-21631 Complete
+LOCATION South Dallas Service Center
+WINDOW Missing Details close S13430-21634 · Test-SV-13430 Contact VIN/Serial # Mileage Cancel Finish Work Order
+["close","Cancel","Finish Work Order"]
+DUP Warning! close The VIN/Serial # you are trying to choose already exists for this customer. Would you like to merge with the already existing asset? Change VIN/Serial # Yes ["close","Change VIN/Serial #","Yes"]
+  sent POST /api/work-orders/<id>/vehicle-switch 200 {"vehicleId":"<id>"}
+  sent POST /api/work-orders/change-required-data 201 {"work_order_id":"<id>","data":{"vin":"TESTSV3315GNUKB","mileage":"123456"}}
+  sent POST /api/work-orders/<id>/simple-complete 201 
+windows 0 S13430-21634 Complete
+LOCATION South Dallas Service Center
+rows ["2020 Freightliner TSV-V315-A Unknown Today","2020 Freightliner TSV-615999178 TESTSV16159991780 content_copy Today","2020 Freightliner TSV-V315-B TESTSV3315AZDBB content_copy 123,456 Toda"]
+UNIT B VIN/Serial #: TESTSV3315AZDBB content_copy  | 
+LOCATION South Dallas Service Center
+rows []
+FAIL 7903b locator.click: Timeout 9000ms exceeded.
+LOCATION South Dallas Service Center
+rows ["2020 Freightliner TSV-642507449 TESTSV16425074490 content_copy Today","2020 Freightliner TSV-V315-B TESTSV3315GNUKB content_copy 123,456 Toda","2020 Freightliner TSV-V315-A Unknown Today"]
+UNIT B VIN/Serial #: TESTSV3315GNUKB content_copy  | 
+
+Control: the same VIN warning in Edit Asset (w221)
+ASSETS ["2020 Freightliner TSV-S715-Dest TESTSV3715947164A content_copy Today","2020 Freightliner TSV-494891772 TESTSV14948917720 content_copy Today"]
+BEFORE merged ["VIN/Serial #: TESTSV3714947332B content_cop","Ship To: Test-SV-13430 S714 Drop Yard Fault Code Service Temporarily Unavaila"]
+AFTER ["VIN/Serial #: TESTSV3715947164A content_cop","Ship To: Test-SV-13430 S715 Drop Yard Fault Code Service Temporarily Unavaila"] ["TSV-S715-Dest","TSV-S715-Dest"]
+WINDOW Warning! close The VIN/Serial # you are trying to choose already exists for this customer. Would you like to merge with the already existing asset? Change VIN/Serial # Ye
+ASSETS ["2020 Freightliner TSV-494902011 TESTSV14949020110 content_copy Today","2020 Freightliner TSV-S714-Dest TESTSV3714947332A content_copy Today"]
+AFTER [null,null] 
+ASSETS ["2020 Freightliner TSV-494902011 TESTSV14949020110 content_copy Today","2020 Freightliner TSV-S714-Dest TESTSV3714947332A content_copy Today"]
+AFTER ["VIN/Serial #: TESTSV3714947332A content_cop","Ship To: Test-SV-13430 S714 Keep Yard Fault Code Service Temporarily Unavaila"] ["TSV-S714-Dest","TSV-S714-Dest"]

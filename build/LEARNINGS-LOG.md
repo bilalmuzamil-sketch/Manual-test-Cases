@@ -1065,3 +1065,4 @@ Two questions for a developer were drafted and both were wrong: one described a 
 5. Whose decision is it: developer (built differently from the requirement) or product owner (the requirement describes something the app has never done)?
 6. Is every fact in the question SEEN on the site? Question 45 told Chris a merge from a work order existed; it had only been read in the code, so his belief of 7 Dec was confirmed instead of corrected.
 Any one unanswered: no question is drafted; tell the QA lead what is missing.
+**Tool:** `python3 build/testing-tools/question_gate.py --new` / `--check <claim>`; it opens the proof files and looks for the quoted words. Tried on 23 Dec: passes question 51, refuses both withdrawn questions and question 45's fact.
