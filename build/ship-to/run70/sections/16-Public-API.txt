@@ -66,7 +66,7 @@ STEPS:
  - Open the Finance tab.
 EXPECTED:
 Step 1:
- - The response is 200; note the new work order's number (work order ST-API-4).
+ - The response is 201 Created; note the new work order's number (work order ST-API-4).
 Step 2:
  - Work order ST-API-4 opens.
 Step 3:
@@ -76,7 +76,7 @@ Step 4:
 Step 5:
  - The tax is $12.00 (12% of $100.00) and the total $112.00.
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
-AUTOMATION: HOLD - step 1 says "200" but a created work order answers "201 Created"; released when the QA lead approves that wording (asked 12/23/2026)
+AUTOMATION: READY
 
 ### item 371151 · case 10005784 · A Public API work order on an asset takes the asset's Ship To
 PRE:
@@ -89,13 +89,13 @@ STEPS:
  - Look at the Customer card at the left of the page (on a computer it is already open).
 EXPECTED:
 Step 1:
- - The response is 200; note the new work order's number (work order ST-API-5).
+ - The response is 201 Created; note the new work order's number (work order ST-API-5).
 Step 2:
  - Work order ST-API-5 opens.
 Step 3:
  - The "Ship To" field reads "ST-API-5 Asset Yard".
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
-AUTOMATION: HOLD - step 1 says "200" but a created work order answers "201 Created"; released when the QA lead approves that wording (asked 12/23/2026)
+AUTOMATION: READY
 
 ### item 697871 · case 10007814 · Deleting a saved address does not move an invoiced work order's API update time
 PRE:

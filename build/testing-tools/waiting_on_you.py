@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """waiting_on_you.py — Rule 166 (QA lead 2026-12-17): print every OPEN row of build/WAITING-ON-QA-LEAD.md (what I am waiting on him, or on
 others, for), so every message to him can end with "Still waiting on you". --check-draft <file> refuses a draft to him that does not carry a
-"Still waiting on you" section listing every OPEN row's id (or, with no OPEN row, the words "not waiting on you"). --selftest proves both.
+"Still waiting on you" section covering every OPEN row IN WORDS (or, with no OPEN row, the words "not waiting on you"), and refuses the
+register's own numbers (W17, C6) anywhere in it: QA lead 2026-12-23, "What is W17 ? never say anthing like this without the context". --selftest proves both.
 Usage: python3 build/testing-tools/waiting_on_you.py [--project "Bill To"] | --check-draft <draft.md> | --selftest"""
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -23,15 +24,23 @@ def check(draft, reg_text):
     o = open_rows(reg_text); low = draft.lower(); bad = []
     if 'still waiting on you' not in low: bad.append('no "Still waiting on you" section (Rule 166)')
     if not o and 'not waiting on you' not in low and 'nothing' not in low: bad.append('no OPEN rows: say "Nothing — I am not waiting on you for anything."')
-    for r in o:
-        key = r['what'][:40].lower()
-        if r['id'].lower() not in low and key not in low: bad.append(f'OPEN {r["id"]} ({r["what"][:60]}…) is not in the draft')
+    mine = [l for l in draft.splitlines() if not l.lstrip().startswith('>')]   # a quote of his own words is exempt
+    for m in sorted(set(re.findall(r'\b[WC]\d{1,3}\b', '\n'.join(mine)))): bad.append(f'"{m}" is my own list number — he cannot know it; say in words what it is (QA lead 23 Dec 2026)')
+    have = set(words(draft))
+    for r in o:   # present = the row's opening words, or at least 60 % of the words of its first sentence
+        w = set(words(re.split(r'(?<=[.?!])\s', r['what'])[0]))
+        if r['what'][:40].lower() not in low and (not w or len(w & have) / len(w) < 0.6): bad.append(f'OPEN {r["id"]} ({r["what"][:60]}…) is not in the draft (missing words: {", ".join(sorted(w - have)[:8])})')
     return bad
+
+def words(t): return re.findall(r'[a-z]{4,}', t.lower())
 
 def selftest():
     reg = '| W1 | 2026-12-17 | Bill To | QA lead | OPEN | A new Staging sign-in | chat | |\n| C1 | 2026-12-11 | Bill To | QA lead | CLOSED | old | chat | done |'
     t = [('refuse no section', 'hello', False), ('refuse missing open row', 'Still waiting on you: nothing', False),
-         ('accept with the row', 'Still waiting on you:\n1. A new Staging sign-in …', True)]
+         ('accept with the row', 'Still waiting on you:\n1. A new Staging sign-in …', True),
+         ('accept the row said in other words', 'Still waiting on you:\n1. I need a sign-in for the Staging site.', True),
+         ('refuse my own list number', 'Still waiting on you (W1):\n1. A new Staging sign-in …', False),
+         ('accept his own words quoting a number', '> "What is W1?"\nStill waiting on you:\n1. A new Staging sign-in …', True)]
     ok = True
     for n, d, want in t:
         got = not check(d, reg); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want

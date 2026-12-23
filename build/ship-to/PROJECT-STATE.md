@@ -30,20 +30,20 @@
 - Several invoices print together only in AccountingHub → Invoices. Counter Sale is listed as "Bowline Energy Services". Internal Work Orders are off.
 - Customer portal: staff side = initials menu → "Customer Portal New"; a contact gets the invitation as soon as "Customer Portal Access" is saved; an estimate goes with "Send to Portal".
 - After Dipesh's update re-check the waiting tests and the 32 on the same screens: 10005538 10005539 10005714–10005719 10005723 10005724 10005726 10007816 10007849 10007851 10005827 10005828 10005600 10005601 10005880 10007815 10005817 10005623 10005624 10007803 10007813 10005604 10005700 10006538 10007805 10007806 10007819 10007821.
-- That session was RUNNING on this site at 10:24 UTC and has "Run the 16 on-hold tests, record results in run 70" on its list (W18).
+- That session was RUNNING on this site at 10:24 UTC and passed 14 of the 16 on-hold tests at 10:47 UTC without pictures; the QA lead chose that I run all 16.
 
 ## Plan (run70/PLAN.csv — one row per test)
-| Group | Tests | Where |
+| Group (re-counted 23 Dec 11:05 UTC) | Tests | Where |
 |---|---|---|
-| A main | 312 | sv13430 |
+| A main | 313 | sv13430 |
 | B design | 82 | sv13430 (pictures attached to the cases) |
-| C2 AccountingHub · C3 portal · C4 Public API | 3 · 2 · 5 | sv13430 |
+| C2 AccountingHub · C3 portal · C4 Public API | 3 · 2 · 7 | sv13430 |
 | D QuickBooks | 17 | qb1 |
-| **can run now** | **421** | |
-| E waiting (Dipesh's deploy, Chris Q44/Q45, developer data) | 17 | sv13430 |
+| G2 in my test browser (his yes) | 16 | 13 sv13430 · 3 qb1 |
+| **can run now** | **440** | |
+| E waiting (Dipesh, Chris, developer data) + 2 held (10007827, 10005594) | 19 | sv13430 |
 | F after release (all 16 carry their "before" pictures) | 16 | staging |
-| G held as not doable by hand (16 of 22 "one direct run in the test browser") | 22 | sv13430 / qb1 |
-| Z retired | 1 | - |
+| Z retired | 2 | - |
 
 Order: 00 sign-in check → A by section (seed per test: ~100 taxes, one customer per test) → B → C → D → G → E after the deploy.
 

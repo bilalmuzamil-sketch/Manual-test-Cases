@@ -12,7 +12,8 @@ EXPECTED:
 Step 1:
  - The save is refused with "Counter Sale has no saved Ship To addresses. Type a one-off Ship To on the document instead."
  - Counter Sale still has no saved Ship To addresses.
-AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396650 · case 10005551 · If saving a customer fails its new addresses are not kept
 PRE:
@@ -24,7 +25,8 @@ EXPECTED:
 Step 1:
  - The app's standard error toast shows and the Edit Customer window stays open.
  - "ST-S1-26 Yard" is not saved to the customer: nothing is half saved.
-AUTOMATION: HOLD - a tester cannot make the save fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396651 · case 10005564 · If saving the Ship To window fails an error toast shows
 PRE:
@@ -35,7 +37,8 @@ STEPS:
 EXPECTED:
 Step 1:
  - The app's standard error toast shows and the window stays open.
-AUTOMATION: HOLD - a tester cannot make the save fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396652 · case 10005594 · An address saved before the checks opens with State/Province empty
 PRE:
@@ -51,13 +54,31 @@ AUTOMATION: HOLD - needs an old address a developer must put on the test site; r
 ### item 396653 · case 10005595 · An address saved without a country opens in Canada or United States
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
- - This check needs a saved Ship To address stored with no country but with a Canadian postal code, which only older data can hold.
+ - You have a Public API key for the organization: in Settings → Open API click "Create API Key", type a Name, leave Permissions on Full Access, click "Save" and copy the key. The requests are sent by hand from "API Documentation" on the same page: click the request's name in the list on the left, paste the key in "Token" and fill the boxes the step names, then click "Send API Request". The answer shows under "Response Preview".
+ - Have a customer created for this test, "ST-S3-31 Shop", with Country "United States".
+ - Have a second customer created for this test, "ST-S3-31 Blank", that has no country. New Customer always fills one in, so create it in API Documentation: open Customers → "Create customer", replace the text in the Body box with { "name": "ST-S3-31 Blank", "address_1": "4595 Water Street", "city": "Kelowna", "postal_code": "V1Y 9T6" } and click "Send API Request".
 STEPS:
-- Open that address in Edit Address.
+- Open the customer page of "ST-S3-31 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - In Name, type "ST-S3-31 Bl" and wait for the list "From other customers".
+ - Click "ST-S3-31 Blank" in the list.
 EXPECTED:
 Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens with Country on "United States".
+Step 5:
+ - The list shows "ST-S3-31 Blank" with "4595 Water Street, Kelowna".
+Step 6:
  - Country reads "Canada", the country its postal code shape shows.
-AUTOMATION: HOLD - a saved address with no country cannot be made by hand; released when the QA lead approves the hand route (copy the address of a customer saved with no country)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
 
 ### item 396654 · case 10005596 · The server refuses an incomplete address with its own messages
 PRE:
@@ -86,7 +107,8 @@ Step 6:
  - Refused with "Already saved as" and the saved address's name.
 Step 7:
  - Refused with "Name already used".
-AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396655 · case 10005605 · Setting a Ship To tax without the permission is refused
 PRE:
@@ -97,7 +119,8 @@ STEPS:
 EXPECTED:
 Step 1:
  - Refused with "You need permission to change a work order's tax to set the tax on a Ship To."
-AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396656 · case 10005635 · If the Ship To save fails the field keeps its previous value
 PRE:
@@ -109,7 +132,8 @@ EXPECTED:
 Step 1:
  - The app's standard error toast shows.
  - The field keeps its previous value.
-AUTOMATION: HOLD - a tester cannot make the save fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396657 · case 10005658 · If the suggestions cannot load, Name works as a plain text field
 PRE:
@@ -121,7 +145,8 @@ EXPECTED:
 Step 1:
  - Nothing shows under Name.
  - Name keeps the typed text and the address can be saved.
-AUTOMATION: HOLD - a tester cannot stop the suggestions from loading by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396658 · case 10005676 · If the asset's save fails its new addresses are not kept
 PRE:
@@ -132,7 +157,8 @@ STEPS:
 EXPECTED:
 Step 1:
  - The added address is not saved to the customer.
-AUTOMATION: HOLD - a tester cannot make the save fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396659 · case 10005677 · Pointing an asset at another customer's address is refused
 PRE:
@@ -143,7 +169,8 @@ STEPS:
 EXPECTED:
 Step 1:
  - Refused with "Choose one of this customer's saved Ship To addresses, or This customer."
-AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396660 · case 10005678 · Without Customers Create & Edit the server refuses adding an address
 PRE:
@@ -157,7 +184,8 @@ STEPS:
 EXPECTED:
 Step 1:
  - The request is refused and no address is added.
-AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396661 · case 10005771 · A failed QuickBooks sync of a Ship To invoice goes to the Unexported report
 PRE:
@@ -169,7 +197,8 @@ STEPS:
 EXPECTED:
 Step 1:
  - The invoice appears in the Unexported report.
-AUTOMATION: HOLD - a tester cannot make the QuickBooks sync fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 396662 · case 10005779 · The invoice data the portal reads includes the Ship To
 PRE:
@@ -180,7 +209,8 @@ STEPS:
 EXPECTED:
 Step 1:
  - It includes the invoice's Ship To, read-only.
-AUTOMATION: HOLD - the data the portal reads is on no screen; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 712485 · case 10007825 · Continue in the discount window waits for a Ship To change still saving
 PRE:
@@ -196,7 +226,8 @@ EXPECTED:
 Step 1:
  - No invoice is created until the Ship To change has saved.
  - Then one invoice is created, with "ST-V35-9 Yard" and its tax "ST-V35-9 HST".
-AUTOMATION: HOLD - a tester cannot click Continue at that exact moment; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 712486 · case 10007826 · Continue shows why no invoice was made when the Ship To change did not save
 PRE:
@@ -215,7 +246,8 @@ Step 1:
 Step 2:
  - No invoice is created.
  - The message reads "Invoice not created. The Ship To change is waiting for a connection."
-AUTOMATION: HOLD - a tester cannot click Continue at that exact moment; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026
 
 ### item 712487 · case 10007838 · In Canada QuickBooks stores the invoice's Ship To on its credit memos
 PRE:
@@ -235,7 +267,8 @@ Step 2:
  - The credit reaches QuickBooks as a credit memo.
 Step 3:
  - Both hold their invoice's Ship To: street "1316 Ellis Street", Address 2 "Unit 5", city "Kelowna", "British Columbia" by full name, "V1Y 8F6" and the country Canada.
-AUTOMATION: HOLD - QuickBooks shows this address on no screen; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen yet: the shipping address QuickBooks stores on the two credit memos.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); released by a new QuickBooks sign-in (asked the QA lead 12/23/2026)
 
 ### item 712488 · case 10007839 · In the US QuickBooks stores the invoice's Ship To on its credit memos
 PRE:
@@ -255,4 +288,5 @@ Step 2:
  - The credit reaches QuickBooks as a credit memo.
 Step 3:
  - Both hold their invoice's Ship To: street "9 Frank H Ogawa Plaza", Address 2 "Unit 5", city "Oakland", "California" by full name, "94612" and the country United States.
-AUTOMATION: HOLD - QuickBooks shows this address on no screen; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen yet: the shipping address QuickBooks stores on the two credit memos.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); released by a new QuickBooks sign-in (asked the QA lead 12/23/2026)

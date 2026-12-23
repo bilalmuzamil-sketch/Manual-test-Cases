@@ -5780,6 +5780,10 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 3. **A row closes only by his answer (quoted short) or by events (say what happened)**, with the date. A question that events made unnecessary is TOLD to him as closed, never dropped silently.
 4. **Before sending, run `python3 build/testing-tools/waiting_on_you.py --check-draft <draft>`** — it refuses a draft without the section or missing an open row. `waiting_on_you.py` prints the open rows; the session-start summary prints them too.
 
+**AMENDED 2026-12-23 (QA lead, permanent): MY OWN NUMBERS NEVER REACH HIM.** His words, after a message headed "Still waiting on you (W17 and W18)": *"What is W17 ? never say anthing like this without the context and some explaination"*.
+5. **The register's numbers (W17, C6), my learning numbers, rule numbers, script and run names are for my files only.** In anything he reads, the thing itself is said in words, with what it is for and why I bring it up. A number he did not create and was never told about is never used, not even in brackets or at the end of a message.
+6. **Enforced:** `waiting_on_you.py --check-draft` refuses a register number anywhere in the draft and finds each open item by its WORDS; `plain_check.py` refuses register, learning and rule numbers. Both are in the self-test.
+
 Still unchanged: Rules 103/134/141/151/161 (plain words, full questions, ticket + run links, a few words used below, his question quoted first).
 
 ---

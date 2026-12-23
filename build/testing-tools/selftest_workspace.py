@@ -202,6 +202,8 @@ def main(quick=False):
     with tempfile.NamedTemporaryFile('w', suffix='.md', delete=False) as fg: fg.write('Fresh check at 15:10: the portal now has it.\n'); good = fg.name
     rb, _ = run(['python3', f'{T}/plain_check.py', bad]); rg, _ = run(['python3', f'{T}/plain_check.py', good])
     check('gates: plain_check refuses a guessed cause without a fresh check and accepts one with it (Rule 165, QA lead 16 Dec 2026)', rb == 1 and rg == 0, f'bad={rb} good={rg}')
+    wn = os.path.join(tempfile.mkdtemp(), 'w.md'); open(wn, 'w').write('Your green flag to start (W17).\n'); rw, _ = run(['python3', f'{T}/plain_check.py', wn])
+    check('gates: plain_check refuses my own list numbers such as W17 in a message to the QA lead (Rule 166 amendment, 23 Dec 2026)', rw == 1, f'rc={rw}')
     rc, out = run(['bash', f'{T}/session_start_recall.sh'])
     check('knowledge: the session-start summary carries build/SITE-FACTS.md (Rule 156, QA lead 14 Dec 2026)', os.path.exists(os.path.join(ROOT, 'build/SITE-FACTS.md')) and 'SITE FACTS' in out and 'Accounting Hub is LIVE' in out, out[-200:])
     hot = len(re.findall(r'^#{2,3} L\d{4}', open(os.path.join(ROOT, 'build/LEARNINGS-LOG.md')).read(), re.M))

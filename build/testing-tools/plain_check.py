@@ -51,6 +51,8 @@ BANNED = [
      'say "could not be checked, because ..."'),
     (r'\bclause\s*\d', 'our numbering', 'say which requirement in words'),
     (r'\bcl\.\s*\d', 'our numbering', 'say which requirement in words'),
+    # QA lead 23 Dec 2026: "What is W17 ? never say anthing like this without the context and some explaination"
+    (r'\b[WC]\d{1,3}\b|\bL\d{4}\b|\bRules?\s+\d{1,3}\b', 'my own list, note or rule number', 'say in words what it is; the number means nothing to him'),
 ]
 
 # a bare status tally like "114 Passed - 1 Failed - 2 Blocked - 7 Untested"
