@@ -1,6 +1,6 @@
 # Ship To (epic SV-13430) - handover for build verification
 
-**Status: READY, 23 Dec 2026.** The tests are in TMS and match PRD version 36.
+**Status: READY, 23 Dec 2026.** The tests are in TMS and match PRD version 37.
 
 ## What to do
 Verify the Ship To test cases on the test site: every precondition can be set up, every step can be done by hand with the on-screen words the case uses, and record what the site does. Expected results come from the PRD and stay as they are; where the site differs, report it to the QA lead with a picture and the version. Do not create Jira tickets.
@@ -8,9 +8,9 @@ Verify the Ship To test cases on the test site: every precondition can be set up
 ## Where everything is
 | What | Where |
 |---|---|
-| Test cases and run | TMS folder "Ship To", run 70 (all 477 Ship To tests, 23 Dec): https://tms.shopview.com/runs/70 |
+| Test cases and run | TMS folder "Ship To", run 70 (all 495 Ship To tests, 23 Dec): https://tms.shopview.com/runs/70 |
 | Files named below | repository manual-test-cases, branch `claude/slack-session-setup-7v5itm` |
-| PRD | Confluence 1044676610 "Ship To", version 36 (22 Dec 2026). Re-read the version first |
+| PRD | Confluence 1044676610 "Ship To", version 37 (23 Dec 2026). Re-read the version first |
 | Test site | https://sv13430.qa.shopview.com |
 | QuickBooks test site (same data) | https://qb1.qa.shopview.com |
 | Canada | location "South Dallas Service Center" -> QuickBooks company "QA 1 CA" |
@@ -20,13 +20,14 @@ Verify the Ship To test cases on the test site: every precondition can be set up
 | Project notes | `build/founder-mode/ship-to/PROJECT-STATE.md` |
 
 ## Before you start
+- **23 Dec 2026, 14:20 UTC: PRD version 37 and Chris's answers 40 to 49 are in the tests.** What to verify now, what waits for the developer's next build and what to repeat then: `build/founder-mode/ship-to/tms-2026-12-23-v37/RECHECK-LIST.md`.
 - **23 Dec 2026, 11:30 UTC: Phase 11 IS on the site.** sv13430 and qb1 show v26.52.0-4188232 (checked against the branch history, not only the message in Slack). All of `RECHECK-LIST.md` can be verified now, and C10005698, C10006539, C10005594 too: Dipesh made their records (S13430-20918 and S13430-20950 back to Complete; "Old Canada Texas" on Test-SV-13430 Shop A). C10007882 is no longer a known gap: fixed in 432980ce0a.
 - **Added 23 Dec 2026:** the PRD v35 and v36 changes come with the developer's Phase 11 (c9e7e74 or later). v26.50.4-8e20e02 does not have it. Tests to check again on a build that has it: `build/founder-mode/ship-to/techplan-2026-12-23/RECHECK-LIST.md`. It includes the new tests C10007881 to C10007885 and the edited C10007815. C293 to C299 (step 4 corrected) can be checked on any build with Ship To. C10007815: the hint your walks w135 and w136 did not see on the same street is why it was edited; it now also has a document on another street. The same-street point is question 46 to the PO, already asked.
 - Check the site version (it was v26.50.3-2d2209a on 22 Dec). **Version 36 of the PRD was not on that build:** the "Show all" list and the 500 limit were missing, so C10007847 (order of the list), C10007848 (first 10 and "Show all") and C10007850 (refused above 500) are expected to need a new build. C10007849 (exactly 10) and C10007851 (exactly 500) are the edges of the same rules: check them on that new build too, because C10007851 changes all 500 estimates and can be run only once per data set. The data for them is ready (25, 501 and 500 estimates: customers ST-V36-2 Shop, ST-V36-4 Shop and ST-V36-5 Shop). Do not press "Update All" or "Just The Saved Address" on those before the case itself is run.
 - Sign-ins are the QA lead's to give. Keep them in /tmp, never in the repository. Never type an Intuit password and never sign out of QuickBooks.
 - Cases in the folder "To be Run On Staging" are not for now: they run on staging once Ship To is there, against the 22 Dec pictures attached to them.
 - Cases in "Not runnable by a manual tester" are not for a person. Four are new (C10007825, C10007826, C10007838, C10007839); they were added to run 70 on 23 Dec.
-- C10007827 (Create Invoice with no internet) is held on question 40 to the PO.
+- C10007827 (Create Invoice with no internet): question 40 is answered, the message must show from Create Invoice too; it waits for the developer's next build.
 - The developer's handoff with a 20-minute walkthrough video is on Jira SV-14691 (22 Dec 2026). It shows the main flows, not QuickBooks. Use it to learn the screens, never as an expected result.
 
 ## Things worth knowing
@@ -34,7 +35,7 @@ Verify the Ship To test cases on the test site: every precondition can be set up
 - **QuickBooks, Canada:** three rows in the match list have nothing to match to (a leftover 7% tax, "HST BC", Location).
 - **QuickBooks, US:** Automated Sales Tax is on. The company collects tax in California and Arizona only. Texas and Oregon are not collected. The rate reads "California (8%)" whatever ShopView's tax is; compare the tax amount, not the rate. It has no customer deposit account, so deposits and goodwill credits do not reach it.
 - **Where the address shows in QuickBooks:** on the invoice, at once: "Shipping to" in Canada (no country printed), "Ship to" in the US (state in full, "USA" at the end). In Canada open the customer's Transaction List and the invoice's View/Edit; in the US use Sales -> Invoices -> View/Edit. **A credit memo never shows it**, in either country (print, form settings and report columns were tried), although QuickBooks stores it. So the manual credit cases check amounts only, and the stored address has its own two cases for a developer or automated check.
-- **Which state got the tax (US):** type "Sales tax liability" in the search box at the top of QuickBooks and open the "Sales Tax Liability Report". The invoice does not name the agency. No "Out of scope" row exists there; question 43 to the PO asks about it. Nobody else may invoice to that company while these cases compare the report before and after.
+- **Which state got the tax (US):** type "Sales tax liability" in the search box at the top of QuickBooks and open the "Sales Tax Liability Report". The invoice does not name the agency. No "Out of scope" row exists there; Chris decided (question 43): the total stays and no state's agency gets the tax. Nobody else may invoice to that company while these cases compare the report before and after.
 - **Location tax:** the US location's own tax is 7.25%. Cases that ask for a location tax of 5% need it set to 5% first; put it back afterwards.
 - A cash refund reaches QuickBooks as a credit memo, a cheque or check, and a $0.00 payment. In the US a $0.00 tax adjustment credit memo can also appear.
 - Closing the part sale payment window with its X removes the invoice.
@@ -42,7 +43,7 @@ Verify the Ship To test cases on the test site: every precondition can be set up
 
 ## Seen on the site, to be checked with the matching case (not confirmed bugs)
 - While a Ship To change is saving, "Create invoice" in the work order's menu stays clickable. The PRD says it must wait (S5-E3).
-- With no internet, "Create Invoice" is grey with no message. Question 40 to the PO decides what is right.
+- With no internet, "Create Invoice" is grey with no message. Chris decided (question 40): the message must show. Waits for the next build.
 - Editing a saved address used by more than 10 documents lists all of them, and "Update All" is offered above 500 (PRD version 36, S10-R9 and S10-N5).
 
 ## Report back

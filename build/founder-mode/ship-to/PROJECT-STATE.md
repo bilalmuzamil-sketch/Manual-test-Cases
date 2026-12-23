@@ -233,3 +233,11 @@ not shared yet).
 - Build changes still to come from the developer (not on v26.52.0-4188232): S3-N3/S5-R10/S6-N1 (Address 2), S4-R3, S5-E3, S10-N5 (message at once from Edit Customer).
 - Question 50 drafted (`q50-DRAFT.json`), not on the page.
 - C293-C299: the build verification session already corrected both remaining lines and told Vlad about C295; our draft message is not needed.
+
+## 23 Dec 2026, 14:14 UTC - PRD v37 change list written to TMS (QA lead: "Yes, do all three for Ship To")
+- 7 cases edited (C10005674, C10005675 back in 10000177, C10005699 back in 10000178; folder 10000259 is empty), 18 created (C10007889-C10007906), added to run 70 (477 -> 495). Question 50 is on Chris's page (nothing held on it).
+- Rule 142: 594 run entries in 24 runs before and after, none gone, 38 results before and after. Four entries of run 70 with no result moved to the new version; C10005674, C10005675, C10005699 keep the old version because they hold a "Retest" result: the QA lead must say yes to moving them.
+- `snap_fast.py` searches the other runs with q=C<id> (54 s instead of 5 min; proven equal to the full read).
+- Open point: the build verification session found that QuickBooks holds no country for a Canadian credit (C10007838, waiting for the QA lead). C10007905 step 6 has the same words, so the same decision covers it.
+- PRD v37 leftover: the "State by action" table still says an Invoiced document "Keeps its Ship To" at Change Customer, while S8-N2 now says it has no Change Customer. Tests follow S8-N2.
+- What to verify: `tms-2026-12-23-v37/RECHECK-LIST.md`.

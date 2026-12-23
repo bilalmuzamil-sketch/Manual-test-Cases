@@ -1,6 +1,6 @@
 # Ship To - change list from Chris's answers 40-49, PRD Review 13/15/16 and PRD v37 (23 Dec 2026)
 
-Status: DRAFT, nothing written to TMS. Drafts: DRAFTS-V37.json. Live tests read fresh at 14:00 UTC (477; tms-live-2026-12-23b.json).
+Status: WRITTEN to TMS 23 Dec 2026 14:14 UTC (QA lead: "Yes, do all three for Ship To"). New ids: V37-1 = C10007889, V37-2 = C10007890, V37-3 = C10007891, V37-4 = C10007892, V37-5 = C10007893, V37-6 = C10007894, V37-7 = C10007895, V37-8 = C10007896, V37-9 = C10007897, V37-10 = C10007898, V37-11 = C10007899, V37-12 = C10007900, V37-13 = C10007901, V37-14 = C10007902, V37-15 = C10007903, V37-16 = C10007904, V37-17 = C10007905, V37-18 = C10007906. Drafts: DRAFTS-V37.json. Live tests read fresh at 14:00 UTC (477; tms-live-2026-12-23b.json).
 
 ## Changed (7)
 - [C10007827](https://tms.shopview.com/cases/10007827) With no internet, Create Invoice after a Ship To change says why -> With no internet, Create Invoice after a Ship To change says why. It was waiting for question 40. Chris answered: the message shows from Create Invoice too. The hold comes off and the first steps now match the page. Next build needed: yes.
