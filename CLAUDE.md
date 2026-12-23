@@ -20,7 +20,7 @@ The previous CLAUDE.md was **738 KB / roughly 183,000 tokens**, and it was **TRU
 AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSENT** while believing
 they had read the whole file. A rule you have never seen is a rule you will break.
 
-**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **127 numbered Standing Rules**.
+**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **128 numbered Standing Rules**.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -65,7 +65,6 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   source, 100) · the build observed (12, 104). Case agrees, build differs ⇒ ask to file, with the quote;
   case disagrees with the source ⇒ ask to CORRECT the case, never to file; source silent or ambiguous ⇒
   hold and ask (58). Always the latest version; write it to `build/<project>/source-verify-<date>/`.
-  Full text and worked examples: rule 62 (its amendments), rule 106, `build/skills/06-DEFECT-PREP.md` §A10-b.
 - **SECRETS: `/tmp` ONLY, `chmod 600`, NEVER COMMITTED — THIS REPO IS PUBLIC (82).** Cookies, tokens,
   passwords, OTP codes live in `/tmp` and nowhere else; never in a log, an error paste, or a commit.
   **Before every commit run the REAL scanner: `python3 build/testing-tools/scan_secrets.py --staged`**
@@ -83,9 +82,11 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   "does this appear". (b) Quote what the tester SEES: where CSS `text-transform` applies, reconcile it with
   `textContent` before changing a character; capitalisation alone is no divergence. A WRITE-hold (71) is not an
   OBSERVATION-hold. Full text: `build/skills/03-RUN-CHECK.md`.
-- **VERIFIED MEANS OBSERVED, NEVER INFERRED (12).** Only mark Verified / Pass / Fail / present /
+- **VERIFIED MEANS OBSERVED, NEVER INFERRED — CODE READ ⇒ TEST ON SCREEN TOO (12 · 128).** Only mark Verified / Pass / Fail / present /
   absent if it was observed live, with evidence captured that run. Anything not observed is labelled
-  **NOT VERIFIED** or **Blocked-with-reason**. Never fill a gap with inference to look complete.
+  **NOT VERIFIED** or **Blocked-with-reason**. Never fill a gap with inference to look complete. What was
+  only read in the code, or told by anyone, is walked on the site — every button of that window — before it is
+  reported as fact, asked or used on a case; can't yet ⇒ say "read only, not seen", walk it once possible.
 - **🛑 AN INJECTED OR REMEMBERED COPY OF A FILE IS NOT EVIDENCE — MEASURE IT ON DISK (100).** Before reporting a
   file's size or contents, whether a pointer resolves or a rule exists: `git fetch origin`, then `wc -c` ·
   `grep -n` · `git show origin/<branch>:<path>`. Never hand a worker a recollection as a premise.
@@ -140,7 +141,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   neighbouring feature, write tooling — tag `Test-<code>`, restore what is not the point (6). Try and NAME
   seven routes (search · read the refusal · other surface · seed · neighbouring feature · change the
   role/data · prove the instrument) before "blocked"; a shared account (e.g. Tech's role) is used and restored. Never overrides 62 · 6 · 38 · 71 · 82; production is
-  not a test environment. Full text: rules 97, 104, 107.
+  not a test environment.
 - **STRATEGY FIRST; NOTHING HALTS OR WASTES TIME (79 · 105 · 118).** Plan the quota-efficient route,
   then queue every remaining step in `build/testing-tools/run_queue.sh <queue> <tag>` (`--status <tag>` says
   what is running). The last action before any report is to START the next work and confirm it runs; every
@@ -192,7 +193,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   outstanding" if true; keep `build/OUTSTANDING-ITEMS-REGISTER.md` current. Everything he reads leads with
   what a user would see — no run numbers, case/test ids, ticket keys, API/HTTP/tool/DOM terms, "precondition/
   verdict/settled/not observed", no bare tallies; ids go after `---REFERENCE---` (8). Run
-  `plain_check.py <draft>` before sending. Name each file by its path (120). Full text: rules 98, 99, 103, 120.
+  `plain_check.py <draft>` before sending. Name each file by its path (120).
 - **🛑 QUESTIONS: PROVED FIRST; PO ONES IN A SPREADSHEET, PLAIN, SENT LAST (55 · 66 · 7/9 · 116 · 127).** **(a)** Deliver `.xlsx` or a Google Sheet, never a markdown table,
   in the established shape `# · Topic · What happens now · The question · Options · Your answer` (or an existing sheet's own shape) plus a final **QA internal** tab with the case ids and requirement anchors; options on every question, no case ids,
   spec anchors, API/HTTP terms or field names in PO-facing text; project and feature named; sent LAST (66).
@@ -217,15 +218,15 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   --sections <ids> --observed build/OBSERVED-UI-LABELS-<env>.md`; a label enters the observed file only from a
   probe with committed evidence. **(c)** Provisional at source verification (85), finalised at build
   verification; check live (86) whether a QA build exists and whether another session is build-verifying
-  the suite — if so DEFER. Full text: `build/skills/18-LAYMAN-UI-STEPS.md`.
+  the suite — if so DEFER.
 - **FOREIGN CASES AND TICKETS ARE HANDS-OFF (38).** Report, never edit; give both numbers (ours N / live
   total M) and NAME THE CREATOR (`get_user/<id>`). The project's designated manual tester's cases are IN
   scope: Invoice UI Refresh → Mudassir Qamar (user 6); Inline Add and Edit Parts (6597) and Printer Friendly
   WO (6617) → Viktoria Videnovic (user 4). **🛑 Vladimir Tomovic's cases (user 1) are NEVER
   changed** — check `created_by == 1` before the write; no general go-ahead reaches them and we do not re-ask.
-  Automated cases still need his go-ahead (71). Full text: `build/rules/RULES-21-40.md` rule 38.
+  Automated cases still need his go-ahead (71).
 
-## 2 · THE RULE INDEX — all 127 rules, and where each one lives
+## 2 · THE RULE INDEX — all 128 rules, and where each one lives
 
 **Read the rule in its file before applying it.** One line per rule; the line is a locator, not the
 rule. Generated from the split files' own headers.
@@ -306,7 +307,7 @@ rule. Generated from the split files' own headers.
 | **59** | RE-READ THE SOURCES IMMEDIATELY BEFORE THE WRITES BEGIN — a second currency check, not only the |
 | **60** | THE BUILD WILL NEVER BE DECLARED FINAL — SEPARATE WHAT DEPENDS ON THE BUILD FROM WHAT DOES NOT |
 
-### `build/rules/RULES-61-ONWARD.md` — rules 61–127 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
+### `build/rules/RULES-61-ONWARD.md` — rules 61–128 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
 
 | # | Rule (short title) |
 |---|---|
@@ -377,6 +378,7 @@ rule. Generated from the split files' own headers.
 | **125** | NO RUN EVER LOSES A RESULT BECAUSE OF OUR ACTIVITY — never remove a run entry that holds a result, never delete/close/re-create a run with results, never delete a test with results; every write that touches tests in a run is fenced by `tms_results_guard.py snapshot` before and `compare` after (exit 1 = stop, report, restore) (QA lead, 2026-12-10, permanent) |
 | **126** | EVERY STEP IS CHECKED AGAINST THE STATE THE TEST HAS PUT THE RECORD IN — a step the product does not allow in that state (e.g. Change Customer on an invoiced work order) is a defect in the TEST CASE: report it with the requirement quoted, propose the step the product requires first, or "no allowed route — retire"; set-up inside the preconditions counts; never mark it verified; change nothing without his go-ahead for named cases. Part of every feature build verification, not a stand-alone sweep. Checklist: skill 03 §8.5; tool `state_step_check.py` (QA lead, 2026-12-16) |
 | **127** | NO QUESTION GOES TO A DEVELOPER OR THE PRODUCT OWNER UNTIL ITS PROOF IS ON FILE — seven checks answered in a claim file, `question_gate.py --check` exits 0, then `--seal` to the exact text; a developer only for "built differently from what was agreed"; every fact seen on the site; an automatic block (`question_block.py`) refuses Slack messages, drafts and question-page writes without it; his yes is still needed (QA lead, 2026-12-23) |
+| **128** | WHAT WAS ONLY READ IN THE CODE IS ALWAYS TESTED ON SCREEN TOO — a claim about what the app does that comes from the code, a developer, another session or a document is walked on the site with our own records before it is reported as fact, becomes a question, or changes, holds or releases a test; every button and way out of that window, twice, with a control; what can't be walked yet is called "read only, not seen" and is walked first when it can be; the screen never becomes the expected result (57/114) (QA lead, 2026-12-23) |
 
 **Operator forms** (the rule bodies are all in `build/rules/RULES-61-ONWARD.md`): **95** →
 `build/skills/TOKEN-DISCIPLINE-CHARTER.md` · **96** → `build/skills/17-REGRESSION-IMPACT-V1-TO-V2.md`

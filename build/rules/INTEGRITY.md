@@ -576,3 +576,8 @@ Rule count 116 → **117**.
   moving pieces word for word first: its old heading → end of Rule 116; the full `git grep` command → end of Rule 97; the sentence with
   the spelling note for user 4 → end of Rule 38; the "Worked miss" pointer was already in skill 00 §5.0. §1: 19,980 → 19,996 bytes. Rule count
   126 → **127**. Nothing removed.
+- **2026-12-23 — Rule 128 added and admitted to CLAUDE.md §1 (QA lead: "Make a rule to always test on screen TOO in similar situations"):**
+  what was only read in the code is also walked on the site. Full text: end of `build/rules/RULES-61-ONWARD.md`; operator form:
+  `build/skills/03-RUN-CHECK.md` and `build/skills/07-PO-QUESTIONS.md` §0-0. §1: the "Verified means observed" bullet amended in place;
+  room made by moving the old bullet heading and five "Full text" pointers word for word to the end of Rule 128 (their bullets name the same rules in the heading).
+  Rule count 127 → **128**. Nothing removed.

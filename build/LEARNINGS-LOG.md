@@ -1066,3 +1066,8 @@ Two questions for a developer were drafted and both were wrong: one described a 
 6. Is every fact in the question SEEN on the site? Question 45 told Chris a merge from a work order existed; it had only been read in the code, so his belief of 7 Dec was confirmed instead of corrected.
 Any one unanswered: no question is drafted; tell the QA lead what is missing.
 **Tool:** `python3 build/testing-tools/question_gate.py --new` / `--check <claim>`; it opens the proof files and looks for the quoted words. Tried on 23 Dec: passes question 51, refuses both withdrawn questions and question 45's fact. **Now Rule 127**, with an automatic block (`build/testing-tools/question_block.py`).
+
+## L0066 — A window has more than one button: walk them all before saying what the app does (Ship To, 2026-12-23)
+Question 51 said that completing a work order never merges two assets. I had walked "Yes" twice and only READ that the other ways do the same. "Add To Customer", in the same window, merges them (two walks). Chris had already put the wrong general sentence into S7-R10.
+Do: list every button of the window, walk each on the site with new records, then write the sentence, limited to what was walked. **Now Rule 128.**
+Also: a setting's switch reads "off" until the settings page has loaded. Wait, and check a second switch you know is on before believing it.

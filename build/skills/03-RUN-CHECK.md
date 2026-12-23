@@ -879,6 +879,10 @@ detector could fire first (§2). A data-state or a login is not feature absence.
 
 ### 8.5 🛑 THE HARD CHECKLIST GATE — before reporting a build-verify pass complete
 
+- [ ] **Nothing in the report was only read in the code (Rule 128, QA lead, 2026-12-23).** Each such claim, ours or another session's, was
+  walked on the site: every button of that window, twice, own records. Not possible yet ⇒ the report says "I have only read this in the
+  code, not seen it on the site", names what is missing, and the walk is first in line.
+
 **CONFIRM 0 CASES WERE SKIPPED FOR DATA-SEEDING OR LOGIN REASONS.** State it explicitly in the pass's
 `FINDINGS.md`. If any were skipped for those reasons, **the pass is NOT complete** — seed the data, log
 in as needed, and finish them. A case may remain un-verified ONLY under §8.4 (genuine feature absence).

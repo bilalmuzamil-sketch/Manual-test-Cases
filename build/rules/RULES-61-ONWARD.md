@@ -4564,3 +4564,34 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     only in sessions that load this branch's settings.
     Tests: `question_block.py --selftest`. Worked example: `build/ship-to-bv/questions/`. Why this rule exists: L0065 in
     `build/LEARNINGS-LOG.md` (two wrong questions for a developer, and one read-only fact told to the product owner as seen).
+
+128. **WHAT WAS ONLY READ IN THE CODE IS ALWAYS TESTED ON SCREEN TOO (all projects, permanent, QA lead, 2026-12-23).**
+    **Recorded, verbatim:** *"“This was only read in the code. If it merges on screen, tell Bilal, because it becomes a question for
+    Chris.” Make a rule to always test on screen TOO in similar situations."*
+    **THE RULE.** Any claim about what the app does that was not seen on the screen (read in the product code, said by a developer,
+    written by another session, or taken from a document) is walked on the site BEFORE it is reported to the QA lead as a fact, becomes a
+    question for anyone, or is used to change, hold, release or retire a test.
+    **(a) Walk it on the build under test**, by clicks, with our own records, on a settled page: twice on new records, with a control that
+    works (104). Save the proof in the feature's folder.
+    **(b) Walk EVERY button and way out of that window**, not only the one the claim names. Reading the code to conclude "the other ways do
+    the same" is again only reading.
+    **(c) Do it in the same pass, without asking first**, when the site and the sign-in are there: this is the check of one claim, inside the
+    lane (115 am. 4). Trying out anything wider still needs his yes, with the time it takes. A shared setting switched for it is put back at
+    once and read back (6/107). Production is never used.
+    **(d) When it can't be walked yet** (no sign-in, not on the build, not doable by hand): say in plain words "I have only read this in the
+    code, not seen it on the site", name what is missing and who can give it, keep it on the open list, and walk it FIRST when it becomes
+    possible. Until then no question goes out (127) and no test is changed because of it.
+    **(e) Screen and code disagree** ⇒ the screen says what the app does; look at the code again to find out why, and report both.
+    **(f) The screen never becomes the expected result.** That stays with the documents (57/114); a difference is reported (62-b).
+    **Why:** question 51 (23 Dec 2026) told the product owner how two assets behave while completing a work order. Only the "Yes" button had
+    been walked; that the other ways did the same was read in the code. "Add To Customer", in the same window, merges the two assets, and
+    his answer became a requirement the app does not meet (C10007907, seen twice: `build/ship-to-bv/questions/q52-evidence.txt`).
+    Question 45 had the same cause. L0066 in `build/LEARNINGS-LOG.md`.
+
+    **§1 text moved here on 2026-12-23, word for word, to make room for Rule 128 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):**
+    Full text and worked examples: rule 62 (its amendments), rule 106, `build/skills/06-DEFECT-PREP.md` §A10-b.
+    Full text: rules 98, 99, 103, 120.
+    Full text: `build/skills/18-LAYMAN-UI-STEPS.md`.
+    Full text: `build/rules/RULES-21-40.md` rule 38.
+    VERIFIED MEANS OBSERVED, NEVER INFERRED (12).
+    Full text: rules 97, 104, 107.

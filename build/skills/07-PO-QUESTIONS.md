@@ -12,6 +12,8 @@ Before a question is written into a sheet, a page, a draft or a message: `python
 fill it in, `--check <claim>` must exit 0, then `--seal <claim> <text file>` on the exact words. Claims live in
 `build/<project>/questions/`. Slack and question pages are blocked automatically without it; for a Google Sheet or a document run the
 gate by hand. The seven checks and who gets the question: Rule 127. His yes is still needed.
+**Walk it on the site first (Rule 128):** every button and way out of the window the question is about, twice, on our own new records. The
+question says only what was walked; a sentence like "the app never does X" needs every way to X walked, not read in the code.
 
 ## 🛑 §0 — THE DELIVERABLE IS A SPREADSHEET (QA lead, 2026-09-01)
 
