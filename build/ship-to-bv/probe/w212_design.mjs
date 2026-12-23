@@ -1,0 +1,4 @@
+// 5827: the question window's look with 1 open work order and 2 estimates on MY customer; also where C10005594's old address sits.
+import { look } from './llib.mjs'; const k = await look('w212'), { step, log, mk, est, ask, dlg, T, shot, done } = k;
+await step('5827', async () => { const o = await mk('L27', '127 Richter Street', 'V1Y 2T7'); await est(o, 'line'); await est(o); await est(o); log('Q', await ask(o, 'L27', '1857 Kirschner Road')); log('buttons', await dlg().locator('button').evaluateAll(e => e.filter(x => /Address|Update/.test(x.innerText)).map(x => [x.innerText, getComputedStyle(x).backgroundColor, Math.round(x.getBoundingClientRect().x)]))); log('grey line', await dlg().getByText('Invoiced documents never change.').first().evaluate(e => getComputedStyle(e).color + ' ' + getComputedStyle(e).fontSize)); await shot('5827'); });
+await done();

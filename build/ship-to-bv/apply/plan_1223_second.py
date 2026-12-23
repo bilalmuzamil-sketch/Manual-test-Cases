@@ -1,0 +1,20 @@
+# Ship To on sv13430, v26.52.0-4188232, 23 Dec 2026 (QA lead: "Go ahead, start build verification for the pending tests ... Pause quickbooks ones and continue with the rest"). Walks w180-w212.
+# FRESH = tests not on the build before: checked line + READY. AGAIN = Ready tests looked at again: checked line only. Expected results unchanged. C10007807 / C10007829: one step says how to close the window that opens by itself. C10005594: names the record and its clicks, result kept word for word.
+# Left out on purpose, waiting for the QA lead: C10007830, C10007885, C10005623, C10005624, C10007803, C10007850, C10005827, C10005698, C10006539, C10005929-C10005932. Usage: plan_1223_second.py <plan dir>
+import json, sys, re, os; D = os.path.abspath(sys.argv[1]); os.makedirs(D, exist_ok=True); sys.path.insert(0, os.path.abspath('../../bill-to-bv/tms')); os.chdir('../../bill-to-bv'); from tms_client import TMS
+B = 'v26.52.0-4188232 (QA site sv13430)'; CHK = f'<p>Last checked against build {B} on 12/23/2026.</p>'; RDY = '<p>AUTOMATION: READY</p>'
+FRESH = [10007807, 10007815, 10007829, 10007847, 10007848, 10007881, 10007882, 10007883, 10007884, 10005594]
+AGAIN = [10005538, 10005539, 10005714, 10005715, 10005716, 10005717, 10005718, 10005719, 10005723, 10005724, 10005726, 10007816, 10007849, 10007851, 10005828, 10005600, 10005601, 10005880, 10005817, 10007813, 10005604, 10005700, 10006538, 10007805, 10007806, 10007819, 10007821]
+t = TMS(); P, I = {}, {}; q = lambda s: s.replace('&', '&amp;').replace('"', '&#34;').replace("'", '&#039;')
+for c in FRESH + AGAIN:
+    k = t.case(c); assert k['created_by'] == 4 and k['automation_status'] != 3, c; e = k['expected']; tail = r'(?:<p>(?:Partly|Last) checked against build [^<]*</p>)?\s*<p>AUTOMATION: [^<]*</p>\s*$'
+    new, n = re.subn(tail, lambda m: CHK + RDY, e); assert n == 1, c; assert re.sub(tail, '', new) == re.sub(tail, '', e); f = {'expected': new}
+    if c in (10007807, 10007829):
+        a, b = {10007807: ('click its row in the results).', 'click its row in the results). If a "New Line" window opens by itself, close it with its X.'), 10007829: ('if it is not listed).', 'if it is not listed). If an "Add Part" window opens by itself, close it with its X.')}[c]
+        w = {10007807: 'Open work order ST-TP-5', 10007829: 'Open part sale ST-V35-14'}[c]; L = [l for l in re.findall(r'<li>.*?</li>', k['steps']) if w in l]; assert len(L) == 1 and q(a) in L[0]; f['steps'] = k['steps'].replace(L[0], L[0].replace(q(a), q(b)))
+    if c == 10005594:
+        f['preconditions'] = '<ul>' + re.findall(r'<li>.*?</li>', k['preconditions'])[0] + ''.join(f'<li>{q(x)}</li>' for x in ['On the QA site sv13430, customer "Test-SV-13430 Shop A" has the saved Ship To address "Old Canada Texas": 1375 Border Road, Ottawa, K1A 0B1, stored with Country Canada and State/Province Texas. A developer put it there, because only older data can hold such an address.', 'Do not save this address with a new State/Province: it cannot be made again on the screen.']) + '</ul>'
+        f['steps'] = '<ol>' + ''.join(f'<li>{q(x)}</li>' for x in ['Open the customer page of "Test-SV-13430 Shop A" (Customers in the top menu, then click the name; type it in Search if it is not listed).', 'Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).', 'Click the "Ship To" field.', 'Click the edit icon of "Old Canada Texas", then click "Save" in the Edit Address window without picking a State/Province.']) + '</ol>'
+        R = '<li>State/Province is empty and must be picked again before Save.</li>'; assert R in e; f['expected'] = ''.join(f'<p><strong>Step {i}:</strong></p><ul>{x}</ul>' for i, x in enumerate(['<li>The customer page opens.</li>', '<li>The Edit Customer window opens.</li>', '<li>The Ship To list opens with &#34;Old Canada Texas&#34; listed.</li>', R], 1)) + '<p></p>' + CHK + RDY
+    P[str(c)] = f; I[str(c)] = {'base_version': k['version_no'], 'updated_by': k['updated_by']}
+json.dump(P, open(f'{D}/plan.json', 'w')); json.dump(I, open(f'{D}/plan-info.json', 'w')); print(len(P), 'planned')

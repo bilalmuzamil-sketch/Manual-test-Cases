@@ -1,0 +1,2 @@
+// 5723's last step: the other location's estimate, looked at from that location (LOC/WP): which street its card shows.
+import { look } from './llib.mjs'; import fs from 'fs'; const k = await look('w207'); await k.go('/workorders/' + JSON.parse(fs.readFileSync(process.env.OUT + '/ids-5723.json')).w2 + '/lines', 4000); const b = k.T(await k.page.locator('body').innerText()); k.log('streets on the page', b.match(/1[01]10 Richter Street/g), '| card', b.match(/Ship To arrow_drop_down.{0,70}/)?.[0]); await k.done();
