@@ -38,3 +38,6 @@
 - C293, C294, C295 (Automated), C296, C297, C298, C299 (default shop supplies; Core app cases, not in run 70)
 
 PO questions 46 to 49 are on Chris's page since 23 Dec 2026.
+
+## Added from the build verification session's own list (its FINDINGS-2026-12-23.md): same screens, check again on the Phase 11 build
+- C10005538, C10005539, C10005604, C10005700, C10005714, C10005715, C10005716, C10005717, C10005718, C10005719, C10005726, C10006538, C10007805, C10007806, C10007813, C10007816, C10007819, C10007821
