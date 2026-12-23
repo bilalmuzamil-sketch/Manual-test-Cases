@@ -2162,3 +2162,18 @@
 - **Never `sed -n "<line>p"` with a computed line that may be text:** `sed` runs a leading `e` as a command.
 - The PRD-review session adds and rewords tests in the run while it is being executed: `run70/fetch_run70.py` + `e2e/make_cases.py`, then diff the cases before every new round (9 new, 5 reworded at 19:00).
 - #ship-to #run-70 #sv13430 #harness #playwright #location #second-organization → L0929, L0925
+
+## L0931 — 2026-12-23 — Ship To run 70, evening: eight ways my own script nearly made a false fault, and how each was caught
+- **A red pop-up fades in about 5 s:** "no message shows" in Edit Asset was my late picture. Take the picture the moment the message is there; before any "nothing shows" finding, do the same step by hand-timed probe on the next app screen (it was caught by a comparison run before filing).
+- **A printout measured from a hidden block reads height 0:** Print Work Order must be printed to a Letter page (PDF) and measured there.
+- **"Escape does not close the list" was my own check re-opening the list to read it.** A check that opens something must never run on a line that says the thing is closed.
+- **A page has the same words twice:** the Financial Info card on the left also has Subtotal/Total; read the LAST Subtotal…Total block for the printed totals.
+- **A tax "changed by hand" to the tax it already has is no change:** set another tax first, then the wanted one.
+- **The app spells the province "Québec"** ("Quebec" is refused by the address API; "QC" works).
+- **The Legacy invoice layout switch is one for the whole organization:** a lane that switches it changes what the other lanes print. Anything about printed blocks that looks odd is re-run ALONE (`e2e/queue.sh … "SOLO <section> <tag> <ids>"`) before it is called a fault.
+- **The test site falls asleep** ("Environment Sleeping", Wake Up button): engine.ts and `testing-tools/wake_branch.mjs` wake it; a step that stopped there is run again, never judged.
+- **The list loads in two steps** (one row first, the rest a moment later): wait for the field's spinner to go before reading rows.
+- **The customer portal is shared between QA branches** (portal … hcmjtm was lent to SV-14396 on 23 Dec): ask the portal which site it accepts (OPTIONS /sso-login with the site as Origin) before running portal tests.
+- The status page's HTML lives in the artifact database (collection `files`, doc `index.html`, field `text`), not in the published files.
+- `ship-to/tools/multi.py` (step crops beside the approved pictures), `ticket_pic.py` (ticket picture), `j.py` (judged lines), `e2e/queue.sh` (lanes after one another, SOLO).
+- #ship-to #run-70 #sv13430 #harness #false-fault #legacy-layout #portal #quebec → L0930, L0779

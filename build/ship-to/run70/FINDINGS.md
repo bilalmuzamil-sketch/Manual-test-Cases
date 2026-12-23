@@ -20,3 +20,6 @@ Read against PRD v38 (Confluence 1044676610, read live 23 Dec 2026, 18:40 UTC). 
 - 10005895 — invoices printed together use the older layout in both designs (design canvas, "Batch invoice": "The batch prints the same in both designs."); the test wants the newer boxes: wording fix.
 - 10007811 (F1 above) was MY mistake: the red message does show (it fades after ~5 s; the picture was late). Result corrected to Passed 23 Dec 19:38 UTC.
 - F4 "Delete Address" title: not filed; the app uses both "Confirmation" and "Delete …" titles and the requirements give no title.
+
+## 23 Dec ~20:22 UTC — tax "changed by hand" to the tax it already has (10005847)
+At South Dallas (own tax GST) choosing GST again in Financial Info and saving is no change for the app: a Ship To picked afterwards still brings its own tax. Changing to HST BC first and then to GST keeps GST, as S9-N1 asks. Not a fault: nothing was changed by hand in the first case.

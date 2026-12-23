@@ -1,0 +1,14 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 20:05 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Reversing an invoice whose Ship To tax was deleted falls back quietly. → Passed
+- Step 1: The invoice shows the tax "ST-V35-1 HST" at $12.00 and a total of $112.00. → Verified (Screenshot 1)
+- Step 2: "ST-V35-1 HST" is listed. → Verified (Screenshot 2)
+- Step 3: The "Edit Tax" window opens and its "Delete" button can be clicked. → Verified (Screenshot 3)
+- Step 4: The tax is deleted and is no longer listed. → Verified (Screenshot 4)
+- Step 5: The invoice still shows the tax "ST-V35-1 HST" at $12.00 and a total of $112.00. → Verified (Screenshot 5)
+- Step 6: The work order is open again. → Verified (Screenshot 6)
+- Step 6: The tax is the location's tax: $5.00 on $100.00, total $105.00. → Verified (Screenshot 6)
+- Step 6: No message about the tax shows: no "Tax changed" toast and no other message. → Verified (Screenshot 6)
+- Step 7: The "Ship To" field still reads "ST-V35-1 Yard". → Verified (Screenshot 7)
+- Step 8: The log shows the reversed invoice, with no tax change entry and no other entry about the deleted tax. → Verified (Screenshot 8)
+- Names on the screenshots carry "x9808" after the number, because every run makes its own records.
+- Note: "Delete" first asks "Are you sure you want to delete this tax?"; its "Delete" was clicked (the steps do not say it).
