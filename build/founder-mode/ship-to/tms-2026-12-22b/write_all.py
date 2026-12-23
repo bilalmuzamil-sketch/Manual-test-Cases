@@ -6,6 +6,7 @@ Retire: C10005546, C10005547 (Edit Work Order) are taken out of run 70 and soft-
 import sys, os, json, re, html, subprocess, datetime, collections
 H = os.path.dirname(os.path.abspath(__file__)); SUITE = os.path.dirname(H); SC = SUITE + '/answers-34-39-2026-12-22'
 SKIP = set(json.load(open(H + '/skip.json'))) if os.path.exists(H + '/skip.json') else set()
+NO_RUN = {'V35-9', 'V35-10', 'V35-16', 'V35-17'}   # developer checks: folder 'Not runnable by a manual tester' only, never in run 70 (QA lead, 23 Dec 2026)
 RETIRE = [10005546, 10005547] if '--retire' in sys.argv else []
 STG = SUITE + '/staging-before-2026-12-22/quickbooks'; REPO = os.path.abspath(SUITE + '/../../..'); T = REPO + '/build/testing-tools'
 sys.path.insert(0, T)
@@ -13,7 +14,7 @@ from tms_client import TMS, case_payload
 APPLY = '--apply' in sys.argv
 ME, PROJECT, TOP, RUN, NEW_SECTION = 4, 1, 10000170, 70, 10000179
 STG_NAME = 'To be Run On Staging'; MARK = 'pictures: staging-before-2026-12-22'
-CURRENCY = ('Test cases are current as of 12/22/2026. Before you start testing, check whether the PRD, design or any other source has changed '
+CURRENCY = ('Test cases are current as of 12/23/2026. Before you start testing, check whether the PRD, design or any other source has changed '
             'since then; if it has, update the test cases first.')
 FIELDS = ('title', 'template', 'preconditions', 'steps', 'steps_separated', 'expected', 'priority', 'is_deferred', 'type', 'automation_status',
           'automation_type', 'test_layer', 'refs')
@@ -184,7 +185,7 @@ def main():
     out('MOVES into it (only cases written in this run):'); [out('  C%s from section %s' % (cid, sec)) for k, cid, sec in moves if k in plan_upd] or out('  none')
     out('  staging cases refused this run (stay where they are until their pictures exist): %s' % (' '.join(k for k, _ in refused if D.get(k, {}).get('move_to')) or 'none'))
     out('\nBEFORE PICTURES to upload:'); [out('  C%s %s <- %s | %s' % (k, n, f, cap.get(f, 'NO CAPTION'))) for k, n, f in uploads] or out('  none')
-    out('\nRUN 70 (currently %d items): add new cases after create %s; update-version (no result, Untested) %s' % (len(run70), list(plan_cre) or 'none', ['C%s' % c for c in reversion] or 'none'))
+    out('\nRUN 70 (currently %d items): add new cases after create %s; update-version (no result, Untested) %s' % (len(run70), [k for k in plan_cre if k not in NO_RUN] or 'none', ['C%s' % c for c in reversion] or 'none'))
     out('  other runs holding written cases keep their pinned versions, untouched: %s' % (pinned_elsewhere or 'none'))
     out('\nRETIRE (out of run %d, then soft delete, restorable): %s' % (RUN, RETIRE or 'none this run'))
     out('LEFT OUT (skip.json): %s' % (sorted(SKIP) or 'none'))
@@ -246,7 +247,7 @@ def main():
         miss = [x for x in TEXT if plain(got.get(x)) != plain(body[x])] + (['section'] if got.get('section_id') != sec else []); t.log('verify_create', d['id'], 200, 'OK' if not miss else 'MISMATCH %s' % miss)
         if miss: problems.append((k, d['id'], miss))
     items_now = {i['case_id']: i for i in t.get_all('/runs/%d/items' % RUN)}
-    add = [c for c in st['created'].values() if c not in items_now and c not in st['run_added']]
+    add = [c for k, c in st['created'].items() if k not in NO_RUN and c not in items_now and c not in st['run_added']]
     if add:
         code, d = t.call('POST', '/runs/%d/items' % RUN, {'selection': {'mode': 'ids', 'case_ids': add}}); t.log('run_add_items', RUN, code, json.dumps(add))
         if code >= 300: raise SystemExit('run add failed %s' % code)

@@ -1,8 +1,8 @@
-Ship To (FM) - TMS write of the 22 Dec 2026 source check (DRY RUN, nothing written to TMS) - 2026-12-22T19:17:59+00:00
+Ship To (FM) - TMS write of the 22 Dec 2026 source check (DRY RUN, nothing written to TMS) - 2026-12-23T03:15:06+00:00
 GATES: {"readiness": "exit 0", "timing": "PASS (exit 0)"} -> PASS
 plan-time Rule 142 snapshot reused (dry run only): build/founder-mode/ship-to/tms-2026-12-22b/results-snapshot-after-2026-12-22.json
 
-COUNTS: update 21 (of 21 drafted) | create 29 (of 29) | identical 0 | refused 0 | move to "To be Run On Staging" 0 | uploads 14
+COUNTS: update 21 (of 21 drafted) | create 33 (of 33) | identical 0 | refused 0 | move to "To be Run On Staging" 0 | uploads 14
 
 REFUSED (listed, not written):
   none
@@ -39,6 +39,8 @@ CREATES (folder, draft, title, held?):
   10000181 V35-6     "A credit whose Ship To equals its Credit To address prints no Ship To"
   10000181 V35-7     "A credit billed to another payer still prints the shop's own Ship To address"
   10000186 V35-8     "Changing a work order's customer through the Public API resets its Ship To"
+  10000189 V35-9     "Continue in the discount window waits for a Ship To change still saving"  [HELD: a manual tester cannot click Continue during the save; developer or automated check]
+  10000189 V35-10    "Continue shows why no invoice was made when the Ship To change did not save"  [HELD: a manual tester cannot make the save fail or pause at that moment; developer or automated ]
   10000175 V35-11    "With no internet, Create Invoice after a Ship To change says why"  [HELD: waiting for the product owner&#039;s answer to Ship To question 40 (when the two messages ]
   10000175 V35-13    "Create invoice in the work order's menu uses the Ship To just picked"
   10000179 V35-14    "A Ship To tax can be deleted straight after its only part sale is deleted"
@@ -50,6 +52,8 @@ CREATES (folder, draft, title, held?):
   10000183 V35-US5   "In the US an invoice with This customer keeps ShopView's tax total"
   10000183 V35-US6   "In the US a part sale invoice reaches QuickBooks with its Ship To"
   10000183 V35-US7   "In the US a Ship To in Canada keeps its address and ShopView's tax total"
+  10000189 V35-16    "In Canada QuickBooks stores the invoice's Ship To on its credit memos"  [HELD: QuickBooks shows this address on no screen; developer or automated check]
+  10000189 V35-17    "In the US QuickBooks stores the invoice's Ship To on its credit memos"  [HELD: QuickBooks shows this address on no screen; developer or automated check]
   10000258 V35-ST1   "In Canada a This customer invoice still shows the customer's own shipping"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
   10000258 V35-ST2   "In Canada a credit with This customer reaches QuickBooks as before Ship To"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
   10000258 V35-ST3   "In the US a part sale and its credit reach QuickBooks as before Ship To"  [HELD: runs on staging against records and pictures made there before Ship To reached staging]
@@ -88,9 +92,9 @@ RUN 70 (currently 441 items): add new cases after create ['V35-1', 'V35-2', 'V35
   other runs holding written cases keep their pinned versions, untouched: [71, 72, 73, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 93, 94, 95, 96, 97, 98, 102, 105]
 
 RETIRE (out of run 70, then soft delete, restorable): [10005546, 10005547]
-LEFT OUT (skip.json): ['10007813', 'V35-10', 'V35-12', 'V35-16', 'V35-17', 'V35-9']
+LEFT OUT (skip.json): ['10007813', 'V35-12']
 
-CURRENCY NOTE on 10000170: set to "Test cases are current as of 12/22/2026. Before you start testing, check whether the PRD, design or any other source has changed since then; if it has, update the test cases first."
+CURRENCY NOTE on 10000170: set to "Test cases are current as of 12/23/2026. Before you start testing, check whether the PRD, design or any other source has changed since then; if it has, update the test cases first."
 
 Rule 142 plan-time snapshot: 441 cases, 24 runs, 9268 items, items with a result: 0
 
