@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook "QUICKBOOKS — the QA lead's sandbox companies" · build/SITE-FACTS.md
 
-## Facts (4)
+## Facts (5)
 
+- Ship To run 70, night: QuickBooks records made without a QuickBooks sign-in, and more ways not to file a false fault · "Straight away" steps must really fall inside the save: slow the save (ST_SLOW) and read the spinner at the click; my check first clicked after the save had ended. (L0932 · 2026-12-23)
 - QuickBooks (STAGING Canada) session lasts under a day; the password route ends at "Need help signing in?" — ask the QA lead, never retry · Stopped there; never retry the password (lock-out risk on the QA lead's account). (L0758 · 2026-12-08)
 - HOW TO FIND WHICH QUICKBOOKS COMPANY A STAGING LOCATION SYNCS TO (Canada/US) — the 5-minute method (QA lead: "save it so it will be quick for you") · The location's own distinctive names ("SBC LOC E2E CO-MX7BQ0HJAID", "ZZAUTOTEST One Location Customer") are NOT in CAN Staging, and a QB Location invoice (INV-SMQ123-43397, synced off QB Unexported) never appeared there. (L0746 · 2026-12-07)
 - QuickBooks for Credit Terms on Staging: the sandbox site, one company per session, and which location goes where · The plain qbo.intuit.com host opened differently named companies ("CAN Staging", "US staging") — check the company name and an S2- invoice before trusting a company. (L0744 · 2026-12-07)

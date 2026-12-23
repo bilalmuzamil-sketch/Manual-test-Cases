@@ -355,3 +355,17 @@
 - The status page's HTML lives in the artifact database (collection `files`, doc `index.html`, field `text`), not in the published files.
 - `ship-to/tools/multi.py` (step crops beside the approved pictures), `ticket_pic.py` (ticket picture), `j.py` (judged lines), `e2e/queue.sh` (lanes after one another, SOLO).
 - #ship-to #run-70 #sv13430 #harness #false-fault #legacy-layout #portal #quebec → L0930, L0779
+
+## L0932 — 2026-12-23 — Ship To run 70, night: QuickBooks records made without a QuickBooks sign-in, and more ways not to file a false fault
+- **ShopView talks to QuickBooks without anybody signed in.** `GET /api/bookkeeping/integration` lists the connected company's taxes, items, customers; `rules13.ts` makes every QuickBooks test's work order, invoice and credit and matches a tax (`matchTax`, same call as the page's Save, every other row re-sent unchanged). Only reading inside QuickBooks needs his sign-in. Records: `ship-to/run70/qb-prepared.json`.
+- **A failing sync CAN be made on purpose:** give the Ship To a tax matched to nothing; the invoice shows on Reports > QB Unexported as `S-25959` (location prefix dropped), reason "Tax configuration is missing…".
+- **QA 1 CA has no 12% tax** (Exempt, GST, GST/HST Adjustment, HST ON, Out of Scope, Zero-rated): 10005762 needs one made in QuickBooks first. QA 1 US offers TAX, California, three CA-Contra Costa rates, Tucson, Out of scope.
+- **"Straight away" steps must really fall inside the save:** slow the save (ST_SLOW) and read the spinner at the click; my check first clicked after the save had ended.
+- **"Create invoice" in the work order's menu shows only while Require Review Before Completion is off.**
+- **"Add To Customer" while completing a work order removes the customer's own first unit in today's app** (Staging too): held, not a Ship To fault (`tests/19-merge-on-complete.spec.ts`).
+- **A one-use record: log what was sent before calling it used.** My first click on "Save & Close" sent nothing (the window grew and moved); another tester's older work order looked like my result. The two prepared records were still unused.
+- **`/api/work-orders?search=` answers in `data.work_orders`**, not `data.collection`.
+- **Labels can be stored in other capitals than shown** ("Payment method" shown "Payment Method"): match text without regard to capitals.
+- **Dark-mode colours are written in the design** ("Colors and exact strings": row captions white at 80%): read computed colours from the page, never from a picture.
+- **A page can hang on its loader** with nothing pending (4–5 lanes at once): open it again; not a fault.
+- #ship-to #run-70 #quickbooks #harness #dark-mode #straight-away #one-use-record → L0931, L0803
