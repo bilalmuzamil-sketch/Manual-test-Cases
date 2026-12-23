@@ -19,6 +19,9 @@ Page: https://claude.ai/artifact/D96vmL5PwxUjYoHpeFc8CP (PRD Review session shee
 | Q13 | S3-N3, S5-R10, S6-N1 | A. Compare Address 2 too, so both suites can be saved. Small build change for Dipesh. (Chris Ward, 23 Dec 2026) | decision | 10007889, 10007890, 10007891, 10007892, 10007893 | CASED 23 Dec 2026 |
 | Q15 | S13-R4 | A. S13-R4 rewritten with the suggested wording; nothing to build. (Chris Ward, 23 Dec 2026) | decision | 10005767, 10007835, 10007902 | CASED 23 Dec 2026 |
 | Q16 | Release day | A. "Cancel" removed from the Release day line. No build change. (Chris Ward, 23 Dec 2026) | decision | 10005540, 10005542, 10005544 | CASED |
+| Q18 | S4-R3 | A. The gray line hides only while it names the tax picked now, in Add Address and Edit Address. PRD v38. (Chris Ward, 23 Dec 2026) | decision | 10007913, 10007914, 10007915, 10007895 | CASED |
+| Q19 | State by action table, S8-N2 | A. Change Customer on an Invoiced document: not available, reverse the invoice first. PRD v38. (Chris Ward, 23 Dec 2026) | decision | 10005699, 10007904 | CASED |
+| Q20 | S7-R10 | A. The same merge rule applies when the user picks "Add To Customer". PRD v38, no build change. (Chris Ward, 23 Dec 2026) | keep-today | 10007908, 10007909 | CASED |
 | Stays-same row 2 | S9-R8 | Kept, by your answer in S9-R8. | keep-today | 10006535 | CASED |
 | Stays-same row 8 | S1-R11 | Changes as S1-R11 says. | decision | 10005540, 10005541, 10005542, 10005543, 10005544, 10005545 | CASED |
 | Stays-same row 9 | S3-R12 | Changes as S3-R12 says. | decision | 10005791, 10005792, 10005793, 10005794, 10005795, 10005796 | CASED |

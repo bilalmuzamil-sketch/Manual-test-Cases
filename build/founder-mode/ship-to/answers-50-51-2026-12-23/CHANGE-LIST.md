@@ -19,3 +19,6 @@ Checked and still right: C10005598, C10005600, C10005601, C10005817, C10005880, 
 
 ## To check on the build, not assumed
 Completing a work order with ANOTHER customer's VIN and "Add To Customer": v38 says completing never merges. The app's code (read, not seen on screen) sends the same asset change that Edit Asset uses (`useVinDuplicateResolution.ts`, `writeVehicleVin`), which merges. V38-6 follows the PRD. If the build merges, it goes to Chris as a question once it has been seen on screen.
+
+## Written 23 Dec 2026, 18:25 UTC
+V38-1 = C10007910, V38-2 = C10007911, V38-3 = C10007912, V38-4 = C10007908, V38-5 = C10007909, V38-6 = C10007907, V38-7 = C10007913, V38-8 = C10007914, V38-9 = C10007915. The drafts for C10007903, C10005890 and C10007895 were NOT written (QA lead: the build verification session handles them; it retired C10005890).

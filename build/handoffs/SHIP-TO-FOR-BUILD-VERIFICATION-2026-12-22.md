@@ -8,7 +8,7 @@ Verify the Ship To test cases on the test site: every precondition can be set up
 ## Where everything is
 | What | Where |
 |---|---|
-| Test cases and run | TMS folder "Ship To", run 70 (all 495 Ship To tests, 23 Dec): https://tms.shopview.com/runs/70 |
+| Test cases and run | TMS folder "Ship To", run 70 (all 504 Ship To tests, 23 Dec): https://tms.shopview.com/runs/70 |
 | Files named below | repository manual-test-cases, branch `claude/slack-session-setup-7v5itm` |
 | PRD | Confluence 1044676610 "Ship To", version 37 (23 Dec 2026). Re-read the version first |
 | Test site | https://sv13430.qa.shopview.com |
@@ -106,3 +106,4 @@ Per case: works as written / wording needs a change (say which words) / cannot b
     (84, 86)**. **The savings come from HOW the work is executed** — scripts, batching, no polling, no
     re-doing — **never from doing less of it, and never from doing it less rigorously.** If cheap and
     correct conflict, **correct wins and you report the cost.**
+- **23 Dec 2026, 18:25 UTC: PRD version 38 (Chris's answers 50, 51 and review 18 to 20) is in the tests.** What to verify: `build/founder-mode/ship-to/tms-2026-12-23-v38/RECHECK-LIST.md`.
