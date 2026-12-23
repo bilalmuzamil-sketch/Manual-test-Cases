@@ -207,3 +207,4 @@ not shared yet).
 - Questions 40-43 added to the Ship To question page; only C10007827 is held (question 40).
 - PRD still v36 at the write (last edit 22 Dec 15:43 UTC). Developer's QA handoff on SV-14691 read (video subtitles in full): no change to any case.
 - Handover for build verification: `build/handoffs/SHIP-TO-FOR-BUILD-VERIFICATION-2026-12-22.md` (READY).
+- **Rule 142 check, 23 Dec:** 9,268 run items before; no item had a result; 0 results, assignees or edits lost. Run 70 went 441 -> 468 (29 added, 2 deleted ones removed). Deleting C10005546 and C10005547 also took their untested entries out of 22 other runs (71-73, 75-85, 93-98, 102, 105); nothing else in those runs changed. Evidence `tms-2026-12-22b/result-2026-12-23.json` and the before/after snapshots.

@@ -8,7 +8,8 @@ Verify the Ship To test cases on the test site: every precondition can be set up
 ## Where everything is
 | What | Where |
 |---|---|
-| Test cases and run | TMS folder "Ship To", run 70: https://tms.shopview.com/runs/70 |
+| Test cases and run | TMS folder "Ship To", run 70 (468 tests, all untested on 23 Dec): https://tms.shopview.com/runs/70 |
+| Files named below | repository manual-test-cases, branch `claude/slack-session-setup-7v5itm` |
 | PRD | Confluence 1044676610 "Ship To", version 36 (22 Dec 2026). Re-read the version first |
 | Test site | https://sv13430.qa.shopview.com |
 | QuickBooks test site (same data) | https://qb1.qa.shopview.com |

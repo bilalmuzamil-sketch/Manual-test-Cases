@@ -1,0 +1,28 @@
+{
+ "n": 40,
+ "area": "Ship To",
+ "story": "Story 5 (Ship To on the work order)",
+ "title": "When the two \"Invoice not created\" messages show",
+ "where": "Ship To PRD version 35 S5-E3 and the message table; tech plan revision 10 (21 Dec 2026) D40, Phase 10; seen on the Ship To test site, 22 Dec 2026",
+ "stem": "The internet drops, the user picks a Ship To and then clicks Create Invoice. Should the message \"Invoice not created. The Ship To change is waiting for a connection.\" show then, or only from Continue in the \"Discount exceeds subtotal\" window?",
+ "context": "PRD S5-E3 says two things. First: \"While a Ship To change is saving, Create Invoice can't be used\". Then: \"If the change is waiting for a connection, no invoice is created and the message reads ...\", and the message table lists it for \"Create Invoice while the Ship To change waits for a connection\". The tech plan shows both messages only from Continue. On the test site, with the internet off, Create Invoice stays greyed out with a spinner and no message appears. Continue cannot be reached while a change is saving, because Create Invoice is greyed out, so with the plan's way a user would hardly ever see either message. The same choice applies to the other message, \"Invoice not created. The Ship To change could not be saved.\"",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Show the messages on Create Invoice too, as the message table says.",
+   "why": "with the internet off the user otherwise sees only a spinner and never learns why there is no invoice"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "Only from Continue. Create Invoice just stays greyed out. The message table then changes to say Continue.",
+   "why": ""
+  }
+ ],
+ "held_cases": [
+  "C10007827"
+ ],
+ "pictures": [],
+ "waiting": 1
+}

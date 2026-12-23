@@ -1,0 +1,26 @@
+{
+ "n": 42,
+ "area": "Ship To",
+ "story": "Story 10 (editing a saved address that documents use)",
+ "title": "When the 500 limit message shows in Edit Customer",
+ "where": "Ship To PRD version 36 S10-N5, S1-R8 and the message table",
+ "stem": "A user opens a saved address from Edit Customer and picks Update All, and more than 500 open documents use it. When should the message \"Update All can change up to 500 documents at once. Choose Just The Saved Address.\" show?",
+ "context": "S10-N5 says the save is refused and \"the window shows\" the message, and the message table puts it in Edit Address. But S1-R8 says that inside Edit Customer the answer \"is applied at the window's Save\", which comes later, when the Edit Address window is already closed. From a work order's own card there is no such gap: Edit Address saves at once.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "As soon as Update All is clicked in Edit Address, on both routes.",
+   "why": "the user is still in the window where Just The Saved Address can be chosen"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "In Edit Customer, only when that window's Save is clicked.",
+   "why": ""
+  }
+ ],
+ "held_cases": [],
+ "pictures": [],
+ "waiting": 0
+}
