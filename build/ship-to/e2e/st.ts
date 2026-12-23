@@ -9,7 +9,7 @@ export const HELP = "New work orders and part sales ship to this address. Existi
 export const ASK = 'Are you sure you want to close this dialog?';
 const BC = 'British Columbia';
 export type Addr = { id: string; name: string; a1: string; a2?: string | null; city: string; pc: string; prov?: string; cc?: string; tax?: string | null; phone?: string | null };
-export const addrBody = (a: Omit<Addr, 'id'>) => ({ name: a.name, address_1: a.a1, address_2: a.a2 ?? null, city: a.city, state_or_province: a.prov ?? BC, postal_code: a.pc, country_code: a.cc ?? 'CA', phone: a.phone ?? null, tax_id: a.tax ?? null });
+export const addrBody = (a: Omit<Addr, 'id'>) => ({ name: a.name, address_1: a.a1, address_2: a.a2 ?? null, city: a.city, state_or_province: (a.prov ?? BC).replace('Quebec', 'Québec') /* the app's own spelling, 23 Dec */, postal_code: a.pc, country_code: a.cc ?? 'CA', phone: a.phone ?? null, tax_id: a.tax ?? null });
 /** Save an address on a customer; def=true makes it the default Ship To. */
 export async function addAddr(s: Session, co: string, a: Omit<Addr, 'id'>, def = false): Promise<Addr> {
   const r = await call(s, `/api/customers/${co}/ship-to-addresses`, addrBody(a)); if (r.status >= 300) throw new Error('add address ' + r.status + JSON.stringify(r.j).slice(0, 200));
@@ -52,7 +52,7 @@ export async function fieldText(page: Page) { if (!(await field(page).count()) &
 export const menu = (page: Page) => page.locator('.q-menu:visible').last();
 /** An empty part sale opens its own Add Part window a moment after the page: closed as a user would, or it covers the card. */
 export async function noAddPart(page: Page) { const d = page.locator('.q-dialog:visible').filter({ hasText: /^\s*Add Part/ }); if (await d.count()) { await d.last().locator('button, i').filter({ hasText: /^\s*close\s*$/ }).first().click().catch(() => {}); await page.waitForTimeout(700); } }
-export async function openList(page: Page) { if (/part-sale/.test(page.url())) await noAddPart(page); if (!(await page.locator('.q-menu:visible .ship-to-select__option').count())) await field(page).click({ timeout: 25_000 }); await expect(menu(page).locator('.ship-to-select__option').first()).toBeVisible(); await page.waitForTimeout(500); }
+export async function openList(page: Page) { if (/part-sale/.test(page.url())) await noAddPart(page); if (!(await page.locator('.q-menu:visible .ship-to-select__option').count())) await field(page).click({ timeout: 25_000 }); await expect(menu(page).locator('.ship-to-select__option').first()).toBeVisible(); await page.waitForTimeout(500); await expect.poll(() => page.locator('.q-field .q-spinner, .q-field__append .q-spinner').filter({ visible: true }).count(), { timeout: 10000 }).toBe(0).catch(() => {}); /* the list first holds only the chosen address; the others load a moment later */ await page.waitForTimeout(200); }
 export type Row = { name: string; detail: string; picked: boolean; edit: boolean };
 export async function rows(page: Page): Promise<Row[]> { return menu(page).locator('.ship-to-select__option').evaluateAll((es) => es.map((e) => { const ic = [...e.querySelectorAll('i')].filter((i) => (i as HTMLElement).offsetParent && getComputedStyle(i).visibility !== 'hidden').map((i) => (i.textContent || '').trim());
   return { name: (e.querySelector('.short-text-content')?.textContent || '').trim(), detail: (e.querySelector('.ship-to-select__detail')?.textContent || '').trim(), picked: ic.includes('check'), edit: ic.some((t) => /edit/.test(t)) }; })); }

@@ -1,0 +1,22 @@
+{
+ "case": "10005863",
+ "status": 5,
+ "defects": "SV-14839",
+ "lines": [
+  "**Failed at step 3** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026.",
+  "- **Step 3: on the older (legacy) layout, Ship To prints at the far right edge of the credit memo and is lined up to the right.** The approved picture has it starting in the middle of the page, lined up to the left like Credit To. (Screenshot 1)",
+  "- How to see it: switch Legacy invoice layout on in Settings, Invoice, then print a credit memo whose invoice had a Ship To.",
+  "- Fails against: the approved picture st-p08-doc-legacy-credit-2-after.png attached to this test.",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14839"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s18v2-195021/run-10005863-·-Design-Cred-aaa86-ip-To-side-by-sid-c10005863/step-3.png",
+   "title": "Step 3 · The credit memo on the older layout",
+   "marks": [
+    "645,238,335,150:bad:Ship To is at the right edge. The approved picture has it in the middle of the page, lined up left."
+   ]
+  }
+ ]
+}

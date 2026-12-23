@@ -1,0 +1,77 @@
+{
+ "claim": "On the older (legacy) layout a credit memo prints Ship To at the right edge, lined up right; the design has it from the middle of the page, lined up left beside Credit To.",
+ "title": "Design - Ship To – Credit Memo on the Legacy Layout Prints Ship To at the Right Edge Instead of Beside Credit To",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "Legacy invoice layout",
+    "value": "on, switched in Settings > Invoice",
+    "why_it_could_cause_this": "the modern layout prints two boxes instead"
+   }
+  ],
+  "what_would_make_this_my_fault": "an old picture, or a design that was changed later",
+  "how_ruled_out": "read off the printed PDF of two credit memos from two locations, compared with the approved picture attached to test 10005863",
+  "finding_gate": "n/a: seen on the screen"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-23",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "the live Ship To design canvas (https://claude.ai/artifact/HC9U71xpYkPs6MA1NbPunL, version of 22 Dec 2026 15:15 UTC) and PRD v38",
+   "version": "38",
+   "section": "page 8, credit memo on the legacy layout (picture st-p08-doc-legacy-credit-2-after.png)",
+   "read_on": "2026-12-23",
+   "quote": "Ship To added beside Credit To. Credit To does not move. (The picture shows Ship To starting at the middle of the page, lined up to the left like Credit To.)"
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "\"Ship To\" design words since 10 Dec: 20 messages read (fs-bill-to-ship-to and DMs); nothing about this. Chris's \"as-built is fine\" of 17 Dec is Bill To question 47 (Change under the payer's name), where two pictures disagreed; here no source disagrees",
+  "jira_search": "project = SV AND text ~ \"Ship To\" AND created >= -60d: 8 read, none about the credit memo",
+  "newest_po_statements": "none on this point",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Approved picture of the legacy credit memo: Ship To starts in the middle, lined up left",
+   "Modern credit memo on the same site: Ship To starts right beside Credit To, lined up left"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 2,
+  "build": "v26.52.0-4188232",
+  "last_reproduced_at": "2026-12-23T20:06:00+00:00",
+  "evidence": "CM-4436 (ZZAUTOTEST Remit Elsewhere) and CM-4430 (South Dallas), each printed from the customer page, Invoices tab, Print credit memo"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"Ship To\" AND created >= -60d AND issuetype in (Story Defect, Bug)",
+  "results_read": 8,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13637",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the credit memo prints Ship To away from where the approved design puts it"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "CM-4436 (ZZAUTOTEST Remit Elsewhere) and CM-4430 (South Dallas), each printed from the customer page, Invoices tab, Print credit memo"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the field and lists are in v26.52.0-4188232"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}

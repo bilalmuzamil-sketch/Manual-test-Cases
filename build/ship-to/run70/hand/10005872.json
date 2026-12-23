@@ -1,0 +1,30 @@
+{
+ "case": "10005872",
+ "status": 5,
+ "defects": "SV-14838",
+ "lines": [
+  "**Failed at step 5 and step 6** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026.",
+  "- **Step 5: the heading over the list reads \"From other customers\" in normal letters.** The test has it in small capitals. (Screenshot 1)",
+  "- **Step 6: in \"Copied from …\" under Name, the customer's name is not bold and not lighter than the rest of the line.** (Screenshot 2)",
+  "- How to see it: with the app in dark mode, open Edit Customer, Ship To, Add Address, type a few letters of another customer's name, then click a row of the list.",
+  "- Fails against: the approved picture st-p11-dark-window-1-dark.png attached to this test: \"Copied from\" in gray with the customer name in bold light gray.",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14838"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s18v3-195021/run-10005872-·-Design-Add--bac39-re-readable-in-da-c10005872/step-5.png",
+   "title": "Step 5 · The list of other customers' addresses in dark mode",
+   "marks": [
+    "860,658,300,48:bad:The heading is in normal letters. The approved picture has small capitals."
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-s18v3-195021/run-10005872-·-Design-Add--bac39-re-readable-in-da-c10005872/step-6.png",
+   "title": "Step 6 · After picking an address from the list",
+   "marks": [
+    "1036,610,465,46:bad:The customer's name is in the same thin grey as the rest. It should be bold and lighter."
+   ]
+  }
+ ]
+}
