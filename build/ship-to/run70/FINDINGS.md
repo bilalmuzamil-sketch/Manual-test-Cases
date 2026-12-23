@@ -1,0 +1,17 @@
+# Ship To run 70 — differences found on the test site (nothing filed; every Ship To story is still in Code Review, Rule 112)
+Read against PRD v38 (Confluence 1044676610, read live 23 Dec 2026, 18:40 UTC). Staging has no Ship To, so "same on Staging" = the app already does this.
+
+## Real differences (ticket to be prepared; result Blocked, story + status named)
+| # | Test | What happens | What the source says |
+|---|---|---|---|
+| F1 | 10007811 | Edit Asset > Save with an address name another tab just saved: the server refuses ("Name already used") but the window shows NOTHING; it just stays open | PRD S3-N6/§3: "the message shows in the window in red and the window stays open." Reproduced 3 times (17:4x, 18:0x, 18:30 UTC) |
+| F2 | 10005804, 10005808 (+ every design test that names the check mark's side) | In every Ship To list the check mark of the chosen address is at the RIGHT, above the pencil; pencils are solid blue | Test + approved pictures: check mark at its left, grey outline pencil. The Country and Taxes lists of the same window do have it at the left |
+| F3 | 10005804 | The help line in the Ship To window is black | Test + picture: grey |
+| F4 | 10005825 | Delete in Edit Address opens a window titled "Delete Address" | Test + picture: "Confirmation" (PRD S3-R15 gives only the question, no title) |
+| F5 | 10005832 | On a WORK ORDER card, opening the Ship To list highlights the FIRST saved address (grey), not the chosen one, which has its check mark but no light-blue background. Pressing Enter then changes the Ship To to that first address (field and saved value), with no warning | Test: the chosen row "has the blue check mark and light-blue background". In Edit Customer and the Ship To window the chosen row is highlighted. Bill To on Staging puts the chosen payer first, so its highlight is always on the chosen one. findings/hl-1.png (list open), hl-3.png (after Enter). Seen 3 times 19:07-19:10 UTC |
+
+## Not Ship To faults (held; the QA lead decides how the tests should read)
+- 10007809, 10007810 — the browser's Back closes Edit Customer / New Work Order. Same on Staging today (findings/back-stg-*.png). PRD S1-R11 speaks only of the close X and Escape.
+- 10006555 — a double-click on an address: the list closes at the first click and the second click hits the asset link under it, so the asset page opens. The Bill To list on Staging does the same today (findings/dbl-*.png).
+- 10005813, 10005818–10005821 — the pictures show a grey plus / red "!" mark; no window of today's app has them, New Customer on Staging included (findings/bang-*.png).
+- 10005604 — expects the refusal at Add Address > Save; PRD S1-R6 holds the address until Edit Customer's own Save, so the refusal can only come there (it does come there).

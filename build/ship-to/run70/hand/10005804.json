@@ -1,0 +1,31 @@
+{
+ "case": "10005804",
+ "status": 2,
+ "lines": [
+  "**Blocked at steps 2 and 3** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 18:00 UTC.",
+  "- **Step 3: the check mark of the chosen address is at the right, above the pencil.** The test and the approved picture have it at the left of the name. (Screenshot 2)",
+  "- **Step 2: the line above the field is black.** The test and the approved picture have it grey. (Screenshot 1)",
+  "- The Country and Taxes lists of the Add Address window do have their check mark at the left, so the Ship To list is the odd one out.",
+  "- Fails against: the approved pictures attached to this test (st-p02-customer-change-1-new-2026-12-17.png and st-p02-customer-change-2-new-2026-12-17.png).",
+  "- Waiting on: story SV-13632 \"Ship To - The Ship To picker and copying another customer's address\", https://shopview.atlassian.net/browse/SV-13632, still in Code Review (read 23 Dec 2026, 19:14 UTC). It is not ready for QA yet, so no defect ticket is raised now; the finding is prepared and this test is run again when the story reaches QA.",
+  "- What to do: nothing for now. Run it again when the story is ready for QA.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-13632"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s18a/run-10005804-\u00b7-Design-Chan-0f3cc-h-the-help-line-a-c10005804/step-2.png",
+   "title": "Step 2 \u00b7 The Ship To window opened with Change",
+   "marks": [
+    "880,795,1070,80:bad:This line is black. The test and the approved picture have it grey."
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-s18a/run-10005804-\u00b7-Design-Chan-0f3cc-h-the-help-line-a-c10005804/step-3.png",
+   "title": "Step 3 \u00b7 The Ship To list, with the default address chosen",
+   "marks": [
+    "1915,1335,55,85:bad:The check mark is here, at the right above the pencil. The test and the approved picture have it at the left of the name.",
+    "905,1335,420,80:good:The name is blue on a light-blue background, as in the picture."
+   ]
+  }
+ ]
+}
