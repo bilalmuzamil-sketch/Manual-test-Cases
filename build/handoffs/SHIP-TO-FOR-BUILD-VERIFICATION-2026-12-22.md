@@ -8,7 +8,7 @@ Verify the Ship To test cases on the test site: every precondition can be set up
 ## Where everything is
 | What | Where |
 |---|---|
-| Test cases and run | TMS folder "Ship To", run 70 (473 of the 477 Ship To tests on 23 Dec, 10:20 UTC; C10007825, C10007826, C10007838, C10007839 are not in it): https://tms.shopview.com/runs/70 |
+| Test cases and run | TMS folder "Ship To", run 70 (all 477 Ship To tests, 23 Dec): https://tms.shopview.com/runs/70 |
 | Files named below | repository manual-test-cases, branch `claude/slack-session-setup-7v5itm` |
 | PRD | Confluence 1044676610 "Ship To", version 36 (22 Dec 2026). Re-read the version first |
 | Test site | https://sv13430.qa.shopview.com |
@@ -24,7 +24,7 @@ Verify the Ship To test cases on the test site: every precondition can be set up
 - Check the site version (it was v26.50.3-2d2209a on 22 Dec). **Version 36 of the PRD was not on that build:** the "Show all" list and the 500 limit were missing, so C10007847 (order of the list), C10007848 (first 10 and "Show all") and C10007850 (refused above 500) are expected to need a new build. C10007849 (exactly 10) and C10007851 (exactly 500) are the edges of the same rules: check them on that new build too, because C10007851 changes all 500 estimates and can be run only once per data set. The data for them is ready (25, 501 and 500 estimates: customers ST-V36-2 Shop, ST-V36-4 Shop and ST-V36-5 Shop). Do not press "Update All" or "Just The Saved Address" on those before the case itself is run.
 - Sign-ins are the QA lead's to give. Keep them in /tmp, never in the repository. Never type an Intuit password and never sign out of QuickBooks.
 - Cases in the folder "To be Run On Staging" are not for now: they run on staging once Ship To is there, against the 22 Dec pictures attached to them.
-- Cases in "Not runnable by a manual tester" are not for a person. Four are new (C10007825, C10007826, C10007838, C10007839) and are not in run 70.
+- Cases in "Not runnable by a manual tester" are not for a person. Four are new (C10007825, C10007826, C10007838, C10007839); they were added to run 70 on 23 Dec.
 - C10007827 (Create Invoice with no internet) is held on question 40 to the PO.
 - The developer's handoff with a 20-minute walkthrough video is on Jira SV-14691 (22 Dec 2026). It shows the main flows, not QuickBooks. Use it to learn the screens, never as an expected result.
 

@@ -220,3 +220,4 @@ not shared yet).
 - Step 4 of C293 to C299 corrected (Edit Customer closes at once, S1-R11). Not our tests; owner's format kept. C295 is Automated: Vlad to be told.
 - C10007815 edited; C10007881 to C10007885 created and added to run 70 (468 -> 473). Questions 46 to 49 added to Chris's page.
 - Evidence `tms-2026-12-23-tp11/` (before-copy, ops log, snapshots). Tests to verify again: `techplan-2026-12-23/RECHECK-LIST.md`.
+- 23 Dec 2026, later: C10007825, C10007826, C10007838, C10007839 added to run 70 (QA lead's yes). Run 70 = all 477 tests of the folder; the 473 earlier entries and 12 results unchanged. Evidence `tms-2026-12-23-run70-add4/`.
