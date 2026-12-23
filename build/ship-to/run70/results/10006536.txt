@@ -1,0 +1,9 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 17:23 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A tax setting off on both the customer and their tax follows the Ship To. → Passed
+- Step 1: Work order ST-S9-25 opens. → Verified (Screenshot 1)
+- Step 2: The "Ship To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The field reads "ST-S9-25 Yard". → Verified (Screenshot 3)
+- Step 3: A toast reads "Tax changed to ST-S9-25 HST (12%).". → Verified (Screenshot 3)
+- Step 4: The tax is "ST-S9-25 HST": $24.00, which is 12% of the part and the labor together ($200.00). Labor is taxed because Tax Labor is off on both the customer and its own tax, so the Ship To's tax decides. → Verified (Screenshot 4)
+- Step 4: The total is $224.00. → Verified (Screenshot 4)
+- Names on the screenshots carry "x2587" after the number, because every run makes its own records.

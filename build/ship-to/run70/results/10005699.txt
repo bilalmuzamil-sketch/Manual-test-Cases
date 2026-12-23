@@ -1,0 +1,12 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 17:22 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: An invoiced work order has no Change Customer until its invoice is reversed. → Passed
+- Step 1: Work order ST-S8-20 opens. → Verified (Screenshot 1)
+- Step 2: No "Change Customer" button (the two arrows at the top right of the card) shows. → Verified (Screenshot 2)
+- Step 2: The "Ship To" field reads "ST-S8-20 Old Yard" and cannot be changed. → Verified (Screenshot 2)
+- Step 3: The Finance tab shows the invoice. → Verified (Screenshot 3)
+- Step 4: The invoice is reversed and the work order is back to Complete. → Verified (Screenshot 4)
+- Step 5: The button is back and the "Change Customer" window opens. → Verified (Screenshot 5)
+- Step 6: "ST-S8-20 New" is picked. → Verified (Screenshot 6)
+- Step 7: The customer reads "ST-S8-20 New". → Verified (Screenshot 7)
+- Step 7: The "Ship To" field reads "ST-S8-20 New Yard", the new customer's default. → Verified (Screenshot 7)
+- Names on the screenshots carry "x5380" after the number, because every run makes its own records.

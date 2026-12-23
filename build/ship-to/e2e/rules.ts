@@ -10,6 +10,7 @@ import './rules14.js';
 import './rules19.js';
 import './rules20.js';
 import './rules16.js';
+import './rules18.js';
 import { X, stampText, see, act, pre, custom, box, typeIn, tTitle, clickText, custId, makeJob, makeCustomer, makeAsset, type Custom } from './engine.js';
 import { APP } from '../../bill-to/e2e/fixtures/boot.js';
 import * as A from '../../bill-to/e2e/fixtures/api.js';
@@ -109,7 +110,7 @@ see(new RegExp(`^The ["“]?(?:Add|Edit) Address["”]? window opens with Countr
 act(new RegExp(`^Pick ${Q} in the customer's Country field\\.$`), async (x, m) => { const c = x.page.locator('[data-test-id=select_country]').last(); await c.click(); await x.page.waitForTimeout(500); await x.page.keyboard.type(m[1], { delay: 15 }); await x.page.waitForTimeout(800); await x.page.locator('.q-menu:visible .q-item').filter({ hasText: m[1] }).first().click(); await x.page.waitForTimeout(500); });
 act(new RegExp(`^Type ${Q} in State/Province\\.$`), async (x, m) => { await H.sel(x.page, 'state_or_province').click(); await x.page.keyboard.type(m[1], { delay: 40 }); await x.page.waitForTimeout(1000); });
 see(new RegExp(`^The list narrows to ${Q}\\.$`), async (x, m) => { expect(await opts(x)).toEqual([m[1]]); });
-act(/^Clear State\/Province\.$/, async (x) => { const f = x.page.locator('.q-field').filter({ has: x.page.locator('[data-test-id=select_ship_to_state_or_province]') }).last(); await f.hover(); const c = f.locator('.q-field__focusable-action, i').filter({ hasText: /cancel|close/ }); if (await c.count()) await c.first().click(); else { const i = H.sel(x.page, 'state_or_province'); await i.click(); await i.fill(''); await x.page.keyboard.press('Backspace'); await x.page.keyboard.press('Tab'); } await x.page.waitForTimeout(600); });
+act(/^Clear State\/Province\.$/, async (x) => { const f = x.page.locator('.q-field').filter({ has: x.page.locator('[data-test-id=select_ship_to_state_or_province]') }).last(); await f.hover(); const c = f.locator('.q-field__focusable-action, i').filter({ hasText: /cancel|close/, visible: true }); if (await c.count() && await c.first().click({ timeout: 4000 }).then(() => true, () => false)) { /* cleared with its x */ } else { const i = H.sel(x.page, 'state_or_province'); await i.click(); await i.fill(''); await x.page.keyboard.press('Backspace'); await x.page.keyboard.press('Tab'); } await x.page.waitForTimeout(600); });
 act(/^Leave ZIP\/Postal Code empty\.$/, async () => {});
 act(/^Click in the Name field\.$/, async (x) => { await (await box(x, 'Name')).click(); await x.page.waitForTimeout(700); });
 act(/^Click in Contact Phone\.$/, async (x) => { await (await box(x, 'Contact Phone')).click(); await x.page.waitForTimeout(700); });

@@ -14,7 +14,7 @@ async function stockPart(s: Session) {
   const L = (r.j?.data?.collection || []).filter((x: any) => x.part_type === 'inventory_part' && Number(x.quantity) >= 1 && x.binLocations?.some((b: any) => b.quantity >= 1) && !used.has(x.value));
   // 15 Dec 2026: a part with only one or two left can already be promised to another job and refuses to be picked — take the best-stocked one
   L.sort((a: any, b: any) => Number(b.quantity) - Number(a.quantity));
-  if (!L.length) throw new Error('no in-stock inventory part found to sell (search "filter")'); used.add(L[0].value); return L[0];
+  if (!L.length) { /* 23 Dec 2026: a new location has no stock — stock one part there */ return freshPart(s).catch((e) => { throw new Error('no in-stock inventory part found to sell (search "filter"), and stocking one failed: ' + String(e).slice(0, 200)); }); } used.add(L[0].value); return L[0];
 }
 const rowsOf = (j: any): any[] => { const d = j?.data ?? j; return Array.isArray(d) ? d : (d?.collection || d?.items || d?.rows || []); };
 /** 16 Dec 2026: a FRESH inventory part at this location with stock in one bin — POST /api/inventory/parts/create honours `bins`

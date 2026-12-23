@@ -1,0 +1,9 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 17:22 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Labor turned off for the customer stays untaxed under the Ship To's tax. → Passed
+- Step 1: Work order ST-S9-24 opens. → Verified (Screenshot 1)
+- Step 2: The "Ship To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The field reads "ST-S9-24 Yard". → Verified (Screenshot 3)
+- Step 3: A toast reads "Tax changed to ST-S9-24 HST (12%).". → Verified (Screenshot 3)
+- Step 4: The tax is "ST-S9-24 HST": $12.00, which is 12% of the $100.00 part only. The $100.00 of labor is not taxed. → Verified (Screenshot 4)
+- Step 4: The total is $212.00 ($100.00 + $100.00 + $12.00), not $224.00. → Verified (Screenshot 4)
+- Names on the screenshots carry "x2587" after the number, because every run makes its own records.
