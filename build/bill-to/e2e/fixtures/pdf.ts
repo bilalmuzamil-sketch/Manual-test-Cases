@@ -74,3 +74,6 @@ export function blockOverlaps(items: PdfItem[], page = 1): string[] {
     if (Math.abs(i.y - j.y) > 3) continue; const [l, r] = i.x <= j.x ? [i, j] : [j, i]; if (l.x + (l.w || 0) > r.x + 0.5) out.push(`"${l.str.trim()}" runs into "${r.str.trim()}"`); }
   return out;
 }
+
+/** Text and positioned items of a PDF already in hand (Ship To, 23 Dec 2026: the AccountingHub batch print downloads one file with several invoices). */
+export async function readPdf(buf: Buffer): Promise<{ text: string; bytes: Buffer; items: PdfItem[] }> { const items: PdfItem[] = []; let pg = 0; const d = await pdfParse(buf, { pagerender: async (pd: any) => { pg++; const tc = await pd.getTextContent(); for (const it of tc.items) items.push({ str: String(it.str), x: it.transform[4], y: it.transform[5], page: pg, w: Number(it.width) || 0 }); return tc.items.map((i: any) => i.str).join(' '); } }); return { text: String(d.text || ''), bytes: buf, items }; }

@@ -15,6 +15,7 @@ def c(a):
     except Exception: return {'raw': r.stdout[:300]}
 def cut(t, n): return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + ' …'
 TYPED = re.compile(r'^(Name|Address 1|Address 2|City|ZIP/Postal Code|State/Province|Country|Contact Phone) (shows|reads) ')
+ABS = re.compile(r'\b(shows? no|no longer|is not|are not|not listed|not shown|does not|is gone|hidden|nowhere|has no|have no|with no|opens no|no list|No )\b')
 def one(d):
     j = json.load(open(f'{d}/result.json')); cid = j['id']
     if ONLY and cid not in ONLY: return
@@ -42,6 +43,7 @@ def one(d):
             f = alt[0]
         k += 1; pic[s] = k; ls = [l for l in L if share[l['step']] == s]; marks = []
         for l in ls:
+            if ABS.search(l['was']): continue   # nothing to point at: the line says something is NOT there
             if l.get('box') and l['step'] == s or (l.get('box') and TYPED.match(l['was'])): b = l['box']; marks += ['--mark', f"{b[0]},{b[1]},{b[2]},{b[3]}:good:Step {l['step']}: {cut(l['was'], 170)}"]
         ttl = f"Screenshot {k} · Step {ls[0]['step'] if ls[0]['step'] == s else str(ls[0]['step']) + '–' + str(s)} · Ship To test site: " + cut(' '.join(l['was'] for l in (ls[:2] if ls[0]['step'] == s else ls[-1:])), 150)
         out = f'{PICS}/{cid}-Screenshot-{k}.png'; jobs.append((f, out, ttl, marks[:12]))
@@ -56,6 +58,9 @@ def one(d):
     sx = 'x' + j['stamp']; body.append(f'- Names on the screenshots carry "{sx}" after the number, because every run makes its own records.')
     for n in j.get('notes', []):
         if 'slowed by 5 seconds' in n: body.append('- To see the short moment while the change is saving, the save was slowed by 5 seconds in the test browser only.')
+    for n in j.get('notes', []):
+        if n.startswith('billed to another customer'): body.append('- Note: the work order was billed to another customer. For a user who cannot edit work orders, the Bill To line shows only when somebody else pays (that is how Bill To already works), so without this the first half of the line could not be seen.')
+        if n.startswith('paid: Sales Tax'): NOTE = '- Note: the invoices were also paid, because this report lists only paid and partially paid invoices.'; body.append(NOTE) if NOTE not in body else None
     txt = '\n'.join(body); open(f'{RES}/{cid}.txt', 'w').write(txt + '\n')
     if DRY: return ('DRY', cid, [k])
     r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': 1, 'comment': txt, 'version': 'v26.52.0-4188232'}), f"{B}/run-items/{j['item']}/results"])

@@ -2,12 +2,15 @@
 import * as H from './st.js';
 import './jobs.js';
 import './rules05.js';
-import './rules06.js';
+import './rules06.js'; import { assetShip } from './rules06.js';
 import './rules08.js';
 import './rules10.js';
 import './rules11.js';
 import './rules14.js';
-import { X, see, act, pre, custom, box, typeIn, tTitle, clickText, custId, makeJob, type Custom } from './engine.js';
+import './rules19.js';
+import './rules20.js';
+import './rules16.js';
+import { X, see, act, pre, custom, box, typeIn, tTitle, clickText, custId, makeJob, makeCustomer, makeAsset, type Custom } from './engine.js';
 import { APP } from '../../bill-to/e2e/fixtures/boot.js';
 import * as A from '../../bill-to/e2e/fixtures/api.js';
 const { expect } = H; const Q = '["“]([^"”]+)["”]';
@@ -20,7 +23,7 @@ const neighbours = async (x: X, before: string | null, after: string) => { const
 /** Address 2 is kept in the window but folded to nothing until the + is clicked. */
 const a2Shown = async (x: X) => (await labels(x)).some((l) => /^Address 2/.test(l.t));
 /** Hint line under the Ship To field (the "street, city" text). */
-export const hint = (x: X) => H.field(x.page).evaluate((e) => { let f: any = e.closest('.q-field'); let t = ''; for (let i = 0; i < 4 && f; i++, f = f.parentElement) { t = (f.innerText || '').replace(/\s+/g, ' ').trim(); if (/\d+ .+,/.test(t)) return t; } return t; });
+export const hint = async (x: X) => { const ro = H.locked(x.page); if (!(await H.field(x.page).count()) && (await ro.count())) return ro.first().evaluate((e) => { let f: any = e; for (let i = 0; i < 4 && f; i++, f = f.parentElement) { const t = (f.innerText || '').replace(/\s+/g, ' ').trim(); if (/\d+ .+,/.test(t)) return t; } return ''; }); return H.field(x.page).evaluate((e) => { let f: any = e.closest('.q-field'); let t = ''; for (let i = 0; i < 4 && f; i++, f = f.parentElement) { t = (f.innerText || '').replace(/\s+/g, ' ').trim(); if (/\d+ .+,/.test(t)) return t; } return t; }); };
 const hintIs = async (x: X, t: string) => { await expect.poll(() => hint(x), { timeout: 12000 }).toContain(t); return hint(x); };
 
 // --- 01 fields and list
@@ -53,14 +56,14 @@ act(/^In the second tab, reload the page\.$/, async (x) => { x.page = x.vars.sec
 see(new RegExp(`^The window asks (["“].*Update it too\\?["”]), lists ["“]Estimate["”] with work order (\\S+)'s number, and shows ["“]Just The Saved Address["”] and ["“]Update All["”]\\.$`), async (x, m) => { const d = H.dlg(x.page); await expect(d).toContainText(m[1].slice(1, -1)); await expect(d).toContainText('Estimate'); await expect(d).toContainText(m[2]); await expect(d.locator('button', { hasText: /just the saved address/i })).toBeVisible(); await expect(d.locator('button', { hasText: /update all/i })).toBeVisible(); return H.norm(await d.innerText()).slice(0, 300); });
 see(new RegExp(`^The question ${Q} shows\\.$|^${Q} shows, with ${Q} and ${Q}\\.$|^The window asks ${Q} with ${Q} and ${Q}\\.$`), async (x, m) => { const g = [m[1] || m[2] || m[5], m[3] || m[6], m[4] || m[7]]; const d = H.dlg(x.page); await expect(d).toContainText(g[0]); for (const b of g.slice(1)) if (b) await expect(d.locator('button', { hasText: new RegExp('^\\s*' + b + '\\s*$', 'i') })).toBeVisible(); return g.filter(Boolean).join(' | '); });
 /** New Work Order through the screen. */
-export async function pickCustomer(x: X, n: string) { const d = H.dlg(x.page); const f = d.locator('label').filter({ hasText: /^\s*Customer/ }).first(); await f.click(); await x.page.waitForTimeout(500); await x.page.keyboard.type(n, { delay: 20 }); const it = x.page.locator('.q-menu:visible .q-item').filter({ hasText: n }).first(); await it.waitFor({ timeout: 15000 }); await it.click(); await x.page.waitForTimeout(1800); }
+export async function pickCustomer(x: X, n: string) { const d = H.dlg(x.page); const f = d.locator('label').filter({ hasText: /^\s*Customer/ }).first(); await f.click(); await x.page.waitForTimeout(500); await x.page.keyboard.type(n, { delay: 20 }); const it = x.page.locator('.q-menu:visible .q-item').filter({ hasText: n }).first(); for (let i = 0; i < 4 && !(await it.isVisible().catch(() => false)); i++) { await it.waitFor({ timeout: 9000 }).catch(() => {}); if (await it.isVisible().catch(() => false)) break; await f.locator('input').first().fill(''); await x.page.waitForTimeout(1500); await f.locator('input').first().pressSequentially(n, { delay: 20 }); } await it.click(); await x.page.waitForTimeout(1800); }
 act(new RegExp(`^(?:In the ["“]New Work Order["”] window, p|P)ick (?:the )?customer ${Q}`), async (x, m) => pickCustomer(x, m[1]));
 see(new RegExp(`^The customer field reads ${Q}\\.$`), async (x, m) => { const f = H.dlg(x.page).locator('label').filter({ hasText: /^\s*Customer/ }).first(); await expect.poll(async () => (await f.innerText()) + (await f.locator('input').first().inputValue().catch(() => ''))).toContain(m[1]); });
 act(new RegExp(`^Create a new work order for ${Q}(?: on asset ${Q})? \\(work order (ST-[\\w-]+)\\)`), async (x, m) => { const co = await custId(x, m[1]); if (!m[2] && !Object.values(x.assets).some((a) => a.co === co)) { const n = (await H.call(x.s, `/api/vehicles?company_id=${co}`)).j; x.notes.push('assets ' + JSON.stringify(n).slice(0, 80)); }
   await x.page.goto(`${APP}/workorders`); await x.page.waitForTimeout(4000); await x.page.locator('button:visible').filter({ hasText: /^\s*(add )?create work order\s*$/i }).first().click(); await x.page.waitForTimeout(2000); await pickCustomer(x, m[1]);
   const d = H.dlg(x.page); const af = d.locator('label').filter({ hasText: /^\s*(Asset|Unit)/ }).first(); if (m[2] || !/\w{3,}/.test((await af.locator('input').first().inputValue().catch(() => '')) + (await af.innerText()).replace(/Asset|Unit|arrow_drop_down|\*/g, ''))) { await af.click(); await x.page.waitForTimeout(1200); await x.page.locator('.q-menu:visible .q-item').filter(m[2] ? { hasText: m[2] } : {}).first().click(); await x.page.waitForTimeout(800); }
   await d.locator('button').filter({ hasText: /^\s*(save|create)\s*$/i }).last().click(); await x.page.waitForURL(/\/workorders\/[0-9a-f-]{36}/, { timeout: 40000 }); const id = x.page.url().match(/[0-9a-f-]{36}/)![0]; await x.page.waitForTimeout(3000); const v = await A.view(x.s, id); x.jobs[m[3]] = { id, number: v.display_number, ps: false, co }; await H.openJob(x.page, id); });
-see(/^No ["“]New Customer["”] button is offered/, async (x) => { await expect(x.page.locator('main tbody tr').first()).toBeVisible({ timeout: 20000 }); await expect(x.page.locator('button:visible').filter({ hasText: /new customer/i })).toHaveCount(0); });
+see(/^No ["“]New Customer["”] button is offered/, async (x) => { await expect(x.page.locator('main tbody tr:visible').first()).toBeVisible({ timeout: 20000 }); await expect(x.page.locator('button:visible').filter({ hasText: /new customer/i })).toHaveCount(0); });
 see(/^No ["“]Edit Customer["”] action is offered/, async (x) => { await expect(x.page.locator('i:visible, button:visible').filter({ hasText: /^\s*edit_note\s*$/ })).toHaveCount(0); });
 see(/^The new part sale window or page opens\.$/, async (x) => { await expect.poll(() => tTitle(x)).toMatch(/new part sale/i); });
 see(/^The (Edit Customer|New Work Order|Add Address) window stays open(?:: .*)?\.$/, async (x, m) => { await x.page.waitForTimeout(800); expect(await tTitle(x)).toMatch(new RegExp(m[1], 'i')); return tTitle(x); });
@@ -191,4 +194,15 @@ see(/^The tax is deleted(?: and is no longer listed)?\.$/, async (x) => taxGone(
 export async function openAsset(x: X, u: string, p = x.page) { const a = x.assets[u]; if (!a) throw new Error('unknown asset ' + u); await p.goto(`${APP}/customers/vehicle/${a.id}/work-orders?companyId=${a.co}`, { waitUntil: 'domcontentloaded' }); await p.locator('[data-test-id=button_edit_vehicle]').or(p.locator('[data-test-id=vehicle_tab_work-orders]')).first().waitFor({ timeout: 30000 }); await p.waitForTimeout(2500); }
 act(new RegExp(`^(?:Open|Reopen) (?:the )?asset ${Q}`), async (x, m) => openAsset(x, m[1]));
 act(/^Click the edit icon beside the asset's name(?: again)?(?: \(.*\))?\.$/, async (x) => { await x.page.locator('[data-test-id=button_edit_vehicle]').click(); await expect.poll(() => tTitle(x)).toMatch(/Edit Asset/); await x.page.waitForTimeout(1500); });
-pre(/^Have an? .*asset ["“]/, async () => { throw new Error('asset sentence not read'); });
+
+
+// an asset whose sentence also gives it a Ship To: the customer (with its asset) is made first, then the Ship To is set on the asset's own page
+pre(new RegExp(`^Have (?:a|another|a second) (?:customer|second customer) created for this test, ["“]([^"”]+)["”].*(?:assets?|Unit [AB]["”],) .*(?:whose Ship To is|each with Ship To|["”] with Ship To) ["“]`), async (x, m) => { const t = m.input!; await makeCustomer(x, t.replace(/,? (?:whose|each with|with) Ship To (?:is )?["“][^"”]+["”]/g, ''), m[1]); const ad = t.match(/(?:whose Ship To is|each with Ship To|["”] with Ship To) ["“]([^"”]+)["”]/)![1]; const us = Object.keys(x.assets).filter((u) => t.includes(`"${u}"`)); if (!us.length) throw new Error('asset sentence not read'); for (const u of us) await assetShip(x, u, ad); });
+pre(new RegExp(`^Have an asset ["“]([^"”]+)["”] of ["“]([^"”]+)["”] whose Ship To is ["“]([^"”]+)["”]`), async (x, m) => { await makeAsset(x, m[2], m[1]); await assetShip(x, m[1], m[3]); });
+see(new RegExp(`^${Q} is listed\\.$`), async (x, m) => { if (/taxes/.test(x.page.url())) { await taxRow(x.page, m[1]); return m[1] + ' in the taxes list'; } const r = (await listRows(x)).find((y) => y.name === m[1]); expect(r).toBeTruthy(); return JSON.stringify(r); });
+act(/^In Name, type ["“]([^"”]+)["”] and wait for the list ["“]From other customers["”]\.$/, async (x, m) => { await typeIn(x, 'Name', m[1]); await x.page.waitForTimeout(2500); });
+
+// The browser's Back button only makes sense after moving through the app by its own menu (a page opened by address leaves the app when going back)
+const menu = async (p: any, t: string) => { await p.locator('header').getByText(t, { exact: true }).first().click(); await p.waitForTimeout(3500); };
+(custom['10007809'] ||= {}).step = { ...(custom['10007809']?.step || {}), 1: async (x) => { const p = x.page; const n = Object.values(x.custs)[0].name; await p.goto(`${APP}/workorders`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(4000); await menu(p, 'Customers'); await p.locator('main').getByText('Search', { exact: true }).first().click().catch(() => {}); await p.waitForTimeout(600); await p.locator('main input:visible').first().fill(n); await p.waitForTimeout(3500); await p.locator('main tbody tr:visible').filter({ hasText: n }).first().click(); await p.waitForURL(/customers\/[0-9a-f-]{36}/); await p.waitForTimeout(3500); } };
+(custom['10007810'] ||= {}).step = { ...(custom['10007810']?.step || {}), 1: async (x) => { await x.page.goto(`${APP}/customers`, { waitUntil: 'domcontentloaded' }); await x.page.waitForTimeout(4000); await menu(x.page, 'Work Orders'); } };

@@ -81,3 +81,6 @@ export const saveCust = async (page: Page) => { await page.locator('[data-test-i
 
 /** A second browser tab with the same time limits as the first (a new tab has none, so a click on something already gone would wait for ever). */
 export async function newTab(page: Page): Promise<Page> { const p = await page.context().newPage(); p.setDefaultTimeout(25_000); return p; }
+
+/** The Change Customer arrows show only while the pointer is over the Customer card. */
+export async function overCard(p: Page) { await p.locator('[data-test-id=link_customer_card_name]').first().hover({ timeout: 8000 }).catch(() => {}); await p.waitForTimeout(500); }
