@@ -1,0 +1,10 @@
+import { start, T, TAG } from './lib.mjs';
+const { page, dump, step, go, dlg, pop, vals, log, done } = await start('w36', '/customers');
+const set = async n => { await page.locator('header, .q-header').getByText('AS', { exact: true }).last().click(); await page.waitForTimeout(800); await page.locator('.q-menu:visible').getByText('Settings', { exact: true }).click(); await page.waitForTimeout(2500); await page.getByText(n, { exact: true }).last().click(); await page.waitForTimeout(3000); };
+await step('ibs', async () => { await set('IBS'); log('IBS', page.url(), (await dump('ibs')).slice(540, 1300)); });
+await step('api', async () => { await page.getByText('Open API', { exact: true }).last().click(); await page.waitForTimeout(3000); log('OPEN API', page.url(), (await dump('openapi')).slice(540, 1300)); });
+await step('roles', async () => { await page.getByText('Roles & Permissions', { exact: true }).last().click(); await page.waitForTimeout(3000); log('ROLES', page.url(), (await dump('roles')).slice(540, 1000)); });
+await step('views', async () => { await page.locator('header, .q-header').getByText('Work Orders', { exact: true }).first().click(); await page.waitForTimeout(3500); log('WO BTNS', await page.locator('button:visible').evaluateAll(e => e.map(x => (x.innerText || '').trim().slice(0, 25) + '|' + (x.getAttribute('aria-label') || '')).slice(4, 22))); });
+await step('schedule', async () => { await page.locator('header, .q-header').getByText('Schedule', { exact: true }).first().click(); await page.waitForTimeout(4500); log('SCHEDULE', page.url(), (await dump('schedule')).slice(100, 900)); log(await page.locator('button:visible').evaluateAll(e => e.map(x => (x.innerText || '').trim().slice(0, 25) + '|' + (x.getAttribute('aria-label') || '')).slice(4, 26))); });
+await step('vendors', async () => { await page.locator('header, .q-header').getByText('Parts', { exact: true }).first().click(); await page.waitForTimeout(2500); await page.getByText('Vendors', { exact: true }).last().click(); await page.waitForTimeout(3000); log('VENDORS', page.url(), (await dump('vendors')).slice(300, 700)); });
+await done();

@@ -1,0 +1,5 @@
+// Settings → Work Orders tab labels; New Asset from New Work Order; Keep This Address / Use This Customer window (an address equal to the customer's own); suggestions list.
+import { start, T, TAG } from './lib.mjs'; import { CO } from './seed.mjs';
+const { page, dump, step, go, dlg, pop, vals, fld, log, done } = await start('w49', '/customers');
+await step('sugg', async () => { await go('/customers/' + CO + '/work-orders', 1800); await page.locator('[data-test-id="button_edit_customer"]').click(); await page.waitForTimeout(1500); await fld(dlg(), /^Ship To/).click(); await page.waitForTimeout(900); await page.locator('.q-menu:visible').getByText('Add Address', { exact: true }).click(); await page.waitForTimeout(1000); const i = fld(dlg(), /^Name/).locator('input').first(); await i.click(); await page.keyboard.type('Abbott', { delay: 90 }); await page.waitForTimeout(2500); log('SUGG', T((await page.locator('.q-menu:visible, [role=listbox]:visible').allInnerTexts()).join('|')).slice(0, 300)); await dump('sugg'); });
+await done();

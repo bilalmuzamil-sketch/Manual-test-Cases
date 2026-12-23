@@ -1,0 +1,5 @@
+// US location: Add Address labels for a US customer (own, new), then IBS Batches bulk menu, Sales Tax date presets.
+import { start, T, TAG } from './lib.mjs';
+const { page, dump, step, go, dlg, pop, vals, fld, log, done } = await start('w40', '/customers');
+await step('us', async () => { await go('/customers', 2500); log(await page.locator('button:visible').evaluateAll(e => e.map(x => (x.innerText || '').trim().slice(0, 25) + '|' + (x.getAttribute('data-test-id') || '')).slice(3, 14))); await page.locator('button:visible').filter({ hasText: /New Customer/i }).first().click(); await page.waitForTimeout(1500); log('NEW CUST', await vals('.q-dialog')); await fld(dlg(), /^Ship To/).click(); await page.waitForTimeout(900); await page.locator('.q-menu:visible').getByText('Add Address', { exact: true }).click(); await page.waitForTimeout(1200); log('ADD US', await pop(100), await vals('.q-dialog')); await dump('us-add'); await fld(dlg(), /^State/).click(); await page.waitForTimeout(800); log('STATES', T((await page.locator('.q-menu:visible').allInnerTexts()).join('|')).slice(0, 160)); });
+await done();

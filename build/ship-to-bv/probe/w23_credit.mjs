@@ -1,0 +1,5 @@
+// Work order with a $100 part, invoiced, then the Issue Credit window with parts (saved on MY record) and the credit memo screens.
+import { start, T, TAG } from './lib.mjs'; import fs from 'fs'; import { makeWO, finishWO } from './seed.mjs';
+const { page, dump, step, go, dlg, pop, vals, fld, log, done, OUT, api } = await start('w23', '/customers');
+await step('seed', async () => { const id = await makeWO(api, log, {}); fs.writeFileSync(`${OUT}/wo.id`, id); const w = await api('GET', `work-orders/${id}`); await go('/workorders/' + id + '/lines', 3000); await page.locator('[data-test-id^="button_line_expand"], tbody tr').first().click().catch(() => {}); await page.waitForTimeout(900); await page.locator('[data-test-id="button_add_part"]').first().click(); await page.waitForTimeout(2500); log('ADDPART', (await dump('add-part-inline')).slice(560, 1700)); log(await page.locator('input:visible').evaluateAll(e => e.map(x => [x.getAttribute('aria-label'), x.placeholder, x.getAttribute('data-test-id')].join('|')))); });
+await done();
