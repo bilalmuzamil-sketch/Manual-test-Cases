@@ -1,6 +1,6 @@
 # Ship To (epic SV-13430) - handover for build verification
 
-**Status: DRAFT. Not to be started until the QA lead passes it on** (the change list of 22 Dec 2026 must be in TMS first).
+**Status: READY, 23 Dec 2026.** The tests are in TMS and match PRD version 36.
 
 ## What to do
 Verify the Ship To test cases on the test site: every precondition can be set up, every step can be done by hand with the on-screen words the case uses, and record what the site does. Expected results come from the PRD and stay as they are; where the site differs, report it to the QA lead with a picture and the version. Do not create Jira tickets.
@@ -19,10 +19,12 @@ Verify the Ship To test cases on the test site: every precondition can be set up
 | Project notes | `build/founder-mode/ship-to/PROJECT-STATE.md` |
 
 ## Before you start
-- Check the site version (it was v26.50.3-2d2209a on 22 Dec). **Version 36 of the PRD was not on that build:** the "Show all" list and the 500 limit were missing, so those five cases can only pass after a new build. The data for them is ready (25, 501 and 500 estimates: ST-V36-2, -4, -5). Do not press "Update All" or "Just The Saved Address" on those before the case itself is run.
+- Check the site version (it was v26.50.3-2d2209a on 22 Dec). **Version 36 of the PRD was not on that build:** the "Show all" list and the 500 limit were missing, so C10007847 (order of the list), C10007848 (first 10 and "Show all") and C10007850 (refused above 500) are expected to need a new build. C10007849 (exactly 10) and C10007851 (exactly 500) are the edges of the same rules: check them on that new build too, because C10007851 changes all 500 estimates and can be run only once per data set. The data for them is ready (25, 501 and 500 estimates: customers ST-V36-2 Shop, ST-V36-4 Shop and ST-V36-5 Shop). Do not press "Update All" or "Just The Saved Address" on those before the case itself is run.
 - Sign-ins are the QA lead's to give. Keep them in /tmp, never in the repository. Never type an Intuit password and never sign out of QuickBooks.
 - Cases in the folder "To be Run On Staging" are not for now: they run on staging once Ship To is there, against the 22 Dec pictures attached to them.
-- Cases in "Not runnable by a manual tester" are not for a person.
+- Cases in "Not runnable by a manual tester" are not for a person. Four are new (C10007825, C10007826, C10007838, C10007839) and are not in run 70.
+- C10007827 (Create Invoice with no internet) is held on question 40 to the PO.
+- The developer's handoff with a 20-minute walkthrough video is on Jira SV-14691 (22 Dec 2026). It shows the main flows, not QuickBooks. Use it to learn the screens, never as an expected result.
 
 ## Things worth knowing
 - **"Require Review Before Completion"** (Settings -> Work Orders, whole organisation) must be off for "Create Invoice" on the lines bar. Turn it back on afterwards. In automated runs the switch had not saved after 15 seconds: flip it by hand and reload to check.

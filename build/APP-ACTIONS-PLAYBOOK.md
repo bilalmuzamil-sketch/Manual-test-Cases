@@ -3369,7 +3369,7 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 | | Canada | United States |
 |---|---|---|
 | Staging | Staging Heavy Duty - 9919 → "STAGING Canada" (9341456794918254) | Las Goku → "QA 2 US" (9341457600987037), Automated Sales Tax on |
-| Ship To test site (qb1 / sv13430) | South Dallas Service Center → "QA 1 CA" (9341457601009222), proven by ids and counts | US location being connected to "QA 1 US" (9341457601040853): see `build/founder-mode/ship-to/qb1-us-location-2026-12-22/` |
+| Ship To test site (qb1 / sv13430) | South Dallas Service Center → "QA 1 CA" (9341457601009222), proven by ids and counts | "ZZAUTOTEST Ship To US" (San Francisco) → "QA 1 US" (9341457601040853), connected and proven 22 Dec 2026: see `build/founder-mode/ship-to/qb1-us-location-2026-12-22/` |
 | How the app sends tax (source 9bacf397) | one tax line per rate, amounts "exclusive of tax" | one tax code plus the total tax |
 | Refund of a new credit | credit memo + Cheque + $0.00 payment | same route in the source (credit memo + Check); not yet seen live |
 | Invoice form | "Billing address", "Shipping to" | "Bill to"; "Add shipping info" when there is none |

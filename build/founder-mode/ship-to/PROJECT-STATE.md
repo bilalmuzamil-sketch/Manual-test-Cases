@@ -201,3 +201,9 @@ not shared yet).
 - **Written to TMS (QA lead's yes, 22 Dec):** C10007813 (step 1 and results) and new **C10007818** "Create Invoice on the lines bar uses the Ship To just picked" (draft key V35-12). Run 70 now holds 441 cases, all untested. Rule 142 comparison: only these two changes, no result touched. Evidence: `tms-2026-12-22b/result-2026-12-22.json`.
 - **PRD v36 (22 Dec 15:43 UTC)** read and diffed (`sources/PRD-DIFF-v35-to-v36-2026-12-22.txt`): S10-R9 (documents the user can't edit first; first 10, then "Show all") and S10-N5 (Update All refused above 500). No earlier case contradicts them; five drafts V36-1..V36-5, question 42 drafted. **The suite is NOT current with v36 until the change list is approved and written.**
 - QuickBooks US and Canada side by side: `quickbooks-matrix/QUICKBOOKS-US-CANADA-MATRIX.md`.
+
+## 23 Dec 2026 - change list written to TMS (QA lead: "Yes, do all of it for Ship To")
+- 21 cases reworded, 33 created (C10007819-C10007851; map in `tms-2026-12-22b/write-state-2026-12-23.json`), C10005546 and C10005547 taken out of run 70 and soft-deleted (copies `tms-2026-12-22b/retired-copy-*.json`). C10007825, C10007826, C10007838, C10007839 sit in "Not runnable by a manual tester" and are not in run 70.
+- Questions 40-43 added to the Ship To question page; only C10007827 is held (question 40).
+- PRD still v36 at the write (last edit 22 Dec 15:43 UTC). Developer's QA handoff on SV-14691 read (video subtitles in full): no change to any case.
+- Handover for build verification: `build/handoffs/SHIP-TO-FOR-BUILD-VERIFICATION-2026-12-22.md` (READY).
