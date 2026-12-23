@@ -1,0 +1,5 @@
+// Reports → QB Unexported at this LOC: which of my documents are waiting, and with what message. Then my CM customer's Invoices tab: credit numbers. Read only.
+import { go2 } from './flib.mjs'; import fs from 'fs'; const CC = process.env.CC; const { page, step, go, log, done, T } = await go2('w162-' + CC); const S = JSON.parse(fs.readFileSync(`${process.env.OUT}/cm-${CC}.json`));
+await step('rep', async () => { await page.locator('header, .q-header').getByText('Reports', { exact: true }).first().click(); await page.waitForTimeout(2000); await page.getByText('QB Unexported', { exact: true }).last().click(); await page.waitForTimeout(4500); log('UNEXPORTED', await page.locator('tbody tr').evaluateAll(e => e.map(x => x.innerText.replace(/\s+/g, ' ').trim()).filter(x => /SV-13430/.test(x)))); });
+await step('cust', async () => { await go('/customers/' + S.co + '/work-orders', 2500); await page.locator('.q-tab').filter({ hasText: /^Invoices/ }).first().click(); await page.waitForTimeout(3000); log('ROWS', await page.locator('tbody tr').evaluateAll(e => e.map(x => x.innerText.replace(/\s+/g, ' ').trim()).filter(x => x))); });
+await done();

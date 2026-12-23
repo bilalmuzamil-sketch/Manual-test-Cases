@@ -1,5 +1,7 @@
 # Ship To: every on-hold test, what releases it, and what was done (23 Dec 2026)
 
+**UPDATE 10:50 UTC: the QA lead said yes to everything asked below. 14 of the 16 were run and passed, C10007838 and C10007839 wait for a QuickBooks sign-in, C10005783/C10005784/C10005595 are Ready, C10005574 is retired, the message to Dipesh is sent. Now 34 on hold: see the last section of `FINDINGS-2026-12-23.md`. The table is the state of the morning.**
+
 QA lead, 23 Dec 2026: "No on hold test case should be on hold without something that can release them and we must have done something to get them released."
 
 | Tests | How many | What releases them | What we did |

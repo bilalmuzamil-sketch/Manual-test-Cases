@@ -1,0 +1,5 @@
+// Proof for C10005678: what my limited person may do, and what the site answers them.
+import { start } from './lib.mjs'; import { CO } from './seed.mjs'; const { page, log, done, api } = await start('w149', '/customers'); const m = x => JSON.stringify(x).replace(/[\w.+-]+@[\w.-]+/g, '<e>');
+const r = await api('POST', 'switch-user', { user_id: 'aeb10526-4d37-469e-bf58-02dc90de9bcd' }); log('SWITCH', r.s, Object.keys(r.d), 'person', m(r.d).match(/Test-SV-13430[^"]*","[^"]*":"[^"]*"/)?.[0], 'permissions', (r.d.role?.fePermissions || []).map(p => p.name).filter(n => /customer|workOrder/i.test(n)));
+for (const p of ['fe-permissions', 'taxes', `customers/${CO}/ship-to-addresses`]) { const x = await api('GET', p); log(p.slice(0, 14), x.s, m(x.d).slice(0, 160)); }
+const x = await api('POST', `customers/${CO}/ship-to-addresses`, { name: 'Test-SV-13430 Perm 2', address_1: '79 Permission Way', city: 'Kelowna', state_or_province: 'British Columbia', postal_code: 'V1Y 9T1', country_code: 'CA' }); log('ADD DIRECTLY', x.s, m(x.d).slice(0, 200)); await done();

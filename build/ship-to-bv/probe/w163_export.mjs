@@ -1,0 +1,5 @@
+// US location, Reports → QB Unexported: click Export on MY OWN rows only (invoice P-443 first, then credit CM-4419).
+import { go2 } from './flib.mjs'; const { page, step, log, done, toast } = await go2('w163');
+await step('rep', async () => { await page.locator('header, .q-header').getByText('Reports', { exact: true }).first().click(); await page.waitForTimeout(2000); await page.getByText('QB Unexported', { exact: true }).last().click(); await page.waitForTimeout(4500); const rows = async () => page.locator('tbody tr').evaluateAll(e => e.map(x => x.innerText.replace(/\s+/g, ' ').trim()).filter(x => /SV-13430/.test(x)).map(x => x.slice(0, 190)));
+  for (const n of ['P-443', 'CM-4419']) { const r = page.locator('tbody tr').filter({ hasText: n }).filter({ hasText: 'Test-SV-13430' }).first(); if (!(await r.count())) { log(n, 'not listed'); continue; } await r.getByText('Export', { exact: true }).click(); await page.waitForTimeout(9000); log(n, await toast(), await rows()); } });
+await done();

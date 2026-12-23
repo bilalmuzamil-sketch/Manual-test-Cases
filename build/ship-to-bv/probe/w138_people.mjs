@@ -1,0 +1,6 @@
+// Read only: which staff roles exist and how many people hold them (no names logged); the roles list request the Roles screen makes.
+import { start } from './lib.mjs'; const { page, log, done, api, step } = await start('w138', '/customers');
+const st = await api('GET', 'staff?limit=300'); const S = st.d?.collection || []; log('STAFF', S.length, Object.keys(S[0] || {}).join(',')); const c = {}; for (const s of S) c[s.role_label] = (c[s.role_label] || 0) + 1; log(c);
+page.on('request', r => { if (/api\/.*role|permission/i.test(r.url())) log('REQ', r.method(), r.url().replace(/https:\/\/[^/]+/, '').replace(/[0-9a-f-]{36}/, '<id>')); });
+await step('roles', async () => { await page.locator('header, .q-header').getByText('AS', { exact: true }).last().click(); await page.waitForTimeout(800); await page.locator('.q-menu:visible').getByText('Settings', { exact: true }).click(); await page.waitForTimeout(2000); await page.getByText('Roles & Permissions', { exact: true }).last().click(); await page.waitForTimeout(3000); log('ROWS', await page.locator('tbody tr').evaluateAll(e => e.map(x => x.innerText.replace(/\s+/g, ' ').slice(0, 50)))); log('BUTTONS', await page.locator('main button:visible').evaluateAll(e => [...new Set(e.map(x => x.innerText.trim()))])); });
+await done();

@@ -1045,3 +1045,13 @@ A new work order made through the outside connection answers "201 Created", not 
 ## L0063 — A checked label must be SEEN with the test's own set-up, and a report about one test means searching all tests (Ship To, 2026-12-23)
 C10007815 was marked ready though its tax hint had never been seen; with the set-up it describes the hint does not show. And a message about one test (C295) led to seven with the same step. Copy all test texts once (`GET /cases/{id}`, 14,601 tests, about 25 minutes, the TMS slows it) and search them locally.
 A new, empty work order opens the "New Line" window by itself after a few seconds: close it before using the Customer card.
+
+## L0064 — Running tests a tester cannot do by hand: traps met (Ship To, 2026-12-23)
+- "Schedule → Create & Edit" carries customer editing on the server: a role used to prove a refusal must have neither right.
+- A search row can be another customer's asset with the name you look for: read the row's type before writing to it.
+- Compare "nothing shows" with a control that does show something; the first control was empty and proved nothing.
+- A Canadian location defaults to Canada: prove "Country reads Canada" on a customer whose own country is the United States.
+- The Issue Credit window opens with every part ticked: clicking a part un-ticks it.
+- Two documents of one customer sent to QuickBooks at the same moment clash; Reports → QB Unexported → Export sends them again, the invoice first.
+- QuickBooks accepts no colon in a customer name: a safe way to make the sync of our own invoice fail.
+- Before blaming the build or asking the product owner, read the developer's pushed but not installed version.

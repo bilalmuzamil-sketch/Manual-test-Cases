@@ -3270,3 +3270,9 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 - Waiting on Dipesh: the four changes of the 22 Dec thread on the test site (C10007848 "Show all" and the five above).
 - For the next Bill To check: qb1 no longer holds the Bill To example records named in C10000673, C10000848, C10000852, C10005956, C10006519, C10006523.
 - Waiting on the release: 16 staging tests.
+
+## 2026-12-23, 10:50 UTC — Ship To after "Yes to all" (details: last section of `build/ship-to-bv/FINDINGS-2026-12-23.md`)
+- Waiting on the QA lead: a new QuickBooks sign-in (C10007838, C10007839).
+- Waiting on Dipesh (message sent in the Ship To thread): his 23 Dec version on sv13430 (C10007807, C10007815, C10007829, C10007830, C10007847, C10007848, C10007850, and the new C10007881-C10007885); two paid work orders back to Complete (C10005698, C10006539); one old address (C10005594).
+- Waiting on Chris Ward: question 40 (C10007827), 44 (C10005699), 45 (C10005674, C10005675).
+- Waiting on Ship To reaching staging: 16 staging tests; step 4 of C293-C299 (approved).
