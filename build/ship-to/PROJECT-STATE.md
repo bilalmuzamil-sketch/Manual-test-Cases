@@ -12,9 +12,9 @@
 ## Sites
 | Site | Version 23 Dec | Ship To | Use |
 |---|---|---|---|
-| https://sv13430.qa.shopview.com | v26.50.4-8e20e02 | yes | main; customer portal + Open API enabled (Dipesh) |
-| https://qb1.qa.shopview.com | v26.50.3-2d2209a | yes | QuickBooks. **Same API and data as sv13430** (sv13430api) |
-| https://app.staging.shopview.com | v26.50.4-7958ca9 | **NO** (0 of 1,114 served files) | after release only |
+| https://sv13430.qa.shopview.com | v26.52.0-4188232 (12:02 UTC; 8e20e02 in the morning) | yes | main; customer portal + Open API enabled (Dipesh) |
+| https://qb1.qa.shopview.com | v26.52.0-4188232 (12:02 UTC) | yes | QuickBooks. **Same API and data as sv13430** (sv13430api) |
+| https://app.staging.shopview.com | v26.52.0-d84343c (12:02 UTC) | **NO** (0 of 1,114 served files) | after release only |
 - Dipesh will redeploy sv13430 with PRD v34–v36 once his self-review is approved (Slack 23 Dec 14:11 +04), with a heads-up. Read app-version before every batch.
 
 ## QuickBooks (QA lead's order 23 Dec: "Anything related to QB for this feature needs to be tested here: https://qb1.qa.shopview.com/ … The rest including the customer portal … and accounting hub related things can be tested here: https://sv13430.qa.shopview.com/")

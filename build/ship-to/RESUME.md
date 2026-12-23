@@ -1,5 +1,10 @@
 # Ship To — RESUME
-## NOW (23 Dec 2026 10:45 UTC) — READY, DO NOT START: wait for the QA lead's green flag (W17)
+## NOW (23 Dec 2026 12:10 UTC) — READY, DO NOT START: wait for the QA lead's green flag ("Do not start until I ask you", 23 Dec 12:00 UTC)
+- **Sign-ins (his message of 12:00 UTC):** sv13430 + qb1 same value as before, ENDS 23 Dec 15:24 UTC (20:24 his time) · Staging new value, ends 24 Dec 11:50 UTC · QuickBooks in /tmp/intuit/qb-shipto-1223.json (102 cookies, copied ~11:58 UTC) NOT OPENED: each use moves the shared session on and can sign the build verification session out; open it only when the QuickBooks tests start, from this file, blocking only sign-OUT requests, and save it back.
+- **Site version moved: sv13430 and qb1 v26.52.0-4188232** (was 8e20e02 / 2d2209a); the served Ship To screen code is the same size with the same texts as this morning, no "Show all" in it ⇒ Dipesh's Update All list change is not on screen; server-side changes (tax delete, history) unknown until tried. Staging v26.52.0-d84343c, still no Ship To. Run 70 unchanged since 11:05 UTC (449 Untested · 14 Passed · 12 Retest · 2 Skipped). All stories still Code Review.
+- The QA lead asked Dipesh (Slack 14:51 +04) to deploy those changes and to make three records: S13430-20918 and S13430-20950 back to Complete, and a Canada/Texas address on Test-SV-13430 Shop A.
+
+## (earlier) 23 Dec 2026 10:45 UTC
 **His decisions (23 Dec):** TMS Evidence Run (Rule 168) · General scope (Rule 110) · NO PRD comparison, trust the tests as written (Rule 81; so results say nothing about PRD v36 agreement) · also run the 16 held "one direct run in the test browser" tests, each result saying how it was done.
 **Sign-in:** saved 10:40 UTC in /tmp/qa-cookies/sv13430-sso.txt + qb1-sso.txt (earlier values lived ~9–24 h; re-check first). Both sites checked with tests/00-signin.spec.ts: admin, Fort Worth Fleet Center.
 **On the green flag:**

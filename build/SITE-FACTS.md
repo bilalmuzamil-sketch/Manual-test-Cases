@@ -7,6 +7,7 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 
 ## sv13430 — https://sv13430.qa.shopview.com (Ship To, epic SV-13430)
 - **23 Dec 2026 (L0929):** v26.50.4-8e20e02 (deployed 23 Dec 05:49 UTC); Ship To on; customer portal and Open API enabled (Dipesh, Slack 22–23 Dec); QuickBooks tests → qb1. PRD v34–v36 changes not on it yet (Dipesh deploys after his self-review, with a heads-up). API host sv13430api.qa.shopview.com. Signed in 23 Dec 10:41 UTC: admin, Fort Worth Fleet Center, 60 permissions (Staging admin 113); **QuickBooks is connected per location: South Dallas Service Center (QA 1 CA, Canada) and ZZAUTOTEST Ship To US (QA 1 US) yes, Fort Worth no** (read 23 Dec 10:46 UTC); test QuickBooks on qb1, everything else (portal, AccountingHub) here (QA lead). One shared QuickBooks login: a second sign-in signs the first out.
+- **23 Dec 12:02 UTC: sv13430 and qb1 moved to v26.52.0-4188232**, Ship To screen code unchanged (same texts and size, no "Show all"); Staging v26.52.0-d84343c, no Ship To.
 - **qb1 since 22 Dec carries the Ship To branch** (v26.50.3-2d2209a, QuickBooks ready — Dipesh). **Staging has no Ship To** (v26.50.4-7958ca9, 0 of 1,114 served files, 23 Dec).
 
 ## qb1 — https://qb1.qa.shopview.com (API sv12289api until 16 Dec; **sv13430api since 22 Dec = the Ship To site's own data**) · Bill To QA site · TMS run 62
