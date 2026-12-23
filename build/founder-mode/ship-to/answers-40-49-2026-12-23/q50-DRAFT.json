@@ -1,0 +1,26 @@
+{
+ "n": 50,
+ "story": "Story 5 (Ship To on the Customer card)",
+ "title": "After a Ship To change failed to save, how can staff create the invoice?",
+ "where": "Ship To PRD version 37, S5-E3 and Story 5 Error Handling",
+ "stem": "A Ship To change could not be saved. The field goes back to the earlier Ship To, and Create Invoice shows \"Invoice not created. The Ship To change could not be saved.\" What happens when staff click Create Invoice a second time?",
+ "context": "S5-E3 says that clicking Create Invoice creates no invoice after a failed change. It does not say when that ends. Read literally, staff could be unable to invoice until they pick a Ship To again or reload the page.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "The message shows once. The next click creates the invoice with the Ship To shown in the field.",
+   "why": "staff have been warned, the field shows the Ship To that will be used, and nobody gets stuck"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "The message shows on every click until a Ship To is picked and saved, or the page is reloaded.",
+   "why": ""
+  }
+ ],
+ "area": "Ship To",
+ "held_cases": [],
+ "pictures": [],
+ "waiting": 0
+}

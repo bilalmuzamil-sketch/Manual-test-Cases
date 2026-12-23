@@ -16,6 +16,9 @@ Page: https://claude.ai/artifact/D96vmL5PwxUjYoHpeFc8CP (PRD Review session shee
 | Q10 | S13-R3, S13-R4, Release day | Taken back by the PRD Review session, 22 Dec 2026 (page LBx2vbYk8jbWT5DFmtd8EK): the claim was wrong, a part sale credit already sends ShopView's tax. No answer needed | withdrawn | - | CLOSED, no case |
 | Q11 | S7-R10 | Taken back by the PRD Review session, 22 Dec 2026 (same page): the build follows S7-R10. No answer needed | withdrawn | 10005891 (unchanged) | CLOSED |
 | Q12 | S8-R5, S9-E1, Reverse | A. "Go back to the usual tax quietly, same as Q4 for split and reopen. Added to S8-R5 (PRD v34). No build change." (Chris Ward, 22 Dec 2026) | keep-today (quiet fallback) | C10007819 | CASED 23 Dec 2026 |
+| Q13 | S3-N3, S5-R10, S6-N1 | A. Compare Address 2 too, so both suites can be saved. Small build change for Dipesh. (Chris Ward, 23 Dec 2026) | decision | V37-1, V37-2, V37-3, V37-4, V37-5 | DRAFTED 23 Dec 2026 (not yet in TMS) |
+| Q15 | S13-R4 | A. S13-R4 rewritten with the suggested wording; nothing to build. (Chris Ward, 23 Dec 2026) | decision | 10005767, 10007835, V37-14 | DRAFTED 23 Dec 2026 (not yet in TMS) |
+| Q16 | Release day | A. "Cancel" removed from the Release day line. No build change. (Chris Ward, 23 Dec 2026) | decision | 10005540, 10005542, 10005544 | CASED |
 | Stays-same row 2 | S9-R8 | Kept, by your answer in S9-R8. | keep-today | 10006535 | CASED |
 | Stays-same row 8 | S1-R11 | Changes as S1-R11 says. | decision | 10005540, 10005541, 10005542, 10005543, 10005544, 10005545 | CASED |
 | Stays-same row 9 | S3-R12 | Changes as S3-R12 says. | decision | 10005791, 10005792, 10005793, 10005794, 10005795, 10005796 | CASED |

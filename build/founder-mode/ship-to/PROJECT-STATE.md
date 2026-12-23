@@ -226,3 +226,10 @@ not shared yet).
 - Hourly check ended and deleted. PRD still v36 (last changed 22 Dec 15:43 UTC).
 - Three fixes after c9e7e74, read in the branch: 85f70a89d0 and ced47626d4 (tax "in use" refresh after a document is deleted; no visible change to C10007807/C10007829), 432980ce0a (a copied address's tax counts as given, not pre-selected: closes the gap C10007882 tests; and history shows the Ship To when the customer could not be read again). No test wording changes.
 - Handed to build verification: 12 waiting tests, 32 to repeat, C10005698, C10006539, C10005594.
+
+## 23 Dec 2026, afternoon - Chris answered 40-49; PRD v37; change list drafted, nothing written to TMS
+- Answers 40-49 all (a); PRD Review 13, 15, 16 all A; PRD v37 (13:34 UTC) carries them (`sources/PRD-DIFF-v36-to-v37-2026-12-23.txt`).
+- `answers-40-49-2026-12-23/CHANGE-LIST.md`: 7 tests changed, 18 new, none deleted. Readiness 0 problems, timing PASS. V37-9, V37-17, V37-18 cannot be run by hand (own folder, like C10007826).
+- Build changes still to come from the developer (not on v26.52.0-4188232): S3-N3/S5-R10/S6-N1 (Address 2), S4-R3, S5-E3, S10-N5 (message at once from Edit Customer).
+- Question 50 drafted (`q50-DRAFT.json`), not on the page.
+- C293-C299: the build verification session already corrected both remaining lines and told Vlad about C295; our draft message is not needed.
