@@ -5,7 +5,7 @@
 - Status page https://claude.ai/artifact/GcjUncRbdPxER8fc59qT3V refreshed every hour (scheduled task trig_01DCvxPupkNzPaGufmfvjcUy at :58): make_status_csv.py → upload both CSVs as assets → ArtifactData batch on datasets/tests + datasets/tickets. Page HTML = db files/index.html.
 - Order: main → AccountingHub / Public API / browser-only / QuickBooks → customer portal → Design (portal is on loan, so design is being finished now).
 
-## Left (everything that can run today HAS run; 413 Passed, 14 Failed on 8 defects)
+## Left (everything that can run today HAS run; 415 Passed, 14 Failed on 8 defects)
 - QuickBooks records: `run70/qb-prepared.json` says which work order / credit belongs to which test. They wait to be READ in QuickBooks with his new sign-in (company QA 1 CA, then QA 1 US). 10005767, 768, 10007835, 10007902 need the QuickBooks report before AND after: make their invoice only when signed in. 10005762 needs a 12% tax made in QuickBooks QA 1 CA first.
 - After 07:00 UTC 24 Dec: 10005760, 10005915 (`run70/overnight.json`: S13430-21729, S13430-21725).
 - 14 tests wait for Dipesh's new build (10007889-99, 827, 910, 911): `curl -s https://sv13430.qa.shopview.com | grep app-version`, today v26.52.0-4188232.

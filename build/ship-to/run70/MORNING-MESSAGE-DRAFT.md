@@ -1,6 +1,6 @@
 > STory Defects to be posted here … Keep on creating the story defects I will review them on Jira. … The Artifact needs to be updated every hour … Now continue unattended as I am going to sleep and keep yourself fully unblocked.
 
-**Ship To testing: everything that can run today has been run. 413 of the 501 tests passed, and 14 failed because of 8 faults.** The other tests each wait for something named below.
+**Ship To testing: everything that can run today has been run. 415 of the 501 tests passed, and 14 failed because of 8 faults.** The other tests each wait for something named below.
 
 Status page: https://claude.ai/artifact/GcjUncRbdPxER8fc59qT3V (refreshed every hour through the night)
 
