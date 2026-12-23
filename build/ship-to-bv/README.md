@@ -65,3 +65,5 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
 14. (23 Dec, 13:40 UTC) 13 corrections DONE. **State: 477 = 438 Ready · 4 not on the build · 33 on hold · 2 retired.** Waiting: a fresh QuickBooks sign-in ("Wait i will give you") → `probe/qb9_credits.mjs`; the QA lead sends the draft, Dipesh sets S13430-21557 → walk C10006539; Chris 40, 44, 45; Ship To on staging.
 
 15. (23 Dec, 14:10 UTC) C10006539 Ready. **439 Ready · 3 not on the build · 33 on hold · 2 retired.** Chris answered 40-49 (requirements v37). Proposed, waiting for a yes: reword C10005674, C10005675, C10005699; move C10007827 to not on the build (Dipesh). After Dipesh's four v37 changes land: walk C10007827, C10007815, C10007850, C10005582, C10005618, C10005821, C10005883, C10005654.
+
+16. (23 Dec, 13:55 UTC) QuickBooks credits read: C10007839 Passed; C10007838 all right but the country, which QuickBooks never displays for Canada → asked the QA lead. Still waiting for a yes: C10005674, C10005675, C10005699, C10007827.

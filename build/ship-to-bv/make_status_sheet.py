@@ -17,7 +17,7 @@ R=sorted(g['ready'],key=lambda x:(x[3],x[0])); n={}
 n['run']=tab('Run now',['Test','Title','Folder','Note'],[(x[0],x[4],N[str(x[3])],'New: can be run since 12/23/2026' if x[0] in NEW else '') for x in R],[13,75,48,22])
 def why(i,m):
     if 'run for the tester' in m: return ('Nothing: done','A tester can\'t do it by hand. Claude ran it on 12/23/2026: Passed','Nobody')
-    if i in (10007838,10007839): return ('On hold','Reading the address QuickBooks keeps on the credit; paused','QA lead')
+    if i==10007838: return ('On hold','All read and right on 12/23/2026 except the country, which QuickBooks does not display for a Canadian address: accept that?','QA lead')
     if i==10007827: return ('On hold','Chris answered 40 on 23 Dec: the message must show from Create Invoice. That build change','Dipesh')
     return ('On hold','Ship To must reach staging; the "before" values are already saved','The release to staging')
 n['hold']=tab('On hold',['Test','Title','State','Waiting for what','By whom'],[(x[0],x[4],*why(x[0],x[2])) for x in sorted(g['hold'])],[13,75,16,60,24])
