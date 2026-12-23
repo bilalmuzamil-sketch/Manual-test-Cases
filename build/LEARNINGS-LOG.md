@@ -369,3 +369,5 @@
 - **Dark-mode colours are written in the design** ("Colors and exact strings": row captions white at 80%): read computed colours from the page, never from a picture.
 - **A page can hang on its loader** with nothing pending (4–5 lanes at once): open it again; not a fault.
 - #ship-to #run-70 #quickbooks #harness #dark-mode #straight-away #one-use-record → L0931, L0803
+- **A step that keeps failing the same way after a fix: check that the fixed rule is the one that RUNS.** Two files carried the same step (rules13, rules21); the log's own locator text named the other one. The credit window's list is `select_credit_memo_payment_method`, its entries `option_credit_memo_payment_method_CASH` (capitals).
+- **A posted TMS result comment cannot be edited** (PATCH /results/<id> answers 404): post a corrected result on top.
