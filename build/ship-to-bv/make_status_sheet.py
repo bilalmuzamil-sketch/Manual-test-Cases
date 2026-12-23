@@ -26,7 +26,7 @@ RT={10005674:('The answer to question 45','Chris'),10005675:('The answer to ques
 na=sorted(g['na']); n['retest']=tab('Retest',['Test','Title','Waiting for what','By whom'],[(x[0],x[4],*RT.get(x[0],("The newest Ship To changes on the test site",'Dipesh'))) for x in na if x[1]==4],[13,75,60,14])
 n['new']=tab('New, not checked',['Test','Title','What is needed'],[(x[0],x[4],"The newest Ship To changes on the test site, then Claude checks them") for x in na if x[1]!=4],[13,75,65])
 n['retired']=tab('Retired',['Test','Title','Why'],[(x[0],x[4],'Retired, marked Skipped') for x in sorted(g['retired'])],[13,75,30])
-X='Steps can be followed on the Ship To test site (12/23/2026). Step 4 does not match staging yet: by staging's code the X still asks a question there.'
+X='Steps can be followed on the Ship To test site (12/23/2026). Not yet right on staging: the X there still asks a question.'
 T={293:'Apply minimum',294:'Apply maximum',295:'Apply actual (Automated)',296:'Apply no value',297:'Apply 0',298:'Apply negative value',299:'Apply value greater than 100'}
 n['seven']=tab('C293-C299',['Test','Title','State','To correct in the wording'],[(i,t,X,'After Save the customer\'s page stays open, not the list of customers; no "Creation/change was successful" message shows') for i,t in T.items()],[13,40,60,70])
 print(n, len(AFTER), [a for a in AFTER if a not in {x[0] for x in R}]); W.save(sys.argv[2])
