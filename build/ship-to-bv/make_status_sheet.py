@@ -4,7 +4,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font,PatternFill,Alignment
 g,N=json.load(open(sys.argv[1])); W=Workbook(); W.remove(W.active); L='https://tms.shopview.com/cases/%s'
 NEW={10006539,10005698,10007830,10007850,10007885,10007807,10007815,10007829,10007847,10007848,10007881,10007882,10007883,10007884,10005594,10005674,10005675,10005699,10007899,10007900,10007901,10007902,10007904}
-FAILS={10005890:'Step 3 fails today: after a merge from a work order both assets are still there. Mark it Failed; Dipesh is asked'}
+FAILS={10005890:'Do not run yet: step 3 expects a merge the app does not make when a work order is completed. Needs a decision by Chris'}
 def tab(name,head,rows,w):
     s=W.create_sheet(name); s.append(head)
     for c in s[1]: c.font=Font(bold=True,color='FFFFFF'); c.fill=PatternFill('solid',fgColor='1F4E78')
@@ -22,7 +22,7 @@ def why(i,m):
     return ('On hold','Ship To must reach staging; the "before" values are already saved','The release to staging')
 n['hold']=tab('On hold',['Test','Title','State','Waiting for what','By whom'],[(x[0],x[4],*why(x[0],x[2])) for x in sorted(g['hold'])],[13,75,16,60,24])
 M='The message "Invoice not created. The Ship To change is waiting for a connection." from Create Invoice'; A='Two suites in one building counted as two addresses (Address 2 compared too)'; H='The gray "Used before in" line for an address at the same street'
-RT={10007827:(M,'Dipesh'),10007898:(M+' on a part sale','Dipesh'),**{c:(A,'Dipesh') for c in (10007889,10007890,10007891,10007892,10007893)},10007894:(H+', in Edit Address','Dipesh'),10007895:(H+', once another tax is picked','Dipesh'),10007896:(H+', when a tax is picked first','Dipesh'),10007903:('A merge from a work order leaves both assets and gives the kept one no Ship To. Should it merge there?','Dipesh (question drafted, not sent)')}
+RT={10007827:(M,'Dipesh'),10007898:(M+' on a part sale','Dipesh'),**{c:(A,'Dipesh') for c in (10007889,10007890,10007891,10007892,10007893)},10007894:(H+', in Edit Address','Dipesh'),10007895:(H+', once another tax is picked','Dipesh'),10007896:(H+', when a tax is picked first','Dipesh'),10007903:('Completing a work order with another asset\'s VIN moves the work order only, it does not merge the assets. Should it?','Chris (question not on his page yet)')}
 n['retest']=tab('Not on the build',['Test','Title','Waiting for what','By whom'],[(x[0],x[4],*RT[x[0]]) for x in sorted(g['na'])],[13,75,60,14])
 n['retired']=tab('Retired',['Test','Title','Why'],[(x[0],x[4],'Retired, marked Skipped') for x in sorted(g['retired'])],[13,75,30])
 X='Steps can be followed on the Ship To test site (12/23/2026). Not yet right on staging: the X there still asks a question.'

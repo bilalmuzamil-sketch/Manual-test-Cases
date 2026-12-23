@@ -1055,3 +1055,13 @@ A new, empty work order opens the "New Line" window by itself after a few second
 - Two documents of one customer sent to QuickBooks at the same moment clash; Reports → QB Unexported → Export sends them again, the invoice first.
 - QuickBooks accepts no colon in a customer name: a safe way to make the sync of our own invoice fail.
 - Before blaming the build or asking the product owner, read the developer's pushed but not installed version.
+
+## L0065 — Prove a question is valid before drafting it (Ship To, 2026-12-23, QA lead: "Make sure that the question you want to ask should be valid so that I do not have to face the similar embarassment again")
+Two questions for a developer were drafted and both were wrong: one described a permission that works that way by design (already in L0064), the other an old app behaviour the feature never touched. Before any question to a developer or product owner is drafted, all of these must be answered in writing:
+1. Is the answer already in our own notes, the requirements, the answered questions or Slack?
+2. Does production (or staging without the feature) do the same? Then it is not the feature's defect.
+3. Does the code show it is deliberate (a comment, a mapping, a test)?
+4. Was it seen by hand-like clicks on a settled page, twice, with a control that works?
+5. Whose decision is it: developer (built differently from the requirement) or product owner (the requirement describes something the app has never done)?
+6. Is every fact in the question SEEN on the site? Question 45 told Chris a merge from a work order existed; it had only been read in the code, and the requirement now repeats it.
+Any one unanswered: no question is drafted; tell the QA lead what is missing.

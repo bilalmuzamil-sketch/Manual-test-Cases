@@ -3288,3 +3288,4 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 
 - 13:55 UTC, Ship To: QuickBooks sign-in received and used; C10007839 Passed. C10007838 waits for the QA lead's decision on the country line. The yes on C10005674/C10005675/C10005699/C10007827 is still open.
 - 15:10 UTC, Ship To: CLOSED: the yes on C10005674/C10005675/C10005699/C10007827 and on C10007838. Waiting: QA lead = send the Slack draft to Dipesh (two questions); Dipesh = v37 build changes (C10007827, C10007889-C10007898) and his answer on the merge from a work order (C10007903, C10005890); release = Ship To on staging (16 tests, C293-C299).
+- 23 Dec, later, Ship To: CLOSED, not valid: both draft questions to Dipesh (merge from a work order; "Schedule → Create & Edit"). Waiting: QA lead = delete the Slack draft, yes on putting the merge question on Chris's page and holding C10007903 and C10005890.
