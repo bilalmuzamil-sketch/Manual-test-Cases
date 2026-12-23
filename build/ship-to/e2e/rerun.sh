@@ -16,4 +16,4 @@ print('|'.join(out))
 P
 )}
 [ -z "$IDS" ] && { echo "section $S: nothing left"; exit; }
-echo "section $S rerun: $IDS"; SECT=$S ST_WORKPLACE="${ST_WORKPLACE:-South Dallas}" ST_LIMIT=${ST_LIMIT:-7000} "$H/run.sh" ${SITE:-sv13430} s$S$T tests/run.spec.ts -g "@c($IDS)"
+echo "section $S rerun: $IDS"; SECT=$S ST_WORKPLACE="${ST_WORKPLACE:-South Dallas}" ST_LIMIT=${ST_LIMIT:-7000} "$H/run.sh" ${SITE:-sv13430} s$S${T}${P:-} tests/run.spec.ts -g "@c($IDS)"

@@ -1,0 +1,23 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 17:57 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Deleting a saved address frees its Name for a new address that Save keeps. → Passed
+- Step 1: The customer page opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2)
+- Step 3: The Ship To list opens with "ST-S3-44 Yard" listed. → Verified (Screenshot 3)
+- Step 4: The "Edit Address" window opens for "ST-S3-44 Yard". → Verified (Screenshot 4)
+- Step 5: A "Delete Address" window opens asking to delete the Ship To address "ST-S3-44 Yard". → Verified (Screenshot 5)
+- Step 6: The Edit Address window closes and the Edit Customer window stays open. → Verified (Screenshot 6)
+- Step 7: The Ship To list opens and "ST-S3-44 Yard" is no longer listed. → Verified (Screenshot 7)
+- Step 8: The "Add Address" window opens. → Verified (Screenshot 8)
+- Step 9: Name shows "ST-S3-44 Yard". → Verified (Screenshot 9)
+- Step 10: Address 1 shows "4344 Lakeshore Road". → Verified (Screenshot 9)
+- Step 11: City shows "Kelowna". → Verified (Screenshot 9)
+- Step 12: State/Province shows "British Columbia". → Verified (Screenshot 9)
+- Step 13: ZIP/Postal Code shows "V1W 1Y2". → Verified (Screenshot 9)
+- Step 14: No "Name already used" message shows: deleting "ST-S3-44 Yard" freed its Name, although Edit Customer is not saved yet. → Verified (Screenshot 10)
+- Step 14: The Add Address window closes and the Edit Customer window stays open. → Verified (Screenshot 10)
+- Step 15: The list shows "ST-S3-44 Yard" once. → Verified (Screenshot 11)
+- Step 16: The Edit Customer window closes with no error and no "Name already used" message. → Verified (Screenshot 12)
+- Step 17: The Edit Customer window opens. → Verified (Screenshot 13)
+- Step 18: The list shows "ST-S3-44 Yard" once. → Verified (Screenshot 14)
+- Step 19: The Edit Address window opens and Address 1 shows "4344 Lakeshore Road", not "344 Bernard Avenue". → Verified (Screenshot 15)
+- Names on the screenshots carry "x8599" after the number, because every run makes its own records.
