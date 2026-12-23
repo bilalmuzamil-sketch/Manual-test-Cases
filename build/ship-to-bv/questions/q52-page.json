@@ -1,0 +1,34 @@
+{
+ "area": "Ship To",
+ "n": 52,
+ "held_cases": [
+  "C10007907"
+ ],
+ "waiting": 1,
+ "pictures": [],
+ "story": "Story 7 (Ship To on the asset)",
+ "title": "\"Add To Customer\" while completing a work order",
+ "where": "Ship To PRD version 38 S7-R10; seen on the Ship To test site, 23 Dec 2026",
+ "stem": "A work order's asset has no VIN. While completing the work order, the user types the VIN of another customer's asset and clicks \"Add To Customer\". The app merges the two assets: the work order's own asset is gone from the customer's list, and the other asset takes its place with the same Ship To. S7-R10 says completing a work order never merges two assets. Should the app keep merging them here?",
+ "context": "Question 51 was only about the customer's own other asset (the \"Yes\" button). There the two assets stay separate, as you confirmed. We didn't mention \"Add To Customer\" in that question. We have now tried it twice, and it merges. From the code, it already worked this way before Ship To.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Keep it as it is. Add to S7-R10 that \"Add To Customer\" merges the two assets while completing a work order too.",
+   "why": "the app already works this way, it is the same as in Edit Asset, and the Ship To is kept"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "Don't merge here. The work order moves to the other asset and both assets stay. This is a new change to build.",
+   "why": ""
+  },
+  {
+   "k": "c",
+   "rec": false,
+   "t": "Something else (please say).",
+   "why": ""
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+{
+ "question": "While completing a work order, a user types the VIN of another customer's asset and picks Add To Customer. The app merges the two assets; S7-R10 (v38) says completing a work order does not merge them. Keep it, or change the app?",
+ "for": "product owner",
+ "facts": [
+  {
+   "fact": "the VIN is asked in Missing Details while completing",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q52-evidence.txt",
+   "words": "WINDOW Missing Details close S13430-24177 · Test-SV-13430 Contact VIN/Serial #"
+  },
+  {
+   "fact": "the app offers Add To Customer, then Are You Sure?",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q52-evidence.txt",
+   "words": "Add to customer / shown: Add To Customer"
+  },
+  {
+   "fact": "before: Unit A, with a Ship To, is in the customer's list",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q52-evidence.txt",
+   "words": "SHOP ASSETS [\"2020 Freightliner TSV-V386-A Unknown Today\""
+  },
+  {
+   "fact": "after: only Unit B is listed, Unit A is gone (second walk)",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q52-evidence.txt",
+   "words": "SHOP ASSETS [\"2020 Freightliner TSV-249887483 TESTSV12498874830 content_copy Today\",\"2020 Freightliner TSV-V386-B TESTSV38611U8B"
+  },
+  {
+   "fact": "after: only Unit B is listed, Unit A is gone (first walk)",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q52-evidence.txt",
+   "words": "SHOP ASSETS [\"2020 Freightliner TSV-138547085 TESTSV11385470850 content_copy Today\",\"2020 Freightliner TSV-V386-B TESTSV386D9POB"
+  },
+  {
+   "fact": "the kept asset has the Ship To of the merged one",
+   "how": "seen on the site",
+   "file": "build/ship-to-bv/questions/q52-evidence.txt",
+   "words": "Ship To: Test-SV-13430 V386 Yard"
+  }
+ ],
+ "times_seen": 2,
+ "control": {
+  "what": "Yes, for the customer's own other asset, leaves both assets in the list",
+  "file": "build/ship-to-bv/questions/q51-evidence.txt",
+  "words": "TSV-V315-B TESTSV3315GNUKB content_copy 123,456 Toda\",\"2020 Freightliner TSV-V315-A Unknown Today"
+ },
+ "requirement": {
+  "file": "build/ship-to-bv/state-check/PRD-ship-to-v38.md",
+  "words": "Changing the VIN while completing a work order moves the work order to the other asset but does not merge the two assets."
+ },
+ "searched": {
+  "notes": "FINDINGS, README: only the code reading of 23 Dec",
+  "requirements": "v38 whole text for Add To Customer: S7-R10 and the change log row only",
+  "answered questions": "all 51 on the page: 51 asks only about the customer's own other asset; none names Add To Customer. Review page question 20 is about Edit Asset",
+  "slack": "\"Add To Customer\" since 15 Nov: nothing"
+ },
+ "without_the_feature": {
+  "does_the_same": true,
+  "how_checked": "code of production read; production screen not looked at",
+  "where": "origin/main 775a07e778: useVinDuplicateResolution.ts applyDuplicateVinResolution, ChangeCommandHandler.php mergeVehicles"
+ },
+ "deliberate": {
+  "is_deliberate": true,
+  "how_checked": "comment in the product code",
+  "where": "useVinDuplicateResolution.ts: Add to customer is 'merge-aware', it uses vehicles/change on purpose because it accepts a VIN already present elsewhere"
+ },
+ "why_this_person": "The requirement and the app say different things; only the product owner can add the exception or ask for a change.",
+ "why_i_could_be_wrong": "The list could have been read before it loaded, or Unit A could be missing for another reason.",
+ "how_ruled_out": "The list was read after its rows had loaded, in two walks on new records; Unit A was in the list just before the second walk; the control (Yes) leaves both assets."
+}

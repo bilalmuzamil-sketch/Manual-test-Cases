@@ -1,0 +1,62 @@
+Question 52 evidence. Site sv13430, v26.52.0-4188232, 23 Dec 2026, our own Test-SV-13430 records. While completing a work order the VIN typed is another customer's asset's; button Add To Customer (walk w231).
+
+Walk 1
+WINDOW Missing Details close S13430-23536 · Test-SV-13430 Contact VIN/Serial # Mileage Cancel Finish Work Order
+WINDOW Warning! close The VIN/Serial # you are trying to choose, TESTSV386D9POB, already exists for another customer. Customer: Test-SV-13430 V386 Owner d9po Year: 2020 Make: Freightliner Model: Unit number: TSV-V386-B Would you like to add the existing asset to this customer too? Or would you like to change the VIN/Serial # so it is different from the existing asset? Change VIN/Serial # Add To Customer
+["close / shown: close","Change VIN/Serial # / shown: Change VIN/Serial #","Add to customer / shown: Add To Customer"]
+AFTER FIRST CLICK ["close / shown: close","Change VIN/Serial # / shown: Change VIN/Serial #","Are you sure? / shown: Are You Sure?"]
+  sent POST /api/vehicles/change?changeAll=0 201
+  sent POST /api/work-orders/change-required-data 201
+  sent POST /api/work-orders/<id>/simple-complete 201
+windows 0 ["check_circle Work order completed. Close"]
+STATUS S13430-23536 Complete
+AFTER
+WORK ORDER ASSET 2020 Freightliner TSV-V386-B Unit # TSV-V386-B VIN/Serial # TESTSV386D9POB
+SHOP ASSETS ["2020 Freightliner TSV-138547085 TESTSV11385470850 content_copy Today","2020 Freightliner TSV-V386-B TESTSV386D9POB content_copy 123,456 Today"]
+OWNER ASSETS ["2020 Freightliner TSV-138904185 TESTSV11389041850 content_copy Today","2020 Freightliner TSV-V386-B TESTSV386D9POB content_copy 123,456 Today"]
+ASSET AT SHOP VIN/Serial #: TESTSV386D9POB | Ship To: Test-SV-13430 V386 Yard
+
+Walk 2
+BEFORE
+WORK ORDER ASSET 2020 Freightliner TSV-V386-A Unit # TSV-V386-A VIN/Serial # Unknown Mileage 0 Engine Hours License Plate Not on a maintenance schedule En
+SHOP ASSETS ["2020 Freightliner TSV-V386-A Unknown Today","2020 Freightliner TSV-249887483 TESTSV12498874830 content_copy Today"]
+OWNER ASSETS ["2020 Freightliner TSV-V386-B TESTSV38611U8B content_copy Today","2020 Freightliner TSV-250676649 TESTSV12506766490 content_copy Today"]
+ASSET AT SHOP VIN/Serial #: Unknown Licence Plate: Type:  | Ship To: Test-SV-13430 V386 Yard Test-SV-13430 V386 Shop 11u8 Addre
+WINDOW Missing Details close S13430-24177 · Test-SV-13430 Contact VIN/Serial # Mileage Cancel Finish Work Order
+WINDOW Warning! close The VIN/Serial # you are trying to choose, TESTSV38611U8B, already exists for another customer. Customer: Test-SV-13430 V386 Owner 11u8 Year: 2020 Make: Freightliner Model: Unit number: TSV-V386-B Would you like to add the existing asset to this customer too? Or would you like to change the VIN/Serial # so it is different from the existing asset? Change VIN/Serial # Add To Customer
+["close / shown: close","Change VIN/Serial # / shown: Change VIN/Serial #","Add to customer / shown: Add To Customer"]
+AFTER FIRST CLICK ["close / shown: close","Change VIN/Serial # / shown: Change VIN/Serial #","Are you sure? / shown: Are You Sure?"]
+  sent POST /api/vehicles/change?changeAll=0 201
+  sent POST /api/work-orders/change-required-data 201
+  sent POST /api/work-orders/<id>/simple-complete 201
+windows 1 []
+STATUS S13430-24177 Complete
+AFTER
+WORK ORDER ASSET 2020 Freightliner TSV-V386-B Unit # TSV-V386-B VIN/Serial # TESTSV38611U8B content_copy Mileage Engine Hours License Plate Valid VIN Requ
+SHOP ASSETS ["2020 Freightliner TSV-249887483 TESTSV12498874830 content_copy Today","2020 Freightliner TSV-V386-B TESTSV38611U8B content_copy 123,456 Today"]
+OWNER ASSETS ["2020 Freightliner TSV-V386-B TESTSV38611U8B content_copy 123,456 Today","2020 Freightliner TSV-250676649 TESTSV12506766490 content_copy Today"]
+ASSET AT SHOP VIN/Serial #: TESTSV38611U8B content_copy L | Ship To: Test-SV-13430 V386 Yard Valid VIN Required Test-SV-13430 V
+
+Setting Require Review Before Completion, switches before and after each walk
+switches ["true","true","false","true","true","false","true","true","true"]
+switches ["true","false","false","true","true","false","true","true","true"]
+REVIEW true -> false
+switches ["true","false","false","true","true","false","true","true","true"]
+switches ["true","true","false","true","true","false","true","true","true"]
+REVIEW false -> true
+
+Control: the same button from Edit Asset (C10007908, C10007909), then C10007913
+-- 7908
+BEFORE Ship To: Test-SV-13430 V388 Yard Valid VIN Required Test-SV-13430 V
+windows 0 ["warning Not found Please try to resolve this. Close","warning Failed to load vehicle data. Please try again. Vehicle load error Close"]
+SHOP ASSETS ["2020 Freightliner TSV-138568399 TESTSV11385683990 content_copy Today","2020 Freightliner TSV-V388-B TESTSV388D9OQB content_copy Today"]
+B AT SHOP Ship To: Test-SV-13430 V388 Yard Valid VIN Required Test-SV-13430 V
+B AT OWNER Ship To: Test-SV-13430 V388 Owner Yard Valid VIN Required Test-SV-1
+-- 7909
+BEFORE no Ship To
+windows 0 ["warning Not found Please try to resolve this. Close","warning Failed to load vehicle data. Please try again. Vehicle load error Close"]
+SHOP ASSETS ["2020 Freightliner TSV-V389-B TESTSV389F6SCB content_copy Today","2020 Freightliner TSV-147357532 TESTSV11473575320 content_copy Today"]
+B AT SHOP no Ship To
+B AT OWNER Ship To: Test-SV-13430 V389 Owner Yard Valid VIN Required Test-SV-1
+-- 7913
+RESULT V3E 4E4 ["Add Address close Name * Address 1","no Already saved","Used before in V3E 4E4: Test-SV-13430 V387 Other d9jb (7%) Cancel Save"] ["Country=","Taxes=Test-SV-13430 V387 HST d9jb (12%)"]

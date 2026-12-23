@@ -159,13 +159,16 @@ export async function bootOrigin({ app, apiHost, ssoFile, label = app, route = '
   let signedIn = false, onLogin = true;
   for (let attempt = 1; attempt <= 3; attempt++) {
     await btn.click().catch(() => {});     // NB: getByRole('button',{name}) does NOT match these
-    await page.waitForTimeout(9000);
+    for (let w = 0; w < 20 && /\/login/.test(page.url()); w++) await page.waitForTimeout(1000);   // a slow sign-in answer took over 9 s
+    await page.waitForTimeout(2500);
     signedIn = await page.evaluate(() => !!localStorage.getItem('user'));
     onLogin = /\/login/.test(page.url());
     if (signedIn && !onLogin) break;
     if (attempt === 3) break;
     console.log(`   quick-login attempt ${attempt} left the page on ${page.url()} — clearing the session and trying again`);
     await ctx.clearCookies().catch(() => {});
+    // 2026-12-23: the sign-in cookie goes too, so put it back; without it try 2 lands on the auth gate and can never work.
+    await ctx.addCookies([APIH, APPH, process.env.SSO_GATE_DOMAIN].filter(Boolean).map(domain => ({ ...sso, domain })));
     await page.evaluate(() => { try { localStorage.clear(); sessionStorage.clear(); } catch (e) {} }).catch(() => {});
     await page.waitForTimeout(6000 * attempt);
     await page.goto(`${APP}/login?redirect=${route}`, { waitUntil: 'domcontentloaded' }).catch(() => {});
