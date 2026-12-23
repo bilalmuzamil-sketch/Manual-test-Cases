@@ -1,0 +1,8 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:52 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Design: Change Customer resets Ship To and logs the change. → Passed
+- Step 1: The card shows "Ship To" "ST-D-42 Kelowna Yard". Seen: The card shows "ST-D-42 Kelowna Yard". → Verified (Screenshot 1)
+- Step 2: The Change Customer window opens. → Verified (Screenshot 2)
+- Step 3: The Customer field reads "ST-D-42 Abbeyfield Harvesting". Seen: The Customer field reads the picked customer. → Verified (Screenshot 3)
+- Step 4: The Customer card shows "ST-D-42 Abbeyfield Harvesting", "Bill To" "This customer" and "Ship To" "This customer" with no hint line. Seen: The card shows the new customer, Bill To "This Customer" and Ship To "This customer" with no line under it. → Verified (Screenshot 4)
+- Step 5: The newest rows, all with the same time, are "Customer changed" ("Customer: ST-D-42 Marine → ST-D-42 Abbeyfield Harvesting", both names as blue underlined links), "Tax overridden" ("Taxes: HST BC → GST", "Rate: 12% → 5%") and "Ship To changed" ("Ship To: ST-D-42 Kelowna Yard · 1855 Kirschner Road · Kelowna, British Columbia V1Y 4N7 → This customer"). Seen: The three newest rows have the same time: "Tax overridden", "Ship To changed" to "This customer", and "Customer changed" with both names as blue links. → Verified (Screenshot 5)
+- Names on the screenshots carry "x1428" after the number, because every run makes its own records.

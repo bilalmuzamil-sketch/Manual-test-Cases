@@ -148,6 +148,7 @@ export async function makeCustomer(x: X, t: string, name: string) {
   if (x.c.steps.some((l) => /[Cc]reate (?:a new )?[Ww]ork [Oo]rder|New (?:Part Sale|Work Order)|new part sale|Pick the customer|Change Customer/.test(l)) && !/\basset/.test(rest)) { if (x.c.steps.some((l) => /with no asset|Change Customer/.test(l))) await A.contact(x.s, id); else { const u = 'Unit ' + T3; await makeAsset(x, name, u); delete x.assets[u]; } }   // a customer without an asset opens "New Asset" by itself when picked
   const tc = rest.match(new RegExp(`(?:two|three) contacts ${Q}(?:, ${Q})? and ${Q}`)); if (tc) for (const n of [tc[1], tc[2], tc[3]].filter(Boolean)) { const w = n.split(' '); x.vars['ct' + n] = await A.contact(x.s, id, w[0], w.slice(1).join(' ')); }
   await makeAddrs(x, id, rest);
+  if (/\band one contact\b/.test(rest)) await A.contact(x.s, id);
   for (const m of rest.matchAll(new RegExp(`(?:an? asset|assets?:?|and|,) ${Q}`, 'g'))) if (/\b(Truck|Unit|Trailer|Asset|Van|Rig|Tractor)\b/i.test(m[1]) && !x.adr[m[1]] && !x.assets[m[1]]) await makeAsset(x, name, m[1]);
   return id;
 }

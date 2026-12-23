@@ -15,3 +15,8 @@ Read against PRD v38 (Confluence 1044676610, read live 23 Dec 2026, 18:40 UTC). 
 - 10006555 — a double-click on an address: the list closes at the first click and the second click hits the asset link under it, so the asset page opens. The Bill To list on Staging does the same today (findings/dbl-*.png).
 - 10005813, 10005818–10005821 — the pictures show a grey plus / red "!" mark; no window of today's app has them, New Customer on Staging included (findings/bang-*.png).
 - 10005604 — expects the refusal at Add Address > Save; PRD S1-R6 holds the address until Edit Customer's own Save, so the refusal can only come there (it does come there).
+- 10007908, 10007909 — Edit Asset with another customer's VIN → "Add To Customer" → "Are You Sure?": the change is saved, but two red messages show ("Not found", "Failed to load vehicle data. Please try again."). Staging today shows the same two (23 Dec 19:54 UTC, no Ship To there): an app fault of its own, not a Ship To defect; the QA lead decides whether to raise it as a normal bug.
+- 10005810 — heading "From other customers" in normal letters (as the requirements S6-R4 write it); the test and the picture want capital letters.
+- 10005895 — invoices printed together use the older layout in both designs (design canvas, "Batch invoice": "The batch prints the same in both designs."); the test wants the newer boxes: wording fix.
+- 10007811 (F1 above) was MY mistake: the red message does show (it fades after ~5 s; the picture was late). Result corrected to Passed 23 Dec 19:38 UTC.
+- F4 "Delete Address" title: not filed; the app uses both "Confirmation" and "Delete …" titles and the requirements give no title.

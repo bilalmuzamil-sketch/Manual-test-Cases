@@ -1,0 +1,14 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:57 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Add To Customer in Edit Asset keeps the edited asset's Ship To. → Passed
+- Step 1: The asset details show "Ship To: ST-V38-4 Yard". → Verified (Screenshot 1)
+- Step 2: The Edit Asset window opens. → Verified (Screenshot 2)
+- Step 3: The VIN reads "2FMDK3GC4ABA73804". → Verified (Screenshot 3)
+- Step 4: The "Warning!" window says the VIN already exists for another customer and names "ST-V38-4 Owner". → Verified (Screenshot 4)
+- Step 5: The button now reads "Are You Sure?". → Verified (Screenshot 5)
+- Step 6: The change is saved. → Verified (Screenshot 6)
+- Step 7: The customer page opens. → Verified (Screenshot 7)
+- Step 8: "ST-V38-4 Unit B" is listed and "ST-V38-4 Unit A" is not: the edited asset was merged into the asset that already had the VIN. → Verified (Screenshot 8)
+- Step 9: The asset details show "Ship To: ST-V38-4 Yard": the asset had no Ship To for this customer, so it took the edited asset's. → Verified (Screenshot 9)
+- Step 10: The asset details still show "Ship To: ST-V38-4 Owner Yard": the other customer's own choice did not change. → Verified (Screenshot 10)
+- Names on the screenshots carry "x7812" after the number, because every run makes its own records.
+- Note: right after the change is saved, two red messages show for a few seconds ("Not found" and "Failed to load vehicle data. Please try again."), although everything was saved. Staging, which has no Ship To, shows the same two messages, so this comes from the app as it is today and not from Ship To.

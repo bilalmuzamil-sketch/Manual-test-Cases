@@ -173,7 +173,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371037,10005654,The Ship To list and copying another customer's address,Another customer's address at this customer's own place is not suggested,Passed,A main,sv13430,,READY,SV-13632
 371038,10005655,The Ship To list and copying another customer's address,A customer whose main address has no postal code is not suggested,Passed,A main,sv13430,,READY,SV-13632
 371039,10005657,The Ship To list and copying another customer's address,Without Work orders Create & Edit a copied address brings no tax,Passed,A main,sv13430,,READY,SV-13632
-371245,10005659,The Ship To list and copying another customer's address,Another organization's customers are never suggested,Untested,A main,sv13430,,READY,SV-13632
+371245,10005659,The Ship To list and copying another customer's address,Another organization's customers are never suggested,Passed,A main,sv13430,,READY,SV-13632
 371246,10005660,The Ship To list and copying another customer's address,A saved address with no tax shows its city line in the list,Passed,A main,sv13430,,READY,SV-13632
 371247,10005800,The Ship To list and copying another customer's address,A deleted customer's saved addresses are never suggested,Passed,A main,sv13430,,READY,SV-13636
 371248,10005656,The Ship To list and copying another customer's address,A main address with a region outside its country's list is not suggested,Passed,A main,sv13430,US address/location,READY,SV-13632
@@ -207,8 +207,8 @@ run_test,case,section,title,status,group,site,needs,marker,story
 697863,10007811,Ship To on the asset,Edit Asset is refused when Edit Customer saved the same new Name first,Passed,A main,sv13430,second tab,READY,SV-13629
 712498,10007903,Ship To on the asset,Completing a work order with another asset's VIN does not merge the two assets,Untested,A main,sv13430,,READY,SV-13633
 712512,10007907,Ship To on the asset,Completing a work order with another customer's VIN does not merge assets,Untested,G cannot be done by hand,sv13430,,"HOLD - the app merges the two assets here, the requirements say it does not; released when Chris answers question 52 on the Ship To Question",SV-13633
-712513,10007908,Ship To on the asset,Add To Customer in Edit Asset keeps the edited asset's Ship To,Untested,A main,sv13430,,READY,SV-13633
-712514,10007909,Ship To on the asset,Add To Customer never brings the other customer's Ship To,Untested,A main,sv13430,,READY,SV-13633
+712513,10007908,Ship To on the asset,Add To Customer in Edit Asset keeps the edited asset's Ship To,Passed,A main,sv13430,,READY,SV-13633
+712514,10007909,Ship To on the asset,Add To Customer never brings the other customer's Ship To,Passed,A main,sv13430,,READY,SV-13633
 371055,10005680,Which Ship To a new document starts with,A new work order takes the asset's Ship To over the customer's default,Passed,A main,sv13430,,READY,SV-13634
 371056,10005681,Which Ship To a new document starts with,A new work order on an asset with no Ship To takes the customer's default,Passed,A main,sv13430,,READY,SV-13634
 371057,10005682,Which Ship To a new document starts with,A new work order without an asset takes the customer's default,Skipped,Z retired,-,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13634
@@ -226,7 +226,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371069,10005694,Which Ship To a new document starts with,Changing only the contact keeps the Ship To and its tax,Passed,A main,sv13430,,READY,SV-13634
 371070,10005695,Which Ship To a new document starts with,Change Customer on a part sale moved to Counter Sale resets to This customer,Passed,A main,sv13430,,READY,SV-13634
 371071,10005696,Which Ship To a new document starts with,Splitting a work order copies its Ship To and tax to the new one,Passed,A main,sv13430,,READY,SV-13634
-371072,10005697,Which Ship To a new document starts with,Splitting a part sale copies its Ship To to the new part sale,Untested,A main,sv13430,,READY,SV-13634
+371072,10005697,Which Ship To a new document starts with,Splitting a part sale copies its Ship To to the new part sale,Passed,A main,sv13430,,READY,SV-13634
 371073,10005698,Which Ship To a new document starts with,Reopening a paid work order copies its Ship To to the new work order,Retest,A main,sv13430,,READY,SV-13634
 371074,10005699,Which Ship To a new document starts with,An invoiced work order has no Change Customer until its invoice is reversed,Passed,A main,sv13430,,READY,SV-13634
 371075,10005700,Which Ship To a new document starts with,A default whose tax was deleted brings no tax,Passed,A main,sv13430,,READY,SV-13634
@@ -323,7 +323,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 396627,10005936,Ship To on printed documents,"A Ship To banner prints a long city and the phone whole, as typed",Passed,A main,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 667273,10006540,Ship To on printed documents,Print Work Order has no Ship To row when it is the customer's own address,Passed,A main,sv13430,printed document,READY,SV-13637
 667274,10006541,Ship To on printed documents,Print Work Order still prints a Ship To that matches only the Bill To,Passed,A main,sv13430,printed document,READY,SV-13637
-667275,10006542,Ship To on printed documents,Print Work Order header labels stay on one line without a Ship To,Untested,A main,sv13430,printed document,READY,SV-13637
+667275,10006542,Ship To on printed documents,Print Work Order header labels stay on one line without a Ship To,Passed,A main,sv13430,printed document,READY,SV-13637
 667289,10006553,Ship To on printed documents,Print Work Order can't be used until a Ship To change has saved,Passed,A main,sv13430,printed document,READY,SV-13637
 697870,10007813,Ship To on printed documents,The History version of an emailed invoice shows the Ship To it printed,Passed,A main,sv13430,printed document,READY,SV-13637
 697885,10007822,Ship To on printed documents,A credit whose Ship To equals its Credit To address prints no Ship To,Passed,A main,sv13430,legacy invoice + printed document,READY,SV-13637
@@ -379,13 +379,13 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371152,10005785,Release day and what must not change,"Without a Ship To an invoice prints as it did before Ship To, on staging",Untested,F after release,staging,legacy invoice + printed document,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13637
 371153,10005786,Release day and what must not change,Without a Ship To a work order's tax and total stay as before Ship To,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13635
 371154,10005791,Release day and what must not change,In the Customer window typing after a country pick starts a new search,Passed,A main,sv13430,,READY,SV-13629
-371155,10005792,Release day and what must not change,In the Vendor window typing after a country pick starts a new search,Untested,A main,sv13430,,READY,SV-13629
+371155,10005792,Release day and what must not change,In the Vendor window typing after a country pick starts a new search,Passed,A main,sv13430,,READY,SV-13629
 371156,10005793,Release day and what must not change,In the Location window typing after a country pick starts a new search,Passed,A main,sv13430,,READY,SV-13629
 371157,10005794,Release day and what must not change,In the Remit To address window typing after a country pick starts a new search,Passed,A main,sv13430,,READY,SV-13629
 371158,10005795,Release day and what must not change,In the Organization window typing after a country pick starts a new search,Passed,A main,sv13430,,READY,SV-13629
 371159,10005796,Release day and what must not change,In the IBS Remit To window typing after a country pick starts a new search,Passed,A main,sv13430,,READY,SV-13629
 371160,10005797,Release day and what must not change,Windows outside Ship To keep today's closing behavior,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13627
-371161,10005798,Release day and what must not change,The Work Orders list shows no Ship To,Untested,A main,sv13430,,READY,SV-13631
+371161,10005798,Release day and what must not change,The Work Orders list shows no Ship To,Passed,A main,sv13430,,READY,SV-13631
 371162,10005799,Release day and what must not change,Board View and Tech View show no Ship To,Passed,A main,sv13430,,READY,SV-13631
 396628,10005934,Release day and what must not change,The Customers list opens and searches with a customer that has a default Ship To,Passed,A main,sv13430,,READY,SV-13940
 396645,10005787,Release day and what must not change,On release day existing work orders read This customer,Untested,F after release,staging,phone,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13631
@@ -397,12 +397,12 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371165,10005803,Design — how it looks,Design: Without Customers Create & Edit the Ship To line shows with no Change,Passed,B design,sv13430,,READY,SV-13628
 371166,10005804,Design — how it looks,"SV-14835, SV-14836 - Design: Change opens the Ship To window with the help line above the field",Failed,B design,sv13430,phone,READY,SV-13628
 371167,10005805,Design — how it looks,Design: Ship To window asks before closing after a new pick,Passed,B design,sv13430,,READY,SV-13628
-371168,10005806,Design — how it looks,Design: New Customer shows Ship To after Bill Invoices To,Untested,B design,sv13430,,READY,SV-13627
+371168,10005806,Design — how it looks,Design: New Customer shows Ship To after Bill Invoices To,Passed,B design,sv13430,,READY,SV-13627
 371169,10005807,Design — how it looks,Design: Edit Customer shows Ship To with its help line,Passed,B design,sv13430,,READY,SV-13627
 371170,10005808,Design — how it looks,"SV-14835 - Design: Edit Customer Ship To list shows rows, check mark and pencils",Failed,B design,sv13430,phone,READY,SV-13627
 371171,10005809,Design — how it looks,Design: Counter Sale's Edit Customer has no Ship To field,Passed,B design,sv13430,,READY,SV-13627
-371172,10005810,Design — how it looks,Design: Typing a name in Add Address lists other customers' addresses,Untested,B design,sv13430,,READY,SV-13632
-371173,10005811,Design — how it looks,Design: A picked suggestion fills the window and shows the Copied from line,Untested,B design,sv13430,,READY,SV-13632
+371172,10005810,Design — how it looks,SV-14838 - Design: Typing a name in Add Address lists other customers' addresses,Failed,B design,sv13430,,READY,SV-13632
+371173,10005811,Design — how it looks,SV-14838 - Design: A picked suggestion fills the window and shows the Copied from line,Failed,B design,sv13430,,READY,SV-13632
 371174,10005812,Design — how it looks,Design: A new address held in Edit Customer is listed before Save,Passed,B design,sv13430,,READY,SV-13627
 371175,10005813,Design — how it looks,Design: Add Address window shows its fields in order,Untested,B design,sv13430,,READY,SV-13629
 371176,10005814,Design — how it looks,Design: State/Province searches as you type and Country pins Canada and US,Passed,B design,sv13430,,READY,SV-13629
@@ -413,13 +413,13 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371181,10005819,Design — how it looks,Design: A wrong-shape Canadian postal code shows its red message,Untested,B design,sv13430,,READY,SV-13629
 371182,10005820,Design — how it looks,Design: A wrong-shape US ZIP code shows its red message,Untested,B design,sv13430,US address/location,READY,SV-13629
 371183,10005821,Design — how it looks,Design: A duplicate address shows Already saved as under Address 1,Untested,B design,sv13430,phone,READY,SV-13629
-371184,10005822,Design — how it looks,Design: The customer's own address offers Keep This Address or Use This Customer,Untested,B design,sv13430,,READY,SV-13629
-371185,10005823,Design — how it looks,Design: Closing Add Address with changes asks for confirmation,Untested,B design,sv13430,,READY,SV-13629
-371186,10005824,Design — how it looks,Design: Edit Address shows a red Delete at the bottom left,Untested,B design,sv13430,phone,READY,SV-13629
+371184,10005822,Design — how it looks,Design: The customer's own address offers Keep This Address or Use This Customer,Passed,B design,sv13430,,READY,SV-13629
+371185,10005823,Design — how it looks,Design: Closing Add Address with changes asks for confirmation,Passed,B design,sv13430,,READY,SV-13629
+371186,10005824,Design — how it looks,Design: Edit Address shows a red Delete at the bottom left,Passed,B design,sv13430,phone,READY,SV-13629
 371187,10005825,Design — how it looks,"Design: Delete asks first, naming the address in quotes",Untested,B design,sv13430,phone,READY,SV-13629
 371188,10005826,Design — how it looks,Design: Editing a one-off address on a work order shows no Delete,Untested,B design,sv13430,,READY,SV-13629
 371189,10005827,Design — how it looks,Design: Editing an address open documents use asks Update them too,Untested,B design,sv13430,phone,READY,SV-13636
-371190,10005828,Design — how it looks,Design: Documents the user cannot edit show a grey note and no Update All,Untested,B design,sv13430,phone,READY,SV-13636
+371190,10005828,Design — how it looks,Design: Documents the user cannot edit show a grey note and no Update All,Passed,B design,sv13430,phone,READY,SV-13636
 371191,10005829,Design — how it looks,Design: On a phone the Ship To list and Add Address fit one column,Untested,B design,sv13430,phone,READY,SV-13629
 371192,10005830,Design — how it looks,Design: Work order Customer card shows Ship To under Bill To with a hint line,Untested,B design,sv13430,phone,READY,SV-13631
 371193,10005831,Design — how it looks,Design: Card Ship To reading This customer has no hint line,Untested,B design,sv13430,,READY,SV-13631
@@ -432,12 +432,12 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371200,10005838,Design — how it looks,"Design: Without Customers Create & Edit, Add Address has no Save checkbox",Passed,B design,sv13430,,READY,SV-13631
 371201,10005839,Design — how it looks,"Design: A user who cannot change it sees Ship To read only, only when set",Passed,B design,sv13430,phone,READY,SV-13631
 371202,10005840,Design — how it looks,Design: Picking a saved address updates the card and shows the tax toast,Untested,B design,sv13430,,READY,SV-13631
-371203,10005841,Design — how it looks,Design: Work Order Log shows Ship To changed with old and new address,Untested,B design,sv13430,,READY,SV-13638
-371204,10005842,Design — how it looks,Design: Change Customer resets Ship To and logs the change,Untested,B design,sv13430,phone,READY,SV-13634
-371205,10005843,Design — how it looks,Design: An invoiced work order shows the Ship To read only with a tooltip,Untested,B design,sv13430,phone,READY,SV-13631
-371206,10005844,Design — how it looks,Design: Clicking an invoiced Ship To shows a red error toast,Untested,B design,sv13430,phone,READY,SV-13631
+371203,10005841,Design — how it looks,Design: Work Order Log shows Ship To changed with old and new address,Passed,B design,sv13430,,READY,SV-13638
+371204,10005842,Design — how it looks,Design: Change Customer resets Ship To and logs the change,Passed,B design,sv13430,phone,READY,SV-13634
+371205,10005843,Design — how it looks,Design: An invoiced work order shows the Ship To read only with a tooltip,Passed,B design,sv13430,phone,READY,SV-13631
+371206,10005844,Design — how it looks,Design: Clicking an invoiced Ship To shows a red error toast,Passed,B design,sv13430,phone,READY,SV-13631
 371207,10005845,Design — how it looks,Design: The Ship To tax shows on the work order totals,Untested,B design,sv13430,,READY,SV-13634
-371208,10005846,Design — how it looks,Design: Picking This customer moves the tax back and shows the toast,Untested,B design,sv13430,,READY,SV-13635
+371208,10005846,Design — how it looks,Design: Picking This customer moves the tax back and shows the toast,Passed,B design,sv13430,,READY,SV-13635
 371209,10005847,Design — how it looks,Design: A tax changed by hand stays and no tax toast shows,Untested,B design,sv13430,phone,READY,SV-13635
 371210,10005848,Design — how it looks,Design: A tax-exempt customer shows no tax line whatever the Ship To,Untested,B design,sv13430,phone,READY,SV-13635
 371211,10005849,Design — how it looks,Design: Part sale Customer card shows Bill To then Ship To,Untested,B design,sv13430,,READY,SV-13631
@@ -449,9 +449,9 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371217,10005855,Design — how it looks,Design: A held address in Edit Asset shows checked with a pencil until Save,Untested,B design,sv13430,,READY,SV-13633
 371218,10005856,Design — how it looks,Design: Edit Asset hides Ship To when there is nothing to pick,Passed,B design,sv13430,,READY,SV-13633
 371219,10005857,Design — how it looks,"Design: Picking only, the asset list has no Add Address and no pencils",Passed,B design,sv13430,,READY,SV-13633
-371220,10005858,Design — how it looks,"Design: Modern invoice prints separate Bill To, Ship To and Remit boxes",Untested,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
-371221,10005859,Design — how it looks,"Design: Customer, Bill To and Ship To print a full-width Ship To banner",Untested,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
-371222,10005860,Design — how it looks,Design: Modern and legacy estimates print the current Ship To,Untested,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
+371220,10005858,Design — how it looks,"Design: Modern invoice prints separate Bill To, Ship To and Remit boxes",Passed,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
+371221,10005859,Design — how it looks,"SV-14837 - Design: Customer, Bill To and Ship To print a full-width Ship To banner",Failed,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
+371222,10005860,Design — how it looks,Design: Modern and legacy estimates print the current Ship To,Passed,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637
 371223,10005861,Design — how it looks,Design: Part sale invoice prints the Ship To box and block,Untested,B design,sv13430,legacy invoice + printed document,READY,SV-13637
 371224,10005862,Design — how it looks,Design: Batch invoice adds the Ship To block beside Bill To,Untested,B design,sv13430,phone + printed document,READY,SV-13637
 371225,10005863,Design — how it looks,Design: Credit memo prints Credit To and Ship To side by side,Untested,B design,sv13430,phone + legacy invoice + printed document,READY,SV-13637

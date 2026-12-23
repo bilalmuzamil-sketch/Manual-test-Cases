@@ -1,0 +1,11 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:59 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Design: Part sale invoice prints the Ship To box and block. → Passed
+- Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1)
+- Step 2: Three boxes "BILL TO", "SHIP TO", "REMIT PAYMENT TO"; "SHIP TO" shows "ST-D-61 Drop Ship Location" in bold, "422 Macaw Avenue" and the city line, with no phone line. Seen: Three boxes: BILL TO, SHIP TO, REMIT PAYMENT TO. SHIP TO has the name in bold, "422 Macaw Avenue" and the city line, and no phone. → Verified (Screenshot 2)
+- Step 2: The "Terms" pill and the "PARTS" section follow below, unchanged. Seen: The "Terms COD" pill and the PARTS section follow below. → Verified (Screenshot 2)
+- Step 2: The city line either fits on one line as "Vancouver, British Columbia V6B 1A1" or breaks after "Vancouver,"; "British Columbia V6B 1A1" always stays together on one line and "V6B 1A1" is never split across two lines. Seen: It breaks after "Vancouver,"; "British Columbia V6B 1A1" is whole on the next line. → Verified (Screenshot 2)
+- Step 3: The setting reads legacy. Seen: "Switch To Legacy" was clicked in the window on the screenshot; the next printout (step 4) is in the legacy layout. → Verified (Screenshot 3)
+- Step 4: "Bill To" left, "Ship To" centred in the middle ("ST-D-61 Drop Ship Location", "422 Macaw Avenue", the city line), "Remit Payment To" right. Seen: Bill To at the left, Ship To centred in the middle with its name, "422 Macaw Avenue" and the city line, Remit Payment To at the right. → Verified (Screenshot 4)
+- Step 4: The city line either fits on one line as "Vancouver, British Columbia V6B 1A1" or breaks after "Vancouver,"; "British Columbia V6B 1A1" always stays together on one line and "V6B 1A1" is never split across two lines. Seen: It breaks after "Vancouver,"; "British Columbia V6B 1A1" is whole on the next line. → Verified (Screenshot 4)
+- Step 5: The setting reads modern. Seen: "Switch To Modern" was clicked in the window on the screenshot; invoices print in the modern layout again after it. → Verified (Screenshot 5)
+- Names on the screenshots carry "x1347" after the number, because every run makes its own records.

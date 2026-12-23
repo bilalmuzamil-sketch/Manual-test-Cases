@@ -1,0 +1,22 @@
+{
+ "case": "10005859",
+ "status": 5,
+ "defects": "SV-14837",
+ "lines": [
+  "**Failed at step 4** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:54 UTC (invoice INV-S-25339).",
+  "- **Step 4: on the legacy invoice the Ship To banner has no box.** The test and the approved picture have it in a full-width box with a thin grey border. (Screenshot 1)",
+  "- How to see it: switch \"Legacy invoice layout\" on, then print an invoice that somebody else pays and that has a Ship To.",
+  "- Fails against: the approved picture st-p08-doc-legacy-four-3-billto-shipto.png attached to this test.",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14837"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s18v3-195021/run-10005859-·-Design-Cust-f2f20--a-full-width-Shi-c10005859/step-4.png",
+   "title": "Step 4 · The legacy invoice, printed",
+   "marks": [
+    "95,415,900,105:bad:The Ship To banner has no box around it. The approved picture has a rounded box with a thin grey border."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,77 @@
+{
+ "claim": "On the legacy layout the full-width Ship To banner prints without the box the design shows.",
+ "title": "Design - Ship To – Banner on the Legacy Invoice Prints Without Its Box",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "Legacy invoice layout",
+    "value": "on, switched in Settings > Invoice",
+    "why_it_could_cause_this": "the modern layout prints another banner"
+   }
+  ],
+  "what_would_make_this_my_fault": "an old picture, or a design that was changed later",
+  "how_ruled_out": "looked at on the screen today and compared with the design canvas read live today",
+  "finding_gate": "n/a: seen on the screen"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-23",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "the live Ship To design canvas (https://claude.ai/artifact/HC9U71xpYkPs6MA1NbPunL, version of 22 Dec 2026 15:15 UTC) and PRD v38",
+   "version": "38",
+   "section": "page 8, \"Legacy invoice, someone else pays\"",
+   "read_on": "2026-12-23",
+   "quote": "With a Ship To: the banner under the row (name · street · city, province ZIP · phone). A long address wraps the banner onto a second line. Nothing else changes. (The picture shows the banner in a rounded box with a thin grey border.)"
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "\"Ship To\" design words since 10 Dec: 20 messages read (fs-bill-to-ship-to and DMs); nothing about this. Chris's \"as-built is fine\" of 17 Dec is Bill To question 47 (Change under the payer's name), where two pictures disagreed; here no source disagrees",
+  "jira_search": "project = SV AND text ~ \"Ship To\" AND created >= -60d: 7 read, none about this",
+  "newest_po_statements": "none on this point",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Approved picture of the legacy invoice with four blocks: boxed banner",
+   "Modern invoice on the same site: the banner is in a box"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 2,
+  "build": "v26.52.0-4188232",
+  "last_reproduced_at": "2026-12-23T19:54:00+00:00",
+  "evidence": "INV-S-25339 (19:54 UTC) and an earlier legacy invoice at 18:49 UTC, printed from the Finance tab"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"Ship To\" AND created >= -60d AND issuetype in (Story Defect, Bug)",
+  "results_read": 7,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13637",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the banner the design shows in a box prints as loose text"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "INV-S-25339 (19:54 UTC) and an earlier legacy invoice at 18:49 UTC, printed from the Finance tab"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the field and lists are in v26.52.0-4188232"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}
