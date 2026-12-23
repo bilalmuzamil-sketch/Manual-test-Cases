@@ -1,0 +1,6 @@
+// C293-C299 step 5-6 labels: Work Order menu -> MY work order -> Finance; labour over $800 for C294; location settings "Shop Supplies Charge", Min, Max (read only).
+import { go2 } from './flib.mjs'; import { makeWO } from './seed.mjs'; const { page, step, go, log, done, dump, api, vals, T } = await go2('w174');
+await step('wo', async () => { const id = await makeWO(api, log, { hours: '400' }); await go('/workorders/' + id, 3000); log('TABS', await page.locator('[role=tab]:visible, .q-tab:visible').allInnerTexts()); await page.getByText('Finance', { exact: true }).last().click(); await page.waitForTimeout(3500); const t = T(await page.locator('body').innerText()); log('FINANCE', t.match(/S13430-\d+ \w+/)?.[0], t.match(/Financial Info.{0,200}/)?.[0]); });
+await step('menu', async () => { log('TOP MENU', T(await page.locator('header, .q-header').first().innerText()).slice(0, 220)); });
+await step('loc', async () => { await page.locator('header, .q-header').getByText(/^(settings|Settings)$/).first().click({ timeout: 4000 }).catch(() => log('no Settings word in the top menu')); await page.waitForTimeout(3000); const b = T(await page.locator('body').innerText()); log('SETTINGS PAGE', page.url().split('/').slice(3).join('/').replace(/[0-9a-f-]{36}/g, '<id>'), b.slice(0, 700)); await dump('settings'); });
+await done();
