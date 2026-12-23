@@ -3259,3 +3259,7 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 - Waiting on the QA lead: go-ahead (after the writing session has applied the answers to questions 34-39, PRD v35) · a new QuickBooks sign-in when those tests are reached (texted code) · the Public API feature ("Open API") switched on for the Ship To organization (QA lead has asked Dipesh, 22 Dec); customer portal is enabled on sv13430 (seen) · setup / documents / release-day choices.
 - **Bill To IS ON STAGING** (seen 22 Dec 2026 ~15:20 UTC, v26.50.4-9a3b493; control qb1 YES). The daily check had been off since 11 Dec; its restart was turned off on 14 Dec 07:24 UTC, before it was due. The Bill To release-day tests can now run there.
 - **Product owner question (found 22 Dec, not sent):** can the customer be changed on an invoiced work order? Bill To S6-N1 says no, Ship To S8-N2 describes it. Affects C10005699. Details: `build/ship-to-bv/state-check/FINDINGS-2026-12-22.md`.
+
+## 2026-12-23 — Ship To build verification run (details: `build/ship-to-bv/FINDINGS-2026-12-23.md`)
+- Waiting on the QA lead: a QuickBooks sign-in for 16 tests · decisions on 12 tests whose step this build does not allow · yes/no to correcting the payment-window wording in about 40 places of Bill To tests · the product owner question on Change Customer (C10005699).
+- Waiting on the release: 16 staging tests.

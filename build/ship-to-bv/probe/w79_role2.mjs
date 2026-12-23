@@ -1,0 +1,5 @@
+// Same Roles screen, Service Manager role (Settings on): which Settings parts show. Read only.
+import { start, T } from './lib.mjs'; import fs from 'fs';
+const { page, dump, step, go, dlg, pop, log, done, OUT } = await start('w79', '/customers');
+await step('role', async () => { await page.locator('header, .q-header').getByText('AS', { exact: true }).last().click(); await page.waitForTimeout(800); await page.locator('.q-menu:visible').getByText('Settings', { exact: true }).click(); await page.waitForTimeout(2500); await page.getByText('Roles & Permissions', { exact: true }).last().click(); await page.waitForTimeout(3500); log('ROWS', await page.locator('tbody tr').evaluateAll(e => e.map(x => x.innerText.replace(/\s+/g, ' ').slice(0, 60)).slice(0, 14))); await page.locator('tbody tr').filter({ hasText: 'Service Manager' }).first().getByText('edit', { exact: true }).click(); await page.waitForTimeout(3500); log('URL', page.url().replace(/[0-9a-f-]{36}/, '<id>')); const t = await page.locator('body').innerText(); fs.writeFileSync(`${OUT}/role.txt`, t); log(T(t).slice(560, 5200)); await dump('role'); });
+await done();

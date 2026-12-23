@@ -1018,3 +1018,8 @@ fetch each case in full; the tool now refuses text-less input. (2) The first too
 PRECONDITIONS say "click Create Invoice … then use Change Customer"; set-up in the preconditions is an action. Also: a role sentence
 ("can take deposits") or a field label ("Deposits held") must not set a state — tune the rules file, keep every control passing.
 Evidence: `build/bill-to-bv/state-check/FINDINGS-2026-12-16.md`, `rules-bill-to.json`, `controls-bill-to.json`.
+
+## L0058 — Finish the action, not only the click (Ship To, 2026-12-23)
+A window that opens after the click is part of the step. "Create Invoice", "Issue Refund" and changing a contact each open a window or rename a button that the tests did not mention; closing the payment window with its X
+even removes the invoice. When confirming a step, go to its end on our own record and write what the tester must press. Also: outside-connection requests go to the address printed on the API Documentation page, not the site's
+own address (that one answers 200 with a web page, which looks like success). Evidence: `build/ship-to-bv/probe/w51`, `w82`–`w85`, `w89`.

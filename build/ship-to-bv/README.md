@@ -1,4 +1,10 @@
-# Ship To — build verification lane (PREPARED 22 Dec 2026, NOT STARTED: waits for the QA lead's go-ahead)
+# Ship To — build verification lane (RUN 23 Dec 2026 on sv13430, build v26.50.3-2d2209a; waits only for a QuickBooks sign-in and decisions)
+
+**State, 23 Dec 2026:** 472 tests read, 436 written and read back (403 Ready · 16 QuickBooks tests with the ShopView half done · 12 with a step this build does not allow · 5 needing a request tool);
+36 on hold untouched. Results safeguard: compared before/after. Findings and every number: `FINDINGS-2026-12-23.md`; labels: `build/OBSERVED-UI-LABELS-sv13430.md`.
+**To finish:** (1) QuickBooks signed in → open both companies, confirm the QuickBooks steps, then replace the "Partly checked" line and marker on the 16 (pattern `apply/plan_qb.py`, set LOG= to a new log name);
+(2) QA lead's decisions on the 12; (3) the 16 staging tests after Ship To reaches staging. Our own test key "Test-SV-13430 Key" stays in Settings → Open API; portal contact "Test-SV-13430 Portal Contact" (sign-in only in /tmp).
+
 
 **Order (QA lead, 22 Dec 2026):** "Get ready to Build verify the test cases for the feature Ship TO … Get ready, I will let you know when you can
 start and in the meantime tell me if you need anything to be prepared." QuickBooks items: https://qb1.qa.shopview.com/administration/QuickBooks,

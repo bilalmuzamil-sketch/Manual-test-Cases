@@ -1,0 +1,5 @@
+// Phone width 390: the work order's Customer card and Edit Customer Ship To window.
+import { start, T } from './lib.mjs'; import fs from 'fs'; import { CO } from './seed.mjs'; const { page, step, go, log, done, dump, dlg, pop } = await start('w74', '/customers'); const id = fs.readFileSync(process.env.OUT + '/w45/wo.id', 'utf8').trim(); await page.setViewportSize({ width: 390, height: 844 });
+await step('wo', async () => { await go('/workorders/' + id + '/lines', 4000); await dump('wo'); log(T(await page.locator('body').innerText()).slice(0, 700)); log(await page.locator('button:visible, [role=button]:visible').evaluateAll(e => e.map(x => (x.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 30) + '|' + (x.getAttribute('aria-label') || '')).slice(0, 25))); });
+await step('cust', async () => { await go('/customers/' + CO + '/work-orders', 3500); await dump('cust'); log(T(await page.locator('body').innerText()).slice(0, 500)); log(await page.locator('button:visible, [role=button]:visible').evaluateAll(e => e.map(x => (x.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 30) + '|' + (x.getAttribute('aria-label') || '')).slice(0, 25))); });
+await done();
