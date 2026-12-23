@@ -24,7 +24,7 @@ export async function shop(s: Session, base: string, extra: Record<string, unkno
 export async function tax(s: Session, base: string, pct: number, flags = { labor: true, parts: true, sup: true }, raw = false) {
   const name = raw ? base : nm(base); const r = await call(s, '/api/taxes', { name, rates: [{ name, percentage: pct }], is_enabled_labor: flags.labor, is_enabled_parts: flags.parts, is_enabled_shop_supplies: flags.sup });
   if (r.status >= 300) throw new Error('tax ' + r.status + JSON.stringify(r.j).slice(0, 200));
-  const l = (await call(s, '/api/taxes')).j?.data; const a: any[] = Array.isArray(l) ? l : l?.collection ?? []; const t = a.find((x) => x.name === name); return { id: t?.id as string, name, pct };
+  const l = (await call(s, '/api/taxes?pagination%5BrowsPerPage%5D=1000')).j?.data; const a: any[] = Array.isArray(l) ? l : l?.collection ?? []; const t = a.find((x) => x.name === name); return { id: (r.j?.data?.id ?? t?.id) as string, name, pct };
 }
 export const shipJob = (s: Session, job: string, body: Record<string, unknown>) => call(s, `/api/work-orders/${job}/ship-to`, body);
 
@@ -83,4 +83,8 @@ export const saveCust = async (page: Page) => { await page.locator('[data-test-i
 export async function newTab(page: Page): Promise<Page> { const p = await page.context().newPage(); p.setDefaultTimeout(25_000); return p; }
 
 /** The Change Customer arrows show only while the pointer is over the Customer card. */
-export async function overCard(p: Page) { await p.locator('[data-test-id=link_customer_card_name]').first().hover({ timeout: 8000 }).catch(() => {}); await p.waitForTimeout(500); }
+export async function overCard(p: Page) { const n = p.locator('[data-test-id=link_customer_card_name]').filter({ visible: true }).first(); const a = p.locator('[data-test-id=customer_card_change_action]').first(); for (let i = 0; i < 4; i++) { await n.scrollIntoViewIfNeeded().catch(() => {}); await p.mouse.move(700, 480); await n.hover({ timeout: 8000 }).catch(() => {}); await p.waitForTimeout(700); if (await a.isVisible().catch(() => false)) return; await p.waitForTimeout(800); } }
+
+/** A vendor in Canada with an address (the app's own address for it: parts-catalogue/add-vendor); its id is found by name because the answer may be empty. */
+export async function vendor(s: Session, name: string) { const T = (await call(s, '/api/taxes?pagination%5BrowsPerPage%5D=1000')).j?.data; const ta: any[] = Array.isArray(T) ? T : T?.collection ?? []; const b = { name, address_1: '8 Vendor Road', address_2: null, city: 'Kelowna', state_or_province: 'British Columbia', postal_code: 'V1Y 1A8', country: 'CA', country_code: 'CA', tax_id: (ta.find((t) => t.name === 'GST') || ta[0]).id, telephone: null, credit_term: 'Net 30', credit_limit: 0 }; let r = await call(s, '/api/parts-catalogue/add-vendor', b); if (r.status >= 300) throw new Error('vendor ' + r.status + JSON.stringify(r.j).slice(0, 300));
+  const L = (await call(s, '/api/parts-catalogue/vendors?search=' + encodeURIComponent(name))).j?.data; const a: any[] = Array.isArray(L) ? L : L?.collection ?? []; const v = a.find((y) => y.name === name); const id = r.j?.data?.vendor_id || v?.id; if (!id) throw new Error('vendor made but not found: ' + JSON.stringify(a.slice(0, 2)).slice(0, 200)); return id as string; }
