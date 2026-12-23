@@ -1,0 +1,10 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 18:26 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Editing a VIN onto another asset's keeps the kept asset's own Ship To. → Passed
+- Step 1: The asset details show "Ship To: ST-S7-22 Yard A". → Verified (Screenshot 1)
+- Step 2: The Edit Asset window opens. → Verified (Screenshot 2)
+- Step 3: The VIN reads "2FMDK3GC4ABA72202". → Verified (Screenshot 3)
+- Step 4: The VIN change is saved and the two assets become one asset. → Verified (Screenshot 4)
+- Step 5: The asset page of "ST-S7-22 Unit B", the asset that already had VIN 2FMDK3GC4ABA72202, opens: it is the asset kept. → Verified (Screenshot 5)
+- Step 5: Its details show "Ship To: ST-S7-22 Yard B": the kept asset kept its own Ship To, not "ST-S7-22 Yard A". → Verified (Screenshot 5)
+- Names on the screenshots carry "x6265" after the number, because every run makes its own records.
+- Note: after Save the app asks "Would you like to merge with the already existing asset?"; Yes was clicked (the steps do not say it).

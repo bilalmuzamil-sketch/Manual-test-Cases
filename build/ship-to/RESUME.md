@@ -17,6 +17,8 @@ Order: main tests → AccountingHub / Public API / browser-only / QuickBooks (qb
 - Sales Tax Collected lists only PAID invoices, by the day they were PAID.
 - Sign-ins end 24 Dec 15:27 UTC.
 
+**Slack thread for approved Ship To defects (bare link as a bullet, nothing else): channel C0CMD090CSH, thread 1798040807.304989 ("Ship-To – Story Defects Thread", made by him 23 Dec 15:46 UTC). NOT 1796847075.296729: that one is Bill To's.**
+
 ## Possible real differences (stories were Code Review at 12:03 UTC 23 Dec → Blocked, ticket prepared, nothing filed)
 - 10005604: a tax deleted in another tab is not refused by "Save" in Add Address inside Edit Customer.
 - 10007811: Edit Asset save refused (nothing saved) but "Name already used" did not show in the window.

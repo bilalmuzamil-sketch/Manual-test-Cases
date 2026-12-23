@@ -1,0 +1,11 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 18:17 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A taxable fee is still taxed at the customer's own tax when all settings are off. → Passed
+- Step 1: Work order ST-S9-25 opens. → Verified (Screenshot 1)
+- Step 2: The tax is "ST-S9-25 GST": $5.00, which is 5% of the $100.00 fee only. The $100.00 part is not taxed. → Verified (Screenshot 2)
+- Step 2: The total is $205.00 ($100.00 + $100.00 + $5.00). → Verified (Screenshot 2)
+- Step 3: The "Ship To" field reads "This customer". → Verified (Screenshot 3)
+- Step 4: The field reads "ST-S9-25 Yard". → Verified (Screenshot 4)
+- Step 4: No "Tax changed" toast shows. → Verified (Screenshot 4)
+- Step 5: The tax is still "ST-S9-25 GST": $5.00 on the $100.00 fee, and the total is still $205.00. → Verified (Screenshot 5)
+- Step 5: It is not $0.00: the Ship To's 0% tax "ST-S9-25 Zero" is not used. → Verified (Screenshot 5)
+- Names on the screenshots carry "x9563" after the number, because every run makes its own records.

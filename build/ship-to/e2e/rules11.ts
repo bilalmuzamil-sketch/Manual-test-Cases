@@ -1,6 +1,6 @@
 // rules11.ts — section 11: Ship To on printed documents (invoice, estimate, credit, Print Work Order, statement, purchase order).
 import fs from 'fs'; import * as H from './st.js'; import * as A from '../../bill-to/e2e/fixtures/api.js';
-import { finals, X, see, act, pre, custom, toasts, tTitle, clickText, custId, stampText } from './engine.js';
+import { first, finals, X, see, act, pre, custom, toasts, tTitle, clickText, custId, stampText } from './engine.js';
 import { printHooks, fin, view, tabTo, pdfText, doPrint, shipBlock, HEAD, payCash } from './rules05.js'; import { buildJob, invoiceUI, partLine, complete } from './jobs.js'; import { shipOn } from './engine.js';
 import { block, type PdfItem } from '../../bill-to/e2e/fixtures/pdf.js'; import { issueCredit } from '../../bill-to/e2e/fixtures/parts.js'; import { setDesign, design } from '../../bill-to/e2e/fixtures/api.js'; import { APP } from '../../bill-to/e2e/fixtures/boot.js';
 const { expect } = H; const Q = '["“]([^"”]+)["”]'; const norm = H.norm; const LOCK = '/tmp/claude-0/shipto/design.lock';
@@ -59,7 +59,8 @@ see(/^While the change is saving, ["“]Print Work Order["”] can't be used\./,
 act(/^When ["“]Print Work Order["”] can be used, click it\.$/, async (x) => { await x.page.waitForTimeout(5500); if (!(await x.page.locator('.q-menu:visible .q-item').filter({ hasText: /print work order/i }).count())) await openMenu(x); await pwo(x); });
 see(/^The printout shows a ["“]Ship To["”] row after Company with the address of/, async (x) => { const r = await rowsPO(x); const i = r.findIndex((y) => /^Company:/.test(y.t)); expect(r[i + 1].t).toBe('Ship To:'); expect(r[i + 1].v).toContain('1804 Water Street · Kelowna, British Columbia V1Y 9P5'); return r[i + 1].v; });
 // ---- seeds
-pre(/^Have a No Charge work order for ["“]([^"”]+)["”] created for this test whose Ship To is ["“]([^"”]+)["”], completed \(work order (ST-[\w-]+)\)\.$/, async (x, m) => { const j = await buildJob(x, `Have a job whose Ship To is "${m[2]}"`, x.custs[m[1]].id, m[3], false); const r = await H.call(x.s, '/api/work-orders/change-classification', { work_order_id: j.id, classification: 'no_charge' }); x.notes.push('no charge: ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 160)); await partLine(x, j.id, 100); await complete(x, j.id); });
+const pre1 = (r: RegExp, f: (x: X, m: RegExpMatchArray) => Promise<unknown>) => first.P.push([r, f]);
+pre1(/^Have a No Charge work order for ["“]([^"”]+)["”] created for this test whose Ship To is ["“]([^"”]+)["”], completed \(work order (ST-[\w-]+)\)\.$/, async (x, m) => { const j = await buildJob(x, `Have a job whose Ship To is "${m[2]}"`, x.custs[m[1]].id, m[3], false); const r = await H.call(x.s, '/api/work-orders/change-classification', { work_order_id: j.id, classification: 'no_charge' }); x.notes.push('no charge: ' + r.status + ' ' + JSON.stringify(r.j).slice(0, 160)); await partLine(x, j.id, 100); await complete(x, j.id); });
 
 printHooks.push(async (x) => { if (x.vars.legacy) return legacyOn(x); for (let i = 0; i < 240 && fs.existsSync(LOCK); i++) await new Promise((f) => setTimeout(f, 1000)); });
 finals.push(legacyOff);

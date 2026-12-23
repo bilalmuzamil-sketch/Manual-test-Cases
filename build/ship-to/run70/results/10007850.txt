@@ -1,0 +1,18 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 18:26 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Update All is refused when more than 500 documents use the address. → Passed
+- Step 1: Work order ST-V36-4-1 opens. → Verified (Screenshot 1)
+- Step 2: The "Ship To" field reads "ST-V36-4 Yard". → Verified (Screenshot 2)
+- Step 3: The Ship To list opens. → Verified (Screenshot 3)
+- Step 4: The Edit Address window opens. → Verified (Screenshot 4)
+- Step 5: Address 1 reads "3614 Richter Street". → Verified (Screenshot 5)
+- Step 6: The question reads "501 open estimates use ST-V36-4 Yard. Update them too?". → Verified (Screenshot 6)
+- Step 7: The window stays open and shows "Update All can change up to 500 documents at once. Choose Just The Saved Address.". → Verified (Screenshot 7)
+- Step 7: Nothing is saved. → Verified (Screenshot 7)
+- Step 8: Work order ST-V36-4-501 opens. → Verified (Screenshot 8)
+- Step 9: The Ship To hint line reads "3604 Richter Street, Kelowna", the old address. → Verified (Screenshot 9)
+- Step 10: The Edit Address window closes. → Verified (Screenshot 10)
+- Step 11: Work order ST-V36-4-1 opens. → Verified (Screenshot 11)
+- Step 12: The hint line still reads "3604 Richter Street, Kelowna": the document keeps its copy. → Verified (Screenshot 12)
+- Step 13: The Ship To list opens with "ST-V36-4 Yard" listed. → Verified (Screenshot 13)
+- Step 14: The Edit Address window opens and Address 1 shows "3614 Richter Street": only the saved address changed. → Verified (Screenshot 14)
+- Names on the screenshots carry "x6266" after the number, because every run makes its own records.

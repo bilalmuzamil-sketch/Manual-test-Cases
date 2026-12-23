@@ -1,0 +1,16 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 18:16 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Deleting a saved address leaves an invoiced work order and its invoice unchanged. → Passed
+- Step 1: The customer page opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2)
+- Step 3: The list shows "ST-V30-3 Yard" with an edit icon. → Verified (Screenshot 3)
+- Step 4: The "Edit Address" window opens with a red "Delete" at the bottom left. → Verified (Screenshot 4)
+- Step 5: The confirmation reads "Are you sure you want to delete the Ship To address "ST-V30-3 Yard"? Documents that already use it keep it.". → Verified (Screenshot 5)
+- Step 6: "ST-V30-3 Yard" leaves the list. → Verified (Screenshot 6)
+- Step 7: The window closes. → Verified (Screenshot 7)
+- Step 8: Work order ST-V30-3 opens as Invoiced. → Verified (Screenshot 8)
+- Step 9: The "Ship To" field still reads "ST-V30-3 Yard" with "3003 Pandosy Street, Kelowna" under it, read-only. → Verified (Screenshot 9)
+- Step 10: The Ship To box prints "ST-V30-3 Yard" and "3003 Pandosy Street". → Verified (Screenshot 10)
+- Step 10: The tax is still $5.00 and the total $105.00. → Verified (Screenshot 10)
+- Step 11: The newest entry is still the one from when the work order was invoiced. → Verified (Screenshot 11)
+- Step 11: The delete added no entry: no "Ship To changed" entry and no tax change entry. → Verified (Screenshot 11)
+- Names on the screenshots carry "x5963" after the number, because every run makes its own records.
