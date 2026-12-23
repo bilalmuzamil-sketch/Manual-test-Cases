@@ -241,3 +241,6 @@ not shared yet).
 - Open point: the build verification session found that QuickBooks holds no country for a Canadian credit (C10007838, waiting for the QA lead). C10007905 step 6 has the same words, so the same decision covers it.
 - PRD v37 leftover: the "State by action" table still says an Invoiced document "Keeps its Ship To" at Change Customer, while S8-N2 now says it has no Change Customer. Tests follow S8-N2.
 - What to verify: `tms-2026-12-23-v37/RECHECK-LIST.md`.
+
+## 23 Dec 2026, later - QA lead: "Yes, do both for Ship To"
+- Run 70 entries of C10005674, C10005675, C10005699 moved to the newest wording (Retest results kept). Sentence "QuickBooks does not show the country of a Canadian address." added to C10007838 (v5) and C10007905 (v2). Rule 142: 565 entries, 38 results before and after, only these five entries moved. Evidence `tms-2026-12-23-v37b/`.

@@ -45,4 +45,7 @@ C10007899 also needs more than 500 estimates; the set ST-V36-4 (501) can be reus
 - 500 limit: C10007850, C10007851
 
 ## Run 70
-C10005674, C10005675 and C10005699 hold a "Retest" result, so their run entries still show the OLD wording. They move to the new wording only with the QA lead's yes.
+All entries of the tests above show the newest wording. C10005674, C10005675 and C10005699 were moved to it on 23 Dec 2026 with the QA lead's yes; their "Retest" results are still there.
+
+## Country on a Canadian credit (QA lead's yes, 23 Dec 2026)
+C10007838 and C10007905 now say "QuickBooks does not show the country of a Canadian address." C10007838's marker line still says it waits for that decision: the build verification session can close it.
