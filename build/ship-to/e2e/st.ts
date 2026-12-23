@@ -69,7 +69,7 @@ export async function type(page: Page, k: keyof typeof AF, v: string) { const f 
 export async function shutMenu(page: Page) { await page.keyboard.press('Tab'); await page.waitForTimeout(300); }
 export const sel = (page: Page, k: 'state_or_province' | 'country' | 'tax') => page.locator(`[data-test-id=select_ship_to_${k}]`).last();
 export async function selText(page: Page, k: 'state_or_province' | 'country' | 'tax') { return sel(page, k).evaluate((e) => ((e as HTMLInputElement).value || (e.closest('label') as HTMLElement)?.querySelector('.q-field__native')?.textContent || (e as HTMLElement).innerText || '').trim()); }
-export async function choose(page: Page, k: 'state_or_province' | 'country' | 'tax', v: string) { await sel(page, k).click(); await page.waitForTimeout(400); await page.keyboard.type(v.replace(/ \([\d.]+%\)$/, ''), { delay: 15 }); await page.waitForTimeout(700);
+export async function choose(page: Page, k: 'state_or_province' | 'country' | 'tax', v: string) { await sel(page, k).click(); await page.waitForTimeout(400); await page.keyboard.press('Control+A'); await page.keyboard.type(v.replace(/ \([\d.]+%\)$/, ''), { delay: 15 }); await page.waitForTimeout(700);
   await page.locator('.q-menu:visible .q-item').filter({ hasText: v }).first().click(); await page.waitForTimeout(400); expect(await selText(page, k)).toContain(v); }
 export async function saveAddr(page: Page) { await page.locator('[data-test-id=button_save_ship_to_address]').last().click(); await page.waitForTimeout(1200); }
 /** Steps Name, Address 1, City, ZIP, State/Province starting at number n (five steps, five pictures). */

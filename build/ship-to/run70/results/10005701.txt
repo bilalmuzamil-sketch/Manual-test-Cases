@@ -1,0 +1,8 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 17:07 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Picking a saved address by hand applies its tax with a toast. → Passed
+- Step 1: Work order ST-S9-1 opens. → Verified (Screenshot 1)
+- Step 2: The tax is the location's tax at 5%: $5.00, total $105.00. → Verified (Screenshot 2)
+- Step 3: The "Ship To" field reads "This customer". → Verified (Screenshot 3)
+- Step 4: A success toast reads "Tax changed to ST-S9-1 HST (12%)." and fades on its own. → Verified (Screenshot 4)
+- Step 5: The tax is now $12.00 (12% of $100.00) and the total $112.00 ($100.00 + $12.00). → Verified (Screenshot 5)
+- Names on the screenshots carry "x3264" after the number, because every run makes its own records.

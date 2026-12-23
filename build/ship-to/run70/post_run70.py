@@ -15,10 +15,12 @@ def c(a):
     except Exception: return {'raw': r.stdout[:300]}
 def cut(t, n): return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + ' …'
 TYPED = re.compile(r'^(Name|Address 1|Address 2|City|ZIP/Postal Code|State/Province|Country|Contact Phone) (shows|reads) ')
+HOLD = json.load(open(f'{H}/hold.json'))
 ABS = re.compile(r'\b(shows? no|no longer|is not|are not|not listed|not shown|does not|is gone|hidden|nowhere|has no|have no|with no|opens no|no list|No )\b')
 def one(d):
     j = json.load(open(f'{d}/result.json')); cid = j['id']
     if ONLY and cid not in ONLY: return
+    if cid in HOLD: return ('held', cid, [HOLD[cid]])
     if j.get('stopped') or cid in posted and '--force' not in sys.argv: return
     J = judged.get(cid, {}); L = j['lines']; bad = [f"{l['step']}.{l['k']}" for l in L if l['st'] != 'ok' and f"{l['step']}.{l['k']}" not in J]
     if bad: return ('open', cid, bad)
@@ -57,7 +59,7 @@ def one(d):
         o = J.get(f"{l['step']}.{l['k']}") or l.get('seen'); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + o + ' ') if o else ''}→ Verified (Screenshot {pic[share[l['step']]]})")
     sx = 'x' + j['stamp']; body.append(f'- Names on the screenshots carry "{sx}" after the number, because every run makes its own records.')
     for n in j.get('notes', []):
-        if 'slowed by 5 seconds' in n: body.append('- To see the short moment while the change is saving, the save was slowed by 5 seconds in the test browser only.')
+        if 'slowed by ' in n and ' seconds' in n: body.append('- To see the short moment while the change is saving, the save was slowed by a few seconds in the test browser only.')
     for n in j.get('notes', []):
         if n.startswith('billed to another customer'): body.append('- Note: the work order was billed to another customer. For a user who cannot edit work orders, the Bill To line shows only when somebody else pays (that is how Bill To already works), so without this the first half of the line could not be seen.')
         if n.startswith('paid: Sales Tax'): NOTE = '- Note: the invoices were also paid, because this report lists only paid and partially paid invoices.'; body.append(NOTE) if NOTE not in body else None

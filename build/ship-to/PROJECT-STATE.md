@@ -1,6 +1,6 @@
 # Ship To — PROJECT-STATE (canonical live document)
 
-**Status 23 Dec 2026: READY, waiting for the QA lead's green flag (W17); his decisions are in RESUME.md. No Ship To test has been run by this session.**
+**Status 23 Dec 2026: TESTING since 15:40 UTC (his go in chat); live state in RESUME.md.**
 
 ## Inputs (all read live 23 Dec 2026, ~10:15 UTC)
 - **TMS run 70 "Ship To - Execution"** https://tms.shopview.com/runs/70 — 477 tests, all ours (created_by 4): 465 Untested · 11 Retest · 1 Skipped. Also in Mudassir's run 102 "Demo Day Regression - Bill To / Ship To (Dec 21)" (his; not ours to fill).
@@ -51,3 +51,13 @@ Order: 00 sign-in check → A by section (seed per test: ~100 taxes, one custome
 - `run70/fetch_run70.py` re-reads the run (sheets `run70/sections/*.txt`, PLAN.csv). `run70/run70_snapshot.py` + `snap-70-before-start.json` (477 tests, 12 results) = proof nothing is lost.
 - `e2e/run.sh <sv13430|qb1|staging> <name> [args]` runs `e2e/tests/*` on the Bill To harness (`build/bill-to/e2e/fixtures`). `tests/00-signin.spec.ts` first.
 - App calls (read from the app's served code, NOT yet used signed in): GET/POST customers/{id}/ship-to-addresses · POST …/{addr}/change · …/{addr}/delete · GET …/{addr}/open-documents · POST customers/{id}/default-ship-to · POST work-orders/{id}/ship-to (mode one_off + save_to_customer …) · GET ship-to-addresses/suggestions · …/tax-suggestion. Customer/asset saves carry ship_to_address_changes + default_ship_to_address_id / ship_to_address_id. The exact address field names: capture from the first save made on screen.
+
+## Chris Ward's answers (read 23 Dec 2026, 17:13 UTC, from the two question pages; Slack DM "Answered my man" 16:59 UTC) — PRD now v38
+Pages: https://claude.ai/artifact/6pyrhr97CW7oxBjhifnAiR (questions 1-51, all answered) · https://claude.ai/artifact/LBx2vbYk8jbWT5DFmtd8EK (12, 13, 15, 16, 18, 19, 20, all A).
+**Asked of Dipesh today, NOT on sv13430 v26.52.0-4188232 (Slack #fs-bill-to-ship-to 23 Dec 13:31 UTC, and v38 16:59 UTC) — a mismatch here is a wait, not a fault:**
+1. S5-E3 both "Invoice not created…" messages also from Create Invoice (Q40); v38 (Q50): "The message shows once. The next Create Invoice click creates the invoice with the Ship To the field shows."
+2. S4-R2/S4-R3 the gray "Used before in [ZIP/Postal]: [tax]" line: also for the same street in Edit Address (Q46); shows once the user picks another tax (Q49); v38 (page 2, Q18): "Hide the gray line only while it names the tax that is picked now, in Add Address and Edit Address."
+3. Same-address check also compares Address 2 (page 2, Q13) — "so both suites can be saved".
+4. S10-N5 the 500-limit message as soon as Update All is clicked in Edit Address, also from Edit Customer (Q42).
+**No build change:** Q41 refund: credit memo carries the Ship To, cheque none · Q43 US out-of-state tax · Q44 invoiced document has no Change Customer · Q45 no Merge button · Q47/Q48 the 500 limit counts only documents Update All would change, per address · Q51 "Changing the VIN on a work order" is taken out of S7-R10: "assets merge only when a VIN is changed in Edit Asset" · page 2 Q19, Q20 ("Add To Customer" follows the same rule).
+**Tests touched:** 10007895, 10007896 (gray line; failed here = waiting for the build), 10007894, 10007815, 10005600 (check wording against v38) · 10007889, 10007890, 10007891, 10007892, 10007893 (suites) · 10007897, 10007826, 10007827, 10007898 (messages) · 10007899 (500 limit from Edit Customer) · **10005890, 10007903 are out of date after Q51** (they expect a merge from a work order): not run until their wording follows the answer. The tests are kept by the "0.0 - PRD review" session: re-pull (`run70/fetch_run70.py`, `e2e/make_cases.py`) before running any of these.

@@ -1,15 +1,22 @@
-# Ship To — RESUME
-## NOW (23 Dec 2026 12:10 UTC) — READY, DO NOT START: wait for the QA lead's green flag ("Do not start until I ask you", 23 Dec 12:00 UTC)
-- **Sign-ins (his message of 12:00 UTC):** sv13430 + qb1 same value as before, ENDS 23 Dec 15:24 UTC (20:24 his time) · Staging new value, ends 24 Dec 11:50 UTC · QuickBooks in /tmp/intuit/qb-shipto-1223.json (102 cookies, copied ~11:58 UTC) NOT OPENED: each use moves the shared session on and can sign the build verification session out; open it only when the QuickBooks tests start, from this file, blocking only sign-OUT requests, and save it back.
-- **Site version moved: sv13430 and qb1 v26.52.0-4188232** (was 8e20e02 / 2d2209a); the served Ship To screen code is the same size with the same texts as this morning, no "Show all" in it ⇒ Dipesh's Update All list change is not on screen; server-side changes (tax delete, history) unknown until tried. Staging v26.52.0-d84343c, still no Ship To. Run 70 unchanged since 11:05 UTC (449 Untested · 14 Passed · 12 Retest · 2 Skipped). All stories still Code Review.
-- The QA lead asked Dipesh (Slack 14:51 +04) to deploy those changes and to make three records: S13430-20918 and S13430-20950 back to Complete, and a Canada/Texas address on Test-SV-13430 Shop A.
+# RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-## (earlier) 23 Dec 2026 10:45 UTC
-**His decisions (23 Dec):** TMS Evidence Run (Rule 168) · General scope (Rule 110) · NO PRD comparison, trust the tests as written (Rule 81; so results say nothing about PRD v36 agreement) · also run the 16 held "one direct run in the test browser" tests, each result saying how it was done.
-**Sign-in:** saved 10:40 UTC in /tmp/qa-cookies/sv13430-sso.txt + qb1-sso.txt (earlier values lived ~9–24 h; re-check first). Both sites checked with tests/00-signin.spec.ts: admin, Fort Worth Fleet Center.
-**On the green flag:**
-1. `build/ship-to/e2e/run.sh sv13430 signin tests/00-signin.spec.ts` (log /tmp/claude-0/st-signin.log); read app-version (Dipesh may have deployed PRD v34–v36).
-2. `python3 build/ship-to/run70/fetch_run70.py` (tests may have been edited) and `run70_snapshot.py snap-70-start.json`.
-3. Admin has 60 permissions here against 113 on Staging: read the role first (Rule 118, Reset To Template) before judging any permission test.
-4. Group A from section 01, then B, C, G, E; D QuickBooks last, on qb1, at South Dallas (QA 1 CA) and ZZAUTOTEST Ship To US (QA 1 US) — connected, see PROJECT-STATE; needs our turn on the shared QuickBooks login. **The 16 held tests: he chose that I run them (23 Dec, "1. B").** 14 already carry a Passed from the build verification session (23 Dec 10:47 UTC, "Run for the tester in the test browser", no pictures); I run all 16 so each has its pictures. The last 2 (10007838, 10007839) read the credit memo's shipping address stored in QuickBooks: that session had them in progress, check for a result first.
-5. Status page for this run: ask which style (Rules 163/167).
+**State 23 Dec 2026, 17:02 UTC — testing is ON (his go: 15:38 UTC; "Continue unattended as I am going to sleep" 15:55 UTC).** TMS Evidence Run, General scope, no PRD comparison.
+Order: main tests → AccountingHub / Public API / browser-only / QuickBooks (qb1) → DESIGN (section 18, 82) → CUSTOMER PORTAL (section 15, 2) last.
+
+## How it runs
+- Checker: `e2e/engine.ts` + `rules*.ts` read each test's own steps and expected lines; `jobs.ts` makes the records. `e2e/gaps.sh 01,02` = what it cannot follow yet.
+- One lane: `/tmp/claude-0/shipto/lanes.sh <tag> "05 06" "08 09"` (recreate from `e2e/lane.sh` if /tmp is gone). **At most 4 lanes: 7 slowed the site to 60-second answers and made false misses.**
+- What is left: `python3 /tmp/claude-0/shipto/bad.py 01 03 …` (newest result per test) — or `e2e/rerun.sh <section> <tag>` which runs only what is not fully verified.
+- Post: `cd run70 && python3 post_run70.py <section>` (only fully verified tests; ledger `results/posted.json`). Hand-looked lines go in `run70/judged.json`.
+- After posting: `run70_snapshot.py x.json --compare snap-70-start.json`, `tms_prefix_sweep.py --run 70`, status page refresh.
+
+## Special ones
+- `run70/overnight.json`: S13430-21725 (invoice+payment 23 Dec) and S13430-21729 (with credit CM13430-4424) → after **07:00 UTC 24 Dec** (midnight at the shop): 10005760 (issue a credit today, report rows) and 10005915 (reverse the credit today, report rows).
+- Run ALONE with `ST_SOLO=1`: 10005890, 10007903 (switch the organization's review setting off and back on).
+- Need a developer: 10005708, 10005906 (a location cannot be saved without a tax; no screen or address sets an organization-wide default tax). 10005698 / 10006539 use S13430-20950 / S13430-21557, once each.
+- Sales Tax Collected lists only PAID invoices, by the day they were PAID.
+- Sign-ins end 24 Dec 15:27 UTC.
+
+## Possible real differences (stories were Code Review at 12:03 UTC 23 Dec → Blocked, ticket prepared, nothing filed)
+- 10005604: a tax deleted in another tab is not refused by "Save" in Add Address inside Edit Customer.
+- 10007811: Edit Asset save refused (nothing saved) but "Name already used" did not show in the window.

@@ -12,6 +12,7 @@ def why(r):   # what a waiting test waits for, from its own marker
     if 'developer' in m: return "The developers' own automatic check"
     return "Dipesh's next update"
 if not os.path.exists('ship-to-tickets.csv'): open('ship-to-tickets.csv', 'w').write('ticket,summary,status,link\n')
+import json; HOLD = json.load(open('../run70/hold.json'))   # tests held back on purpose, with the plain reason
 rows = []
 for r in csv.DictReader(open('../run70/PLAN.csv')):
     if r['status'] == 'Skipped': continue
@@ -20,6 +21,7 @@ for r in csv.DictReader(open('../run70/PLAN.csv')):
     if s == 'Passed': st = 'Passed'
     elif s == 'Failed': st, w = 'Failed', 'Developer fix' + (f' ({ticket})' if ticket else '')
     elif s == 'Blocked': st, w = 'Blocked', 'See the comment in the test run'
+    elif r['case'] in HOLD: st, w = 'Waiting for others', HOLD[r['case']]
     elif r['group'].startswith('F'): st, w = 'Waiting for Staging', 'Ship To to reach Staging'
     elif r['group'].startswith(('E', 'G cannot')): st, w = 'Waiting for others', why(r)
     else: st = 'Not run yet'
