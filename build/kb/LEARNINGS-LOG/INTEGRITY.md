@@ -47,3 +47,10 @@
 - parts re-joined: sha256 `2cf879c5a6c094e7c9fcefde5da1346feb9303dfa563b6c478428df0de0f87ef` — MATCH
 - parts: 010-L0594-L0629.md
 - index left at `build/LEARNINGS-LOG.md`: 79573 bytes
+
+## 2026-12-23 20:56 UTC — shard of `build/LEARNINGS-LOG.md` (entries)
+- original: 474544 bytes, sha256 `612a3698755dc4c3f9e99a0c30595f83e512472c943fd968f29752ad7adba9f7`
+- moved region: 394188 bytes, sha256 `2fcd5e97ce04dda9d1684de5d39b9e73513df6aadde25621c0e453377912f39f`
+- parts re-joined: sha256 `2fcd5e97ce04dda9d1684de5d39b9e73513df6aadde25621c0e453377912f39f` — MATCH
+- parts: 011-L0630-L0730.md, 012-L0731-L0797.md, 013-L0798-L0885.md, 014-L0886-L0902.md
+- index left at `build/LEARNINGS-LOG.md`: 80710 bytes

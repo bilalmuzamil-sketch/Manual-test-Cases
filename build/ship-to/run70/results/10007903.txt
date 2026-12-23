@@ -1,0 +1,12 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 20:53 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Completing a work order with another asset's VIN does not merge the two assets. → Passed
+- Step 1: Work order ST-V37-15 opens on "ST-V37-15 Unit A". → Verified (Screenshot 1)
+- Step 2: The "Missing Details" window opens. → Verified (Screenshot 2)
+- Step 3: The VIN reads "2FMDK3GC4ABA71512". → Verified (Screenshot 3)
+- Step 4: The "Warning!" window asks to merge with the already existing asset. → Verified (Screenshot 4)
+- Step 5: The work order moves to "ST-V37-15 Unit B". → Verified (Screenshot 5)
+- Step 6: The Assets tab still lists both "ST-V37-15 Unit A" and "ST-V37-15 Unit B": the two assets are not merged. → Verified (Screenshot 6)
+- Step 6: The asset details of "ST-V37-15 Unit B" still show no Ship To. → Verified (Screenshot 6)
+- Names on the screenshots carry "x8956" after the number, because every run makes its own records.
+- Note: "Require Review Before Completion" was switched off for this test and switched on again right after it.
+- Note: the other unit has no mileage yet, so the "Missing Details" window then asks for it; a number was typed and "Finish Work Order" clicked again (the steps do not say it).

@@ -1,0 +1,10 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 20:50 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Reopening a paid work order whose Ship To tax was deleted falls back quietly. → Passed
+- Step 1: Taxes opens and "ST-S8-27 Gone" is not listed. → Verified (Screenshot 1)
+- Step 2: Work order ST-S8-27 opens as Complete. → Verified (Screenshot 2)
+- Step 3: A new work order opens (work order ST-S8-27-2). → Verified (Screenshot 3)
+- Step 3: No message about the tax shows: no "Tax changed" toast and no other message. → Verified (Screenshot 3)
+- Step 4: The "Ship To" field reads "ST-S8-27 Job Site", copied from the paid work order. → Verified (Screenshot 4)
+- Step 5: The tax is the location's tax at 5%, not "ST-S8-27 Gone" at 12%: the tax amount is 5% of the subtotal shown. → Verified (Screenshot 5)
+- Step 6: The log has only the usual entries of a reopened work order: no tax change entry and no other entry about the deleted tax. → Verified (Screenshot 6)
+- Note: the work order a developer prepared for this test was used: S13430-21557 of "Test-SV-13430 S27 Shop", with the Ship To "Test-SV-13430 S27 Job Site" and the deleted tax "Test-SV-13430 S27 Gone". The new work order is S13430-25955. Its tax line reads "GST (5%)"; the new line costs nothing, so the amount is $0.00.

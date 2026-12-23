@@ -1,0 +1,6 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 20:50 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Reopening a paid work order copies its Ship To to the new work order. → Passed
+- Step 1: Work order ST-S8-19 opens as Complete. → Verified (Screenshot 1)
+- Step 2: A new work order opens (work order ST-S8-19-2). → Verified (Screenshot 2)
+- Step 3: The "Ship To" field reads "ST-S8-19 Job Site", not the default. → Verified (Screenshot 3)
+- Note: the work order a developer prepared for this test was used: S13430-20950 of "Test-SV-13430 Shop A". The new work order is S13430-25954; its Ship To is "Test-SV-13430 Hint", as on the paid one, and not the customer's default "Test-SV-13430 Yard".

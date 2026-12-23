@@ -661,3 +661,284 @@
 - L0627 — 2026-11-11 — Aging reports on sv11315: invoices of an EXACT amount, and slotting a job into a running chain of queues
 - L0628 — 2026-11-11 — Aging reports on sv11315: "today" documents, the vendor-list paging, and runner hooks
 - L0629 — 2026-11-11 — Aging reports: judging exact sorts in one pass, the meeting dashboard, and a pipe that ate a file
+
+## build/kb/LEARNINGS-LOG/011-L0630-L0730.md
+- L0630 — 2026-11-11 — Aging reports on sv11315: the PDF limit at exactly 2,000 lines, overpaying is refused, and a queue race
+- L0631 — 2026-11-11 — QA lead ruling made permanent, and A/R totals facts on sv11315
+- L0632 — 2026-11-11 — sv11315: the Google sign-in expired mid-run; one gated chain instead of many waiters
+- L0633 — 2026-11-11 — Filing a prepared Story Defect end to end, and who files when the QA lead says "file now"
+- L0634 — 2026-11-11 — sv11315: two users CAN stay signed in together; the second lane runs as Tech with the Administrator role
+- L0635 — 2026-11-11 — sv11315 vendor seeding facts (p49), and stopping a chain without losing the running job
+- L0636 — 2026-11-11 — Another session tests the same QA site: check before relying on one sign-in; who authored a test
+- L0637 — 2026-11-11 — sv11315: the quick-login Tech user's role cannot be changed through the staff API (as on sv9160)
+- L0638 — 2026-11-11 — Aging report column headings: the heading text runs into the sort icon's name
+- L0639 — 2026-11-11 — Building a replacement chain from an old one: copy the run() line too
+- L0640 — 2026-11-11 — Sales By Customer / Inventory Value export menus differ from the aging reports'; SBC PDF date form
+- L0641 — 2026-11-11 — sv11315: an invoice cannot be overpaid on any route; where the customer payment window lives
+- L0642 — 2026-11-11 — Aging Detail buckets: where the lines come from, and the offline trap
+- L0643 — 2026-11-11 — Aging Detail scroll paging: offline, the next page is never asked for
+- L0644 — 2026-11-11 — sv11315 fell asleep mid-run; a watcher now wakes it
+- L0645 — 2026-11-11 — In this container `from PIL import Image` can fail; crop with ImageMagick
+- L0646 — 2026-11-11 — QA sites: an ABORTED API call sends the page to the "Environment Sleeping" screen
+- L0647 — 2026-11-11 — Editing a running chain script: insert at least TWO lines past the job now running
+- L0648 — 2026-11-11 — A seeded bill stamped 06:00Z in winter shows the previous day but sorts and ages by the UTC day
+- L0649 — 2026-11-11 — Unticking a name in the aging reports' Customer/Vendor menu: click the CHECKED checkbox in the list row
+- L0650 — 2026-11-11 — Design measurements on the aging reports: heading "lines" and the dark-mode switch
+- L0651 — 2026-11-11 — "Your current location" on sv11315 is set on screen only; the change-location API does not move the page
+- L0652 — 2026-11-11 — sv11315 now has a THIRD A/R location (another session's), so "untick location B" no longer leaves one
+- L0653 — 2026-11-11 — A blank full-width table heading on the aging reports is the LOADING BAR, not a column
+- L0654 — 2026-11-11 — A tooltip's words in the page are NOT a tooltip on screen: check the picture before "Passed"
+- L0655 — 2026-11-11 — After a session worker restart, CHECK THE BRIDGE FIRST: the egress proxy port moves, the bridge does not
+- L0656 — 2026-11-11 — sv11315 data shape for the paging tests, and states the app will not build
+- L0657 — 2026-11-11 — Sales By Customer / Inventory Value / Work In Progress open on YOUR CURRENT LOCATION, not "All locations"
+- L0658 — 2026-11-11 — Sales By Customer does not empty with "Location: No locations"; the aging empty state and loading bar, measured
+- L0659 — 2026-11-11 — Production's old A/R Aging Detail: one reply, location-prefixed credit numbers, a dated credit in 1-30
+- L0660 — 2026-11-11 — sv11315 has a vendor named "Total Truck & Trailer Repair - Indian Lake": never find the Totals row with /^Totals?\b/
+- L0661 — 2026-11-11 — QA lead's note "how to avoid reporting a bug that isn't there", and the ticket it caught (SV-12540)
+- L0662 — 2026-11-11 — SV-12540 re-measured on the page: the developer was right (100 drawn, the rest added on scroll)
+- L0663 — 2026-11-11 — A/R and A/P suite: every ticket carries the label `AP-AR-FM` (QA lead's standing instruction)
+- L0664 — 2026-11-11 — sv11315 aging reports: number pattern at Location C, grouped-sort judging, and two positive-control gaps
+- L0665 — 2026-11-11 — sv11315 aging: tests whose own data cannot tell pass from fail (enrolment, 1200 px, location count)
+- L0666 — 2026-11-11 — sv11315 aging: Location menu order on reopen, catching a loading bar, and the empty-state twin
+- L0667 — 2026-11-11 — sv11315 location codes and link behaviour on the aging reports
+- L0668 — 2026-11-11 — Create Role: "Invoicing & payments" / "Part sales" View open an "Enable See Financial Data?" dialog
+- L0669 — 2026-11-11 — never pipe push_results_to_run.py through a filter you then "re-run because nothing printed"
+- L0670 — 2026-11-11 — Production's test sign-in: one location until 11 Nov; how it was enrolled at a second
+- L0671 — 2026-11-11 — Two runner traps: a group-row click does not open the group; the fixed return part is gone
+- L0672 — 2026-11-11 — sv11315 data facts for "every document once" checks
+- L0673 — 2026-11-11 — Before/after-release facts: old drill-down links, Select-all address, offline on QA
+- L0674 — 2026-11-11 — "Offline, no load-error message" may be no failure at all: check the figures and the requests first
+- L0675 — 2026-11-11 — PDF checks: word positions prove "on one line"; pdftoppm names pages by page-count width
+- L0676 — 2026-11-11 — Aging reports below ~1000 px: filters open as a full dialog; 1200 px barely scrolls sideways
+- L0677 — 2026-11-11 — A design runner that resets scroll before a dark-theme picture never shows the pinned row in dark
+- L0678 — 2026-11-11 — A failed "back to light theme" silently turns every later picture dark
+- L0679 — 2026-11-11 — Aging permission tests on sv11315: new staff + switch-user, not "change Tech's role"
+- L0680 — 2026-11-11 — A/P reports list a vendor credit by its CREDIT number (C-nnnnn), not the vendor return's number
+- L0681 — 2026-11-11 — "Stays visible at the left" ≠ "pinned"; elementFromPoint under the headings can come back empty
+- L0682 — 2026-11-11 — sv11315: a work order at another location shows the switch prompt only when its address carries ?locationId=
+- L0683 — 2026-11-11 — Design-picture tests: a "default view" picture rarely holds every state the case names
+- L0684 — 2026-11-11 — Summaries load 30 names at a time: a "ZZ…" customer/vendor is not on screen unless ticked first
+- L0685 — 2026-11-11 — "Link with the filter" checks: tick a location that is NOT already the default, and give big PDFs minutes
+- L0686 — 2026-11-11 — Before-release comparisons on production: three traps, and never commit a downloaded bundle
+- L0687 — 2026-11-11 — "This report is too large to export" can be a plain server error, not a size rule
+- L0688 — 2026-11-12 — Overnight: the container restarts, the bridge dies, the build changes — check all three before posting
+- L0689 — 2026-11-12 — Before setting a time-of-day check-in, list the ones already set
+- L0690 — 2026-11-12 — On the QA site a network failure is not the product's: the site's own "Environment Sleeping" handler takes over
+- L0691 — 2026-11-12 — Read the existing ticket's comments before re-diagnosing: the QA PDF 30-second limit was already confirmed there
+- L0692 — 2026-11-12 — Don't ask for a later stage's prerequisites before that stage can start
+- L0693 — 2026-11-12 — "Works as the requirement says" means the PRD line, read live — I wrote "the requirement does not say" when it did
+- L0694 — 2026-11-12 — sv11315: making extra locations with open invoices, the report's link form, and two runner traps
+- L0695 — 2026-11-12 — "Offline" on ShopView reports: the app does not send the request at all; how to test a failed load honestly
+- L0696 — 2026-11-12 — The QA lead's testing-specialist session ("6. Test Tickets") is a source of testing FACTS
+- L0697 — 2026-11-12 — Aging reports: stale rows appear only with NO connection; testers cut data with Chrome's request blocking; three settled items
+- L0698 — 2026-11-12 — `scan_secrets.py --staged | tail -1 && git commit` does NOT gate the commit
+- L0699 — 2026-11-12 — The QA lead's empty organization on sv11315: sign-in, bulk seeding at 2,000 customers, and two facts it proved
+- L0700 — 2026-11-12 — The five "cannot be set up" aging tests: what each protects, and the last overpay route ruled out
+- L0701 — 2026-11-12 — Aging suite folders: which "after release" folder is ours, and the dashboard's area names
+- L0702 — 2026-11-12 — Staging after the aging release: the QA lead's own session without signing in, how to compare "same as before", and the day-count split
+- L0703 — 2026-11-12 — A QA site is DESTROYED once its feature is deployed to staging (QA lead: "Remember that always"); SV-12663 filed; where the aging day count
+- L0704 — 2026-11-12 — Never write a clock time from memory: read `date -u` first
+- L0705 — 2026-11-12 — Mudassir's "Possible Gaps (PRD v11)" sheet was answered by Milos in PRD v12: what it changes for our run-557 tests
+- L0706 — 2026-11-12 — QA lead: comment only on tickets WE created; a PRD-decided design change is passed, not failed
+- L0707 — 2026-11-12 — Story status moves on the aging epic: Merged to Staging has no "QA Complete" move; the QA lead changed statuses himself
+- L0708 — 2026-11-13 — Demo Day findings on the aging reports were filed by Mudassir, not us: why we missed them
+- L0709 — 2026-11-13 — The "columns shift on Expand all" note was the DEVELOPER's, in QA handoff comments — not the PRD, not Product
+- L0710 — 2026-11-13 — PRD v13 (Chris Ward, 13 Nov 14:36 UTC): S5-R10b future as-of date — backs SV-12545 and our two failing tests
+- L0711 — 2026-11-13 — QA lead: "you must not make the same mistakes which stopped you from reporting these tickets, it was an embarrassing mistake"
+- L0712 — 2026-11-14 — 22 new aging tests for staging; the QA lead's staging session lasts about 2 days; finding "new" tests in a run
+- L0713 — 2026-11-14 — Staging facts from the 22-test pass: build marker without signing in, self-completing work orders, sessions that end early
+- L0714 — 2026-11-14 — Staging traps from the last 15 new aging tests: 50-name customer menu, shared name prefixes, "today" seeds in the future, location menu cli
+- L0715 — 2026-11-14 — TestRail editor writes: restart the browser bridge first; a steps-only save re-encodes the Expected's storage (words unchanged)
+- L0716 — 2026-11-16 — QA lead: post the scope note on another tester's ticket when HE says so; Jira people for the aging reports
+- L0717 — 2026-11-16 — Aging report data must be read with the zone the PAGE sends (`&timezone=UTC`), and the old report truncated not-yet-due days
+- L0718 — 2026-11-18 — SV-12853 (filed by another session from the QA lead's login) closed Obsolete: two clocks compared, production never observed
+- L0719 — 2026-12-04 — TMS replaced TestRail: how to run tests and record results in TMS (tms.shopview.com)
+- L0720 — 2026-12-04 — Credit Terms "Move Customers": the visible checkbox, and moving to COD asks a second confirmation
+- L0721 — 2026-12-04 — QA site sv-11638 (Credit Terms): seeding, roles, quick-login Tech, invoices — what works through the app's own calls
+- L0722 — 2026-12-04 — Never pipe the secret scanner into `tail`: the pipe's exit code is tail's, so a FAILED scan still lets `&& git commit` run
+- L0723 — 2026-12-04 — Credit Terms QA site: the quick-login "Admin ShopView" is SHARED — its current location can change under you; Public API vendor needs tax_i
+- L0724 — 2026-12-04 — America/Edmonton is UTC−6 in winter 2026 (current tzdata); New Vendor needs a Tax; the Public API ignores `?search=`; QuickBooks connect = 
+- L0725 — 2026-12-04 — Credit Terms QA site: past-dated invoices, Reverse, purchase orders and vendor invoices through the screen
+- L0726 — 2026-12-04 — QA lead: a test that cannot run on the QA branch because a feature is not enabled there moves to Staging (preconditions line + "Staging - "
+- L0727 — 2026-12-04 — Credit Terms QA site: what lives only in the Accounting module, the A/P Aging vendor filter, and timing traps
+- L0728 — 2026-12-04 — Credit Terms QA site: real pre-release records exist — find them with the Public API's cursor paging before calling a data shape impossible
+- L0729 — 2026-12-04 — annotate_v2.py fails under /usr/local/bin/python3 (PIL "_imaging" import error) — run it with /usr/bin/python3
+- L0730 — 2026-12-04 — Scarce real records: run the read-only test first, and pick an asset before Save in New Work Order
+
+## build/kb/LEARNINGS-LOG/012-L0731-L0797.md
+- L0731 — 2026-12-04 — Filing a Story Defect with an inline picture WITHOUT the Jira cookie login (Atlassian MCP), and the TMS links/fields for it
+- L0732 — 2026-12-04 — QA lead: after approving the first Credit Terms ticket he said "Fill the remaining defects too and I will verify this time after the jira t
+- L0733 — 2026-12-04 — The QA site's saved sign-in lasts about 10 hours; when it ends, STOP the queue
+- L0734 — 2026-12-04 — QA lead rulings for Credit Terms: file story defects as found (keep a list), ask the PO inside a ticket, verify on production before callin
+- L0735 — 2026-12-04 — Credit Terms run 66: production invoice routes, a dated credit memo, other-location work orders, and the A/P/A-R report filters
+- L0736 — 2026-12-04 — Credit Terms QA site: a clean organization on demand, location-scoped search, required time zones, print capture
+- L0737 — 2026-12-04 — Re-checking "Staging -" tests on a QA site: AccountingHub needs a role and then a running service; the portal menu exists but its sign-in c
+- L0738 — 2026-12-04 — Unblocking held Credit Terms tests: production comparisons, the source settles "Default" tags, and "Pick" completes a part sale
+- L0739 — 2026-12-07 — Credit Terms after the fixes: Mudassir verifies on qb2 (check our site too), the PO's answers update the story text, and editing an Expecte
+- L0740 — 2026-12-07 — New Customer's Credit Terms list opens scrolled to the default and draws rows lazily; a Passed result must cover every step
+- L0741 — 2026-12-07 — QA lead's Credit Terms rulings of 7 Dec; an Expected edit the safety check first refused went through once he chose "allow"
+- L0742 — 2026-12-07 — Deleting a TMS case: soft delete, and the run keeps a flagged row
+- L0743 — 2026-12-07 — Credit Terms on Staging: signing the screen in from a borrowed session, the 4 Dec QuickBooks baseline, and Intuit's robot check
+- L0744 — 2026-12-07 — QuickBooks for Credit Terms on Staging: the sandbox site, one company per session, and which location goes where
+- L0745 — 2026-12-07 — QA lead's lesson: the old-data a release test needs is captured or created BEFORE the release reaches Staging — by us, or by his assistant 
+- L0746 — 2026-12-07 — HOW TO FIND WHICH QUICKBOOKS COMPANY A STAGING LOCATION SYNCS TO (Canada/US) — the 5-minute method (QA lead: "save it so it will be quick f
+- L0747 — 2026-12-07 — QA lead (Credit Terms, run 66): every failed test gets its story defect assigned to Parth; a PO question goes INTO the ticket, tagging Chri
+- L0748 — 2026-12-07 — Staging with a borrowed session: fill localStorage "organization_features" or feature-gated pages look MISSING (Open API, Accounting, Quick
+- L0749 — 2026-12-07 — Staging, Credit Terms run 66: AccountingHub lists need a company id, an invoice cannot be re-dated, a location's time zone CAN be cleared, 
+- L0750 — 2026-12-07 — QA lead: a ticket that tags Chris needs production compared FIRST — same on production ⇒ no ticket; decisions "retire" / "you make them bla
+- L0751 — 2026-12-07 — QA lead: new story defects are NOT assigned to Parth — give HIM the link; Chris deleted S7-R8
+- L0752 — 2026-12-07 — Credit Terms run 66: the two live Blocked tests — no vendor invoice without a due date anywhere; IBS not connected anywhere
+- L0753 — 2026-12-07 — IBS on Staging works WITHOUT the IBS connection: batches (Reports > IBS Batch Transactions) — what IBS receives is a CSV + an invoice PDF
+- L0754 — 2026-12-07 — Credit-term create payload; Chris changed S5-R14 (closed field "..."); SV-13906 filed unassigned
+- L0755 — 2026-12-07 — TMS: a retired (soft-deleted) case comes back with POST /cases/<id>/restore; C724015 and C724058 aligned on the QA lead's "A"
+- L0756 — 2026-12-07 — Staging (new code) cannot hold the pre-release shapes by ANY write route — the 8 post-release tests run on production only
+- L0757 — 2026-12-08 — Credit Terms run 66: SV-13889 re-test on Staging; TMS run-item list; QA-passed comment through the MCP
+- L0758 — 2026-12-08 — QuickBooks (STAGING Canada) session lasts under a day; the password route ends at "Need help signing in?" — ask the QA lead, never retry
+- L0759 — 2026-12-08 — ONE-OFF, NOT A RULE: 334106 passed on another tester's verification at the QA lead's choice "A"
+- L0760 — 2026-12-09 — Staging: switch-user ends the session's PHPSESSID — renew with quick-login; every Settings page needs App Settings AND Finance (C723990 re-
+- L0761 — 2026-12-09 — QA lead: Rule 147 — a Staging defect for something already tested on the QA branch says, briefly and without defending, why it was not repo
+- L0762 — 2026-12-09 — QA lead: a result must say WHY it passed so a layman / manual tester gets it by reading once (C723990)
+- L0763 — 2026-12-09 — Rule 148 recorded; C723990 step 4 depends on where the pointer is; annotate_v2 at --scale 2 wants 2x coordinates
+- L0764 — 2026-12-09 — QA lead approved the result-comment format ("Perfect") — template in build/skills/RESULT-COMMENT-FORMAT.md; C723990 posted with it
+- L0765 — 2026-12-09 — QA lead: a sensitive finding must never be missed from a result — "Note:" with its own screenshots (Rule 148, 4th amendment)
+- L0766 — 2026-12-09 — Rule 149: an extra finding is its own result; a self-contradicting requirement is put to the QA lead first; "behave like <existing page>" =
+- L0767 — 2026-12-09 — Bill To (TMS run 62) prep: QA site qb1 via QAFILE, stories all Open, QuickBooks cookie set did not open the company
+- L0768 — 2026-12-09 — Bill To: qb1 Fort Worth Fleet Center syncs to QuickBooks company "QA 1 CA" (9341457601009222), found by matching customer names
+- L0769 — 2026-12-09 — QA lead's QuickBooks access rule (hostname + location COUNTRY ⇒ company; verify by an exported record) checked against what I had learned
+- L0770 — 2026-12-09 — Sign-in to Staging and the QA sites, ShopView and QuickBooks, measured end to end (QA lead: "be fully equipped … save the learnings forever
+- L0771 — 2026-12-09 — Bill To run 62 on qb1: seeding, the customer card, the design file, and the filing loop that worked
+- L0772 — 2026-12-09 — Bill To run 62 on qb1: UI facts that cost a rerun each (customers, work orders, assets)
+- L0773 — 2026-12-09 — A defect filed from the story + design alone was wrong: read the LIVE PRD section before every ticket (SV-14073 withdrawn)
+- L0774 — 2026-12-09 — QA lead on the Slack story-defect thread: no "Sent using Claude", no post-then-correct noise, wait an hour, check production when in doubt
+- L0775 — 2026-12-09 — Bill To run 62 section 5 on qb1: invoiced / paid / deposit records by API, where deposits are reversed, and a role the editor will not buil
+- L0776 — 2026-12-09 — QA lead: every "before" value a post-release test needs is taken from BOTH ShopView AND QuickBooks before the feature reaches Staging
+- L0777 — 2026-12-09 — Bill To run 62 section 7 on qb1: four route/evidence traps (work order list address, Add Deposit, print PDF, invoiced Credit Hold banner)
+- L0778 — 2026-12-10 — qb1 after container restarts: the Admin location can flip, Settings routes, and four more traps (Bill To run 62)
+- L0779 — 2026-12-10 — Invoices: the Remit Payment To block is SAVED on the invoice; the design switch; where batch invoices print (Bill To run 62 section 8)
+- L0780 — 2026-12-10 — qb1: the location switch is a SUBMENU with shortened names; find a screen by grepping the app's own page files (Bill To run 62)
+- L0781 — 2026-12-10 — qb1 Bill To run 62 sections 3/11/12/13: eight screen traps (two-click split, Save & close, PO stored on the work order, only-with-contacts,
+- L0782 — 2026-12-10 — Rule 140 caught a false defect: a stale payment window after Reverse never reaches the "billed to another customer" check (Bill To run 62, 
+- L0783 — 2026-12-10 — QA lead: an interruption is never a stop (Rule 150); a PRD ask the screen can't do goes to Chris; part lines by API (Bill To run 62)
+- L0784 — 2026-12-10 — Returned-part credits on qb1: fixed-line trap, Issue Credit window, applying a credit (Bill To run 62)
+- L0785 — 2026-12-10 — qb1 maintenance: make a service due, and make a work order from it (Bill To 296642)
+- L0786 — 2026-12-10 — qb1: an asset changes owner by "Add To Customer" (duplicate VIN), not by Edit Asset; fetch_chunks.py (Bill To section 14)
+- L0787 — 2026-12-10 — qb1 Internal Work Orders: an internal work order needs an active Internal category; how to create one (Bill To section 15)
+- L0788 — 2026-12-10 — qb1: AccountingHub service down (502) → batch-invoice and AccountingHub tests moved to Staging (Rule 144); switch-user must run IN the brow
+- L0789 — 2026-12-10 — qb1: making a location with a custom Remit To on screen; Create Invoice's payment window; locator traps (Bill To 309184/309185)
+- L0790 — 2026-12-10 — yopmail now shows a Cloudflare CAPTCHA on every inbox; making mail.tm inboxes was refused by the session's safety check (Bill To 296742/296
+- L0791 — 2026-12-10 — Public API ("Open API") on a QA site: key, spec, and the organization flag (Bill To 296830–296837 → Staging)
+- L0792 — 2026-12-10 — qb1 IBS without a connection; invoice CSV export; tab and posting traps (Bill To 296823–296827)
+- L0793 — 2026-12-10 — qb1 "what must not change" traps: line status, authorizer/sales-rep calls, store credit, imported invoices, customer tabs (Bill To REG test
+- L0794 — 2026-12-10 — Bill To Design tests: the design pictures are on the TMS case, a colour only the picture shows is a PO question, not a ticket, and a card l
+- L0795 — 2026-12-10 — Bill To Design run: chaining browser jobs safely, the session's location decides where a work order is made, and three qb1 UI facts
+- L0796 — 2026-12-10 — An invoice made BEHIND the screen at a "To this address" location prints an empty remit (", ,") — SV-14079 is our own artefact
+- L0797 — 2026-12-10 — Rule 133 in TMS: the prefix sweep tool, and "a mentioned ticket is not the ticket"
+
+## build/kb/LEARNINGS-LOG/013-L0798-L0885.md
+- L0798 — 2026-12-10 — recall.py could not see 4,986 committed files; now it indexes everything, and a self-test proves it
+- L0799 — 2026-12-10 — The app's source code is reachable, and an ORGANIZATION feature (e.g. Public API "openapi") CAN be switched on a QA site
+- L0800 — 2026-12-10 — Public API tests run on the QA site once "openapi" is on; undoing a Staging move; where the API changelog is
+- L0801 — 2026-12-10 — "Email arrives" tests: plus-addresses of the QA lead's mailbox + the Gmail connector (Bill To 296742/296743 Passed)
+- L0802 — 2026-12-10 — Bill To blocked tests read against the app's own code (ShopView/shopview at qb1's build eb2962681)
+- L0803 — 2026-12-10 — qb1 could not send ANYTHING to QuickBooks: its account mappings belonged to another company; fixed with the page's own Save call
+- L0804 — 2026-12-10 — QuickBooks "name twin" tests: a ShopView rename ALSO renames the QuickBooks customer; build twins by renaming INSIDE QuickBooks; "System Fa
+- L0805 — 2026-12-10 — Bill To Customer Portal on sv12289: contact sign-ups by plus-address + Gmail; this portal build shows no Bill To (S16) behaviour; first Qui
+- L0806 — 2026-12-10 — Bill To: QA lead's Rule 112 exception (Bill To only); one media token for several ticket pictures; design pictures stay local
+- L0807 — 2026-12-10 — AccountingHub on a QA site: going live, where things show, numbering, import backlog; deposits before Complete
+- L0808 — 2026-12-10 — Why 163 of our tickets ended Obsolete, and genuine_gate.py
+- L0809 — 2026-12-10 — Regular bugs from a feature test; Staging session from today's sign-in; a wide report is not a bug when it scrolls
+- L0810 — 2026-12-10 — Where a batch invoice is printed; AccountingHub list filters; boxing PDF blocks for pictures
+- L0811 — 2026-12-10 — Customer portal deposit links: run them from sv12289, not qb1; Stripe test checkout mechanics
+- L0812 — 2026-12-10 — The QA site's build changed under us mid-day; read the build marker before every batch of results
+- L0813 — 2026-12-10 — Shared sign-in remembers list filters; retest of fixed tickets; one ticket prefix
+- L0814 — 2026-12-10 — Reverse-first Change Customer on screen; run item number ≠ case number; Vladimir's case refused
+- L0815 — 2026-12-10 — A disappearing column on an EMPTY list is not a fault; tables size columns to their rows (production too)
+- L0816 — 2026-12-10 — Change Customer lists only customers with a contact; "old data" cannot be made through the API; PRD v30
+- L0817 — 2026-12-10 — Every Bill To ticket (Story Defect or general Bug) also goes to the Story Defects Slack thread
+- L0818 — 2026-12-10 — The QA sign-in from 18:10 UTC was still valid at 23:42 UTC
+- L0819 — 2026-12-11 — Rule 151: everything for the QA lead opens with "A few words used below"
+- L0820 — 2026-12-11 — Telling whether Staging has Bill To: search its code, not just its build number
+- L0821 — 2026-12-11 — Retiring a test whose start can no longer be made; a new question goes on Chris's sheet with its own heading row
+- L0822 — 2026-12-11 — A saved QuickBooks session can look alive when it is not; check for the Intuit sign-in page
+- L0823 — 2026-12-11 — Production after the Credit Terms release: a COD (or blank-term) customer CAN still be given an unpaid balance
+- L0824 — 2026-12-11 — Credit Terms post-release tests on production: what worked
+- L0825 — 2026-12-11 — QA lead: every bug also goes to Slack (Chris tagged, "found while testing Bill To"); repro steps from Staging/production; decision-passed t
+- L0826 — 2026-12-11 — Old-data "add a line" on qb1 (296631) and Chris Q44 (296686): what happened
+- L0827 — 2026-12-11 — Rule 152: an area word in front of every defect/bug title (Design / Quick-books / Accounting Hub / Customer Portal)
+- L0828 — 2026-12-11 — Rule 153 + Staging before-data readiness for Bill To
+- L0829 — 2026-12-11 — Rule 153 sweep, Credit Terms run 66: what a new tester could not pass, and the screens for a credit memo's due date
+- L0830 — 2026-12-11 — Vladimir's 296727 (case 10005175) corrected on the QA lead's NAMED go-ahead; Reverse undoes the invoice; Change Customer needs a contact
+- L0831 — 2026-12-12 — Bill To PRD v32 (11 Dec, Chris answering Nikola's handover questions): what changed and what it touches
+- L0832 — 2026-12-12 — v32 follow-up (QA lead "1. A, 2. A", then "part of test run … no test result is lost", then "start running those tests and create defect if
+- L0833 — 2026-12-12 — Portal deposit test 536339 (S16-R2a) run and PASSED on the sv12289 portal; no ticket
+- L0834 — 2026-12-12 — My own false "cannot run yet" on the portal deposit test (536339): what went wrong
+- L0835 — 2026-12-14 — A "fixed, test passes" comment on a Jira ticket must carry its annotated pictures, not only a link to the run
+- L0836 — 2026-12-14 — Re-verify of SV-14072/77/80/81 on qb1 and the four Rule 154 comments
+- L0837 — 2026-12-14 — Rule 155: passed ticket ⇒ QA Complete + empty QA Assignee ⇒ the QA lead
+- L0838 — 2026-12-14 — SV-14081: the second fault in comment 83342 (1440 px, nothing typed) also re-checked and fixed
+- L0839 — 2026-12-14 — Rule 155 amended: a passed ticket moved to QA Complete also gets the label QAcomplete
+- L0840 — 2026-12-14 — QA lead: no hourly check until he asks
+- L0841 — 2026-12-14 — Bill To status page refreshed (asked "is it updated already?")
+- L0842 — 2026-12-14 — SV-14092/14093 retest on qb1 build v26.50.1-3fedf87: Accounting Hub now blocks Reverse on every paid invoice
+- L0843 — 2026-12-14 — Rule 156: site facts sheet, printed at session start (after treating Accounting Hub on Iron Ridge as news)
+- L0844 — 2026-12-14 — Unblocked the reverse Warning window by hiding Accounting Hub in the test browser only; Rule 157
+- L0845 — 2026-12-14 — Slack thread 1797031428 (Nikola's handover): Chris's three answers already handled; Dipesh's Tiered Pricing question is new and open
+- L0846 — 2026-12-14 — Dipesh's nine Bill To portal/deposit points + tier question (Slack 1797255066 / 1797238793): QA view; point 3 checked on the build
+- L0847 — 2026-12-14 — Chris answered Dipesh's nine portal/deposit points + the tier question (PRD comment 1078034436, PRD v33): nothing left to post
+- L0848 — 2026-12-14 — PRD v33: six new Bill To tests added to the library AND run 62 losslessly (Rule 158); pricing-tier test passed on qb1
+- L0849 — 2026-12-14 — The five PRD v33 portal tests run on today's portal anyway (QA lead): 3 Failed on existing tickets, 2 Blocked on SV-14105; simulated card r
+- L0850 — 2026-12-15 — Rule 159: no non-Passed test without a ticket; run 62 audit; Bill To still not on Staging
+- L0851 — 2026-12-15 — Rule 160/161: Staging "before" data for every Bill To test that needs it; the portal "checked on Staging" stamp was wrong
+- L0852 — 2026-12-15 — Bill To Playwright suite started (QA lead: tests for his QA person, Claude and the nightly runs; the automation engineer makes the PR)
+- L0853 — 2026-12-15 — Bill To e2e: hidden Address 2 is a 1x1 clipped box, not display:none; restricted roles run through switch-user in Playwright
+- L0854 — 2026-12-15 — Bill To e2e sections 03–09: three traps worth knowing before writing more specs
+- L0855 — 2026-12-15 — QA lead answers: portal "last checked on staging" line corrected (114(c)); release-day tests are an allowed Rule 159 exception
+- L0856 — 2026-12-15 — Bill To e2e: never close the window Create Invoice opens (it cancels the invoice); shared helper fixed
+- L0857 — 2026-12-15 — Bill To e2e: locked Bill To is a read-only block now; Export Reports is a window; legacy centres the address blocks; sort-icon words in hea
+- L0858 — 2026-12-15 — Bill To e2e: a role test can leave the shared sign-in switched; Design cases automated by measurement, not likeness
+- L0859 — 2026-12-15 — Portal fixes SV-14101/14102/14105 retested; "Collect In Portal" greyed out = no active location in the browser; card-reader refund window
+- L0860 — 2026-12-15 — QA lead decisions on the portal retest questions; how a PO question is placed now
+- L0861 — 2026-12-15 — A ticket QA cannot finish goes to Blocked with the evidence and the asks in the ticket; Slack drafts may not show
+- L0862 — 2026-12-15 — Standing Rule 162 recorded (QA lead): Blocked tickets, one comment per status, tag who can unblock
+- L0863 — 2026-12-15 — Slack: give the exact message permalink (Rule 141 amendment); read the thread before saying a message is or is not there
+- L0864 — 2026-12-15 — The detached e2e queue can die silently: every check-in confirms it is alive first
+- L0865 — 2026-12-15 — Why the detached queue died: the cloud container is paused/restarted when the session goes idle
+- L0866 — 2026-12-15 — Accounting Hub invoice reference follows the site's invoice prefix: match on the trailing digits
+- L0867 — 2026-12-15 — Bill To e2e queue round: script-side causes found in s11b/s12b/s15/fix9–11
+- L0868 — 2026-12-15 — SV-14105 check 5 (portal cannot reach ShopView) tested with an agreed core outage
+- L0869 — 2026-12-15 — SV-14105 closed out: never edit an earlier QA comment (Rule 162 amendment); Chris Q45 answered; PRD v34
+- L0870 — 2026-12-15 — Bill To e2e: more script-side causes (queue7 fix16–fix19)
+- L0871 — 2026-12-15 — Bill To e2e: asset tab toolbar and report Customer filter (queue7 s14b/s20b)
+- L0872 — 2026-12-15 — SV-14205 (portal refund "refunded" emails) checked on QA: passed
+- L0873 — 2026-12-15 — Bill To e2e: more screen changes on v26.50.x (fix26/fix27 causes)
+- L0874 — 2026-12-15 — Bill To e2e on v26.50.2: Reason window, $0.00 deposit payment, split name cells; AccountingHub not showing new invoices
+- L0875 — 2026-12-15 — Bill To e2e queue: more script-side causes (fix33–fix37) and the 2-hour runner chain
+- L0876 — 2026-12-15 — Reading a style question from the public app code (no sign-in, no session clash)
+- L0877 — 2026-12-15 — "Invoice never reached Accounting Hub" was the Accounting Hub service being down
+- L0878 — 2026-12-16 — v26.50.2 page structure: the work order's left card is OUTSIDE <main>; New Part Sale opens "Add Part"; Add Deposit only before Complete
+- L0879 — 2026-12-16 — Three new run-62 portal refund cases passed; "do not tap the card yet" and an Interac card on the test reader, in the browser only
+- L0880 — 2026-12-16 — Picking refused for every part on the QA site; sign-in file mix-up; Status chip text
+- L0881 — 2026-12-16 — Part requests on a PART SALE stay "Quoted"; on a work order they go "In stock" and pick
+- L0882 — 2026-12-16 — Part sale parts: Authorize → pick (which completes the sale); returned-part credits need Net 30 + Charge Account; recall the playbook BEFOR
+- L0883 — 2026-12-16 — Bill To moved to Staging: QA site destroyed, the same sign-in works, the suite runs with two variables; /api/auth/me is 404 on Staging
+- L0884 — 2026-12-16 — Posting automated Staging passes with one picture per step; Staging data traps; one admin session at a time
+- L0885 — 2026-12-16 — Status pages: he loves the Staging progress page; Rule 163 — ask which style with both Bill To links before building one
+
+## build/kb/LEARNINGS-LOG/014-L0886-L0902.md
+- L0886 — 2026-12-16 — 14 FALSE PASSES posted by post_staging.py and corrected: with screenshots ON a failed test saves test-finished-1.png, and a skipped test le
+- L0887 — 2026-12-16 — QA lead: a real verified Staging defect → Story Defect, posted in the Story Defects Slack thread with Dipesh tagged
+- L0888 — 2026-12-16 — Release-day tests on Staging: 14 passed, and what made them work (Staging portal has no Bill To; customer card needs an address; export dat
+- L0889 — 2026-12-16 — "Claimed on Staging but not there" → defect with annotated evidence, then tag Dipesh; but RE-CHECK first (the portal deploy landed between 
+- L0890 — 2026-12-16 — Rules 164 + 165: use my own precedents before asking; never state a cause without a fresh check. 309188 rewritten like the 10 Dec tests
+- L0891 — 2026-12-16 — Staging setup findings: staff list paging, AccountingHub remembered Customer filter, Sales By Customer chip, QuickBooks-less locations, Pub
+- L0892 — 2026-12-16 — Release-day 309188 on Staging: resume after a half-finished run; the payment window needs time; a changed customer changes the tax
+- L0893 — 2026-12-16 — Staging progress page: read the step list live; check a dashboard page locally
+- L0894 — 2026-12-16 — "Use the Claude extension in my browser to get sign-in cookies yourself": not reachable from this cloud session (checked)
+- L0895 — 2026-12-16 — Staging portal contacts registered; Taxes picker needs filtering; 309188 redo resumes safely
+- L0896 — 2026-12-16 — Staging v26.50.2-f74af8d script fixes: Charge Account needs its payment method, ~90 tiers need filtering, location picker is the Profile bu
+- L0897 — 2026-12-16 — Our own sign-in helper undid "Change Location" on every reload; all Staging locations start with "Staging"
+- L0898 — 2026-12-16 — "To this address" prints no Remit Payment To on new invoices — on Staging AND production today; not a defect, a case-wording question
+- L0899 — 2026-12-17 — Fresh QuickBooks sign-in works; a PO question drafted so it cannot look careless; QuickBooks tests handed to a worker
+- L0900 — 2026-12-17 — A claim carried from an old result went into a PO question unchecked; the QA lead caught it ("I doubt it")
+- L0901 — 2026-12-17 — Bill To QuickBooks tests on Staging: all ten Passed in one pass (seeder + runner reused from the QA site, four Staging traps)
+- L0902 — 2026-12-17 — SV-14207 on Staging; pictures placed by hand in a Jira comment are NOT attached; (PASSED) is bold green; automatic reader refund sends the 

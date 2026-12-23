@@ -21,7 +21,7 @@ const vins = (t: string) => t.replace(/\b2FMDK3GC4ABA(\d{5})\b/g, (_a, n) => '2F
 /** Tests about "Used before in <postal code>" look at every document ever made at that postal code, so those tests get a postal area of this run (V1Y → e.g. V7K); the last three characters stay as written. */
 export const pc = { on: false }; const FSA = 'V' + (2 + (+T3 % 8)) + L2[Math.floor(+T3 / 8) % 20].toUpperCase();
 const codes = (t: string) => (pc.on ? t.replace(/\bV1[YZ](?= ?\d[A-Z]\d\b)/gi, (a) => (a[0] === 'v' ? FSA.toLowerCase() : FSA)) : t);
-export const stampText = (t: string) => codes(vins(words(t))).replace(/\b(ST-(?:[A-Z]+\d*-\d+|T\d+))(?=[- "'’.,;:)]|$)/gi, `$1x${T3}`);
+export const stampText = (t: string) => codes(vins(words(t))).replace(/\b(ST-(?:[A-Z]+\d*-\d+|T\d+|US\d+))(?=[- "'’.,;:)]|$)/gi, `$1x${T3}`);
 const Q = '["“]([^"”]+)["”]';
 export type Job = { id: string; number: string; ps: boolean; co: string };
 export class X {
