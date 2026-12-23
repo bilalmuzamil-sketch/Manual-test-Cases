@@ -22,3 +22,5 @@ search actually indexes. Say which of the two you proved.
 does **not** show them, so nothing reaches a user. Record it as an observation for a developer, not
 as a finding.
 
+**Update 23 Dec 2026 (L0930, L0736): you CAN sign in as it** — register with a plus-address of a mailbox you can read, open the invitation link, set the password (`build/ship-to/e2e/tests/11-second-org.spec.ts`, PHASE=register then finish). The new organization then holds locations, customers and jobs like any other.
+
