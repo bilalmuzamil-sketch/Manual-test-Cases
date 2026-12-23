@@ -221,3 +221,8 @@ not shared yet).
 - C10007815 edited; C10007881 to C10007885 created and added to run 70 (468 -> 473). Questions 46 to 49 added to Chris's page.
 - Evidence `tms-2026-12-23-tp11/` (before-copy, ops log, snapshots). Tests to verify again: `techplan-2026-12-23/RECHECK-LIST.md`.
 - 23 Dec 2026, later: C10007825, C10007826, C10007838, C10007839 added to run 70 (QA lead's yes). Run 70 = all 477 tests of the folder; the 473 earlier entries and 12 results unchanged. Evidence `tms-2026-12-23-run70-add4/`.
+
+## 23 Dec 2026, 11:30 UTC - Phase 11 is on sv13430 and qb1 (v26.52.0-4188232)
+- Hourly check ended and deleted. PRD still v36 (last changed 22 Dec 15:43 UTC).
+- Three fixes after c9e7e74, read in the branch: 85f70a89d0 and ced47626d4 (tax "in use" refresh after a document is deleted; no visible change to C10007807/C10007829), 432980ce0a (a copied address's tax counts as given, not pre-selected: closes the gap C10007882 tests; and history shows the Ship To when the customer could not be read again). No test wording changes.
+- Handed to build verification: 12 waiting tests, 32 to repeat, C10005698, C10006539, C10005594.
