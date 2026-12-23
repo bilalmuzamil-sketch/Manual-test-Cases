@@ -62,6 +62,11 @@ def one(d):
         if 'slowed by ' in n and ' seconds' in n: body.append('- To see the short moment while the change is saving, the save was slowed by a few seconds in the test browser only.')
     for n in j.get('notes', []):
         if n.startswith('billed to another customer'): body.append('- Note: the work order was billed to another customer. For a user who cannot edit work orders, the Bill To line shows only when somebody else pays (that is how Bill To already works), so without this the first half of the line could not be seen.')
+        if n.startswith('a part sale shows Create Invoice'): body.append('- Note: a part sale shows "Create Invoice" on its Finance tab, so that tab was opened first (the steps do not say it).')
+        if n.startswith('merge question answered'): body.append('- Note: after Save the app asks "Would you like to merge with the already existing asset?"; Yes was clicked (the steps do not say it).')
+        if n.startswith('picking a customer that has no asset'): body.append('- Note: picking a customer that has no asset opens the "New Asset" window by itself; it was closed with its X (existing behaviour).')
+        if n.startswith('Require Review'): body.append('- Note: "Require Review Before Completion" was switched off for this test and switched on again right after it.')
+        if n.startswith('Legacy invoice layout'): body.append('- Note: "Legacy invoice layout" was switched on for this test and off again right after it.')
         if n.startswith('paid: Sales Tax'): NOTE = '- Note: the invoices were also paid, because this report lists only paid and partially paid invoices.'; body.append(NOTE) if NOTE not in body else None
     txt = '\n'.join(body); open(f'{RES}/{cid}.txt', 'w').write(txt + '\n')
     if DRY: return ('DRY', cid, [k])
