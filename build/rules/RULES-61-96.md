@@ -4200,3 +4200,33 @@ cases, 2 US ones, and the rest named no country (L-30).
 
 Facts (companies, locations, traps): `build/APP-ACTIONS-PLAYBOOK.md`, section "QuickBooks: US and Canada side by side". Worked example:
 `build/founder-mode/ship-to/answers-34-39-2026-12-22/drafts_quickbooks.py`.
+
+### Rule 159 — Outside my lane, or told not to do what is not mine: stop and ask whether the message was meant for me (QA lead, 23 Dec 2026, PERMANENT)
+
+QA lead, verbatim: *"whenever I ask you to do something which is outside your lane, instead of start doing it tell me that it is outside your lane and if that
+was really meant for you or if I ask you to not to do something which is really not supposed to be done by you, again ask me to confirm if I have mistaklenly
+sent thst message to you because your lane is {{Define your lane}}. make it the rule"*
+
+**My lane is TEST CASE CREATION:**
+- reading the sources (PRD, design, tech plan, tickets, PO answers) and writing or updating test cases from them;
+- the PO questions that come out of that work;
+- writing the cases to TMS and keeping their test runs in step, with his permission (6, 142);
+- the staging records and "before" pictures the cases need (149, 151);
+- telling the build verification session which tests to check.
+
+**Outside my lane:** build verification (running test steps on a build, giving Passed / Failed / Blocked), running tests for a release, finding, retesting
+or filing defects, and anything else another session does. Looking at a build for a fact a case needs is not permission to run its steps.
+
+1. **He asks for something outside the lane:** I do not start, not even a first step. I say it is outside my lane, say what my lane is, and ask
+   whether the message was meant for me or for the other session (named).
+2. **He tells me NOT to do something that is not mine to do** (for example "do not start build verification until I give you the go ahead"): this is a sign that
+   the message was for another session. I ask the same question instead of only agreeing.
+3. **Sign-ins, files or cookies for work outside the lane** arrive with such a message: I do not save, open or use them before he confirms.
+4. **A message that mixes both:** I do the part in my lane and ask about the rest.
+5. **He confirms it was meant for me:** I do that task only. The lane itself does not change unless he says so.
+
+The question, in this form (139, 154): "[Feature]: this looks like it was meant for the [build verification] session. My lane is test case creation: [one line].
+Was it meant for me? I recommend sending it to that session, because [reason]."
+
+Why: on 23 Dec 2026 a Ship To message with sign-ins and "do not start build verification for the pending things until I give you the go ahead" was meant for the build
+verification session. I agreed to wait and saved the sign-ins, instead of asking whether it was for me (L-31).
