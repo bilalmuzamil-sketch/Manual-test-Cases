@@ -1,0 +1,6 @@
+// MY data: three own documents stop using Tax 9; Shop A's default Ship To becomes PICK (or, with BACK=1, Yard again).
+import { pk } from './plib.mjs'; import { CO } from './seed.mjs'; const k = await pk('w196'), { step, log, api, edit, menu, dlg, page, save, done, T } = k; const L = async () => { const a = await api('GET', `customers/${CO}/ship-to-addresses`); return a.d.data || a.d.collection || a.d; };
+if (process.env.REL) for (const id of ['2c7bdfae-fb57-4866-ac99-bb6291f3a273', '27b05eb7-986e-48dc-abcd-393bdf4915cd', 'a83c0a37-275f-4ab1-aa8b-2144e942d554']) { const r = await api('POST', `work-orders/${id}/ship-to`, { mode: 'customer' }); log('released', r.s, r.s > 299 ? JSON.stringify(r.d).slice(0, 150) : ''); }
+const a = await L(); log(a.map(x => [x.name, x.is_default, !!x.tax_id])); const to = process.env.BACK ? 'Test-SV-13430 Yard' : 'Test-SV-13430 Hint'; log('to', to);
+await step('def', async () => { await edit(CO); await menu().locator('.q-item').filter({ hasText: to }).first().click({ position: { x: 60, y: 14 } }); await page.waitForTimeout(900); await dlg().getByText('Edit Customer', { exact: true }).click(); await page.waitForTimeout(500); await save(); await page.waitForTimeout(1500); log('now default', (await L()).filter(x => x.is_default).map(x => x.name), 'windows', await page.locator('.q-dialog:visible').count()); });
+await done();

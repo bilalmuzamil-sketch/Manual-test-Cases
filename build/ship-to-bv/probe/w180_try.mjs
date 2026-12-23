@@ -1,0 +1,3 @@
+// First try of the seeding helpers: one tax, one customer, address, an Estimate with that Ship To (records for C10007807).
+import { start } from './lib.mjs'; import { kit, m } from './seed2.mjs'; import fs from 'fs'; const { log, done, api, OUT } = await start('w180', '/customers'); const k = kit(api, log);
+const t = await k.tax('T5', 12), c = await k.cust('T5 Shop'), a = await k.saved(c, 'T5 Yard', '1305 Gordon Drive', 'V1Y 9R5', t), w = await k.wo(c), s = await k.ship(w, { id: a }); log('T5', !!t, !!c, !!a, !!w, s.s, m(s.d)); const d = await api('GET', 'work-orders/' + w); log('WO', d.s, JSON.stringify(d.d).match(/"(number|status)":"[^"]+"/g)?.slice(0, 4)); fs.writeFileSync(OUT + '/t5.json', JSON.stringify({ t, c, a, w })); await done();

@@ -1,0 +1,4 @@
+// The last work order of V1 and P3 at the OTHER location (this session is switched to it with LOC/WP); the wrongly placed one goes back to "This customer".
+import { start } from './lib.mjs'; import { kit, m } from './seed2.mjs'; import fs from 'fs'; const { log, done, api, page } = await start('w190', '/customers'); const k = kit(api, log), F = process.env.OUT + '/w181-list/ids.json', S = JSON.parse(fs.readFileSync(F));
+for (const x of ['v1', 'p3']) { const o = S[x]; if (o.other) continue; const r = await api('POST', `work-orders/${o.w.at(-1)}/ship-to`, { mode: 'customer' }); log(x, 'old one back', r.s); const w = await k.wo(o.c, process.env.WP), s = await k.ship(w, { id: o.a }); log('  new', !!w, s.s); o.w.pop(); o.w.push(w); o.other = 1; }
+fs.writeFileSync(F, JSON.stringify(S)); await done();

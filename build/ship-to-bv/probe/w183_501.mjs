@@ -1,0 +1,5 @@
+// C10007850: 501 Estimates of MY customer "Test-SV-13430 V4 Shop" with the same saved address. Resumable; 4 at a time; stops itself after 60 s.
+import { start } from './lib.mjs'; import { kit } from './seed2.mjs'; import fs from 'fs'; const { log, done, api } = await start('w183', '/customers'); const k = kit(api, log), F = process.env.OUT + '/w183.json', S = fs.existsSync(F) ? JSON.parse(fs.readFileSync(F)) : { w: [] }; const keep = () => fs.writeFileSync(F, JSON.stringify(S));
+if (!S.c) { S.c = await k.cust('V4 Shop'); S.a = await k.saved(S.c, 'V4 Yard', '3604 Richter Street', 'V1Y 3T9'); keep(); } if (S.p) k.PA[S.c] = S.p; else { S.p = await k.part(S.c); keep(); }
+const t0 = Date.now(); let run = 0; const one = async () => { while (S.w.length + run < 501 && Date.now() - t0 < 60000) { run++; const w = await k.wo(S.c); if (w) { const s = await k.ship(w, { id: S.a }); if (s.s < 300) S.w.push(w); } run--; if (S.w.length % 25 === 0) keep(); } };
+await Promise.all([one(), one(), one()]); keep(); log('MADE', S.w.length); await done();

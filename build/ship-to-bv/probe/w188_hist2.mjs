@@ -1,0 +1,3 @@
+// A fresh customer with only a name for C10007830: Ship To, a line, set to Complete WHILE it has no address (this keeps an openable version).
+import { start } from './lib.mjs'; import { kit } from './seed2.mjs'; import { finishWO } from './seed.mjs'; import fs from 'fs'; const { log, done, api } = await start('w188', '/customers'); const k = kit(api, log), c = await k.cust('T15b Shop', false), w = await k.wo(c); await k.ship(w, { n: 'T15b Site', st: '3515 Ellis Street', pc: 'V1Y 1Z5' }); await finishWO(api, log, w, { complete: true });
+const F = process.env.OUT + '/w181-hist/ids.json', S = JSON.parse(fs.readFileSync(F)); S.t15 = { c, w }; fs.writeFileSync(F, JSON.stringify(S)); await done();
