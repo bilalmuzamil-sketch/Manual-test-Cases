@@ -244,3 +244,6 @@ not shared yet).
 
 ## 23 Dec 2026, later - QA lead: "Yes, do both for Ship To"
 - Run 70 entries of C10005674, C10005675, C10005699 moved to the newest wording (Retest results kept). Sentence "QuickBooks does not show the country of a Canadian address." added to C10007838 (v5) and C10007905 (v2). Rule 142: 565 entries, 38 results before and after, only these five entries moved. Evidence `tms-2026-12-23-v37b/`.
+
+## 23 Dec 2026, evening: Chris answered 50, 51 and review 18-20 (PRD v38)
+Change list and drafts: `answers-50-51-2026-12-23/CHANGE-LIST.md`, `DRAFTS-V38.json` (5 tests changed, 9 new). NOT written to TMS: waiting for the QA lead's yes. After the write run 70 holds 504. No Ship To question is open.
