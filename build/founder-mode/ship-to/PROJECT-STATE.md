@@ -208,3 +208,15 @@ not shared yet).
 - PRD still v36 at the write (last edit 22 Dec 15:43 UTC). Developer's QA handoff on SV-14691 read (video subtitles in full): no change to any case.
 - Handover for build verification: `build/handoffs/SHIP-TO-FOR-BUILD-VERIFICATION-2026-12-22.md` (READY).
 - **Rule 142 check, 23 Dec:** 9,268 run items before; no item had a result; 0 results, assignees or edits lost. Run 70 went 441 -> 468 (29 added, 2 deleted ones removed). Deleting C10005546 and C10005547 also took their untested entries out of 22 other runs (71-73, 75-85, 93-98, 102, 105); nothing else in those runs changed. Evidence `tms-2026-12-22b/result-2026-12-23.json` and the before/after snapshots.
+
+## 23 Dec 2026 - tech plan revision 11 checked (Phase 11 @ c9e7e74, PRD v36); nothing written to TMS
+- PRD still v36; no new ticket. Test sites: sv13430 v26.50.4-8e20e02, qb1 v26.50.3-2d2209a: neither has Phase 11.
+- Drafts `techplan-2026-12-23/DRAFTS-TP11.json`: 1 edit (C10007815, one precondition), 5 new (TP11-1 to TP11-5). Readiness 0 problems, timing PASS. Waiting for the QA lead's yes.
+- Tests to check again: `techplan-2026-12-23/RECHECK-LIST.md`. PO questions 46-49 drafted there (44 and 45 were added to the page by the build verification session).
+- The build verification session stamped 436 Ship To tests on 23 Dec (08:28 UTC): any write starts from a fresh read.
+- SR-2 (two users deleting the last two documents at the same moment) is left to the developer: it cannot be done by hand.
+
+## 23 Dec 2026 - written to TMS (QA lead: "Yes, do both for Ship To")
+- Step 4 of C293 to C299 corrected (Edit Customer closes at once, S1-R11). Not our tests; owner's format kept. C295 is Automated: Vlad to be told.
+- C10007815 edited; C10007881 to C10007885 created and added to run 70 (468 -> 473). Questions 46 to 49 added to Chris's page.
+- Evidence `tms-2026-12-23-tp11/` (before-copy, ops log, snapshots). Tests to verify again: `techplan-2026-12-23/RECHECK-LIST.md`.

@@ -1,0 +1,377 @@
+{
+ "10007815": {
+  "id": 10007815,
+  "project_id": 1,
+  "section_id": 10000174,
+  "title": "Edit Address keeps a saved Default Tax Settings and shows only the hint",
+  "template": 1,
+  "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers → View&#039;, &#039;Customers → Create &amp; Edit&#039; and &#039;Work orders → Create &amp; Edit&#039;.</li><li>Have a tax created for this test, &#34;ST-TP-13 HST&#34; at 12%.</li><li>Have a customer created for this test, &#34;ST-TP-13 Shop&#34;, with a saved Ship To address &#34;ST-TP-13 Yard&#34; at 1313 Water Street, Kelowna, British Columbia V1Y 9S1, with Taxes on &#34;Default Tax Settings&#34;.</li><li>Have another customer created for this test, &#34;ST-TP-13 Other&#34;, with an Estimate work order whose Ship To is a one-off address at 2313 Water Street, Kelowna, British Columbia V1Y 9S2 with Taxes &#34;ST-TP-13 HST&#34;.</li></ul>",
+  "steps": "<ol><li>Open the customer page of &#34;ST-TP-13 Shop&#34; (Customers in the top menu, then click the name; type it in Search if it is not listed).</li><li>Click the edit icon at the top right of the customer card (the &#34;Edit Customer&#34; window opens).</li><li>Click the &#34;Ship To&#34; field.</li><li>Click the edit icon of &#34;ST-TP-13 Yard&#34;.</li><li>Change Address 1 to &#34;2313 Water Street&#34;.</li><li>Change ZIP/Postal Code to &#34;V1Y 9S2&#34;.</li><li>Click in Contact Phone.</li></ol>",
+  "steps_separated": null,
+  "expected": "<p><strong>Step 1:</strong></p><ul><li>The customer page opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Edit Customer window opens.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Ship To list opens.</li></ul><p><strong>Step 4:</strong></p><ul><li>The Edit Address window opens with Taxes on &#34;Default Tax Settings&#34;.</li></ul><p><strong>Step 5:</strong></p><ul><li>Address 1 reads &#34;2313 Water Street&#34;.</li></ul><p><strong>Step 6:</strong></p><ul><li>ZIP/Postal Code reads &#34;V1Y 9S2&#34;.</li></ul><p><strong>Step 7:</strong></p><ul><li>Taxes still reads &#34;Default Tax Settings&#34;: the saved choice is kept.</li><li>Under Taxes a gray hint reads &#34;Used before in V1Y 9S2: ST-TP-13 HST (12%)&#34;.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: READY</p>",
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 0,
+  "test_layer": 1,
+  "refs": "SV-13630 (S4-R2 S4-R1)",
+  "display_order": 12,
+  "version_no": 4,
+  "created_by": 4,
+  "updated_by": 4,
+  "created_at": "2026-12-22T12:49:56+00:00",
+  "updated_at": "2026-12-23T08:28:43+00:00",
+  "deleted_at": null
+ },
+ "293": {
+  "id": 293,
+  "project_id": 1,
+  "section_id": 55,
+  "title": "Apply minimum \"Default Shop Supplies\"",
+  "template": 2,
+  "preconditions": "<ul>\n<li>User is Logged In</li>\n<li>Work order for the Customer is created with labor cost between $1 and $1999</li>\n<li>User is navigated to Customers tab</li>\n</ul>",
+  "steps": null,
+  "steps_separated": [
+   {
+    "content": "<p>Select Customer and click on Edit</p>",
+    "expected": "<p>Edit Customer dialog opens</p>"
+   },
+   {
+    "content": "<ul>\n<li>Enter a value for the &#34;Default Shop Supplies&#34; field (e.g., 5)</li>\n<li>Enter values for Min and Max (e.g., 100 for Min and 500 for Max)</li>\n<li>Click on &#34;Save&#34;</li>\n</ul>",
+    "expected": "<ul>\n<li>&#34;These shop supply settings will override the location shop supply settings&#34; message is displayed.</li>\n<li>Edit Customer dialog closes</li>\n<li>A &#34;Creation/change was successful&#34; notification appears on the screen</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click the &#34;Edit customer&#34; button for the previously edited customer and verify that the changes have been saved for &#34;Default Shop Supplies&#34;, &#34;Min&#34; and &#34;Max&#34; fields</p>",
+    "expected": "<ul>\n<li>&#34;Default Shop Supplies&#34; field value is 5</li>\n<li>&#34;Min&#34; field value is 100</li>\n<li>&#34;Max&#34; field value is 500</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click on exit button (cross icon) on the top right corner of the dialog and confirm with &#34;Close&#34;</p>",
+    "expected": "<ul>\n<li>A confirmation dialog opens</li>\n<li>Both confirmation dialog and Edit Customer dialog close</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Navigate to &#34;Work Order&#34; tab</li>\n<li>Select work order for the customer for which changes were made</li>\n<li>Select Finance tab in &#34;Work Order&#34; menu</li>\n</ul>",
+    "expected": "<ul>\n<li>List of work orders opens</li>\n<li>Selected work order opens </li>\n<li>Invoice is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Verify invoice data:</p>\n\n<p>1 &lt;&#61; Labor &lt;&#61; 1999<br />Shop supplies &#61; Labor * Default Shop Supplies/100</p>",
+    "expected": "<p>Min value for &#34;Default Shop Supplies&#34; is applied (Shop supplies cost is $100)</p>"
+   }
+  ],
+  "expected": null,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 3,
+  "test_layer": 3,
+  "refs": null,
+  "display_order": 5,
+  "version_no": 1,
+  "created_by": 2,
+  "updated_by": 2,
+  "created_at": "2024-08-05T23:25:36+00:00",
+  "updated_at": "2026-09-14T08:26:33+00:00",
+  "deleted_at": null
+ },
+ "294": {
+  "id": 294,
+  "project_id": 1,
+  "section_id": 55,
+  "title": "Apply maximum \"Default Shop Supplies\"",
+  "template": 2,
+  "preconditions": "<ul>\n<li>User is Logged In</li>\n<li>Work order for the Customer is created with a labor cost greater than $800</li>\n<li>User is navigated to Customers tab</li>\n</ul>",
+  "steps": null,
+  "steps_separated": [
+   {
+    "content": "<p>Select Customer and click on Edit</p>",
+    "expected": "<p>Edit Customer dialog opens</p>"
+   },
+   {
+    "content": "<ul>\n<li>Enter a value for the &#34;Default Shop Supplies&#34; field (e.g., 70)</li>\n<li>Enter values for Min and Max (e.g., 100 for Min and 500 for Max)</li>\n<li>Click on &#34;Save&#34;</li>\n</ul>",
+    "expected": "<ul>\n<li>&#34;These shop supply settings will override the location shop supply settings&#34; message is displayed.</li>\n<li>Edit Customer dialog closes</li>\n<li>A &#34;Creation/change was successful&#34; notification appears on the screen</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click the &#34;Edit customer&#34; button for the previously edited customer and verify that the changes have been saved for &#34;Default Shop Supplies&#34;, &#34;Min&#34; and &#34;Max&#34; fields</p>",
+    "expected": "<ul>\n<li>&#34;Default Shop Supplies&#34; field value is 70</li>\n<li>&#34;Min&#34; field value is 100</li>\n<li>&#34;Max&#34; field value is 500</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click on exit button (cross icon) on the top right corner of the dialog and confirm with &#34;Close&#34;</p>",
+    "expected": "<ul>\n<li>A confirmation dialog opens</li>\n<li>Both confirmation dialog and Edit Customer dialog close</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Navigate to &#34;Work Order&#34; tab</li>\n<li>Select work order for the customer for which changes were made</li>\n<li>Select Finance tab in &#34;Work Order&#34; menu</li>\n</ul>",
+    "expected": "<ul>\n<li>List of work orders opens</li>\n<li>Selected work order opens</li>\n<li>Invoice is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Verify invoice data:</p>\n\n<p>Labor &gt; 800<br />Shop supplies &#61; Labor * Default Shop Supplies/100</p>",
+    "expected": "<p>Max value for &#34;Default Shop Supplies&#34; is applied (Shop supplies cost is $500)</p>"
+   }
+  ],
+  "expected": null,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 3,
+  "test_layer": 3,
+  "refs": null,
+  "display_order": 6,
+  "version_no": 1,
+  "created_by": 2,
+  "updated_by": 2,
+  "created_at": "2024-08-05T23:25:56+00:00",
+  "updated_at": "2026-09-14T08:26:35+00:00",
+  "deleted_at": null
+ },
+ "295": {
+  "id": 295,
+  "project_id": 1,
+  "section_id": 55,
+  "title": "Apply actual \"Default Shop Supplies\"",
+  "template": 2,
+  "preconditions": "<ul>\n<li>User is Logged In</li>\n<li>Work order for the Customer is created with labor cost between $401 and $1999</li>\n<li>User is navigated to Customers tab</li>\n</ul>",
+  "steps": null,
+  "steps_separated": [
+   {
+    "content": "<p>Select Customer and click on Edit</p>",
+    "expected": "<p>Edit Customer dialog opens</p>"
+   },
+   {
+    "content": "<ul>\n<li>Enter a value for the &#34;Default Shop Supplies&#34; field (e.g., 25)</li>\n<li>Enter values for Min and Max (e.g., 100 for Min and 500 for Max)</li>\n<li>Click on &#34;Save&#34;</li>\n</ul>",
+    "expected": "<ul>\n<li>&#34;These shop supply settings will override the location shop supply settings&#34; message is displayed.</li>\n<li>Edit Customer dialog closes</li>\n<li>A &#34;Creation/change was successful&#34; notification appears on the screen</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click the &#34;Edit customer&#34; button for the previously edited customer and verify that the changes have been saved for &#34;Default Shop Supplies&#34;, &#34;Min&#34; and &#34;Max&#34; fields</p>",
+    "expected": "<ul>\n<li>&#34;Default Shop Supplies&#34; field value is 25</li>\n<li>&#34;Min&#34; field value is 100</li>\n<li>&#34;Max&#34; field value is 500</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click on exit button (cross icon) on the top right corner of the dialog and confirm with &#34;Close&#34;</p>",
+    "expected": "<ul>\n<li>A confirmation dialog opens</li>\n<li>Both confirmation dialog and Edit Customer dialog close</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Navigate to &#34;Work Order&#34; tab</li>\n<li>Select work order for the customer for which changes were made</li>\n<li>Select Finance tab in &#34;Work Order&#34; menu</li>\n</ul>",
+    "expected": "<ul>\n<li>List of work orders opens</li>\n<li>Selected work order opens</li>\n<li>Invoice is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Verify invoice data:</p>\n\n<p>401 &lt;&#61; Labor &lt;&#61; 1999<br />Shop supplies &#61; Labor * Default Shop Supplies/100</p>",
+    "expected": "<p>Actual value for &#34;Default Shop Supplies&#34; is applied (Shop supplies cost is between $100 and $500)</p>"
+   }
+  ],
+  "expected": null,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 3,
+  "automation_type": 1,
+  "test_layer": 2,
+  "refs": null,
+  "display_order": 7,
+  "version_no": 1,
+  "created_by": 2,
+  "updated_by": 2,
+  "created_at": "2024-08-05T23:26:53+00:00",
+  "updated_at": "2026-09-14T11:29:09+00:00",
+  "deleted_at": null
+ },
+ "296": {
+  "id": 296,
+  "project_id": 1,
+  "section_id": 55,
+  "title": "Apply no value for  \"Default Shop Supplies\", \"Min\", and \"Max\"",
+  "template": 2,
+  "preconditions": "<ul>\n<li>User is Logged In</li>\n<li>Work order for the Customer is created </li>\n<li>User is navigated to Customers tab</li>\n</ul>",
+  "steps": null,
+  "steps_separated": [
+   {
+    "content": "<p>Select Customer and click on Edit</p>",
+    "expected": "<p>&#34;Edit Customer&#34; dialog opens</p>"
+   },
+   {
+    "content": "<ul>\n<li>Leave the &#34;Default Shop Supplies&#34; field empty</li>\n<li>Click on &#34;Save&#34;</li>\n</ul>",
+    "expected": "<ul>\n<li>Fields for &#34;Min&#34; and &#34;Max&#34; are grayed out</li>\n<li>A tooltip/message is displayed that shop supply % must be entered before entering min or max for the customer</li>\n<li>Edit Customer dialog closes</li>\n<li>A &#34;Creation/change was successful&#34; notification appears on the screen</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click the Edit customer button for the previously edited customer and verify that the changes have been saved for &#34;Default Shop Supplies&#34;, &#34;Min&#34; and &#34;Max&#34; fields</p>",
+    "expected": "<ul>\n<li>&#34;Default Shop Supplies&#34; field value is empty</li>\n<li>&#34;Min&#34; field value is empty</li>\n<li>&#34;Max&#34; field value is empty</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click on exit button (cross icon) on the top right corner of the dialog and confirm with &#34;Close&#34;</p>",
+    "expected": "<ul>\n<li>A confirmation dialog opens</li>\n<li>Both confirmation dialog and Edit Customer dialog close</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Navigate to &#34;Work Order&#34; tab</li>\n<li>Select work order for the customer for which changes were made</li>\n<li>Select Finance tab in &#34;Work Order&#34; menu</li>\n</ul>",
+    "expected": "<ul>\n<li>List of work orders opens</li>\n<li>Selected work order opens</li>\n<li>Invoice is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Check &#34;Shop Supplies Charge&#34; % and &#34;Min&#34; and &#34;Max&#34; in the location settings</li>\n<li><p>Verify invoice data:<br />Shop supplies &#61; Labor * Shop Supplies Charge/100</p></li>\n</ul>",
+    "expected": "<p>&#34;Shop supplies&#34; cost defaults to the Location&#039;s &#34;Shop Supplies Charge&#34; settings</p>"
+   }
+  ],
+  "expected": null,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 3,
+  "test_layer": 3,
+  "refs": null,
+  "display_order": 8,
+  "version_no": 1,
+  "created_by": 2,
+  "updated_by": 2,
+  "created_at": "2024-08-06T11:35:59+00:00",
+  "updated_at": "2026-09-14T08:26:37+00:00",
+  "deleted_at": null
+ },
+ "297": {
+  "id": 297,
+  "project_id": 1,
+  "section_id": 55,
+  "title": "Apply  \"0\" for \"Default Shop Supplies\", and no value for \"Min\" and \"Max\"",
+  "template": 2,
+  "preconditions": "<ul>\n<li>User is Logged In</li>\n<li>Work order for the Customer is created</li>\n<li>User is navigated to Customers tab</li>\n</ul>",
+  "steps": null,
+  "steps_separated": [
+   {
+    "content": "<p>Select Customer and click on Edit</p>",
+    "expected": "<p>&#34;Edit Customer&#34; dialog opens</p>"
+   },
+   {
+    "content": "<ul>\n<li>Set the &#34;Default Shop Supplies&#34; field value to &#34;0&#34;</li>\n<li>Leave empty fields for &#34;Min&#34; and &#34;Max&#34;</li>\n<li>Click on &#34;Save&#34;</li>\n</ul>",
+    "expected": "<ul>\n<li>&#34;These shop supply settings will override the location shop supply settings&#34; message is displayed.</li>\n<li>Edit Customer dialog closes</li>\n<li>A &#34;Creation/change was successful&#34; notification appears on the screen</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click the Edit customer button for the previously edited customer and verify that the changes have been saved for &#34;Default Shop Supplies&#34;, &#34;Min&#34; and &#34;Max&#34; fields</p>",
+    "expected": "<ul>\n<li>&#34;Default Shop Supplies&#34; field value is &#34;0.00&#34;</li>\n<li>&#34;Min&#34; field value is empty</li>\n<li>&#34;Max&#34; field value is empty</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click on exit button (cross icon) on the top right corner of the dialog and confirm with &#34;Close&#34;</p>",
+    "expected": "<ul>\n<li>A confirmation dialog opens</li>\n<li>Both confirmation dialog and Edit Customer dialog close</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Navigate to &#34;Work Order&#34; tab</li>\n<li>Select work order for the customer for which changes were made</li>\n<li>Select Finance tab in &#34;Work Order&#34; menu</li>\n</ul>",
+    "expected": "<ul>\n<li>List of work orders opens</li>\n<li>Selected work order opens</li>\n<li>Invoice is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Verify invoice data:<br />Shop supplies &#61; Labor * Default Shop Supplies/100</p>",
+    "expected": "<p>&#34;Shop supplies&#34; cost is set to &#34;0.00&#34;</p>"
+   }
+  ],
+  "expected": null,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 3,
+  "test_layer": 3,
+  "refs": null,
+  "display_order": 9,
+  "version_no": 1,
+  "created_by": 2,
+  "updated_by": 2,
+  "created_at": "2024-08-06T12:33:29+00:00",
+  "updated_at": "2026-09-14T08:26:38+00:00",
+  "deleted_at": null
+ },
+ "298": {
+  "id": 298,
+  "project_id": 1,
+  "section_id": 55,
+  "title": "Apply negative value for \"Default Shop Supplies\", and no value for \"Min\" and \"Max\"",
+  "template": 2,
+  "preconditions": "<ul>\n<li>User is Logged In</li>\n<li>Work order for the Customer is created</li>\n<li>User is navigated to Customers tab</li>\n</ul>\n\n<p>Note: <strong>In the future, changes will be made to prevent the entry of negative percentages for &#039;Default Shop Supplies.&#039;</strong></p>",
+  "steps": null,
+  "steps_separated": [
+   {
+    "content": "<p>Select Customer and click on Edit</p>",
+    "expected": "<p>&#34;Edit Customer&#34; dialog opens</p>"
+   },
+   {
+    "content": "<ul>\n<li>Set the &#34;Default Shop Supplies&#34; field value to &#34;-100&#34;</li>\n<li>Leave empty fields for &#34;Min&#34; and &#34;Max&#34;</li>\n<li>Click on &#34;Save&#34;</li>\n</ul>",
+    "expected": "<ul>\n<li>Edit Customer dialog closes</li>\n<li>A &#34;Creation/change was successful&#34; notification appears on the screen</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click the Edit customer button for the previously edited customer and verify that the changes have been saved for &#34;Default Shop Supplies&#34;, &#34;Min&#34; and &#34;Max&#34; fields</p>",
+    "expected": "<ul>\n<li>&#34;Default Shop Supplies&#34; field value is &#34;-100.00&#34;</li>\n<li>&#34;Min&#34; field value is empty</li>\n<li>&#34;Max&#34; field value is empty</li>\n</ul>"
+   },
+   {
+    "content": "<p>Click on exit button (cross icon) on the top right corner of the dialog and confirm with &#34;Close&#34;</p>",
+    "expected": "<ul>\n<li>A confirmation dialog opens</li>\n<li>Both confirmation dialog and Edit Customer dialog close</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Navigate to &#34;Work Order&#34; tab</li>\n<li>Select work order for the customer for which changes were made</li>\n<li>Select Finance tab in &#34;Work Order&#34; menu</li>\n</ul>",
+    "expected": "<ul>\n<li>List of work orders opens</li>\n<li>Selected work order opens</li>\n<li>Invoice is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Verify invoice data:<br />Shop supplies &#61; Labor * Default Shop Supplies/100</p>",
+    "expected": "<p>&#34;Shop supplies&#34; cost has negative value</p>"
+   }
+  ],
+  "expected": null,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 3,
+  "test_layer": 3,
+  "refs": null,
+  "display_order": 10,
+  "version_no": 1,
+  "created_by": 2,
+  "updated_by": 2,
+  "created_at": "2024-08-06T12:59:15+00:00",
+  "updated_at": "2026-09-14T08:26:39+00:00",
+  "deleted_at": null
+ },
+ "299": {
+  "id": 299,
+  "project_id": 1,
+  "section_id": 55,
+  "title": "Apply value greater than 100  for \"Default Shop Supplies\", and no value for \"Min\" and \"Max\"",
+  "template": 2,
+  "preconditions": "<ul>\n<li>User is Logged In</li>\n<li>Work order for the Customer is created</li>\n<li>User is navigated to Customers tab</li>\n</ul>\n\n<p>Note: <strong>In the future, changes will be made to prevent the entry of percentages greater than 100 for &#039;Default Shop Supplies.&#039;</strong></p>",
+  "steps": null,
+  "steps_separated": [
+   {
+    "content": "<ul>\n<li>Select Customer and click on Edit</li>\n</ul>",
+    "expected": "<ul>\n<li>&#34;Edit Customer&#34; dialog opens</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Set the &#34;Default Shop Supplies&#34; field value to &#34;200&#34;</li>\n<li>Leave empty fields for &#34;Min&#34; and &#34;Max&#34;</li>\n<li>Click on &#34;Save&#34;</li>\n</ul>",
+    "expected": "<ul>\n<li>Edit Customer dialog closes</li>\n<li>A &#34;Creation/change was successful&#34; notification appears on the screen</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Click the Edit customer button for the previously edited customer and verify that the changes have been saved for &#34;Default Shop Supplies&#34;, &#34;Min&#34; and &#34;Max&#34; fields</li>\n</ul>",
+    "expected": "<ul>\n<li>&#34;Default Shop Supplies&#34; field value is &#34;200&#34;</li>\n<li>&#34;Min&#34; field value is empty</li>\n<li>&#34;Max&#34; field value is empty</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Click on exit button (cross icon) on the top right corner of the dialog and confirm with &#34;Close&#34;</li>\n</ul>",
+    "expected": "<ul>\n<li>A confirmation dialog opens</li>\n<li>Both confirmation dialog and Edit Customer dialog close</li>\n<li>A list of customers is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<ul>\n<li>Navigate to &#34;Work Order&#34; tab</li>\n<li>Select work order for the customer for which changes were made</li>\n<li>Select Finance tab in &#34;Work Order&#34; menu</li>\n</ul>",
+    "expected": "<ul>\n<li>List of work orders opens</li>\n<li>Selected work order opens</li>\n<li>Invoice is displayed</li>\n</ul>"
+   },
+   {
+    "content": "<p>Verify invoice data:</p>\n\n<ul>\n<li>Shop supplies &#61; Labor * Default Shop Supplies/100</li>\n</ul>",
+    "expected": "<ul>\n<li>The cost of &#039;Shop Supplies&#039; is greater than the cost of &#039;Labor.&#039;</li>\n</ul>"
+   }
+  ],
+  "expected": null,
+  "priority": 2,
+  "is_deferred": false,
+  "type": 7,
+  "automation_status": 1,
+  "automation_type": 3,
+  "test_layer": 3,
+  "refs": null,
+  "display_order": 11,
+  "version_no": 1,
+  "created_by": 2,
+  "updated_by": 2,
+  "created_at": "2024-08-06T13:01:56+00:00",
+  "updated_at": "2026-09-14T08:26:40+00:00",
+  "deleted_at": null
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "n": 46,
+ "story": "Story 4 (tax on a saved address)",
+ "title": "Edit Address: does the gray \"Used before\" line show for a document on the same street? (tech plan vs PRD)",
+ "where": "Ship To PRD version 36 S4-R2, S4-R3; tech plan revision 11 (23 Dec 2026) D46",
+ "stem": "In Edit Address, the user changes a saved address on \"Default Tax Settings\" to a street where a document already used a tax. No document on another street of that postal code used one. Should the gray line \"Used before in [ZIP/Postal]: [tax]\" show under Taxes?",
+ "context": "S4-R2 says that in Edit Address the saved choice \"is kept, and only the hint shows\". S4-R3 describes that hint only for a document \"on another street\". The tech plan follows S4-R3: when only the same street used a tax, nothing shows, so the user gets no sign that this address was taxed before. Example: \"North Yard\" is changed to 2313 Water Street, and one estimate already went to 2313 Water Street with HST 12%.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Yes: in Edit Address the line also shows for the same street. The build then needs a small change.",
+   "why": "S4-R2 promises the hint in exactly this case, and it is the only sign the user gets"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "No: the line shows only when another street in that postal code used a tax (the plan's way). S4-R2 then says so.",
+   "why": ""
+  }
+ ],
+ "area": "Ship To",
+ "held_cases": [],
+ "pictures": [],
+ "waiting": 0
+}

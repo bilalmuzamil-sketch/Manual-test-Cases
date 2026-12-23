@@ -1,0 +1,26 @@
+{
+ "n": 48,
+ "story": "Story 10 (editing a saved address that documents use)",
+ "title": "The 500 limit when one Edit Customer save holds several addresses (tech plan vs PRD)",
+ "where": "Ship To PRD version 36 S10-N5, S1-R8; tech plan revision 11 (23 Dec 2026) D43",
+ "stem": "In Edit Customer a user changes two saved addresses and picks Update All for both, 300 open documents each. Is Edit Customer's Save allowed?",
+ "context": "S10-N5 says Update All \"changes at most 500 documents in one save\". In Edit Customer, both answers are saved together at that window's Save, so this one save changes 600 documents. The tech plan applies the limit to each address on its own, so it is allowed.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Allowed: the limit is 500 for each address (the plan's way). S10-N5 then says \"for one address\".",
+   "why": "the message and its way out, Just The Saved Address, are about one address"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "Refused: 500 is the total for the whole save. The build then needs a change, and a message for this case.",
+   "why": ""
+  }
+ ],
+ "area": "Ship To",
+ "held_cases": [],
+ "pictures": [],
+ "waiting": 0
+}

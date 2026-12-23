@@ -1,0 +1,26 @@
+{
+ "n": 49,
+ "story": "Story 4 (tax on a saved address)",
+ "title": "Add Address: does the gray \"Used before\" line show once the user changes the pre-selected tax? (tech plan vs PRD)",
+ "where": "Ship To PRD version 36 S4-R3; tech plan revision 11 (23 Dec 2026) D46",
+ "stem": "Add Address pre-selects HST from an earlier document, and another street in the same postal code also used HST. The user then picks PST instead. Should \"Used before in [ZIP/Postal]: HST\" now show?",
+ "context": "S4-R3 says the line \"never shows when its tax is the one S4-R2 pre-selected\". The tech plan shows it as soon as the user picks another tax, because the field no longer holds the pre-selected one.",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Yes: it shows once the user has picked another tax (the plan's way). S4-R3 then says \"while that tax is still selected\".",
+   "why": "the line repeats nothing at that point, and it warns a user who changed the tax by mistake"
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "No: it stays hidden for that tax, as S4-R3 reads. The build then needs a change.",
+   "why": ""
+  }
+ ],
+ "area": "Ship To",
+ "held_cases": [],
+ "pictures": [],
+ "waiting": 0
+}
