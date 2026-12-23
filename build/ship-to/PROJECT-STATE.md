@@ -17,6 +17,21 @@
 | https://app.staging.shopview.com | v26.50.4-7958ca9 | **NO** (0 of 1,114 served files) | after release only |
 - Dipesh will redeploy sv13430 with PRD v34–v36 once his self-review is approved (Slack 23 Dec 14:11 +04), with a heads-up. Read app-version before every batch.
 
+## QuickBooks (QA lead's order 23 Dec: "Anything related to QB for this feature needs to be tested here: https://qb1.qa.shopview.com/ … The rest including the customer portal … and accounting hub related things can be tested here: https://sv13430.qa.shopview.com/")
+- Connected PER LOCATION (read myself 23 Dec 10:46 UTC, `e2e/tests/01-quickbooks-connected.spec.ts`): **South Dallas Service Center → company QA 1 CA (Canada)** · **ZZAUTOTEST Ship To US → QA 1 US** · Fort Worth Fleet Center NOT connected (that is what case 10005769 needs). Companies named by the QA lead to the build verification session; the company names are not yet seen by me.
+- The page is Settings → QuickBooks. It warned that the mapping of the tax "HST BC" points to a QuickBooks item that no longer exists: pick another tax for the Canadian tests or re-map it first.
+- **One QuickBooks login is shared by all sessions: a sign-in in one signs the other out.** Agree the turn with the QA lead; open it from the newest saved session, block only sign-OUT requests, save the session again at the end (their pattern `probe/qb.mjs`, ours `build/bill-to/stg/r16_qb.mjs`).
+- I land on Fort Worth: set ST_WORKPLACE="South Dallas" or "ZZAUTOTEST Ship To US" for run.sh.
+
+## Facts from the build verification session (branch claude/build-verification-setup-aieu36, build/ship-to-bv; facts only, Rule 119)
+- "Create Invoice" opens "New Customer Payment"; closing it with the X REMOVES the invoice; customers with credit terms also get "Charge Account".
+- "Issue Refund" stays grey until the invoice has a payment. The credit memo prints from the customer's Invoices tab (needs 'View and Manage AP/AR Data').
+- "Legacy invoice layout" (Settings → Invoice) is one switch for the WHOLE organization: flipping it changes invoices for every session on the site. Put it back at once.
+- Several invoices print together only in AccountingHub → Invoices. Counter Sale is listed as "Bowline Energy Services". Internal Work Orders are off.
+- Customer portal: staff side = initials menu → "Customer Portal New"; a contact gets the invitation as soon as "Customer Portal Access" is saved; an estimate goes with "Send to Portal".
+- After Dipesh's update re-check the waiting tests and the 32 on the same screens: 10005538 10005539 10005714–10005719 10005723 10005724 10005726 10007816 10007849 10007851 10005827 10005828 10005600 10005601 10005880 10007815 10005817 10005623 10005624 10007803 10007813 10005604 10005700 10006538 10007805 10007806 10007819 10007821.
+- That session was RUNNING on this site at 10:24 UTC and has "Run the 16 on-hold tests, record results in run 70" on its list (W18).
+
 ## Plan (run70/PLAN.csv — one row per test)
 | Group | Tests | Where |
 |---|---|---|

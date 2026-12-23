@@ -6,5 +6,5 @@
 1. `build/ship-to/e2e/run.sh sv13430 signin tests/00-signin.spec.ts` (log /tmp/claude-0/st-signin.log); read app-version (Dipesh may have deployed PRD v34–v36).
 2. `python3 build/ship-to/run70/fetch_run70.py` (tests may have been edited) and `run70_snapshot.py snap-70-start.json`.
 3. Admin has 60 permissions here against 113 on Staging: read the role first (Rule 118, Reset To Template) before judging any permission test.
-4. Group A from section 01, then B, C, G, E; D QuickBooks last (needs his QuickBooks sign-in: Fort Worth shows no QuickBooks connection on either site).
+4. Group A from section 01, then B, C, G, E; D QuickBooks last, on qb1, at South Dallas (QA 1 CA) and ZZAUTOTEST Ship To US (QA 1 US) — connected, see PROJECT-STATE; needs our turn on the shared QuickBooks login. The 16 held tests: see W18 first.
 5. Status page for this run: ask which style (Rules 163/167).

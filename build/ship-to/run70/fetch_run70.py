@@ -25,7 +25,7 @@ def plan(i):
     elif re.search(r'runs on staging against records', mark): grp, site = 'F after release', 'staging'
     elif st == 'Retest' or 'Not available on Build' in mark: grp, site = 'E waiting', 'sv13430'
     elif sec == 10000183: grp, site = 'D QuickBooks', 'qb1'
-    elif hold: grp, site = 'G cannot be done by hand', 'sv13430'
+    elif hold: grp, site = 'G cannot be done by hand', ('qb1' if re.search('QuickBooks', i['title']) else 'sv13430')   # QA lead 23 Dec: anything QuickBooks on qb1, all else on sv13430
     elif sec == 10000184: grp, site = 'C2 AccountingHub', 'sv13430'
     elif sec == 10000185: grp, site = 'C3 customer portal', 'sv13430'
     elif sec == 10000186: grp, site = 'C4 Public API', 'sv13430'
