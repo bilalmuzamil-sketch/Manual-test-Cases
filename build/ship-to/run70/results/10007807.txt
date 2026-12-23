@@ -1,0 +1,13 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:00 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A Ship To tax can be deleted straight after its only work order is deleted. → Passed
+- Step 1: "ST-TP-5 HST" is listed. → Verified (Screenshot 1)
+- Step 2: The "Edit Tax" window opens and its "Delete" button is greyed out: the open work order's Ship To uses the tax. → Verified (Screenshot 2)
+- Step 3: The Edit Tax window closes and "ST-TP-5 HST" is still listed. → Verified (Screenshot 3)
+- Step 4: Work order ST-TP-5 opens. → Verified (Screenshot 4)
+- Step 5: The delete confirmation shows. → Verified (Screenshot 5)
+- Step 6: The work order is deleted and the work order list shows. → Verified (Screenshot 6)
+- Step 7: "ST-TP-5 HST" is listed. → Verified (Screenshot 7)
+- Step 8: The "Edit Tax" window opens and its "Delete" button can be clicked straight away (it is not greyed out): no open document uses the tax any more. → Verified (Screenshot 8)
+- Step 9: The tax is deleted and is no longer listed. → Verified (Screenshot 9)
+- Names on the screenshots carry "x8990" after the number, because every run makes its own records.
+- Note: "Delete" first asks "Are you sure you want to delete this tax?"; its "Delete" was clicked (the steps do not say it).
