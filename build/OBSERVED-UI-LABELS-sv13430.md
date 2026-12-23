@@ -21,3 +21,14 @@ Each was seen on the build this pass; the walk that saw it is in `build/ship-to-
 | API Documentation | Get work order, Create work order, Update work order, Get invoice with totals, Update asset | w83 |
 | Roles screen | Page Access → Settings: App Settings, Service, Parts, Finance, Integrations, Data Import, View/Manage Wages · Cross-Cutting Toggles: See Financial Data, See Labor Details, View and Manage AP/AR Data | w79 |
 | Customer portal (contact) | Approvals ("Review Needed" / "Previously Reviewed"), Invoices, Assets, Service Requests, Payments, Payment Methods; printer icon on an invoice opens the PDF; estimate: Approve, Decline, Approve All, Submit | w87–w90 |
+| QuickBooks (QA 1 CA, QA 1 US) | gear → "Switch company"; search by number. ShopView invoice S-20901 is "S-20901-13430"; ShopView credit CM13430-4414 is "CM-4414(P13430-439)": search the digits and pick the row with your customer's name | qb2, qb5, qb6 |
+| QuickBooks refund | shows as "Cheque" (Canada) / "Check" (US) | qb5 |
+| QuickBooks US tax | Sales Tax → "Sales tax settings" lists the states; report "Sales Tax Liability Report" | qb4 |
+| Customer → Invoices tab | the credit's number shows here; a refunded credit only with "Open only" off | w97, w98 |
+| Complete (review switched off, asset without VIN) | window "Missing Details": VIN/Serial #, Mileage, "Finish Work Order"; VIN in use → "Warning!" … merge? "Change VIN/Serial #" / "Yes" | w99 |
+| Schedule | empty time beside a technician → "New Work Order" → Customer, Asset, Save; click the card → the number opens the work order in a new tab | w100, w101 |
+| Work order line menu | Request part · Add line note · Save as canned line · Story history · Audit log · Add inspection · Edit labor · Authorization required · Decline · Delete line | w105 |
+| Start inspection window | Template, Cancel, Start; then "Open" on the line | w106, w107 |
+| Inspection form | OK / Not OK / N/A per item, "Mark field OK", "Mark section OK", "Mark all OK", "Save & Exit", "Submit & Generate Report" → window "Sign to complete" → "Sign & Generate Report" | w110–w112 |
+| Completed inspection | View PDF · Go To Work Order · Build lines · Reopen | w112 |
+| Asset page → Inspections tab | columns Inspection, Status, Completed, Technician, Issues, Work Order, Report, Action; "Build lines" → "Build the lines on": "This work order" / "A new work order" | w113 |

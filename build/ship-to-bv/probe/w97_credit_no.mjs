@@ -1,0 +1,6 @@
+// MY paid part sale: where does ShopView show the credit's number (CM…)? Finance tab lower part, tabs, customer's page. Read only.
+import { start, T } from './lib.mjs'; import fs from 'fs'; import { CO } from './seed.mjs'; const { page, step, go, log, done, dump } = await start('w97', '/customers'); const u = fs.readFileSync(process.env.OUT + '/w19/ps.url', 'utf8').match(/\/parts\/part-sale\/[0-9a-f-]{36}/)[0];
+const cm = async n => { const t = T(await page.locator('body').innerText()); const i = t.search(/CM13430-44|CM-44/); log(n, i < 0 ? 'no CM number' : t.slice(Math.max(0, i - 220), i + 160)); };
+await step('ps', async () => { await go(u + '/finance', 5000); await cm('FINANCE'); log('TABS', await page.locator('.q-tab:visible').allInnerTexts()); await dump('fin'); });
+await step('cust', async () => { await go('/customers/' + CO + '/work-orders', 3000); const tabs = await page.locator('.q-tab:visible').allInnerTexts(); log('CUST TABS', tabs); for (const n of tabs.filter(x => /invoice|account|financ|credit|payment|statement/i.test(x))) { await page.locator('.q-tab:visible').filter({ hasText: n }).first().click(); await page.waitForTimeout(2500); await cm('CUST ' + n); } });
+await done();

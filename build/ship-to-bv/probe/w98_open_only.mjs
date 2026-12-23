@@ -1,0 +1,4 @@
+// MY customer → Invoices tab: does "Open only" hide a refunded credit? Read only.
+import { start, T } from './lib.mjs'; import { CO } from './seed.mjs'; const { page, step, go, log, done } = await start('w98', '/customers');
+await step('cust', async () => { await go('/customers/' + CO + '/work-orders', 3000); await page.locator('.q-tab:visible').filter({ hasText: /^Invoices/ }).first().click(); await page.waitForTimeout(2500); const has = async n => log(n, 'checked=' + await page.locator('[role=checkbox]:visible, [role=switch]:visible').first().getAttribute('aria-checked'), [...new Set(T(await page.locator('body').innerText()).match(/CM13430-\d+/g) || [])]); await has('FIRST'); await page.getByText('Open only', { exact: true }).first().click(); await page.waitForTimeout(2500); await has('TOGGLED'); });
+await done();

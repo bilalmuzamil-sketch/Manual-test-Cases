@@ -1,0 +1,5 @@
+// QuickBooks: search NUM, list what comes back, open the hit whose row says KIND (Credit memo | Refund | Cheque | Check | Expense | Invoice). VIEW ONLY.
+import { qb, T } from './qb.mjs'; const N = process.env.NUM, K = process.env.KIND || 'Credit memo', { page, see, done } = await qb('qb5' + (process.env.TAG2 || ''), process.env.COMPANY || 'QA 1 CA');
+const s = page.locator('input[placeholder*="Navigate" i]:visible').first(); await s.click(); await s.fill(N); await page.waitForTimeout(5000); const t = await see('results'); const i = t.indexOf('Transactions', t.lastIndexOf('Ask Intuit')); console.log('RESULTS', t.slice(i, i + 700));
+const hit = page.getByText(new RegExp('^\\s*' + K, 'i')).last(); console.log('HIT', await hit.count()); if (await hit.count()) { await hit.click(); await page.waitForTimeout(11000); const b = await see('open'); console.log('OPEN', page.url().split('?')[0], b.slice(-1500)); console.log('FIELDS', JSON.stringify(await page.locator('input:visible, textarea:visible').evaluateAll(e => e.map(x => [x.getAttribute('aria-label') || x.placeholder || x.name, x.value]).filter(v => v[1]))).slice(0, 900)); }
+await done();

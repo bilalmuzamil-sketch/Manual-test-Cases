@@ -1023,3 +1023,12 @@ Evidence: `build/bill-to-bv/state-check/FINDINGS-2026-12-16.md`, `rules-bill-to.
 A window that opens after the click is part of the step. "Create Invoice", "Issue Refund" and changing a contact each open a window or rename a button that the tests did not mention; closing the payment window with its X
 even removes the invoice. When confirming a step, go to its end on our own record and write what the tester must press. Also: outside-connection requests go to the address printed on the API Documentation page, not the site's
 own address (that one answers 200 with a web page, which looks like success). Evidence: `build/ship-to-bv/probe/w51`, `w82`–`w85`, `w89`.
+
+## L0059 — "There is no way on screen" needs the product code's button AND its conditions (Ship To, 2026-12-23)
+I reported that a work order cannot be made from an inspection. It can: "Build lines" → "A new work order", but the button shows only for a completed inspection with an item marked "Not OK", and my asset had no inspection.
+A button that needs a certain record is invisible until that record exists. Before calling a route missing: list the feature's components in the code of the build (`grep -rl <feature> app/src/components`), read what each button's
+"show if" needs, make that record, look again. Also search the other features' answered product owner questions first: "reopen a paid work order" was already answered for Bill To (question 42). Evidence: `build/ship-to-bv/probe/w104`–`w113`.
+
+## L0060 — When a handed-over QuickBooks session looks signed out, suspect the script first (Ship To, 2026-12-23)
+My own block on sign-in requests (meant to protect the session) stopped QuickBooks from finishing its normal silent sign-in, so a good session showed the sign-in page. Block only sign-OUT requests, let the rest through, and save
+the moved-on session after every use. Tool: `build/ship-to-bv/probe/qb.mjs`. Credit memos carry another number in QuickBooks: "CM-<digits>(<invoice number>)".

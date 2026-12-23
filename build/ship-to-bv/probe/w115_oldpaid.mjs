@@ -1,0 +1,4 @@
+// READ ONLY, site qb1: the one old paid work order (Complete with a paid invoice, set by a developer on 11 Dec 2026): does its Lines tab offer "New Line", and does its card have a Ship To? Nothing clicked but the search row.
+import { start, T } from './lib.mjs'; const { page, step, log, done, dump } = await start('w115', '/customers');
+await step('old', async () => { await page.locator('[data-test-id="global_search_trigger"]').click(); await page.waitForTimeout(1000); await page.keyboard.type('S12289-20317', { delay: 30 }); await page.waitForTimeout(3500); await page.locator('.q-dialog:visible, .q-menu:visible').getByText('S12289-20317').last().click(); await page.waitForTimeout(4500); const b = T(await page.locator('body').innerText()); log('STATUS', b.match(/S12289-20317.{0,40}/)?.[0], 'NEW LINE', await page.locator('[data-test-id="button_new_line"]').count(), 'SHIP TO', b.match(/Ship To.{0,60}/)?.[0]); await dump('wo'); });
+await done();

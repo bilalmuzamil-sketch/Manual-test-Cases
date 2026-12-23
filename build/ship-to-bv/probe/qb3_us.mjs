@@ -1,0 +1,5 @@
+// QuickBooks US company: search "Sales tax liability", open the report; then the Sales Tax page. VIEW ONLY.
+import { qb, T } from './qb.mjs'; const { page, see, done } = await qb('qb3', 'QA 1 US');
+const s = page.locator('input[placeholder*="Navigate" i]:visible, input[aria-label*="Search" i]:visible').first(); await s.click(); await s.fill('Sales tax liability'); await page.waitForTimeout(5000); const t = await see('results'); const i = t.lastIndexOf('Sales tax liability'); console.log('RESULTS', t.slice(Math.max(0, i - 60), i + 500)); console.log('HITS', await page.getByText(/sales tax liability/i).allInnerTexts());
+const hit = page.getByText(/Sales Tax Liability Report/i).last(); if (await hit.count()) { await hit.click(); await page.waitForTimeout(12000); console.log('REPORT', page.url().split('?')[0], (await see('report')).slice(0, 900)); for (const f of page.frames()) { const x = T(await f.locator('body').innerText().catch(() => '')); if (/agency|taxable|This year/i.test(x)) console.log('FRAME', f.url().split('?')[0].slice(0, 80), x.slice(-700)); } }
+await done();
