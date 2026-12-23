@@ -1063,5 +1063,5 @@ Two questions for a developer were drafted and both were wrong: one described a 
 3. Does the code show it is deliberate (a comment, a mapping, a test)?
 4. Was it seen by hand-like clicks on a settled page, twice, with a control that works?
 5. Whose decision is it: developer (built differently from the requirement) or product owner (the requirement describes something the app has never done)?
-6. Is every fact in the question SEEN on the site? Question 45 told Chris a merge from a work order existed; it had only been read in the code, and the requirement now repeats it.
+6. Is every fact in the question SEEN on the site? Question 45 told Chris a merge from a work order existed; it had only been read in the code, so his belief of 7 Dec was confirmed instead of corrected.
 Any one unanswered: no question is drafted; tell the QA lead what is missing.
