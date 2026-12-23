@@ -1,0 +1,4 @@
+// MY tax "Test-SV-13430 Tax 9": Settings → Taxes → Edit Tax window (labels, Delete button), closed. Read only.
+import { start, TAG } from './lib.mjs'; const { page, step, pop, log, done, dump } = await start('w117', '/customers');
+await step('tax', async () => { await page.locator('header, .q-header').getByText('AS', { exact: true }).last().click(); await page.waitForTimeout(700); await page.locator('.q-menu:visible').getByText('Settings', { exact: true }).click(); await page.waitForTimeout(2000); await page.getByText('Taxes', { exact: true }).last().click(); await page.waitForTimeout(2500); await page.getByText(TAG + ' Tax 9').first().click(); await page.waitForTimeout(1500); log('EDIT TAX', await pop(400)); log('DELETE enabled', await page.locator('.q-dialog:visible button').filter({ hasText: /^Delete$/ }).isEnabled()); await dump('edit'); });
+await done();

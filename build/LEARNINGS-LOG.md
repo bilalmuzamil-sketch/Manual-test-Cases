@@ -1032,3 +1032,7 @@ A button that needs a certain record is invisible until that record exists. Befo
 ## L0060 — When a handed-over QuickBooks session looks signed out, suspect the script first (Ship To, 2026-12-23)
 My own block on sign-in requests (meant to protect the session) stopped QuickBooks from finishing its normal silent sign-in, so a good session showed the sign-in page. Block only sign-OUT requests, let the rest through, and save
 the moved-on session after every use. Tool: `build/ship-to-bv/probe/qb.mjs`. Credit memos carry another number in QuickBooks: "CM-<digits>(<invoice number>)".
+
+## L0061 — Read the build marker at the start AND the end of a pass, and before every stamp (Ship To, 2026-12-23)
+The site was redeployed 31 minutes into the walks; 436 tests then named the build that was no longer there. Read the marker right before writing the "last checked" line (`curl` the site's page, look for `v26.…`), and the page's
+last-modified time tells when it moved. Also: a label that a step clicks ("Show all") must be seen, not assumed because its window opened: seed enough records for it to appear. Evidence: `build/ship-to-bv/apply/plan_build2.py`, `probe/w116`.

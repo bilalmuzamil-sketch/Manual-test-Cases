@@ -54,5 +54,5 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
    Center → QA 1 CA; US = ZZAUTOTEST Ship To US → QA 1 US**. The Change Customer question is NOT on the "Ship To Questions" page (43 questions read 23 Dec; 40–43 open). Site sign-ins renewed 23 Dec; the
    QuickBooks cookies handed over landed on Intuit's sign-in page (copied while signed out). The suite is now 472 tests (`tms/bodies-start-2026-12-23.json`); requirements still v36.
 
-9. (23 Dec, 07:00 UTC on) New QuickBooks cookies, "2. a / 3. a / 4. a". **State: 424 Ready · 6 not on this build · 42 on hold** (472). All done; what waits is in `FINDINGS-2026-12-23.md` and the register. QuickBooks opens with
+9. (23 Dec, 07:00 UTC on) New QuickBooks cookies, "2. a / 3. a / 4. a". **State: 423 Ready · 7 not on this build · 42 on hold** (472), all on v26.50.4-8e20e02. All done; what waits is in `FINDINGS-2026-12-23.md` and the register. QuickBooks opens with
    `probe/qb.mjs` (reads only, blocks sign-OUT requests only; keeps the moved-on session in /tmp). Records made: see the names "Test-SV-13430 …" / "TEST-SV-13430-1…3", work orders S13430-20904 to 20927.

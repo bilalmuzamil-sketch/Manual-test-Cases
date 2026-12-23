@@ -3261,7 +3261,8 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 - **Product owner question (found 22 Dec; on his page as question 44 since 23 Dec):** can the customer be changed on an invoiced work order? Bill To S6-N1 says no, Ship To S8-N2 describes it. Affects C10005699. Details: `build/ship-to-bv/state-check/FINDINGS-2026-12-22.md`.
 
 ## 2026-12-23 — Ship To build verification run (details: `build/ship-to-bv/FINDINGS-2026-12-23.md`)
-- **Later on 23 Dec: QuickBooks half done, payment-window wording done, 424 of 472 Ready.** Waiting on the QA lead: retire C10005682 (yes/no) · reword C10005698 and C10006539 to the "add a line to an old paid work order" route, as C10000673 (yes/no) · give the customers of Bill To C10006546 credit terms (yes/no).
+- **Later on 23 Dec: QuickBooks half done, payment-window wording done, 423 of 472 Ready.** Waiting on the QA lead: mark C10007847, C10007850, C10007807, C10007829, C10007830 "not on the build yet" until Dipesh's changes of 22 Dec arrive (yes/no) · retire C10005682 (yes/no) · reword C10005698 and C10006539 to the "add a line to an old paid work order" route, as C10000673 (yes/no) · give the customers of Bill To C10006546 credit terms (yes/no).
 - Waiting on Chris Ward ("Ship To Questions" page): question 40 (C10007827), 44 (C10005699), 45 (C10005674, C10005675).
+- Waiting on Dipesh: the four changes of the 22 Dec thread on the test site (C10007848 "Show all" and the five above).
 - For the next Bill To check: qb1 no longer holds the Bill To example records named in C10000673, C10000848, C10000852, C10005956, C10006519, C10006523.
 - Waiting on the release: 16 staging tests.
