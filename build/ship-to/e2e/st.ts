@@ -1,0 +1,80 @@
+// st.ts — Ship To screen + data helpers used by every section spec. Records are named "<test's own name> <run stamp>".
+import type { Page } from 'playwright/test';
+import { expect, stepShot } from '../../bill-to/e2e/fixtures/test.js';
+import { call, customer, workOrder, partSale, asset, workOrderOn, STAMP, nm } from '../../bill-to/e2e/fixtures/api.js';
+import { openCustomer, dlg, norm, openJob } from '../../bill-to/e2e/fixtures/ui.js';
+import { APP, type Session } from '../../bill-to/e2e/fixtures/boot.js';
+export { call, customer, workOrder, partSale, asset, workOrderOn, STAMP, nm, openCustomer, dlg, norm, openJob, APP, expect, stepShot };
+export const HELP = "New work orders and part sales ship to this address. Existing ones don't change.";
+export const ASK = 'Are you sure you want to close this dialog?';
+const BC = 'British Columbia';
+export type Addr = { id: string; name: string; a1: string; a2?: string | null; city: string; pc: string; prov?: string; cc?: string; tax?: string | null; phone?: string | null };
+export const addrBody = (a: Omit<Addr, 'id'>) => ({ name: a.name, address_1: a.a1, address_2: a.a2 ?? null, city: a.city, state_or_province: a.prov ?? BC, postal_code: a.pc, country_code: a.cc ?? 'CA', phone: a.phone ?? null, tax_id: a.tax ?? null });
+/** Save an address on a customer; def=true makes it the default Ship To. */
+export async function addAddr(s: Session, co: string, a: Omit<Addr, 'id'>, def = false): Promise<Addr> {
+  const r = await call(s, `/api/customers/${co}/ship-to-addresses`, addrBody(a)); if (r.status >= 300) throw new Error('add address ' + r.status + JSON.stringify(r.j).slice(0, 200));
+  const id = r.j.data.id; if (def) await setDefault(s, co, id); return { ...a, id };
+}
+export async function setDefault(s: Session, co: string, id: string | null) { const r = await call(s, `/api/customers/${co}/default-ship-to`, { default_ship_to_address_id: id }); if (r.status >= 300) throw new Error('default ' + r.status + JSON.stringify(r.j).slice(0, 200)); }
+export const addrs = async (s: Session, co: string): Promise<any[]> => { const d = (await call(s, `/api/customers/${co}/ship-to-addresses`)).j?.data; return Array.isArray(d) ? d : d?.collection ?? []; };
+/** Customer in Kelowna, BC, Canada unless told otherwise. */
+export const CA = { address_1: '1 Orchard Road', city: 'Kelowna', state_or_province: BC, postal_code: 'V1Y 1A1', country_code: 'CA' };
+export async function shop(s: Session, base: string, extra: Record<string, unknown> = {}) { const name = nm(base); return { name, id: await customer(s, name, null, { ...CA, ...extra }) }; }
+/** Tax made for the test (one rate); name carries the stamp. */
+export async function tax(s: Session, base: string, pct: number, flags = { labor: true, parts: true, sup: true }, raw = false) {
+  const name = raw ? base : nm(base); const r = await call(s, '/api/taxes', { name, rates: [{ name, percentage: pct }], is_enabled_labor: flags.labor, is_enabled_parts: flags.parts, is_enabled_shop_supplies: flags.sup });
+  if (r.status >= 300) throw new Error('tax ' + r.status + JSON.stringify(r.j).slice(0, 200));
+  const l = (await call(s, '/api/taxes')).j?.data; const a: any[] = Array.isArray(l) ? l : l?.collection ?? []; const t = a.find((x) => x.name === name); return { id: t?.id as string, name, pct };
+}
+export const shipJob = (s: Session, job: string, body: Record<string, unknown>) => call(s, `/api/work-orders/${job}/ship-to`, body);
+
+/** One numbered step: do it, check it, picture it. The picture is taken even when a check fails. */
+export async function step(page: Page, n: number, fn: () => Promise<unknown>) { try { await fn(); } catch (e) { await stepShot(page, n); throw new Error(`STEP ${n}: ${String(e)}`); } await page.waitForTimeout(250); await stepShot(page, n); }
+
+// ---- customer page
+export const card = (page: Page) => page.locator('[data-test-id=text_customer_ship_to]');
+export const editIcon = (page: Page) => page.locator('i:visible, button:visible').filter({ hasText: /^\s*edit_note\s*$/ }).first();
+export async function openEdit(page: Page) { await editIcon(page).click(); await expect(title(page)).toHaveText(/Edit Customer/i); await page.waitForTimeout(900); }
+export async function openNew(page: Page) { await page.locator('button:visible').filter({ hasText: /new customer/i }).first().click(); await expect(title(page)).toHaveText(/New Customer/i); await page.waitForTimeout(900); }
+export const title = (page: Page) => dlg(page).locator('[data-test-id=dialog_title]').last();
+export const x = (page: Page) => dlg(page).locator('[data-test-id=button_close_dialog]').last();
+export const wins = (page: Page) => page.locator('.q-dialog:visible').count();
+/** Close X, then the "Confirmation" question, then its "Close". */
+export async function confirmOpen(page: Page) { await expect(dlg(page)).toContainText(ASK); }
+export async function confirmClose(page: Page) { await dlg(page).locator('button').filter({ hasText: /^\s*close\s*$/i }).filter({ hasNotText: /cancel/i }).last().click(); await page.waitForTimeout(900); }
+
+// ---- the Ship To field and list inside a window (Edit/New Customer, Ship To window)
+export const field = (page: Page) => page.locator('[data-test-id=select_customer_ship_to], [data-test-id=select_default_ship_to], [data-test-id=select_ship_to], [data-test-id=select_asset_ship_to], [data-test-id=select_vehicle_ship_to]').filter({ visible: true }).last();
+export const fieldReads = (page: Page, t: string) => expect.poll(async () => fieldText(page), { timeout: 10_000 }).toBe(t);
+/** The read-only Ship To (invoiced, history, no permission): plain text, no input. */
+export const locked = (page: Page) => page.locator('[data-test-id=text_ship_to]').filter({ visible: true }).last();
+export async function fieldText(page: Page) { if (!(await field(page).count()) && (await locked(page).count())) return norm(await locked(page).textContent()); return field(page).evaluate((e) => ((e as HTMLInputElement).value || (e as HTMLElement).innerText || '').trim()); }
+export const menu = (page: Page) => page.locator('.q-menu:visible').last();
+export async function openList(page: Page) { if (!(await page.locator('.q-menu:visible .ship-to-select__option').count())) await field(page).click({ timeout: 25_000 }); await expect(menu(page).locator('.ship-to-select__option').first()).toBeVisible(); await page.waitForTimeout(500); }
+export type Row = { name: string; detail: string; picked: boolean; edit: boolean };
+export async function rows(page: Page): Promise<Row[]> { return menu(page).locator('.ship-to-select__option').evaluateAll((es) => es.map((e) => { const ic = [...e.querySelectorAll('i')].filter((i) => (i as HTMLElement).offsetParent && getComputedStyle(i).visibility !== 'hidden').map((i) => (i.textContent || '').trim());
+  return { name: (e.querySelector('.short-text-content')?.textContent || '').trim(), detail: (e.querySelector('.ship-to-select__detail')?.textContent || '').trim(), picked: ic.includes('check'), edit: ic.some((t) => /edit/.test(t)) }; })); }
+export const row = (page: Page, name: string) => menu(page).locator('.ship-to-select__option').filter({ has: page.locator('.short-text-content', { hasText: name }) }).first();
+export async function pickRow(page: Page, name: string) { await openList(page); await row(page, name).locator('.short-text-content').first().click(); await page.waitForTimeout(60); }
+export async function clickAdd(page: Page) { await openList(page); await menu(page).getByText('Add Address', { exact: true }).click(); await expect(title(page)).toHaveText('Add Address'); await page.waitForTimeout(600); }
+export async function clickRowEdit(page: Page, name: string) { await openList(page); await row(page, name).locator('i').filter({ hasText: /edit/ }).first().click(); await expect(title(page)).toHaveText('Edit Address'); await page.waitForTimeout(600); }
+export async function names(page: Page) { return (await rows(page)).map((r) => r.name); }
+export async function closeList(page: Page) { if (await page.locator('.q-menu:visible').count()) { await title(page).click().catch(() => {}); await page.waitForTimeout(400); } }
+
+// ---- the Add Address / Edit Address window
+export const AF = { name: 'input_ship_to_name', a1: 'input_ship_to_address_1', a2: 'input_ship_to_address_2', city: 'input_ship_to_city', pc: 'input_ship_to_postal_code', phone: 'input_ship_to_phone' };
+export const af = (page: Page, k: keyof typeof AF) => page.locator(`[data-test-id=${AF[k]}]`).last();
+export async function type(page: Page, k: keyof typeof AF, v: string) { const f = af(page, k); await f.click(); await f.fill(v); await page.waitForTimeout(250); await expect(f).toHaveValue(v); if (k === 'a1' || k === 'city') await shutMenu(page); }
+/** Address search suggestions under a typed field: close them without closing the window. */
+export async function shutMenu(page: Page) { await page.keyboard.press('Tab'); await page.waitForTimeout(300); }
+export const sel = (page: Page, k: 'state_or_province' | 'country' | 'tax') => page.locator(`[data-test-id=select_ship_to_${k}]`).last();
+export async function selText(page: Page, k: 'state_or_province' | 'country' | 'tax') { return sel(page, k).evaluate((e) => ((e as HTMLInputElement).value || (e.closest('label') as HTMLElement)?.querySelector('.q-field__native')?.textContent || (e as HTMLElement).innerText || '').trim()); }
+export async function choose(page: Page, k: 'state_or_province' | 'country' | 'tax', v: string) { await sel(page, k).click(); await page.waitForTimeout(400); await page.keyboard.type(v.slice(0, 22), { delay: 15 }); await page.waitForTimeout(700);
+  await page.locator('.q-menu:visible .q-item').filter({ hasText: v }).first().click(); await page.waitForTimeout(400); expect(await selText(page, k)).toContain(v); }
+export async function saveAddr(page: Page) { await page.locator('[data-test-id=button_save_ship_to_address]').last().click(); await page.waitForTimeout(1200); }
+/** Steps Name, Address 1, City, ZIP, State/Province starting at number n (five steps, five pictures). */
+export async function fillAddr(page: Page, n: number, a: { name: string; a1: string; city: string; pc: string; prov?: string }) {
+  await step(page, n, () => type(page, 'name', a.name)); await step(page, n + 1, () => type(page, 'a1', a.a1)); await step(page, n + 2, () => type(page, 'city', a.city)); await step(page, n + 3, () => type(page, 'pc', a.pc));
+  await step(page, n + 4, () => choose(page, 'state_or_province', a.prov ?? BC));
+}
+export const saveCust = async (page: Page) => { await page.locator('[data-test-id=button_save_customer]').last().click(); await expect(page.locator('[data-test-id=dialog_customer]')).toBeHidden({ timeout: 20_000 }); await page.waitForTimeout(1500); };

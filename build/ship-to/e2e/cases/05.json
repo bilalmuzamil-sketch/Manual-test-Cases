@@ -1,0 +1,1875 @@
+[
+ {
+  "id": "10005607",
+  "item": "370991",
+  "title": "The work order Customer card shows Ship To under Bill To reading This customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-1 Shop\", with no saved Ship To addresses.",
+   "Have an Estimate work order for \"ST-S5-1 Shop\" created for this test (work order ST-S5-1)."
+  ],
+  "steps": [
+   "Open work order ST-S5-1 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-1 opens."
+   ],
+   "2": [
+    "A \"Ship To\" field sits directly under \"Bill To\".",
+    "It reads \"This customer\"."
+   ]
+  }
+ },
+ {
+  "id": "10005608",
+  "item": "370992",
+  "title": "The part sale Customer card shows Ship To under Bill To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-2 Shop\", with no saved Ship To addresses.",
+   "Have an open part sale for \"ST-S5-2 Shop\" created for this test (part sale ST-S5-2)."
+  ],
+  "steps": [
+   "Open part sale ST-S5-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Part sale ST-S5-2 opens."
+   ],
+   "2": [
+    "A \"Ship To\" field sits directly under \"Bill To\".",
+    "It reads \"This customer\"."
+   ]
+  }
+ },
+ {
+  "id": "10005609",
+  "item": "370993",
+  "title": "A saved Ship To shows its name with street and city under it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-3 Shop\", with a saved Ship To address \"ST-S5-3 Yard\" at 1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7.",
+   "Have an Estimate work order for \"ST-S5-3 Shop\" created for this test whose Ship To is \"ST-S5-3 Yard\" (work order ST-S5-3)."
+  ],
+  "steps": [
+   "Open work order ST-S5-3 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-3 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S5-3 Yard\".",
+    "The hint line under it reads \"1855 Kirschner Road, Kelowna\"."
+   ]
+  }
+ },
+ {
+  "id": "10005610",
+  "item": "370994",
+  "title": "Picking a saved address saves the Ship To at once",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-4 Shop\", with a saved Ship To address \"ST-S5-4 Yard\" at 504 Ellis Street, Kelowna, British Columbia V1Y 9A4.",
+   "Have an Estimate work order for \"ST-S5-4 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S5-4)."
+  ],
+  "steps": [
+   "Open work order ST-S5-4 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Pick \"ST-S5-4 Yard\".",
+   "Reload the browser page.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-4 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The list closes and the field reads \"ST-S5-4 Yard\" with \"504 Ellis Street, Kelowna\" under it, without pressing any Save button."
+   ],
+   "5": [
+    "Work order ST-S5-4 opens again."
+   ],
+   "6": [
+    "The \"Ship To\" field still reads \"ST-S5-4 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005611",
+  "item": "370995",
+  "title": "Picking the customer's own row saves This customer at once",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-5 Shop\", with a saved Ship To address \"ST-S5-5 Yard\" at 505 Ellis Street, Kelowna, British Columbia V1Y 9A5.",
+   "Have an Estimate work order for \"ST-S5-5 Shop\" created for this test whose Ship To is \"ST-S5-5 Yard\" (work order ST-S5-5)."
+  ],
+  "steps": [
+   "Open work order ST-S5-5 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Pick the \"ST-S5-5 Shop\" row.",
+   "Reload the browser page.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-5 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S5-5 Yard\"."
+   ],
+   "3": [
+    "The first row reads \"ST-S5-5 Shop\" with \"This customer\" under it."
+   ],
+   "4": [
+    "The field reads \"This customer\" and has no hint line."
+   ],
+   "5": [
+    "Work order ST-S5-5 opens again."
+   ],
+   "6": [
+    "The \"Ship To\" field still reads \"This customer\"."
+   ]
+  }
+ },
+ {
+  "id": "10005612",
+  "item": "370996",
+  "title": "Add Address on the card offers Save to this customer's Ship To addresses",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-6 Shop\", in Canada.",
+   "Have an Estimate work order for \"ST-S5-6 Shop\" created for this test (work order ST-S5-6)."
+  ],
+  "steps": [
+   "Open work order ST-S5-6 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-6 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens.",
+    "It has a \"Save to this customer's Ship To addresses\" box, ticked."
+   ]
+  }
+ },
+ {
+  "id": "10005613",
+  "item": "370997",
+  "title": "A ticked new address is saved to the customer and used on the work order",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-7 Shop\", in Canada, with no saved Ship To addresses.",
+   "Have an Estimate work order for \"ST-S5-7 Shop\" created for this test (work order ST-S5-7)."
+  ],
+  "steps": [
+   "Open work order ST-S5-7 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S5-7 Yard\" in Name.",
+   "Type \"507 Ellis Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 9A7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\".",
+   "Click the \"Ship To\" field.",
+   "Open the customer page of \"ST-S5-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-7 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens with the save box ticked."
+   ],
+   "5": [
+    "Name shows \"ST-S5-7 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"507 Ellis Street\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 9A7\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "The window closes and the \"Ship To\" field reads \"ST-S5-7 Yard\" with \"507 Ellis Street, Kelowna\" under it.",
+    "Neither \"Name already used\" nor \"Already saved as ST-S5-7 Yard\" shows under Name or Address 1 at any moment before the window closes: the new address is never compared with itself."
+   ],
+   "11": [
+    "The list shows \"ST-S5-7 Yard\" once, with a check mark."
+   ],
+   "12": [
+    "The customer page opens."
+   ],
+   "13": [
+    "The Edit Customer window opens."
+   ],
+   "14": [
+    "\"ST-S5-7 Yard\" is listed once as a saved address: it was saved at once."
+   ]
+  }
+ },
+ {
+  "id": "10005614",
+  "item": "370998",
+  "title": "An unticked new address is a one-off for this work order only",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-8 Shop\", in Canada, with a saved Ship To address \"ST-S5-8 Yard\" at 508 Ellis Street, Kelowna, British Columbia V1Y 9A8.",
+   "Have a tax created for this test, \"ST-S5-8 HST\" at 12%.",
+   "Have an Estimate work order for \"ST-S5-8 Shop\" created for this test (work order ST-S5-8)."
+  ],
+  "steps": [
+   "Open work order ST-S5-8 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Untick \"Save to this customer's Ship To addresses\".",
+   "Type \"ST-S5-8 Boat Launch\" in Name.",
+   "Type \"13211 Lakeshore Drive\" in Address 1.",
+   "Type \"Summerland\" in City.",
+   "Type \"V0H 1Z8\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Pick \"ST-S5-8 HST (12%)\" in Taxes.",
+   "Click \"Save\".",
+   "Click the \"Ship To\" field.",
+   "Open the customer page of \"ST-S5-8 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-8 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "The box is unticked."
+   ],
+   "6": [
+    "Name shows \"ST-S5-8 Boat Launch\"."
+   ],
+   "7": [
+    "Address 1 shows \"13211 Lakeshore Drive\"."
+   ],
+   "8": [
+    "City shows \"Summerland\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V0H 1Z8\"."
+   ],
+   "10": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "11": [
+    "Taxes shows \"ST-S5-8 HST (12%)\"."
+   ],
+   "12": [
+    "The window closes and the field reads \"ST-S5-8 Boat Launch\" with \"13211 Lakeshore Drive, Summerland\" under it."
+   ],
+   "13": [
+    "Right after the \"ST-S5-8 Shop\" row, a row reads \"ST-S5-8 Boat Launch\" with \"Summerland, BC · ST-S5-8 HST (12%)\", a check mark and an edit icon.",
+    "\"ST-S5-8 Yard\" follows it as a saved address."
+   ],
+   "14": [
+    "The customer page opens."
+   ],
+   "15": [
+    "The Edit Customer window opens."
+   ],
+   "16": [
+    "Only \"ST-S5-8 Yard\" is listed as a saved address: \"ST-S5-8 Boat Launch\" was not saved to the customer."
+   ]
+  }
+ },
+ {
+  "id": "10005615",
+  "item": "370999",
+  "title": "The one-off row's edit icon fixes the address on this work order only",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-9 Shop\", in Canada.",
+   "Have an Estimate work order for \"ST-S5-9 Shop\" created for this test with a one-off Ship To (not saved to the customer) \"ST-S5-9 Site\" at 509 Ellis Street, Kelowna, British Columbia V1Y 9B9 (work order ST-S5-9)."
+  ],
+  "steps": [
+   "Open work order ST-S5-9 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S5-9 Site\".",
+   "Change Address 1 to \"609 Ellis Street\".",
+   "Click \"Save\".",
+   "Open the customer page of \"ST-S5-9 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-9 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S5-9 Site\"."
+   ],
+   "3": [
+    "The one-off row \"ST-S5-9 Site\" shows an edit icon."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with no \"Delete\" button."
+   ],
+   "5": [
+    "Address 1 reads \"609 Ellis Street\"."
+   ],
+   "6": [
+    "The window closes with no question about other documents.",
+    "The hint line under \"ST-S5-9 Site\" reads \"609 Ellis Street, Kelowna\"."
+   ],
+   "7": [
+    "The customer page opens."
+   ],
+   "8": [
+    "The Edit Customer window opens."
+   ],
+   "9": [
+    "\"ST-S5-9 Site\" is not a saved address of the customer."
+   ]
+  }
+ },
+ {
+  "id": "10005616",
+  "item": "371000",
+  "title": "Editing a saved address from the card saves it at once",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-10 Shop\", with two saved Ship To addresses: \"ST-S5-10 Yard\" at 510 Ellis Street, Kelowna, British Columbia V1Y 9C1, and \"ST-S5-10 Depot\" at 610 Ellis Street, Kelowna, British Columbia V1Y 9C2, which no document uses.",
+   "Have an Estimate work order for \"ST-S5-10 Shop\" created for this test whose Ship To is \"ST-S5-10 Yard\" (work order ST-S5-10)."
+  ],
+  "steps": [
+   "Open work order ST-S5-10 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S5-10 Depot\".",
+   "Change Name to \"ST-S5-10 North Depot\".",
+   "Click \"Save\".",
+   "Open the customer page of \"ST-S5-10 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-10 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "Each saved address row has an edit icon."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with a red \"Delete\"."
+   ],
+   "5": [
+    "Name reads \"ST-S5-10 North Depot\"."
+   ],
+   "6": [
+    "The window closes and the list shows \"ST-S5-10 North Depot\"."
+   ],
+   "7": [
+    "The customer page opens."
+   ],
+   "8": [
+    "The Edit Customer window opens."
+   ],
+   "9": [
+    "The saved address reads \"ST-S5-10 North Depot\": the edit was saved at once."
+   ]
+  }
+ },
+ {
+  "id": "10005617",
+  "item": "371001",
+  "title": "Deleting a saved address from the card removes it from the customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-11 Shop\", with two saved Ship To addresses: \"ST-S5-11 Yard\" at 511 Ellis Street, Kelowna, British Columbia V1Y 9C3, and \"ST-S5-11 Depot\" at 611 Ellis Street, Kelowna, British Columbia V1Y 9C4, which no document uses.",
+   "Have an Estimate work order for \"ST-S5-11 Shop\" created for this test whose Ship To is \"ST-S5-11 Yard\" (work order ST-S5-11)."
+  ],
+  "steps": [
+   "Open work order ST-S5-11 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S5-11 Depot\".",
+   "Click \"Delete\".",
+   "Click \"Delete\" in the Delete Address window.",
+   "Open the customer page of \"ST-S5-11 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-11 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens."
+   ],
+   "5": [
+    "A confirmation reads \"Are you sure you want to delete the Ship To address \"ST-S5-11 Depot\"? Documents that already use it keep it.\""
+   ],
+   "6": [
+    "The window closes and \"ST-S5-11 Depot\" is gone from the list. The field still reads \"ST-S5-11 Yard\"."
+   ],
+   "7": [
+    "The customer page opens."
+   ],
+   "8": [
+    "The Edit Customer window opens."
+   ],
+   "9": [
+    "Only \"ST-S5-11 Yard\" is listed: the delete was saved at once."
+   ]
+  }
+ },
+ {
+  "id": "10005618",
+  "item": "371002",
+  "title": "A one-off address matching a saved address is refused",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-12 Shop\", in Canada, with a saved Ship To address \"ST-S5-12 Yard\" at 512 Ellis Street, Kelowna, British Columbia V1Y 9C5.",
+   "Have an Estimate work order for \"ST-S5-12 Shop\" created for this test (work order ST-S5-12)."
+  ],
+  "steps": [
+   "Open work order ST-S5-12 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Untick \"Save to this customer's Ship To addresses\".",
+   "Type \"ST-S5-12 Again\" in Name.",
+   "Type \"512 ellis street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y9C5\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-12 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "The box is unticked."
+   ],
+   "6": [
+    "Name shows \"ST-S5-12 Again\"."
+   ],
+   "7": [
+    "Address 1 shows \"512 ellis street\"."
+   ],
+   "8": [
+    "City shows \"Kelowna\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1Y9C5\"."
+   ],
+   "10": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "11": [
+    "\"Already saved as ST-S5-12 Yard\" shows and the window stays open.",
+    "The \"Ship To\" field behind it is unchanged."
+   ]
+  }
+ },
+ {
+  "id": "10005619",
+  "item": "371003",
+  "title": "Typing in Ship To narrows the saved addresses by name, street or city",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-13 Shop\", with three saved Ship To addresses: \"ST-S5-13 Harbour\" at 513 Ellis Street, Kelowna, British Columbia V1Y 9C6; \"ST-S5-13 Quarry\" at 713 Tolmie Avenue, Penticton, British Columbia V2A 9C6; and \"ST-S5-13 Ridge\" at 813 Ellis Street, Vernon, British Columbia V1T 9C6.",
+   "Have an Estimate work order for \"ST-S5-13 Shop\" created for this test whose Ship To is \"ST-S5-13 Harbour\" (work order ST-S5-13)."
+  ],
+  "steps": [
+   "Open work order ST-S5-13 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Press Backspace.",
+   "Type \"Quarry\".",
+   "Replace the text with \"Tolmie\".",
+   "Replace the text with \"Vernon\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-13 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The list shows all three addresses."
+   ],
+   "4": [
+    "The shown text \"ST-S5-13 Harbour\" is cleared from the field."
+   ],
+   "5": [
+    "Only \"ST-S5-13 Quarry\" is listed among the saved addresses.",
+    "The \"ST-S5-13 Shop\" row (\"This customer\") and \"Add Address\" still show."
+   ],
+   "6": [
+    "Only \"ST-S5-13 Quarry\" is listed: the street matched.",
+    "The \"ST-S5-13 Shop\" row (\"This customer\") and \"Add Address\" still show."
+   ],
+   "7": [
+    "Only \"ST-S5-13 Ridge\" is listed: the city matched.",
+    "The \"ST-S5-13 Shop\" row (\"This customer\") and \"Add Address\" still show."
+   ]
+  }
+ },
+ {
+  "id": "10005620",
+  "item": "371004",
+  "title": "Without the permission a This customer Ship To is hidden",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → View' but not 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-14 Shop\".",
+   "Have an Estimate work order for \"ST-S5-14 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S5-14)."
+  ],
+  "steps": [
+   "Open work order ST-S5-14 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-14 opens."
+   ],
+   "2": [
+    "The card shows \"Bill To\" but no \"Ship To\" field."
+   ]
+  }
+ },
+ {
+  "id": "10005621",
+  "item": "371005",
+  "title": "Without the permission a different Ship To shows read-only with its hint",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → View' but not 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-15 Shop\", with a saved Ship To address \"ST-S5-15 Yard\" at 515 Ellis Street, Kelowna, British Columbia V1Y 9C8.",
+   "Have an Estimate work order for \"ST-S5-15 Shop\" created for this test whose Ship To is \"ST-S5-15 Yard\" (work order ST-S5-15)."
+  ],
+  "steps": [
+   "Open work order ST-S5-15 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-15 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S5-15 Yard\" with \"515 Ellis Street, Kelowna\" under it."
+   ],
+   "3": [
+    "No list opens: the field is read-only."
+   ]
+  }
+ },
+ {
+  "id": "10005622",
+  "item": "371006",
+  "title": "A Ship To equal to the customer's own address counts as not different",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → View' but not 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-16 Shop\", whose own address is 516 Ellis Street, Kelowna, British Columbia V1Y 9C9, Canada, with no Address 2.",
+   "Have an Estimate work order for \"ST-S5-16 Shop\" created for this test whose one-off Ship To is \"ST-S5-16 Same\" at \"516, ELLIS street\", Kelowna, British Columbia \"V1Y9C9\" (saved with \"Keep This Address\") (work order ST-S5-16).",
+   "Have a second Estimate work order for \"ST-S5-16 Shop\" created for this test whose one-off Ship To is \"ST-S5-16 Other\" at 616 Ellis Street, Kelowna, British Columbia V1Y 9C9 (work order ST-S5-16-2), so a different address shows for comparison."
+  ],
+  "steps": [
+   "Open work order ST-S5-16 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Open work order ST-S5-16-2 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-16 opens."
+   ],
+   "2": [
+    "The card shows no \"Ship To\" field: capitals, commas and spaces are ignored, so it matches the customer's own address."
+   ],
+   "3": [
+    "Work order ST-S5-16-2 opens."
+   ],
+   "4": [
+    "The \"Ship To\" field reads \"ST-S5-16 Other\", read-only."
+   ]
+  }
+ },
+ {
+  "id": "10005623",
+  "item": "371007",
+  "title": "In history mode a different Ship To shows read-only",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-17 Shop\", with a saved Ship To address \"ST-S5-17 Yard\" at 517 Ellis Street, Kelowna, British Columbia V1Y 8D1.",
+   "Have a work order for \"ST-S5-17 Shop\" created for this test whose Ship To is \"ST-S5-17 Yard\" with one line that is complete, and the work order itself was set to Complete after the Ship To was set: that makes the earlier version, listed as \"Reviewed\" in its Audit Log (work order ST-S5-17)."
+  ],
+  "steps": [
+   "Open work order ST-S5-17 (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\", and click the clock icon on its \"Reviewed\" row (the earlier version).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The earlier version of work order ST-S5-17 opens in history mode."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S5-17 Yard\"."
+   ],
+   "3": [
+    "No list opens: the field is read-only."
+   ]
+  }
+ },
+ {
+  "id": "10005624",
+  "item": "371008",
+  "title": "In history mode a This customer Ship To is not shown",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-18 Shop\".",
+   "Have a work order for \"ST-S5-18 Shop\" created for this test whose Ship To reads \"This customer\" with one line that is complete, and the work order itself was set to Complete: that makes the earlier version, listed as \"Reviewed\" in its Audit Log (work order ST-S5-18)."
+  ],
+  "steps": [
+   "Open work order ST-S5-18 (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\", and click the clock icon on its \"Reviewed\" row (the earlier version).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The earlier version opens in history mode."
+   ],
+   "2": [
+    "The card shows no \"Ship To\" field."
+   ]
+  }
+ },
+ {
+  "id": "10005625",
+  "item": "371009",
+  "title": "On an invoiced work order hovering Ship To shows why it cannot change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S5-19 Shop\", with a saved Ship To address \"ST-S5-19 Yard\" at 519 Ellis Street, Kelowna, British Columbia V1Y 8D2.",
+   "Have a work order for \"ST-S5-19 Shop\" created for this test whose Ship To is \"ST-S5-19 Yard\", invoiced and not paid (work order ST-S5-19)."
+  ],
+  "steps": [
+   "Open work order ST-S5-19 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Hover over the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-19 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S5-19 Yard\", read-only."
+   ],
+   "3": [
+    "A tooltip reads \"This document is invoiced, so its Ship To can no longer change.\""
+   ]
+  }
+ },
+ {
+  "id": "10005626",
+  "item": "371010",
+  "title": "On a paid work order clicking Ship To shows the invoiced error toast",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S5-20 Shop\", with a saved Ship To address \"ST-S5-20 Yard\" at 520 Ellis Street, Kelowna, British Columbia V1Y 8D3.",
+   "Have a work order for \"ST-S5-20 Shop\" created for this test whose Ship To is \"ST-S5-20 Yard\", invoiced and paid in full (work order ST-S5-20)."
+  ],
+  "steps": [
+   "Open work order ST-S5-20 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-20 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S5-20 Yard\", read-only."
+   ],
+   "3": [
+    "A red error toast reads \"This document is invoiced, so its Ship To can no longer change.\"",
+    "No list opens and the field still reads \"ST-S5-20 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005627",
+  "item": "371011",
+  "title": "Without Customers Create & Edit Add Address makes a one-off only",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit' but not 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-21 Shop\", in Canada, with a saved Ship To address \"ST-S5-21 Yard\" at 521 Ellis Street, Kelowna, British Columbia V1Y 8D4.",
+   "Have an Estimate work order for \"ST-S5-21 Shop\" created for this test (work order ST-S5-21)."
+  ],
+  "steps": [
+   "Open work order ST-S5-21 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S5-21 Site\" in Name.",
+   "Type \"621 Ellis Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 8D5\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\".",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-21 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "\"ST-S5-21 Yard\" is listed with no edit icon."
+   ],
+   "4": [
+    "The Add Address window opens with no \"Save to this customer's Ship To addresses\" box."
+   ],
+   "5": [
+    "Name shows \"ST-S5-21 Site\"."
+   ],
+   "6": [
+    "Address 1 shows \"621 Ellis Street\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 8D5\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "The field reads \"ST-S5-21 Site\"."
+   ],
+   "11": [
+    "\"ST-S5-21 Site\" shows as the one-off row, with an edit icon.",
+    "\"ST-S5-21 Yard\" still has no edit icon."
+   ]
+  }
+ },
+ {
+  "id": "10005628",
+  "item": "371012",
+  "title": "A Counter Sale part sale makes Add Address a one-off",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as \"Bowline Energy Services\").",
+   "Have an open part sale for the Counter Sale customer created for this test (part sale ST-S5-22)."
+  ],
+  "steps": [
+   "Open part sale ST-S5-22 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S5-22 Drop\" in Name.",
+   "Type \"522 Ellis Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 8D6\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "Part sale ST-S5-22 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The list shows only the Counter Sale customer's row (\"This customer\") and \"Add Address\"."
+   ],
+   "4": [
+    "The Add Address window opens with no \"Save to this customer's Ship To addresses\" box."
+   ],
+   "5": [
+    "Name shows \"ST-S5-22 Drop\"."
+   ],
+   "6": [
+    "Address 1 shows \"522 Ellis Street\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 8D6\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "The field reads \"ST-S5-22 Drop\" and the address is a one-off row for this part sale."
+   ]
+  }
+ },
+ {
+  "id": "10005629",
+  "item": "371013",
+  "title": "Invoicing in another tab makes a Ship To change fail with the invoiced message",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S5-23 Shop\", with two saved Ship To addresses: \"ST-S5-23 Yard\" at 523 Ellis Street, Kelowna, British Columbia V1Y 8D7, and \"ST-S5-23 Depot\" at 623 Ellis Street, Kelowna, British Columbia V1Y 8D8.",
+   "Have a work order for \"ST-S5-23 Shop\" created for this test whose Ship To is \"ST-S5-23 Yard\", Complete and ready to invoice (work order ST-S5-23)."
+  ],
+  "steps": [
+   "Open work order ST-S5-23 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "In a second browser tab, open work order ST-S5-23's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click \"Create Invoice\"; in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Back in the first tab, without reloading, pick \"ST-S5-23 Depot\" in the \"Ship To\" field.",
+   "Reload the first tab.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-23 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Finance tab shows \"Create Invoice\"."
+   ],
+   "4": [
+    "The invoice is created."
+   ],
+   "5": [
+    "The change is refused with \"This document is invoiced, so its Ship To can no longer change.\""
+   ],
+   "6": [
+    "Work order ST-S5-23 opens again."
+   ],
+   "7": [
+    "The \"Ship To\" field reads \"ST-S5-23 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005630",
+  "item": "371014",
+  "title": "After the invoice is reversed the Ship To can be changed again",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'Work orders → Delete'.",
+   "Have a customer created for this test, \"ST-S5-24 Shop\", with two saved Ship To addresses: \"ST-S5-24 Yard\" at 524 Ellis Street, Kelowna, British Columbia V1Y 8D9, and \"ST-S5-24 Depot\" at 624 Ellis Street, Kelowna, British Columbia V1Y 8E1.",
+   "Have a work order for \"ST-S5-24 Shop\" created for this test whose Ship To is \"ST-S5-24 Yard\", invoiced, with no payment, deposit or credit applied (so Reverse is allowed) (work order ST-S5-24)."
+  ],
+  "steps": [
+   "Open work order ST-S5-24's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Reverse\", then \"Reverse\" in the Warning window.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-S5-24 Depot\" in the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The work order is back to Complete."
+   ],
+   "3": [
+    "The \"Ship To\" field reads \"ST-S5-24 Yard\" and can be opened."
+   ],
+   "4": [
+    "The field reads \"ST-S5-24 Depot\"."
+   ]
+  }
+ },
+ {
+  "id": "10005631",
+  "item": "371015",
+  "title": "A Declined work order's Ship To can still be changed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-25 Shop\", with a saved Ship To address \"ST-S5-25 Yard\" at 525 Ellis Street, Kelowna, British Columbia V1Y 8E2.",
+   "Have a work order for \"ST-S5-25 Shop\" created for this test in Declined status, whose Ship To reads \"This customer\" (work order ST-S5-25)."
+  ],
+  "steps": [
+   "Open work order ST-S5-25 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-S5-25 Yard\" in the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-25 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The field reads \"ST-S5-25 Yard\": a Declined work order is Open."
+   ]
+  }
+ },
+ {
+  "id": "10005632",
+  "item": "371016",
+  "title": "Part sales Create & Edit alone is enough to change a part sale's Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit' but not 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-26 Shop\", with a saved Ship To address \"ST-S5-26 Yard\" at 526 Ellis Street, Kelowna, British Columbia V1Y 8E3.",
+   "Have an open part sale for \"ST-S5-26 Shop\" created for this test whose Ship To reads \"This customer\" (part sale ST-S5-26)."
+  ],
+  "steps": [
+   "Open part sale ST-S5-26 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-S5-26 Yard\" in the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Part sale ST-S5-26 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The field reads \"ST-S5-26 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005633",
+  "item": "371017",
+  "title": "Work orders Create & Edit alone is enough to change a part sale's Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → View' and 'Work orders → Create & Edit' but not 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S5-27 Shop\", with a saved Ship To address \"ST-S5-27 Yard\" at 527 Ellis Street, Kelowna, British Columbia V1Y 8E4.",
+   "Have an open part sale for \"ST-S5-27 Shop\" created for this test whose Ship To reads \"This customer\" (part sale ST-S5-27)."
+  ],
+  "steps": [
+   "Open part sale ST-S5-27 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-S5-27 Yard\" in the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Part sale ST-S5-27 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The field reads \"ST-S5-27 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005634",
+  "item": "371018",
+  "title": "On a phone the Customer card's Ship To can be picked by tapping",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Use a phone, or a browser window 390 pixels wide.",
+   "Have a customer created for this test, \"ST-S5-28 Shop\", with a saved Ship To address \"ST-S5-28 Yard\" at 528 Ellis Street, Kelowna, British Columbia V1Y 8E5.",
+   "Have an Estimate work order for \"ST-S5-28 Shop\" created for this test (work order ST-S5-28)."
+  ],
+  "steps": [
+   "Open work order ST-S5-28 (type its number in the search box at the top of the page and click its row in the results).",
+   "Tap the pencil at the top right of the box with the work order's number; the Customer card opens below it.",
+   "Tap the \"Ship To\" field.",
+   "Tap \"ST-S5-28 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S5-28 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field shows under \"Bill To\"."
+   ],
+   "3": [
+    "The Ship To list opens, two lines per row, within the screen."
+   ],
+   "4": [
+    "The field reads \"ST-S5-28 Yard\" with \"528 Ellis Street, Kelowna\" under it."
+   ]
+  }
+ },
+ {
+  "id": "10006550",
+  "item": "667283",
+  "title": "Create Invoice can't be used until a Ship To change has saved, then uses it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-T1 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-T1 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-T1 Yard\" (1801 Water Street, Kelowna, British Columbia V1Y 9P1) with Taxes \"ST-T1 HST\".",
+   "Have a work order for \"ST-T1 Shop\" created for this test with a line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-T1).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-T1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-T1 Yard\" in the \"Ship To\" field.",
+   "Straight away, before the Ship To change finishes saving, try to click \"Create Invoice\".",
+   "When \"Create Invoice\" can be used again, click it; in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Reload the page.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows \"Create Invoice\", the location's tax of $5.00 and a total of $105.00."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-T1 Yard\"."
+   ],
+   "4": [
+    "While the change is saving, \"Create Invoice\" can't be used: the click does nothing and no invoice is created. If the change had already finished saving when you clicked, the invoice is created with \"ST-T1 Yard\", never with \"This customer\"; go on to the PDF step."
+   ],
+   "5": [
+    "The invoice is created with \"ST-T1 Yard\" and its tax \"ST-T1 HST\": tax $12.00, total $112.00.",
+    "If the invoice itself cannot be created, the app's standard error message shows."
+   ],
+   "6": [
+    "The Ship To box prints \"ST-T1 Yard\" and \"1801 Water Street\".",
+    "The tax line is \"ST-T1 HST\" $12.00 and the total is $112.00."
+   ],
+   "7": [
+    "Work order ST-T1 opens as Invoiced."
+   ],
+   "8": [
+    "The \"Ship To\" field reads \"ST-T1 Yard\" and is read-only."
+   ]
+  }
+ },
+ {
+  "id": "10006551",
+  "item": "667284",
+  "title": "A discount above the subtotal still invoices the Ship To just picked",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-T2 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-T2 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-T2 Yard\" (1802 Water Street, Kelowna, British Columbia V1Y 9P2) with Taxes \"ST-T2 HST\".",
+   "Have a work order for \"ST-T2 Shop\" created for this test with one line carrying one part sold at $100.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-T2).",
+   "Work order ST-T2 has a work order discount of $150.00, larger than its $100.00 subtotal: from the work order's menu, \"Add Work Order Fee / Discount\", Type \"Discount\", Calculation type \"Flat Amount\", Amount 150.00, then \"Add Discount\".",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-T2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-T2 Yard\" in the \"Ship To\" field.",
+   "Straight away, click \"Create Invoice\".",
+   "If \"Create Invoice\" could not be used, click it again once the \"Ship To\" field can be used.",
+   "Click \"Continue\" in the \"Discount exceeds subtotal\" window; if the \"New Customer Payment\" window opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows \"Create Invoice\"."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-T2 Yard\"."
+   ],
+   "4": [
+    "While the Ship To change is saving, \"Create Invoice\" can't be used and no invoice is created. If the change had already saved, the \"Discount exceeds subtotal\" window opens."
+   ],
+   "5": [
+    "The \"Discount exceeds subtotal\" window is open."
+   ],
+   "6": [
+    "The window closes and one invoice is created with \"ST-T2 Yard\" and its tax \"ST-T2 HST\"."
+   ],
+   "7": [
+    "The Ship To box prints \"ST-T2 Yard\" and \"1802 Water Street\".",
+    "The tax line names \"ST-T2 HST\"."
+   ]
+  }
+ },
+ {
+  "id": "10006552",
+  "item": "667285",
+  "title": "The Ship To field can't be used while a pick saves, then takes a second pick",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have two taxes created for this test: \"ST-T3 PST\" at 7% and \"ST-T3 HST\" at 12%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-T3 Shop\", with Taxes on \"Default Tax Settings\" and two saved Ship To addresses: \"ST-T3 Yard\" (1803 Water Street, Kelowna, British Columbia V1Y 9P3) with Taxes \"ST-T3 PST\", and \"ST-T3 Depot\" (2803 Water Street, Kelowna, British Columbia V1Y 9P4) with Taxes \"ST-T3 HST\".",
+   "Have an Estimate work order for \"ST-T3 Shop\" created for this test with a line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, whose Ship To reads \"This customer\" (work order ST-T3).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-T3 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-T3 Yard\" in the \"Ship To\" field.",
+   "Straight away, before that change finishes saving, try to click the \"Ship To\" field.",
+   "When the \"Ship To\" field can be used again, pick \"ST-T3 Depot\" in it.",
+   "Click the Finance tab.",
+   "Reload the page.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-T3 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-T3 Yard\".",
+    "A toast reads \"Tax changed to ST-T3 PST (7%).\""
+   ],
+   "4": [
+    "While the change is saving, the field can't be used: its list does not open. If the change had already finished saving when you clicked, the list opens; go on to step 5."
+   ],
+   "5": [
+    "The field reads \"ST-T3 Depot\".",
+    "A toast reads \"Tax changed to ST-T3 HST (12%).\""
+   ],
+   "6": [
+    "The tax is \"ST-T3 HST\": $12.00 on $100.00, total $112.00."
+   ],
+   "7": [
+    "Work order ST-T3 opens again."
+   ],
+   "8": [
+    "The \"Ship To\" field still reads \"ST-T3 Depot\": the second pick is the one saved."
+   ]
+  }
+ },
+ {
+  "id": "10006555",
+  "item": "667286",
+  "title": "Double-clicking a Ship To address makes one change and one log entry",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-T6 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-T6 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-T6 Yard\" (1806 Water Street, Kelowna, British Columbia V1Y 9P7) with Taxes \"ST-T6 HST\".",
+   "Have an Estimate work order for \"ST-T6 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, whose Ship To reads \"This customer\" (work order ST-T6)."
+  ],
+  "steps": [
+   "Open work order ST-T6 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Double-click \"ST-T6 Yard\" in the list.",
+   "Click the Finance tab.",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-T6 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The list opens with \"ST-T6 Yard\" in it."
+   ],
+   "4": [
+    "The field reads \"ST-T6 Yard\".",
+    "One toast shows, reading \"Tax changed to ST-T6 HST (12%).\"; no second toast follows."
+   ],
+   "5": [
+    "The tax is \"ST-T6 HST\": $12.00 on $100.00, total $112.00."
+   ],
+   "6": [
+    "Exactly one \"Ship To changed\" entry is there: \"This customer → ST-T6 Yard · 1806 Water Street · Kelowna, British Columbia V1Y 9P7\".",
+    "Exactly one tax change entry is there, from the location's tax to \"ST-T6 HST\"."
+   ]
+  }
+ },
+ {
+  "id": "10006556",
+  "item": "667287",
+  "title": "A refused Ship To change keeps the old Ship To and tax without a reload",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-T7 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-T7 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-T7 Yard\" (1807 Water Street, Kelowna, British Columbia V1Y 9P8) with Taxes \"ST-T7 HST\".",
+   "Have a work order for \"ST-T7 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-T7)."
+  ],
+  "steps": [
+   "Open work order ST-T7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "In a second browser tab, open work order ST-T7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click \"Create Invoice\"; in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Back in the first tab, without reloading, pick \"ST-T7 Yard\" in the \"Ship To\" field.",
+   "Look at the Finance tab in the first tab, still without reloading."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows the location's tax of $5.00 and a total of $105.00."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The second tab shows \"Create Invoice\"."
+   ],
+   "4": [
+    "The invoice is created."
+   ],
+   "5": [
+    "A red error toast reads \"This document is invoiced, so its Ship To can no longer change.\"",
+    "The field goes back to \"This customer\" straight away, without a reload.",
+    "No \"Tax changed\" toast shows."
+   ],
+   "6": [
+    "The tax is still the location's tax of $5.00 and the total is still $105.00; nothing moved to \"ST-T7 HST\"."
+   ]
+  }
+ },
+ {
+  "id": "10006557",
+  "item": "667290",
+  "title": "Edit Address stays open until the edit has saved, then the new address is used",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have two taxes created for this test: \"ST-T8 PST\" at 7% and \"ST-T8 HST\" at 12%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-T8 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-T8 Yard\" (1808 Water Street, Kelowna, British Columbia V1Y 9P9) with Taxes \"ST-T8 PST\", used by no other work order or part sale, so an edit saves without asking.",
+   "Have an Estimate work order for \"ST-T8 Shop\" created for this test with a line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, whose Ship To reads \"This customer\" (work order ST-T8).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-T8 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-T8 Yard\".",
+   "Change Address 1 to \"2808 Water Street\".",
+   "Change Taxes to \"ST-T8 HST\".",
+   "Click \"Save\".",
+   "Straight away, when the window closes, click the \"Ship To\" field.",
+   "Pick \"ST-T8 Yard\".",
+   "Click the Finance tab.",
+   "Reload the page.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-T8 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The Ship To list shows \"ST-T8 Yard\" with an edit icon."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with Address 1 \"1808 Water Street\" and Taxes \"ST-T8 PST\"."
+   ],
+   "5": [
+    "Address 1 reads \"2808 Water Street\"."
+   ],
+   "6": [
+    "Taxes reads \"ST-T8 HST\"."
+   ],
+   "7": [
+    "The Edit Address window stays open until the edit has saved, then closes without asking about other documents. The address can't be picked before that."
+   ],
+   "8": [
+    "The Ship To list opens with \"ST-T8 Yard\" in it."
+   ],
+   "9": [
+    "The field reads \"ST-T8 Yard\" and its hint line reads \"2808 Water Street, Kelowna\".",
+    "A toast reads \"Tax changed to ST-T8 HST (12%).\""
+   ],
+   "10": [
+    "The tax is \"ST-T8 HST\": $12.00 on $100.00, total $112.00. It is not \"ST-T8 PST\" ($7.00)."
+   ],
+   "11": [
+    "Work order ST-T8 opens again."
+   ],
+   "12": [
+    "The \"Ship To\" field still reads \"ST-T8 Yard\" with the hint line \"2808 Water Street, Kelowna\": the edited address is the one saved on the work order.",
+    "If the work order could not take the edited address, a message said why."
+   ]
+  }
+ },
+ {
+  "id": "10007803",
+  "item": "697859",
+  "title": "In history mode a Ship To equal to the customer's own address is not shown",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TP-1 Shop\", whose own address is 1301 Ellis Street, Kelowna, British Columbia V1Y 1Z3, Canada.",
+   "Have a work order for \"ST-TP-1 Shop\" created for this test whose Ship To is a one-off address \"ST-TP-1 Same Place\" typed as \"1301 ELLIS STREET,\" Kelowna, British Columbia \"V1Y1Z3\" (the same address as the customer's, apart from capitals, a comma and the ZIP space; kept with \"Keep This Address\" when the app asked) (work order ST-TP-1).",
+   "Work order ST-TP-1 has one line that is complete, and the work order itself was set to Complete after the Ship To was set: that makes its earlier version, listed as \"Reviewed\" in its Audit Log."
+  ],
+  "steps": [
+   "Open work order ST-TP-1 (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\", and click the clock icon on its \"Reviewed\" row (the earlier version).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The earlier version of work order ST-TP-1 opens in history mode."
+   ],
+   "2": [
+    "The card shows no \"Ship To\" field: this Ship To counts as the customer's own address (capitals, commas, extra spaces and the ZIP space are ignored)."
+   ]
+  }
+ },
+ {
+  "id": "10007804",
+  "item": "697860",
+  "title": "On a part sale Create Invoice can't be used until a Ship To change has saved",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-TP-2 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-TP-2 Shop\", whose own address is 1302 Bernard Avenue, Kelowna, British Columbia V1Y 6N2, with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-TP-2 Yard\" (2302 Water Street, Kelowna, British Columbia V1Y 9R2) with Taxes \"ST-TP-2 HST\".",
+   "Have a part sale for \"ST-TP-2 Shop\" created for this test with one part sold at $100.00, no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (part sale ST-TP-2).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open part sale ST-TP-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-TP-2 Yard\" in the \"Ship To\" field.",
+   "Straight away, before the Ship To change finishes saving, try to click \"Create Invoice\".",
+   "When \"Create Invoice\" can be used again, click it; in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The part sale shows \"Create Invoice\", the location's tax of $5.00 and a total of $105.00."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-TP-2 Yard\"."
+   ],
+   "4": [
+    "While the change is saving, \"Create Invoice\" can't be used: the click does nothing and no invoice is created. If the change had already finished saving when you clicked, the invoice is created with \"ST-TP-2 Yard\", never with \"This customer\"; go on to the PDF step."
+   ],
+   "5": [
+    "The invoice is created with \"ST-TP-2 Yard\" and its tax \"ST-TP-2 HST\": tax $12.00, total $112.00.",
+    "If the invoice itself cannot be created, the app's standard error message shows."
+   ],
+   "6": [
+    "The Ship To box prints \"ST-TP-2 Yard\" and \"2302 Water Street\".",
+    "The tax line is \"ST-TP-2 HST\" $12.00 and the total is $112.00."
+   ]
+  }
+ },
+ {
+  "id": "10007808",
+  "item": "697861",
+  "title": "Picking a Ship To deleted in another tab is refused and keeps the old one",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TP-6 Shop\", with two saved Ship To addresses: \"ST-TP-6 Yard\" (1306 Water Street, Kelowna, British Columbia V1Y 9R6) and \"ST-TP-6 Depot\" (2306 Water Street, Kelowna, British Columbia V1Y 9R7), both on \"Default Tax Settings\".",
+   "Have an Estimate work order for \"ST-TP-6 Shop\" created for this test whose Ship To is \"ST-TP-6 Yard\" (work order ST-TP-6)."
+  ],
+  "steps": [
+   "Open work order ST-TP-6 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "In a second browser tab, open work order ST-TP-6 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-TP-6 Depot\".",
+   "Click \"Delete\" in the Edit Address window.",
+   "Click \"Delete\" in the Confirmation window.",
+   "Back in the first tab, without reloading, pick \"ST-TP-6 Depot\" in the \"Ship To\" field.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-TP-6 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-TP-6 Yard\"."
+   ],
+   "3": [
+    "Work order ST-TP-6 opens in the second tab."
+   ],
+   "4": [
+    "The \"Ship To\" field reads \"ST-TP-6 Yard\"."
+   ],
+   "5": [
+    "The list shows \"ST-TP-6 Yard\" and \"ST-TP-6 Depot\"."
+   ],
+   "6": [
+    "The Edit Address window opens with a red \"Delete\"."
+   ],
+   "7": [
+    "The delete confirmation shows."
+   ],
+   "8": [
+    "\"ST-TP-6 Depot\" is deleted at once and the window closes."
+   ],
+   "9": [
+    "The app's standard red error toast shows the server's refusal (for example \"'Ship To address' was not found.\").",
+    "The field goes back to \"ST-TP-6 Yard\" straight away, without a reload; no \"Tax changed\" toast shows."
+   ],
+   "10": [
+    "The list shows \"ST-TP-6 Yard\" and no longer shows \"ST-TP-6 Depot\": the list was read again."
+   ]
+  }
+ },
+ {
+  "id": "10007817",
+  "item": "697862",
+  "title": "Create Invoice at the top can't be used until a Ship To change has saved",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-TP-15 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-TP-15 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-TP-15 Yard\" (2315 Water Street, Kelowna, British Columbia V1Y 9S3) with Taxes \"ST-TP-15 HST\".",
+   "Have a work order for \"ST-TP-15 Shop\" created for this test with a service advisor and a line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-TP-15).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-TP-15 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-TP-15 Yard\" in the \"Ship To\" field.",
+   "Straight away, before the Ship To change finishes saving, try to click \"Create Invoice\" in the bar at the top of the work order.",
+   "When that \"Create Invoice\" can be used again, click it; in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click the Finance tab.",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The bar at the top of the work order shows \"Create Invoice\"."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-TP-15 Yard\"."
+   ],
+   "4": [
+    "While the change is saving, \"Create Invoice\" can't be used: the click does nothing and no invoice is created. If the change had already finished saving when you clicked, the invoice is created with \"ST-TP-15 Yard\", never with \"This customer\"; go on to the PDF step."
+   ],
+   "5": [
+    "The invoice is created with the newly picked Ship To.",
+    "If the invoice itself cannot be created, the app's standard error message shows."
+   ],
+   "6": [
+    "The invoice shows tax \"ST-TP-15 HST\" $12.00 and a total of $112.00, not the location's tax of $5.00."
+   ],
+   "7": [
+    "The Ship To box prints \"ST-TP-15 Yard\" and \"2315 Water Street\"."
+   ]
+  }
+ },
+ {
+  "id": "10007818",
+  "item": "697872",
+  "title": "Create Invoice on the lines bar uses the Ship To just picked",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Make sure \"Require Review Before Completion\" is off in Settings → Work Orders (it applies to the whole organization; turn it back on after the test if it was on).",
+   "Have a tax created for this test, \"ST-V35-12 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V35-12 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-12 Yard\" (3512 Water Street, Kelowna, British Columbia V1Y 9S6) with Taxes \"ST-V35-12 HST\".",
+   "Have a work order for \"ST-V35-12 Shop\" created for this test whose one line is Approved and carries one part sold at $100.00, already picked, with its tech story written and nothing else left to finish (the unit has its VIN and mileage), and a contact on the work order, whose Ship To reads \"This customer\" (work order ST-V35-12).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-V35-12's Lines tab (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Point at the line's row.",
+   "Tick the box that appears at the left of the row.",
+   "Pick \"ST-V35-12 Yard\" in the \"Ship To\" field.",
+   "Straight away, click \"Create Invoice\" on the dark bar above the lines.",
+   "If \"Create Invoice\" could not be used, click it again once the \"Ship To\" field can be used.",
+   "If a window opens to finish the line first, fill in what it asks and finish it; then, in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The line shows, not completed."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "A tick box appears at the left of the row."
+   ],
+   "4": [
+    "A dark bar shows above the lines with \"1 selected\" and \"Create Invoice\"."
+   ],
+   "5": [
+    "The field reads \"ST-V35-12 Yard\"."
+   ],
+   "6": [
+    "While the Ship To change is saving, \"Create Invoice\" on the bar can't be used and no invoice is created."
+   ],
+   "7": [
+    "The button takes the click and the work order goes on to its invoice."
+   ],
+   "8": [
+    "One invoice is created with \"ST-V35-12 Yard\" and its tax \"ST-V35-12 HST\": tax $12.00, total $112.00."
+   ],
+   "9": [
+    "The Ship To box prints \"ST-V35-12 Yard\" and \"3512 Water Street\".",
+    "The total is $112.00."
+   ]
+  }
+ },
+ {
+  "id": "10007827",
+  "item": "697873",
+  "title": "With no internet, Create Invoice after a Ship To change says why",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a tax created for this test, \"ST-V35-11 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V35-11 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-11 Yard\" (3511 Water Street, Kelowna, British Columbia V1Y 9S7) with Taxes \"ST-V35-11 HST\".",
+   "Have a work order for \"ST-V35-11 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-V35-11)."
+  ],
+  "steps": [
+   "Open work order ST-V35-11's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Look at the Customer card at the left of the page (on a computer it is already open) and click its \"Ship To\" field once, so that the list shows \"ST-V35-11 Yard\" (the saved addresses load only while the internet is on).",
+   "Turn off your computer's internet connection (for example, turn Wi-Fi off).",
+   "Pick \"ST-V35-11 Yard\" in the \"Ship To\" field.",
+   "Click \"Create Invoice\".",
+   "Turn the internet connection back on.",
+   "Reload the page."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows \"Create Invoice\"."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The computer is offline."
+   ],
+   "4": [
+    "The Ship To change cannot save yet: it waits for the connection."
+   ],
+   "5": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change is waiting for a connection.\""
+   ],
+   "6": [
+    "The computer is online again."
+   ],
+   "7": [
+    "Work order ST-V35-11 is not invoiced: \"Create Invoice\" still shows."
+   ]
+  }
+ },
+ {
+  "id": "10007828",
+  "item": "697874",
+  "title": "Create invoice in the work order's menu uses the Ship To just picked",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Make sure \"Require Review Before Completion\" is off in Settings → Work Orders (it applies to the whole organization; turn it back on after the test if it was on).",
+   "Have a tax created for this test, \"ST-V35-13 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V35-13 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-13 Yard\" (3513 Water Street, Kelowna, British Columbia V1Y 9S5) with Taxes \"ST-V35-13 HST\".",
+   "Have a work order for \"ST-V35-13 Shop\" created for this test whose one line is Approved and carries one part sold at $100.00, already picked, with its tech story written and nothing else left to finish (the unit has its VIN and mileage), and a contact on the work order, whose Ship To reads \"This customer\" (work order ST-V35-13).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-V35-13 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-V35-13 Yard\" in the \"Ship To\" field.",
+   "Straight away, click the three dots at the top right of the work order (on its Lines tab).",
+   "Straight away, click \"Create invoice\".",
+   "If \"Create invoice\" could not be used, click it again from the menu once the \"Ship To\" field can be used.",
+   "If a window opens to finish the line first, fill in what it asks and finish it; then, in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V35-13 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-V35-13 Yard\"."
+   ],
+   "4": [
+    "The menu lists \"Create invoice\"."
+   ],
+   "5": [
+    "While the Ship To change is saving, \"Create invoice\" can't be used and no invoice is created."
+   ],
+   "6": [
+    "The menu item takes the click and the work order goes on to its invoice."
+   ],
+   "7": [
+    "One invoice is created with \"ST-V35-13 Yard\" and its tax \"ST-V35-13 HST\": tax $12.00, total $112.00."
+   ],
+   "8": [
+    "The Ship To box prints \"ST-V35-13 Yard\" and \"3513 Water Street\".",
+    "The total is $112.00."
+   ]
+  }
+ },
+ {
+  "id": "10007830",
+  "item": "697875",
+  "title": "In history an older version with no customer address uses the current one",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V35-15 Shop\", saved with only its name, so it has no address yet.",
+   "Have a work order for \"ST-V35-15 Shop\" created for this test whose Ship To is a one-off address \"ST-V35-15 Site\" at 3515 Ellis Street, Kelowna, British Columbia V1Y 1Z5, Canada (work order ST-V35-15).",
+   "Work order ST-V35-15 has one line that is complete, and the work order itself was set to Complete after the Ship To was set: that makes an earlier version, listed as \"Reviewed\" in its Audit Log, while the customer had no address."
+  ],
+  "steps": [
+   "Open work order ST-V35-15 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window lists the history).",
+   "Click the clock icon on the \"Reviewed\" row (that version of the work order opens).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "In the customer's Edit Customer window, fill in the customer's own address: 3515 Ellis Street, Kelowna, British Columbia V1Y 1Z5, Canada.",
+   "Click \"Save\".",
+   "Open work order ST-V35-15 again (type its number in the search box at the top of the page and click its row in the results), click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\", and click the clock icon on that row again.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V35-15 opens."
+   ],
+   "2": [
+    "The history list shows."
+   ],
+   "3": [
+    "That version opens in history mode."
+   ],
+   "4": [
+    "The card shows a read-only \"Ship To\" field reading \"ST-V35-15 Site\": the customer has no address yet, so it differs."
+   ],
+   "5": [
+    "The address fields hold the typed address."
+   ],
+   "6": [
+    "The customer is saved with that address."
+   ],
+   "7": [
+    "That version opens in history mode."
+   ],
+   "8": [
+    "The card shows no \"Ship To\" field: this version holds no customer address, so the address the customer has now counts, and the Ship To is that same address."
+   ]
+  }
+ },
+ {
+  "id": "10007885",
+  "item": "712481",
+  "title": "In history an older version shows a Ship To at another place, read-only",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TP11-5 Shop\", saved with only its name, so it has no address yet.",
+   "Have a work order for \"ST-TP11-5 Shop\" created for this test whose Ship To is a one-off address \"ST-TP11-5 Site\" at 615 Ellis Street, Kelowna, British Columbia V1Y 1Z7, Canada (work order ST-TP11-5).",
+   "Work order ST-TP11-5 has one line that is complete, and the work order itself was set to Complete after the Ship To was set: that makes an earlier version, listed as \"Reviewed\" in its Audit Log, while the customer had no address.",
+   "After that, the customer's own address was filled in with another place: 1615 Bernard Avenue, Kelowna, British Columbia V1Y 6R9, Canada."
+  ],
+  "steps": [
+   "Open work order ST-TP11-5 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the three dots at the top right of the work order (on its Lines tab).",
+   "Click \"Audit Log\".",
+   "Click the clock icon on the \"Reviewed\" row.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-TP11-5 opens."
+   ],
+   "2": [
+    "The menu opens."
+   ],
+   "3": [
+    "The \"Work Order Log\" window opens."
+   ],
+   "4": [
+    "That version opens in history mode."
+   ],
+   "5": [
+    "The card shows a read-only \"Ship To\" field reading \"ST-TP11-5 Site\": the customer's own address is 1615 Bernard Avenue."
+   ]
+  }
+ },
+ {
+  "id": "10007891",
+  "item": "712495",
+  "title": "A one-off address in another suite is accepted on a work order",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V37-3 Shop\", in Canada, with a saved Ship To address \"ST-V37-3 Suite 100\" at 3703 Ellis Street, Address 2 \"Suite 100\", Kelowna, British Columbia V1Z 3B3.",
+   "Have an Estimate work order for \"ST-V37-3 Shop\" created for this test (work order ST-V37-3)."
+  ],
+  "steps": [
+   "Open work order ST-V37-3 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Untick \"Save to this customer's Ship To addresses\".",
+   "Type \"ST-V37-3 One-off\" in Name.",
+   "Type \"3703 Ellis Street\" in Address 1.",
+   "Click the + beside Address 1.",
+   "Type \"Suite 100\" in Address 2.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 3B3\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Change Address 2 to \"Suite 200\".",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V37-3 opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The \"Add Address\" window opens."
+   ],
+   "4": [
+    "The box is unticked."
+   ],
+   "5": [
+    "Name shows \"ST-V37-3 One-off\"."
+   ],
+   "6": [
+    "Address 1 shows \"3703 Ellis Street\"."
+   ],
+   "7": [
+    "An \"Address 2\" field shows."
+   ],
+   "8": [
+    "Address 2 shows \"Suite 100\"."
+   ],
+   "9": [
+    "City shows \"Kelowna\"."
+   ],
+   "10": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "11": [
+    "ZIP/Postal Code shows \"V1Z 3B3\"."
+   ],
+   "12": [
+    "\"Already saved as ST-V37-3 Suite 100\" shows and the window stays open."
+   ],
+   "13": [
+    "Address 2 shows \"Suite 200\"."
+   ],
+   "14": [
+    "The window closes and the \"Ship To\" field reads \"ST-V37-3 One-off\" with \"3703 Ellis Street, Kelowna\" under it."
+   ],
+   "15": [
+    "The list shows both \"ST-V37-3 One-off\", with a check mark, and \"ST-V37-3 Suite 100\"."
+   ]
+  }
+ },
+ {
+  "id": "10007898",
+  "item": "712496",
+  "title": "With no internet, Create Invoice on a part sale says why",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-V37-10 Shop\", with a saved Ship To address \"ST-V37-10 Yard\" (3710 Water Street, Kelowna, British Columbia V1Z 3C1).",
+   "Have a part sale for \"ST-V37-10 Shop\" created for this test with one part sold at $100.00, no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (part sale ST-V37-10)."
+  ],
+  "steps": [
+   "Open part sale ST-V37-10 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open) and click its \"Ship To\" field once, so that the list shows \"ST-V37-10 Yard\" (the saved addresses load only while the internet is on).",
+   "Turn off your computer's internet connection (for example, turn Wi-Fi off).",
+   "Pick \"ST-V37-10 Yard\" in the \"Ship To\" field.",
+   "Click \"Create Invoice\".",
+   "Turn the internet connection back on.",
+   "Reload the page."
+  ],
+  "exp": {
+   "1": [
+    "The part sale shows \"Create Invoice\"."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The computer is offline."
+   ],
+   "4": [
+    "The Ship To change cannot save yet: it waits for the connection."
+   ],
+   "5": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change is waiting for a connection.\""
+   ],
+   "6": [
+    "The computer is online again."
+   ],
+   "7": [
+    "The part sale is not invoiced: \"Create Invoice\" still shows."
+   ]
+  }
+ }
+]

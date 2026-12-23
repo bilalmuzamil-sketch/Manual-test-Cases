@@ -1,0 +1,412 @@
+[
+ {
+  "id": "10005552",
+  "item": "370942",
+  "title": "Customer page shows the default Ship To as one line with Change under it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S2-1 Shop\", with a saved Ship To address \"ST-S2-1 Yard\" at 201 Lakeshore Road, Address 2 \"Gate 4\", Kelowna, British Columbia V1Y 3A1, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-1 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "The left card shows \"Ship To\" with the address as one joined line, in this order: \"ST-S2-1 Yard\" · \"201 Lakeshore Road Gate 4\" · \"Kelowna\", the province and \"V1Y 3A1\".",
+    "If the line is longer than the card it wraps inside the card: nothing is cut off and no \"…\" appears.",
+    "\"Change\" shows on its own line under the address, not on the same line as any part of the address."
+   ]
+  }
+ },
+ {
+  "id": "10005553",
+  "item": "370943",
+  "title": "The customer page Ship To line leaves out an empty Address 2",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View'.",
+   "Have a customer created for this test, \"ST-S2-2 Shop\", with a saved Ship To address \"ST-S2-2 Yard\" at 202 Lakeshore Road, no Address 2, Kelowna, British Columbia V1Y 3A2, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-2 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "The left card's \"Ship To\" line reads \"ST-S2-2 Yard\" · \"202 Lakeshore Road\" · \"Kelowna\", the province and \"V1Y 3A2\" as one joined line, with nothing between the street and the city.",
+    "If the line is longer than the card it wraps inside the card: nothing is cut off."
+   ]
+  }
+ },
+ {
+  "id": "10005554",
+  "item": "370944",
+  "title": "Change opens the Ship To window with its help line and Save",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S2-3 Shop\", with a saved Ship To address \"ST-S2-3 Yard\" at 203 Lakeshore Road, Kelowna, British Columbia V1Y 3A3, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-3 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click \"Change\" under the Ship To address.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The left card shows the \"Ship To\" address with \"Change\" on its own line under it."
+   ],
+   "2": [
+    "A window titled \"Ship To\" opens.",
+    "Above the field it reads \"New work orders and part sales for ST-S2-3 Shop will ship to this address. Existing ones don't change.\"",
+    "It has a \"Ship To\" field reading \"ST-S2-3 Yard\" and a \"Save\" button."
+   ],
+   "3": [
+    "The list is the same as in Edit Customer: \"ST-S2-3 Shop\" with \"This customer\", \"ST-S2-3 Yard\" with a check mark, then \"Add Address\"."
+   ]
+  }
+ },
+ {
+  "id": "10005555",
+  "item": "370945",
+  "title": "Saving a new pick in the Ship To window changes the default with no toast",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S2-4 Shop\", with two saved Ship To addresses: \"ST-S2-4 Yard\" at 204 Lakeshore Road, Kelowna, British Columbia V1Y 3A4 (its default Ship To) and \"ST-S2-4 Depot\" at 304 Lakeshore Road, Penticton, British Columbia V2A 3A4."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-4 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click \"Change\".",
+   "In the \"Ship To\" field, pick \"ST-S2-4 Depot\".",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The \"Ship To\" line shows \"ST-S2-4 Yard\"."
+   ],
+   "2": [
+    "The \"Ship To\" window opens."
+   ],
+   "3": [
+    "The field reads \"ST-S2-4 Depot\"."
+   ],
+   "4": [
+    "The window closes and no toast shows.",
+    "The card reloads and the \"Ship To\" line reads \"ST-S2-4 Depot\" · \"304 Lakeshore Road\" · \"Penticton\", the province and \"V2A 3A4\"."
+   ]
+  }
+ },
+ {
+  "id": "10005556",
+  "item": "370946",
+  "title": "Saving This customer in the Ship To window removes the line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S2-5 Shop\", with a saved Ship To address \"ST-S2-5 Yard\" at 205 Lakeshore Road, Kelowna, British Columbia V1Y 3A5, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-5 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click \"Change\".",
+   "In the \"Ship To\" field, pick the \"ST-S2-5 Shop\" row (\"This customer\").",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The \"Ship To\" line shows \"ST-S2-5 Yard\"."
+   ],
+   "2": [
+    "The \"Ship To\" window opens."
+   ],
+   "3": [
+    "The field reads \"This customer\"."
+   ],
+   "4": [
+    "The window closes with no toast.",
+    "The left card shows no \"Ship To\" line and no \"Change\"."
+   ]
+  }
+ },
+ {
+  "id": "10005557",
+  "item": "370947",
+  "title": "An address added in the Ship To window is dropped when closed without Save",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S2-6 Shop\", in Canada, with a saved Ship To address \"ST-S2-6 Yard\" at 206 Lakeshore Road, Kelowna, British Columbia V1Y 3A6, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-6 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click \"Change\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S2-6 Depot\" in Name.",
+   "Type \"306 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 3B6\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the close X of the \"Ship To\" window.",
+   "Click \"Close\" in the \"Confirmation\" window.",
+   "Click \"Change\" again.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The \"Ship To\" line shows \"ST-S2-6 Yard\"."
+   ],
+   "2": [
+    "The \"Ship To\" window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S2-6 Depot\"."
+   ],
+   "6": [
+    "Address 1 shows \"306 Lakeshore Road\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 3B6\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "The Add Address window closes and \"ST-S2-6 Depot\" is in the Ship To list."
+   ],
+   "11": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ],
+   "12": [
+    "The \"Ship To\" window closes."
+   ],
+   "13": [
+    "The \"Ship To\" window opens."
+   ],
+   "14": [
+    "The list shows \"ST-S2-6 Yard\" only: \"ST-S2-6 Depot\" was not saved."
+   ]
+  }
+ },
+ {
+  "id": "10005558",
+  "item": "370948",
+  "title": "An address added in the Ship To window is saved but not made default",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S2-7 Shop\", in Canada, with a saved Ship To address \"ST-S2-7 Yard\" at 207 Lakeshore Road, Kelowna, British Columbia V1Y 3A7, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click \"Change\".",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S2-7 Depot\" in Name.",
+   "Type \"307 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 3B7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\" in the Add Address window.",
+   "Click \"Save\" in the \"Ship To\" window.",
+   "Click \"Change\" again.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The \"Ship To\" line shows \"ST-S2-7 Yard\"."
+   ],
+   "2": [
+    "The \"Ship To\" window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S2-7 Depot\"."
+   ],
+   "6": [
+    "Address 1 shows \"307 Lakeshore Road\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 3B7\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "The Add Address window closes.",
+    "The field still reads \"ST-S2-7 Yard\"."
+   ],
+   "11": [
+    "The window closes.",
+    "The \"Ship To\" line still shows \"ST-S2-7 Yard\"."
+   ],
+   "12": [
+    "The \"Ship To\" window opens."
+   ],
+   "13": [
+    "\"ST-S2-7 Depot\" is listed without a check mark, and \"ST-S2-7 Yard\" keeps the check mark."
+   ]
+  }
+ },
+ {
+  "id": "10005559",
+  "item": "370949",
+  "title": "The Ship To window closes at once when nothing changed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S2-8 Shop\", with a saved Ship To address \"ST-S2-8 Yard\" at 208 Lakeshore Road, Kelowna, British Columbia V1Y 3A8, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-8 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click \"Change\".",
+   "Press Escape.",
+   "Click \"Change\".",
+   "Click \"Cancel\".",
+   "Click \"Change\".",
+   "Click the close X."
+  ],
+  "exp": {
+   "1": [
+    "The \"Ship To\" line shows \"ST-S2-8 Yard\"."
+   ],
+   "2": [
+    "The \"Ship To\" window opens."
+   ],
+   "3": [
+    "The window closes at once, with no question."
+   ],
+   "4": [
+    "The \"Ship To\" window opens."
+   ],
+   "5": [
+    "The window closes at once, with no question."
+   ],
+   "6": [
+    "The \"Ship To\" window opens."
+   ],
+   "7": [
+    "The window closes at once, with no question."
+   ]
+  }
+ },
+ {
+  "id": "10005560",
+  "item": "370950",
+  "title": "The Ship To window asks before closing after a new pick",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S2-9 Shop\", with two saved Ship To addresses: \"ST-S2-9 Yard\" at 209 Lakeshore Road, Kelowna, British Columbia V1Y 3A9 (its default Ship To) and \"ST-S2-9 Depot\" at 309 Lakeshore Road, Kelowna, British Columbia V1Y 3B9."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-9 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click \"Change\".",
+   "In the \"Ship To\" field, pick \"ST-S2-9 Depot\".",
+   "Press Escape.",
+   "Click \"Close\" in the \"Confirmation\" window."
+  ],
+  "exp": {
+   "1": [
+    "The \"Ship To\" line shows \"ST-S2-9 Yard\"."
+   ],
+   "2": [
+    "The \"Ship To\" window opens."
+   ],
+   "3": [
+    "The field reads \"ST-S2-9 Depot\"."
+   ],
+   "4": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ],
+   "5": [
+    "The window closes.",
+    "The \"Ship To\" line still shows \"ST-S2-9 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005561",
+  "item": "370951",
+  "title": "A customer with saved addresses but no default shows no Ship To line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View'.",
+   "Have a customer created for this test, \"ST-S2-10 Shop\", with a saved Ship To address \"ST-S2-10 Yard\" at 210 Lakeshore Road, Kelowna, British Columbia V1Y 4A1, and no default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-10 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "The left card shows no \"Ship To\" line and no \"Change\" for it."
+   ]
+  }
+ },
+ {
+  "id": "10005562",
+  "item": "370952",
+  "title": "Without Customers Create & Edit the Ship To line shows without Change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' but not 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S2-11 Shop\", with a saved Ship To address \"ST-S2-11 Yard\" at 211 Lakeshore Road, Kelowna, British Columbia V1Y 4A2, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-11 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "The left card shows the \"Ship To\" line with \"ST-S2-11 Yard\" and its address.",
+    "No \"Change\" shows beside it."
+   ]
+  }
+ },
+ {
+  "id": "10005563",
+  "item": "370953",
+  "title": "Counter Sale's customer page shows no Ship To line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as \"Bowline Energy Services\")."
+  ],
+  "steps": [
+   "Open the customer page of the Counter Sale customer (Customers in the top menu; on the QA site sv13430 it is listed as \"Bowline Energy Services\")."
+  ],
+  "exp": {
+   "1": [
+    "The left card shows no \"Ship To\" line and no \"Change\" for it."
+   ]
+  }
+ },
+ {
+  "id": "10006532",
+  "item": "653999",
+  "title": "On a phone, Change shows on its own line under the Ship To address",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Use a phone, or a browser window 390 pixels wide.",
+   "Have a customer created for this test, \"ST-S2-12 Shop\", with a saved Ship To address \"ST-S2-12 Yard\" at 212 Lakeshore Road, Kelowna, British Columbia V1Y 3A4, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S2-12 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Tap \"Change\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer card shows \"Ship To\" with \"ST-S2-12 Yard · 212 Lakeshore Road · Kelowna, British Columbia V1Y 3A4\".",
+    "\"Change\" shows on its own line under the address, not on the same line as any part of the address."
+   ],
+   "2": [
+    "A window titled \"Ship To\" opens."
+   ]
+  }
+ }
+]

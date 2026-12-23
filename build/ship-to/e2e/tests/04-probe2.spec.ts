@@ -1,0 +1,17 @@
+// 04 · Read how the asset page, Edit/New Asset, Settings → Taxes, work order menu, Audit Log and Change Customer windows are built (test ids).
+import { test } from '../../../bill-to/e2e/fixtures/test.js';
+import * as H from '../st.js';
+import fs from 'fs';
+const O = '/tmp/claude-0/shipto/probe2'; fs.mkdirSync(O, { recursive: true });
+test('04 · probe2', async ({ s, page }) => { let k = 0; test.setTimeout(200000);
+  const ids = async (n: string) => { await page.waitForTimeout(900); k++; await page.screenshot({ path: `${O}/${k}-${n}.png` }); const t = await page.evaluate(() => [...document.querySelectorAll('[data-test-id], .q-menu .q-item, .q-dialog button')].filter((e) => (e as HTMLElement).offsetParent).map((e) => `${e.getAttribute('data-test-id')} <${e.tagName.toLowerCase()}> ${((e as HTMLInputElement).value || (e as HTMLElement).innerText || '').replace(/\s+/g, ' ').slice(0, 90)}`)); fs.writeFileSync(`${O}/${k}-${n}.txt`, page.url() + '\n' + t.join('\n')); };
+  const tryit = async (n: string, f: () => Promise<unknown>) => { try { await f(); } catch (e) { console.log('MISS', n, String(e).split('\n')[0]); } await ids(n); };
+  page.setDefaultTimeout(9000);
+  const wp = (await H.call(s, '/api/workplaces?per_page=50')).j?.data; for (const w of (Array.isArray(wp) ? wp : wp?.collection || [])) console.log('WP', w.name, w.id, JSON.stringify(Object.fromEntries(Object.entries(w).filter(([a]) => /tax|country|timezone|rate/i.test(a)))).slice(0, 300));
+  const t = await H.tax(s, 'ST-P2 Gone', 9); const c = await H.shop(s, 'ST-P2 Shop'); const y = await H.addAddr(s, c.id, { name: 'ST-P2 Yard', a1: '1 Lake Road', city: 'Kelowna', pc: 'V1Y 1A3' }); const a = await H.asset(s, c.id, 'ST-P2 Unit'); const w = await H.workOrderOn(s, c.id, a);
+  await H.openCustomer(page, c.id); await tryit('assets', async () => { await page.locator('.q-tab').filter({ hasText: /Assets/ }).click(); await page.waitForTimeout(2500); }); await tryit('asset', async () => { await page.locator('main tbody tr').filter({ hasText: 'ST-P2 Unit' }).first().click(); await page.waitForTimeout(4000); });
+  await tryit('editasset', async () => { await page.locator('main i:visible, main button:visible').filter({ hasText: /^\s*(edit_note|edit)\s*$/ }).first().click(); await page.waitForTimeout(1500); }); await page.keyboard.press('Escape'); await page.waitForTimeout(600);
+  await tryit('taxes', async () => { await page.goto(`${H.APP}/administration/taxes`); await page.waitForTimeout(5000); }); await tryit('taxesmenu', async () => { await page.locator('header, .q-header').getByText(/^AS$/).first().click(); await page.waitForTimeout(900); await page.locator('.q-menu:visible').getByText('Settings', { exact: true }).click(); await page.waitForTimeout(4000); }); await tryit('taxes2', async () => { await page.getByText('Taxes', { exact: true }).first().click(); await page.waitForTimeout(4000); });
+  await H.openJob(page, w.id); await tryit('womenu', async () => { await page.locator('main button:visible').filter({ hasText: /more_vert/ }).first().click(); }); await tryit('audit', async () => { await page.locator('.q-menu:visible').getByText(/Audit Log/).click(); await page.waitForTimeout(2500); });
+  await H.openJob(page, w.id); await tryit('changecust', async () => { await page.locator('main button:visible, main i:visible').filter({ hasText: /swap|sync_alt|compare_arrows/ }).first().click(); await page.waitForTimeout(1500); });
+});

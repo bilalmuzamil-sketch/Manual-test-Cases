@@ -1,0 +1,912 @@
+[
+ {
+  "id": "10005727",
+  "item": "371101",
+  "title": "A modern invoice prints Bill To, Ship To and Remit Payment To boxes",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-1 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-1 Shop\" has a saved Ship To address \"ST-S11-1 Yard\" at 1101 Water Street, Address 2 \"Gate 4\", Kelowna, British Columbia V1Y 1Z2, Contact Phone 250-555-0111.",
+   "Have a work order for \"ST-S11-1 Shop\" created for this test that bills itself, whose Ship To is \"ST-S11-1 Yard\", invoiced (work order ST-S11-1)."
+  ],
+  "steps": [
+   "Open work order ST-S11-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The address row holds three separate boxes, left to right: Bill To, Ship To, Remit Payment To; Bill To and Remit Payment To are no longer one joined box.",
+    "The Ship To box is headed \"Ship To\" and is a white box with rounded corners and a thin gray border, like the Bill To box.",
+    "The Ship To box prints, one per line: \"ST-S11-1 Yard\", \"1101 Water Street\", \"Gate 4\", the city line with \"Kelowna\", the province and \"V1Y 1Z2\", then \"250-555-0111\" in the app's phone format.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1Y 1Z2\" or breaks after \"Kelowna,\"; \"British Columbia V1Y 1Z2\" always stays together on one line and \"V1Y 1Z2\" is never split across two lines."
+   ]
+  }
+ },
+ {
+  "id": "10005728",
+  "item": "371102",
+  "title": "The Ship To box leaves out an empty Address 2 and phone",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-2 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-2 Shop\" has a saved Ship To address \"ST-S11-2 Yard\" at 1102 Water Street, Kelowna, British Columbia V1Y 1Z3.",
+   "Have a work order for \"ST-S11-2 Shop\" created for this test that bills itself, whose Ship To is \"ST-S11-2 Yard\", invoiced (work order ST-S11-2)."
+  ],
+  "steps": [
+   "Open work order ST-S11-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The Ship To box prints three lines only: \"ST-S11-2 Yard\", \"1102 Water Street\", and the line with \"Kelowna\", the province and \"V1Y 1Z3\"."
+   ]
+  }
+ },
+ {
+  "id": "10005729",
+  "item": "371103",
+  "title": "With a Bill To and a Ship To the modern invoice prints a Ship To banner",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-3 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-3 Shop\" has a saved Ship To address \"ST-S11-3 Yard\" at 1103 Water Street, Kelowna, British Columbia V1Y 1Z4, Contact Phone 250-555-0111.",
+   "Have another customer created for this test, \"ST-S11-3 Payer\", with a full address.",
+   "Have a work order for \"ST-S11-3 Shop\" created for this test billed to \"ST-S11-3 Payer\", whose Ship To is \"ST-S11-3 Yard\", invoiced (work order ST-S11-3)."
+  ],
+  "steps": [
+   "Open work order ST-S11-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The address row prints Customer, Bill To and Remit Payment To only.",
+    "Under the row, a full-width Ship To banner prints on one line: \"ST-S11-3 Yard\" · \"1103 Water Street\" · the city line with \"Kelowna\" and \"V1Y 1Z4\" · \"250-555-0111\"."
+   ]
+  }
+ },
+ {
+  "id": "10005730",
+  "item": "371104",
+  "title": "A long Ship To banner wraps onto a second line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-4 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-4 Shop\" has a saved Ship To address \"ST-S11-4 Okanagan Lakeshore Heavy Equipment Marshalling Yard\" at 11040 Okanagan Valley Industrial Park Boulevard Northeast, Address 2 \"Building 14, Loading Dock South Entrance\", Kelowna, British Columbia V1Y 1Z5, Contact Phone 250-555-0114.",
+   "Have another customer created for this test, \"ST-S11-4 Payer\", with a full address.",
+   "Have a work order for \"ST-S11-4 Shop\" created for this test billed to \"ST-S11-4 Payer\", whose Ship To is that long address, invoiced (work order ST-S11-4)."
+  ],
+  "steps": [
+   "Open work order ST-S11-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The Ship To banner under the address row wraps onto a second line and shows the whole name, street, city line and phone, with nothing cut off and no overlap with the table below."
+   ]
+  }
+ },
+ {
+  "id": "10005731",
+  "item": "371105",
+  "title": "A legacy invoice adds Ship To in the middle without moving other blocks",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-5 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-5 Shop\" has a saved Ship To address \"ST-S11-5 Yard\" at 1105 Water Street, Kelowna, British Columbia V1Y 1Z6.",
+   "Have a work order for \"ST-S11-5 Shop\" created for this test that bills itself, whose Ship To is \"ST-S11-5 Yard\", invoiced (work order ST-S11-5).",
+   "Have a second work order for \"ST-S11-5 Shop\" created for this test with Ship To \"This customer\", invoiced (work order ST-S11-5-2), to compare the blocks."
+  ],
+  "steps": [
+   "Open work order ST-S11-5-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Open work order ST-S11-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The address row has the customer's block on the left and Remit Payment To on the right, with no Ship To."
+   ],
+   "3": [
+    "The invoice shows."
+   ],
+   "4": [
+    "A Ship To block with \"ST-S11-5 Yard\" sits in the middle of the row, its text centered.",
+    "The left and right blocks print in the same places, with the same headings and text as on work order ST-S11-5-2's invoice."
+   ]
+  }
+ },
+ {
+  "id": "10005732",
+  "item": "371106",
+  "title": "With a Bill To and a Ship To the legacy invoice prints a banner",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-6 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-6 Shop\" has a saved Ship To address \"ST-S11-6 Yard\" at 1106 Water Street, Kelowna, British Columbia V1Y 1Z7, Contact Phone 250-555-0111.",
+   "Have another customer created for this test, \"ST-S11-6 Payer\", with a full address.",
+   "Have a work order for \"ST-S11-6 Shop\" created for this test billed to \"ST-S11-6 Payer\", whose Ship To is \"ST-S11-6 Yard\", invoiced (work order ST-S11-6)."
+  ],
+  "steps": [
+   "Open work order ST-S11-6's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "A full-width Ship To banner under the address row reads \"ST-S11-6 Yard\" · \"1106 Water Street\" · the city line with \"Kelowna\" and \"V1Y 1Z7\" · \"250-555-0111\"."
+   ]
+  }
+ },
+ {
+  "id": "10005733",
+  "item": "371107",
+  "title": "A modern estimate prints the current Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-7 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-7 Shop\" has two saved Ship To addresses: \"ST-S11-7 Yard\" at 1107 Water Street, Kelowna, British Columbia V1Y 1Z8, and \"ST-S11-7 Depot\" at 1207 Water Street, Kelowna, British Columbia V1Y 2Z8.",
+   "Have an Estimate work order for \"ST-S11-7 Shop\" created for this test that bills itself, whose Ship To is \"ST-S11-7 Yard\" (work order ST-S11-7)."
+  ],
+  "steps": [
+   "Open work order ST-S11-7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-S11-7 Depot\" in the \"Ship To\" field.",
+   "Click the print icon (\"Print\") on the Finance tab again; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The estimate shows."
+   ],
+   "2": [
+    "The address row prints Bill To, Ship To with \"ST-S11-7 Yard\", and Remit Payment To."
+   ],
+   "3": [
+    "The \"Ship To\" field reads \"ST-S11-7 Yard\"."
+   ],
+   "4": [
+    "The field reads \"ST-S11-7 Depot\"."
+   ],
+   "5": [
+    "The Ship To box now prints \"ST-S11-7 Depot\" and \"1207 Water Street\"."
+   ]
+  }
+ },
+ {
+  "id": "10005734",
+  "item": "371108",
+  "title": "A legacy estimate prints the Ship To in the middle",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-8 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-8 Shop\" has a saved Ship To address \"ST-S11-8 Yard\" at 1108 Water Street, Kelowna, British Columbia V1Y 1Z9.",
+   "Have an Estimate work order for \"ST-S11-8 Shop\" created for this test that bills itself, whose Ship To is \"ST-S11-8 Yard\" (work order ST-S11-8)."
+  ],
+  "steps": [
+   "Open work order ST-S11-8's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The estimate shows."
+   ],
+   "2": [
+    "A Ship To block with \"ST-S11-8 Yard\" sits in the middle of the address row, its text centered."
+   ]
+  }
+ },
+ {
+  "id": "10005735",
+  "item": "371109",
+  "title": "A modern part sale invoice prints the Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-9 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-9 Shop\" has a saved Ship To address \"ST-S11-9 Drop Ship Location\" at 422 Macaw Avenue, Vancouver, British Columbia V1Y 3Z1.",
+   "Have a part sale for \"ST-S11-9 Shop\" created for this test that bills itself, whose Ship To is \"ST-S11-9 Drop Ship Location\", invoiced (part sale ST-S11-9)."
+  ],
+  "steps": [
+   "Open part sale ST-S11-9's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "A Ship To block prints \"ST-S11-9 Drop Ship Location\", \"422 Macaw Avenue\" and the line with \"Vancouver\" and \"V1Y 3Z1\", as its own box between Bill To and Remit Payment To."
+   ]
+  }
+ },
+ {
+  "id": "10005736",
+  "item": "371110",
+  "title": "A legacy part sale invoice prints the Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-10 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-10 Shop\" has a saved Ship To address \"ST-S11-10 Drop Ship Location\" at 422 Macaw Avenue, Vancouver, British Columbia V1Y 3Z2.",
+   "Have a part sale for \"ST-S11-10 Shop\" created for this test that bills itself, whose Ship To is \"ST-S11-10 Drop Ship Location\", invoiced (part sale ST-S11-10)."
+  ],
+  "steps": [
+   "Open part sale ST-S11-10's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "A Ship To block prints \"ST-S11-10 Drop Ship Location\", \"422 Macaw Avenue\" and the line with \"Vancouver\" and \"V1Y 3Z2\", in the middle of the row with its text centered."
+   ]
+  }
+ },
+ {
+  "id": "10005737",
+  "item": "371111",
+  "title": "A batch invoice prints Ship To only on the invoice that has one",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'Accounting access' and Sales 'View' under Accounting.",
+   "Have a customer created for this test, \"ST-S11-11 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-11 Shop\" has a saved Ship To address \"ST-S11-11 Yard\" at 1111 Water Street, Kelowna, British Columbia V1Y 3Z3.",
+   "Have two work orders for \"ST-S11-11 Shop\" created for this test, both invoiced and unpaid: work order ST-S11-11-1 with Ship To \"ST-S11-11 Yard\", and work order ST-S11-11-2 with Ship To \"This customer\"."
+  ],
+  "steps": [
+   "Open AccountingHub's Invoices list (click \"ShopHub\" at the top left, then AccountingHub, then Invoices in the left menu).",
+   "Tick the box on the rows of both invoices.",
+   "Click \"Print\" above the list; one PDF with both invoices downloads. Open it."
+  ],
+  "exp": {
+   "1": [
+    "Both invoices are listed."
+   ],
+   "2": [
+    "Both rows are ticked."
+   ],
+   "3": [
+    "Work order ST-S11-11-1's page adds a Ship To block with \"ST-S11-11 Yard\" to the address row, its text centered when it is the middle of three blocks.",
+    "Work order ST-S11-11-2's page prints no Ship To block."
+   ]
+  }
+ },
+ {
+  "id": "10005738",
+  "item": "371112",
+  "title": "A modern credit memo prints its original invoice's Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-12 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-12 Shop\" has a saved Ship To address \"ST-S11-12 Yard\" at 1112 Water Street, Kelowna, British Columbia V1Y 4Z2.",
+   "Have a work order for \"ST-S11-12 Shop\" created for this test whose Ship To is \"ST-S11-12 Yard\", invoiced, with one part that can be credited (work order ST-S11-12)."
+  ],
+  "steps": [
+   "Open work order ST-S11-12's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\"; keep the part ticked, pick \"Issue Store Credit\" under Outcome, type any reason and click \"Issue Credit\".",
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and \"Print credit memo\"."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "A credit memo is created."
+   ],
+   "3": [
+    "Beside the Credit To block, a Ship To block prints \"ST-S11-12 Yard\" and \"1112 Water Street\". Credit To does not move."
+   ]
+  }
+ },
+ {
+  "id": "10005739",
+  "item": "371113",
+  "title": "A legacy credit memo prints its original invoice's Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-13 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-13 Shop\" has a saved Ship To address \"ST-S11-13 Yard\" at 1113 Water Street, Kelowna, British Columbia V1Y 4Z3.",
+   "Have a work order for \"ST-S11-13 Shop\" created for this test whose Ship To is \"ST-S11-13 Yard\", invoiced, with one part that can be credited (work order ST-S11-13)."
+  ],
+  "steps": [
+   "Open work order ST-S11-13's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\"; keep the part ticked, pick \"Issue Store Credit\" under Outcome, type any reason and click \"Issue Credit\".",
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and \"Print credit memo\"."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "A credit memo is created."
+   ],
+   "3": [
+    "Beside the Credit To block, a Ship To block prints \"ST-S11-13 Yard\" and \"1113 Water Street\". Credit To does not move."
+   ]
+  }
+ },
+ {
+  "id": "10005740",
+  "item": "371114",
+  "title": "A part sale credit prints its original invoice's Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
+   "Have a customer created for this test, \"ST-S11-14 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-14 Shop\" has a saved Ship To address \"ST-S11-14 Drop Ship Location\" at 422 Macaw Avenue, Vancouver, British Columbia V5K 4Z4.",
+   "Have a part sale for \"ST-S11-14 Shop\" created for this test whose Ship To is \"ST-S11-14 Drop Ship Location\", invoiced, with one part that can be credited (part sale ST-S11-14)."
+  ],
+  "steps": [
+   "Open part sale ST-S11-14's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\"; keep the part ticked, pick \"Issue Store Credit\" under Outcome, type any reason and click \"Issue Credit\".",
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and \"Print credit memo\"."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "A part sale credit is created."
+   ],
+   "3": [
+    "Beside the Credit To block, a Ship To block prints \"ST-S11-14 Drop Ship Location\" and \"422 Macaw Avenue\"."
+   ]
+  }
+ },
+ {
+  "id": "10005741",
+  "item": "371115",
+  "title": "A re-invoiced work order prints the Ship To it had when invoiced again",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'Work orders → Delete'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-15 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-15 Shop\" has two saved Ship To addresses: \"ST-S11-15 Yard\" at 1115 Water Street, Kelowna, British Columbia V1Y 5Z1, and \"ST-S11-15 Depot\" at 1215 Water Street, Kelowna, British Columbia V1Y 5Z2.",
+   "Have a work order for \"ST-S11-15 Shop\" created for this test whose Ship To is \"ST-S11-15 Yard\", invoiced, with no payment, deposit or credit applied (work order ST-S11-15)."
+  ],
+  "steps": [
+   "Open work order ST-S11-15's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Reverse\", then \"Reverse\" in the Warning window.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-S11-15 Depot\" in the \"Ship To\" field.",
+   "Click \"Create Invoice\" on the Finance tab; in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The Ship To box prints \"ST-S11-15 Yard\"."
+   ],
+   "3": [
+    "The work order is back to Complete."
+   ],
+   "4": [
+    "The \"Ship To\" field reads \"ST-S11-15 Yard\"."
+   ],
+   "5": [
+    "The field reads \"ST-S11-15 Depot\"."
+   ],
+   "6": [
+    "A new invoice is created."
+   ],
+   "7": [
+    "The Ship To box prints \"ST-S11-15 Depot\" and \"1215 Water Street\"."
+   ]
+  }
+ },
+ {
+  "id": "10005742",
+  "item": "371116",
+  "title": "Print Work Order shows a Ship To row after Company",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S11-16 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-16 Shop\" has a saved Ship To address \"ST-S11-16 Okanagan Lakeshore Heavy Equipment Marshalling Yard\" at 11160 Okanagan Valley Industrial Park Boulevard Northeast, Kelowna, British Columbia V1Y 6Z1.",
+   "Have an Estimate work order for \"ST-S11-16 Shop\" created for this test whose Ship To is that address (work order ST-S11-16)."
+  ],
+  "steps": [
+   "Open work order ST-S11-16 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Print Work Order\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S11-16 opens."
+   ],
+   "2": [
+    "A \"Ship To\" row prints right after Company.",
+    "It shows the address as one line that wraps beside the \"Ship To\" label, with the whole name, street and city line readable and nothing cut off.",
+    "Every label in the printout's header, \"Ship To:\" included, stays on one line."
+   ]
+  }
+ },
+ {
+  "id": "10005743",
+  "item": "371117",
+  "title": "Print Work Order has no Ship To row for This customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S11-17 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "Have an Estimate work order for \"ST-S11-17 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S11-17)."
+  ],
+  "steps": [
+   "Open work order ST-S11-17 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Print Work Order\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S11-17 opens."
+   ],
+   "2": [
+    "Customer and Company print; no \"Ship To\" row prints after Company."
+   ]
+  }
+ },
+ {
+  "id": "10005744",
+  "item": "371118",
+  "title": "A Ship To equal to the customer's address prints no block",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-18 Shop\", whose own address is 1118 Water Street, Address 2 \"Unit 5\", Kelowna, British Columbia V1Y 6Z2, Canada.",
+   "Have a work order for \"ST-S11-18 Shop\" created for this test that bills itself, whose one-off Ship To is \"ST-S11-18 Same\" at \"1118, WATER street\", Address 2 \"unit 5\", Kelowna, British Columbia \"V1Y6Z2\" (saved with \"Keep This Address\"), invoiced (work order ST-S11-18)."
+  ],
+  "steps": [
+   "Open work order ST-S11-18's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "No Ship To block prints: capitals, commas and spaces are ignored, so it matches the customer's address."
+   ]
+  }
+ },
+ {
+  "id": "10005745",
+  "item": "371119",
+  "title": "A Ship To differing only in Address 2 still prints",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-19 Shop\", whose own address is 1119 Water Street, Address 2 \"Unit 5\", Kelowna, British Columbia V1Y 6Z3, Canada.",
+   "Have a work order for \"ST-S11-19 Shop\" created for this test that bills itself, whose one-off Ship To is \"ST-S11-19 Unit 6\" at 1119 Water Street, Address 2 \"Unit 6\", Kelowna, British Columbia V1Y 6Z3, invoiced (work order ST-S11-19)."
+  ],
+  "steps": [
+   "Open work order ST-S11-19's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "A Ship To box prints \"ST-S11-19 Unit 6\" with \"Unit 6\": every field is compared, so a different Address 2 counts as different."
+   ]
+  }
+ },
+ {
+  "id": "10005746",
+  "item": "371120",
+  "title": "A Ship To equal to the Bill To's address prints no block",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-20 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "Have another customer created for this test, \"ST-S11-20 Payer\", whose own address is 1220 Water Street, Kelowna, British Columbia V1Y 6Z4.",
+   "Have a work order for \"ST-S11-20 Shop\" created for this test billed to \"ST-S11-20 Payer\", whose one-off Ship To is \"ST-S11-20 Payer Site\" at 1220 Water Street, Kelowna, British Columbia V1Y 6Z4, invoiced (work order ST-S11-20)."
+  ],
+  "steps": [
+   "Open work order ST-S11-20's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The address row prints Customer, Bill To and Remit Payment To.",
+    "No Ship To box and no Ship To banner prints."
+   ]
+  }
+ },
+ {
+  "id": "10005747",
+  "item": "371121",
+  "title": "A customer statement never prints a Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'View and Manage AP/AR Data'.",
+   "Have a customer created for this test, \"ST-S11-21 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-21 Shop\" has a saved Ship To address \"ST-S11-21 Yard\" at 1121 Water Street, Kelowna, British Columbia V1Y 6Z5.",
+   "Have a work order for \"ST-S11-21 Shop\" created for this test whose Ship To is \"ST-S11-21 Yard\", invoiced and unpaid (work order ST-S11-21)."
+  ],
+  "steps": [
+   "Open the statement of \"ST-S11-21 Shop\" with today as its end date (its customer page, Invoices tab, then the print icon \"Print statement\")."
+  ],
+  "exp": {
+   "1": [
+    "The statement lists work order ST-S11-21's invoice.",
+    "No Ship To and no \"ST-S11-21 Yard\" prints on the statement."
+   ]
+  }
+ },
+ {
+  "id": "10005748",
+  "item": "371122",
+  "title": "A purchase order never prints a Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', and can create purchase orders.",
+   "Have a customer created for this test, \"ST-S11-22 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-22 Shop\" has a saved Ship To address \"ST-S11-22 Yard\" at 1122 Water Street, Kelowna, British Columbia V1Y 6Z6.",
+   "Have a work order for \"ST-S11-22 Shop\" created for this test whose Ship To is \"ST-S11-22 Yard\", with a part ordered on a purchase order to a vendor (purchase order ST-S11-22)."
+  ],
+  "steps": [
+   "Open purchase order ST-S11-22 (Parts in the top menu, then Purchase Orders in the left menu; click its row).",
+   "Click the print icon (\"Print\") at the top right of the purchase order."
+  ],
+  "exp": {
+   "1": [
+    "The purchase order opens."
+   ],
+   "2": [
+    "The printout shows no Ship To from the work order: \"ST-S11-22 Yard\" and \"1122 Water Street\" do not print.",
+    "The vendor's name and address print on it."
+   ]
+  }
+ },
+ {
+  "id": "10005749",
+  "item": "371257",
+  "title": "A $0 invoice prints the Ship To like any invoice",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-23 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-23 Shop\" has a saved Ship To address \"ST-S11-23 Yard\" at 1123 Water Street, Kelowna, British Columbia V1Y 6Z7.",
+   "Have a work order for \"ST-S11-23 Shop\" created for this test with one line whose part is sold at $0.00 and no other charges, whose Ship To is \"ST-S11-23 Yard\", invoiced, so the invoice total is $0.00 (work order ST-S11-23)."
+  ],
+  "steps": [
+   "Open work order ST-S11-23's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows, with a total of $0.00."
+   ],
+   "2": [
+    "A box headed \"Ship To\" prints \"ST-S11-23 Yard\", \"1123 Water Street\" and a city line with \"Kelowna\", \"British Columbia\" and \"V1Y 6Z7\", one per line, as on any other invoice."
+   ]
+  }
+ },
+ {
+  "id": "10005893",
+  "item": "371258",
+  "title": "A legacy no-charge work order document prints the Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-24 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-24 Shop\" has a saved Ship To address \"ST-S11-24 Yard\" at 1124 Water Street, Kelowna, British Columbia V1Y 6Z8.",
+   "Have a No Charge work order for \"ST-S11-24 Shop\" created for this test whose Ship To is \"ST-S11-24 Yard\", completed (work order ST-S11-24)."
+  ],
+  "steps": [
+   "Open work order ST-S11-24's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The no-charge work order's document shows."
+   ],
+   "2": [
+    "A Ship To block prints \"ST-S11-24 Yard\", \"1124 Water Street\" and a city line with \"Kelowna\", \"British Columbia\" and \"V1Y 6Z8\".",
+    "The blocks that were there before keep their places, headings and wording."
+   ]
+  }
+ },
+ {
+  "id": "10005894",
+  "item": "371259",
+  "title": "A credit memo not issued from an invoice prints no Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-25 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-S11-25 Yard\" at 1125 Water Street, Kelowna, British Columbia V1Y 6Z9 set as its default Ship To.",
+   "Have a credit memo for \"ST-S11-25 Shop\" created for this test that is not issued from any invoice."
+  ],
+  "steps": [
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and \"Print credit memo\"."
+  ],
+  "exp": {
+   "1": [
+    "The Credit To block prints \"ST-S11-25 Shop\".",
+    "No Ship To block prints, although the customer has a default Ship To: a credit with no original invoice has none."
+   ]
+  }
+ },
+ {
+  "id": "10005895",
+  "item": "371260",
+  "title": "Invoices printed together each print their own Ship To box",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'Accounting access' and Sales 'View' under Accounting.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-26 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-S11-26 Yard\" at 1126 Water Street, Kelowna, British Columbia V1Y 7A1.",
+   "Have two work orders for \"ST-S11-26 Shop\" created for this test and invoiced today: work order ST-S11-26-1 with Ship To \"This customer\", invoiced first, and work order ST-S11-26-2 with Ship To \"ST-S11-26 Yard\", invoiced second."
+  ],
+  "steps": [
+   "Open AccountingHub's Invoices list (click \"ShopHub\" at the top left, then AccountingHub, then Invoices in the left menu).",
+   "Tick the box on the rows of the invoices of work orders ST-S11-26-1 and ST-S11-26-2.",
+   "Click \"Print\" above the list; one PDF with both invoices downloads. Open it."
+  ],
+  "exp": {
+   "1": [
+    "The invoices list opens."
+   ],
+   "2": [
+    "Both invoices are selected."
+   ],
+   "3": [
+    "The PDF holds both invoices.",
+    "The first invoice (ST-S11-26-1) prints no Ship To box.",
+    "The second invoice (ST-S11-26-2) prints a \"Ship To\" box with \"ST-S11-26 Yard\" and \"1126 Water Street\", a white box with rounded corners and a thin gray border, like its Bill To box."
+   ]
+  }
+ },
+ {
+  "id": "10005936",
+  "item": "396627",
+  "title": "A Ship To banner prints a long city and the phone whole, as typed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S11-27 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-27 Shop\" has a saved Ship To address \"ST-S11-27 Okanagan Lakeshore Heavy Equipment Marshalling Yard\" at 11027 Okanagan Valley Industrial Park Boulevard Northeast, City \"Lake Country & Oyama Okanagan Centre\", British Columbia V4V 2A7, Contact Phone 250-555-0127 (shown in the app as (250) 555-0127).",
+   "Have another customer created for this test, \"ST-S11-27 Payer\", with a full address.",
+   "Have a work order for \"ST-S11-27 Shop\" created for this test billed to \"ST-S11-27 Payer\", whose Ship To is that address, invoiced (work order ST-S11-27)."
+  ],
+  "steps": [
+   "Open work order ST-S11-27's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The address row prints Customer, Bill To and Remit Payment To, and the Ship To banner prints under it.",
+    "The banner wraps onto a second line, and \"Lake Country & Oyama Okanagan Centre\" is never split across the two lines.",
+    "The phone number \"(250) 555-0127\" prints whole on one line; it is never split across the two lines.",
+    "The city prints exactly as typed, with \"&\" (not \"&\")."
+   ]
+  }
+ },
+ {
+  "id": "10006540",
+  "item": "667273",
+  "title": "Print Work Order has no Ship To row when it is the customer's own address",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S11-20 Shop\", whose own address is 1120 Ellis Street, Kelowna, British Columbia V1Y 1Z2, Canada, with no Address 2.",
+   "Have an Estimate work order for \"ST-S11-20 Shop\" created for this test whose one-off Ship To is \"ST-S11-20 Same\" at \"1120, ELLIS street\", Kelowna, British Columbia \"V1Y1Z2\" (saved with \"Keep This Address\") (work order ST-S11-20)."
+  ],
+  "steps": [
+   "Open work order ST-S11-20 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Print Work Order\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S11-20 opens."
+   ],
+   "2": [
+    "Customer and Company print; no \"Ship To\" row prints after Company: capitals, commas and spaces are ignored, so the Ship To matches the customer's own address."
+   ]
+  }
+ },
+ {
+  "id": "10006541",
+  "item": "667274",
+  "title": "Print Work Order still prints a Ship To that matches only the Bill To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S11-21 Shop\", whose own address is 1121 Ellis Street, Kelowna, British Columbia V1Y 1Z3, Canada.",
+   "Have a second customer created for this test, \"ST-S11-21 Payer\", whose own address is 2421 Highway 97 North, Kelowna, British Columbia V1X 4J3, Canada.",
+   "\"ST-S11-21 Shop\" has a saved Ship To address \"ST-S11-21 Payer Site\" at 2421 Highway 97 North, Kelowna, British Columbia V1X 4J3 (the same address as \"ST-S11-21 Payer\").",
+   "Have an Estimate work order for \"ST-S11-21 Shop\" created for this test with \"ST-S11-21 Payer\" picked in its Customer card \"Bill To\" field and \"ST-S11-21 Payer Site\" picked in its \"Ship To\" field (work order ST-S11-21)."
+  ],
+  "steps": [
+   "Open work order ST-S11-21 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Print Work Order\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S11-21 opens."
+   ],
+   "2": [
+    "A \"Ship To\" row prints right after Company: \"ST-S11-21 Payer Site · 2421 Highway 97 North · Kelowna, British Columbia V1X 4J3\".",
+    "No Bill To prints on this printout."
+   ]
+  }
+ },
+ {
+  "id": "10006542",
+  "item": "667275",
+  "title": "Print Work Order header labels stay on one line without a Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S11-22 Okanagan Valley Heavy Equipment Rentals and Logistics Incorporated\", whose own address is 11220 Okanagan Valley Industrial Park Boulevard Northeast, Kelowna, British Columbia V1Y 6Z2, Canada.",
+   "Have an Estimate work order for that customer created for this test whose Ship To reads \"This customer\" (work order ST-S11-22)."
+  ],
+  "steps": [
+   "Open work order ST-S11-22 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Print Work Order\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S11-22 opens."
+   ],
+   "2": [
+    "No \"Ship To\" row prints.",
+    "Every label in the printout's header (such as \"Customer:\" and \"Company:\") stays on one line.",
+    "The long customer name and the long address wrap beside their label, under themselves, with nothing cut off."
+   ]
+  }
+ },
+ {
+  "id": "10006553",
+  "item": "667289",
+  "title": "Print Work Order can't be used until a Ship To change has saved",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-T4 Shop\", whose own address is 104 Bernard Avenue, Kelowna, British Columbia V1Y 6N1, with a saved Ship To address \"ST-T4 Yard\" at 1804 Water Street, Kelowna, British Columbia V1Y 9P5.",
+   "Have an Estimate work order for \"ST-T4 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-T4).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-T4 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-T4 Yard\" in the \"Ship To\" field.",
+   "Straight away, before the Ship To change finishes saving, click the three dots at the top right of the work order (on its Lines tab).",
+   "When \"Print Work Order\" can be used, click it."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-T4 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-T4 Yard\"."
+   ],
+   "4": [
+    "While the change is saving, \"Print Work Order\" can't be used. If the change had already finished saving, it can be used; go on to step 5."
+   ],
+   "5": [
+    "The printout shows a \"Ship To\" row after Company with the address of \"ST-T4 Yard\" on one line: 1804 Water Street, Kelowna, British Columbia V1Y 9P5."
+   ]
+  }
+ },
+ {
+  "id": "10007813",
+  "item": "697870",
+  "title": "The History version of an emailed invoice shows the Ship To it printed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-TP-11 Shop\", with an email address you can read, whose own address is 1311 Bernard Avenue, Kelowna, British Columbia V1Y 6N3, with a saved Ship To address \"ST-TP-11 Yard\" at 2311 Water Street, Kelowna, British Columbia V1Y 9R8.",
+   "Have a work order for \"ST-TP-11 Shop\" created for this test whose Ship To is \"ST-TP-11 Yard\", invoiced, and whose invoice was emailed to the customer from the app (work order ST-TP-11)."
+  ],
+  "steps": [
+   "Open work order ST-TP-11 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window lists the history).",
+   "Click the clock icon beside \"Invoice emailed\" (that version of the work order opens on its Finance tab).",
+   "Look at the invoice on that version's Finance tab, or click its print icon (\"Print\") for the PDF."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-TP-11 opens."
+   ],
+   "2": [
+    "The history list shows, with a row whose Event is Invoice emailed."
+   ],
+   "3": [
+    "The version of work order ST-TP-11 saved when its invoice was emailed opens in history mode."
+   ],
+   "4": [
+    "The invoice shows a \"Ship To\" block with \"ST-TP-11 Yard\" and \"2311 Water Street\", as the emailed invoice printed it."
+   ]
+  }
+ },
+ {
+  "id": "10007822",
+  "item": "697885",
+  "title": "A credit whose Ship To equals its Credit To address prints no Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-V35-6 Shop\", whose own address is 3506 Ellis Street, Kelowna, British Columbia V1Y 1Z6, Canada.",
+   "Have another customer created for this test, \"ST-V35-6 Payer\", whose own address is 4506 Water Street, Kelowna, British Columbia V1Y 6Z6, Canada.",
+   "Have a work order for \"ST-V35-6 Shop\" created for this test with Bill To \"ST-V35-6 Payer\" and a one-off Ship To \"ST-V35-6 Payer Site\" at 4506 Water Street, Kelowna, British Columbia V1Y 6Z6, invoiced, with one part that can be credited (work order ST-V35-6)."
+  ],
+  "steps": [
+   "Open work order ST-V35-6's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\"; keep the part ticked, pick \"Issue Store Credit\" under Outcome, type any reason and click \"Issue Credit\".",
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and \"Print credit memo\"."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "A credit memo is created."
+   ],
+   "3": [
+    "The Credit To block prints \"ST-V35-6 Payer\" and \"4506 Water Street\".",
+    "No Ship To block prints: the Ship To is the same address as Credit To."
+   ]
+  }
+ },
+ {
+  "id": "10007823",
+  "item": "697886",
+  "title": "A credit billed to another payer still prints the shop's own Ship To address",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-V35-7 Shop\", whose own address is 3507 Ellis Street, Kelowna, British Columbia V1Y 1Z7, Canada.",
+   "Have another customer created for this test, \"ST-V35-7 Payer\", whose own address is 4507 Water Street, Kelowna, British Columbia V1Y 6Z7, Canada.",
+   "Have a work order for \"ST-V35-7 Shop\" created for this test with Bill To \"ST-V35-7 Payer\" and a one-off Ship To \"ST-V35-7 Own Site\" at 3507 Ellis Street, Kelowna, British Columbia V1Y 1Z7 (the shop's own address, kept with \"Keep This Address\" when the app asked), invoiced, with one part that can be credited (work order ST-V35-7)."
+  ],
+  "steps": [
+   "Open work order ST-V35-7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\"; keep the part ticked, pick \"Issue Store Credit\" under Outcome, type any reason and click \"Issue Credit\".",
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and \"Print credit memo\"."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "No Ship To box and no Ship To banner prints: the Ship To is the same address as the Customer block."
+   ],
+   "3": [
+    "A credit memo is created."
+   ],
+   "4": [
+    "The Credit To block prints \"ST-V35-7 Payer\" and \"4507 Water Street\".",
+    "Beside it a Ship To block prints \"ST-V35-7 Own Site\" and \"3507 Ellis Street\": it differs from Credit To, and a credit prints no Customer block."
+   ]
+  }
+ }
+]

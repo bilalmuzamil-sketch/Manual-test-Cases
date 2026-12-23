@@ -1,0 +1,20 @@
+// 03 · Read how the Ship To list, address window, Change window, work order card and part sale card are built (test ids), for the helpers.
+import { test } from '../../../bill-to/e2e/fixtures/test.js';
+import * as H from '../st.js';
+import fs from 'fs';
+const O = '/tmp/claude-0/shipto/probe'; fs.mkdirSync(O, { recursive: true });
+test('03 · probe', async ({ s, page }) => { let k = 0;
+  const ids = async (n: string) => { await page.waitForTimeout(900); k++; await page.screenshot({ path: `${O}/${k}-${n}.png` }); const t = await page.evaluate(() => [...document.querySelectorAll('[data-test-id]')].filter((e) => (e as HTMLElement).offsetParent).map((e) => `${e.getAttribute('data-test-id')} <${e.tagName.toLowerCase()}> ${((e as HTMLInputElement).value || (e as HTMLElement).innerText || '').replace(/\s+/g, ' ').slice(0, 90)}`)); fs.writeFileSync(`${O}/${k}-${n}.txt`, page.url() + '\n' + t.join('\n')); };
+  const tryit = async (n: string, f: () => Promise<unknown>) => { try { await f(); } catch (e) { console.log('MISS', n, String(e).split('\n')[0]); } await ids(n); };
+  const t = await H.tax(s, 'ST-P HST', 12); console.log('TAX', JSON.stringify(t));
+  const c = await H.shop(s, 'ST-P Shop'); const y = await H.addAddr(s, c.id, { name: 'ST-P Yard', a1: '1 Lake Road', a2: 'Gate 4', city: 'Kelowna', pc: 'V1Y 1A3', tax: t.id }, true); await H.addAddr(s, c.id, { name: 'ST-P Depot', a1: '2 Lake Road', city: 'Vernon', pc: 'V1T 1A3' });
+  const w = await H.workOrder(s, c.id, 'STP1'); const p = await H.partSale(s, c.id); console.log(w.number, p.number, y.id);
+  await H.openCustomer(page, c.id); await ids('customer');
+  await tryit('edit', () => H.openEdit(page)); console.log('FIELD', await H.fieldText(page)); await tryit('list', () => H.openList(page)); console.log(JSON.stringify(await H.rows(page))); fs.writeFileSync(`${O}/list.html`, await H.menu(page).innerHTML());
+  await tryit('edit-address', () => H.clickRowEdit(page, 'ST-P Yard')); console.log('TAXSEL', await H.selText(page, 'tax'), '|', await H.selText(page, 'country'), '|', await H.selText(page, 'state_or_province'));
+  await tryit('delete', () => H.dlg(page).getByText('Delete', { exact: true }).last().click()); await tryit('deleted', () => H.dlg(page).locator('button').filter({ hasText: /^\s*delete\s*$/i }).last().click());
+  await tryit('x', () => H.x(page).click()); console.log('CONF', await H.dlg(page).innerText()); await tryit('closed', () => H.confirmClose(page));
+  await tryit('change', () => page.locator('main').getByText('Change', { exact: true }).first().click()); await tryit('changelist', () => H.openList(page)); await page.keyboard.press('Escape'); await page.waitForTimeout(500); await page.keyboard.press('Escape');
+  await H.openJob(page, w.id); await ids('wo'); await tryit('wolist', () => page.locator('label').filter({ hasText: /^\s*Ship To/ }).first().click()); fs.writeFileSync(`${O}/wolist.html`, await H.menu(page).innerHTML().catch(() => ''));
+  await H.openJob(page, p.id, true); await ids('ps'); await tryit('pslist', () => page.locator('label').filter({ hasText: /^\s*Ship To/ }).first().click());
+});

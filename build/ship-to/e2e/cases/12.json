@@ -1,0 +1,525 @@
+[
+ {
+  "id": "10005750",
+  "item": "371123",
+  "title": "Picking a Ship To writes a Ship To changed entry with both sides",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Have a customer created for this test, \"ST-S12-1 Shop\", with a saved Ship To address \"ST-S12-1 Yard\" at 1201 Cawston Avenue, Address 2 \"Gate 2\", Kelowna, British Columbia V1Y 6E1, with no tax.",
+   "Have an Estimate work order for \"ST-S12-1 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S12-1)."
+  ],
+  "steps": [
+   "Open work order ST-S12-1 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-S12-1 Yard\" in the \"Ship To\" field.",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-1 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-S12-1 Yard\"."
+   ],
+   "4": [
+    "The newest entry is \"Ship To changed\".",
+    "Its details read \"This customer → ST-S12-1 Yard · 1201 Cawston Avenue Gate 2 · Kelowna, British Columbia V1Y 6E1\".",
+    "There is one \"Ship To changed\" entry for this change, and no tax change entry (the tax did not move)."
+   ]
+  }
+ },
+ {
+  "id": "10005751",
+  "item": "371124",
+  "title": "A Ship To change that moves the tax also writes the tax entry",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-S12-2 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S12-2 Shop\", with Taxes on \"Default Tax Settings\" and two saved Ship To addresses: \"ST-S12-2 Penticton Site\" at 1202 Cawston Avenue, Penticton, British Columbia V2A 6E2 with Taxes \"ST-S12-2 HST\", and \"ST-S12-2 Calgary Yard\" at 7220 Fisher Street SE, Calgary, Alberta T2H 2H8, with Taxes \"Default Tax Settings\".",
+   "Have an Estimate work order for \"ST-S12-2 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S12-2 Penticton Site\" (work order ST-S12-2)."
+  ],
+  "steps": [
+   "Open work order ST-S12-2 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-S12-2 Calgary Yard\" in the \"Ship To\" field.",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-2 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S12-2 Penticton Site\"."
+   ],
+   "3": [
+    "A success toast reads \"Tax changed back to your usual tax.\""
+   ],
+   "4": [
+    "A \"Ship To changed\" entry reads \"ST-S12-2 Penticton Site · 1202 Cawston Avenue · Penticton, British Columbia V2A 6E2 → ST-S12-2 Calgary Yard · 7220 Fisher Street SE · Calgary, Alberta T2H 2H8\".",
+    "The same tax change entry a manual tax change writes is there too, from \"ST-S12-2 HST\" (12%) to the location's tax (5%)."
+   ]
+  }
+ },
+ {
+  "id": "10005752",
+  "item": "371125",
+  "title": "Change Customer resetting the Ship To writes the same log entries",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-S12-3 HST\" at 12%.",
+   "Have two customers created for this test, both with Taxes on \"Default Tax Settings\": \"ST-S12-3 Old\", with a saved Ship To address \"ST-S12-3 Parts Receiving\" at 5300 Anderson Way, Vernon, British Columbia V1T 9V6 with Taxes \"ST-S12-3 HST\", and \"ST-S12-3 New\", with no default Ship To.",
+   "Have an Estimate work order for \"ST-S12-3 Old\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S12-3 Parts Receiving\" (work order ST-S12-3)."
+  ],
+  "steps": [
+   "Open work order ST-S12-3 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+   "Pick \"ST-S12-3 New\" in the Customer field of the \"Change Customer\" window.",
+   "Click \"Update Customer\".",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-3 opens."
+   ],
+   "2": [
+    "The customer picker opens."
+   ],
+   "3": [
+    "\"ST-S12-3 New\" is picked."
+   ],
+   "4": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "5": [
+    "A \"Ship To changed\" entry reads \"ST-S12-3 Parts Receiving · 5300 Anderson Way · Vernon, British Columbia V1T 9V6 → This customer\".",
+    "A tax change entry shows the tax moving from \"ST-S12-3 HST\" (12%) to the location's tax (5%).",
+    "The usual customer change entry is there as well."
+   ]
+  }
+ },
+ {
+  "id": "10005753",
+  "item": "371126",
+  "title": "Picking the same Ship To again writes nothing",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Have a customer created for this test, \"ST-S12-4 Shop\", with a saved Ship To address \"ST-S12-4 Yard\" at 1204 Cawston Avenue, Kelowna, British Columbia V1Y 6E4.",
+   "Have an Estimate work order for \"ST-S12-4 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S12-4)."
+  ],
+  "steps": [
+   "Open work order ST-S12-4 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-S12-4 Yard\" in the \"Ship To\" field.",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens).",
+   "Click the X at the top right of the \"Work Order Log\" window.",
+   "Pick \"ST-S12-4 Yard\" in the \"Ship To\" field again.",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" again."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-4 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-S12-4 Yard\"."
+   ],
+   "4": [
+    "There is exactly one \"Ship To changed\" entry. Note the number of entries."
+   ],
+   "5": [
+    "The work order shows again."
+   ],
+   "6": [
+    "The field still reads \"ST-S12-4 Yard\"."
+   ],
+   "7": [
+    "The number of entries is the same as noted in step 4: still one \"Ship To changed\" entry."
+   ]
+  }
+ },
+ {
+  "id": "10005754",
+  "item": "371127",
+  "title": "A one-off Ship To change is logged like a saved one",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Have a customer created for this test, \"ST-S12-5 Shop\", in Canada.",
+   "Have an Estimate work order for \"ST-S12-5 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S12-5)."
+  ],
+  "steps": [
+   "Open work order ST-S12-5 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Untick \"Save to this customer's Ship To addresses\".",
+   "Type \"ST-S12-5 Boat Launch\" in Name.",
+   "Type \"13211 Lakeshore Drive\" in Address 1.",
+   "Type \"Summerland\" in City.",
+   "Type \"V0H 1Z8\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\".",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-5 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "The box is unticked."
+   ],
+   "6": [
+    "Name shows \"ST-S12-5 Boat Launch\"."
+   ],
+   "7": [
+    "Address 1 shows \"13211 Lakeshore Drive\"."
+   ],
+   "8": [
+    "City shows \"Summerland\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V0H 1Z8\"."
+   ],
+   "10": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "11": [
+    "The field reads \"ST-S12-5 Boat Launch\"."
+   ],
+   "12": [
+    "A \"Ship To changed\" entry reads \"This customer → ST-S12-5 Boat Launch · 13211 Lakeshore Drive · Summerland, British Columbia V0H 1Z8\"."
+   ]
+  }
+ },
+ {
+  "id": "10005755",
+  "item": "371128",
+  "title": "The Sales Tax report shows a Ship To column right after Customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S12-6 Shop\", with a saved Ship To address \"ST-S12-6 Yard\" at 1206 Cawston Avenue, Kelowna, British Columbia V1Y 6E6.",
+   "Have two work orders for \"ST-S12-6 Shop\" created for this test, invoiced today: work order ST-S12-6-1 with Ship To \"ST-S12-6 Yard\", and work order ST-S12-6-2 with Ship To \"This customer\"."
+  ],
+  "steps": [
+   "Click Reports in the top menu, then \"Sales Tax Collected\" under FINANCE; click \"Date Range:\" and pick \"This month\", then \"Apply\"."
+  ],
+  "exp": {
+   "1": [
+    "The invoice list shows both invoices, with a \"Ship To\" column right after \"Customer\".",
+    "The report's filters offer no Ship To filter; the Ship To is a column only.",
+    "Work order ST-S12-6-1's invoice row reads \"Kelowna, British Columbia\" under Ship To: the city and the province's full name.",
+    "Work order ST-S12-6-2's invoice row is blank under Ship To."
+   ]
+  }
+ },
+ {
+  "id": "10005756",
+  "item": "371129",
+  "title": "The Sales Tax report spells out a US state in Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S12-7 Shop\", with a saved Ship To address \"ST-S12-7 Spokane Yard\" at 1207 Division Street, Spokane, Washington 99202, United States.",
+   "Have a work order for \"ST-S12-7 Shop\" created for this test with Ship To \"ST-S12-7 Spokane Yard\", invoiced today (work order ST-S12-7)."
+  ],
+  "steps": [
+   "Click Reports in the top menu, then \"Sales Tax Collected\" under FINANCE; click \"Date Range:\" and pick \"This month\", then \"Apply\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-7's invoice row reads \"Spokane, Washington\" under Ship To, not \"Spokane, WA\"."
+   ]
+  }
+ },
+ {
+  "id": "10005757",
+  "item": "371130",
+  "title": "The Sales Tax report sorts by Ship To both ways",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S12-8 Shop\", with three saved Ship To addresses in Abbotsford, Kelowna and Vernon, British Columbia (\"ST-S12-8 A\" 1208 Cawston Avenue, Abbotsford V2S 6E8; \"ST-S12-8 K\" 1308 Cawston Avenue, Kelowna V1Y 6E8; \"ST-S12-8 V\" 1408 Cawston Avenue, Vernon V1T 6E8).",
+   "Have three work orders for \"ST-S12-8 Shop\" created for this test, one on each address, all invoiced today."
+  ],
+  "steps": [
+   "Click Reports in the top menu, then \"Sales Tax Collected\" under FINANCE; click \"Date Range:\" and pick \"Today\", then \"Apply\".",
+   "Click the \"Ship To\" column heading.",
+   "Click the \"Ship To\" column heading again."
+  ],
+  "exp": {
+   "1": [
+    "The three invoices are listed."
+   ],
+   "2": [
+    "The rows sort by Ship To: \"Abbotsford, British Columbia\", \"Kelowna, British Columbia\", \"Vernon, British Columbia\"."
+   ],
+   "3": [
+    "The order reverses: Vernon, Kelowna, Abbotsford."
+   ]
+  }
+ },
+ {
+  "id": "10005758",
+  "item": "371131",
+  "title": "The Sales Tax report export has Ship To after Customer, then Labor Total",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S12-9 Shop\", with a saved Ship To address \"ST-S12-9 Yard\" at 1209 Cawston Avenue, Kelowna, British Columbia V1Y 6E9.",
+   "Have a work order for \"ST-S12-9 Shop\" created for this test with Ship To \"ST-S12-9 Yard\", invoiced today (work order ST-S12-9)."
+  ],
+  "steps": [
+   "Click Reports in the top menu, then \"Sales Tax Collected\" under FINANCE; click \"Date Range:\" and pick \"This month\", then \"Apply\".",
+   "Click \"Export\".",
+   "Open the exported file from your browser's downloads list."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-9's invoice is listed."
+   ],
+   "2": [
+    "A file downloads."
+   ],
+   "3": [
+    "A \"Ship To\" column sits right after the Customer column.",
+    "\"Labor Total\" comes right after \"Ship To\": every column from Labor Total on has moved one place to the right.",
+    "Work order ST-S12-9's row reads \"Kelowna, British Columbia\" under Ship To, and its labor total sits under \"Labor Total\"."
+   ]
+  }
+ },
+ {
+  "id": "10005759",
+  "item": "371261",
+  "title": "The Work Order Log search finds a Ship To changed entry",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Have a customer created for this test, \"ST-S12-10 Shop\", with a saved Ship To address \"ST-S12-10 Yard\" at 1210 Cawston Avenue, Kelowna, British Columbia V1Y 7E1.",
+   "Have an Estimate work order for \"ST-S12-10 Shop\" created for this test whose Ship To was changed from \"This customer\" to \"ST-S12-10 Yard\" (work order ST-S12-10)."
+  ],
+  "steps": [
+   "Open work order ST-S12-10's Work Order Log (type its number in the search box at the top of the page and click its row in the results; click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\").",
+   "Type \"Ship To\" in the log's search.",
+   "Replace the search text with \"Cawston\"."
+  ],
+  "exp": {
+   "1": [
+    "The log opens with a \"Ship To changed\" entry."
+   ],
+   "2": [
+    "The \"Ship To changed\" entry is listed."
+   ],
+   "3": [
+    "The \"Ship To changed\" entry is still listed: \"Cawston\" is a word of its new address."
+   ]
+  }
+ },
+ {
+  "id": "10005760",
+  "item": "371262",
+  "title": "An earlier invoice's credit row on the Sales Tax report has a blank Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S12-11 Shop\", with a saved Ship To address \"ST-S12-11 Yard\" at 1211 Cawston Avenue, Kelowna, British Columbia V1Y 7E2.",
+   "Have a work order for \"ST-S12-11 Shop\" created for this test with Ship To \"ST-S12-11 Yard\", invoiced on an earlier day than today, so its invoice date is outside a date range of today only (work order ST-S12-11).",
+   "Have a credit issued today from work order ST-S12-11's invoice, so the earlier invoice has a credit applied today.",
+   "Note the invoice number of work order ST-S12-11 and the day it was invoiced."
+  ],
+  "steps": [
+   "Click Reports in the top menu, then \"Sales Tax Collected\" under FINANCE; click \"Date Range:\" and pick \"Today\", then \"Apply\".",
+   "Change the date range so it starts on the day work order ST-S12-11 was invoiced and ends today."
+  ],
+  "exp": {
+   "1": [
+    "A row for work order ST-S12-11's invoice number is listed: the row for the credit applied today to that earlier invoice.",
+    "That credit row is blank under Ship To."
+   ],
+   "2": [
+    "Work order ST-S12-11's invoice row reads \"Kelowna, British Columbia\" under Ship To, so the invoice itself has a Ship To.",
+    "The credit row for the same invoice number is still blank under Ship To."
+   ]
+  }
+ },
+ {
+  "id": "10005896",
+  "item": "371263",
+  "title": "A new work order that starts on the default Ship To logs no Ship To change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Have a customer created for this test, \"ST-S12-12 Shop\", with a saved Ship To address \"ST-S12-12 Yard\" at 1212 Cawston Avenue, Kelowna, British Columbia V1Y 7E3 with no tax, set as its default Ship To, and an asset \"ST-S12-12 Unit\" with no Ship To of its own."
+  ],
+  "steps": [
+   "Create a new work order for \"ST-S12-12 Shop\" on asset \"ST-S12-12 Unit\" (work order ST-S12-12): click Work Orders in the top menu, then \"Create Work Order\", pick the customer and the asset, then \"Save\".",
+   "Expand the Customer card.",
+   "Open the Work Order Log from the work order's menu."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-12 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S12-12 Yard\"."
+   ],
+   "3": [
+    "The log lists the work order's creation.",
+    "There is no \"Ship To changed\" entry: the starting Ship To is not a change."
+   ]
+  }
+ },
+ {
+  "id": "10005915",
+  "item": "383941",
+  "title": "A credit reversed today on an earlier invoice shows a blank Ship To row",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S12-13 Shop\", with a saved Ship To address \"ST-S12-13 Yard\" at 1213 Cawston Avenue, Kelowna, British Columbia V1Y 7E4.",
+   "Have a work order for \"ST-S12-13 Shop\" created for this test with Ship To \"ST-S12-13 Yard\", invoiced on an earlier day than today, with a credit issued from its invoice on an earlier day than today (work order ST-S12-13).",
+   "Have that credit reversed today, so the earlier invoice has a credit reversed today.",
+   "Note the invoice number of work order ST-S12-13 and the day it was invoiced."
+  ],
+  "steps": [
+   "Click Reports in the top menu, then \"Sales Tax Collected\" under FINANCE; click \"Date Range:\" and pick \"Today\", then \"Apply\".",
+   "Change the date range so it starts on the day work order ST-S12-13 was invoiced and ends today."
+  ],
+  "exp": {
+   "1": [
+    "A row for work order ST-S12-13's invoice number is listed: the row for the credit reversed today on that earlier invoice.",
+    "That credit row is blank under Ship To."
+   ],
+   "2": [
+    "Work order ST-S12-13's invoice row reads \"Kelowna, British Columbia\" under Ship To, so the invoice itself has a Ship To.",
+    "The credit rows for the same invoice number are blank under Ship To."
+   ]
+  }
+ },
+ {
+  "id": "10006543",
+  "item": "667276",
+  "title": "Change Customer to a customer with own tax writes one tax change entry",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have two taxes created for this test: \"ST-S12-11 HST\" at 12% and \"ST-S12-11 PST\" at 7%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S12-11 Old\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S12-11 Old Yard\" (1211 Harvey Avenue, Kelowna, British Columbia V1Y 7F1) with Taxes \"ST-S12-11 HST\".",
+   "Have a second customer created for this test, \"ST-S12-11 New\", with Taxes \"ST-S12-11 PST\" and no saved Ship To addresses.",
+   "Have an Estimate work order for \"ST-S12-11 Old\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S12-11 Old Yard\" (tax $12.00) (work order ST-S12-11)."
+  ],
+  "steps": [
+   "Open work order ST-S12-11 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+   "Pick \"ST-S12-11 New\" in the Customer field of the \"Change Customer\" window.",
+   "Click \"Update Customer\".",
+   "Click the Finance tab.",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-11 opens."
+   ],
+   "2": [
+    "The Change Customer window opens."
+   ],
+   "3": [
+    "\"ST-S12-11 New\" is picked."
+   ],
+   "4": [
+    "The customer reads \"ST-S12-11 New\" and the \"Ship To\" field reads \"This customer\"."
+   ],
+   "5": [
+    "The tax is \"ST-S12-11 PST\": $7.00 on $100.00, total $107.00."
+   ],
+   "6": [
+    "A \"Ship To changed\" entry reads \"ST-S12-11 Old Yard · 1211 Harvey Avenue · Kelowna, British Columbia V1Y 7F1 → This customer\".",
+    "Exactly one tax change entry is there, from \"ST-S12-11 HST\" (12%) to \"ST-S12-11 PST\" (7%). There is no second entry through the location's tax.",
+    "The usual customer change entry is there as well."
+   ]
+  }
+ },
+ {
+  "id": "10006544",
+  "item": "667277",
+  "title": "Change Customer that leaves the Ship To unchanged writes no tax entry",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Have two taxes created for this test: \"ST-S12-12 PST\" at 7% and \"ST-S12-12 HST\" at 12%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S12-12 Old\", with Taxes \"ST-S12-12 PST\" and no saved Ship To addresses.",
+   "Have a second customer created for this test, \"ST-S12-12 New\", with Taxes \"ST-S12-12 HST\" and no saved Ship To addresses.",
+   "Have an Estimate work order for \"ST-S12-12 Old\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To reads \"This customer\" (work order ST-S12-12)."
+  ],
+  "steps": [
+   "Open work order ST-S12-12 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+   "Pick \"ST-S12-12 New\" in the Customer field of the \"Change Customer\" window.",
+   "Click \"Update Customer\".",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S12-12 opens."
+   ],
+   "2": [
+    "The Change Customer window opens."
+   ],
+   "3": [
+    "\"ST-S12-12 New\" is picked."
+   ],
+   "4": [
+    "The customer reads \"ST-S12-12 New\" and the \"Ship To\" field still reads \"This customer\"."
+   ],
+   "5": [
+    "The usual customer change entry is there.",
+    "There is no \"Ship To changed\" entry and no tax change entry."
+   ]
+  }
+ },
+ {
+  "id": "10006561",
+  "item": "667293",
+  "title": "The Sales Tax report search does not find an invoice by its Ship To city",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Reports' page access, 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-V30-2 Shop\", whose own address is in Kelowna, British Columbia, with a saved Ship To address \"ST-V30-2 Yard\" at 3002 Main Street, Summerland, British Columbia V0H 1Z0.",
+   "Have a work order for \"ST-V30-2 Shop\" created for this test with Ship To \"ST-V30-2 Yard\", invoiced today (work order ST-V30-2). Note its invoice number."
+  ],
+  "steps": [
+   "Click Reports in the top menu, then \"Sales Tax Collected\" under FINANCE; click \"Date Range:\" and pick \"This month\", then \"Apply\".",
+   "Type \"ST-V30-2 Shop\" in the search box.",
+   "Clear the search box.",
+   "Type the invoice number of work order ST-V30-2 in the search box.",
+   "Clear the search box.",
+   "Type \"Summerland\" in the search box."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V30-2's invoice is listed, reading \"Summerland, British Columbia\" under Ship To."
+   ],
+   "2": [
+    "Work order ST-V30-2's invoice is listed: the search finds it by customer name."
+   ],
+   "3": [
+    "The full list shows again."
+   ],
+   "4": [
+    "Work order ST-V30-2's invoice is listed: the search finds it by invoice number."
+   ],
+   "5": [
+    "The full list shows again."
+   ],
+   "6": [
+    "Work order ST-V30-2's invoice is not listed: the search does not look at the Ship To.",
+    "If no other invoice matches, the list reads \"No record matches the search \"Summerland\".\""
+   ]
+  }
+ }
+]

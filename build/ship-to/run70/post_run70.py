@@ -1,0 +1,68 @@
+"""post_run70.py — 23 Dec 2026: put the engine's verified Ship To results into TMS run 70 (Rules 122/130/148): one bullet per expected line with its verdict and screenshot number, annotated pictures attached.
+A test is posted as Passed only when EVERY expected line is "ok" (checked by a rule on the screen) or is in judged.json (looked at by hand: {"<case>": {"<step>.<k>": "what was seen"}}).
+Failed / Blocked are written by hand with post_hand.py. Ledger results/posted.json stops double posting. Usage: python3 post_run70.py <section> [--dry] [--only id,id] [--force]"""
+import csv, glob, json, os, re, subprocess, sys
+from datetime import datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
+H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{H}/../../..'); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
+sec = sys.argv[1]; DRY = '--dry' in sys.argv; ONLY = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
+RES = f'{H}/results'; os.makedirs(RES, exist_ok=True); PICS = '/tmp/claude-0/st-pics'; os.makedirs(PICS, exist_ok=True); LED = f'{RES}/posted.json'
+posted = json.load(open(LED)) if os.path.exists(LED) else {}; judged = json.load(open(f'{H}/judged.json')) if os.path.exists(f'{H}/judged.json') else {}
+plan = {r['case']: r for r in csv.DictReader(open(f'{H}/PLAN.csv'))}
+def c(a):
+    r = subprocess.run(['curl', '-s', '--max-time', '90', '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + a, capture_output=True, text=True)
+    try: return json.loads(r.stdout)
+    except Exception: return {'raw': r.stdout[:300]}
+TYPED = re.compile(r'^(Name|Address 1|Address 2|City|ZIP/Postal Code|State/Province|Country|Contact Phone) (shows|reads) ')
+def one(d):
+    j = json.load(open(f'{d}/result.json')); cid = j['id']
+    if ONLY and cid not in ONLY: return
+    if j.get('stopped') or cid in posted and '--force' not in sys.argv: return
+    J = judged.get(cid, {}); L = j['lines']; bad = [f"{l['step']}.{l['k']}" for l in L if l['st'] != 'ok' and f"{l['step']}.{l['k']}" not in J]
+    if bad: return ('open', cid, bad)
+    case = json.load(open(glob.glob(f'{ROOT}/build/ship-to/e2e/cases/{sec}.json')[0])); cs = next(k for k in case if k['id'] == cid); want = sum(len(v) for v in cs['exp'].values())
+    if want != len(L): return ('incomplete', cid, [want, len(L)])
+    steps = sorted({l['step'] for l in L}); pic = {}; share = {}
+    for i, n in enumerate(steps):  # typed fields: one picture of the filled window for the whole run of typing steps
+        m = n
+        for later in steps[i:]:
+            if later != m and later != m + 1: break
+            if all(TYPED.match(l['was']) for l in L if l['step'] == later): m = later
+            else: break
+        share[n] = m if all(TYPED.match(l['was']) for l in L if l['step'] == n) else n
+    k = 0; jobs = []
+    for n in steps:
+        s = share[n]
+        if s in pic: continue
+        f = f'{d}/step-{s}.png'
+        if not os.path.exists(f):
+            alt = sorted(glob.glob(f'{d}/step-*.png'), key=lambda p: int(re.search(r'step-(\d+)', p).group(1))); alt = [p for p in alt if int(re.search(r'step-(\d+)', p).group(1)) >= s]
+            if not alt: return ('no picture', cid, [s])
+            f = alt[0]
+        k += 1; pic[s] = k; ls = [l for l in L if share[l['step']] == s]; marks = []
+        for l in ls:
+            if l.get('box') and l['step'] == s or (l.get('box') and TYPED.match(l['was'])): b = l['box']; marks += ['--mark', f"{b[0]},{b[1]},{b[2]},{b[3]}:good:Step {l['step']}: {l['was'][:170]}"]
+        ttl = f"Screenshot {k} · Step {ls[0]['step'] if ls[0]['step'] == s else str(ls[0]['step']) + '–' + str(s)} · Ship To test site: " + ' '.join(l['was'] for l in (ls[:2] if ls[0]['step'] == s else ls[-1:]))[:150]
+        out = f'{PICS}/{cid}-Screenshot-{k}.png'; jobs.append((f, out, ttl, marks[:12]))
+    for f, out, ttl, marks in jobs:
+        if os.path.exists(out): os.remove(out)
+        r = subprocess.run(['/usr/bin/python3', f'{ROOT}/build/testing-tools/annotate_v2.py', f, out, '--title', ttl, '--scale', '2'] + marks, capture_output=True, text=True)
+        if not os.path.exists(out): return ('annotate failed', cid, [r.stderr[-200:]])
+    when = datetime.fromtimestamp(os.path.getmtime(f'{d}/result.json'), timezone.utc).strftime('%d %b %Y, %H:%M UTC'); title = re.sub(r'^SV-\d+ - ', '', cs['title'])
+    site = plan.get(cid, {}).get('site', 'sv13430'); body = [f'Passed - Ship To test site ({site}.qa.shopview.com), build v26.52.0-4188232, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
+    for l in L:
+        o = J.get(f"{l['step']}.{l['k']}"); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + o + ' ') if o else ''}→ Verified (Screenshot {pic[share[l['step']]]})")
+    sx = 'x' + j['stamp']; body.append(f'- Names on the screenshots carry "{sx}" after the number, because every run makes its own records.')
+    for n in j.get('notes', []):
+        if 'slowed by 5 seconds' in n: body.append('- To see the short moment while the change is saving, the save was slowed by 5 seconds in the test browser only.')
+    txt = '\n'.join(body); open(f'{RES}/{cid}.txt', 'w').write(txt + '\n')
+    if DRY: return ('DRY', cid, [k])
+    r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': 1, 'comment': txt, 'version': 'v26.52.0-4188232'}), f"{B}/run-items/{j['item']}/results"])
+    if 'id' not in r: return ('POST FAILED', cid, [str(r)[:200]])
+    att = [c(['-X', 'POST', '-F', f'file=@{o};type=image/png', f"{B}/results/{r['id']}/attachments"]).get('id') for _, o, _, _ in jobs]
+    posted[cid] = {'item': j['item'], 'result': r['id'], 'pictures': len(att), 'missing_att': sum(1 for a in att if not a), 'at': when}; json.dump(posted, open(LED, 'w'), indent=1); return ('posted', cid, [len(att), posted[cid]['missing_att']])
+ds = [os.path.dirname(f) for f in glob.glob(f'/tmp/claude-0/out/st-s{sec}*/*/result.json')]; best = {}
+for d in ds:
+    i = json.load(open(f'{d}/result.json'))['id']; best[i] = max([best.get(i, d), d], key=lambda q: os.path.getmtime(f'{q}/result.json'))
+with ThreadPoolExecutor(3) as ex: out = [o for o in ex.map(one, best.values()) if o]
+import collections; print(collections.Counter(o[0] for o in out)); [print(*o) for o in out if o[0] not in ('posted', 'DRY')]

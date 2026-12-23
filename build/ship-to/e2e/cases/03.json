@@ -1,0 +1,2443 @@
+[
+ {
+  "id": "10005565",
+  "item": "370954",
+  "title": "Add Address shows its title, fields in order and Cancel and Save",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-1 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-1 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Hover over the + beside Address 1."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "A window titled \"Add Address\" opens with a close X in its header.",
+    "The fields read, in order: \"Name *\", \"Address 1 *\", \"City *\" beside \"ZIP/Postal Code *\", \"State/Province *\" beside \"Country\", \"Contact Phone\", \"Taxes\".",
+    "Address 2 is not shown; a + sits beside Address 1.",
+    "The footer shows \"Cancel\" and \"Save\", and no \"Delete\"."
+   ],
+   "5": [
+    "A tooltip reads \"Add Address 2\"."
+   ]
+  }
+ },
+ {
+  "id": "10005566",
+  "item": "370955",
+  "title": "The x beside Address 2 clears and hides it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-2 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-2 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click the + beside Address 1.",
+   "Type \"Gate 7\" in Address 2.",
+   "Hover over the x beside Address 2.",
+   "Click the x.",
+   "Click the + beside Address 1."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "An \"Address 2\" field shows with an x beside it."
+   ],
+   "6": [
+    "Address 2 reads \"Gate 7\"."
+   ],
+   "7": [
+    "A tooltip reads \"Remove Address 2\"."
+   ],
+   "8": [
+    "Address 2 is hidden again and the + is back beside Address 1."
+   ],
+   "9": [
+    "Address 2 shows empty: \"Gate 7\" was cleared."
+   ]
+  }
+ },
+ {
+  "id": "10005567",
+  "item": "370956",
+  "title": "Edit Address opens with Address 2 showing and a red Delete",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-3 Shop\", with a saved Ship To address \"ST-S3-3 Yard\" at 303 Bernard Avenue, Address 2 \"Unit 9\", Kelowna, British Columbia V1Y 5A3."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-3 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S3-3 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "A window titled \"Edit Address\" opens with a close X.",
+    "Address 2 shows \"Unit 9\" with an x beside it.",
+    "A red \"Delete\" sits at the bottom left; \"Cancel\" and \"Save\" are in the footer."
+   ]
+  }
+ },
+ {
+  "id": "10005568",
+  "item": "370957",
+  "title": "Country lists Canada, then United States, then every country A to Z",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-4 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-4 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click the \"Country\" field.",
+   "Type \"germ\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "The list starts with \"Canada\", then \"United States\", then a divider, then the other countries A to Z."
+   ],
+   "6": [
+    "The list narrows to countries matching \"germ\", including \"Germany\"."
+   ]
+  }
+ },
+ {
+  "id": "10005569",
+  "item": "370958",
+  "title": "A new address starts on the customer's country",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Work at a location in Canada.",
+   "Have a customer created for this test, \"ST-S3-5 Shop\", whose own address is in the United States (Spokane, Washington 99201)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-5 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens with Country reading \"United States\"."
+   ]
+  }
+ },
+ {
+  "id": "10005570",
+  "item": "370959",
+  "title": "A new address starts on the location's country when the customer has none",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Work at a location in Canada.",
+   "Have a customer created for this test, \"ST-S3-6 Shop\", saved with no country in its address."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-6 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens with Country reading \"Canada\", the location's country."
+   ]
+  }
+ },
+ {
+  "id": "10005571",
+  "item": "370960",
+  "title": "In New Customer a new address starts on the Country picked so far",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Work at a location in Canada."
+  ],
+  "steps": [
+   "Click Customers in the top menu.",
+   "Click \"New Customer\".",
+   "Pick \"United States\" in the customer's Country field.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer list opens."
+   ],
+   "2": [
+    "The New Customer window opens."
+   ],
+   "3": [
+    "Country reads \"United States\"."
+   ],
+   "4": [
+    "The Ship To list opens."
+   ],
+   "5": [
+    "The Add Address window opens with Country reading \"United States\"."
+   ]
+  }
+ },
+ {
+  "id": "10005572",
+  "item": "370961",
+  "title": "Edit Address keeps an address's own country",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-8 Shop\", in Canada, with a saved Ship To address \"ST-S3-8 Spokane Yard\" at 808 Division Street, Spokane, Washington 99202, United States."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-8 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S3-8 Spokane Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "Edit Address opens with Country reading \"United States\" and State/Province \"Washington\", not the customer's Canada."
+   ]
+  }
+ },
+ {
+  "id": "10005574",
+  "item": "370963",
+  "title": "For a country without a list State/Province is optional free text",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "This check needs a country with no State/Province list; every country in the app's country list has one, so a tester cannot reach this state.",
+   "The Add Address window is open from a customer's Ship To field."
+  ],
+  "steps": [
+   "Pick a country with no State/Province list in Country.",
+   "Type \"ST-S3-10 Site\" in Name.",
+   "Type \"10 Main Street\" in Address 1.",
+   "Type \"Springfield\" in City.",
+   "Type \"10119\" in ZIP/Postal Code.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "State/Province becomes a plain text box with no list and is not marked required."
+   ],
+   "2": [
+    "Name shows \"ST-S3-10 Site\"."
+   ],
+   "3": [
+    "Address 1 shows \"10 Main Street\"."
+   ],
+   "4": [
+    "City shows \"Springfield\"."
+   ],
+   "5": [
+    "ZIP/Postal Code shows \"10119\"."
+   ],
+   "6": [
+    "The window closes with no error: State/Province is optional and \"10119\" is accepted with no format check.",
+    "\"ST-S3-10 Site\" is in the Ship To list."
+   ]
+  }
+ },
+ {
+  "id": "10005573",
+  "item": "370962",
+  "title": "State/Province for Canada is a searchable list and is required",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-9 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-9 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"alb\" in State/Province.",
+   "Pick \"Alberta\".",
+   "Clear State/Province.",
+   "Type \"ST-S3-9 Yard\" in Name.",
+   "Type \"309 Bernard Avenue\" in Address 1.",
+   "Type \"Calgary\" in City.",
+   "Type \"T2C 4M9\" in ZIP/Postal Code.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "The list narrows to \"Alberta\"."
+   ],
+   "6": [
+    "State/Province reads \"Alberta\"."
+   ],
+   "7": [
+    "State/Province is empty."
+   ],
+   "8": [
+    "Name shows \"ST-S3-9 Yard\"."
+   ],
+   "9": [
+    "Address 1 shows \"309 Bernard Avenue\"."
+   ],
+   "10": [
+    "City shows \"Calgary\"."
+   ],
+   "11": [
+    "ZIP/Postal Code shows \"T2C 4M9\"."
+   ],
+   "12": [
+    "\"Required\" shows under State/Province and the window stays open: nothing is saved."
+   ]
+  }
+ },
+ {
+  "id": "10005575",
+  "item": "370964",
+  "title": "ZIP/Postal Code is required for a country with no format check",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-11 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-11 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Pick \"Germany\" in Country.",
+   "Type \"ST-S3-11 Berlin\" in Name.",
+   "Type \"Torstrasse 11\" in Address 1.",
+   "Type \"Berlin\" in City.",
+   "Leave ZIP/Postal Code empty.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Country reads \"Germany\"."
+   ],
+   "6": [
+    "Name shows \"ST-S3-11 Berlin\"."
+   ],
+   "7": [
+    "Address 1 shows \"Torstrasse 11\"."
+   ],
+   "8": [
+    "City shows \"Berlin\"."
+   ],
+   "9": [
+    "ZIP/Postal Code is empty."
+   ],
+   "10": [
+    "\"Required\" shows under ZIP/Postal Code and the window stays open."
+   ]
+  }
+ },
+ {
+  "id": "10005576",
+  "item": "370965",
+  "title": "A Canadian postal code of the wrong shape shows Enter a valid postal code",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-12 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-12 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-12 Yard\" in Name.",
+   "Type \"312 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 4R\" in ZIP/Postal Code.",
+   "Click \"Save\".",
+   "Change ZIP/Postal Code to \"V1Y 4R2\".",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-12 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"312 Bernard Avenue\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1Y 4R\".",
+    "The fields show what was typed; Country reads \"Canada\"."
+   ],
+   "10": [
+    "\"Enter a valid postal code\" shows under ZIP/Postal Code and the window stays open."
+   ],
+   "11": [
+    "The message under ZIP/Postal Code goes away."
+   ],
+   "12": [
+    "The window closes and \"ST-S3-12 Yard\" is in the Ship To list."
+   ]
+  }
+ },
+ {
+  "id": "10005577",
+  "item": "370966",
+  "title": "A US ZIP of the wrong shape shows Enter a valid ZIP code",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-13 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-13 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Pick \"United States\" in Country.",
+   "Type \"ST-S3-13 Spokane\" in Name.",
+   "Type \"313 Division Street\" in Address 1.",
+   "Type \"Spokane\" in City.",
+   "Pick \"Washington\" in State/Province.",
+   "Type \"9920\" in ZIP/Postal Code.",
+   "Click \"Save\".",
+   "Change ZIP/Postal Code to \"99201-1234\".",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Country reads \"United States\"."
+   ],
+   "6": [
+    "Name shows \"ST-S3-13 Spokane\"."
+   ],
+   "7": [
+    "Address 1 shows \"313 Division Street\"."
+   ],
+   "8": [
+    "City shows \"Spokane\"."
+   ],
+   "9": [
+    "State/Province shows \"Washington\"."
+   ],
+   "10": [
+    "ZIP/Postal Code shows \"9920\"."
+   ],
+   "11": [
+    "\"Enter a valid ZIP code\" shows under ZIP/Postal Code and the window stays open."
+   ],
+   "12": [
+    "ZIP/Postal Code reads \"99201-1234\"."
+   ],
+   "13": [
+    "The window closes: \"99201-1234\" is accepted.",
+    "\"ST-S3-13 Spokane\" is in the Ship To list."
+   ]
+  }
+ },
+ {
+  "id": "10005578",
+  "item": "370967",
+  "title": "A Canadian postal code is shown in capitals with one space",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-14 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-14 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"t2c4m5\" in ZIP/Postal Code.",
+   "Click in the Name field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "ZIP/Postal Code reads \"t2c4m5\"."
+   ],
+   "6": [
+    "ZIP/Postal Code now reads \"T2C 4M5\"."
+   ]
+  }
+ },
+ {
+  "id": "10005579",
+  "item": "370968",
+  "title": "A nine-digit US ZIP gets a hyphen on leaving the field",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-15 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-15 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Pick \"United States\" in Country.",
+   "Type \"992011234\" in ZIP/Postal Code.",
+   "Click in the Name field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Country reads \"United States\"."
+   ],
+   "6": [
+    "ZIP/Postal Code reads \"992011234\"."
+   ],
+   "7": [
+    "ZIP/Postal Code now reads \"99201-1234\"."
+   ]
+  }
+ },
+ {
+  "id": "10005580",
+  "item": "370969",
+  "title": "Contact Phone is optional and formatted like the customer's phone",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-16 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-16 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"2505550116\" in Contact Phone.",
+   "Clear Contact Phone.",
+   "Type \"ST-S3-16 Yard\" in Name.",
+   "Type \"316 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 5B6\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "The digits are shown in the same format the Edit Customer window gives the same digits for a Canadian customer's phone."
+   ],
+   "6": [
+    "Contact Phone is empty."
+   ],
+   "7": [
+    "Name shows \"ST-S3-16 Yard\"."
+   ],
+   "8": [
+    "Address 1 shows \"316 Bernard Avenue\"."
+   ],
+   "9": [
+    "City shows \"Kelowna\"."
+   ],
+   "10": [
+    "ZIP/Postal Code shows \"V1Y 5B6\"."
+   ],
+   "11": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "12": [
+    "The window closes with no error: Contact Phone is optional.",
+    "\"ST-S3-16 Yard\" is in the Ship To list."
+   ]
+  }
+ },
+ {
+  "id": "10005581",
+  "item": "370970",
+  "title": "Saving with every field empty shows Required under each required field",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-17 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-17 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click \"Save\" without typing anything.",
+   "Click \"Cancel\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "\"Required\" shows under Name, Address 1, City, ZIP/Postal Code and State/Province.",
+    "The window stays open."
+   ],
+   "6": [
+    "The Add Address window closes.",
+    "The Ship To list has no new address: only the customer row and \"Add Address\"."
+   ]
+  }
+ },
+ {
+  "id": "10005582",
+  "item": "370971",
+  "title": "A second address at the same street, city and postal code is refused",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-18 Shop\", in Canada, with a saved Ship To address \"ST-S3-18 Yard\" at 318 Bernard Avenue, Kelowna, British Columbia V1Y 5B8."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-18 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-18 Copy\" in Name.",
+   "Type \"318 BERNARD avenue\" in Address 1, with two spaces after \"318\".",
+   "Type \"KELOWNA\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"v1y5b8\" in ZIP/Postal Code.",
+   "Click \"Save\".",
+   "Change City to \"Vernon\".",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-18 Copy\"."
+   ],
+   "6": [
+    "Address 1 shows \"318 BERNARD avenue\"."
+   ],
+   "7": [
+    "City shows \"KELOWNA\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"v1y5b8\"."
+   ],
+   "10": [
+    "\"Already saved as ST-S3-18 Yard\" shows under Address 1 and the window stays open."
+   ],
+   "11": [
+    "City reads \"Vernon\"."
+   ],
+   "12": [
+    "The window closes: with a different city it is a new address.",
+    "The Ship To list shows both \"ST-S3-18 Yard\" and \"ST-S3-18 Copy\"."
+   ]
+  }
+ },
+ {
+  "id": "10005583",
+  "item": "370972",
+  "title": "Saving the customer's own address asks to use This customer instead",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-19 Shop\", whose own address is 319 Bernard Avenue, Kelowna, British Columbia V1Y 5B9, Canada, with no Address 2."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-19 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-19 Same\" in Name.",
+   "Type \"319, BERNARD Avenue\" in Address 1.",
+   "Type \"kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y5B9\" in ZIP/Postal Code.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-19 Same\"."
+   ],
+   "6": [
+    "Address 1 shows \"319, BERNARD Avenue\"."
+   ],
+   "7": [
+    "City shows \"kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1Y5B9\"."
+   ],
+   "10": [
+    "The window asks \"This is the customer's own address. Use This customer instead?\" with \"Keep This Address\" and \"Use This Customer\"."
+   ]
+  }
+ },
+ {
+  "id": "10005584",
+  "item": "370973",
+  "title": "Keep This Address saves the customer's own address as typed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-20 Shop\", whose own address is 320 Bernard Avenue, Kelowna, British Columbia V1Y 6A1, Canada, with no Address 2."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-20 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-20 Same\" in Name.",
+   "Type \"320 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6A1\" in ZIP/Postal Code.",
+   "Click \"Save\".",
+   "Click \"Keep This Address\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-20 Same\"."
+   ],
+   "6": [
+    "Address 1 shows \"320 Bernard Avenue\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1Y 6A1\"."
+   ],
+   "10": [
+    "The question \"This is the customer's own address. Use This customer instead?\" shows."
+   ],
+   "11": [
+    "The window closes.",
+    "\"ST-S3-20 Same\" is in the Ship To list."
+   ]
+  }
+ },
+ {
+  "id": "10005585",
+  "item": "370974",
+  "title": "Use This Customer sets the work order's Ship To to This customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-21 Shop\", whose own address is 321 Bernard Avenue, Kelowna, British Columbia V1Y 6A2, Canada, with no Address 2, and a saved Ship To address \"ST-S3-21 Yard\" at 421 Bernard Avenue, Kelowna, British Columbia V1Y 6B2.",
+   "Have an Estimate work order for \"ST-S3-21 Shop\" created for this test whose Ship To is \"ST-S3-21 Yard\" (work order ST-S3-21)."
+  ],
+  "steps": [
+   "Open work order ST-S3-21 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-21 Same\" in Name.",
+   "Type \"321 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6A2\" in ZIP/Postal Code.",
+   "Click \"Save\".",
+   "Click \"Use This Customer\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S3-21 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-S3-21 Yard\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-21 Same\"."
+   ],
+   "6": [
+    "Address 1 shows \"321 Bernard Avenue\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1Y 6A2\"."
+   ],
+   "10": [
+    "The question \"This is the customer's own address. Use This customer instead?\" shows."
+   ],
+   "11": [
+    "The window closes.",
+    "The \"Ship To\" field reads \"This customer\".",
+    "\"ST-S3-21 Same\" is not added to the Ship To list."
+   ]
+  }
+ },
+ {
+  "id": "10005586",
+  "item": "370975",
+  "title": "Add Address closes at once on X, Cancel or Escape when nothing changed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-22 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-22 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Press Escape.",
+   "Click \"Add Address\" in the Ship To list.",
+   "Click \"Cancel\".",
+   "Click \"Add Address\" in the Ship To list.",
+   "Click the close X of the Add Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "The Add Address window closes at once, with no question. Edit Customer stays open."
+   ],
+   "6": [
+    "The Add Address window opens."
+   ],
+   "7": [
+    "The Add Address window closes at once, with no question."
+   ],
+   "8": [
+    "The Add Address window opens."
+   ],
+   "9": [
+    "The Add Address window closes at once, with no question."
+   ]
+  }
+ },
+ {
+  "id": "10005587",
+  "item": "370976",
+  "title": "Add Address asks before closing after a change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-23 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-23 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-23 Yard\" in Name.",
+   "Press Escape."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name reads \"ST-S3-23 Yard\"."
+   ],
+   "6": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ]
+  }
+ },
+ {
+  "id": "10005588",
+  "item": "370977",
+  "title": "A click outside Add Address never closes it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-24 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-24 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-24 Yard\" in Name.",
+   "Click on the darkened page outside the Add Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name reads \"ST-S3-24 Yard\"."
+   ],
+   "6": [
+    "The Add Address window stays open and Name still reads \"ST-S3-24 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005589",
+  "item": "370978",
+  "title": "Picking an Address 1 suggestion fills the address and an empty Name",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-25 Shop\", in Canada.",
+   "The address suggestion service works on the build under test."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-25 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type a real street near the test location into Address 1, for this test \"1960 Spall Road\".",
+   "Pick the first suggestion."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Address suggestions open under Address 1."
+   ],
+   "6": [
+    "Address 1, City, State/Province, ZIP/Postal Code and Country are filled from the suggestion.",
+    "Name, which was empty, is filled in too."
+   ]
+  }
+ },
+ {
+  "id": "10005590",
+  "item": "370979",
+  "title": "An Address 1 suggestion keeps a Name that was already typed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-26 Shop\", in Canada.",
+   "The address suggestion service works on the build under test."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-26 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-26 Yard\" in Name.",
+   "Type \"1960 Spall Road\" in Address 1.",
+   "Pick the first suggestion."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name reads \"ST-S3-26 Yard\"."
+   ],
+   "6": [
+    "Address suggestions open under Address 1."
+   ],
+   "7": [
+    "Address 1, City, State/Province, ZIP/Postal Code and Country are filled.",
+    "Name still reads \"ST-S3-26 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005591",
+  "item": "370980",
+  "title": "In Edit Address Name offers address suggestions, not other customers",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "The address suggestion service works on the build under test.",
+   "Have a customer created for this test, \"ST-S3-27 Shop\", in Canada, with a saved Ship To address \"ST-S3-27 Yard\" at 327 Bernard Avenue, Kelowna, British Columbia V1Y 6A7.",
+   "Have another customer created for this test, \"ST-S3-27 Spall Fleet\", so a name search for \"Spall\" would find a customer."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-27 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S3-27 Yard\".",
+   "Replace Name with \"1960 Spall\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address suggestions open under Name.",
+    "No \"From other customers\" heading shows, and \"ST-S3-27 Spall Fleet\" is not offered."
+   ]
+  }
+ },
+ {
+  "id": "10005592",
+  "item": "370981",
+  "title": "Typing in Country after a pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-28 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-28 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click the \"Country\" field.",
+   "Type \"mex\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "The country list opens; Country reads \"Canada\"."
+   ],
+   "6": [
+    "The list shows countries matching \"mex\" (\"Mexico\"); the typing did not add to \"Canada\"."
+   ]
+  }
+ },
+ {
+  "id": "10005593",
+  "item": "370982",
+  "title": "On a phone Add Address shows one column with full-width buttons",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Use a phone, or a browser window 390 pixels wide.",
+   "Have a customer created for this test, \"ST-S3-29 Shop\", in Canada.",
+   "Have an Estimate work order for \"ST-S3-29 Shop\" created for this test (work order ST-S3-29)."
+  ],
+  "steps": [
+   "Open work order ST-S3-29 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Tap the \"Ship To\" field.",
+   "Tap \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S3-29 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field shows under Bill To."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window shows every field in one column (City and ZIP/Postal Code one under the other).",
+    "\"Cancel\" and \"Save\" are stacked, each the full width of the window."
+   ]
+  }
+ },
+ {
+  "id": "10005883",
+  "item": "371240",
+  "title": "A held address in Edit Customer already counts for the duplicate check",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-33 Shop\", in Canada, with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-33 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-33 Yard\" in Name.",
+   "Type \"333 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6N3\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-33 Copy\" in Name.",
+   "Type \"333 bernard avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y6N3\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-33 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"333 Bernard Avenue\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1Y 6N3\"."
+   ],
+   "10": [
+    "The Add Address window closes.",
+    "The Edit Customer window stays open: nothing is saved to the customer yet."
+   ],
+   "11": [
+    "The Ship To list opens with \"ST-S3-33 Yard\" listed."
+   ],
+   "12": [
+    "The \"Add Address\" window opens."
+   ],
+   "13": [
+    "Name shows \"ST-S3-33 Copy\"."
+   ],
+   "14": [
+    "Address 1 shows \"333 bernard avenue\"."
+   ],
+   "15": [
+    "City shows \"Kelowna\"."
+   ],
+   "16": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "17": [
+    "ZIP/Postal Code shows \"V1Y6N3\"."
+   ],
+   "18": [
+    "\"Already saved as ST-S3-33 Yard\" shows under Address 1 and the window stays open."
+   ]
+  }
+ },
+ {
+  "id": "10005884",
+  "item": "371241",
+  "title": "In New Customer an address equal to the one typed above asks about This customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'."
+  ],
+  "steps": [
+   "Click Customers in the top menu.",
+   "Click \"New Customer\".",
+   "Type \"ST-S3-34 Shop\" in Name.",
+   "Type \"334 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6N4\" in ZIP/Postal Code.",
+   "Pick \"Canada\" in Country.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-34 Same\" in Name.",
+   "Type \"334 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6N4\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer list opens."
+   ],
+   "2": [
+    "The New Customer window opens."
+   ],
+   "3": [
+    "Name shows \"ST-S3-34 Shop\"."
+   ],
+   "4": [
+    "Address 1 shows \"334 Bernard Avenue\"."
+   ],
+   "5": [
+    "City shows \"Kelowna\"."
+   ],
+   "6": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "7": [
+    "ZIP/Postal Code shows \"V1Y 6N4\"."
+   ],
+   "8": [
+    "Country shows \"Canada\"."
+   ],
+   "9": [
+    "The Ship To list opens."
+   ],
+   "10": [
+    "The \"Add Address\" window opens."
+   ],
+   "11": [
+    "Name shows \"ST-S3-34 Same\"."
+   ],
+   "12": [
+    "Address 1 shows \"334 Bernard Avenue\"."
+   ],
+   "13": [
+    "City shows \"Kelowna\"."
+   ],
+   "14": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "15": [
+    "ZIP/Postal Code shows \"V1Y 6N4\"."
+   ],
+   "16": [
+    "\"This is the customer's own address. Use This customer instead?\" shows, with \"Keep This Address\" and \"Use This Customer\"."
+   ]
+  }
+ },
+ {
+  "id": "10005885",
+  "item": "371242",
+  "title": "Contact Phone for Germany keeps the digits exactly as typed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-35 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-35 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Pick \"Germany\" in Country.",
+   "Type \"4930123456\" in Contact Phone."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Country reads \"Germany\"."
+   ],
+   "6": [
+    "Contact Phone reads \"4930123456\" exactly as typed, with no brackets, dashes or spaces added."
+   ]
+  }
+ },
+ {
+  "id": "10005904",
+  "item": "371272",
+  "title": "Contact Phone for Australia uses the app's Australia phone format",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-36 Shop\", in Australia, with the address 36 Harbour Street, Sydney, New South Wales 2000 and its Phone typed as 0298765432."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-36 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"0298765432\" in Contact Phone."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens.",
+    "Phone shows the customer's phone in the app's phone format for Australia; note exactly how it reads."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens with Country \"Australia\"."
+   ],
+   "5": [
+    "Contact Phone reads exactly as the customer's Phone read in Step 2, with the same brackets, spaces or dashes."
+   ]
+  }
+ },
+ {
+  "id": "10005905",
+  "item": "371273",
+  "title": "Contact Phone for New Zealand uses the app's New Zealand phone format",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-37 Shop\", in New Zealand, with the address 37 Queen Street, Auckland, Auckland 1010 and its Phone typed as 093791234."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-37 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"093791234\" in Contact Phone."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens.",
+    "Phone shows the customer's phone in the app's phone format for New Zealand; note exactly how it reads."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens with Country \"New Zealand\"."
+   ],
+   "5": [
+    "Contact Phone reads exactly as the customer's Phone read in Step 2, with the same brackets, spaces or dashes."
+   ]
+  }
+ },
+ {
+  "id": "10005919",
+  "item": "383934",
+  "title": "A new saved address with a Name the customer already uses is refused",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-38 Shop\", in Canada, with a saved Ship To address \"ST-S3-38 Yard\" at 338 Bernard Avenue, Kelowna, British Columbia V1Y 6N8.",
+   "Have an Estimate work order for \"ST-S3-38 Shop\" created for this test (work order ST-S3-38)."
+  ],
+  "steps": [
+   "Open work order ST-S3-38 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"st-s3-38 YARD\" in Name, with two spaces after \"st-s3-38\".",
+   "Type \"4338 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1W 1X4\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\".",
+   "Change Name to \"ST-S3-38 Lake Yard\".",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S3-38 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens with \"ST-S3-38 Yard\" listed."
+   ],
+   "4": [
+    "The Add Address window opens with \"Save to this customer's Ship To addresses\" ticked."
+   ],
+   "5": [
+    "Name shows \"st-s3-38 YARD\"."
+   ],
+   "6": [
+    "Address 1 shows \"4338 Lakeshore Road\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1W 1X4\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "\"Name already used\" shows under Name: capitals and extra spaces are ignored, so the Name matches \"ST-S3-38 Yard\".",
+    "The window stays open."
+   ],
+   "11": [
+    "Name shows \"ST-S3-38 Lake Yard\"."
+   ],
+   "12": [
+    "The window closes and the \"Ship To\" field reads \"ST-S3-38 Lake Yard\" with \"4338 Lakeshore Road, Kelowna\" under it."
+   ]
+  }
+ },
+ {
+  "id": "10005920",
+  "item": "383935",
+  "title": "Renaming a saved address to another saved address's Name is refused",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-39 Shop\", in Canada, with two saved Ship To addresses: \"ST-S3-39 North Yard\" at 339 Bernard Avenue, Kelowna, British Columbia V1Y 6N9, and \"ST-S3-39 South Yard\" at 4339 Lakeshore Road, Kelowna, British Columbia V1W 1X5.",
+   "Have an Estimate work order for \"ST-S3-39 Shop\" created for this test whose Ship To reads \"This customer\", so no open work order uses either address and an edit saves without asking (work order ST-S3-39)."
+  ],
+  "steps": [
+   "Open work order ST-S3-39 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S3-39 South Yard\".",
+   "Change Name to \"ST-S3-39 North Yard\".",
+   "Click \"Save\".",
+   "Change Name to \"ST-S3-39 South Lot\".",
+   "Click \"Save\".",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S3-39 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list shows \"ST-S3-39 North Yard\" and \"ST-S3-39 South Yard\", each with an edit icon."
+   ],
+   "4": [
+    "The Edit Address window opens with Name \"ST-S3-39 South Yard\"."
+   ],
+   "5": [
+    "Name shows \"ST-S3-39 North Yard\"."
+   ],
+   "6": [
+    "\"Name already used\" shows under Name.",
+    "The window stays open."
+   ],
+   "7": [
+    "Name shows \"ST-S3-39 South Lot\"."
+   ],
+   "8": [
+    "The window closes."
+   ],
+   "9": [
+    "The Ship To list shows \"ST-S3-39 North Yard\" and \"ST-S3-39 South Lot\", and \"ST-S3-39 North Yard\" is listed once."
+   ]
+  }
+ },
+ {
+  "id": "10005925",
+  "item": "383943",
+  "title": "A second address held in Edit Customer with the same Name is refused",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-40 Shop\", in Canada, with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-40 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-40 Yard\" in Name.",
+   "Type \"340 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6P0\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-40 Yard\" in Name.",
+   "Type \"4340 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1W 1X8\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Change Name to \"ST-S3-40 Lake Yard\".",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-40 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"340 Bernard Avenue\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1Y 6P0\"."
+   ],
+   "10": [
+    "The Add Address window closes.",
+    "The Edit Customer window stays open."
+   ],
+   "11": [
+    "The Ship To list opens with \"ST-S3-40 Yard\" listed."
+   ],
+   "12": [
+    "The \"Add Address\" window opens."
+   ],
+   "13": [
+    "Name shows \"ST-S3-40 Yard\"."
+   ],
+   "14": [
+    "Address 1 shows \"4340 Lakeshore Road\"."
+   ],
+   "15": [
+    "City shows \"Kelowna\"."
+   ],
+   "16": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "17": [
+    "ZIP/Postal Code shows \"V1W 1X8\"."
+   ],
+   "18": [
+    "\"Name already used\" shows under Name: the address held above already has the Name \"ST-S3-40 Yard\", although Edit Customer is not saved yet.",
+    "The Add Address window stays open."
+   ],
+   "19": [
+    "Name shows \"ST-S3-40 Lake Yard\"."
+   ],
+   "20": [
+    "The Add Address window closes and the Edit Customer window stays open."
+   ],
+   "21": [
+    "The list shows \"ST-S3-40 Yard\" and \"ST-S3-40 Lake Yard\", and \"ST-S3-40 Yard\" is listed once."
+   ]
+  }
+ },
+ {
+  "id": "10005926",
+  "item": "383944",
+  "title": "An address held in Edit Customer with a saved address's Name is refused",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-41 Shop\", in Canada, with a saved Ship To address \"ST-S3-41 Yard\" at 341 Bernard Avenue, Kelowna, British Columbia V1Y 6P1."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-41 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-41 Yard\" in Name.",
+   "Type \"4341 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1W 1X6\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Change Name to \"ST-S3-41 Lake Yard\".",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens with \"ST-S3-41 Yard\" listed."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-41 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"4341 Lakeshore Road\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1W 1X6\"."
+   ],
+   "10": [
+    "\"Name already used\" shows under Name: the saved address already has the Name \"ST-S3-41 Yard\". The check comes now, not at the Edit Customer window's Save.",
+    "The Add Address window stays open."
+   ],
+   "11": [
+    "Name shows \"ST-S3-41 Lake Yard\"."
+   ],
+   "12": [
+    "The Add Address window closes and the Edit Customer window stays open."
+   ],
+   "13": [
+    "The list shows \"ST-S3-41 Yard\" and \"ST-S3-41 Lake Yard\", and \"ST-S3-41 Yard\" is listed once."
+   ]
+  }
+ },
+ {
+  "id": "10005927",
+  "item": "383945",
+  "title": "A one-off address may use a Name a saved address already has",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-42 Shop\", in Canada, with a saved Ship To address \"ST-S3-42 Yard\" at 342 Bernard Avenue, Kelowna, British Columbia V1Y 6P2, and no default Ship To.",
+   "Have an Estimate work order for \"ST-S3-42 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S3-42)."
+  ],
+  "steps": [
+   "Open work order ST-S3-42 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Untick \"Save to this customer's Ship To addresses\".",
+   "Type \"ST-S3-42 Yard\" in Name.",
+   "Type \"4342 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1W 1X7\" in ZIP/Postal Code.",
+   "Click \"Save\".",
+   "Reload the page.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S3-42 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows and the \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The Ship To list opens with \"ST-S3-42 Yard\" listed."
+   ],
+   "4": [
+    "The Add Address window opens with \"Save to this customer's Ship To addresses\" ticked."
+   ],
+   "5": [
+    "The box is unticked."
+   ],
+   "6": [
+    "Name shows \"ST-S3-42 Yard\"."
+   ],
+   "7": [
+    "Address 1 shows \"4342 Lakeshore Road\"."
+   ],
+   "8": [
+    "City shows \"Kelowna\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "ZIP/Postal Code shows \"V1W 1X7\"."
+   ],
+   "11": [
+    "The window closes with no \"Name already used\" message: a one-off address may use any Name.",
+    "The \"Ship To\" field reads \"ST-S3-42 Yard\" with \"4342 Lakeshore Road, Kelowna\" under it, the one-off's street, not the saved address's 342 Bernard Avenue."
+   ],
+   "12": [
+    "Work order ST-S3-42 opens again."
+   ],
+   "13": [
+    "The \"Ship To\" field still reads \"ST-S3-42 Yard\" with \"4342 Lakeshore Road, Kelowna\" under it: the one-off is saved on this work order."
+   ],
+   "14": [
+    "Right after the \"ST-S3-42 Shop\" row, a row reads \"ST-S3-42 Yard\" with \"Kelowna, BC\", a check mark and an edit icon: the one-off for this work order.",
+    "The saved address \"ST-S3-42 Yard\" follows it without a check mark, and is listed once as a saved address."
+   ]
+  }
+ },
+ {
+  "id": "10005928",
+  "item": "383946",
+  "title": "An address held in Edit Asset with a saved address's Name is refused",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
+   "Have a customer created for this test, \"ST-S3-43 Shop\", in Canada, with an asset \"ST-S3-43 Unit\" and a saved Ship To address \"ST-S3-43 Site\" at 343 Main Street, Vernon, British Columbia V1T 3C3."
+  ],
+  "steps": [
+   "Open asset \"ST-S3-43 Unit\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-43 Site\" in Name.",
+   "Type \"443 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 3C4\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Change Name to \"ST-S3-43 North Site\".",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The asset page opens."
+   ],
+   "2": [
+    "The Edit Asset window opens."
+   ],
+   "3": [
+    "The list shows the customer row, \"ST-S3-43 Site\" and \"Add Address\"."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-43 Site\"."
+   ],
+   "6": [
+    "Address 1 shows \"443 Main Street\"."
+   ],
+   "7": [
+    "City shows \"Vernon\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1T 3C4\"."
+   ],
+   "10": [
+    "\"Name already used\" shows under Name: the saved address already has the Name \"ST-S3-43 Site\". The check comes now, not at the Edit Asset window's Save.",
+    "The Add Address window stays open."
+   ],
+   "11": [
+    "Name shows \"ST-S3-43 North Site\"."
+   ],
+   "12": [
+    "The Add Address window closes and the \"Ship To\" field reads \"ST-S3-43 North Site\"."
+   ],
+   "13": [
+    "The list shows \"ST-S3-43 Site\" and \"ST-S3-43 North Site\", and \"ST-S3-43 Site\" is listed once."
+   ]
+  }
+ },
+ {
+  "id": "10005929",
+  "item": "383947",
+  "title": "Deleting a saved address frees its Name for a new address that Save keeps",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-44 Shop\", in Canada, with one saved Ship To address \"ST-S3-44 Yard\" at 344 Bernard Avenue, Kelowna, British Columbia V1Y 6P4."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-44 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-S3-44 Yard\".",
+   "Click \"Delete\".",
+   "Click \"Delete\" in the Delete Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-44 Yard\" in Name.",
+   "Type \"4344 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1W 1Y2\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S3-44 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens with \"ST-S3-44 Yard\" listed."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens for \"ST-S3-44 Yard\"."
+   ],
+   "5": [
+    "A \"Delete Address\" window opens asking to delete the Ship To address \"ST-S3-44 Yard\"."
+   ],
+   "6": [
+    "The Edit Address window closes and the Edit Customer window stays open."
+   ],
+   "7": [
+    "The Ship To list opens and \"ST-S3-44 Yard\" is no longer listed."
+   ],
+   "8": [
+    "The \"Add Address\" window opens."
+   ],
+   "9": [
+    "Name shows \"ST-S3-44 Yard\"."
+   ],
+   "10": [
+    "Address 1 shows \"4344 Lakeshore Road\"."
+   ],
+   "11": [
+    "City shows \"Kelowna\"."
+   ],
+   "12": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "13": [
+    "ZIP/Postal Code shows \"V1W 1Y2\"."
+   ],
+   "14": [
+    "No \"Name already used\" message shows: deleting \"ST-S3-44 Yard\" freed its Name, although Edit Customer is not saved yet.",
+    "The Add Address window closes and the Edit Customer window stays open."
+   ],
+   "15": [
+    "The list shows \"ST-S3-44 Yard\" once."
+   ],
+   "16": [
+    "The Edit Customer window closes with no error and no \"Name already used\" message."
+   ],
+   "17": [
+    "The Edit Customer window opens."
+   ],
+   "18": [
+    "The list shows \"ST-S3-44 Yard\" once."
+   ],
+   "19": [
+    "The Edit Address window opens and Address 1 shows \"4344 Lakeshore Road\", not \"344 Bernard Avenue\"."
+   ]
+  }
+ },
+ {
+  "id": "10005930",
+  "item": "383948",
+  "title": "Renaming a saved address frees its old Name for a new address that Save keeps",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-45 Shop\", in Canada, with one saved Ship To address \"ST-S3-45 Yard\" at 345 Bernard Avenue, Kelowna, British Columbia V1Y 6P5."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-45 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-S3-45 Yard\".",
+   "Change Name to \"ST-S3-45 Old Yard\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-45 Yard\" in Name.",
+   "Type \"4345 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1W 1Y3\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S3-45 Old Yard\".",
+   "Click the close X of the Edit Address window, then click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S3-45 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens with \"ST-S3-45 Yard\" listed."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens for \"ST-S3-45 Yard\"."
+   ],
+   "5": [
+    "Name shows \"ST-S3-45 Old Yard\"."
+   ],
+   "6": [
+    "The Edit Address window closes and the Edit Customer window stays open."
+   ],
+   "7": [
+    "The Ship To list shows \"ST-S3-45 Old Yard\", and \"ST-S3-45 Yard\" is no longer listed."
+   ],
+   "8": [
+    "The \"Add Address\" window opens."
+   ],
+   "9": [
+    "Name shows \"ST-S3-45 Yard\"."
+   ],
+   "10": [
+    "Address 1 shows \"4345 Lakeshore Road\"."
+   ],
+   "11": [
+    "City shows \"Kelowna\"."
+   ],
+   "12": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "13": [
+    "ZIP/Postal Code shows \"V1W 1Y3\"."
+   ],
+   "14": [
+    "No \"Name already used\" message shows: renaming the saved address freed the Name, although Edit Customer is not saved yet.",
+    "The Add Address window closes and the Edit Customer window stays open."
+   ],
+   "15": [
+    "The list shows \"ST-S3-45 Old Yard\" and \"ST-S3-45 Yard\", each once."
+   ],
+   "16": [
+    "The Edit Customer window closes with no error and no \"Name already used\" message."
+   ],
+   "17": [
+    "The Edit Customer window opens."
+   ],
+   "18": [
+    "The list shows \"ST-S3-45 Old Yard\" and \"ST-S3-45 Yard\", each once."
+   ],
+   "19": [
+    "The Edit Address window opens and Address 1 shows \"345 Bernard Avenue\"."
+   ],
+   "20": [
+    "The Ship To list opens."
+   ],
+   "21": [
+    "The Edit Address window opens and Address 1 shows \"4345 Lakeshore Road\"."
+   ]
+  }
+ },
+ {
+  "id": "10005931",
+  "item": "396623",
+  "title": "Add, delete, then rename to the freed Name in Edit Customer all save together",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S3-46 Shop\", in Canada, with one saved Ship To address \"ST-S3-46 Yard\" at 346 Bernard Avenue, Kelowna, British Columbia V1Y 6P6."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-46 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S3-46 North Yard\" in Name.",
+   "Type \"4346 Lakeshore Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1W 1Y6\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-S3-46 Yard\".",
+   "Click \"Delete\".",
+   "Click \"Delete\" in the Delete Address window.",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-S3-46 North Yard\".",
+   "Change Name to \"ST-S3-46 Yard\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S3-46 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens with \"ST-S3-46 Yard\" listed."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S3-46 North Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"4346 Lakeshore Road\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1W 1Y6\"."
+   ],
+   "10": [
+    "The Add Address window closes and the Edit Customer window stays open."
+   ],
+   "11": [
+    "The list shows \"ST-S3-46 Yard\" and \"ST-S3-46 North Yard\"."
+   ],
+   "12": [
+    "The \"Edit Address\" window opens for \"ST-S3-46 Yard\"."
+   ],
+   "13": [
+    "A \"Delete Address\" window opens asking to delete the Ship To address \"ST-S3-46 Yard\"."
+   ],
+   "14": [
+    "The Edit Address window closes and the Edit Customer window stays open."
+   ],
+   "15": [
+    "The list shows \"ST-S3-46 North Yard\", and \"ST-S3-46 Yard\" is no longer listed."
+   ],
+   "16": [
+    "The \"Edit Address\" window opens for \"ST-S3-46 North Yard\"."
+   ],
+   "17": [
+    "Name shows \"ST-S3-46 Yard\"."
+   ],
+   "18": [
+    "No \"Name already used\" message shows.",
+    "The Edit Address window closes and the Edit Customer window stays open."
+   ],
+   "19": [
+    "The Edit Customer window closes with no error and no \"Name already used\" message."
+   ],
+   "20": [
+    "The Edit Customer window opens."
+   ],
+   "21": [
+    "The list shows one address, \"ST-S3-46 Yard\"."
+   ],
+   "22": [
+    "The Edit Address window opens and Address 1 shows \"4346 Lakeshore Road\", not \"346 Bernard Avenue\"."
+   ]
+  }
+ },
+ {
+  "id": "10007889",
+  "item": "712489",
+  "title": "Two suites in the same building can both be saved",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V37-1 Shop\", in Canada, with a saved Ship To address \"ST-V37-1 Suite 100\" at 3701 Bernard Avenue, Address 2 \"Suite 100\", Kelowna, British Columbia V1Y 6N7."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V37-1 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V37-1 Suite 200\" in Name.",
+   "Type \"3701 Bernard Avenue\" in Address 1.",
+   "Click the + beside Address 1.",
+   "Type \"Suite 200\" in Address 2.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 6N7\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card again (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V37-1 Suite 200\"."
+   ],
+   "6": [
+    "Address 1 shows \"3701 Bernard Avenue\"."
+   ],
+   "7": [
+    "An \"Address 2\" field shows."
+   ],
+   "8": [
+    "Address 2 shows \"Suite 200\"."
+   ],
+   "9": [
+    "City shows \"Kelowna\"."
+   ],
+   "10": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "11": [
+    "ZIP/Postal Code shows \"V1Y 6N7\"."
+   ],
+   "12": [
+    "No \"Already saved as\" message shows.",
+    "The window closes and the \"Ship To\" field reads \"ST-V37-1 Suite 200\"."
+   ],
+   "13": [
+    "The Edit Customer window closes."
+   ],
+   "14": [
+    "The Edit Customer window opens."
+   ],
+   "15": [
+    "The list shows both \"ST-V37-1 Suite 100\" and \"ST-V37-1 Suite 200\"."
+   ]
+  }
+ },
+ {
+  "id": "10007890",
+  "item": "712490",
+  "title": "The same suite in the same building is refused, however it is typed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V37-2 Shop\", in Canada, with a saved Ship To address \"ST-V37-2 Suite 100\" at 3702 Bernard Avenue, Address 2 \"Suite 100\", Kelowna, British Columbia V1Z 3B2."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V37-2 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V37-2 Copy\" in Name.",
+   "Type \"3702 bernard avenue\" in Address 1.",
+   "Click the + beside Address 1.",
+   "Type \"SUITE 100\" in Address 2.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z3B2\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the x beside Address 2.",
+   "Click \"Save\" in the Add Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V37-2 Copy\"."
+   ],
+   "6": [
+    "Address 1 shows \"3702 bernard avenue\"."
+   ],
+   "7": [
+    "An \"Address 2\" field shows."
+   ],
+   "8": [
+    "Address 2 shows \"SUITE 100\"."
+   ],
+   "9": [
+    "City shows \"Kelowna\"."
+   ],
+   "10": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "11": [
+    "ZIP/Postal Code shows \"V1Z3B2\"."
+   ],
+   "12": [
+    "\"Already saved as ST-V37-2 Suite 100\" shows under Address 1 and the window stays open.",
+    "Capitals and extra spaces in Address 2 make no difference."
+   ],
+   "13": [
+    "Address 2 is cleared and hidden."
+   ],
+   "14": [
+    "The window closes: with no Address 2 it is another address, and the \"Ship To\" field reads \"ST-V37-2 Copy\"."
+   ]
+  }
+ },
+ {
+  "id": "10007893",
+  "item": "712491",
+  "title": "An address can't be edited onto another saved one, but another suite is fine",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V37-5 Shop\", in Canada, with two saved Ship To addresses, used by no work order or part sale: \"ST-V37-5 Suite 100\" at 3705 Bernard Avenue, Address 2 \"Suite 100\", Kelowna, British Columbia V1Z 3B5, and \"ST-V37-5 Suite 200\" at the same address with Address 2 \"Suite 200X\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V37-5 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V37-5 Suite 200\".",
+   "Change Address 2 to \"Suite 100\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Change Address 2 to \"Suite 200\".",
+   "Click \"Save\" in the Edit Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 2 shows \"Suite 100\"."
+   ],
+   "6": [
+    "\"Already saved as ST-V37-5 Suite 100\" shows under Address 1 and the window stays open."
+   ],
+   "7": [
+    "Address 2 shows \"Suite 200\"."
+   ],
+   "8": [
+    "The window closes with no \"Already saved as\" message."
+   ]
+  }
+ }
+]

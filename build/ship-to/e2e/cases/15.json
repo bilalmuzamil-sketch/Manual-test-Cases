@@ -1,0 +1,50 @@
+[
+ {
+  "id": "10005777",
+  "item": "371145",
+  "title": "The portal invoice page shows the printed invoice with its Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "The customer portal is in use, and the customer below has a contact with an email address you can open and \"Customer Portal Access\" ticked.",
+   "Have a customer created for this test, \"ST-S15-1 Shop\", with a portal contact \"ST-S15-1 Contact\" and a saved Ship To address \"ST-S15-1 Yard\" at 1501 Ellis Street, Kelowna, British Columbia V1Y 9J1.",
+   "Have a work order for \"ST-S15-1 Shop\" created for this test with Ship To \"ST-S15-1 Yard\", invoiced (work order ST-S15-1)."
+  ],
+  "steps": [
+   "Sign in to the customer portal as \"ST-S15-1 Contact\" (the \"Accept Invitation\" button in the invitation email opens it the first time: set a password there and click \"Register\"; later, use its sign-in page).",
+   "Click Invoices in the left menu, then the row of work order ST-S15-1's invoice.",
+   "Click the printer icon at the top right of the invoice page; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The portal opens."
+   ],
+   "2": [
+    "The invoice page shows the printed invoice, with a Ship To block reading \"ST-S15-1 Yard\" and \"1501 Ellis Street\". The page has no Ship To field or column of its own."
+   ],
+   "3": [
+    "The PDF shows a Ship To block with \"ST-S15-1 Yard\" and \"1501 Ellis Street\"."
+   ]
+  }
+ },
+ {
+  "id": "10005778",
+  "item": "371146",
+  "title": "Portal users cannot set or change a Ship To",
+  "pre": [
+   "The customer portal is in use, and the customer below has a contact with an email address you can open and \"Customer Portal Access\" ticked.",
+   "Have a customer created for this test, \"ST-S15-2 Shop\", with a portal contact \"ST-S15-2 Contact\", and an Estimate work order for it created for this test, whose line needs approval, sent to the portal for approval with the \"Send to Portal\" icon (work order ST-S15-2)."
+  ],
+  "steps": [
+   "Sign in to the customer portal as \"ST-S15-2 Contact\" (the \"Accept Invitation\" button in the invitation email opens it the first time: set a password there and click \"Register\"; later, use its sign-in page).",
+   "Click Approvals in the left menu, then the row of work order ST-S15-2 under \"Review Needed\"."
+  ],
+  "exp": {
+   "1": [
+    "The portal opens."
+   ],
+   "2": [
+    "The estimate shows with no Ship To field, list or button to set or change one."
+   ]
+  }
+ }
+]
