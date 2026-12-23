@@ -1,6 +1,6 @@
 # Ship To — PROJECT-STATE (canonical live document)
 
-**Status 23 Dec 2026: READY, waiting for the QA lead's "start" (W16). No Ship To test has been run by this session.**
+**Status 23 Dec 2026: READY, waiting for the QA lead's green flag (W17); his decisions are in RESUME.md. No Ship To test has been run by this session.**
 
 ## Inputs (all read live 23 Dec 2026, ~10:15 UTC)
 - **TMS run 70 "Ship To - Execution"** https://tms.shopview.com/runs/70 — 477 tests, all ours (created_by 4): 465 Untested · 11 Retest · 1 Skipped. Also in Mudassir's run 102 "Demo Day Regression - Bill To / Ship To (Dec 21)" (his; not ours to fill).
@@ -13,7 +13,7 @@
 | Site | Version 23 Dec | Ship To | Use |
 |---|---|---|---|
 | https://sv13430.qa.shopview.com | v26.50.4-8e20e02 | yes | main; customer portal + Open API enabled (Dipesh) |
-| https://qb1.qa.shopview.com | v26.50.3-2d2209a | yes | QuickBooks |
+| https://qb1.qa.shopview.com | v26.50.3-2d2209a | yes | QuickBooks. **Same API and data as sv13430** (sv13430api) |
 | https://app.staging.shopview.com | v26.50.4-7958ca9 | **NO** (0 of 1,114 served files) | after release only |
 - Dipesh will redeploy sv13430 with PRD v34–v36 once his self-review is approved (Slack 23 Dec 14:11 +04), with a heads-up. Read app-version before every batch.
 

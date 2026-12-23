@@ -2145,3 +2145,4 @@
 - recall.py + a whole-repo git grep in one command passed 120 s: run them side by side, each with its own time limit.
 - A second suite can reuse the Bill To harness with `playwright test -c ../../ship-to/e2e/playwright.config.ts` started from build/bill-to/e2e; its config must not import playwright (two copies refuse to work together).
 - #ship-to #run-70 #sv13430 #readiness #sign-in → L0888, L0928
+- **L0929 addendum 1 (23 Dec 10:45).** QA lead: 1 A · 2 A · 3 B · 4 A, sign-in sent, "Do not start now wait for my green flag". qb1 answers from sv13430api (same data as sv13430): a branch's API host is read from its served page, never built from its name (qb1api and sv12289api do not exist). run.sh sets BT_API for qb1.

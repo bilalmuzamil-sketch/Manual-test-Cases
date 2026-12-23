@@ -3,6 +3,7 @@
 # Sign-in: /tmp/qa-cookies/<site>-sso.txt (sv_sso_session=<value>, chmod 600, never committed). Status lines: /tmp/claude-0/shipto.status
 SITE=$1; NAME=$2; shift 2; HERE="$(cd "$(dirname "$0")" && pwd)"
 case $SITE in staging) export BT_APP=https://app.staging.shopview.com;; *) export BT_APP=https://$SITE.qa.shopview.com;; esac
+[ $SITE = qb1 ] && export BT_API=sv13430api.qa.shopview.com   # qb1 is a second front door to sv13430's own API and data (read from its served code, 23 Dec 2026)
 export BT_SSO=$(cut -d= -f2 /tmp/qa-cookies/$SITE-sso.txt) BT_DPR=2 BT_STEPSHOTS=1
 [ -n "$ST_WORKPLACE" ] && export BT_WORKPLACE="$ST_WORKPLACE"
 cd "$HERE/../../bill-to/e2e" || exit 2; mkdir -p /tmp/claude-0/out
