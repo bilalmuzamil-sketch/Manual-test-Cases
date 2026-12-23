@@ -1041,3 +1041,7 @@ last-modified time tells when it moved. Also: a label that a step clicks ("Show 
 Six outside-connection tests sat on hold as "developer only". Settings → Open API → "API Documentation" has a "Send API Request" button on every request page: paste the key in "Token", fill the boxes, read "Response Preview". Four were released the same day.
 An on-hold line must name what releases the test, and something must have been done about it (QA lead, 23 Dec 2026). Tests not on the build go to a folder "Not Available on Build - <date>" and are set to Retest; keep a record of each test's own folder (`build/ship-to-bv/not-available-folder-2026-12-23.json`).
 A new work order made through the outside connection answers "201 Created", not "200 OK".
+
+## L0063 — A checked label must be SEEN with the test's own set-up, and a report about one test means searching all tests (Ship To, 2026-12-23)
+C10007815 was marked ready though its tax hint had never been seen; with the set-up it describes the hint does not show. And a message about one test (C295) led to seven with the same step. Copy all test texts once (`GET /cases/{id}`, 14,601 tests, about 25 minutes, the TMS slows it) and search them locally.
+A new, empty work order opens the "New Line" window by itself after a few seconds: close it before using the Customer card.

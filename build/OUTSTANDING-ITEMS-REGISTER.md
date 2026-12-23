@@ -3262,7 +3262,9 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 
 ## 2026-12-23 — Ship To build verification run (details: `build/ship-to-bv/FINDINGS-2026-12-23.md`)
 
-**Update later on 23 Dec (newest):** waiting for the QA lead: (1) his OK for us to run the 16 on-hold tests a tester cannot do by hand, (2) "201 Created" wording in C10005783 and C10005784 and the hand route for C10005595, (3) retire C10005574, (4) send Dipesh the message in `build/ship-to-bv/MESSAGE-DIPESH-2026-12-23.md`. Every on-hold test and its release: `build/ship-to-bv/ON-HOLD-AUDIT-2026-12-23.md`.
+**Update 23 Dec, 09:55 UTC (newest):** waiting for the QA lead: his OK by number to change step 4 of C293-C299 (Vladimir's; seven tests), and to ask Chris about C10007815 (tax hint on the same street). Details: last section of `build/ship-to-bv/FINDINGS-2026-12-23.md`.
+
+**Update later on 23 Dec:** waiting for the QA lead: (1) his OK for us to run the 16 on-hold tests a tester cannot do by hand, (2) "201 Created" wording in C10005783 and C10005784 and the hand route for C10005595, (3) retire C10005574, (4) send Dipesh the message in `build/ship-to-bv/MESSAGE-DIPESH-2026-12-23.md`. Every on-hold test and its release: `build/ship-to-bv/ON-HOLD-AUDIT-2026-12-23.md`.
 - **Later on 23 Dec: QuickBooks half done, payment-window wording done, 423 of 472 Ready.** Waiting on the QA lead: mark C10007847, C10007850, C10007807, C10007829, C10007830 "not on the build yet" until Dipesh's changes of 22 Dec arrive (yes/no) · retire C10005682 (yes/no) · reword C10005698 and C10006539 to the "add a line to an old paid work order" route, as C10000673 (yes/no) · give the customers of Bill To C10006546 credit terms (yes/no).
 - Waiting on Chris Ward ("Ship To Questions" page): question 40 (C10007827), 44 (C10005699), 45 (C10005674, C10005675).
 - Waiting on Dipesh: the four changes of the 22 Dec thread on the test site (C10007848 "Show all" and the five above).
