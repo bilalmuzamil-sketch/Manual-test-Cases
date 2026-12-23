@@ -10,6 +10,20 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Slack__slack_send_message|mcp__Slack__slack_send_message_draft|mcp__Slack__slack_schedule_message|mcp__claude-artifacts__db_write|mcp__claude-artifacts__db_write_files|mcp__claude-artifacts__db_str_replace",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/build/testing-tools/question_block.py\"",
+            "timeout": 30,
+            "onFailure": "block",
+            "statusMessage": "Checking that no unproved question goes out (Rule 127)"
+          }
+        ]
+      }
     ]
   }
 }

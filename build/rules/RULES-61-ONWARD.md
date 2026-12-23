@@ -3240,6 +3240,11 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     "ideal test case" rule as a standard for its own work and proposed merging the two rule books
     (learning L0053).
 
+    **§1 text moved here on 2026-12-23, word for word, to make room for Rule 127 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):**
+    Step 0 is `git fetch origin`; search the canonical branch without checking it
+    out (`git grep -n "<exact error text>" origin/claude/slack-session-0sxnd9 -- build/`) — "not on this
+    branch" never means it does not exist, and another session's copy gives FACTS only, never rules.
+
 98. **EVERY REPORT IS A TABLE THAT ANSWERS FIVE QUESTIONS — DONE · LEFT · BLOCKED · HOW TO UNBLOCK ·
     HANDOFF-READY (all projects, every report, permanent).**
 
@@ -4298,6 +4303,10 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     still a spreadsheet, never a markdown table (QUESTION SHEET bullet in CLAUDE.md §1). Operator form:
     `build/skills/07-PO-QUESTIONS.md` §0.
 
+    **§1 text moved here on 2026-12-23, word for word, to make room for Rule 127 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):**
+    **🛑 PO QUESTIONS: A SPREADSHEET, PLAIN, SENT LAST — AND BUILD-VERIFICATION DISCREPANCIES GO INTO THE
+    FEATURE'S SHEET (55 · 66 · 7/9 · 116).**
+
 117. **EVERY BUILD VERIFICATION CLONES THE PRODUCT CODE OF THE BUILD UNDER TEST — AND ONLY THAT BUILD — AS A FINDING AID,
     NEVER AS THE EXPECTATION (build-verification lane, all projects, permanent; QA lead 2026-10-23).**
     USER DIRECTIVES (2026-10-23, verbatim, his typing preserved): *"I would suggest clonning everytime when running a Build
@@ -4529,3 +4538,29 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     Worked example and first findings: `build/bill-to-bv/state-check/FINDINGS-2026-12-16.md` (four Bill To staging tests click
     Change Customer on an invoiced work order; the first version of the tool missed two of them because it did not read set-up
     inside the preconditions — which is why (a) exists).
+
+127. **NO QUESTION GOES TO A DEVELOPER OR THE PRODUCT OWNER UNTIL ITS PROOF IS ON FILE, AND AN AUTOMATIC BLOCK HOLDS IT BACK
+    (all projects, permanent, QA lead, 2026-12-23).**
+    **Recorded, verbatim:** *"Make sure that the question you want to ask should be valid so that I do not have to face the similar
+    embarassment again"* and, to the proposal of this rule with the block, *"Yes, make it a permanent rule and add the automatic block"*.
+    **THE RULE.** Before a question to a developer or a product owner is drafted, posted, sent or put on a question page, all of these are
+    answered in writing in a claim file, and `python3 build/testing-tools/question_gate.py --check <claim>` exits 0:
+    **(1)** already answered in our notes, the requirements, the answered questions or Slack? **(2)** does production, or staging without
+    the feature, do the same? **(3)** does the code show it is deliberate (a comment, a mapping, a test)? **(4)** seen on the site at least
+    twice, on separate records, with a control that works? **(5)** whose decision is it? **(6)** is every fact in the question SEEN on the
+    site? **(7)** why could I be wrong, and how was that ruled out? One left unanswered ⇒ no question; tell the QA lead what is missing.
+    **WHO GETS IT.** A developer only for "built differently from what was agreed"; when the app always did it, or does it on purpose,
+    it is at most a product owner's decision about the requirement. A fact only read in the code is said to be exactly that, or left out.
+    **WHAT THE QA LEAD SEES with every question brought to him:** what was seen, what production does (and whether that was looked at or
+    only read in the code), and why it goes to that person. The gate never replaces his yes: nothing is posted or sent without it, and
+    messages to Dipesh stay drafts.
+    **THE BLOCK.** `.claude/settings.json` runs `build/testing-tools/question_block.py` before every Slack message, Slack draft, scheduled
+    Slack message and every write to a question on a question page. It refuses unless `question_gate.py --seal <claim> <text>` tied a claim
+    that still passes to that EXACT text (one changed word ⇒ refused), or `--no-question <text> "why"` logged it as asking nothing, which
+    is itself refused when the text asks something. If the block cannot check a call, it refuses it. Never reword a question into a
+    statement, use another tool, or edit the block to get a message out: fix the proof.
+    **WHAT IT CANNOT DO.** It checks that the proof exists and holds the quoted words, not that the reasoning is right; it covers Slack
+    messages and question pages, not Google Sheets, documents, e-mail or Jira, where the rule is kept by running the gate by hand; it works
+    only in sessions that load this branch's settings.
+    Tests: `question_block.py --selftest`. Worked example: `build/ship-to-bv/questions/`. Why this rule exists: L0065 in
+    `build/LEARNINGS-LOG.md` (two wrong questions for a developer, and one read-only fact told to the product owner as seen).

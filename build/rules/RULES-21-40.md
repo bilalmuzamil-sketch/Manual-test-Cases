@@ -867,6 +867,11 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     `build/skills/00-COMMON-CORE.md` §5.0 / §5.0-a and its "A RULE'S AMENDMENT IS PART OF THE RULE"
     section.
 
+    **§1 text moved here on 2026-12-23, word for word, to make room for Rule 127 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):**
+    The project's designated manual tester's cases are IN
+    scope: Invoice UI Refresh → Mudassir Qamar (user 6); Inline Add and Edit Parts (6597) and Printer Friendly
+    WO (6617) → Viktoria Videnovic (user 4, spelt "Viktoria").
+
 39. **When someone else's test cases CONTRADICT ours, establish BOTH sides' sources and bring them
     to the QA lead (all projects).** USER DIRECTIVE (2026-07-31, verbatim): *"If what we have done
     is based on the specs/technical Plan/Loom Videos/Answers of the questins, then retain the latest

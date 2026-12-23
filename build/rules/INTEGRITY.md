@@ -569,3 +569,10 @@ Rule count 116 → **117**.
   `build/testing-tools/core_guard.py` (nothing dropped · numbering whole · pointers resolve · size), run by `build/git-hooks/pre-commit`
   whenever CLAUDE.md or a RULES file is staged; proved by `--selftest` (7 checks) and by refusing a staged §1 with one imperative
   removed. Mechanism written into Rule 72 (amendment 2026-12-16). Nothing removed.
+- **2026-12-23 — Rule 127 added and admitted to CLAUDE.md §1 (QA lead: "Yes, make it a permanent rule and add the automatic block"):**
+  no question to a developer or product owner until its proof is on file. Full text: end of `build/rules/RULES-61-ONWARD.md`; operator
+  form: `build/skills/07-PO-QUESTIONS.md` §0-0; tools `question_gate.py` (`--seal`, `--no-question` added) and `question_block.py`, run
+  by a PreToolUse hook in `.claude/settings.json`. §1: the PO-questions bullet amended in place (new heading, part (c)); room made by
+  moving pieces word for word first: its old heading → end of Rule 116; the full `git grep` command → end of Rule 97; the sentence with
+  the spelling note for user 4 → end of Rule 38; the "Worked miss" pointer was already in skill 00 §5.0. §1: 19,980 → 19,996 bytes. Rule count
+  126 → **127**. Nothing removed.

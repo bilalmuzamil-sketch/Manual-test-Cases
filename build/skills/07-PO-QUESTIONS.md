@@ -6,6 +6,13 @@
 ---
 
 
+## 🛑 §0-0 — PROVE THE QUESTION FIRST (Rule 127, QA lead, 2026-12-23)
+
+Before a question is written into a sheet, a page, a draft or a message: `python3 build/testing-tools/question_gate.py --new > <claim>`,
+fill it in, `--check <claim>` must exit 0, then `--seal <claim> <text file>` on the exact words. Claims live in
+`build/<project>/questions/`. Slack and question pages are blocked automatically without it; for a Google Sheet or a document run the
+gate by hand. The seven checks and who gets the question: Rule 127. His yes is still needed.
+
 ## 🛑 §0 — THE DELIVERABLE IS A SPREADSHEET (QA lead, 2026-09-01)
 
 **Verbatim:** *"the questions should always be in Excel or google soreadsheet, in a lay man language
