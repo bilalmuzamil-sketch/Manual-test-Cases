@@ -1,0 +1,6 @@
+# QA lead, 23 Dec 2026, "Yes to all": C10007838 gets the sentence about the country (as in C10005761), its checked line and marker. The other four tests of plan_1223_v37.py were rewritten by the test-writing session at 14:14 UTC, so that plan is NOT used.
+import sys, os, re, json; D = sys.argv[1]; HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE + '/../../bill-to-bv'); sys.path.insert(0, 'tms'); from tms_client import TMS
+t = TMS(); c = t.case(10007838); assert c['created_by'] == 4 and c['automation_status'] != 3; e = c['expected']; old = ' and the country Canada.'; assert e.count(old) == 1, e[-900:]
+e = e.replace(old, '. QuickBooks does not display the country of a Canadian address.')
+e, n = re.subn(r'(?:<p>(?:Partly|Last) checked against build [^<]*</p>\s*)?<p>AUTOMATION: [^<]*</p>\s*$', '<p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026</p>', e); assert n == 1
+json.dump({'10007838': {'expected': e}}, open(D + '/plan.json', 'w')); json.dump({'10007838': {'base_version': c['version_no'], 'updated_by': c['updated_by']}}, open(D + '/plan-info.json', 'w')); print(c['expected'][-700:], '\n->\n', e[-700:])
