@@ -1,0 +1,513 @@
+### item 370983 · case 10005597 · Taxes lists Default Tax Settings first, then the shop's taxes with rates
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S4-1 Shop", in Canada.
+ - Have two taxes created for this test in Settings → Taxes: "ST-S4-1 GST" at 5%, and "ST-S4-1 HST" made of two rates, 5% and 7%, so its total is 12%.
+Attached pictures
+st-p03-address-tax-1-new.png
+[img]
+st-p03-address-tax-2-new.png
+[img]
+STEPS:
+- Open the customer page of "ST-S4-1 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Click the "Taxes" field.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - "Default Tax Settings" is the first option.
+ - "ST-S4-1 GST (5%)" and "ST-S4-1 HST (12%)" are listed: the HST shows its total rate, 5% + 7% = 12%.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370984 · case 10005598 · An address used before with a tax brings that tax pre-selected
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have two taxes created for this test: "ST-S4-2 Old" at 5% and "ST-S4-2 New" at 12%.
+ - Have a customer created for this test, "ST-S4-2 Owner", with two Estimate work orders whose one-off Ship To is 402 Quarry Lane, Kelowna, British Columbia V1Y 7A2: work order ST-S4-2-1 with Taxes "ST-S4-2 Old", set first, and work order ST-S4-2-2 with Taxes "ST-S4-2 New", set after it (so it is the most recently updated).
+ - Have another customer created for this test, "ST-S4-2 Shop", in Canada.
+STEPS:
+- Open the customer page of "ST-S4-2 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S4-2 Yard" in Name.
+ - Type "402 QUARRY lane" in Address 1.
+ - Type "kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "v1y7a2" in ZIP/Postal Code.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S4-2 Yard".
+Step 6:
+ - Address 1 shows "402 QUARRY lane".
+Step 7:
+ - City shows "kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "v1y7a2".
+ - Taxes reads "ST-S4-2 New (12%)", the tax of the most recently updated document at that street, city and postal code.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370985 · case 10005599 · A tax already picked is not replaced by the earlier tax
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have two taxes created for this test: "ST-S4-3 Picked" at 5% and "ST-S4-3 Earlier" at 12%.
+ - Have a customer created for this test, "ST-S4-3 Owner", with an Estimate work order whose one-off Ship To is 403 Quarry Lane, Kelowna, British Columbia V1Y 7A3 with Taxes "ST-S4-3 Earlier".
+ - Have another customer created for this test, "ST-S4-3 Shop", in Canada.
+STEPS:
+- Open the customer page of "ST-S4-3 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Pick "ST-S4-3 Picked (5%)" in Taxes.
+ - Type "ST-S4-3 Yard" in Name.
+ - Type "403 Quarry Lane" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Y 7A3" in ZIP/Postal Code.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Taxes reads "ST-S4-3 Picked (5%)".
+Step 6:
+ - Name shows "ST-S4-3 Yard".
+Step 7:
+ - Address 1 shows "403 Quarry Lane".
+Step 8:
+ - City shows "Kelowna".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - ZIP/Postal Code shows "V1Y 7A3".
+ - Taxes still reads "ST-S4-3 Picked (5%)".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370986 · case 10005600 · The same postal code on another street shows a gray Used before hint
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-S4-4 HST" at 12%.
+ - Have a customer created for this test, "ST-S4-4 Owner", with an Estimate work order whose one-off Ship To is 404 Quarry Lane, Kelowna, British Columbia V1Y 7A4 with Taxes "ST-S4-4 HST".
+ - Have another customer created for this test, "ST-S4-4 Shop", in Canada.
+Attached pictures
+st-p03-address-tax-notes-1-new.png
+[img]
+STEPS:
+- Open the customer page of "ST-S4-4 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S4-4 Yard" in Name.
+ - Type "1500 Water Street" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Y 7A4" in ZIP/Postal Code.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S4-4 Yard".
+Step 6:
+ - Address 1 shows "1500 Water Street".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1Y 7A4".
+ - A gray line under Taxes reads "Used before in V1Y 7A4: ST-S4-4 HST (12%)".
+ - Taxes still reads "Default Tax Settings": nothing was selected.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370987 · case 10005601 · No Used before hint shows for the tax that was pre-selected
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-S4-5 HST" at 12%.
+ - Have a customer created for this test, "ST-S4-5 Owner", with an Estimate work order whose one-off Ship To is 405 Quarry Lane, Kelowna, British Columbia V1Y 7A5 with Taxes "ST-S4-5 HST".
+ - Have another customer created for this test, "ST-S4-5 Shop", in Canada.
+Attached pictures
+st-p03-address-tax-notes-1-new.png
+[img]
+STEPS:
+- Open the customer page of "ST-S4-5 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S4-5 Yard" in Name.
+ - Type "405 Quarry Lane" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Y 7A5" in ZIP/Postal Code.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S4-5 Yard".
+Step 6:
+ - Address 1 shows "405 Quarry Lane".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1Y 7A5".
+ - Taxes reads "ST-S4-5 HST (12%)", pre-selected.
+ - No "Used before in V1Y 7A5" line shows under Taxes.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370988 · case 10005602 · Without Work orders Create & Edit the Taxes field is disabled
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S4-6 Shop", in Canada.
+Attached pictures
+st-p03-address-tax-3-limited.png
+[img]
+STEPS:
+- Open the customer page of "ST-S4-6 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Click the "Taxes" field.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Taxes is disabled on "Default Tax Settings" and does not open.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370989 · case 10005603 · A deleted tax is not listed and its address shows Default Tax Settings
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Taxes).
+ - Have a tax created for this test, "ST-S4-7 Gone" at 9%, used by no document.
+ - Have a customer created for this test, "ST-S4-7 Shop", with a saved Ship To address "ST-S4-7 Yard" at 407 Quarry Lane, Kelowna, British Columbia V1Y 7A7 with Taxes "ST-S4-7 Gone", used by no work order or part sale.
+STEPS:
+- Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+ - Click the bin icon on the row of "ST-S4-7 Gone", then "Delete" in the Confirmation window.
+ - Open the customer page of "ST-S4-7 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-S4-7 Yard".
+ - Click the "Taxes" field.
+EXPECTED:
+Step 1:
+ - "ST-S4-7 Gone" is listed.
+Step 2:
+ - "ST-S4-7 Gone" is no longer listed: a tax held only by a saved address can be deleted.
+Step 3:
+ - The customer page opens.
+Step 4:
+ - The Edit Customer window opens.
+Step 5:
+ - The Ship To list opens.
+Step 6:
+ - Taxes reads "Default Tax Settings".
+Step 7:
+ - "ST-S4-7 Gone" is not in the list.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370990 · case 10005604 · Saving a tax deleted in another tab is refused
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Taxes).
+ - Have a tax created for this test, "ST-S4-8 Gone" at 9%, used by no document.
+ - Have a customer created for this test, "ST-S4-8 Shop", in Canada.
+STEPS:
+- Open the customer page of "ST-S4-8 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S4-8 Yard" in Name.
+ - Type "408 Quarry Lane" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Y 7A8" in ZIP/Postal Code.
+ - Pick "ST-S4-8 Gone (9%)" in Taxes.
+ - In a second browser tab, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+ - Click the bin icon on the row of "ST-S4-8 Gone", then "Delete" in the Confirmation window.
+ - Back in the first tab, click "Save" in the Add Address window.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S4-8 Yard".
+Step 6:
+ - Address 1 shows "408 Quarry Lane".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1Y 7A8".
+Step 10:
+ - Taxes reads "ST-S4-8 Gone (9%)".
+Step 11:
+ - "ST-S4-8 Gone" is listed.
+Step 12:
+ - The tax is deleted.
+Step 13:
+ - The save is refused with "That tax no longer exists. Choose another tax."
+ - The Add Address window stays open.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371243 · case 10005606 · Without Work orders Create & Edit a used address gets no tax
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-S4-10 HST" at 12%.
+ - Have a customer created for this test, "ST-S4-10 Owner", with an Estimate work order whose one-off Ship To is 410 Quarry Lane, Kelowna, British Columbia V1Y 8A1 with Taxes "ST-S4-10 HST", so this address has been used with a tax before.
+ - Have another customer created for this test, "ST-S4-10 Shop", in Canada, with no saved Ship To addresses.
+Attached pictures
+st-p03-address-tax-3-limited.png
+[img]
+st-p03-address-tax-notes-1-new.png
+[img]
+STEPS:
+- Open the customer page of "ST-S4-10 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S4-10 Yard" in Name.
+ - Type "410 Quarry Lane" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Y 8A1" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - Click "Save" in the Edit Customer window.
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S4-10 Yard".
+Step 6:
+ - Address 1 shows "410 Quarry Lane".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1Y 8A1".
+ - Taxes is disabled and stays on "Default Tax Settings": no tax is pre-selected.
+Step 10:
+ - The Add Address window closes.
+Step 11:
+ - The Edit Customer window closes.
+Step 12:
+ - The Edit Customer window opens.
+Step 13:
+ - "ST-S4-10 Yard" is listed with "Kelowna, BC" under its name and no tax after it: no tax was saved with the address.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371244 · case 10005880 · Without Work orders Create & Edit no Used before hint shows under Taxes
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-S4-11 HST" at 12%.
+ - Have a customer created for this test, "ST-S4-11 Owner", with an Estimate work order whose one-off Ship To is 411 Quarry Lane, Kelowna, British Columbia V1Y 8A2 with Taxes "ST-S4-11 HST", so the postal code V1Y 8A2 has been used with a tax before.
+ - Have another customer created for this test, "ST-S4-11 Shop", in Canada.
+Attached pictures
+st-p03-address-tax-3-limited.png
+[img]
+STEPS:
+- Open the customer page of "ST-S4-11 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S4-11 Yard" in Name.
+ - Type "911 Lakeview Drive" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Y 8A2" in ZIP/Postal Code.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S4-11 Yard".
+Step 6:
+ - Address 1 shows "911 Lakeview Drive".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1Y 8A2".
+ - No gray "Used before in V1Y 8A2" line shows under Taxes.
+ - Taxes is disabled and reads "Default Tax Settings".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371274 · case 10005881 · Without Work orders Create & Edit editing a taxed address keeps its tax
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-S4-12 HST" at 12%.
+ - Have a customer created for this test, "ST-S4-12 Shop", with a saved Ship To address "ST-S4-12 Yard" at 412 Quarry Lane, Kelowna, British Columbia V1Y 8A3 with Taxes "ST-S4-12 HST", used by no open work order, estimate or part sale.
+STEPS:
+- Open the customer page of "ST-S4-12 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click the edit icon on "ST-S4-12 Yard".
+ - Change Address 1 to "414 Quarry Lane".
+ - Click "Save" in the Edit Address window.
+ - Click "Save" in the Edit Customer window.
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Edit Address" window opens.
+ - Taxes is disabled and reads "ST-S4-12 HST (12%)".
+Step 5:
+ - Address 1 reads "414 Quarry Lane".
+Step 6:
+ - The Edit Address window closes.
+Step 7:
+ - The Edit Customer window closes.
+Step 8:
+ - The Edit Customer window opens.
+Step 9:
+ - "ST-S4-12 Yard" is listed with "Kelowna, BC · ST-S4-12 HST (12%)" under its name: the address kept its tax.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697858 · case 10007815 · Edit Address keeps a saved Default Tax Settings and shows only the hint
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-TP-13 HST" at 12%.
+ - Have a customer created for this test, "ST-TP-13 Shop", with a saved Ship To address "ST-TP-13 Yard" at 1313 Water Street, Kelowna, British Columbia V1Y 9S1, with Taxes on "Default Tax Settings".
+ - Have another customer created for this test, "ST-TP-13 Other", with an Estimate work order whose Ship To is a one-off address at 2313 Water Street, Kelowna, British Columbia V1Y 9S2 with Taxes "ST-TP-13 HST".
+ - For the same customer "ST-TP-13 Other", have a second Estimate work order created for this test whose Ship To is a one-off address on another street with the same postal code: 2413 Water Street, Kelowna, British Columbia V1Y 9S2, with Taxes "ST-TP-13 HST".
+STEPS:
+- Open the customer page of "ST-TP-13 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-TP-13 Yard".
+ - Change Address 1 to "2313 Water Street".
+ - Change ZIP/Postal Code to "V1Y 9S2".
+ - Click in Contact Phone.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Edit Address window opens with Taxes on "Default Tax Settings".
+Step 5:
+ - Address 1 reads "2313 Water Street".
+Step 6:
+ - ZIP/Postal Code reads "V1Y 9S2".
+Step 7:
+ - Taxes still reads "Default Tax Settings": the saved choice is kept.
+ - Under Taxes a gray hint reads "Used before in V1Y 9S2: ST-TP-13 HST (12%)".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 712480 · case 10007881 · No Used before hint when the pre-selected tax was used on two streets
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-TP11-1 HST" at 12%.
+ - Have a customer created for this test, "ST-TP11-1 Owner", with two Estimate work orders created for this test, both with Taxes "ST-TP11-1 HST" on their Ship To: one with the one-off address 611 Quarry Lane, and one with the one-off address 621 Quarry Lane, both in Kelowna, British Columbia V1Y 7B1.
+ - Have another customer created for this test, "ST-TP11-1 Shop", in Canada.
+STEPS:
+- Open the customer page of "ST-TP11-1 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-TP11-1 Yard" in Name.
+ - Type "611 Quarry Lane" in Address 1.
+ - Type "Kelowna" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1Y 7B1" in ZIP/Postal Code.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-TP11-1 Yard".
+Step 6:
+ - Address 1 shows "611 Quarry Lane".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - Taxes reads "ST-TP11-1 HST (12%)", pre-selected.
+ - No "Used before in V1Y 7B1" line shows under Taxes, although the other street used that tax too.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build

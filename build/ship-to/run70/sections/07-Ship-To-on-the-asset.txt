@@ -1,0 +1,809 @@
+### item 371040 · case 10005661 · Edit Asset shows Ship To reading This customer with its help line
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-1 Shop", with an asset "ST-S7-1 Unit" and no saved Ship To addresses.
+Attached pictures
+st-p07-asset-edit-2-after.png
+[img]
+st-p07-asset-new-1-new.png
+[img]
+st-p07-asset-page-2-after.png
+[img]
+STEPS:
+- Open asset "ST-S7-1 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+EXPECTED:
+Step 1:
+ - The asset page opens. Its details show no "Ship To:" line.
+Step 2:
+ - A "Ship To" field reads "This customer".
+ - Under it the help line reads "New work orders and part sales with this asset ship to this address. Existing ones don't change."
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371041 · case 10005662 · New Asset shows Ship To reading This customer with its help line
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-2 Shop".
+Attached pictures
+st-p07-asset-edit-2-after.png
+[img]
+st-p07-asset-new-1-new.png
+[img]
+st-p07-asset-edit-1-before.png
+[img]
+STEPS:
+- Open the customer page of "ST-S7-2 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the Assets tab on the customer page, then "New Asset".
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - A "Ship To" field reads "This customer" with the help line "New work orders and part sales with this asset ship to this address. Existing ones don't change."
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371042 · case 10005663 · The asset list names the customer's default beside This customer
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-3 Shop", with an asset "ST-S7-3 Unit" and two saved Ship To addresses, "ST-S7-3 Penticton Site" (703 Main Street, Penticton, British Columbia V2A 3B3), its default Ship To, and "ST-S7-3 Vernon Yard" (803 Main Street, Vernon, British Columbia V1T 3B3).
+Attached pictures
+st-p07-asset-list-1-new.png
+[img]
+st-p11-dark-lists-2-dark.png
+[img]
+st-p11-dark-lists-1-dark.png
+[img]
+STEPS:
+- Open asset "ST-S7-3 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The first row reads "ST-S7-3 Shop" with "This customer · ST-S7-3 Penticton Site" under it.
+ - "ST-S7-3 Penticton Site" and "ST-S7-3 Vernon Yard" follow, with no edit icon on either.
+ - "Add Address" is the last row.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371043 · case 10005664 · Saving an asset's Ship To shows it on the asset page after Drivetrain
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-4 Shop", with an asset "ST-S7-4 Unit" and a saved Ship To address "ST-S7-4 Vernon Home Yard" (704 Main Street, Vernon, British Columbia V1T 3B4).
+Attached pictures
+st-p07-asset-edit-2-after.png
+[img]
+st-p07-asset-new-1-new.png
+[img]
+st-p07-asset-page-2-after.png
+[img]
+STEPS:
+- Open asset "ST-S7-4 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Pick "ST-S7-4 Vernon Home Yard" in the "Ship To" field.
+ - Click "Save".
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The field reads "ST-S7-4 Vernon Home Yard".
+Step 4:
+ - The window closes.
+ - The asset details show "Ship To: ST-S7-4 Vernon Home Yard" right after Drivetrain.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371044 · case 10005665 · Add Address in Edit Asset is saved to the customer with the asset's Save
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-5 Shop", in Canada, with an asset "ST-S7-5 Unit" and no saved Ship To addresses.
+Attached pictures
+st-p07-asset-add-1-new.png
+[img]
+st-p07-asset-add-2-new.png
+[img]
+st-p07-asset-add-3-new.png
+[img]
+STEPS:
+- Open asset "ST-S7-5 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S7-5 Fort Smith Job Site" in Name.
+ - Type "88 McDougal Road" in Address 1.
+ - Type "Fort Smith" in City.
+ - Type "X0E 0P0" in ZIP/Postal Code.
+ - Pick "Northwest Territories" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click "Save" in the Edit Asset window.
+ - Open the customer page of "ST-S7-5 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The list shows the customer row and "Add Address".
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - Name shows "ST-S7-5 Fort Smith Job Site".
+Step 6:
+ - Address 1 shows "88 McDougal Road".
+Step 7:
+ - City shows "Fort Smith".
+Step 8:
+ - ZIP/Postal Code shows "X0E 0P0".
+Step 9:
+ - State/Province shows "Northwest Territories".
+Step 10:
+ - The field reads "ST-S7-5 Fort Smith Job Site".
+Step 11:
+ - The asset details show "Ship To: ST-S7-5 Fort Smith Job Site".
+Step 12:
+ - The customer page opens.
+Step 13:
+ - The Edit Customer window opens.
+Step 14:
+ - "ST-S7-5 Fort Smith Job Site" is a saved address of the customer.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371045 · case 10005666 · Add Address in Edit Asset is dropped when the asset is not saved
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-6 Shop", in Canada, with an asset "ST-S7-6 Unit" and no saved Ship To addresses.
+Attached pictures
+st-p07-asset-add-1-new.png
+[img]
+st-p07-asset-add-2-new.png
+[img]
+st-p07-asset-add-3-new.png
+[img]
+STEPS:
+- Open asset "ST-S7-6 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S7-6 Site" in Name.
+ - Type "706 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Type "V1T 3B6" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click the close X in the Edit Asset window's header.
+ - If the "Confirmation" window shows, click "Close" in it.
+ - Open the customer page of "ST-S7-6 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - Name shows "ST-S7-6 Site".
+Step 6:
+ - Address 1 shows "706 Main Street".
+Step 7:
+ - City shows "Vernon".
+Step 8:
+ - ZIP/Postal Code shows "V1T 3B6".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - The field reads "ST-S7-6 Site".
+Step 11:
+ - The Edit Asset window closes, or a "Confirmation" window first asks "Are you sure you want to close this dialog?".
+Step 12:
+ - The Edit Asset window closes.
+Step 13:
+ - The customer page opens.
+Step 14:
+ - The Edit Customer window opens.
+Step 15:
+ - "ST-S7-6 Site" is not a saved address: nothing was saved.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371046 · case 10005667 · A held address in Edit Asset opens Edit Address with Delete from its edit icon
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-7 Shop", in Canada, with an asset "ST-S7-7 Unit".
+Attached pictures
+st-p07-asset-list-1-new.png
+[img]
+st-p11-dark-lists-2-dark.png
+[img]
+st-p07-asset-add-1-new.png
+[img]
+STEPS:
+- Open asset "ST-S7-7 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S7-7 Site" in Name.
+ - Type "707 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Type "V1T 3B7" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-S7-7 Site".
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - Name shows "ST-S7-7 Site".
+Step 6:
+ - Address 1 shows "707 Main Street".
+Step 7:
+ - City shows "Vernon".
+Step 8:
+ - ZIP/Postal Code shows "V1T 3B7".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - The field reads "ST-S7-7 Site".
+Step 11:
+ - "ST-S7-7 Site" is listed with a check mark and an edit icon.
+Step 12:
+ - The "Edit Address" window opens with a red "Delete" at the bottom left.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371047 · case 10005668 · A copied address in Edit Asset becomes the asset's Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-8 Shop", in Canada, with an asset "ST-S7-8 Unit".
+ - Have another customer created for this test, "ST-S7-8 Brelvoni Yards", with a saved Ship To address "Bear Creek Yard" at 708 Main Street, Kelowna, British Columbia V1Y 3B8.
+Attached pictures
+st-p07-asset-add-1-new.png
+[img]
+st-p07-asset-add-2-new.png
+[img]
+st-p07-asset-add-3-new.png
+[img]
+STEPS:
+- Open asset "ST-S7-8 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "brelvo" in Name and wait a moment.
+ - Click that suggestion.
+ - Click "Save" in the Add Address window.
+ - Click "Save" in the Edit Asset window.
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - "ST-S7-8 Brelvoni Yards · Bear Creek Yard" is suggested under "From other customers".
+Step 6:
+ - Every field is filled from it.
+Step 7:
+ - The field reads "Bear Creek Yard".
+Step 8:
+ - The asset details show "Ship To: Bear Creek Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371048 · case 10005669 · Without Customers Create & Edit an asset's Ship To can only be picked
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', can open Edit Asset and does not have 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S7-9 Shop", with an asset "ST-S7-9 Unit" and a saved Ship To address "ST-S7-9 Yard" (709 Main Street, Vernon, British Columbia V1T 3B9).
+Attached pictures
+st-p07-asset-pick-only-1-limited.png
+[img]
+STEPS:
+- Open asset "ST-S7-9 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the "Ship To" field.
+ - Pick "ST-S7-9 Yard".
+ - Click "Save".
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The "Ship To" field shows.
+Step 3:
+ - The list shows the customer row and "ST-S7-9 Yard", with no edit icon and no "Add Address".
+Step 4:
+ - The field reads "ST-S7-9 Yard".
+Step 5:
+ - The asset details show "Ship To: ST-S7-9 Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371049 · case 10005670 · The asset's Ship To field is hidden when there is nothing to pick
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', can open Edit Asset and does not have 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S7-10 Shop", with no saved Ship To addresses and an asset "ST-S7-10 Unit" with no Ship To.
+Attached pictures
+st-p07-asset-hidden-1-limited.png
+[img]
+STEPS:
+- Open asset "ST-S7-10 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The Edit Asset window shows no "Ship To" field.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371050 · case 10005671 · An asset moved to another customer has no Ship To for the new customer
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', and can open Edit Asset.
+ - Have two customers created for this test, "ST-S7-11 Old", with a saved Ship To address "ST-S7-11 Old Yard" (711 Main Street, Vernon, British Columbia V1T 4A1), and "ST-S7-11 New".
+ - "ST-S7-11 Old" has an asset "ST-S7-11 Unit" whose Ship To is "ST-S7-11 Old Yard".
+ - Have an Estimate work order for "ST-S7-11 Old" on "ST-S7-11 Unit" created for this test (work order ST-S7-11).
+STEPS:
+- Open work order ST-S7-11 (type its number in the search box at the top of the page and click its row in the results).
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick "ST-S7-11 New" in the Customer field of the "Change Customer" window.
+ - Click "Update Customer".
+ - Open asset "ST-S7-11 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+EXPECTED:
+Step 1:
+ - Work order ST-S7-11 opens.
+Step 2:
+ - The customer picker opens.
+Step 3:
+ - "ST-S7-11 New" is picked.
+Step 4:
+ - The work order's customer is "ST-S7-11 New" and asset "ST-S7-11 Unit" now belongs to it.
+Step 5:
+ - The asset details show no "Ship To:" line.
+Step 6:
+ - The "Ship To" field reads "This customer".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371051 · case 10005672 · Changing an asset's Ship To never changes an existing work order
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', and can open Edit Asset.
+ - Have a customer created for this test, "ST-S7-12 Shop", with an asset "ST-S7-12 Unit" and two saved Ship To addresses, "ST-S7-12 Yard" (712 Main Street, Vernon, British Columbia V1T 4A2) and "ST-S7-12 Depot" (812 Main Street, Vernon, British Columbia V1T 4B2).
+ - "ST-S7-12 Unit" has Ship To "ST-S7-12 Yard".
+ - Have an Estimate work order for "ST-S7-12 Shop" on "ST-S7-12 Unit" created for this test whose Ship To is "ST-S7-12 Yard" (work order ST-S7-12).
+STEPS:
+- Open asset "ST-S7-12 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Pick "ST-S7-12 Depot" in the "Ship To" field.
+ - Click "Save".
+ - Open work order ST-S7-12 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The "Ship To" field reads "ST-S7-12 Yard".
+Step 3:
+ - The field reads "ST-S7-12 Depot".
+Step 4:
+ - The asset details show "Ship To: ST-S7-12 Depot".
+Step 5:
+ - Work order ST-S7-12 opens.
+Step 6:
+ - The "Ship To" field still reads "ST-S7-12 Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371052 · case 10005673 · Deleting a saved address puts its assets back on This customer
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
+ - Have a customer created for this test, "ST-S7-13 Shop", with a saved Ship To address "ST-S7-13 Yard" (713 Main Street, Vernon, British Columbia V1T 4A3) used by no work order or part sale, and two assets, "ST-S7-13 Unit A" and "ST-S7-13 Unit B", each with Ship To "ST-S7-13 Yard".
+STEPS:
+- Open the customer page of "ST-S7-13 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-S7-13 Yard".
+ - Click "Delete".
+ - Click "Delete" in the Confirmation window.
+ - Click "Save" in the Edit Customer window.
+ - Open asset "ST-S7-13 Unit A" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Close Edit Asset.
+ - Open asset "ST-S7-13 Unit B" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Edit Address window opens.
+Step 5:
+ - The delete confirmation shows.
+Step 6:
+ - "ST-S7-13 Yard" leaves the list.
+Step 7:
+ - The window closes.
+Step 8:
+ - The asset details show no "Ship To:" line.
+Step 9:
+ - The "Ship To" field reads "This customer".
+Step 10:
+ - The window closes.
+Step 11:
+ - The asset details show no "Ship To:" line.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371053 · case 10005674 · Merge on the asset page keeps the kept asset's Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can merge assets.
+ - Have a customer created for this test, "ST-S7-14 Shop", with two saved Ship To addresses, "ST-S7-14 Keep Yard" (714 Main Street, Vernon, British Columbia V1T 4A4) and "ST-S7-14 Drop Yard" (814 Main Street, Vernon, British Columbia V1T 4B4).
+ - "ST-S7-14 Shop" has two assets: "ST-S7-14 Destination" with Ship To "ST-S7-14 Keep Yard", and "ST-S7-14 Merged" with Ship To "ST-S7-14 Drop Yard".
+STEPS:
+- Open asset "ST-S7-14 Merged".
+ - Click "Merge".
+ - Pick "ST-S7-14 Destination" as the asset to keep.
+ - Confirm the merge.
+ - Open asset "ST-S7-14 Destination".
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The merge window opens.
+Step 3:
+ - "ST-S7-14 Destination" is picked.
+Step 4:
+ - The merge completes and "ST-S7-14 Destination" remains.
+Step 5:
+ - The asset details show "Ship To: ST-S7-14 Keep Yard".
+Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a "Merge" button on the asset page (not shown).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+
+### item 371054 · case 10005675 · Merge into an asset with no Ship To takes the merged asset's
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can merge assets.
+ - Have a customer created for this test, "ST-S7-15 Shop", with a saved Ship To address "ST-S7-15 Yard" (715 Main Street, Vernon, British Columbia V1T 4A5).
+ - "ST-S7-15 Shop" has two assets: "ST-S7-15 Destination" with no Ship To, and "ST-S7-15 Merged" with Ship To "ST-S7-15 Yard".
+STEPS:
+- Open asset "ST-S7-15 Merged".
+ - Click "Merge".
+ - Pick "ST-S7-15 Destination" as the asset to keep.
+ - Confirm the merge.
+ - Open asset "ST-S7-15 Destination".
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The merge window opens.
+Step 3:
+ - "ST-S7-15 Destination" is picked.
+Step 4:
+ - The merge completes and "ST-S7-15 Destination" remains.
+Step 5:
+ - The asset details show "Ship To: ST-S7-15 Yard".
+Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a "Merge" button on the asset page (not shown).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+
+### item 371252 · case 10005679 · Changing an asset's VIN keeps its Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
+ - Have a customer created for this test, "ST-S7-19 Shop", with a saved Ship To address "ST-S7-19 Yard" (719 Main Street, Vernon, British Columbia V1T 4A9) and an asset "ST-S7-19 Unit" with Ship To "ST-S7-19 Yard".
+ - Make sure no other asset in the organization has the VIN 1HGBH41JXMN109186, so the change does not merge assets.
+STEPS:
+- Open asset "ST-S7-19 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Change the VIN to "1HGBH41JXMN109186".
+ - Click "Save".
+EXPECTED:
+Step 1:
+ - The asset details show "Ship To: ST-S7-19 Yard".
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The VIN reads "1HGBH41JXMN109186".
+Step 4:
+ - The asset details still show "Ship To: ST-S7-19 Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371253 · case 10005889 · Editing an asset's VIN to another asset's VIN keeps the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
+ - Have a customer created for this test, "ST-S7-20 Shop", with a saved Ship To address "ST-S7-20 Yard" (720 Main Street, Vernon, British Columbia V1T 4A7).
+ - "ST-S7-20 Shop" has two assets: "ST-S7-20 Unit A" with VIN 2FMDK3GC4ABA72001 and no Ship To, and "ST-S7-20 Unit B" with VIN 2FMDK3GC4ABA72002 and Ship To "ST-S7-20 Yard". Whichever asset the app keeps, the rule gives "ST-S7-20 Yard".
+STEPS:
+- Open asset "ST-S7-20 Unit A" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Change the VIN to "2FMDK3GC4ABA72002".
+ - Click "Save", then "Yes" in the "Warning!" window (it asks to merge with the already existing asset).
+ - Open the asset that remains with VIN 2FMDK3GC4ABA72002 (Customers in the top menu, open its owner's customer page, click the Assets tab, then click its row).
+EXPECTED:
+Step 1:
+ - The asset page opens with no Ship To in its details.
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The VIN reads "2FMDK3GC4ABA72002".
+Step 4:
+ - The two assets become one asset.
+Step 5:
+ - The asset details show "Ship To: ST-S7-20 Yard": the Ship To was not cleared.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371254 · case 10005890 · Changing the VIN on a work order to another asset's VIN keeps the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Work Orders).
+ - Have a customer created for this test, "ST-S7-21 Shop", with a saved Ship To address "ST-S7-21 Yard" (721 Main Street, Vernon, British Columbia V1T 4A8).
+ - "ST-S7-21 Shop" has two assets: "ST-S7-21 Unit A" with no VIN and no Ship To, and "ST-S7-21 Unit B" with VIN 2FMDK3GC4ABA72102 and Ship To "ST-S7-21 Yard". Whichever asset the app keeps, the rule gives "ST-S7-21 Yard".
+ - Make sure "Require Review Before Completion" is off in Settings → Work Orders (it applies to the whole organization; turn it back on after the test if it was on).
+ - Have a work order for "ST-S7-21 Shop" on "ST-S7-21 Unit A" created for this test, with one line whose tech story is written, not completed yet (work order ST-S7-21).
+STEPS:
+- Open work order ST-S7-21.
+ - Click "Complete"; in the "Missing Details" window, type "2FMDK3GC4ABA72102" in VIN/Serial # and any number in Mileage if it is asked.
+ - Click "Finish Work Order", then "Yes" in the "Warning!" window that asks to merge with the already existing asset.
+ - Open the asset that remains with VIN 2FMDK3GC4ABA72102.
+EXPECTED:
+Step 1:
+ - Work order ST-S7-21 opens on "ST-S7-21 Unit A".
+Step 2:
+ - The VIN reads "2FMDK3GC4ABA72102".
+Step 3:
+ - The two assets become one asset.
+Step 4:
+ - The asset details show "Ship To: ST-S7-21 Yard": the Ship To was not cleared.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371275 · case 10005891 · Editing a VIN onto another asset's keeps the kept asset's own Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
+ - Have a customer created for this test, "ST-S7-22 Shop", with two saved Ship To addresses, "ST-S7-22 Yard A" (722 Main Street, Vernon, British Columbia V1T 4A9) and "ST-S7-22 Yard B" (822 Main Street, Vernon, British Columbia V1T 4B9).
+ - "ST-S7-22 Shop" has two assets: "ST-S7-22 Unit A" with VIN 2FMDK3GC4ABA72201 and Ship To "ST-S7-22 Yard A", and "ST-S7-22 Unit B" with VIN 2FMDK3GC4ABA72202 and Ship To "ST-S7-22 Yard B".
+STEPS:
+- Open asset "ST-S7-22 Unit A" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Change the VIN to "2FMDK3GC4ABA72202".
+ - Click "Save".
+ - Open asset "ST-S7-22 Unit B" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+EXPECTED:
+Step 1:
+ - The asset details show "Ship To: ST-S7-22 Yard A".
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The VIN reads "2FMDK3GC4ABA72202".
+Step 4:
+ - The VIN change is saved and the two assets become one asset.
+Step 5:
+ - The asset page of "ST-S7-22 Unit B", the asset that already had VIN 2FMDK3GC4ABA72202, opens: it is the asset kept.
+ - Its details show "Ship To: ST-S7-22 Yard B": the kept asset kept its own Ship To, not "ST-S7-22 Yard A".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 396624 · case 10005932 · An address added and then edited in Edit Asset is saved once, as edited
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-23 Shop", in Canada, with an asset "ST-S7-23 Unit" and no saved Ship To addresses.
+STEPS:
+- Open asset "ST-S7-23 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S7-23 Site" in Name.
+ - Type "723 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Type "V1T 3B3" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-S7-23 Site".
+ - Change Address 1 to "823 Main Street".
+ - Click "Save" in the Edit Address window.
+ - Click "Save" in the Edit Asset window.
+ - Open the customer page of "ST-S7-23 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - Name shows "ST-S7-23 Site".
+Step 6:
+ - Address 1 shows "723 Main Street".
+Step 7:
+ - City shows "Vernon".
+Step 8:
+ - ZIP/Postal Code shows "V1T 3B3".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - The field reads "ST-S7-23 Site".
+Step 11:
+ - "ST-S7-23 Site" is listed with a check mark and an edit icon.
+Step 12:
+ - The "Edit Address" window opens for "ST-S7-23 Site".
+Step 13:
+ - Address 1 shows "823 Main Street".
+Step 14:
+ - The Edit Address window closes and the field still reads "ST-S7-23 Site".
+Step 15:
+ - The Edit Asset window closes with no error.
+Step 16:
+ - The customer page opens.
+Step 17:
+ - The Edit Customer window opens.
+Step 18:
+ - The list shows "ST-S7-23 Site" once, at "823 Main Street", and nothing at "723 Main Street".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 396625 · case 10005933 · An address added and then deleted in Edit Asset is not saved
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Have a customer created for this test, "ST-S7-24 Shop", in Canada, with an asset "ST-S7-24 Unit" and no saved Ship To addresses.
+STEPS:
+- Open asset "ST-S7-24 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S7-24 Site" in Name.
+ - Type "724 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Type "V1T 3B4" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-S7-24 Site".
+ - Click "Delete".
+ - Click "Delete" in the Confirmation window.
+ - Click "Save" in the Edit Asset window.
+ - Open the customer page of "ST-S7-24 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The asset page opens.
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - Name shows "ST-S7-24 Site".
+Step 6:
+ - Address 1 shows "724 Main Street".
+Step 7:
+ - City shows "Vernon".
+Step 8:
+ - ZIP/Postal Code shows "V1T 3B4".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - The field reads "ST-S7-24 Site".
+Step 11:
+ - "ST-S7-24 Site" is listed with a check mark and an edit icon.
+Step 12:
+ - The "Edit Address" window opens for "ST-S7-24 Site" with a red "Delete" at the bottom left.
+Step 13:
+ - A "Confirmation" window opens asking to delete the Ship To address "ST-S7-24 Site".
+Step 14:
+ - The Edit Address window closes and "ST-S7-24 Site" is no longer in the Ship To list.
+Step 15:
+ - The Edit Asset window closes with no error.
+Step 16:
+ - The customer page opens.
+Step 17:
+ - The Edit Customer window opens.
+Step 18:
+ - "ST-S7-24 Site" is not listed: the customer has no saved Ship To address.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697863 · case 10007811 · Edit Asset is refused when Edit Customer saved the same new Name first
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
+ - Have a customer created for this test, "ST-TP-9 Shop", in Canada, with an asset "ST-TP-9 Unit" and no saved Ship To addresses.
+STEPS:
+- Open the customer page of "ST-TP-9 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-TP-9 Yard" in Name.
+ - Type "1309 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1T 3D9" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - In a second browser tab, open asset "ST-TP-9 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-TP-9 Yard" in Name.
+ - Type "2309 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1T 3E9" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - Back in the first tab, click "Save" in the Edit Customer window.
+ - In the second tab, click "Save" in the Edit Asset window.
+ - Reload the asset page.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - Name shows "ST-TP-9 Yard".
+Step 6:
+ - Address 1 shows "1309 Main Street".
+Step 7:
+ - City shows "Vernon".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1T 3D9".
+Step 10:
+ - The Add Address window closes; "ST-TP-9 Yard" is held in Edit Customer, not saved yet.
+Step 11:
+ - The asset page opens in the second tab.
+Step 12:
+ - The Edit Asset window opens.
+Step 13:
+ - The list shows the customer row and "Add Address" only.
+Step 14:
+ - The Add Address window opens.
+Step 15:
+ - Name shows "ST-TP-9 Yard".
+Step 16:
+ - Address 1 shows "2309 Main Street".
+Step 17:
+ - City shows "Vernon".
+Step 18:
+ - State/Province shows "British Columbia".
+Step 19:
+ - ZIP/Postal Code shows "V1T 3E9".
+Step 20:
+ - The Add Address window closes and the "Ship To" field reads "ST-TP-9 Yard"; it is held until the asset is saved.
+Step 21:
+ - The Edit Customer window closes: "ST-TP-9 Yard" at 1309 Main Street is now a saved address.
+Step 22:
+ - "Name already used" shows in the Edit Asset window in red, and the window stays open: the customer already has a saved address named "ST-TP-9 Yard".
+ - Nothing from this save is kept.
+Step 23:
+ - The asset's details show no "Ship To:" line: the asset was not pointed at a second "ST-TP-9 Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY

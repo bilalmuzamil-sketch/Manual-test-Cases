@@ -1,0 +1,279 @@
+### item 697895 · case 10007840 · In Canada a This customer invoice still shows the customer's own shipping
+PRE:
+- Sign in on staging as "ST-QB-1 Tester", whose role "ST-QB-1 Role" has exactly 'Customers → View', 'Work orders → View', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Pick Parts', 'Catalog/Inventory → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).
+ - Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a "Ship To" field). Staging Heavy Duty - 9919 is connected to the QuickBooks sandbox company "STAGING Canada"; you need a QuickBooks login that opens it.
+ - Use the same user and the same location as the attached "before" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.
+ - Have the customer "ST-QB-1 Customer", set up on staging before Ship To reached it; in QuickBooks it has its own shipping address, 101 Shipping Lane NW, Edmonton.
+ - Have a work order for "ST-QB-1 Customer" created for this test, left on Ship To "This customer", with one line carrying one "ST-QB-1 Part" (part number ST-QB-1-P) from stock at $100.00 and no labor, Complete and ready to invoice (total $105.00).
+ - The attached picture st-qb1-04-quickbooks-invoice.png shows invoice S2-48488 for the same customer and the same part, made before Ship To reached staging.
+"Before" pictures (staging, taken before Ship To reached it)
+pictures: staging-before-2026-12-22/quickbooks
+st-qb1-02-quickbooks-customer-addresses.png
+QuickBooks customer ST-QB-1 Customer, Customer Details: billing address in Calgary and its own, different shipping address in Edmonton (set in QuickBooks after the first invoice) - taken 2026-12-22 15:13:39 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+st-qb1-04-quickbooks-invoice.png
+QuickBooks invoice S2-48488 (22/12/2026, $100.00 + 5% tax $5.00 = $105.00) opened in its full form: Billing address = the ShopView customer address (Calgary); Shipping to = the QuickBooks customer's own shipping address (Edmonton), filled in by QuickBooks - taken 2026-12-22 15:13:58 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+STEPS:
+- In QuickBooks, open the customer "ST-QB-1 Customer" and its Customer Details.
+ - On staging, open the work order's Finance tab.
+ - Click "Create Invoice".
+ - In QuickBooks, open the invoice with that number.
+EXPECTED:
+Step 1:
+ - Its billing and shipping addresses are the ones in st-qb1-02-quickbooks-customer-addresses.png.
+Step 2:
+ - The Finance tab shows "Create Invoice" and total $105.00.
+Step 3:
+ - The invoice is created; note its number.
+Step 4:
+ - Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb1-04-quickbooks-invoice.png: billing address in Calgary, "Shipping to" 101 Shipping Lane NW, Edmonton, tax $5.00, total $105.00.
+AUTOMATION: HOLD - runs on staging against records and pictures made there before Ship To reached staging
+
+### item 697896 · case 10007841 · In Canada a credit with This customer reaches QuickBooks as before Ship To
+PRE:
+- Sign in on staging as "ST-QB-2 Tester", whose role "ST-QB-2 Role" has exactly 'Customers → View', 'Work orders → View', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Pick Parts', 'Catalog/Inventory → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).
+ - Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a "Ship To" field). Staging Heavy Duty - 9919 is connected to the QuickBooks sandbox company "STAGING Canada"; you need a QuickBooks login that opens it.
+ - Use the same user and the same location as the attached "before" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.
+ - Have the customer "ST-QB-2 Customer", set up on staging before Ship To reached it.
+ - Have a work order for "ST-QB-2 Customer" created for this test, left on Ship To "This customer", with one line carrying one "ST-QB-2 Part" (part number ST-QB-2-P) from stock at $100.00 and no labor, invoiced and sent to QuickBooks (total $105.00).
+ - The attached picture st-qb2-03-quickbooks-credit-memo.png shows credit memo CM-4925(S2-48489) for the same customer and the same part, made before Ship To reached staging.
+"Before" pictures (staging, taken before Ship To reached it)
+pictures: staging-before-2026-12-22/quickbooks
+st-qb2-03-quickbooks-credit-memo.png
+QuickBooks credit memo CM-4925(S2-48489) (22/12/2026, $100.00 + 5% tax $5.00 = $105.00) opened in its full form: Billing Address = the ShopView customer address; the form has no shipping address box - taken 2026-12-22 15:12:36 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+STEPS:
+- Open the work order's Finance tab.
+ - Click "Issue Credit" in the invoice's ⋮ menu.
+ - Choose "Issue Store Credit" with the whole part returned.
+ - Type the reason "ZZAUTOTEST part returned".
+ - Confirm the window.
+ - In QuickBooks, open the credit memo with that number.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The "Issue Credit" window opens.
+Step 3:
+ - The window shows subtotal $100.00, tax $5.00 and total $105.00.
+Step 4:
+ - The reason shows.
+Step 5:
+ - The credit is created; note its number.
+Step 6:
+ - Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb2-03-quickbooks-credit-memo.png: billing address only, no shipping address, tax $5.00, total $105.00.
+AUTOMATION: HOLD - runs on staging against records and pictures made there before Ship To reached staging
+
+### item 697897 · case 10007842 · In the US a part sale and its credit reach QuickBooks as before Ship To
+PRE:
+- Sign in on staging as "ST-QB-3 Tester", whose role "ST-QB-3 Role" has exactly 'Customers → View', 'Part sales → View', 'Part sales → Create & Edit', 'Pick Parts', 'Catalog/Inventory → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at Las Goku (its time zone setting is America/Detroit, Eastern Time).
+ - Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a "Ship To" field). Las Goku is connected to the QuickBooks sandbox company "QA 2 US"; you need a QuickBooks login that opens it.
+ - Use the same user and the same location as the attached "before" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.
+ - Before the test, a staging administrator at Las Goku opens Administration → QuickBooks and sets Labor to "Services", Shop Supplies to "Maintenance & Repair", Part to "Pump" and Tax GST to "California". All four were empty; empty them again after the test.
+ - Have the customer "ST-QB-3 Customer", set up on staging before Ship To reached it.
+ - Have a part sale for "ST-QB-3 Customer" created for this test, left on Ship To "This customer", with one "ST-QB-3 Part" (part number ST-QB-3-P) at $100.00, authorized and picked (total $105.00).
+ - The attached pictures st-qb3-03-quickbooks-invoice.png and st-qb3-05-quickbooks-credit-memo.png show invoice PGOKU-3112 and its credit memo CM-4927(PGOKU-3112) for the same customer and the same part, made before Ship To reached staging.
+"Before" pictures (staging, taken before Ship To reached it)
+pictures: staging-before-2026-12-22/quickbooks
+st-qb3-03-quickbooks-invoice.png
+QuickBooks invoice PGOKU-3112 in QA 2 US (12/22/2026): Bill to = the ShopView customer address; Location of Sale = the QuickBooks company's own address; no shipping address ("Add shipping info"); subtotal $100.00, sales tax $5.00 (the ShopView tax), invoice total $105.00 - taken 2026-12-22 15:30:03 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+st-qb3-05-quickbooks-credit-memo.png
+QuickBooks credit memo CM-4927(PGOKU-3112) in QA 2 US (12/22/2026), for the whole part sale: Billing Address = the ShopView customer address; no shipping address ("+ Shipping information"); subtotal $100.00, tax $5.00 (equal to the ShopView tax, although the QuickBooks rate shown is California 8%), total $105.00 - taken 2026-12-22 15:31:06 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+STEPS:
+- Open the part sale's Finance tab.
+ - Click "Create Invoice".
+ - In the "New Customer Payment" window, choose the Payment Method "Charge Account". Do not close the window with its X: that removes the invoice.
+ - Click "Charge Account".
+ - In QuickBooks, open the invoice with that number.
+ - On staging, click "Issue Credit" in the part sale's ⋮ menu.
+ - Choose "Parts are being returned" and "Issue Store Credit" for the whole part.
+ - Type the reason "ZZAUTOTEST part returned".
+ - Click "Issue Credit".
+ - In QuickBooks, open the credit memo with that number.
+EXPECTED:
+Step 1:
+ - The Finance tab shows "Create Invoice".
+Step 2:
+ - The "New Customer Payment" window opens.
+Step 3:
+ - "Charge Account" is selected.
+Step 4:
+ - The part sale reads Invoiced; note the invoice number.
+Step 5:
+ - Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb3-03-quickbooks-invoice.png: bill to address in San Pablo, no shipping address, sales tax $5.00, total $105.00.
+Step 6:
+ - The "Issue Credit" window opens.
+Step 7:
+ - The window shows subtotal $100.00, tax $5.00 and total $105.00.
+Step 8:
+ - The reason shows.
+Step 9:
+ - The credit is created; note its number.
+Step 10:
+ - Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb3-05-quickbooks-credit-memo.png: billing address only, no shipping address, tax $5.00, total $105.00.
+AUTOMATION: HOLD - runs on staging against records and pictures made there before Ship To reached staging
+
+### item 697898 · case 10007843 · In Canada a cash refund reaches QuickBooks as before Ship To
+PRE:
+- Sign in on staging as "ST-QB-4 Tester", whose role "ST-QB-4 Role" has exactly 'Customers → View', 'Work orders → View', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Pick Parts', 'Catalog/Inventory → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).
+ - Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a "Ship To" field). Staging Heavy Duty - 9919 is connected to the QuickBooks sandbox company "STAGING Canada"; you need a QuickBooks login that opens it.
+ - Use the same user and the same location as the attached "before" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.
+ - Have the customer "ST-QB-4 Customer", set up on staging before Ship To reached it.
+ - Have a work order for "ST-QB-4 Customer" created for this test, left on Ship To "This customer", with one line carrying one "ST-QB-4 Part" (part number ST-QB-4-P) from stock at $100.00 and no labor, invoiced and paid in cash (total $105.00).
+ - The attached pictures st-qb4-02-quickbooks-customer-list.png, st-qb4-03-quickbooks-credit-memo.png and st-qb4-04-quickbooks-refund-cheque.png show what a cash refund of the same part sent for the same customer before Ship To reached staging.
+"Before" pictures (staging, taken before Ship To reached it)
+pictures: staging-before-2026-12-22/quickbooks
+st-qb4-02-quickbooks-customer-list.png
+QuickBooks customer ST-QB-4 Customer, Transaction List: Invoice S2-48490 $105.00 Paid; Payment "ST-QB-4 cash" $105.00; Credit Memo CM-4926(S2-48490) -$105.00 Applied; Cheque Expense $105.00 and Payment $0.00, both with memo "Refund of credit CM-4926" - taken 2026-12-22 15:19:06 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+st-qb4-03-quickbooks-credit-memo.png
+QuickBooks credit memo CM-4926(S2-48490) ($100.00 + 5% tax $5.00 = $105.00) opened in its full form: Billing Address = the ShopView customer address; no shipping address box - taken 2026-12-22 15:21:11 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+st-qb4-04-quickbooks-refund-cheque.png
+QuickBooks Cheque of 22/12/2026 for $105.00 to ST-QB-4 Customer, Chequing, line "Customer Credit Refund: CM-4926" to Accounts Receivable: Mailing address = the ShopView customer address; Amounts are Out of Scope of Tax, no tax - taken 2026-12-22 15:20:17 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location STAGING Canada (QuickBooks), connected to Staging Heavy Duty - 9919, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+STEPS:
+- Open the work order's Finance tab.
+ - Click "Issue Credit" in the invoice's ⋮ menu.
+ - Choose "Issue Refund" with the whole part returned.
+ - Choose the payment method "Cash".
+ - Type the reason "ZZAUTOTEST part returned, cash refund".
+ - Confirm the window.
+ - In QuickBooks, open the "ST-QB-4 Customer" Transaction List.
+ - Open the credit memo with that number.
+ - Open the cheque for the same refund.
+EXPECTED:
+Step 1:
+ - The invoice shows as paid.
+Step 2:
+ - The "Issue Credit" window opens.
+Step 3:
+ - The window shows total $105.00.
+Step 4:
+ - "Cash" is selected.
+Step 5:
+ - The reason shows.
+Step 6:
+ - The credit is created and refunded; note its number.
+Step 7:
+ - The refund added the same kinds of rows, with the same amounts, as in st-qb4-02-quickbooks-customer-list.png: a credit memo of -$105.00, a cheque of $105.00 and a payment of $0.00.
+Step 8:
+ - Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb4-03-quickbooks-credit-memo.png: billing address only, no shipping address, tax $5.00, total $105.00.
+Step 9:
+ - Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb4-04-quickbooks-refund-cheque.png: mailing address in Calgary, no tax, $105.00.
+AUTOMATION: HOLD - runs on staging against records and pictures made there before Ship To reached staging
+
+### item 697899 · case 10007844 · In the US a This customer invoice reaches QuickBooks as before Ship To
+PRE:
+- Sign in on staging as "ST-QB-5 Tester", whose role "ST-QB-5 Role" has exactly 'Customers → View', 'Work orders → View', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Pick Parts', 'Catalog/Inventory → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at Las Goku (its time zone setting is America/Detroit, Eastern Time).
+ - Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a "Ship To" field). Las Goku is connected to the QuickBooks sandbox company "QA 2 US"; you need a QuickBooks login that opens it.
+ - Use the same user and the same location as the attached "before" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.
+ - Before the test, a staging administrator at Las Goku opens Administration → QuickBooks and sets Labor to "Services", Shop Supplies to "Maintenance & Repair", Part to "Pump" and Tax GST to "California". All four were empty; empty them again after the test.
+ - Have the customer "ST-QB-5 Customer", set up on staging before Ship To reached it.
+ - Have a work order for "ST-QB-5 Customer" created for this test, left on Ship To "This customer", with one line carrying one "ST-QB-5 Part" (part number ST-QB-5-P) from stock at $100.00 and no labor, Complete and ready to invoice (total $105.00).
+ - The attached picture st-qb5-03-quickbooks-invoice.png shows invoice SGOKU-48491 for the same customer and the same part, made before Ship To reached staging.
+"Before" pictures (staging, taken before Ship To reached it)
+pictures: staging-before-2026-12-22/quickbooks
+st-qb5-03-quickbooks-invoice.png
+QuickBooks invoice SGOKU-48491 in QA 2 US (12/22/2026) opened in its full form: Bill to = the ShopView customer address; Location of Sale = the QuickBooks company's own address; no shipping address ("Add shipping info"); subtotal $100.00, sales tax $5.00 (the ShopView tax, although the QuickBooks rate shown is California 8%), invoice total $105.00 - taken 2026-12-22 15:24:09 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+STEPS:
+- Open the work order's Finance tab.
+ - Click "Create Invoice".
+ - In QuickBooks, open the invoice with that number.
+EXPECTED:
+Step 1:
+ - The Finance tab shows "Create Invoice" and total $105.00.
+Step 2:
+ - The invoice is created; note its number.
+Step 3:
+ - Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb5-03-quickbooks-invoice.png: bill to address in San Pablo, no shipping address, sales tax $5.00 (ShopView's), total $105.00.
+AUTOMATION: HOLD - runs on staging against records and pictures made there before Ship To reached staging
+
+### item 697900 · case 10007845 · In the US invoices made before the release are not sent to QuickBooks again
+PRE:
+- Have a QuickBooks login that opens the sandbox company "QA 2 US", which the staging location Las Goku is connected to.
+ - Use staging, after the Ship To feature has reached it (a customer's Edit Customer window shows a "Ship To" field).
+ - Use the same QuickBooks login and company as the attached "before" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.
+ - Run this test before the other Las Goku tests in this folder, or leave out the documents those tests added: compare only the numbers named here.
+ - Have invoice PGOKU-3112 with its credit memo CM-4927(PGOKU-3112) for "ST-QB-3 Customer", and invoice SGOKU-48491 for "ST-QB-5 Customer", all $105.00 and dated 12/22/2026, sent to QuickBooks before Ship To reached staging.
+"Before" pictures (staging, taken before Ship To reached it)
+pictures: staging-before-2026-12-22/quickbooks
+st-qb3-04-quickbooks-customer-list.png
+QuickBooks customer ST-QB-3 Customer in QA 2 US, Transaction List: Invoice PGOKU-3112 and its Credit Memo - taken 2026-12-22 15:30:39 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+st-qb5-02-quickbooks-customer-list.png
+QuickBooks customer ST-QB-5 Customer in QA 2 US, Transaction List: Invoice SGOKU-48491 $105.00, Due in 30 days - taken 2026-12-22 15:22:15 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-9a3b493, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+STEPS:
+- In QuickBooks, open the "ST-QB-3 Customer" Transaction List.
+ - Open the "ST-QB-5 Customer" Transaction List.
+ - Open invoice SGOKU-48491.
+EXPECTED:
+Step 1:
+ - PGOKU-3112 and CM-4927(PGOKU-3112) are listed once each with the amounts in st-qb3-04-quickbooks-customer-list.png.
+Step 2:
+ - SGOKU-48491 is listed once, $105.00, as in st-qb5-02-quickbooks-customer-list.png.
+Step 3:
+ - It has no shipping address.
+AUTOMATION: HOLD - runs on staging against records and pictures made there before Ship To reached staging
+
+### item 697901 · case 10007846 · In the US a cash refund reaches QuickBooks as before Ship To
+PRE:
+- Sign in on staging as "ST-QB-6 Tester", whose role "ST-QB-6 Role" has exactly 'Customers → View', 'Work orders → View', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Pick Parts', 'Catalog/Inventory → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at Las Goku (its time zone setting is America/Detroit, Eastern Time).
+ - Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a "Ship To" field). Las Goku is connected to the QuickBooks sandbox company "QA 2 US"; you need a QuickBooks login that opens it.
+ - Use the same user and the same location as the attached "before" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.
+ - Before the test, a staging administrator at Las Goku opens Administration → QuickBooks and sets Labor to "Services", Shop Supplies to "Maintenance & Repair", Part to "Pump" and Tax GST to "California". All four were empty; empty them again after the test.
+ - Have the customer "ST-QB-6 Customer", set up on staging before Ship To reached it.
+ - Have a work order for "ST-QB-6 Customer" created for this test, left on Ship To "This customer", with one line carrying one "ST-QB-6 Part" (part number ST-QB-6-P) from stock at $100.00 and no labor, invoiced and paid in cash (total $105.00).
+ - The attached pictures st-qb6-02-quickbooks-customer-list.png, st-qb6-03-quickbooks-credit-memo.png and st-qb6-04-quickbooks-refund-check.png show what a cash refund of the same part sent for the same customer before Ship To reached staging.
+"Before" pictures (staging, taken before Ship To reached it)
+pictures: staging-before-2026-12-22/quickbooks
+st-qb6-02-quickbooks-customer-list.png
+QuickBooks customer ST-QB-6 Customer in QA 2 US, Transaction List: Invoice SGOKU-48564 $105.00 Paid; Payment "ST-QB-6 cash" $105.00; Credit Memo CM-4928(SGOKU-48564) -$105.00 Applied; Check $105.00 Paid and Payment $0.00 Closed, both with memo "Refund of credit CM-4928 — ZZAUTOTEST part returned, cash refund — ST-QB-6 Tester" - taken 2026-12-22 17:26:02 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-a60a7db, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+st-qb6-03-quickbooks-credit-memo.png
+QuickBooks credit memo CM-4928(SGOKU-48564) in QA 2 US (12/22/2026) opened in its full form: Refund status PAID; Billing Address = the ShopView customer address (600 ZZAUTOTEST Street, San Pablo); no shipping address, only the link "+ Shipping information"; Location of Sale = the QuickBooks company address (123 Sierra Way, San Pablo); line "ST-QB-6 Part" $100.00 taxable; tax rate California (8%) but tax $5.00 (the ShopView tax); total $105.00 - taken 2026-12-22 17:26:19 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-a60a7db, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+st-qb6-04-quickbooks-refund-check.png
+QuickBooks Check of 12/22/2026 in QA 2 US for $105.00 to ST-QB-6 Customer from Checking: Mailing address = the ShopView customer address; one category line Accounts Receivable "Customer Credit Refund: CM-4928" $105.00, Tax not ticked; memo "Refund of credit CM-4928 — ZZAUTOTEST part returned, cash refund — ST-QB-6 Tester" - taken 2026-12-22 17:27:11 UTC on staging QuickBooks Online sandbox; ShopView staging v26.50.4-a60a7db, signed in as QA lead's QuickBooks sandbox login (hidden), location QA 2 US (QuickBooks), connected to Las Goku, app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+STEPS:
+- Open the work order's Finance tab.
+ - Click "Issue Credit" in the invoice's ⋮ menu.
+ - Choose "Issue Refund" with the whole part returned.
+ - Choose the payment method "Cash".
+ - Type the reason "ZZAUTOTEST part returned, cash refund".
+ - Confirm the window.
+ - In QuickBooks, open the "ST-QB-6 Customer" Transaction List.
+ - Open the credit memo with that number.
+ - Open the check for the same refund.
+EXPECTED:
+Step 1:
+ - The invoice shows as paid.
+Step 2:
+ - The "Issue Credit" window opens.
+Step 3:
+ - The window shows total $105.00.
+Step 4:
+ - "Cash" is selected.
+Step 5:
+ - The reason shows.
+Step 6:
+ - The credit is created and refunded; note its number.
+Step 7:
+ - The refund added the same kinds of rows, with the same amounts, as in st-qb6-02-quickbooks-customer-list.png: a credit memo of -$105.00, a check of $105.00 and a payment of $0.00.
+Step 8:
+ - Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb6-03-quickbooks-credit-memo.png: billing address in San Pablo, no shipping address, tax $5.00, total $105.00.
+Step 9:
+ - Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb6-04-quickbooks-refund-check.png: mailing address in San Pablo, no tax, $105.00.
+AUTOMATION: HOLD - runs on staging against records and pictures made there before Ship To reached staging

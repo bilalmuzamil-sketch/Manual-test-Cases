@@ -1,0 +1,11 @@
+#!/bin/bash
+# run.sh — run Ship To specs. Usage: ./run.sh <site: sv13430|qb1|staging> <run-name> [playwright args…]
+# Sign-in: /tmp/qa-cookies/<site>-sso.txt (sv_sso_session=<value>, chmod 600, never committed). Status lines: /tmp/claude-0/shipto.status
+SITE=$1; NAME=$2; shift 2; HERE="$(cd "$(dirname "$0")" && pwd)"
+case $SITE in staging) export BT_APP=https://app.staging.shopview.com;; *) export BT_APP=https://$SITE.qa.shopview.com;; esac
+export BT_SSO=$(cut -d= -f2 /tmp/qa-cookies/$SITE-sso.txt) BT_DPR=2 BT_STEPSHOTS=1
+[ -n "$ST_WORKPLACE" ] && export BT_WORKPLACE="$ST_WORKPLACE"
+cd "$HERE/../../bill-to/e2e" || exit 2; mkdir -p /tmp/claude-0/out
+echo "ST-$NAME-START $(date -u +%H:%M)" >> /tmp/claude-0/shipto.status
+timeout ${ST_LIMIT:-7200} npx playwright test -c "$HERE/playwright.config.ts" --trace off --output=/tmp/claude-0/out/st-$NAME --reporter=line "$@" > /tmp/claude-0/st-$NAME.log 2>&1
+echo "st-$NAME done $(date -u +%H:%M) $(grep -aoE '[0-9]+ (passed|failed|skipped|did not run)' /tmp/claude-0/st-$NAME.log | tr '\n' ' ')" >> /tmp/claude-0/shipto.status

@@ -4,6 +4,11 @@ Short, current, one block per site. The session-start hook prints this file, so 
 **Read the block for a site before any probe, verdict, "new behaviour" or Blocked on it. Anything new learned about a site goes here in the same pass.**
 Each line: the fact · since when · where it is written up. Keep a line short; the detail lives in the learning it points to.
 
+
+## sv13430 — https://sv13430.qa.shopview.com (Ship To, epic SV-13430)
+- **23 Dec 2026 (L0929):** v26.50.4-8e20e02 (deployed 23 Dec 05:49 UTC); Ship To on; customer portal and Open API enabled (Dipesh, Slack 22–23 Dec); QuickBooks NOT here → use qb1. PRD v34–v36 changes not on it yet (Dipesh deploys after his self-review, with a heads-up). API host sv13430api.qa.shopview.com. Signed-in facts (location, AccountingHub) not yet read.
+- **qb1 since 22 Dec carries the Ship To branch** (v26.50.3-2d2209a, QuickBooks ready — Dipesh). **Staging has no Ship To** (v26.50.4-7958ca9, 0 of 1,114 served files, 23 Dec).
+
 ## qb1 — https://qb1.qa.shopview.com (API sv12289api) · Bill To QA site · TMS run 62
 - **16 Dec 2026: QA environment DESTROYED** (QA lead: Bill To deployed to Staging, "the QA environment has been destroyed"). ~09:15 UTC sv12289.qa.shopview.com no longer answers; qb1 still serves a stale page (v26.50.1-896bd82). Everything below is history — Bill To testing continues on Staging.
 - Organization: **Iron Ridge Truck & Trailer Repair**; test location **Fort Worth Fleet Center** (pages/records outside it do not open — btui ensureLoc). Same backend and org as sv12289.

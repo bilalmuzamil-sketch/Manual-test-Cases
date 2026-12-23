@@ -1,0 +1,829 @@
+### item 371101 · case 10005727 · A modern invoice prints Bill To, Ship To and Remit Payment To boxes
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-1 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-1 Shop" has a saved Ship To address "ST-S11-1 Yard" at 1101 Water Street, Address 2 "Gate 4", Kelowna, British Columbia V1Y 1Z2, Contact Phone 250-555-0111.
+ - Have a work order for "ST-S11-1 Shop" created for this test that bills itself, whose Ship To is "ST-S11-1 Yard", invoiced (work order ST-S11-1).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-four-2-billto-only.png
+[img]
+STEPS:
+- Open work order ST-S11-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The address row holds three separate boxes, left to right: Bill To, Ship To, Remit Payment To; Bill To and Remit Payment To are no longer one joined box.
+ - The Ship To box is headed "Ship To" and is a white box with rounded corners and a thin gray border, like the Bill To box.
+ - The Ship To box prints, one per line: "ST-S11-1 Yard", "1101 Water Street", "Gate 4", the city line with "Kelowna", the province and "V1Y 1Z2", then "250-555-0111" in the app's phone format.
+ - The city line either fits on one line as "Kelowna, British Columbia V1Y 1Z2" or breaks after "Kelowna,"; "British Columbia V1Y 1Z2" always stays together on one line and "V1Y 1Z2" is never split across two lines.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371102 · case 10005728 · The Ship To box leaves out an empty Address 2 and phone
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-2 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-2 Shop" has a saved Ship To address "ST-S11-2 Yard" at 1102 Water Street, Kelowna, British Columbia V1Y 1Z3.
+ - Have a work order for "ST-S11-2 Shop" created for this test that bills itself, whose Ship To is "ST-S11-2 Yard", invoiced (work order ST-S11-2).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open work order ST-S11-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The Ship To box prints three lines only: "ST-S11-2 Yard", "1102 Water Street", and the line with "Kelowna", the province and "V1Y 1Z3".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371103 · case 10005729 · With a Bill To and a Ship To the modern invoice prints a Ship To banner
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-3 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-3 Shop" has a saved Ship To address "ST-S11-3 Yard" at 1103 Water Street, Kelowna, British Columbia V1Y 1Z4, Contact Phone 250-555-0111.
+ - Have another customer created for this test, "ST-S11-3 Payer", with a full address.
+ - Have a work order for "ST-S11-3 Shop" created for this test billed to "ST-S11-3 Payer", whose Ship To is "ST-S11-3 Yard", invoiced (work order ST-S11-3).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-four-2-billto-only.png
+[img]
+STEPS:
+- Open work order ST-S11-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The address row prints Customer, Bill To and Remit Payment To only.
+ - Under the row, a full-width Ship To banner prints on one line: "ST-S11-3 Yard" · "1103 Water Street" · the city line with "Kelowna" and "V1Y 1Z4" · "250-555-0111".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371104 · case 10005730 · A long Ship To banner wraps onto a second line
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-4 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-4 Shop" has a saved Ship To address "ST-S11-4 Okanagan Lakeshore Heavy Equipment Marshalling Yard" at 11040 Okanagan Valley Industrial Park Boulevard Northeast, Address 2 "Building 14, Loading Dock South Entrance", Kelowna, British Columbia V1Y 1Z5, Contact Phone 250-555-0114.
+ - Have another customer created for this test, "ST-S11-4 Payer", with a full address.
+ - Have a work order for "ST-S11-4 Shop" created for this test billed to "ST-S11-4 Payer", whose Ship To is that long address, invoiced (work order ST-S11-4).
+Attached pictures
+st-p08-doc-modern-four-2-billto-only.png
+[img]
+st-p08-doc-modern-four-3-billto-shipto.png
+[img]
+st-p08-doc-legacy-four-2-billto-only.png
+[img]
+STEPS:
+- Open work order ST-S11-4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The Ship To banner under the address row wraps onto a second line and shows the whole name, street, city line and phone, with nothing cut off and no overlap with the table below.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371105 · case 10005731 · A legacy invoice adds Ship To in the middle without moving other blocks
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-5 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-5 Shop" has a saved Ship To address "ST-S11-5 Yard" at 1105 Water Street, Kelowna, British Columbia V1Y 1Z6.
+ - Have a work order for "ST-S11-5 Shop" created for this test that bills itself, whose Ship To is "ST-S11-5 Yard", invoiced (work order ST-S11-5).
+ - Have a second work order for "ST-S11-5 Shop" created for this test with Ship To "This customer", invoiced (work order ST-S11-5-2), to compare the blocks.
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open work order ST-S11-5-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+ - Open work order ST-S11-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The address row has the customer's block on the left and Remit Payment To on the right, with no Ship To.
+Step 3:
+ - The invoice shows.
+Step 4:
+ - A Ship To block with "ST-S11-5 Yard" sits in the middle of the row, its text centered.
+ - The left and right blocks print in the same places, with the same headings and text as on work order ST-S11-5-2's invoice.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371106 · case 10005732 · With a Bill To and a Ship To the legacy invoice prints a banner
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-6 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-6 Shop" has a saved Ship To address "ST-S11-6 Yard" at 1106 Water Street, Kelowna, British Columbia V1Y 1Z7, Contact Phone 250-555-0111.
+ - Have another customer created for this test, "ST-S11-6 Payer", with a full address.
+ - Have a work order for "ST-S11-6 Shop" created for this test billed to "ST-S11-6 Payer", whose Ship To is "ST-S11-6 Yard", invoiced (work order ST-S11-6).
+Attached pictures
+st-p08-doc-modern-four-2-billto-only.png
+[img]
+st-p08-doc-modern-four-3-billto-shipto.png
+[img]
+st-p08-doc-legacy-four-2-billto-only.png
+[img]
+STEPS:
+- Open work order ST-S11-6's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - A full-width Ship To banner under the address row reads "ST-S11-6 Yard" · "1106 Water Street" · the city line with "Kelowna" and "V1Y 1Z7" · "250-555-0111".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371107 · case 10005733 · A modern estimate prints the current Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-7 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-7 Shop" has two saved Ship To addresses: "ST-S11-7 Yard" at 1107 Water Street, Kelowna, British Columbia V1Y 1Z8, and "ST-S11-7 Depot" at 1207 Water Street, Kelowna, British Columbia V1Y 2Z8.
+ - Have an Estimate work order for "ST-S11-7 Shop" created for this test that bills itself, whose Ship To is "ST-S11-7 Yard" (work order ST-S11-7).
+Attached pictures
+st-p08-doc-modern-estimate-2-after.png
+[img]
+st-p08-doc-legacy-estimate-2-after.png
+[img]
+st-p04-wo-pick-2-new.png
+[img]
+STEPS:
+- Open work order ST-S11-7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Pick "ST-S11-7 Depot" in the "Ship To" field.
+ - Click the print icon ("Print") on the Finance tab again; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The estimate shows.
+Step 2:
+ - The address row prints Bill To, Ship To with "ST-S11-7 Yard", and Remit Payment To.
+Step 3:
+ - The "Ship To" field reads "ST-S11-7 Yard".
+Step 4:
+ - The field reads "ST-S11-7 Depot".
+Step 5:
+ - The Ship To box now prints "ST-S11-7 Depot" and "1207 Water Street".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371108 · case 10005734 · A legacy estimate prints the Ship To in the middle
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-8 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-8 Shop" has a saved Ship To address "ST-S11-8 Yard" at 1108 Water Street, Kelowna, British Columbia V1Y 1Z9.
+ - Have an Estimate work order for "ST-S11-8 Shop" created for this test that bills itself, whose Ship To is "ST-S11-8 Yard" (work order ST-S11-8).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open work order ST-S11-8's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The estimate shows.
+Step 2:
+ - A Ship To block with "ST-S11-8 Yard" sits in the middle of the address row, its text centered.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371109 · case 10005735 · A modern part sale invoice prints the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-9 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-9 Shop" has a saved Ship To address "ST-S11-9 Drop Ship Location" at 422 Macaw Avenue, Vancouver, British Columbia V1Y 3Z1.
+ - Have a part sale for "ST-S11-9 Shop" created for this test that bills itself, whose Ship To is "ST-S11-9 Drop Ship Location", invoiced (part sale ST-S11-9).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open part sale ST-S11-9's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - A Ship To block prints "ST-S11-9 Drop Ship Location", "422 Macaw Avenue" and the line with "Vancouver" and "V1Y 3Z1", as its own box between Bill To and Remit Payment To.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371110 · case 10005736 · A legacy part sale invoice prints the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-10 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-10 Shop" has a saved Ship To address "ST-S11-10 Drop Ship Location" at 422 Macaw Avenue, Vancouver, British Columbia V1Y 3Z2.
+ - Have a part sale for "ST-S11-10 Shop" created for this test that bills itself, whose Ship To is "ST-S11-10 Drop Ship Location", invoiced (part sale ST-S11-10).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open part sale ST-S11-10's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - A Ship To block prints "ST-S11-10 Drop Ship Location", "422 Macaw Avenue" and the line with "Vancouver" and "V1Y 3Z2", in the middle of the row with its text centered.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371111 · case 10005737 · A batch invoice prints Ship To only on the invoice that has one
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'Accounting access' and Sales 'View' under Accounting.
+ - Have a customer created for this test, "ST-S11-11 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-11 Shop" has a saved Ship To address "ST-S11-11 Yard" at 1111 Water Street, Kelowna, British Columbia V1Y 3Z3.
+ - Have two work orders for "ST-S11-11 Shop" created for this test, both invoiced and unpaid: work order ST-S11-11-1 with Ship To "ST-S11-11 Yard", and work order ST-S11-11-2 with Ship To "This customer".
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open AccountingHub's Invoices list (click "ShopHub" at the top left, then AccountingHub, then Invoices in the left menu).
+ - Tick the box on the rows of both invoices.
+ - Click "Print" above the list; one PDF with both invoices downloads. Open it.
+EXPECTED:
+Step 1:
+ - Both invoices are listed.
+Step 2:
+ - Both rows are ticked.
+Step 3:
+ - Work order ST-S11-11-1's page adds a Ship To block with "ST-S11-11 Yard" to the address row, its text centered when it is the middle of three blocks.
+ - Work order ST-S11-11-2's page prints no Ship To block.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371112 · case 10005738 · A modern credit memo prints its original invoice's Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-12 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-12 Shop" has a saved Ship To address "ST-S11-12 Yard" at 1112 Water Street, Kelowna, British Columbia V1Y 4Z2.
+ - Have a work order for "ST-S11-12 Shop" created for this test whose Ship To is "ST-S11-12 Yard", invoiced, with one part that can be credited (work order ST-S11-12).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open work order ST-S11-12's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit"; keep the part ticked, pick "Issue Store Credit" under Outcome, type any reason and click "Issue Credit".
+ - Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and "Print credit memo".
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - A credit memo is created.
+Step 3:
+ - Beside the Credit To block, a Ship To block prints "ST-S11-12 Yard" and "1112 Water Street". Credit To does not move.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371113 · case 10005739 · A legacy credit memo prints its original invoice's Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).
+ - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-13 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-13 Shop" has a saved Ship To address "ST-S11-13 Yard" at 1113 Water Street, Kelowna, British Columbia V1Y 4Z3.
+ - Have a work order for "ST-S11-13 Shop" created for this test whose Ship To is "ST-S11-13 Yard", invoiced, with one part that can be credited (work order ST-S11-13).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open work order ST-S11-13's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit"; keep the part ticked, pick "Issue Store Credit" under Outcome, type any reason and click "Issue Credit".
+ - Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and "Print credit memo".
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - A credit memo is created.
+Step 3:
+ - Beside the Credit To block, a Ship To block prints "ST-S11-13 Yard" and "1113 Water Street". Credit To does not move.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371114 · case 10005740 · A part sale credit prints its original invoice's Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).
+ - Have a customer created for this test, "ST-S11-14 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-14 Shop" has a saved Ship To address "ST-S11-14 Drop Ship Location" at 422 Macaw Avenue, Vancouver, British Columbia V5K 4Z4.
+ - Have a part sale for "ST-S11-14 Shop" created for this test whose Ship To is "ST-S11-14 Drop Ship Location", invoiced, with one part that can be credited (part sale ST-S11-14).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open part sale ST-S11-14's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit"; keep the part ticked, pick "Issue Store Credit" under Outcome, type any reason and click "Issue Credit".
+ - Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and "Print credit memo".
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - A part sale credit is created.
+Step 3:
+ - Beside the Credit To block, a Ship To block prints "ST-S11-14 Drop Ship Location" and "422 Macaw Avenue".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371115 · case 10005741 · A re-invoiced work order prints the Ship To it had when invoiced again
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'Work orders → Delete'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-15 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-15 Shop" has two saved Ship To addresses: "ST-S11-15 Yard" at 1115 Water Street, Kelowna, British Columbia V1Y 5Z1, and "ST-S11-15 Depot" at 1215 Water Street, Kelowna, British Columbia V1Y 5Z2.
+ - Have a work order for "ST-S11-15 Shop" created for this test whose Ship To is "ST-S11-15 Yard", invoiced, with no payment, deposit or credit applied (work order ST-S11-15).
+Attached pictures
+st-p08-doc-modern-estimate-2-after.png
+[img]
+st-p08-doc-legacy-estimate-2-after.png
+[img]
+st-p04-wo-pick-2-new.png
+[img]
+STEPS:
+- Open work order ST-S11-15's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+ - Click the three dots beside "New Payment" on the Finance tab, then "Reverse", then "Reverse" in the Warning window.
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Pick "ST-S11-15 Depot" in the "Ship To" field.
+ - Click "Create Invoice" on the Finance tab; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The Ship To box prints "ST-S11-15 Yard".
+Step 3:
+ - The work order is back to Complete.
+Step 4:
+ - The "Ship To" field reads "ST-S11-15 Yard".
+Step 5:
+ - The field reads "ST-S11-15 Depot".
+Step 6:
+ - A new invoice is created.
+Step 7:
+ - The Ship To box prints "ST-S11-15 Depot" and "1215 Water Street".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371116 · case 10005742 · Print Work Order shows a Ship To row after Company
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S11-16 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-16 Shop" has a saved Ship To address "ST-S11-16 Okanagan Lakeshore Heavy Equipment Marshalling Yard" at 11160 Okanagan Valley Industrial Park Boulevard Northeast, Kelowna, British Columbia V1Y 6Z1.
+ - Have an Estimate work order for "ST-S11-16 Shop" created for this test whose Ship To is that address (work order ST-S11-16).
+Attached pictures
+st-p08-doc-print-wo-2-after.png
+[img]
+st-p08-doc-print-wo-1-before.png
+[img]
+STEPS:
+- Open work order ST-S11-16 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Print Work Order".
+EXPECTED:
+Step 1:
+ - Work order ST-S11-16 opens.
+Step 2:
+ - A "Ship To" row prints right after Company.
+ - It shows the address as one line that wraps beside the "Ship To" label, with the whole name, street and city line readable and nothing cut off.
+ - Every label in the printout's header, "Ship To:" included, stays on one line.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371117 · case 10005743 · Print Work Order has no Ship To row for This customer
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S11-17 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - Have an Estimate work order for "ST-S11-17 Shop" created for this test whose Ship To reads "This customer" (work order ST-S11-17).
+Attached pictures
+st-p08-doc-print-wo-2-after.png
+[img]
+st-p10-rd-docs-2-after.png
+[img]
+st-p10-rd-docs-4-after.png
+[img]
+STEPS:
+- Open work order ST-S11-17 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Print Work Order".
+EXPECTED:
+Step 1:
+ - Work order ST-S11-17 opens.
+Step 2:
+ - Customer and Company print; no "Ship To" row prints after Company.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371118 · case 10005744 · A Ship To equal to the customer's address prints no block
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-18 Shop", whose own address is 1118 Water Street, Address 2 "Unit 5", Kelowna, British Columbia V1Y 6Z2, Canada.
+ - Have a work order for "ST-S11-18 Shop" created for this test that bills itself, whose one-off Ship To is "ST-S11-18 Same" at "1118, WATER street", Address 2 "unit 5", Kelowna, British Columbia "V1Y6Z2" (saved with "Keep This Address"), invoiced (work order ST-S11-18).
+STEPS:
+- Open work order ST-S11-18's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - No Ship To block prints: capitals, commas and spaces are ignored, so it matches the customer's address.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371119 · case 10005745 · A Ship To differing only in Address 2 still prints
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-19 Shop", whose own address is 1119 Water Street, Address 2 "Unit 5", Kelowna, British Columbia V1Y 6Z3, Canada.
+ - Have a work order for "ST-S11-19 Shop" created for this test that bills itself, whose one-off Ship To is "ST-S11-19 Unit 6" at 1119 Water Street, Address 2 "Unit 6", Kelowna, British Columbia V1Y 6Z3, invoiced (work order ST-S11-19).
+STEPS:
+- Open work order ST-S11-19's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - A Ship To box prints "ST-S11-19 Unit 6" with "Unit 6": every field is compared, so a different Address 2 counts as different.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371120 · case 10005746 · A Ship To equal to the Bill To's address prints no block
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-20 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - Have another customer created for this test, "ST-S11-20 Payer", whose own address is 1220 Water Street, Kelowna, British Columbia V1Y 6Z4.
+ - Have a work order for "ST-S11-20 Shop" created for this test billed to "ST-S11-20 Payer", whose one-off Ship To is "ST-S11-20 Payer Site" at 1220 Water Street, Kelowna, British Columbia V1Y 6Z4, invoiced (work order ST-S11-20).
+STEPS:
+- Open work order ST-S11-20's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The address row prints Customer, Bill To and Remit Payment To.
+ - No Ship To box and no Ship To banner prints.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371121 · case 10005747 · A customer statement never prints a Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'View and Manage AP/AR Data'.
+ - Have a customer created for this test, "ST-S11-21 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-21 Shop" has a saved Ship To address "ST-S11-21 Yard" at 1121 Water Street, Kelowna, British Columbia V1Y 6Z5.
+ - Have a work order for "ST-S11-21 Shop" created for this test whose Ship To is "ST-S11-21 Yard", invoiced and unpaid (work order ST-S11-21).
+STEPS:
+- Open the statement of "ST-S11-21 Shop" with today as its end date (its customer page, Invoices tab, then the print icon "Print statement").
+EXPECTED:
+Step 1:
+ - The statement lists work order ST-S11-21's invoice.
+ - No Ship To and no "ST-S11-21 Yard" prints on the statement.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371122 · case 10005748 · A purchase order never prints a Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', and can create purchase orders.
+ - Have a customer created for this test, "ST-S11-22 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-22 Shop" has a saved Ship To address "ST-S11-22 Yard" at 1122 Water Street, Kelowna, British Columbia V1Y 6Z6.
+ - Have a work order for "ST-S11-22 Shop" created for this test whose Ship To is "ST-S11-22 Yard", with a part ordered on a purchase order to a vendor (purchase order ST-S11-22).
+STEPS:
+- Open purchase order ST-S11-22 (Parts in the top menu, then Purchase Orders in the left menu; click its row).
+ - Click the print icon ("Print") at the top right of the purchase order.
+EXPECTED:
+Step 1:
+ - The purchase order opens.
+Step 2:
+ - The printout shows no Ship To from the work order: "ST-S11-22 Yard" and "1122 Water Street" do not print.
+ - The vendor's name and address print on it.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371257 · case 10005749 · A $0 invoice prints the Ship To like any invoice
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-23 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-23 Shop" has a saved Ship To address "ST-S11-23 Yard" at 1123 Water Street, Kelowna, British Columbia V1Y 6Z7.
+ - Have a work order for "ST-S11-23 Shop" created for this test with one line whose part is sold at $0.00 and no other charges, whose Ship To is "ST-S11-23 Yard", invoiced, so the invoice total is $0.00 (work order ST-S11-23).
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+st-p08-doc-modern-estimate-2-after.png
+[img]
+STEPS:
+- Open work order ST-S11-23's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows, with a total of $0.00.
+Step 2:
+ - A box headed "Ship To" prints "ST-S11-23 Yard", "1123 Water Street" and a city line with "Kelowna", "British Columbia" and "V1Y 6Z7", one per line, as on any other invoice.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371258 · case 10005893 · A legacy no-charge work order document prints the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-24 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-24 Shop" has a saved Ship To address "ST-S11-24 Yard" at 1124 Water Street, Kelowna, British Columbia V1Y 6Z8.
+ - Have a No Charge work order for "ST-S11-24 Shop" created for this test whose Ship To is "ST-S11-24 Yard", completed (work order ST-S11-24).
+Attached pictures
+st-p08-doc-legacy-invoice-2-after.png
+[img]
+STEPS:
+- Open work order ST-S11-24's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The no-charge work order's document shows.
+Step 2:
+ - A Ship To block prints "ST-S11-24 Yard", "1124 Water Street" and a city line with "Kelowna", "British Columbia" and "V1Y 6Z8".
+ - The blocks that were there before keep their places, headings and wording.
+Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a completed No Charge work order and its PDF (Internal Work Orders is switched off on that site).
+AUTOMATION: READY
+
+### item 371259 · case 10005894 · A credit memo not issued from an invoice prints no Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-25 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address "ST-S11-25 Yard" at 1125 Water Street, Kelowna, British Columbia V1Y 6Z9 set as its default Ship To.
+ - Have a credit memo for "ST-S11-25 Shop" created for this test that is not issued from any invoice.
+STEPS:
+- Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and "Print credit memo".
+EXPECTED:
+Step 1:
+ - The Credit To block prints "ST-S11-25 Shop".
+ - No Ship To block prints, although the customer has a default Ship To: a credit with no original invoice has none.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371260 · case 10005895 · Invoices printed together each print their own Ship To box
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'Accounting access' and Sales 'View' under Accounting.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-26 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address "ST-S11-26 Yard" at 1126 Water Street, Kelowna, British Columbia V1Y 7A1.
+ - Have two work orders for "ST-S11-26 Shop" created for this test and invoiced today: work order ST-S11-26-1 with Ship To "This customer", invoiced first, and work order ST-S11-26-2 with Ship To "ST-S11-26 Yard", invoiced second.
+Attached pictures
+st-p08-doc-modern-invoice-2-after.png
+[img]
+STEPS:
+- Open AccountingHub's Invoices list (click "ShopHub" at the top left, then AccountingHub, then Invoices in the left menu).
+ - Tick the box on the rows of the invoices of work orders ST-S11-26-1 and ST-S11-26-2.
+ - Click "Print" above the list; one PDF with both invoices downloads. Open it.
+EXPECTED:
+Step 1:
+ - The invoices list opens.
+Step 2:
+ - Both invoices are selected.
+Step 3:
+ - The PDF holds both invoices.
+ - The first invoice (ST-S11-26-1) prints no Ship To box.
+ - The second invoice (ST-S11-26-2) prints a "Ship To" box with "ST-S11-26 Yard" and "1126 Water Street", a white box with rounded corners and a thin gray border, like its Bill To box.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 396627 · case 10005936 · A Ship To banner prints a long city and the phone whole, as typed
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-S11-27 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
+ - "ST-S11-27 Shop" has a saved Ship To address "ST-S11-27 Okanagan Lakeshore Heavy Equipment Marshalling Yard" at 11027 Okanagan Valley Industrial Park Boulevard Northeast, City "Lake Country & Oyama Okanagan Centre", British Columbia V4V 2A7, Contact Phone 250-555-0127 (shown in the app as (250) 555-0127).
+ - Have another customer created for this test, "ST-S11-27 Payer", with a full address.
+ - Have a work order for "ST-S11-27 Shop" created for this test billed to "ST-S11-27 Payer", whose Ship To is that address, invoiced (work order ST-S11-27).
+STEPS:
+- Open work order ST-S11-27's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The address row prints Customer, Bill To and Remit Payment To, and the Ship To banner prints under it.
+ - The banner wraps onto a second line, and "Lake Country & Oyama Okanagan Centre" is never split across the two lines.
+ - The phone number "(250) 555-0127" prints whole on one line; it is never split across the two lines.
+ - The city prints exactly as typed, with "&" (not "&amp;").
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 667273 · case 10006540 · Print Work Order has no Ship To row when it is the customer's own address
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S11-20 Shop", whose own address is 1120 Ellis Street, Kelowna, British Columbia V1Y 1Z2, Canada, with no Address 2.
+ - Have an Estimate work order for "ST-S11-20 Shop" created for this test whose one-off Ship To is "ST-S11-20 Same" at "1120, ELLIS street", Kelowna, British Columbia "V1Y1Z2" (saved with "Keep This Address") (work order ST-S11-20).
+Attached pictures
+st-p08-doc-print-wo-2-after.png
+[img]
+st-p08-doc-print-wo-1-before.png
+[img]
+STEPS:
+- Open work order ST-S11-20 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Print Work Order".
+EXPECTED:
+Step 1:
+ - Work order ST-S11-20 opens.
+Step 2:
+ - Customer and Company print; no "Ship To" row prints after Company: capitals, commas and spaces are ignored, so the Ship To matches the customer's own address.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 667274 · case 10006541 · Print Work Order still prints a Ship To that matches only the Bill To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S11-21 Shop", whose own address is 1121 Ellis Street, Kelowna, British Columbia V1Y 1Z3, Canada.
+ - Have a second customer created for this test, "ST-S11-21 Payer", whose own address is 2421 Highway 97 North, Kelowna, British Columbia V1X 4J3, Canada.
+ - "ST-S11-21 Shop" has a saved Ship To address "ST-S11-21 Payer Site" at 2421 Highway 97 North, Kelowna, British Columbia V1X 4J3 (the same address as "ST-S11-21 Payer").
+ - Have an Estimate work order for "ST-S11-21 Shop" created for this test with "ST-S11-21 Payer" picked in its Customer card "Bill To" field and "ST-S11-21 Payer Site" picked in its "Ship To" field (work order ST-S11-21).
+Attached pictures
+st-p08-doc-print-wo-2-after.png
+[img]
+st-p08-doc-print-wo-1-before.png
+[img]
+STEPS:
+- Open work order ST-S11-21 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Print Work Order".
+EXPECTED:
+Step 1:
+ - Work order ST-S11-21 opens.
+Step 2:
+ - A "Ship To" row prints right after Company: "ST-S11-21 Payer Site · 2421 Highway 97 North · Kelowna, British Columbia V1X 4J3".
+ - No Bill To prints on this printout.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 667275 · case 10006542 · Print Work Order header labels stay on one line without a Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-S11-22 Okanagan Valley Heavy Equipment Rentals and Logistics Incorporated", whose own address is 11220 Okanagan Valley Industrial Park Boulevard Northeast, Kelowna, British Columbia V1Y 6Z2, Canada.
+ - Have an Estimate work order for that customer created for this test whose Ship To reads "This customer" (work order ST-S11-22).
+Attached pictures
+st-p08-doc-print-wo-2-after.png
+[img]
+st-p08-doc-print-wo-1-before.png
+[img]
+STEPS:
+- Open work order ST-S11-22 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Print Work Order".
+EXPECTED:
+Step 1:
+ - Work order ST-S11-22 opens.
+Step 2:
+ - No "Ship To" row prints.
+ - Every label in the printout's header (such as "Customer:" and "Company:") stays on one line.
+ - The long customer name and the long address wrap beside their label, under themselves, with nothing cut off.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 667289 · case 10006553 · Print Work Order can't be used until a Ship To change has saved
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-T4 Shop", whose own address is 104 Bernard Avenue, Kelowna, British Columbia V1Y 6N1, with a saved Ship To address "ST-T4 Yard" at 1804 Water Street, Kelowna, British Columbia V1Y 9P5.
+ - Have an Estimate work order for "ST-T4 Shop" created for this test whose Ship To reads "This customer" (work order ST-T4).
+ - This test needs quick hands: do the steps marked "straight away" one after the other without pausing, within about a second.
+STEPS:
+- Open work order ST-T4 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Pick "ST-T4 Yard" in the "Ship To" field.
+ - Straight away, before the Ship To change finishes saving, click the three dots at the top right of the work order (on its Lines tab).
+ - When "Print Work Order" can be used, click it.
+EXPECTED:
+Step 1:
+ - Work order ST-T4 opens.
+Step 2:
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The field reads "ST-T4 Yard".
+Step 4:
+ - While the change is saving, "Print Work Order" can't be used. If the change had already finished saving, it can be used; go on to step 5.
+Step 5:
+ - The printout shows a "Ship To" row after Company with the address of "ST-T4 Yard" on one line: 1804 Water Street, Kelowna, British Columbia V1Y 9P5.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697870 · case 10007813 · The History version of an emailed invoice shows the Ship To it printed
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-TP-11 Shop", with an email address you can read, whose own address is 1311 Bernard Avenue, Kelowna, British Columbia V1Y 6N3, with a saved Ship To address "ST-TP-11 Yard" at 2311 Water Street, Kelowna, British Columbia V1Y 9R8.
+ - Have a work order for "ST-TP-11 Shop" created for this test whose Ship To is "ST-TP-11 Yard", invoiced, and whose invoice was emailed to the customer from the app (work order ST-TP-11).
+STEPS:
+- Open work order ST-TP-11 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Audit Log" (the "Work Order Log" window lists the history).
+ - Click the clock icon beside "Invoice emailed" (that version of the work order opens on its Finance tab).
+ - Look at the invoice on that version's Finance tab, or click its print icon ("Print") for the PDF.
+EXPECTED:
+Step 1:
+ - Work order ST-TP-11 opens.
+Step 2:
+ - The history list shows, with a row whose Event is Invoice emailed.
+Step 3:
+ - The version of work order ST-TP-11 saved when its invoice was emailed opens in history mode.
+Step 4:
+ - The invoice shows a "Ship To" block with "ST-TP-11 Yard" and "2311 Water Street", as the emailed invoice printed it.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697885 · case 10007822 · A credit whose Ship To equals its Credit To address prints no Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-V35-6 Shop", whose own address is 3506 Ellis Street, Kelowna, British Columbia V1Y 1Z6, Canada.
+ - Have another customer created for this test, "ST-V35-6 Payer", whose own address is 4506 Water Street, Kelowna, British Columbia V1Y 6Z6, Canada.
+ - Have a work order for "ST-V35-6 Shop" created for this test with Bill To "ST-V35-6 Payer" and a one-off Ship To "ST-V35-6 Payer Site" at 4506 Water Street, Kelowna, British Columbia V1Y 6Z6, invoiced, with one part that can be credited (work order ST-V35-6).
+STEPS:
+- Open work order ST-V35-6's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit"; keep the part ticked, pick "Issue Store Credit" under Outcome, type any reason and click "Issue Credit".
+ - Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and "Print credit memo".
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - A credit memo is created.
+Step 3:
+ - The Credit To block prints "ST-V35-6 Payer" and "4506 Water Street".
+ - No Ship To block prints: the Ship To is the same address as Credit To.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697886 · case 10007823 · A credit billed to another payer still prints the shop's own Ship To address
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-V35-7 Shop", whose own address is 3507 Ellis Street, Kelowna, British Columbia V1Y 1Z7, Canada.
+ - Have another customer created for this test, "ST-V35-7 Payer", whose own address is 4507 Water Street, Kelowna, British Columbia V1Y 6Z7, Canada.
+ - Have a work order for "ST-V35-7 Shop" created for this test with Bill To "ST-V35-7 Payer" and a one-off Ship To "ST-V35-7 Own Site" at 3507 Ellis Street, Kelowna, British Columbia V1Y 1Z7 (the shop's own address, kept with "Keep This Address" when the app asked), invoiced, with one part that can be credited (work order ST-V35-7).
+STEPS:
+- Open work order ST-V35-7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit"; keep the part ticked, pick "Issue Store Credit" under Outcome, type any reason and click "Issue Credit".
+ - Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and "Print credit memo".
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - No Ship To box and no Ship To banner prints: the Ship To is the same address as the Customer block.
+Step 3:
+ - A credit memo is created.
+Step 4:
+ - The Credit To block prints "ST-V35-7 Payer" and "4507 Water Street".
+ - Beside it a Ship To block prints "ST-V35-7 Own Site" and "3507 Ellis Street": it differs from Credit To, and a credit prints no Customer block.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY

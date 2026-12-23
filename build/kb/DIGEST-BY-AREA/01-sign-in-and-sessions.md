@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §A. Auth & session · playbook "THE THREE-COOKIE LADDER ON A QA BRANCH API HOST" · playbook "CORRECTION 2026-09-17 — sv_sso_session DOES EXPIRE" · build/SITE-FACTS.md (sign-in per site) · build/skills/14-ACCESS-RESILIENCE.md · build/ENVIRONMENT-CREDENTIALS.md
 
-## Facts (92)
+## Facts (93)
 
+- Getting ready for a new suite (Ship To, run 70) in minutes: what to read, and three checks that need no sign-in · TMS results of a run test: GET /run-items/{item}/results (not /runs/{run}/items/{item}/results → 404). (L0929 · 2026-12-23)
 - A "new" Staging sign-in can be the old session: compare it with the saved one before saying it works (L0917 · 2026-12-17)
 - Fresh QuickBooks sign-in works; a PO question drafted so it cannot look careless; QuickBooks tests handed to a worker · Staging location ids equal the QA site's (Lethbridge = f8a8b802… = qb1 "Fort Worth", Heavy Duty = b3c8c820… = "South Dallas"): the run62 QA scripts port to Staging by host + sign-in file only. (L0899 · 2026-12-17)
 - Our own sign-in helper undid "Change Location" on every reload; all Staging locations start with "Staging" · Every Staging location name starts with "Staging": never pick a location by its first word — the first match is the CURRENT location and a "contains first word" check passes on it. (L0897 · 2026-12-16)

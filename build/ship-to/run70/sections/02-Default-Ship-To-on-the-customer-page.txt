@@ -1,0 +1,342 @@
+### item 370942 · case 10005552 · Customer page shows the default Ship To as one line with Change under it
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-1 Shop", with a saved Ship To address "ST-S2-1 Yard" at 201 Lakeshore Road, Address 2 "Gate 4", Kelowna, British Columbia V1Y 3A1, set as its default Ship To.
+Attached pictures
+st-p02-customer-page-2-after-2026-12-17.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-1 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+ - The left card shows "Ship To" with the address as one joined line, in this order: "ST-S2-1 Yard" · "201 Lakeshore Road Gate 4" · "Kelowna", the province and "V1Y 3A1".
+ - If the line is longer than the card it wraps inside the card: nothing is cut off and no "…" appears.
+ - "Change" shows on its own line under the address, not on the same line as any part of the address.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370943 · case 10005553 · The customer page Ship To line leaves out an empty Address 2
+PRE:
+- Sign in as a user whose role has 'Customers → View'.
+ - Have a customer created for this test, "ST-S2-2 Shop", with a saved Ship To address "ST-S2-2 Yard" at 202 Lakeshore Road, no Address 2, Kelowna, British Columbia V1Y 3A2, set as its default Ship To.
+Attached pictures
+st-p02-customer-page-2-after-2026-12-17.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-2 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+ - The left card's "Ship To" line reads "ST-S2-2 Yard" · "202 Lakeshore Road" · "Kelowna", the province and "V1Y 3A2" as one joined line, with nothing between the street and the city.
+ - If the line is longer than the card it wraps inside the card: nothing is cut off.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370944 · case 10005554 · Change opens the Ship To window with its help line and Save
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-3 Shop", with a saved Ship To address "ST-S2-3 Yard" at 203 Lakeshore Road, Kelowna, British Columbia V1Y 3A3, set as its default Ship To.
+Attached pictures
+st-p02-customer-page-2-after-2026-12-17.png
+[img]
+st-p02-customer-change-1-new-2026-12-17.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-3 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change" under the Ship To address.
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The left card shows the "Ship To" address with "Change" on its own line under it.
+Step 2:
+ - A window titled "Ship To" opens.
+ - Above the field it reads "New work orders and part sales for ST-S2-3 Shop will ship to this address. Existing ones don't change."
+ - It has a "Ship To" field reading "ST-S2-3 Yard" and a "Save" button.
+Step 3:
+ - The list is the same as in Edit Customer: "ST-S2-3 Shop" with "This customer", "ST-S2-3 Yard" with a check mark, then "Add Address".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370945 · case 10005555 · Saving a new pick in the Ship To window changes the default with no toast
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-4 Shop", with two saved Ship To addresses: "ST-S2-4 Yard" at 204 Lakeshore Road, Kelowna, British Columbia V1Y 3A4 (its default Ship To) and "ST-S2-4 Depot" at 304 Lakeshore Road, Penticton, British Columbia V2A 3A4.
+STEPS:
+- Open the customer page of "ST-S2-4 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change".
+ - In the "Ship To" field, pick "ST-S2-4 Depot".
+ - Click "Save".
+EXPECTED:
+Step 1:
+ - The "Ship To" line shows "ST-S2-4 Yard".
+Step 2:
+ - The "Ship To" window opens.
+Step 3:
+ - The field reads "ST-S2-4 Depot".
+Step 4:
+ - The window closes and no toast shows.
+ - The card reloads and the "Ship To" line reads "ST-S2-4 Depot" · "304 Lakeshore Road" · "Penticton", the province and "V2A 3A4".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370946 · case 10005556 · Saving This customer in the Ship To window removes the line
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-5 Shop", with a saved Ship To address "ST-S2-5 Yard" at 205 Lakeshore Road, Kelowna, British Columbia V1Y 3A5, set as its default Ship To.
+Attached pictures
+st-p10-rd-customer-2-after.png
+[img]
+st-p10-rd-customer-1-before.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-5 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change".
+ - In the "Ship To" field, pick the "ST-S2-5 Shop" row ("This customer").
+ - Click "Save".
+EXPECTED:
+Step 1:
+ - The "Ship To" line shows "ST-S2-5 Yard".
+Step 2:
+ - The "Ship To" window opens.
+Step 3:
+ - The field reads "This customer".
+Step 4:
+ - The window closes with no toast.
+ - The left card shows no "Ship To" line and no "Change".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370947 · case 10005557 · An address added in the Ship To window is dropped when closed without Save
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-6 Shop", in Canada, with a saved Ship To address "ST-S2-6 Yard" at 206 Lakeshore Road, Kelowna, British Columbia V1Y 3A6, set as its default Ship To.
+Attached pictures
+st-p02-customer-change-1-new-2026-12-17.png
+[img]
+st-p03-address-close-1-new.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-6 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change".
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S2-6 Depot" in Name.
+ - Type "306 Lakeshore Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Type "V1Y 3B6" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click the close X of the "Ship To" window.
+ - Click "Close" in the "Confirmation" window.
+ - Click "Change" again.
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The "Ship To" line shows "ST-S2-6 Yard".
+Step 2:
+ - The "Ship To" window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S2-6 Depot".
+Step 6:
+ - Address 1 shows "306 Lakeshore Road".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - ZIP/Postal Code shows "V1Y 3B6".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - The Add Address window closes and "ST-S2-6 Depot" is in the Ship To list.
+Step 11:
+ - A confirmation asks "Are you sure you want to close this dialog?".
+Step 12:
+ - The "Ship To" window closes.
+Step 13:
+ - The "Ship To" window opens.
+Step 14:
+ - The list shows "ST-S2-6 Yard" only: "ST-S2-6 Depot" was not saved.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370948 · case 10005558 · An address added in the Ship To window is saved but not made default
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-7 Shop", in Canada, with a saved Ship To address "ST-S2-7 Yard" at 207 Lakeshore Road, Kelowna, British Columbia V1Y 3A7, set as its default Ship To.
+STEPS:
+- Open the customer page of "ST-S2-7 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change".
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-S2-7 Depot" in Name.
+ - Type "307 Lakeshore Road" in Address 1.
+ - Type "Kelowna" in City.
+ - Type "V1Y 3B7" in ZIP/Postal Code.
+ - Pick "British Columbia" in State/Province.
+ - Click "Save" in the Add Address window.
+ - Click "Save" in the "Ship To" window.
+ - Click "Change" again.
+ - Click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The "Ship To" line shows "ST-S2-7 Yard".
+Step 2:
+ - The "Ship To" window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-S2-7 Depot".
+Step 6:
+ - Address 1 shows "307 Lakeshore Road".
+Step 7:
+ - City shows "Kelowna".
+Step 8:
+ - ZIP/Postal Code shows "V1Y 3B7".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - The Add Address window closes.
+ - The field still reads "ST-S2-7 Yard".
+Step 11:
+ - The window closes.
+ - The "Ship To" line still shows "ST-S2-7 Yard".
+Step 12:
+ - The "Ship To" window opens.
+Step 13:
+ - "ST-S2-7 Depot" is listed without a check mark, and "ST-S2-7 Yard" keeps the check mark.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370949 · case 10005559 · The Ship To window closes at once when nothing changed
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-8 Shop", with a saved Ship To address "ST-S2-8 Yard" at 208 Lakeshore Road, Kelowna, British Columbia V1Y 3A8, set as its default Ship To.
+Attached pictures
+st-p02-customer-change-1-new-2026-12-17.png
+[img]
+st-p03-address-close-1-new.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-8 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change".
+ - Press Escape.
+ - Click "Change".
+ - Click "Cancel".
+ - Click "Change".
+ - Click the close X.
+EXPECTED:
+Step 1:
+ - The "Ship To" line shows "ST-S2-8 Yard".
+Step 2:
+ - The "Ship To" window opens.
+Step 3:
+ - The window closes at once, with no question.
+Step 4:
+ - The "Ship To" window opens.
+Step 5:
+ - The window closes at once, with no question.
+Step 6:
+ - The "Ship To" window opens.
+Step 7:
+ - The window closes at once, with no question.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370950 · case 10005560 · The Ship To window asks before closing after a new pick
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-9 Shop", with two saved Ship To addresses: "ST-S2-9 Yard" at 209 Lakeshore Road, Kelowna, British Columbia V1Y 3A9 (its default Ship To) and "ST-S2-9 Depot" at 309 Lakeshore Road, Kelowna, British Columbia V1Y 3B9.
+Attached pictures
+st-p02-customer-change-1-new-2026-12-17.png
+[img]
+st-p03-address-close-1-new.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-9 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click "Change".
+ - In the "Ship To" field, pick "ST-S2-9 Depot".
+ - Press Escape.
+ - Click "Close" in the "Confirmation" window.
+EXPECTED:
+Step 1:
+ - The "Ship To" line shows "ST-S2-9 Yard".
+Step 2:
+ - The "Ship To" window opens.
+Step 3:
+ - The field reads "ST-S2-9 Depot".
+Step 4:
+ - A confirmation asks "Are you sure you want to close this dialog?".
+Step 5:
+ - The window closes.
+ - The "Ship To" line still shows "ST-S2-9 Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370951 · case 10005561 · A customer with saved addresses but no default shows no Ship To line
+PRE:
+- Sign in as a user whose role has 'Customers → View'.
+ - Have a customer created for this test, "ST-S2-10 Shop", with a saved Ship To address "ST-S2-10 Yard" at 210 Lakeshore Road, Kelowna, British Columbia V1Y 4A1, and no default Ship To.
+Attached pictures
+st-p10-rd-customer-2-after.png
+[img]
+st-p10-rd-customer-1-before.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-10 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+ - The left card shows no "Ship To" line and no "Change" for it.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370952 · case 10005562 · Without Customers Create & Edit the Ship To line shows without Change
+PRE:
+- Sign in as a user whose role has 'Customers → View' but not 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-S2-11 Shop", with a saved Ship To address "ST-S2-11 Yard" at 211 Lakeshore Road, Kelowna, British Columbia V1Y 4A2, set as its default Ship To.
+Attached pictures
+st-p02-customer-change-3-limited.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-11 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+EXPECTED:
+Step 1:
+ - The left card shows the "Ship To" line with "ST-S2-11 Yard" and its address.
+ - No "Change" shows beside it.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 370953 · case 10005563 · Counter Sale's customer page shows no Ship To line
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as "Bowline Energy Services").
+STEPS:
+- Open the customer page of the Counter Sale customer (Customers in the top menu; on the QA site sv13430 it is listed as "Bowline Energy Services").
+EXPECTED:
+Step 1:
+ - The left card shows no "Ship To" line and no "Change" for it.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 653999 · case 10006532 · On a phone, Change shows on its own line under the Ship To address
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Use a phone, or a browser window 390 pixels wide.
+ - Have a customer created for this test, "ST-S2-12 Shop", with a saved Ship To address "ST-S2-12 Yard" at 212 Lakeshore Road, Kelowna, British Columbia V1Y 3A4, set as its default Ship To.
+Attached pictures
+st-p02-customer-page-2-after-2026-12-17.png
+[img]
+STEPS:
+- Open the customer page of "ST-S2-12 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Tap "Change".
+EXPECTED:
+Step 1:
+ - The customer card shows "Ship To" with "ST-S2-12 Yard · 212 Lakeshore Road · Kelowna, British Columbia V1Y 3A4".
+ - "Change" shows on its own line under the address, not on the same line as any part of the address.
+Step 2:
+ - A window titled "Ship To" opens.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY

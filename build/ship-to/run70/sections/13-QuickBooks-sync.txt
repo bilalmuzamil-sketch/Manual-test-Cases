@@ -1,0 +1,477 @@
+### item 371132 · case 10005761 · In Canada an invoice reaches QuickBooks with its Ship To address
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-S13-1 Shop", with a saved Ship To address "ST-S13-1 Yard" at 1301 Ellis Street, Address 2 "Gate 3", Kelowna, British Columbia V1Y 8F1, Canada.
+ - Have a work order for "ST-S13-1 Shop" created for this test with Ship To "ST-S13-1 Yard", Complete and ready to invoice (work order ST-S13-1).
+STEPS:
+- Open work order ST-S13-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+EXPECTED:
+Step 1:
+ - The Finance tab shows "Create Invoice".
+Step 2:
+ - The invoice is created; note its number, tax and total.
+Step 3:
+ - Its "Shipping to" box reads "1301 Ellis Street", "Gate 3", "Kelowna British Columbia", "V1Y 8F1", with the province's full name. QuickBooks does not print the country of a Canadian address.
+ - Its tax and total equal the ones noted in step 2.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371133 · case 10005762 · In Canada QuickBooks gets ShopView's own tax whatever the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S13-2 HST" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a 12% tax under "ShopView Taxes" on Settings → QuickBooks.
+ - Have a customer created for this test, "ST-S13-2 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-S13-2 Spokane Yard" at 1302 Division Street, Spokane, Washington 99202, United States, with Taxes "ST-S13-2 HST".
+ - Have a work order for "ST-S13-2 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, Ship To "ST-S13-2 Spokane Yard", Complete and ready to invoice (work order ST-S13-2).
+STEPS:
+- Open work order ST-S13-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+EXPECTED:
+Step 1:
+ - The estimate shows tax $12.00 and total $112.00.
+Step 2:
+ - The invoice is created with tax $12.00 and total $112.00.
+Step 3:
+ - Its tax amount is $12.00 and its total $112.00, the same as ShopView's.
+ - Its tax code is the one "ST-S13-2 HST" is matched to; the US shipping address did not change it.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371134 · case 10005763 · In Canada a credit for an invoice with a Ship To reaches QuickBooks
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a customer created for this test, "ST-S13-3 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-S13-3 Yard" at 1303 Ellis Street, Kelowna, British Columbia V1Y 8F3, Canada.
+ - Have a work order for "ST-S13-3 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S13-3 Yard", invoiced and sent to QuickBooks (work order ST-S13-3).
+ - QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts.
+STEPS:
+- Open work order ST-S13-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit".
+ - Keep the part ticked with its whole quantity and pick "Issue Store Credit" under Outcome.
+ - Type "ST-S13-3 part returned" in Reason.
+ - Click "Issue Credit".
+ - In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as "CM…-" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name.
+EXPECTED:
+Step 1:
+ - The invoice shows tax $5.00 and total $105.00.
+Step 2:
+ - The "Issue Credit" window opens.
+Step 3:
+ - The window shows total $105.00.
+Step 4:
+ - The reason shows.
+Step 5:
+ - The credit is created; note its number.
+Step 6:
+ - Its tax is $5.00 and its total $105.00, the same as ShopView's.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371135 · case 10005764 · In Canada a part sale credit with a Ship To reaches QuickBooks
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a customer created for this test, "ST-S13-4 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-S13-4 Drop Ship Location" at 422 Macaw Avenue, Vancouver, British Columbia V5K 8F4, Canada.
+ - Have a part sale for "ST-S13-4 Shop" created for this test with one part sold at $100.00, whose Ship To is "ST-S13-4 Drop Ship Location", invoiced and sent to QuickBooks (part sale ST-S13-4).
+ - QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts.
+STEPS:
+- Open part sale ST-S13-4's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit".
+ - Keep the part ticked with its whole quantity and pick "Issue Store Credit" under Outcome.
+ - Type "ST-S13-4 part returned" in Reason.
+ - Click "Issue Credit".
+ - In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as "CM…-" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name.
+EXPECTED:
+Step 1:
+ - The part sale shows tax $5.00 and total $105.00.
+Step 2:
+ - The "Issue Credit" window opens.
+Step 3:
+ - The window shows total $105.00.
+Step 4:
+ - The reason shows.
+Step 5:
+ - The credit is created; note its number.
+Step 6:
+ - Its tax is $5.00 and its total $105.00, the same as ShopView's.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371136 · case 10005765 · In Canada the refund of a credit sends no Ship To address of its own
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-S13-5 Shop", with a saved Ship To address "ST-S13-5 Yard" at 1305 Ellis Street, Kelowna, British Columbia V1Y 8F5, Canada.
+ - Have a work order for "ST-S13-5 Shop" created for this test with Ship To "ST-S13-5 Yard", invoiced, paid and sent to QuickBooks, with one part that can be credited (work order ST-S13-5).
+ - QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts.
+STEPS:
+- Open work order ST-S13-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit".
+ - Keep the part ticked with its whole quantity and pick "Issue Refund" under Outcome.
+ - Pick "Cash" in Payment Method.
+ - Type "ST-S13-5 part returned" in Reason.
+ - Click "Issue Refund".
+ - In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as "CM…-" and some digits (switch "Open only" off to see it). Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name.
+ - In QuickBooks, open that customer's cheque for the refund: search for the same digits again and click the Cheque row with your customer's name.
+EXPECTED:
+Step 1:
+ - The invoice shows as paid.
+Step 2:
+ - The "Issue Credit" window opens.
+Step 3:
+ - The window shows the credit's total; note it.
+Step 4:
+ - "Cash" is selected.
+Step 5:
+ - The reason shows.
+Step 6:
+ - The credit is created and refunded; note its number.
+Step 7:
+ - Its total equals the one noted in step 3.
+Step 8:
+ - The cheque is for the total noted in step 3.
+ - It shows no Ship To address, as a refund does before Ship To.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371137 · case 10005766 · In Canada an invoice with This customer sends no shipping address
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-S13-6 Shop", linked to a QuickBooks customer that has no shipping address of its own.
+ - Have a work order for "ST-S13-6 Shop" created for this test with Ship To "This customer", Complete and ready to invoice (work order ST-S13-6).
+STEPS:
+- Open work order ST-S13-6's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+EXPECTED:
+Step 1:
+ - The Finance tab shows "Create Invoice".
+Step 2:
+ - The invoice is created; note its number and total.
+Step 3:
+ - Its "Shipping to" box is empty.
+ - Its total equals the ShopView total noted in step 2, so the invoice did sync.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371138 · case 10005767 · In the US QuickBooks keeps ShopView's tax total and only splits it
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on "Overview" with the sales tax due (a "Fix now" message about missing agency information may show there).
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S13-7 Tax" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a tax under "ShopView Taxes" on Settings → QuickBooks.
+ - Have a customer created for this test, "ST-S13-7 Shop", with a saved Ship To address "ST-S13-7 Yard" at 1 Frank H Ogawa Plaza, Oakland, California 94612, United States, with Taxes "ST-S13-7 Tax".
+ - California is a state where that QuickBooks company collects tax: Sales Tax → "Sales tax settings" lists a California agency.
+ - Have a work order for "ST-S13-7 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S13-7 Yard", Complete and ready to invoice (work order ST-S13-7).
+ - Nobody else may send invoices to that QuickBooks company during this test: it compares a report before and after one invoice.
+STEPS:
+- In QuickBooks, type "Sales tax liability" in the search box at the top and open the "Sales Tax Liability Report" for this year to date.
+ - In ShopView, open work order ST-S13-7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+ - Open the "Sales Tax Liability Report" again for this year to date.
+EXPECTED:
+Step 1:
+ - The report opens; note the total for each state's tax agency.
+Step 2:
+ - The estimate shows tax $12.00 and total $112.00.
+Step 3:
+ - The invoice is created; note its number.
+Step 4:
+ - Its sales tax is $12.00 and its total $112.00, the same as ShopView's.
+Step 5:
+ - The total for California's tax agency is $12.00 more than in step 1, and every other agency's total is unchanged: QuickBooks only splits ShopView's tax across the agencies of the shipping address.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371139 · case 10005768 · In a US state with no tax collected ShopView's tax total stays
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on "Overview" with the sales tax due (a "Fix now" message about missing agency information may show there).
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S13-8 Tax" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a tax under "ShopView Taxes" on Settings → QuickBooks.
+ - Have a customer created for this test, "ST-S13-8 Shop", with a saved Ship To address "ST-S13-8 Yard" at 301 West 2nd Street, Austin, Texas 78701, United States, with Taxes "ST-S13-8 Tax".
+ - Texas is a state where that QuickBooks company does not collect tax: Sales Tax → "Sales tax settings" lists no Texas agency.
+ - Have a work order for "ST-S13-8 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S13-8 Yard", Complete and ready to invoice (work order ST-S13-8).
+ - Nobody else may send invoices to that QuickBooks company during this test: it compares a report before and after one invoice.
+STEPS:
+- In QuickBooks, type "Sales tax liability" in the search box at the top and open the "Sales Tax Liability Report" for this year to date.
+ - In ShopView, open work order ST-S13-8's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+ - Open the "Sales Tax Liability Report" again for this year to date.
+EXPECTED:
+Step 1:
+ - The report opens; note the total for each state's tax agency.
+Step 2:
+ - The estimate shows tax $12.00 and total $112.00.
+Step 3:
+ - The invoice is created; note its number.
+Step 4:
+ - Its sales tax is $12.00 and its total $112.00, the same as ShopView's.
+Step 5:
+ - Every state agency's total is the one noted in step 1: the $12.00 is not filed under any state where the company collects tax.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371140 · case 10005769 · Without QuickBooks connected an invoice with a Ship To is created as usual
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location that is not connected to QuickBooks: its Settings → QuickBooks page shows only "Connect to QuickBooks" (on the QA site sv13430 that is Fort Worth Fleet Center).
+ - Have a customer created for this test, "ST-S13-9 Shop", with a saved Ship To address "ST-S13-9 Yard" at 1309 Ellis Street, Kelowna, British Columbia V1Y 8F9.
+ - Have a work order for "ST-S13-9 Shop" created for this test with Ship To "ST-S13-9 Yard", Complete and ready to invoice (work order ST-S13-9).
+STEPS:
+- Open work order ST-S13-9's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+EXPECTED:
+Step 1:
+ - The Finance tab shows "Create Invoice".
+Step 2:
+ - The invoice is created and the work order reads Invoiced, with no QuickBooks error.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371141 · case 10005770 · In Canada a part sale invoice reaches QuickBooks with its Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-S13-10 Shop", with a saved Ship To address "ST-S13-10 Drop Ship Location" at 422 Macaw Avenue, Vancouver, British Columbia V5K 9F1, Canada.
+ - Have a part sale for "ST-S13-10 Shop" created for this test with Ship To "ST-S13-10 Drop Ship Location", ready to invoice (part sale ST-S13-10).
+STEPS:
+- Open part sale ST-S13-10's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Invoice part sale ST-S13-10: click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+EXPECTED:
+Step 1:
+ - The part sale is ready to invoice.
+Step 2:
+ - The invoice is created; note its number.
+Step 3:
+ - Its "Shipping to" box reads "422 Macaw Avenue", "Vancouver British Columbia", "V5K 9F1", with the province's full name. QuickBooks does not print the country of a Canadian address.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 396643 · case 10005772 · Invoices made before the release are not sent to QuickBooks again
+PRE:
+- Sign in on staging as "ST-S-10005772 Tester", whose role "ST-S-10005772 Role" has exactly 'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).
+ - Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a "Ship To" field). Staging Heavy Duty - 9919 is connected to the QuickBooks sandbox company "STAGING Canada"; you need a QuickBooks login that opens it.
+ - Use the same user and the same location as the attached "before" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.
+ - Have invoice S2-48482 for "ST-S-10005772 Customer" ($116.03, dated Dec 22, 2026), made at Staging Heavy Duty - 9919 and sent to QuickBooks before Ship To reached staging.
+ - The attached picture st-10005772-02-quickbooks-invoice.png shows invoice S2-48482 in the QuickBooks company "STAGING Canada" before Ship To reached staging: one copy, $116.03, with a billing address only.
+"Before" pictures (staging, taken before Ship To reached it)
+pictures: staging-before-2026-12-22
+st-10005772-02-quickbooks-invoice.png
+QuickBooks STAGING Canada: invoice S2-48482 for ST-S-10005772 Customer, dated 22/12/2026, total $116.03, one copy, billing address only (no shipping address); nothing saved - taken 2026-12-22 12:14:20 UTC on staging QuickBooks Online sandbox, signed in as the QA lead's QuickBooks sandbox login (name hidden in the picture), location QuickBooks sandbox company STAGING Canada (connected to Staging Heavy Duty - 9919), app time zone n/a (QuickBooks), browser time zone America/Edmonton.
+[img]
+STEPS:
+- In QuickBooks, open invoice S2-48482 of "ST-S-10005772 Customer".
+EXPECTED:
+Step 1:
+ - It is the same single invoice as in st-10005772-02-quickbooks-invoice.png, with no shipping address added and no second copy.
+AUTOMATION: HOLD - runs on staging against records and pictures made there before Ship To reached staging
+
+### item 697887 · case 10007831 · In the US an invoice reaches QuickBooks with its Ship To address
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-US1 Shop", with a saved Ship To address "ST-US1 Yard" at 2 Frank H Ogawa Plaza, Address 2 "Suite 300", Oakland, California 94612, United States.
+ - Have a work order for "ST-US1 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-US1 Yard", Complete and ready to invoice (work order ST-US1).
+STEPS:
+- Open work order ST-US1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+EXPECTED:
+Step 1:
+ - The Finance tab shows "Create Invoice".
+Step 2:
+ - The invoice is created; note its number, tax and total.
+Step 3:
+ - Its "Ship to" box reads "2 Frank H Ogawa Plaza", then "Suite 300", then "Oakland, California 94612 USA", with the state's full name.
+ - Its tax and total equal the ones noted in step 2.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697888 · case 10007832 · In the US a credit for an invoice with a Ship To reaches QuickBooks
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-US2 Tax" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a tax under "ShopView Taxes" on Settings → QuickBooks.
+ - Have a customer created for this test, "ST-US2 Shop", with a saved Ship To address "ST-US2 Yard" at 3 Frank H Ogawa Plaza, Oakland, California 94612, United States, with Taxes "ST-US2 Tax".
+ - Have a work order for "ST-US2 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-US2 Yard", invoiced and sent to QuickBooks, with that part free to be credited (work order ST-US2).
+ - QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts.
+STEPS:
+- Open work order ST-US2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit".
+ - Keep the part ticked with its whole quantity and pick "Issue Store Credit" under Outcome.
+ - Type "ST-US2 part returned" in Reason.
+ - Click "Issue Credit".
+ - In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as "CM…-" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name.
+EXPECTED:
+Step 1:
+ - The invoice shows tax $12.00 and total $112.00.
+Step 2:
+ - The "Issue Credit" window opens.
+Step 3:
+ - The window shows total $112.00.
+Step 4:
+ - The reason shows.
+Step 5:
+ - The credit is created; note its number.
+Step 6:
+ - Its tax is $12.00 and its total $112.00, the same as ShopView's.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697889 · case 10007833 · In the US a part sale credit with a Ship To reaches QuickBooks
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-US3 Shop", with a saved Ship To address "ST-US3 Yard" at 4 Frank H Ogawa Plaza, Oakland, California 94612, United States.
+ - Have a part sale for "ST-US3 Shop" created for this test with Ship To "ST-US3 Yard", invoiced and sent to QuickBooks, with one part that can be credited (part sale ST-US3).
+ - QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts.
+STEPS:
+- Open part sale ST-US3's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit".
+ - Keep the part ticked with its whole quantity and pick "Issue Store Credit" under Outcome.
+ - Type "ST-US3 part returned" in Reason.
+ - Click "Issue Credit".
+ - In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as "CM…-" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - The "Issue Credit" window opens.
+Step 3:
+ - The window shows the credit's total; note it.
+Step 4:
+ - The reason shows.
+Step 5:
+ - The credit is created; note its number.
+Step 6:
+ - Its total equals the one noted in step 3.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697890 · case 10007834 · In the US the refund of a credit sends no Ship To address of its own
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-US4 Shop", with a saved Ship To address "ST-US4 Yard" at 5 Frank H Ogawa Plaza, Oakland, California 94612, United States.
+ - Have a work order for "ST-US4 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-US4 Yard", invoiced, paid and sent to QuickBooks, with that part free to be credited (work order ST-US4).
+ - QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts. If QuickBooks also lists a $0.00 credit memo whose number ends in "TX1", leave it: it is a tax adjustment.
+STEPS:
+- Open work order ST-US4's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Issue Credit".
+ - Keep the part ticked with its whole quantity and pick "Issue Refund" under Outcome.
+ - Pick "Cash" in Payment Method.
+ - Type "ST-US4 part returned" in Reason.
+ - Click "Issue Refund".
+ - In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as "CM…-" and some digits (switch "Open only" off to see it). Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name.
+ - In QuickBooks, open that customer's check for the refund: search for the same digits again and click the Check row with your customer's name.
+EXPECTED:
+Step 1:
+ - The invoice shows as paid.
+Step 2:
+ - The "Issue Credit" window opens.
+Step 3:
+ - The window shows the credit's total; note it.
+Step 4:
+ - "Cash" is selected.
+Step 5:
+ - The reason shows.
+Step 6:
+ - The credit is created and refunded; note its number.
+Step 7:
+ - Its total equals the one noted in step 3.
+Step 8:
+ - The check is for the total noted in step 3.
+ - It shows no Ship To address, as a refund does before Ship To.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697891 · case 10007835 · In the US an invoice with This customer keeps ShopView's tax total
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on "Overview" with the sales tax due (a "Fix now" message about missing agency information may show there).
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a customer created for this test, "ST-US5 Shop", with its own address 6 Frank H Ogawa Plaza, Oakland, California 94612, United States, Taxes on "Default Tax Settings", linked to a QuickBooks customer that has no shipping address of its own.
+ - Have a work order for "ST-US5 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "This customer", Complete and ready to invoice (work order ST-US5).
+ - Nobody else may send invoices to that QuickBooks company during this test: it compares a report before and after one invoice.
+STEPS:
+- In QuickBooks, type "Sales tax liability" in the search box at the top and open the "Sales Tax Liability Report" for this year to date.
+ - In ShopView, open work order ST-US5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+ - Open the "Sales Tax Liability Report" again for this year to date.
+EXPECTED:
+Step 1:
+ - The report opens; note the total for each state's tax agency.
+Step 2:
+ - The estimate shows tax $5.00 and total $105.00.
+Step 3:
+ - The invoice is created; note its number.
+Step 4:
+ - It shows no "Ship to" address.
+ - Its sales tax is $5.00 and its total $105.00, the same as ShopView's.
+Step 5:
+ - The total for California's tax agency is $5.00 more than in step 1, and every other agency's total is unchanged: QuickBooks splits ShopView's tax across the agencies of the customer's address.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697892 · case 10007836 · In the US a part sale invoice reaches QuickBooks with its Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-US6 Shop", with a saved Ship To address "ST-US6 Yard" at 7 Frank H Ogawa Plaza, Oakland, California 94612, United States.
+ - Have a part sale for "ST-US6 Shop" created for this test with Ship To "ST-US6 Yard", ready to invoice (part sale ST-US6).
+STEPS:
+- Open part sale ST-US6's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Invoice part sale ST-US6: click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+EXPECTED:
+Step 1:
+ - The part sale is ready to invoice.
+Step 2:
+ - The invoice is created; note its number, tax and total.
+Step 3:
+ - Its "Ship to" box reads "7 Frank H Ogawa Plaza", then "Oakland, California 94612 USA", with the state's full name.
+ - Its tax and total equal the ones noted in step 2.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 697893 · case 10007837 · In the US a Ship To in Canada keeps its address and ShopView's tax total
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on "Overview" with the sales tax due (a "Fix now" message about missing agency information may show there).
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-US7 Tax" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a tax under "ShopView Taxes" on Settings → QuickBooks.
+ - Have a customer created for this test, "ST-US7 Shop", with a saved Ship To address "ST-US7 Yard" at 1307 Ellis Street, Kelowna, British Columbia V1Y 8G7, Canada, with Taxes "ST-US7 Tax".
+ - Have a work order for "ST-US7 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-US7 Yard", Complete and ready to invoice (work order ST-US7).
+STEPS:
+- Open work order ST-US7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - In QuickBooks, open the invoice with that number: type it in the search box at the top of the page and click the Invoice row with your customer's name.
+EXPECTED:
+Step 1:
+ - The estimate shows tax $12.00 and total $112.00.
+Step 2:
+ - The invoice is created; note its number.
+Step 3:
+ - Its "Ship to" box reads "1307 Ellis Street", "Kelowna", "British Columbia" (the full name), "V1Y 8G7" and Canada.
+ - Its sales tax is $12.00 and its total $112.00, the same as ShopView's.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY

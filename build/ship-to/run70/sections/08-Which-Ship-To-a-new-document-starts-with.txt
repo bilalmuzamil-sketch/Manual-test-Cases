@@ -1,0 +1,598 @@
+### item 371055 · case 10005680 · A new work order takes the asset's Ship To over the customer's default
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-S8-1 Shop", with two saved Ship To addresses: "ST-S8-1 Default Yard" (801 Harvey Avenue, Kelowna, British Columbia V1Y 6C1), its default Ship To, and "ST-S8-1 Asset Yard" (901 Harvey Avenue, Kelowna, British Columbia V1Y 6D1).
+ - "ST-S8-1 Shop" has an asset "ST-S8-1 Unit" whose Ship To is "ST-S8-1 Asset Yard".
+STEPS:
+- Create a new work order for "ST-S8-1 Shop" on asset "ST-S8-1 Unit" (work order ST-S8-1): click Work Orders in the top menu, then "Create Work Order", pick the customer and the asset, then "Save".
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - Work order ST-S8-1 opens in Estimate.
+Step 2:
+ - The "Ship To" field reads "ST-S8-1 Asset Yard" with "901 Harvey Avenue, Kelowna" under it.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371056 · case 10005681 · A new work order on an asset with no Ship To takes the customer's default
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-S8-2 Shop", with a saved Ship To address "ST-S8-2 Default Yard" (802 Harvey Avenue, Kelowna, British Columbia V1Y 6C2), its default Ship To, and an asset "ST-S8-2 Unit" with no Ship To.
+STEPS:
+- Create a new work order for "ST-S8-2 Shop" on asset "ST-S8-2 Unit" (work order ST-S8-2): click Work Orders in the top menu, then "Create Work Order", pick the customer and the asset, then "Save".
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - Work order ST-S8-2 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S8-2 Default Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371057 · case 10005682 · A new work order without an asset takes the customer's default
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-S8-3 Shop", with a saved Ship To address "ST-S8-3 Default Yard" (803 Harvey Avenue, Kelowna, British Columbia V1Y 6C3), its default Ship To.
+Attached pictures
+st-p05-tax-on-1-new.png
+[img]
+st-p05-tax-on-2-new.png
+[img]
+st-p05-tax-hand-1-new.png
+[img]
+STEPS:
+- Create a new work order for "ST-S8-3 Shop" with no asset (work order ST-S8-3).
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-3 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S8-3 Default Yard".
+Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a new work order without an asset (the window asks for one).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+
+### item 371058 · case 10005683 · With no asset Ship To and no default a new work order is This customer
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-S8-4 Shop", with a saved Ship To address "ST-S8-4 Yard" (804 Harvey Avenue, Kelowna, British Columbia V1Y 6C4), no default Ship To, and an asset "ST-S8-4 Unit" with no Ship To.
+Attached pictures
+st-p05-tax-on-1-new.png
+[img]
+st-p05-tax-on-2-new.png
+[img]
+st-p05-tax-hand-1-new.png
+[img]
+STEPS:
+- Create a new work order for "ST-S8-4 Shop" on asset "ST-S8-4 Unit" (work order ST-S8-4): click Work Orders in the top menu, then "Create Work Order", pick the customer and the asset, then "Save".
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - Work order ST-S8-4 opens.
+Step 2:
+ - The "Ship To" field reads "This customer".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371059 · case 10005684 · A default Ship To filled in on a new work order brings its tax
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S8-5 HST" at 12%.
+ - Have a customer created for this test, "ST-S8-5 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-S8-5 Penticton Site" (805 Harvey Avenue, Penticton, British Columbia V2A 6C5) with Taxes "ST-S8-5 HST", set as its default Ship To.
+Attached pictures
+st-p05-tax-on-1-new.png
+[img]
+st-p05-tax-on-2-new.png
+[img]
+st-p05-tax-hand-1-new.png
+[img]
+STEPS:
+- Create a new work order for "ST-S8-5 Shop" (work order ST-S8-5): click Work Orders in the top menu, then "Create Work Order", pick the customer and its asset, then "Save".
+ - Add a line with one part sold at $100.00 and no labor: click "New Line", type a Title, click "Save & Add Part", fill in the part with Sell Price 100.00 and click "Save & Close".
+ - Click the Finance tab.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-5 opens with Ship To "ST-S8-5 Penticton Site".
+Step 2:
+ - The line shows the part at $100.00.
+Step 3:
+ - The estimate's tax is "ST-S8-5 HST" at 12%: $12.00 on $100.00, not the location's 5% ($5.00).
+ - The total is $112.00 ($100.00 + $12.00).
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371060 · case 10005685 · An asset's Ship To filled in on a new work order brings its tax
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S8-6 HST" at 12%.
+ - Have a customer created for this test, "ST-S8-6 Shop", with Taxes on "Default Tax Settings", no default Ship To, a saved Ship To address "ST-S8-6 Yard" (806 Harvey Avenue, Kelowna, British Columbia V1Y 6C6) with Taxes "ST-S8-6 HST", and an asset "ST-S8-6 Unit" whose Ship To is "ST-S8-6 Yard".
+Attached pictures
+st-p05-tax-on-1-new.png
+[img]
+st-p05-tax-on-2-new.png
+[img]
+st-p05-tax-hand-1-new.png
+[img]
+STEPS:
+- Create a new work order for "ST-S8-6 Shop" on asset "ST-S8-6 Unit" (work order ST-S8-6): click Work Orders in the top menu, then "Create Work Order", pick the customer and the asset, then "Save".
+ - Add a line with one part sold at $100.00 and no labor: click "New Line", type a Title, click "Save & Add Part", fill in the part with Sell Price 100.00 and click "Save & Close".
+ - Click the Finance tab.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-6 opens with Ship To "ST-S8-6 Yard".
+Step 2:
+ - The line shows the part at $100.00.
+Step 3:
+ - The estimate's tax is $12.00 (12% of $100.00) and the total is $112.00.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371061 · case 10005686 · A new part sale takes the customer's default and its tax
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S8-7 HST" at 12%.
+ - Have a customer created for this test, "ST-S8-7 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-S8-7 Drop Ship Location" (422 Macaw Avenue, Vancouver, British Columbia V5K 6C7) with Taxes "ST-S8-7 HST", set as its default Ship To.
+Attached pictures
+st-p05-tax-on-1-new.png
+[img]
+st-p05-tax-on-2-new.png
+[img]
+st-p05-tax-hand-1-new.png
+[img]
+STEPS:
+- Create a new part sale for "ST-S8-7 Shop" (part sale ST-S8-7): click Parts in the top menu, then Part Sales in the left menu, then "New Part Sale", pick the customer, then "Save".
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Add one part sold at $100.00: click "Add Part", fill in the part with Sell Price 100.00 and click "Save & Close".
+ - Click the Finance tab.
+EXPECTED:
+Step 1:
+ - Part sale ST-S8-7 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S8-7 Drop Ship Location" with "422 Macaw Avenue, Vancouver" under it.
+Step 3:
+ - The part shows at $100.00.
+Step 4:
+ - The tax is $12.00 (12% of $100.00) and the total is $112.00.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371062 · case 10005687 · New Work Order shows no Ship To field
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-S8-8 Shop", with a saved Ship To address "ST-S8-8 Yard" (808 Harvey Avenue, Kelowna, British Columbia V1Y 6C8), its default Ship To.
+STEPS:
+- Click Work Orders in the top menu.
+ - Click the "Create Work Order" button (the "New Work Order" window opens).
+ - Pick customer "ST-S8-8 Shop".
+EXPECTED:
+Step 1:
+ - The work order list opens.
+Step 2:
+ - The New Work Order window opens.
+Step 3:
+ - The window shows no "Ship To" field.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371063 · case 10005688 · New Part Sale shows no Ship To field
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'.
+ - Have a customer created for this test, "ST-S8-9 Shop", with a saved Ship To address "ST-S8-9 Yard" (809 Harvey Avenue, Kelowna, British Columbia V1Y 6C9), its default Ship To.
+STEPS:
+- Click Parts in the top menu, then Part Sales in the left menu.
+ - Click the "New Part Sale" button.
+ - Pick customer "ST-S8-9 Shop".
+EXPECTED:
+Step 1:
+ - The part sale list opens.
+Step 2:
+ - The new part sale window or page opens.
+Step 3:
+ - No "Ship To" field shows before the part sale is created.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371064 · case 10005689 · A work order made from an appointment starts on the default
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Schedule → View' and 'Schedule → Create & Edit'.
+ - Have a customer created for this test, "ST-S8-10 Shop", with a saved Ship To address "ST-S8-10 Yard" (810 Harvey Avenue, Kelowna, British Columbia V1Y 7C1), its default Ship To, and an asset "ST-S8-10 Unit" with no Ship To.
+ - Have a technician on the Schedule with an empty time today.
+STEPS:
+- Click Schedule in the top menu, click an empty time beside a technician, then "New Work Order"; pick "ST-S8-10 Shop" and "ST-S8-10 Unit", click "Save", then click the new appointment and the work order number in it, which opens in a new tab (work order ST-S8-10).
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-10 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S8-10 Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371065 · case 10005690 · A work order made from a due maintenance service starts on the asset's Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', and can create work orders from Maintenance.
+ - Have a customer created for this test, "ST-S8-11 Shop", with two saved Ship To addresses, "ST-S8-11 Default Yard" (811 Harvey Avenue, Kelowna, British Columbia V1Y 7C2), its default Ship To, and "ST-S8-11 Asset Yard" (911 Harvey Avenue, Kelowna, British Columbia V1Y 7D2).
+ - "ST-S8-11 Shop" has an asset "ST-S8-11 Unit" whose Ship To is "ST-S8-11 Asset Yard", with a maintenance service that is due.
+STEPS:
+- Open asset "ST-S8-11 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row), click the Maintenance tab, then the three dots on the due service and "Create work order" (work order ST-S8-11).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - Work order ST-S8-11 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S8-11 Asset Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371066 · case 10005691 · A work order made from an inspection starts on the default
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'.
+ - Have a customer created for this test, "ST-S8-12 Shop", with a saved Ship To address "ST-S8-12 Yard" (812 Harvey Avenue, Kelowna, British Columbia V1Y 7C3), its default Ship To, and an asset "ST-S8-12 Unit" with no Ship To and a completed inspection with one item marked "Not OK".
+STEPS:
+- Open the asset "ST-S8-12 Unit" (on the customer page, "Assets" tab), open its "Inspections" tab, click "Build lines" on the completed inspection, then "A new work order" (work order ST-S8-12).
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-12 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S8-12 Yard".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371067 · case 10005692 · Change Customer resets the Ship To to the new customer's default and tax
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have two taxes created for this test: "ST-S8-13 HST" at 12% and "ST-S8-13 PST" at 7%.
+ - Have two customers created for this test, both with Taxes on "Default Tax Settings": "ST-S8-13 Old", with a saved Ship To address "ST-S8-13 Old Yard" (813 Harvey Avenue, Kelowna, British Columbia V1Y 7C4) with Taxes "ST-S8-13 HST", and "ST-S8-13 New", with a saved Ship To address "ST-S8-13 New Yard" (913 Harvey Avenue, Kelowna, British Columbia V1Y 7D4) with Taxes "ST-S8-13 PST", set as its default Ship To.
+ - Have an Estimate work order for "ST-S8-13 Old" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S8-13 Old Yard" (tax $12.00) (work order ST-S8-13).
+Attached pictures
+st-p04-wo-change-customer-1-new.png
+[img]
+st-p04-wo-change-customer-2-new.png
+[img]
+st-p05-tax-on-1-new.png
+[img]
+STEPS:
+- Open work order ST-S8-13 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick "ST-S8-13 New" in the Customer field of the "Change Customer" window.
+ - Click "Update Customer".
+ - Click the Finance tab.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-13 opens.
+Step 2:
+ - The "Ship To" field reads "ST-S8-13 Old Yard".
+Step 3:
+ - The customer picker opens.
+Step 4:
+ - "ST-S8-13 New" is picked.
+Step 5:
+ - The customer reads "ST-S8-13 New" and the "Ship To" field reads "ST-S8-13 New Yard".
+Step 6:
+ - The tax is "ST-S8-13 PST" at 7%: $7.00 on $100.00, and the total is $107.00.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371068 · case 10005693 · Change Customer to a customer with no default resets to This customer
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have two customers created for this test: "ST-S8-14 Old", with a saved Ship To address "ST-S8-14 Old Yard" (814 Harvey Avenue, Kelowna, British Columbia V1Y 7C5), and "ST-S8-14 New", with no default Ship To.
+ - Have an asset "ST-S8-14 Unit" of "ST-S8-14 Old" whose Ship To is "ST-S8-14 Old Yard".
+ - Have an Estimate work order for "ST-S8-14 Old" on "ST-S8-14 Unit" created for this test whose Ship To is "ST-S8-14 Old Yard" (work order ST-S8-14).
+Attached pictures
+st-p04-wo-change-customer-1-new.png
+[img]
+st-p04-wo-change-customer-2-new.png
+[img]
+STEPS:
+- Open work order ST-S8-14 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick "ST-S8-14 New" in the Customer field of the "Change Customer" window.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+ - Work order ST-S8-14 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The customer picker opens.
+Step 4:
+ - "ST-S8-14 New" is picked.
+Step 5:
+ - The "Ship To" field reads "This customer": it re-defaults from the new customer, never from the asset.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371069 · case 10005694 · Changing only the contact keeps the Ship To and its tax
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S8-15 HST" at 12%.
+ - Have a customer created for this test, "ST-S8-15 Shop", with Taxes on "Default Tax Settings", two contacts "ST-S8-15 Contact A" and "ST-S8-15 Contact B", and a saved Ship To address "ST-S8-15 Yard" (815 Harvey Avenue, Kelowna, British Columbia V1Y 7C6) with Taxes "ST-S8-15 HST".
+ - Have an Estimate work order for "ST-S8-15 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, contact "ST-S8-15 Contact A", whose Ship To is "ST-S8-15 Yard" (work order ST-S8-15).
+Attached pictures
+st-p04-wo-change-customer-1-new.png
+[img]
+st-p04-wo-change-customer-2-new.png
+[img]
+STEPS:
+- Open work order ST-S8-15 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click the Contact on the Customer card and pick "ST-S8-15 Contact B"; click "No" in the Confirmation window (it asks whether to change the asset's contact permanently).
+ - Click the Finance tab.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-15 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The Contact reads "ST-S8-15 Contact B".
+ - The "Ship To" field still reads "ST-S8-15 Yard".
+Step 4:
+ - The tax is still $12.00 (12% of $100.00) and the total $112.00.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371070 · case 10005695 · Change Customer on a part sale moved to Counter Sale resets to This customer
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'.
+ - Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as "Bowline Energy Services").
+ - Have a customer created for this test, "ST-S8-16 Shop", with a saved Ship To address "ST-S8-16 Yard" (816 Harvey Avenue, Kelowna, British Columbia V1Y 7C7).
+ - Have an open part sale for "ST-S8-16 Shop" created for this test whose Ship To is "ST-S8-16 Yard" (part sale ST-S8-16).
+Attached pictures
+st-p04-wo-change-customer-1-new.png
+[img]
+st-p04-wo-change-customer-2-new.png
+[img]
+STEPS:
+- Open part sale ST-S8-16 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Click "Change Customer" on the Customer card.
+ - Pick the Counter Sale customer in the Customer field (on the QA site sv13430 it is listed as "Bowline Energy Services").
+ - Click "Update Customer".
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - Part sale ST-S8-16 opens.
+Step 2:
+ - The customer picker opens.
+Step 3:
+ - The Counter Sale customer is picked.
+Step 4:
+ - The customer is the Counter Sale customer.
+Step 5:
+ - The "Ship To" field reads "This customer".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371071 · case 10005696 · Splitting a work order copies its Ship To and tax to the new one
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S8-17 HST" at 12%.
+ - Have a customer created for this test, "ST-S8-17 Shop", with Taxes on "Default Tax Settings" and two saved Ship To addresses: "ST-S8-17 Default Yard" (817 Harvey Avenue, Kelowna, British Columbia V1Y 7C8), its default Ship To, and "ST-S8-17 Job Site" (917 Harvey Avenue, Kelowna, British Columbia V1Y 7D8) with Taxes "ST-S8-17 HST".
+ - Have an Estimate work order for "ST-S8-17 Shop" created for this test with two lines, "ST-S8-17 Line One" and "ST-S8-17 Line Two" (each one part at $100.00, no labor, fees or shop supplies), whose Ship To is "ST-S8-17 Job Site" (work order ST-S8-17).
+STEPS:
+- Open work order ST-S8-17 (type its number in the search box at the top of the page and click its row in the results).
+ - Split work order ST-S8-17, moving only "ST-S8-17 Line Two" to the new work order: on the Lines tab point at that line, tick its box, click "More" on the dark bar, then "Split work order" twice (the second click confirms).
+ - Open work order ST-S8-17-2 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click the Finance tab.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-17 opens.
+Step 2:
+ - A new work order is created with "ST-S8-17 Line Two" (work order ST-S8-17-2).
+Step 3:
+ - Work order ST-S8-17-2 opens.
+Step 4:
+ - The "Ship To" field reads "ST-S8-17 Job Site", not the default "ST-S8-17 Default Yard".
+Step 5:
+ - The tax is $12.00 (12% of $100.00) and the total is $112.00.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371072 · case 10005697 · Splitting a part sale copies its Ship To to the new part sale
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'.
+ - Have a customer created for this test, "ST-S8-18 Shop", with two saved Ship To addresses: "ST-S8-18 Default Yard" (818 Harvey Avenue, Kelowna, British Columbia V1Y 7C9), its default Ship To, and "ST-S8-18 Drop Site" (918 Harvey Avenue, Kelowna, British Columbia V1Y 7D9).
+ - Have an open part sale for "ST-S8-18 Shop" created for this test with two parts, "ST-S8-18 Part One" and "ST-S8-18 Part Two", whose Ship To is "ST-S8-18 Drop Site" (part sale ST-S8-18).
+STEPS:
+- Open part sale ST-S8-18 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Split part sale ST-S8-18, moving only "ST-S8-18 Part Two" to the new part sale: on the Parts tab tick that part, click the three dots above the list, then "Split Part Sale".
+ - Open part sale ST-S8-18-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+EXPECTED:
+Step 1:
+ - Part sale ST-S8-18 opens.
+Step 2:
+ - A new part sale is created (part sale ST-S8-18-2).
+Step 3:
+ - Part sale ST-S8-18-2 opens.
+Step 4:
+ - The "Ship To" field reads "ST-S8-18 Drop Site".
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 371073 · case 10005698 · Reopening a paid work order copies its Ship To to the new work order
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a customer created for this test, "ST-S8-19 Shop", with two saved Ship To addresses: "ST-S8-19 Default Yard" (819 Harvey Avenue, Kelowna, British Columbia V1Y 8C1), its default Ship To, and "ST-S8-19 Job Site" (919 Harvey Avenue, Kelowna, British Columbia V1Y 8D1).
+ - Have a work order for "ST-S8-19 Shop" created for this test whose Ship To is "ST-S8-19 Job Site", whose status is Complete while its invoice is Paid in full (work order ST-S8-19). Only work orders from before Create Invoice marked work orders Invoiced are like this (Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: "The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it."). New work orders can never reach this state; on a QA site ask a developer to set a paid work order back to Complete keeping its invoice and payment.
+STEPS:
+- Open work order ST-S8-19.
+ - On its Lines tab click "New Line", type a title (for example "Added after paid") and click "Save & Close". The app puts the new line on a new work order: open it (Work Orders in the top menu; it is the newest work order of "ST-S8-19 Shop" and holds the line you added).
+ - Expand the Customer card.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-19 opens as Paid.
+Step 2:
+ - A new work order opens (work order ST-S8-19-2).
+Step 3:
+ - The "Ship To" field reads "ST-S8-19 Job Site", not the default.
+Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: an old paid work order whose status is Complete (a developer has to set one).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+
+### item 371074 · case 10005699 · Change Customer on an invoiced work order keeps its Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have two customers created for this test: "ST-S8-20 Old", with a saved Ship To address "ST-S8-20 Old Yard" (820 Harvey Avenue, Kelowna, British Columbia V1Y 8C2), and "ST-S8-20 New", with a saved Ship To address "ST-S8-20 New Yard" (920 Harvey Avenue, Kelowna, British Columbia V1Y 8D2), its default Ship To.
+ - Have a work order for "ST-S8-20 Old" created for this test whose Ship To is "ST-S8-20 Old Yard", invoiced and not paid (work order ST-S8-20).
+STEPS:
+- Open work order ST-S8-20.
+ - Expand the Customer card.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick "ST-S8-20 New".
+ - Confirm the change.
+EXPECTED:
+Step 1:
+ - Work order ST-S8-20 opens.
+Step 2:
+ - The Customer card's expanded section shows.
+Step 3:
+ - The customer picker opens.
+Step 4:
+ - "ST-S8-20 New" is picked.
+Step 5:
+ - The customer reads "ST-S8-20 New".
+ - The "Ship To" field still reads "ST-S8-20 Old Yard".
+Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: the "Change Customer" button on an invoiced work order (not shown there).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+
+### item 371075 · case 10005700 · A default whose tax was deleted brings no tax
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'App Settings' (to reach Settings → Taxes).
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S8-21 Gone" at 9%, used by no document.
+ - Have a customer created for this test, "ST-S8-21 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-S8-21 Yard" (821 Harvey Avenue, Kelowna, British Columbia V1Y 8C3) with Taxes "ST-S8-21 Gone", set as its default Ship To.
+STEPS:
+- Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+ - Click the bin icon on the row of "ST-S8-21 Gone", then "Delete" in the Confirmation window.
+ - Create a new work order for "ST-S8-21 Shop" (work order ST-S8-21): click Work Orders in the top menu, then "Create Work Order", pick the customer and its asset, then "Save".
+ - Add a line with one part sold at $100.00 and no labor: click "New Line", type a Title, click "Save & Add Part", fill in the part with Sell Price 100.00 and click "Save & Close".
+ - Click the Finance tab.
+EXPECTED:
+Step 1:
+ - "ST-S8-21 Gone" is listed.
+Step 2:
+ - The tax is deleted.
+Step 3:
+ - Work order ST-S8-21 opens with Ship To "ST-S8-21 Yard".
+Step 4:
+ - The line shows the part at $100.00.
+Step 5:
+ - The tax is the location's tax at 5%: $5.00 on $100.00, total $105.00, not 9%.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 667266 · case 10006539 · Reopening a paid work order whose Ship To tax was deleted falls back quietly
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data', 'View History Logs' and 'App Settings' (to reach Settings → Taxes).
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have a tax created for this test, "ST-S8-27 Gone" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.
+ - Have a customer created for this test, "ST-S8-27 Shop", with Taxes on "Default Tax Settings", no default Ship To, and a saved Ship To address "ST-S8-27 Job Site" (927 Harvey Avenue, Kelowna, British Columbia V1Y 7E8) with Taxes "ST-S8-27 Gone".
+ - Have a work order for "ST-S8-27 Shop" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-S8-27 Job Site", whose status is Complete while its invoice is Paid in full (work order ST-S8-27). Only work orders from before Create Invoice marked work orders Invoiced are like this (Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: "The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it."). New work orders can never reach this state; on a QA site ask a developer to set a paid work order back to Complete keeping its invoice and payment.
+ - No other work order or part sale uses "ST-S8-27 Gone".
+STEPS:
+- Open Settings → Taxes.
+ - Delete "ST-S8-27 Gone".
+ - Open work order ST-S8-27.
+ - On its Lines tab click "New Line", type a title (for example "Added after paid") and click "Save & Close". The app puts the new line on a new work order: open it (Work Orders in the top menu; it is the newest work order of "ST-S8-27 Shop" and holds the line you added).
+ - Expand the Customer card.
+ - Open the Finance tab.
+ - Open the Work Order Log from the work order's menu.
+EXPECTED:
+Step 1:
+ - "ST-S8-27 Gone" is listed.
+Step 2:
+ - The tax is deleted: the only document using it is paid, so it does not block the delete.
+Step 3:
+ - Work order ST-S8-27 opens as Paid.
+Step 4:
+ - A new work order opens (work order ST-S8-27-2).
+ - No message about the tax shows: no "Tax changed" toast and no other message.
+Step 5:
+ - The "Ship To" field reads "ST-S8-27 Job Site", copied from the paid work order.
+Step 6:
+ - The tax is the location's tax at 5%, not "ST-S8-27 Gone" at 12%: the tax amount is 5% of the subtotal shown.
+Step 7:
+ - The log has only the usual entries of a reopened work order: no tax change entry and no other entry about the deleted tax.
+Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: an old paid work order whose status is Complete (a developer has to set one).
+AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+
+### item 667288 · case 10006554 · Change Customer right after a Ship To change resets the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and access to the Work Order Log (the Roles screen shows no separate switch for it).
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have two taxes created for this test: "ST-T5 HST" at 12% and "ST-T5 PST" at 7%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.
+ - Have a customer created for this test, "ST-T5 Old", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-T5 Old Yard" (1805 Water Street, Kelowna, British Columbia V1Y 9P6) with Taxes "ST-T5 HST".
+ - Have a second customer created for this test, "ST-T5 New", with Taxes "ST-T5 PST", no default Ship To and no saved Ship To addresses.
+ - Have an Estimate work order for "ST-T5 Old" created for this test with one line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, whose Ship To reads "This customer" (work order ST-T5).
+ - This test needs quick hands: do the steps marked "straight away" one after the other without pausing, within about a second.
+STEPS:
+- Open work order ST-T5 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Pick "ST-T5 Old Yard" in the "Ship To" field.
+ - Straight away, before the Ship To change finishes saving, click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick "ST-T5 New".
+ - Click "Update Customer".
+ - Click the Finance tab.
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Audit Log" (the "Work Order Log" window opens).
+EXPECTED:
+Step 1:
+ - Work order ST-T5 opens.
+Step 2:
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The field reads "ST-T5 Old Yard".
+Step 4:
+ - The Change Customer window opens.
+Step 5:
+ - "ST-T5 New" is picked.
+Step 6:
+ - The customer reads "ST-T5 New" and the "Ship To" field reads "This customer": the Ship To reset to the new customer, who has no default.
+Step 7:
+ - The tax is "ST-T5 PST": $7.00 on $100.00, total $107.00. It is not "ST-T5 HST".
+Step 8:
+ - A "Ship To changed" entry reads "This customer → ST-T5 Old Yard · 1805 Water Street · Kelowna, British Columbia V1Y 9P6".
+ - A later "Ship To changed" entry reads "ST-T5 Old Yard · 1805 Water Street · Kelowna, British Columbia V1Y 9P6 → This customer", with the customer change entry.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY
+
+### item 667291 · case 10006560 · Splitting a work order with a hand-picked tax gives the new one the Ship To tax
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have two taxes created for this test: "ST-V30-1 PST" at 7% and "ST-V30-1 HST" at 12%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.
+ - Have a customer created for this test, "ST-V30-1 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-V30-1 Job Site" (3001 Harvey Avenue, Kelowna, British Columbia V1Y 7E1) with Taxes "ST-V30-1 HST".
+ - Have an Estimate work order for "ST-V30-1 Shop" created for this test with two lines, "ST-V30-1 Line One" and "ST-V30-1 Line Two", each with one part sold at $100.00 and no labor, fees, discounts or shop supplies, whose Ship To is "ST-V30-1 Job Site" and whose tax was then changed by hand to "ST-V30-1 PST" (work order ST-V30-1).
+STEPS:
+- Open work order ST-V30-1 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the Finance tab.
+ - Split work order ST-V30-1, moving only "ST-V30-1 Line Two" to the new work order: on the Lines tab point at that line, tick its box, click "More" on the dark bar, then "Split work order" twice (the second click confirms).
+ - Stay on the new work order; it opens by itself after the split.
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click the Finance tab.
+ - Open work order ST-V30-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+EXPECTED:
+Step 1:
+ - Work order ST-V30-1 opens.
+Step 2:
+ - The tax is "ST-V30-1 PST": $14.00 (7% of $200.00), total $214.00.
+Step 3:
+ - A new work order is created with "ST-V30-1 Line Two" (below it is called work order ST-V30-1-2).
+Step 4:
+ - Work order ST-V30-1-2 opens.
+Step 5:
+ - The "Ship To" field reads "ST-V30-1 Job Site".
+Step 6:
+ - The tax is "ST-V30-1 HST": $12.00 (12% of $100.00), total $112.00. It is not "ST-V30-1 PST".
+Step 7:
+ - The tax is still "ST-V30-1 PST": $7.00 (7% of the remaining $100.00), total $107.00.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+AUTOMATION: READY

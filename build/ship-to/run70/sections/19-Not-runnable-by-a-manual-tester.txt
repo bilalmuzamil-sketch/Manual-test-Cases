@@ -1,0 +1,258 @@
+### item 396649 · case 10005550 · Saving a Ship To address on Counter Sale is refused
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Know which customer is the organization's Counter Sale customer.
+ - This check needs a save request that the screens never send (Counter Sale's Edit Customer has no Ship To field).
+Attached pictures
+st-p02-customer-counter-1-new-2026-12-17.png
+[img]
+STEPS:
+- Send a request that saves a Ship To address on the Counter Sale customer.
+EXPECTED:
+Step 1:
+ - The save is refused with "Counter Sale has no saved Ship To addresses. Type a one-off Ship To on the document instead."
+ - Counter Sale still has no saved Ship To addresses.
+AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396650 · case 10005551 · If saving a customer fails its new addresses are not kept
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - This check needs the customer's save to fail, which a tester cannot cause from the screen.
+STEPS:
+- In Edit Customer, add a Ship To address "ST-S1-26 Yard" and click "Save" while the customer save fails.
+EXPECTED:
+Step 1:
+ - The app's standard error toast shows and the Edit Customer window stays open.
+ - "ST-S1-26 Yard" is not saved to the customer: nothing is half saved.
+AUTOMATION: HOLD - a tester cannot make the save fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396651 · case 10005564 · If saving the Ship To window fails an error toast shows
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - This check needs the save to fail, which a tester cannot cause from the screen.
+STEPS:
+- In the customer page's "Ship To" window, pick another address and click "Save" while the save fails.
+EXPECTED:
+Step 1:
+ - The app's standard error toast shows and the window stays open.
+AUTOMATION: HOLD - a tester cannot make the save fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396652 · case 10005594 · An address saved before the checks opens with State/Province empty
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - This check needs a saved Ship To address stored with a State/Province outside its country's list, which only older data can hold.
+STEPS:
+- Open that address in Edit Address.
+EXPECTED:
+Step 1:
+ - State/Province is empty and must be picked again before Save.
+AUTOMATION: HOLD - needs an old address a developer must put on the test site; released when Dipesh adds it
+
+### item 396653 · case 10005595 · An address saved without a country opens in Canada or United States
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - This check needs a saved Ship To address stored with no country but with a Canadian postal code, which only older data can hold.
+STEPS:
+- Open that address in Edit Address.
+EXPECTED:
+Step 1:
+ - Country reads "Canada", the country its postal code shape shows.
+AUTOMATION: HOLD - a saved address with no country cannot be made by hand; released when the QA lead approves the hand route (copy the address of a customer saved with no country)
+
+### item 396654 · case 10005596 · The server refuses an incomplete address with its own messages
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - This check needs save requests that the window never sends, because the window checks the same rules first.
+STEPS:
+- Send a Ship To address save with no Name.
+ - Send a Ship To address save with no country.
+ - Send a Canadian Ship To address with a State/Province that is not a Canadian province.
+ - Send a United States address with ZIP "9920".
+ - Send a Canadian address with postal code "V1Y 4R".
+ - Send a second address at the street, city and ZIP/Postal of a saved one.
+ - Send a second address of the same customer with the Name of a saved one and a different street.
+EXPECTED:
+Step 1:
+ - Refused with "Enter the Ship To name, Address 1, City, State/Province and ZIP/Postal.", shown in red in the window, which stays open.
+Step 2:
+ - Refused with "Choose a country."
+Step 3:
+ - Refused with "Choose a State/Province in the chosen country."
+Step 4:
+ - Refused with "Enter a valid ZIP code".
+Step 5:
+ - Refused with "Enter a valid postal code".
+Step 6:
+ - Refused with "Already saved as" and the saved address's name.
+Step 7:
+ - Refused with "Name already used".
+AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396655 · case 10005605 · Setting a Ship To tax without the permission is refused
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.
+ - This check needs a save request with a tax, which the window never sends for this user (Taxes is disabled).
+STEPS:
+- Send a Ship To address save that sets a tax.
+EXPECTED:
+Step 1:
+ - Refused with "You need permission to change a work order's tax to set the tax on a Ship To."
+AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396656 · case 10005635 · If the Ship To save fails the field keeps its previous value
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - This check needs the save to fail, which a tester cannot cause from the screen.
+STEPS:
+- On the Customer card, pick another Ship To while the save fails.
+EXPECTED:
+Step 1:
+ - The app's standard error toast shows.
+ - The field keeps its previous value.
+AUTOMATION: HOLD - a tester cannot make the save fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396657 · case 10005658 · If the suggestions cannot load, Name works as a plain text field
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - This check needs the suggestions to fail to load, which a tester cannot cause from the screen.
+STEPS:
+- In Add Address, type three letters in Name while the suggestions cannot load.
+EXPECTED:
+Step 1:
+ - Nothing shows under Name.
+ - Name keeps the typed text and the address can be saved.
+AUTOMATION: HOLD - a tester cannot stop the suggestions from loading by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396658 · case 10005676 · If the asset's save fails its new addresses are not kept
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - This check needs the asset's save to fail, which a tester cannot cause from the screen.
+STEPS:
+- In Edit Asset, add a Ship To address and click "Save" while the asset save fails.
+EXPECTED:
+Step 1:
+ - The added address is not saved to the customer.
+AUTOMATION: HOLD - a tester cannot make the save fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396659 · case 10005677 · Pointing an asset at another customer's address is refused
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - This check needs a save request naming another customer's address, which the asset window never offers.
+STEPS:
+- Send an asset save whose Ship To is a saved address of a different customer.
+EXPECTED:
+Step 1:
+ - Refused with "Choose one of this customer's saved Ship To addresses, or This customer."
+AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396660 · case 10005678 · Without Customers Create & Edit the server refuses adding an address
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', can open Edit Asset and does not have 'Customers → Create & Edit'.
+ - This check needs a request that adds an address, which the window never offers this user.
+Attached pictures
+st-p07-asset-pick-only-1-limited.png
+[img]
+STEPS:
+- Send an asset save that adds a new Ship To address.
+EXPECTED:
+Step 1:
+ - The request is refused and no address is added.
+AUTOMATION: HOLD - the screen never sends this request; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396661 · case 10005771 · A failed QuickBooks sync of a Ship To invoice goes to the Unexported report
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.
+ - This check needs the QuickBooks sync to fail, which a tester cannot cause on purpose.
+STEPS:
+- Create an invoice with a Ship To while the sync fails.
+EXPECTED:
+Step 1:
+ - The invoice appears in the Unexported report.
+AUTOMATION: HOLD - a tester cannot make the QuickBooks sync fail by hand; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 396662 · case 10005779 · The invoice data the portal reads includes the Ship To
+PRE:
+- The customer portal is in use, and the customer below has a contact who can sign in to it.
+ - This check reads the invoice data behind the portal page, which no screen shows.
+STEPS:
+- Read the invoice data the portal loads for an invoice with a Ship To.
+EXPECTED:
+Step 1:
+ - It includes the invoice's Ship To, read-only.
+AUTOMATION: HOLD - the data the portal reads is on no screen; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 712485 · case 10007825 · Continue in the discount window waits for a Ship To change still saving
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a tax created for this test, "ST-V35-9 HST" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.
+ - Have a customer created for this test, "ST-V35-9 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-V35-9 Yard" (3509 Water Street, Kelowna, British Columbia V1Y 9S9) with Taxes "ST-V35-9 HST".
+ - Have a work order for "ST-V35-9 Shop" created for this test with one line carrying one part sold at $100.00, Complete and ready to invoice, whose Ship To reads "This customer" (work order ST-V35-9).
+ - Work order ST-V35-9 has a work order discount of $150.00, larger than its $100.00 subtotal: from the work order's menu, "Add Work Order Fee / Discount", Type "Discount", Calculation type "Flat Amount", Amount 150.00, then "Add Discount".
+ - This check needs a Ship To change that is still saving when "Continue" is clicked, which a tester cannot time by hand.
+STEPS:
+- In work order ST-V35-9's "Discount exceeds subtotal" window, click "Continue" while a change of the Ship To to "ST-V35-9 Yard" is still saving.
+EXPECTED:
+Step 1:
+ - No invoice is created until the Ship To change has saved.
+ - Then one invoice is created, with "ST-V35-9 Yard" and its tax "ST-V35-9 HST".
+AUTOMATION: HOLD - a tester cannot click Continue at that exact moment; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 712486 · case 10007826 · Continue shows why no invoice was made when the Ship To change did not save
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Have a tax created for this test, "ST-V35-10 HST" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.
+ - Have a customer created for this test, "ST-V35-10 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-V35-10 Yard" (3510 Water Street, Kelowna, British Columbia V1Y 9S8) with Taxes "ST-V35-10 HST".
+ - Have two work orders for "ST-V35-10 Shop" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads "This customer" (work orders ST-V35-10-1 and ST-V35-10-2).
+ - This check needs a Ship To change that is still saving when "Continue" is clicked and then fails, or loses its connection, which a tester cannot cause by hand.
+STEPS:
+- In work order ST-V35-10-1's "Discount exceeds subtotal" window, click "Continue" while a Ship To change is saving and then fails.
+ - In work order ST-V35-10-2's "Discount exceeds subtotal" window, click "Continue" while a Ship To change waits for a connection.
+EXPECTED:
+Step 1:
+ - No invoice is created.
+ - The message reads "Invoice not created. The Ship To change could not be saved."
+Step 2:
+ - No invoice is created.
+ - The message reads "Invoice not created. The Ship To change is waiting for a connection."
+AUTOMATION: HOLD - a tester cannot click Continue at that exact moment; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 712487 · case 10007838 · In Canada QuickBooks stores the invoice's Ship To on its credit memos
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-V35-16 Shop", with a saved Ship To address "ST-V35-16 Yard" at 1316 Ellis Street, Address 2 "Unit 5", Kelowna, British Columbia V1Y 8F6, Canada.
+ - Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for "ST-V35-16 Shop", created for this test with Ship To "ST-V35-16 Yard", invoiced and sent to QuickBooks (work order ST-V35-16-1, part sale ST-V35-16-2).
+ - QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the credit memo's own data.
+STEPS:
+- Issue a store credit for the whole part of work order ST-V35-16-1.
+ - Issue a store credit for the whole part of part sale ST-V35-16-2.
+ - Read the shipping address QuickBooks stores on each of the two credit memos.
+EXPECTED:
+Step 1:
+ - The credit reaches QuickBooks as a credit memo.
+Step 2:
+ - The credit reaches QuickBooks as a credit memo.
+Step 3:
+ - Both hold their invoice's Ship To: street "1316 Ellis Street", Address 2 "Unit 5", city "Kelowna", "British Columbia" by full name, "V1Y 8F6" and the country Canada.
+AUTOMATION: HOLD - QuickBooks shows this address on no screen; released by one direct run in the test browser (asked the QA lead 12/23/2026)
+
+### item 712488 · case 10007839 · In the US QuickBooks stores the invoice's Ship To on its credit memos
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.
+ - Have a customer created for this test, "ST-V35-17 Shop", with a saved Ship To address "ST-V35-17 Yard" at 9 Frank H Ogawa Plaza, Address 2 "Unit 5", Oakland, California 94612, United States.
+ - Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for "ST-V35-17 Shop", created for this test with Ship To "ST-V35-17 Yard", invoiced and sent to QuickBooks (work order ST-V35-17-1, part sale ST-V35-17-2).
+ - QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the credit memo's own data.
+STEPS:
+- Issue a store credit for the whole part of work order ST-V35-17-1.
+ - Issue a store credit for the whole part of part sale ST-V35-17-2.
+ - Read the shipping address QuickBooks stores on each of the two credit memos.
+EXPECTED:
+Step 1:
+ - The credit reaches QuickBooks as a credit memo.
+Step 2:
+ - The credit reaches QuickBooks as a credit memo.
+Step 3:
+ - Both hold their invoice's Ship To: street "9 Frank H Ogawa Plaza", Address 2 "Unit 5", city "Oakland", "California" by full name, "94612" and the country United States.
+AUTOMATION: HOLD - QuickBooks shows this address on no screen; released by one direct run in the test browser (asked the QA lead 12/23/2026)
