@@ -4,6 +4,7 @@
   "item": "396649",
   "title": "Saving a Ship To address on Counter Sale is refused",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "Know which customer is the organization's Counter Sale customer.",
    "This check needs a save request that the screens never send (Counter Sale's Edit Customer has no Ship To field)."
@@ -23,6 +24,7 @@
   "item": "396650",
   "title": "If saving a customer fails its new addresses are not kept",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "This check needs the customer's save to fail, which a tester cannot cause from the screen."
   ],
@@ -41,6 +43,7 @@
   "item": "396651",
   "title": "If saving the Ship To window fails an error toast shows",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "This check needs the save to fail, which a tester cannot cause from the screen."
   ],
@@ -127,6 +130,7 @@
   "item": "396654",
   "title": "The server refuses an incomplete address with its own messages",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "This check needs save requests that the window never sends, because the window checks the same rules first."
   ],
@@ -168,6 +172,7 @@
   "item": "396655",
   "title": "Setting a Ship To tax without the permission is refused",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
    "This check needs a save request with a tax, which the window never sends for this user (Taxes is disabled)."
   ],
@@ -185,6 +190,7 @@
   "item": "396656",
   "title": "If the Ship To save fails the field keeps its previous value",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
    "This check needs the save to fail, which a tester cannot cause from the screen."
   ],
@@ -203,6 +209,7 @@
   "item": "396657",
   "title": "If the suggestions cannot load, Name works as a plain text field",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "This check needs the suggestions to fail to load, which a tester cannot cause from the screen."
   ],
@@ -221,6 +228,7 @@
   "item": "396658",
   "title": "If the asset's save fails its new addresses are not kept",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
    "This check needs the asset's save to fail, which a tester cannot cause from the screen."
   ],
@@ -238,6 +246,7 @@
   "item": "396659",
   "title": "Pointing an asset at another customer's address is refused",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
    "This check needs a save request naming another customer's address, which the asset window never offers."
   ],
@@ -255,6 +264,7 @@
   "item": "396660",
   "title": "Without Customers Create & Edit the server refuses adding an address",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', can open Edit Asset and does not have 'Customers → Create & Edit'.",
    "This check needs a request that adds an address, which the window never offers this user."
   ],
@@ -274,13 +284,23 @@
   "pre": [
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.",
-   "This check needs the QuickBooks sync to fail, which a tester cannot cause on purpose."
+   "Have a tax created for this test, \"ST-S13-11 Unmatched\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on. Do not match it to anything under \"ShopView Taxes\" on Settings → QuickBooks: an invoice with a tax that is matched to nothing cannot be sent.",
+   "Have a customer created for this test, \"ST-S13-11 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S13-11 Yard\" (1311 Ellis Street, Kelowna, British Columbia V1Y 8F2) with Taxes \"ST-S13-11 Unmatched\".",
+   "Have a work order for \"ST-S13-11 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S13-11 Yard\", Complete and ready to invoice (work order ST-S13-11)."
   ],
   "steps": [
-   "Create an invoice with a Ship To while the sync fails."
+   "Open work order ST-S13-11's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click \"Create Invoice\"; in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click Reports in the top menu, then \"QB Unexported\" under ACCOUNTING."
   ],
   "exp": {
    "1": [
+    "The estimate shows the tax \"ST-S13-11 Unmatched\" at $12.00 and a total of $112.00."
+   ],
+   "2": [
+    "The invoice is created."
+   ],
+   "3": [
     "The invoice appears in the Unexported report."
    ]
   }
@@ -290,6 +310,7 @@
   "item": "396662",
   "title": "The invoice data the portal reads includes the Ship To",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "The customer portal is in use, and the customer below has a contact who can sign in to it.",
    "This check reads the invoice data behind the portal page, which no screen shows."
   ],
@@ -307,6 +328,7 @@
   "item": "712485",
   "title": "Continue in the discount window waits for a Ship To change still saving",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a tax created for this test, \"ST-V35-9 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V35-9 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-9 Yard\" (3509 Water Street, Kelowna, British Columbia V1Y 9S9) with Taxes \"ST-V35-9 HST\".",
@@ -329,6 +351,7 @@
   "item": "712486",
   "title": "Continue shows why no invoice was made when the Ship To change did not save",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a tax created for this test, \"ST-V35-10 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V35-10 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-10 Yard\" (3510 Water Street, Kelowna, British Columbia V1Y 9S8) with Taxes \"ST-V35-10 HST\".",
@@ -355,6 +378,7 @@
   "item": "712487",
   "title": "In Canada QuickBooks stores the invoice's Ship To on its credit memos",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V35-16 Shop\", with a saved Ship To address \"ST-V35-16 Yard\" at 1316 Ellis Street, Address 2 \"Unit 5\", Kelowna, British Columbia V1Y 8F6, Canada.",
@@ -383,6 +407,7 @@
   "item": "712488",
   "title": "In the US QuickBooks stores the invoice's Ship To on its credit memos",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V35-17 Shop\", with a saved Ship To address \"ST-V35-17 Yard\" at 9 Frank H Ogawa Plaza, Address 2 \"Unit 5\", Oakland, California 94612, United States.",
@@ -411,6 +436,7 @@
   "item": "712504",
   "title": "Create Invoice shows once why the Ship To did not save, then creates it",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a customer created for this test, \"ST-V37-9 Shop\", with a saved Ship To address \"ST-V37-9 Yard\" (3709 Water Street, Kelowna, British Columbia V1Z 3B9).",
    "Have a work order and a part sale for \"ST-V37-9 Shop\" created for this test, each with one part sold at $100.00 and no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (work order ST-V37-9-1, part sale ST-V37-9-2).",
@@ -454,6 +480,7 @@
   "item": "712505",
   "title": "In Canada a refunded credit's credit memo keeps the invoice's Ship To",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V37-17 Shop\", with a saved Ship To address \"ST-V37-17 Yard\" at 3717 Ellis Street, Address 2 \"Unit 7\", Kelowna, British Columbia V1Z 3C7, Canada.",
@@ -498,6 +525,7 @@
   "item": "712506",
   "title": "In the US a refunded credit's credit memo keeps the invoice's Ship To",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V37-18 Shop\", with a saved Ship To address \"ST-V37-18 Yard\" at 10 Frank H Ogawa Plaza, Address 2 \"Unit 7\", Oakland, California 94612, United States.",
@@ -542,6 +570,7 @@
   "item": "712515",
   "title": "Continue shows the not-created message once, then creates the invoice",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a tax created for this test, \"ST-V38-3 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V38-3 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V38-3 Yard\" (3803 Water Street, Kelowna, British Columbia V1Z 4A3) with Taxes \"ST-V38-3 HST\".",

@@ -588,7 +588,7 @@
   "pre": [
    "Sign in as a user whose role has 'Customers → View' and 'Work orders → View' but not 'Work orders → Create & Edit'.",
    "Have a customer created for this test, \"ST-S5-14 Shop\".",
-   "Have an Estimate work order for \"ST-S5-14 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S5-14)."
+   "Have an Estimate work order for \"ST-S5-14 Shop\" created for this test whose Ship To reads \"This customer\" and whose Bill To is another customer, \"ST-S5-14 Payer\", also created for this test (work order ST-S5-14). For a user who cannot edit work orders, \"Bill To\" shows only when somebody else pays."
   ],
   "steps": [
    "Open work order ST-S5-14 (type its number in the search box at the top of the page and click its row in the results).",
@@ -1395,7 +1395,7 @@
    "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
   ],
   "steps": [
-   "Open part sale ST-TP-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Open part sale ST-TP-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed), then click its Finance tab.",
    "Look at the Customer card at the left of the page (on a computer it is already open).",
    "Pick \"ST-TP-2 Yard\" in the \"Ship To\" field.",
    "Straight away, before the Ship To change finishes saving, try to click \"Create Invoice\".",
@@ -1442,8 +1442,9 @@
    "Click the \"Ship To\" field.",
    "Click the edit icon of \"ST-TP-6 Depot\".",
    "Click \"Delete\" in the Edit Address window.",
-   "Click \"Delete\" in the Confirmation window.",
-   "Back in the first tab, without reloading, pick \"ST-TP-6 Depot\" in the \"Ship To\" field.",
+   "In the first tab, click the \"Ship To\" field so that its list is open (the list is read again each time it opens, so open it before the address is deleted).",
+   "In the second tab, click \"Delete\" in the delete window.",
+   "Back in the first tab, without reloading, click \"ST-TP-6 Depot\" in the list that is still open.",
    "Click the \"Ship To\" field."
   ],
   "exp": {
@@ -1469,13 +1470,16 @@
     "The delete confirmation shows."
    ],
    "8": [
-    "\"ST-TP-6 Depot\" is deleted at once and the window closes."
+    "The list shows \"ST-TP-6 Yard\" and \"ST-TP-6 Depot\"."
    ],
    "9": [
+    "\"ST-TP-6 Depot\" is deleted at once and the window closes."
+   ],
+   "10": [
     "The app's standard red error toast shows the server's refusal (for example \"'Ship To address' was not found.\").",
     "The field goes back to \"ST-TP-6 Yard\" straight away, without a reload; no \"Tax changed\" toast shows."
    ],
-   "10": [
+   "11": [
     "The list shows \"ST-TP-6 Yard\" and no longer shows \"ST-TP-6 Depot\": the list was read again."
    ]
   }
@@ -1662,7 +1666,7 @@
     "The menu lists \"Create invoice\"."
    ],
    "5": [
-    "While the Ship To change is saving, \"Create invoice\" can't be used and no invoice is created."
+    "While the Ship To change is saving, \"Create invoice\" can't be used and no invoice is created. It may not look grey: clicking it does nothing."
    ],
    "6": [
     "The menu item takes the click and the work order goes on to its invoice."
@@ -1843,7 +1847,7 @@
    "Have a part sale for \"ST-V37-10 Shop\" created for this test with one part sold at $100.00, no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (part sale ST-V37-10)."
   ],
   "steps": [
-   "Open part sale ST-V37-10 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Open part sale ST-V37-10 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed), then click its Finance tab.",
    "Look at the Customer card at the left of the page (on a computer it is already open) and click its \"Ship To\" field once, so that the list shows \"ST-V37-10 Yard\" (the saved addresses load only while the internet is on).",
    "Turn off your computer's internet connection (for example, turn Wi-Fi off).",
    "Pick \"ST-V37-10 Yard\" in the \"Ship To\" field.",
@@ -1951,7 +1955,7 @@
    "Have a part sale for \"ST-V38-2 Shop\" created for this test with one part sold at $100.00, no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (part sale ST-V38-2)."
   ],
   "steps": [
-   "Open part sale ST-V38-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Open part sale ST-V38-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed), then click its Finance tab.",
    "Look at the Customer card at the left of the page (on a computer it is already open).",
    "Click the \"Ship To\" field.",
    "Turn off your computer's internet connection (for example, turn Wi-Fi off).",

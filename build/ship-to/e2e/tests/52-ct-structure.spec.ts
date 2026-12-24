@@ -1,0 +1,3 @@
+// 52-ct-structure.spec.ts — how the Credit Terms table is built in the page (which elements hold a row), read only
+import { test } from '../../../bill-to/e2e/fixtures/test.js';
+test('ct structure', async ({ s }) => { test.setTimeout(50000); const p = s.page; await p.goto(process.env.BT_APP + '/administration/credit-terms'); await p.waitForTimeout(6000); console.log('TREE', await p.getByText('Net 30', { exact: true }).first().evaluate((e) => { const o: string[] = []; let x: any = e; for (let i = 0; i < 7 && x; i++) { o.push(x.tagName + '.' + String(x.className).slice(0, 60) + '[' + (x.getAttribute('role') || '') + ',' + (x.getAttribute('data-test-id') || '') + ']'); x = x.parentElement; } return o; })); });

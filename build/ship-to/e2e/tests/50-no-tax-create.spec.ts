@@ -1,0 +1,3 @@
+// 50-no-tax-create.spec.ts — with no company default tax: can a work order still be made at a location that has its own tax? (is the rest of the test site all right?)
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import * as H from '../st.js'; import * as A from '../../../bill-to/e2e/fixtures/api.js';
+test('create at a normal location', async ({ s }) => { test.setTimeout(50000); const c = await H.call(s, '/api/customers/create', A.customerBody('ZZ ST probe ' + (Date.now() % 1e5), {})); console.log('CUST', c.status); try { const w = await A.workOrder(s, c.j.data.company_id, 'P1'); console.log('WO OK', JSON.stringify(w).slice(0, 120)); } catch (e) { console.log('WO FAIL', String(e).slice(0, 200)); } });

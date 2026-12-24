@@ -47,8 +47,10 @@
   "item": "371057",
   "title": "A new work order without an asset takes the customer's default",
   "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
-   "Have a customer created for this test, \"ST-S8-3 Shop\", with a saved Ship To address \"ST-S8-3 Default Yard\" (803 Harvey Avenue, Kelowna, British Columbia V1Y 6C3), its default Ship To."
+   "Have a customer created for this test, \"ST-S8-3 Shop\", with a saved Ship To address \"ST-S8-3 Default Yard\" (803 Harvey Avenue, Kelowna, British Columbia V1Y 6C3), its default Ship To.",
+   "The New Work Order window and the Public API always ask for an asset, so a work order without one can only be made behind the screens."
   ],
   "steps": [
    "Create a new work order for \"ST-S8-3 Shop\" with no asset (work order ST-S8-3).",

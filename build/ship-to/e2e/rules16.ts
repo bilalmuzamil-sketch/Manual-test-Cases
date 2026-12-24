@@ -48,4 +48,4 @@ see(/^Work order (\S+?)'s page prints no Ship To block\.$|^The first invoice \((
 see(/^The PDF holds both invoices\.$/, async (x) => { for (const j of Object.values(x.jobs)) expect(pageOf(x, j.number)).toBeTruthy(); });
 
 // 10005783: a work order made by the API has no contact, and without one the Finance tab is greyed out; the contact is set first
-((custom['10005783'] ||= {}).step ||= {})[5] = async (x) => { const j = Object.values(x.jobs)[0]; const a = Object.values(x.assets)[0]; const r = await H.call(x.s, '/api/work-orders/change-contact', { work_order_id: j.id, vehicle_id: a.id, contact_id: a.contact, update_vehicle: true }); if (r.status >= 300) throw new Error('contact ' + r.status); x.notes.push('NOTE: the work order made by the API has no contact, and without a contact the Finance tab is greyed out, so its contact was picked first'); await H.openJob(x.page, j.id); await tabTo(x, /^\s*Finance/); };
+// 24 Dec 2026: the test now picks the contact itself (rules23.ts)

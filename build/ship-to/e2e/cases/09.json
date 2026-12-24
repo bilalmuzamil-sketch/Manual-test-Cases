@@ -513,9 +513,9 @@
   "title": "With no customer or location tax the organization's default tax applies",
   "pre": [
    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
-   "Work at a location that has no tax of its own.",
+   "Work at a location that has no tax of its own. ShopView always asks for a tax, so ask a developer to empty the tax of a spare location; do not edit that location or make part sales there until the developer has put the tax back.",
    "Have two taxes created for this test: \"ST-S9-15 HST\" at 12% and \"ST-S9-15 GST\" at 5%.",
-   "Make sure the organization-wide default tax is set to \"ST-S9-15 GST\".",
+   "Make sure the organization-wide default tax is set to \"ST-S9-15 GST\". No screen sets it: ask the same developer, who also puts the old default back after the test.",
    "Have a customer created for this test, \"ST-S9-15 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S9-15 Yard\" (915 Gordon Drive, Kelowna, British Columbia V1Y 9H5) with Taxes \"ST-S9-15 HST\".",
    "Have an Estimate work order for \"ST-S9-15 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S9-15 Yard\" (tax $12.00) (work order ST-S9-15)."
   ],
@@ -934,7 +934,7 @@
   "steps": [
    "Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).",
    "Click \"ST-S9-27 Used\".",
-   "Click \"Delete\".",
+   "Click \"Delete\", then \"Delete\" again in the window that asks \"Are you sure you want to delete this tax?\".",
    "Open work order ST-S9-27 (type its number in the search box at the top of the page and click its row in the results).",
    "Click the Finance tab."
   ],
@@ -1146,7 +1146,7 @@
    "Click \"Delete\" in the Confirmation window.",
    "Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).",
    "Click \"ST-TP-5 HST\".",
-   "Click \"Delete\"."
+   "Click \"Delete\", then \"Delete\" again in the window that asks \"Are you sure you want to delete this tax?\"."
   ],
   "exp": {
    "1": [
@@ -1194,7 +1194,7 @@
    "Open work order ST-V35-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
    "Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).",
    "Click \"ST-V35-1 HST\".",
-   "Click \"Delete\".",
+   "Click \"Delete\", then \"Delete\" again in the window that asks \"Are you sure you want to delete this tax?\".",
    "Open work order ST-V35-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
    "Click the three dots beside \"New Payment\" on the Finance tab, then \"Reverse\", then \"Reverse\" in the Warning window.",
    "Look at the Customer card at the left of the page (on a computer it is already open).",
@@ -1282,7 +1282,7 @@
    "Pick \"This customer\" in the \"Ship To\" field.",
    "Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).",
    "Click \"ST-V35-3 HST\".",
-   "Click \"Delete\"."
+   "Click \"Delete\", then \"Delete\" again in the window that asks \"Are you sure you want to delete this tax?\"."
   ],
   "exp": {
    "1": [
@@ -1325,7 +1325,7 @@
    "Click \"Delete\" in the Confirmation window.",
    "Straight away, open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).",
    "Click \"ST-V35-14 HST\".",
-   "Click \"Delete\"."
+   "Click \"Delete\", then \"Delete\" again in the window that asks \"Are you sure you want to delete this tax?\"."
   ],
   "exp": {
    "1": [
