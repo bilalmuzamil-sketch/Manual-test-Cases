@@ -532,3 +532,21 @@
 - **The gate can be fooled by its own form:** `genuine_gate.py` accepted a remark written in the "quote" field. The quote field holds the requirement's own words or stays empty.
 - In search words: red Not found message shows after leaving the work order while the change is still saving.
 #double-click #lost-change #page-reload #not-found #bill-to #ship-to #genuineness #slow-site
+
+## L0957 — 2026-12-24 — "Name already used" when two people save at once: what each window does, and how to test it quickly
+- Edit Customer keeps EVERY change made in the window and sends them in order at each Save (`ship_to_address_changes`: create "Yard", then change to "Yard Two"). After a refusal, renaming or deleting the new address does not help: the refused name is still sent first (SV-14861). Without a refusal the same rename saves fine. Edit Asset sends only the end state and works.
+- Fast check without two people: add the address in the window, save the same name behind the screen (`H.addAddr`), then click Save (`e2e/tests/62-rename-after-refusal.spec.ts`, HOW=rename|delete|fresh, 1 minute). `fresh` is the control and must save.
+- A control that ends "nothing saved" proves nothing until its answer has come: the site needed more than 14 seconds; wait for the answer (45 s), not for a fixed time.
+- In search words: rename address after refusal still refused, held changes, later save refused, two browser tabs same name.
+#name-already-used #edit-customer #edit-asset #held-changes #two-tabs #control #ship-to
+
+## L0958 — 2026-12-24 — Read the product owner's own message to the developer too: two error messages for one refused save became a defect
+- Chris's answers page and PRD v41 said "standard error toast". His Slack message to Dipesh the same minute said more: "one error pop-up, not two" and "one fix should cover both the Ship To and Bill To lists". That made two findings real defects (SV-14862, SV-14863) which I had just settled as "no defect" because the app does it elsewhere too.
+- So after any answer from a product owner, read all three before judging: the page, the PRD change, and the message in the channel. "The app does it everywhere" does not beat the owner's sentence about this feature (genuineness gate: C4 true is allowed when C3 carries that sentence).
+- In search words: two error messages for one refused save in Edit Asset, false Not found after leaving, product owner's Slack message to the developer.
+- Edit Asset shows two error messages for one refused save, always: "<reason>" and "Failed to save asset." (`ship-to/e2e/tests/61-asset-refusal-popups.spec.ts`).
+#product-owner #slack #genuineness #two-toasts #not-found #ship-to #bill-to
+
+## L0959 — 2026-12-24 — Creating a new test in the TMS from a script
+- `POST /sections/<section>/cases` (not `/cases`, that is 404); body without project and section. Worked example with steps and expected results side by side: `ship-to/run70/new_case_rename.py`. The new test is only in the library; ask before it goes into a run (Rule 158).
+#tms #create-case #route #ship-to

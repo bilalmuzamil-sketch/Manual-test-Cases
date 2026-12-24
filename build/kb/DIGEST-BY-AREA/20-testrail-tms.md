@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §J. TestRail API · playbook "§W — WRITING A PASS'S RESULTS INTO A TESTRAIL RUN" · build/skills/09-TEST-EXECUTION.md · build/testing-tools/push_results_to_run.py · Rules 113, 122, 123, 130, 132, 133, 135, 148, 158
 
-## Facts (70)
+## Facts (71)
 
+- Creating a new test in the TMS from a script · The new test is only in the library; ask before it goes into a run (Rule 158). (L0959 · 2026-12-24)
 - A new build arrives with "Ready for QA" defects: how to retest fast without a false verdict (Ship To, 11 defects in one morning) · Read Jira AND the build number first; a new build restarts the site: the first 5 minutes give "quick-login answered HTTP 503" and pages that load for 60 s. (L0941 · 2026-12-24)
 - Two named ways of testing a TMS run (Rule 168): "TMS Evidence Run" vs "Automation Hand-over Build"; ask him which every time · the routine is now post → page refresh → commit → watch, for every section and every Part 2/3 step, until the pass ends; a promise of "I'll update it myself" is a step in that routine, never a memory. (L0926 · 2026-12-19)
 - Shared sign-in remembers list filters; retest of fixed tickets; one ticket prefix · Some runners carry hard-coded "bad"/"good" mark captions from the first run (e.g. s01a 296610 "sits above Sales Representative"): on a re-run, re-read every caption before annotating — a stale caption contradicts the picture. (L0813 · 2026-12-10)

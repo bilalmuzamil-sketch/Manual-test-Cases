@@ -34,6 +34,7 @@ How the stores divide (each fact lives in ONE place; this map and `recall.py` fi
 | I am about to … | Look here first |
 |---|---|
 | sign in to a QA branch | `node build/testing-tools/qa-branch-boot.mjs <branch> <route> admin`; playbook §A; WO Board harness `run498-2026-10-08/session.mts` (one sign-in reused) |
+| start on a new message while something is still running, or end a turn | Rule 172 · `build/IN-FLIGHT.md` (add the row first; read it at the end) |
 | mark a test Passed in TMS (or check old Passed tests for a new tester) | Rule 171 · `testing-tools/new_qa_gate.py` · first audit `new-qa-audit-2026-12-24.md` · L0949 |
 | pass a ticket on its QA branch ("→ QA Status: Passed") | grid every description + How-to-check line × every named view with `build/testing-tools/ticket_coverage_gate.py`; `post_qa_passed.py` refuses without `COVERAGE=` (L0606, skill 09) |
 | find the Dashboard (section 12166) tests for given tickets | `build/dashboard-lookup-2026-10-23/RELATED-CASES.md` + `find_related.py` (L0571); runs 525 "Dashboards", 500 |

@@ -1,5 +1,11 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+## 24 Dec 14:45 UTC (newest)
+- Chris's answers 53-59 applied. Filed: SV-14859 (10005833 Failed), SV-14861 (new library test 10007917, not in run 70 yet: W33), SV-14862 (10007811 Failed), SV-14863 (10006555 stays Passed).
+- 10007910/10007911: new words run with `edit_v41.py --local`, run 1 fine 14:43 UTC, run 2 = lanes tag v41b. After his yes (W33): `python3 run70/edit_v41.py --apply 10007910 10007911`, `ST_BUILD=v26.52.2-9d4c7d0 python3 run70/post_run70.py 05 --only 10007910,10007911 --force`, remove both from hold.json, status page.
+- When a ticket is Ready for QA: specs 58/60 (long name), 62 (rename), 10007811, 57 (leave while saving).
+- Staging: STAGING-READY.md; waits for his word (W31, W32).
+
 **State 24 Dec 2026, 13:00 UTC — testing is ON, unattended (he is travelling; "continue unattended", "Make sure no defect is created without running through the Genuinness pass").** TMS Evidence Run, General scope, no PRD comparison.
 - Story Defects are filed WHATEVER the story's status (23 Dec 21:20 UTC, Rule 112.9), and ALSO when the rule is not built yet (24 Dec, Rule 112.10) and need NO per-ticket ask here: genuine_gate.py must pass, Assignee Dipesh, QA Assignee the QA lead, bare link as a bullet in Slack C0CMD090CSH thread 1798040807.304989, test Failed with the ticket, prefix sweep, `run70/DEFECTS-FILED.md`, `report/ship-to-tickets.csv`.
 - Status page https://claude.ai/artifact/GcjUncRbdPxER8fc59qT3V refreshed every hour (scheduled task trig_01DCvxPupkNzPaGufmfvjcUy at :58): make_status_csv.py → upload both CSVs as assets → ArtifactData batch on datasets/tests + datasets/tickets. Page HTML = db files/index.html.

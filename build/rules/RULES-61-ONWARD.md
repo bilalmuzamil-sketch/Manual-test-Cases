@@ -5882,3 +5882,12 @@ Still unchanged: Rules 103/134/141/151/161 (plain words, full questions, ticket 
 5. **A refused set-up request stops the test.** It is never only noted: 10005893 was "Passed" on 23 Dec on an ordinary work order because "make it No Charge" had been refused.
 6. **At the end of every suite,** all its Passed tests are checked again for this, and the list goes to him.
 7. **Enforced:** `build/testing-tools/new_qa_gate.py` (called by Ship To `post_run70.py` and `post_hand.py`; call it from every new posting tool) refuses a Passed result that admits something the test does not say, or whose set-up was refused. His yes is recorded per test with `--approve`. First audit: `build/new-qa-audit-2026-12-24.md`.
+
+## STANDING RULE 172 — A NEW MESSAGE NEVER DROPS WHAT IS ALREADY BEING DONE; BOTH ARE FINISHED AND BOTH ARE REPORTED (QA lead 2026-12-24, permanent)
+**His words (24 Dec 2026):** *"whenever I ask you to do something while you are already doing the otherthing. Make sure that you drop nothing which you are already doing after getting my. Ew message, make it a permanent rule and that me the stafus of the quotes task a ove"*
+1. **A new message adds work, it never replaces work.** The task in progress is finished too, unless he says in so many words to stop it (Rule 150).
+2. **Write it down first.** `build/IN-FLIGHT.md` holds one row per open piece of work: what, asked when, where it stands, the next step. A new message adds its row BEFORE the work on it starts; a row leaves only when its result has been told to him.
+3. **Say it.** When his message arrives in the middle of a task, the next words to him name the task that was running and its state, then the new one. A finished task whose report was cut off by his message is still reported: a result he never read is not finished.
+4. **At the end of every turn** read `build/IN-FLIGHT.md`: each open row is done now, or is named in the message with its state.
+5. Extends Rule 150 (an interruption is never an order to stop) and Rule 105 (never idle while work remains).
+

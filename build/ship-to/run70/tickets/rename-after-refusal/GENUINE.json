@@ -1,0 +1,82 @@
+{
+ "claim": "In Edit Customer, after a save was refused with \"Name already used\", renaming the new address and saving again is refused with the same message; the window keeps sending the refused name first.",
+ "title": "Ship To – Renaming the Address after \"Name already used\" in Edit Customer Is Refused Again",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "second saved address",
+    "value": "read back before and after: only the other person's \"… Yard\" is saved, nothing is called \"… Yard Two\"",
+    "why_it_could_cause_this": "a real second \"… Yard Two\" would make the refusal right"
+   },
+   {
+    "setting": "which row was renamed",
+    "value": "the new address (2309 Main Street), read in the Edit Address window and in the list after the rename",
+    "why_it_could_cause_this": "renaming the other row would leave the refused name in place"
+   }
+  ],
+  "what_would_make_this_my_fault": "renaming the wrong address, or not saving the rename before clicking Save",
+  "how_ruled_out": "the list shows \"… Yard Two\" before Save is clicked again; what the window sends was read: the refused name is still sent first, then the new one; control: the same rename without another person's save works",
+  "finding_gate": "n/a: read on the screen"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-24",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Ship To PRD (https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1044676610/Ship+To)",
+   "version": "41",
+   "section": "S3-N6",
+   "read_on": "2026-12-24",
+   "quote": "If another user saves the same Name first, the later save is refused at the window's Save with the app's standard error toast \"Name already used\" and the window stays open; renaming the address and saving again works."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "#fs-bill-to-ship-to, 24 Dec 14:15 UTC, Chris: question 59 a, no build change needed for the toast; nothing says the rename may fail",
+  "jira_search": "text ~ \"Name already used\": 6 tickets (5 verify/build tasks, 1 about Internal Work Orders), none about this",
+  "newest_po_statements": "Chris Ward, question 59, 24 Dec 2026: renaming the address and saving again works.",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Edit Asset > Ship To: after the same refusal, renaming and saving again works (24 Dec, 14:28 UTC)",
+   "Edit Customer > Ship To: refused again"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 3,
+  "build": "v26.52.2-9d4c7d0",
+  "last_reproduced_at": "2026-12-24T14:34:00+00:00",
+  "evidence": "customers ST-TP-9x43904, ST-TR-99189 (rename), ST-TR-98 (delete and add again) — e2e/tests/59 and 62"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"\\\"Name already used\\\"\"",
+  "results_read": 6,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13629",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the requirement says the second save works; it is refused"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "two people (or two browser tabs) in Edit Customer of the same customer"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "Edit Customer > Ship To > Add Address is in v26.52.2-9d4c7d0"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}

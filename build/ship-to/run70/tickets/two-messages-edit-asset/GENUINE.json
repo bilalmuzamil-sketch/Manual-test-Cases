@@ -1,0 +1,82 @@
+{
+ "claim": "Edit Asset shows two red messages for one refused save when another person already saved the same Ship To Name.",
+ "title": "Ship To – Edit Asset Shows Two Error Messages Instead of One When the Name Is Already Used",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "number of Save clicks",
+    "value": "one click, one refusal from the server",
+    "why_it_could_cause_this": "two clicks would give two messages"
+   },
+   {
+    "setting": "order of the two saves",
+    "value": "the customer window saved first, the asset window second",
+    "why_it_could_cause_this": "no refusal without it"
+   }
+  ],
+  "what_would_make_this_my_fault": "clicking Save twice, or counting an older message that was still on the screen",
+  "how_ruled_out": "one request and one refusal were recorded; no message was on the screen before the click; both messages appear within 10 thousandths of a second",
+  "finding_gate": "n/a: read on the screen"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-24",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Slack, #fs-bill-to-ship-to, Chris Ward (product owner), 24 Dec 2026 (https://shopview.slack.com/archives/C0CMD090CSH/p1798121712197329); Ship To PRD v41, S3-N6",
+   "version": "41",
+   "section": "S3-N6",
+   "read_on": "2026-12-24",
+   "quote": "when two people save the same Ship To name at once, the refused save should show one error pop-up, not two, and renaming then saving again should work (S3-N6)."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "#fs-bill-to-ship-to, 24 Dec 14:15 UTC, Chris: question 59 a, no build change needed for the toast; nothing says the rename may fail",
+  "jira_search": "text ~ \"Name already used\": 6 tickets (5 verify/build tasks, 1 about Internal Work Orders), none about this",
+  "newest_po_statements": "Chris Ward, 24 Dec 2026, 14:15 UTC: one error pop-up, not two",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Edit Customer > Ship To: one red message for the same refusal",
+   "Edit Asset with another refused save (a refusal made in the test browser): two red messages as well, so the window shows both for any refused save; the product owner asked for one here"
+  ],
+  "build_matches_app_standard": true,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 3,
+  "build": "v26.52.2-9d4c7d0",
+  "last_reproduced_at": "2026-12-24T14:28:00+00:00",
+  "evidence": "10007811 on 23 and 24 Dec, e2e/tests/59 (asset ST-TP-9x31481 Unit)"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"\\\"Name already used\\\"\" ; text ~ \"\\\"Failed to save asset\\\"\"",
+  "results_read": 6,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13633",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the product owner's ruling asks for one message; two show"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Edit Asset > Ship To > Add Address, Save, while another person saves the same Name on the customer"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "Edit Asset > Ship To is in v26.52.2-9d4c7d0"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}

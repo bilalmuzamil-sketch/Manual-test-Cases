@@ -1,6 +1,6 @@
 {
  "claim": "A red \"Not found\" message shows when a person picks a Ship To on a work order and opens the asset page before the change has saved, although the change is saved.",
- "title": "Ship To – A Red \"Not found\" Shows after Leaving the Work Order While the Ship To Is Saving",
+ "title": "Ship To – A Red \"Not found\" Shows after Leaving the Work Order While the Ship To Is Still Saving",
  "C1_own_setup": {
   "state_made_through_screen": true,
   "settings_checked": [
@@ -22,16 +22,16 @@
  },
  "C3_already_decided": {
   "source": {
-   "document": "Ship To PRD (https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1044676610/Ship+To)",
-   "version": "40",
-   "section": "S5-R3",
+   "document": "Slack, #fs-bill-to-ship-to, Chris Ward (product owner), 24 Dec 2026 (https://shopview.slack.com/archives/C0CMD090CSH/p1798121712197329)",
+   "version": "41",
+   "section": "check 2 (question 56)",
    "read_on": "2026-12-24",
-   "quote": ""
+   "quote": "double-clicking an address in the Ship To list can flash a red “Not found. Please try to resolve this.” Please confirm it’s harmless (address and tax saved correctly, once). If it comes from the page refreshing as you leave, one fix should cover both the Ship To and Bill To lists."
   },
   "whole_section_notes_and_comments_read": true,
   "slack_search": "\"Ship To\" since 22 Dec: 10 messages read; Chris asked Dipesh for this change in #fs-bill-to-ship-to on 23 Dec 13:31 UTC; nothing withdraws it",
   "jira_search": "\"Used before\", \"Already saved as\", \"Invoice not created\", \"Ship To\" since 60 days, all types: no ticket about this",
-  "newest_po_statements": "Question 56 (double-click opens the asset page) is open with Chris Ward; no sentence of the PRD covers leaving the page while it saves; Bill To behaves the same",
+  "newest_po_statements": "Chris Ward, 24 Dec 2026, 14:15 UTC: a fix for both lists if it comes from the page refreshing as you leave. It does: after the save the page asks for the work order again, but with the asset's number (e2e/tests/56, 57).",
   "decided_already": false
  },
  "C4_app_standard": {
@@ -68,7 +68,7 @@
  },
  "C11_feature_in_build": {
   "in_build": true,
-  "evidence": "The Ship To window and card are in v26.52.0-4188232; this newer PRD rule (23 Dec) is not built yet. Filed all the same on the QA lead's order of 24 Dec 2026 (Rule 112.10), so that its fix can be tracked."
+  "evidence": "The Ship To list on the work order is in v26.52.2-9d4c7d0"
  },
  "C10_tolerance": {
   "agreed_tolerance": "none found",

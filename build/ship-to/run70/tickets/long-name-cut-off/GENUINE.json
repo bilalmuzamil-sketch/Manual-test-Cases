@@ -1,0 +1,83 @@
+{
+ "claim": "A Ship To name too long for the Customer card is cut off in the middle of a word with no \"…\" on a work order and a part sale, while Bill To in the same card ends in \"…\".",
+ "title": "Ship To – Long Name on the Customer Card Is Cut Off without \"…\"",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "window width",
+    "value": "1600 pixels, 100% zoom",
+    "why_it_could_cause_this": "a narrow window could squeeze the card"
+   },
+   {
+    "setting": "length of the name",
+    "value": "77 characters, allowed by Add Address",
+    "why_it_could_cause_this": "a name longer than allowed could break any field"
+   }
+  ],
+  "what_would_make_this_my_fault": "a picture taken while the page was still loading, or a name the window does not allow",
+  "how_ruled_out": "seen on two work orders and a part sale, also seconds later; Bill To with a name of the same length in the same card ends in …; Add Address takes this name",
+  "finding_gate": "n/a: read on the screen; the field's own style says clip, Bill To's says ellipsis"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-24",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Ship To PRD (https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1044676610/Ship+To)",
+   "version": "41",
+   "section": "S5-R2",
+   "read_on": "2026-12-24",
+   "quote": "A name too long for the field ends in \"…\", and the full name shows on hover or tap, as Bill To does."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "\"Ship\" since 23 Dec: Chris to Dipesh, 24 Dec 14:15 UTC, #fs-bill-to-ship-to: \"Build: a long Ship To name on the work order card should end in … and show the full name on hover or tap, the same as Bill To (S5-R2).\"",
+  "jira_search": "text ~ \"Ship To\" updated since 3 days, all types: 55 read, no ticket about this",
+  "newest_po_statements": "Chris Ward, question 57, 24 Dec 2026: \"Small build change for Dipesh, reusing Bill To's piece.\"",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Work order Customer card > Bill To: a long name ends in \"…\"",
+   "Work order Customer card > Ship To: cut off",
+   "Part sale Customer card > Ship To: cut off"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 3,
+  "build": "v26.52.2-9d4c7d0",
+  "last_reproduced_at": "2026-12-24T14:26:10+00:00",
+  "evidence": "S13430-27911, S13430-27912, P13430-553 (e2e/tests/58 and 60)"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"Ship To\" AND updated >= -3d",
+  "results_read": 55,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13631",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the requirement asks for \"…\" and the field cuts the name without it"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Work order > Customer card > Ship To > pick an address with a long name"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "The Ship To field is in v26.52.2-9d4c7d0; this rule (PRD v41, 24 Dec) is not built yet. Filed on the QA lead's order of 24 Dec 2026 (Rule 112.10)."
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}

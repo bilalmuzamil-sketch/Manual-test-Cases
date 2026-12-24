@@ -731,7 +731,7 @@ Step 18:
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
-### item 697863 · case 10007811 · Edit Asset is refused when Edit Customer saved the same new Name first
+### item 697863 · case 10007811 · SV-14862 - Edit Asset is refused when Edit Customer saved the same new Name first
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
  - Have a customer created for this test, "ST-TP-9 Shop", in Canada, with an asset "ST-TP-9 Unit" and no saved Ship To addresses.
@@ -803,11 +803,12 @@ Step 20:
 Step 21:
  - The Edit Customer window closes: "ST-TP-9 Yard" at 1309 Main Street is now a saved address.
 Step 22:
- - "Name already used" shows in the Edit Asset window in red, and the window stays open: the customer already has a saved address named "ST-TP-9 Yard".
+ - One red message, "Name already used", shows at the bottom right for about 5 seconds, and the Edit Asset window stays open: the customer already has a saved address named "ST-TP-9 Yard".
  - Nothing from this save is kept.
 Step 23:
  - The asset's details show no "Ship To:" line: the asset was not pointed at a second "ST-TP-9 Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Based on Ship To PRD version 41, S3-N6 (story SV-13629): "If another user saves the same Name first, the later save is refused at the window's Save with the app's standard error toast "Name already used" and the window stays open; renaming the address and saving again works." Chris Ward, 24 Dec 2026: "the refused save should show one error pop-up, not two".
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
 
 ### item 712498 · case 10007903 · Completing a work order with another asset's VIN does not merge the two assets
