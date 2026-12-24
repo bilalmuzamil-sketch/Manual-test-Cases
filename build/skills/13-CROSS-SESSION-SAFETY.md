@@ -444,6 +444,9 @@ design-derived ones**, three of them materially wrong. Nobody noticed until a li
 corrected `sv_sso_session` name are recorded because they were hard to find, not because the lane is
 open. **Ask, or wait to be told.**
 
+**Before any correction (Rule 129):** `python3 build/testing-tools/changed_since.py show <copy.json> --cases <ids>`; another session's correction
+that is right stays, one that is partly right gets only the rest.
+
 **How to check you are not colliding, before any write:** read the case's `updated_on` and compare it
 against your own last write. A cadence of edits you did not make — the 2026-09-01 collision showed a
 steady one every ~10 seconds — means another session is mid-run. Stop and report it; do not race it.

@@ -581,3 +581,7 @@ Rule count 116 → **117**.
   `build/skills/03-RUN-CHECK.md` and `build/skills/07-PO-QUESTIONS.md` §0-0. §1: the "Verified means observed" bullet amended in place;
   room made by moving the old bullet heading and five "Full text" pointers word for word to the end of Rule 128 (their bullets name the same rules in the heading).
   Rule count 127 → **128**. Nothing removed.
+- **2026-12-24 — Rule 129 added and admitted to CLAUDE.md §1 (QA lead: "make a rule that whenever you try to correct something first check again ..."):**
+  check for another session's correction before making one. Full text: end of `build/rules/RULES-61-ONWARD.md`; tool `build/testing-tools/changed_since.py`.
+  §1: one new bullet; room made by moving the admission gate's approval dates, one "Full text" pointer and the date in the "Bar" sentence word for word to the end of Rule 129.
+  Rule count 128 → **129**. Nothing removed.

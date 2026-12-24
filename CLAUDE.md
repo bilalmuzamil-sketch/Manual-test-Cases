@@ -20,7 +20,7 @@ The previous CLAUDE.md was **738 KB / roughly 183,000 tokens**, and it was **TRU
 AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSENT** while believing
 they had read the whole file. A rule you have never seen is a rule you will break.
 
-**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **128 numbered Standing Rules**.
+**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **129 numbered Standing Rules**.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -33,8 +33,7 @@ old file did; grep it, or read the relevant `RULES-*.md`.
 Every **imperative** here is stated in full, because a session that gets only this far must still be
 safe. The **evidence** for each one lives in the rule or skill the bullet points at.
 
-> **🔒 §1 ADMISSION GATE — approved by the QA lead 2026-09-02, clause 1 amended by him 2026-09-03
-> (Rule 72); recorded in `build/rules/INTEGRITY.md`.** A §1 bullet is **≤ 400 bytes PER SUBJECT and
+> **🔒 §1 ADMISSION GATE (Rule 72).** A §1 bullet is **≤ 400 bytes PER SUBJECT and
 > states the IMPERATIVE ONLY**; a **compound standard** whose imperatives alone exceed that is **ONE
 > bullet with LABELLED PARTS** `(a)`/`(b)`/`(c)`, never two bullets. **400 IS A BUDGET PER SUBJECT, NOT A CEILING ON A MERGED BULLET — AN
 > IMPERATIVE IS NEVER DROPPED TO MEET A BYTE BUDGET** (95 clause 12): demote the evidence and merge the
@@ -170,15 +169,17 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   (iii) preconditions reach the start state by hand: the exact role + permissions, every gating setting
   (verified on the build) and concrete UI-buildable data. Expected substance stays the source's (57/114). (iv) ASK if he owns testing first: YES ⇒ add setup clicks, NO ⇒ state only;
   (v) every line serves that ONE test; Setup separate from Preconditions, plain (119).
-  `check_tester_runnable.py --cases <ids>` must exit 0 before a suite is called build-verified. Bar
-  (2026-10-08): 100% authentic — every label/route/setting/data step seen on the build this pass; walk a
+  `check_tester_runnable.py --cases <ids>` must exit 0 before a suite is called build-verified. Bar:
+  100% authentic — every label/route/setting/data step seen on the build this pass; walk a
   helper's draft before writing it. **LANE LIMIT:** only confirm that labels, routes, settings
   and setup exist, are followable and work (am. 4) — never run the test or read its result, no behaviour experiments, no
   hard data states, no side work, no wider helper task; anything more ⇒ STOP AND ASK with the time it takes,
-  proceed only on YES, else report it as not seen. Don't edit a case the tester is editing (83/86). Full text: rule 115.
+  proceed only on YES, else report it as not seen. Don't edit a case the tester is editing (83/86).
 - **🛑 QUICK-LOGIN IS THE ROUTE, AND ONE COOKIE ONLY.** `node build/testing-tools/qa-branch-boot.mjs <branch>
   <route> admin`; carry `sv_sso_session` only, HOST-ONLY;
   judge by `fe_permissions.length`, not `role.name`. Traps: playbook §A.
+- **BEFORE ANY CORRECTION, READ IT LIVE: ANOTHER SESSION MAY HAVE DONE IT (129).** Right: leave it; partly right: fix
+  only the rest; wrong: fix it.
 - **AUTOMATED CASES ARE READ-ASSESSED, THEN HELD FOR THE QA LEAD (71).** Never change or delete a case
   TestRail flags as Automated without his go-ahead; if a pass does change one, TELL VLAD (65).
 - **COMMIT AND PUSH AFTER EVERY STEP, PATH-SCOPED (29).** Git is the only durable store; the container
@@ -226,7 +227,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   changed** — check `created_by == 1` before the write; no general go-ahead reaches them and we do not re-ask.
   Automated cases still need his go-ahead (71).
 
-## 2 · THE RULE INDEX — all 128 rules, and where each one lives
+## 2 · THE RULE INDEX — all 129 rules, and where each one lives
 
 **Read the rule in its file before applying it.** One line per rule; the line is a locator, not the
 rule. Generated from the split files' own headers.
@@ -307,7 +308,7 @@ rule. Generated from the split files' own headers.
 | **59** | RE-READ THE SOURCES IMMEDIATELY BEFORE THE WRITES BEGIN — a second currency check, not only the |
 | **60** | THE BUILD WILL NEVER BE DECLARED FINAL — SEPARATE WHAT DEPENDS ON THE BUILD FROM WHAT DOES NOT |
 
-### `build/rules/RULES-61-ONWARD.md` — rules 61–128 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
+### `build/rules/RULES-61-ONWARD.md` — rules 61–129 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
 
 | # | Rule (short title) |
 |---|---|
@@ -379,6 +380,7 @@ rule. Generated from the split files' own headers.
 | **126** | EVERY STEP IS CHECKED AGAINST THE STATE THE TEST HAS PUT THE RECORD IN — a step the product does not allow in that state (e.g. Change Customer on an invoiced work order) is a defect in the TEST CASE: report it with the requirement quoted, propose the step the product requires first, or "no allowed route — retire"; set-up inside the preconditions counts; never mark it verified; change nothing without his go-ahead for named cases. Part of every feature build verification, not a stand-alone sweep. Checklist: skill 03 §8.5; tool `state_step_check.py` (QA lead, 2026-12-16) |
 | **127** | NO QUESTION GOES TO A DEVELOPER OR THE PRODUCT OWNER UNTIL ITS PROOF IS ON FILE — seven checks answered in a claim file, `question_gate.py --check` exits 0, then `--seal` to the exact text; a developer only for "built differently from what was agreed"; every fact seen on the site; an automatic block (`question_block.py`) refuses Slack messages, drafts and question-page writes without it; his yes is still needed (QA lead, 2026-12-23) |
 | **128** | WHAT WAS ONLY READ IN THE CODE IS ALWAYS TESTED ON SCREEN TOO — a claim about what the app does that comes from the code, a developer, another session or a document is walked on the site with our own records before it is reported as fact, becomes a question, or changes, holds or releases a test; every button and way out of that window, twice, with a control; what can't be walked yet is called "read only, not seen" and is walked first when it can be; the screen never becomes the expected result (57/114) (QA lead, 2026-12-23) |
+| **129** | BEFORE CORRECTING ANYTHING, CHECK AGAIN WHETHER ANOTHER SESSION ALREADY DID — read it live right before the change, judge that correction against the requirement, the screen and the wording check; right ⇒ leave it, partly right ⇒ fix only the rest, wrong ⇒ correct it and say so; tests, questions, notes and files alike; tool `changed_since.py` (QA lead, 2026-12-24) |
 
 **Operator forms** (the rule bodies are all in `build/rules/RULES-61-ONWARD.md`): **95** →
 `build/skills/TOKEN-DISCIPLINE-CHARTER.md` · **96** → `build/skills/17-REGRESSION-IMPACT-V1-TO-V2.md`

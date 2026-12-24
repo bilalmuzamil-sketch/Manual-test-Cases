@@ -3297,3 +3297,4 @@ were stale). Sources: `build/report-suite/build-verify-2026-08-18/{TU,WIP,IV}-SW
 - 23 Dec, 19:10 UTC, Ship To: DONE: C10007908, C10007909, C10007913 Ready. Waiting: QA lead = yes to post question 52 to Chris (Add To Customer while completing merges the assets) and to put C10007907 on hold for it.
 - 23 Dec, Ship To: question 52 is on Chris's "Ship To Questions" page and C10007907 is on hold for it (replaces the line above). Waiting: Chris = answer 52.
 - 23 Dec, Ship To: Chris answered 52 (a, requirements v40). Waiting: QA lead = yes to `build/ship-to-bv/apply/plan_1223_v40.py` (C10007907 rewritten and Ready, one sentence of C10005674).
+- 24 Dec, Ship To: C10007907 + C10005674 done (line above closed). Waiting: QA lead = yes to put C10005589, C10005590, C10005591 (staging only) and C10005833 (question 57) on hold; Chris = questions 53 to 57.

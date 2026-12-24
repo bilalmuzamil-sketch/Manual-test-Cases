@@ -4595,3 +4595,29 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     Full text: `build/rules/RULES-21-40.md` rule 38.
     VERIFIED MEANS OBSERVED, NEVER INFERRED (12).
     Full text: rules 97, 104, 107.
+
+129. **BEFORE CORRECTING ANYTHING, CHECK AGAIN WHETHER ANOTHER SESSION HAS ALREADY CORRECTED IT, AND WHETHER THAT CORRECTION IS GOOD
+    (all projects, permanent, QA lead, 2026-12-24).**
+    **Recorded, verbatim:** *"make a rule that whenever you try to correct something first check again if it has already been corrected by any
+    other session and see if their correction is good or you still need to correct that - if you find that you still need to correct that then
+    do that"*.
+    **THE RULE.** Right before any correction (a test, a question page, a shared note or file, a run entry), also when the plan was approved
+    minutes ago: read the thing live, see what changed since our last copy and when, and judge what is there now.
+    **(a) Is it good?** Four checks: it says what the newest requirement or answer says (57/114) · it matches what was seen on the screen, or
+    is walked now (128) · a layman can run it, and `check_tester_runnable.py` exits 0 (115) · nothing that was right was lost.
+    **(b) Then:** right ⇒ leave it, no second version of the same thing · partly right ⇒ change only what is still wrong and keep the rest word
+    for word · wrong ⇒ correct it. His yes for the correction covers this; a fix OUTSIDE what he approved is asked for first.
+    **(c) A write is refused when the thing changed after the plan was made.** `build/ship-to-bv/apply/apply.py` compares the version right before each write and
+    skips it; make the plan again from the live text, never force it through. Run results stay protected (125).
+    **(d) Look around it:** if another session changed one thing, see what else it changed that belongs to the same work.
+    **(e) Tell him** what was already corrected, by whom as far as it can be known (sessions share one TMS user), and what was still changed.
+    Tool: `python3 build/testing-tools/changed_since.py save|show` (when, and the exact lines). Vladimir's tests (38) and Automated ones (71) as always.
+    Worked example: C10007907 and C10005674, 24 Dec 2026: both already right; only two requirement codes were removed from C10007907.
+
+    **§1 text moved here on 2026-12-24, word for word, to make room for Rule 129 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):**
+    > **🔒 §1 ADMISSION GATE — approved by the QA lead 2026-09-02, clause 1 amended by him 2026-09-03
+    > (Rule 72); recorded in `build/rules/INTEGRITY.md`.**
+    Full text: rule 115.
+    Bar (2026-10-08):
+    100% authentic — every label/route/setting/data step seen on the build this pass; walk a
+    helper's draft before writing it.
