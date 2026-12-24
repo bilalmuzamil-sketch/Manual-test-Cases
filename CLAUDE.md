@@ -33,8 +33,8 @@ old file did; grep it, or read the relevant `RULES-*.md`.
 
 These are stated here **in full** because a session that gets only this far must still be safe.
 
-- **🔴 USE WHAT WE ALREADY LEARNED, AND SAVE WHAT YOU LEARN (115).** Ordered by the QA lead 2026-12-24:
-  learning the same thing twice *"is not acceptable"*. Before acting, read the matching row of
+- **🔴 USE WHAT WE ALREADY LEARNED, AND SAVE WHAT YOU LEARN (115).** Ordered by the QA lead 2026-12-24,
+  **for this session only, not for any other**: learning the same thing twice *"is not acceptable"*. Before acting, read the matching row of
   `build/BEFORE-YOU-ACT.md` (imported below; if it did not load, open it). New lesson ⇒ add it to that card and
   to `build/LEARNINGS-LOG.md` in the same pass, then run `python3 build/testing-tools/check_learnings.py`.
 

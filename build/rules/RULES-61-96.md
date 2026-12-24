@@ -2537,6 +2537,9 @@ anything you learn and save and it becomes not useable for whatever reason costi
 thing again is not acceptable."* Recorded without a prior proposal because his message is itself the order
 (Rule 72: where he has ruled, record it faithfully).
 
+**Scope, his words the same day:** *"Note this instruction was for this session and not for any other
+session."* It binds only the session working on `claude/keen-cerf-2by27q-tools`.
+
 - **Save it in the same pass.** The detail goes in `build/LEARNINGS-LOG.md`; the one-line instruction goes in
   `build/BEFORE-YOU-ACT.md`, under the action it applies to.
 - **Use it.** Before acting, read the matching row of `build/BEFORE-YOU-ACT.md`. `CLAUDE.md` imports it, so it

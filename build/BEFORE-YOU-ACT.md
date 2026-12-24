@@ -1,4 +1,7 @@
-# BEFORE YOU ACT — lessons already paid for (loaded with the index every session, Rule 115)
+# BEFORE YOU ACT — lessons already paid for (Rule 115)
+
+**Scope: this session only** (the one working on `claude/keen-cerf-2by27q-tools`), by the QA lead's word,
+2026-12-24. It is not an instruction to any other session.
 
 Find the row for what you are about to do and follow it. Details: `build/LEARNINGS-LOG.md` (grep the id).
 **Learned something new? Add it to the log AND here in the same pass, run
@@ -17,4 +20,5 @@ Find the row for what you are about to do and follow it. Details: `build/LEARNIN
 | **Drive the Work Orders page** | Buttons `display_option_list` / `_tech_view` / `_board_view`; the List has no `tbody` rows; his chosen view is saved, so put it back. | L0051 |
 | **Record a TestRail result** | Only with his go-ahead. A result cannot be edited: add a new one, then read it back. | L0050 |
 | **Say "pushed"** | Compare `git ls-remote` with `git rev-parse HEAD`. Never force-push; never push to another session's branch. | L0052 |
+| **Record an instruction he gives** | It binds this session only, unless he says it is for others. Never suggest or make a change that reaches his other sessions. | L0054 |
 | **Report something missing or broken** | Prove the tool worked first; say what was not checked. | L0049 |
