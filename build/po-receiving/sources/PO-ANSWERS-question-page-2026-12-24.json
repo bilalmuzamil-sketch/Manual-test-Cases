@@ -1,5 +1,50 @@
 [
  {
+  "question": 1,
+  "title": "How a placed part's line stops being approved",
+  "choice": "a",
+  "note_verbatim": "a. On the work order, open the approved line's ⋮ menu and choose Authorization required. The line goes back to needing approval. Staff need Work order lines › Create & Edit and Full View. A part that is only ordered doesn't block this; received or picked parts must be moved to another line or returned first. After release, the ordered part stays on the Receive tab and shows Awaiting with Receive on the work order (S1-R29). That is a change from today: as we read the code (not tried on screen), the part goes back to Quoted today, while its PO stays. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 19:20 UTC",
+  "held_cases": [
+   "PR-S1-16"
+  ],
+  "effect": "second list: change PR-S1-16 (C10006584)"
+ },
+ {
+  "question": 5,
+  "title": "Acting while a save or Order is still running",
+  "choice": "a",
+  "note_verbatim": "a. The row or table is locked until the save or order finishes. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S1-95",
+   "PR-S2-11"
+  ],
+  "effect": "second list: change PR-S1-95 (C10006663), change PR-S2-11 (C10006723)"
+ },
+ {
+  "question": 6,
+  "title": "Leaving Tasks by reloading or closing the page with unsaved rows",
+  "choice": "a",
+  "note_verbatim": "a. The browser's own leave warning shows. If staff leave, the unsaved edits are dropped (S1-R53). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S1-105"
+  ],
+  "effect": "second list: change PR-S1-105 (C10006673)"
+ },
+ {
+  "question": 9,
+  "title": "What a technician's request is, and when a part is Unassigned",
+  "choice": "a",
+  "note_verbatim": "a. A technician here is someone whose role has Tech View. On the work order, they open the line's ⋮ menu and choose Request part, which opens New Part Request, or they use + Add Part under the line's parts. Both count as a technician's request, so the part has no assignee until other staff act on it (S1-R22). When staff with Full View add a part, they become its assignee. The assignee is new, so this can be tested only after release. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 19:20 UTC",
+  "held_cases": [
+   "PR-S1-131"
+  ],
+  "effect": "second list: change PR-S1-131 (C10006699), new PR-A2-13"
+ },
+ {
   "question": 11,
   "title": "How long the New pill shows",
   "choice": "a",
@@ -7,7 +52,37 @@
   "answered": "2026-12-24 16:34 UTC",
   "held_cases": [
    "PR-S1-139"
-  ]
+  ],
+  "effect": "confirmed, no change"
+ },
+ {
+  "question": 13,
+  "title": "Teammate check on the Inventory tab",
+  "choice": "a",
+  "note_verbatim": "a. The teammate check also applies on the Inventory tab (S2-R15). In S2-E5, the filters are a separate order. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [],
+  "effect": "confirmed, no change (PR-S2-08)"
+ },
+ {
+  "question": 16,
+  "title": "Add Part to an invoiced destination, and the destination's permission",
+  "choice": "a",
+  "note_verbatim": "a. Destination doesn't offer invoiced or paid jobs, or jobs the user can't order for (S2-R29, S16-R4). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 17:26 UTC",
+  "held_cases": [],
+  "effect": "second list: change PR-S5-63 (C10006916)"
+ },
+ {
+  "question": 17,
+  "title": "How the block on buying a placed part again shows",
+  "choice": "a",
+  "note_verbatim": "a. A part that is already placed or received isn't offered, so it can't be bought twice (S2-N1). Staff can still add a new part line if the job needs more. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S2-57"
+  ],
+  "effect": "second list: new PR-A2-07, change PR-S2-57 (C10006769)"
  },
  {
   "question": 18,
@@ -17,7 +92,28 @@
   "answered": "2026-12-24 16:34 UTC",
   "held_cases": [
    "PR-S2-59"
-  ]
+  ],
+  "effect": "second list: change PR-S2-59 (C10006771), new PR-A2-20"
+ },
+ {
+  "question": 19,
+  "title": "Ordering a part with no vendor: work order vs Tasks",
+  "choice": "a",
+  "note_verbatim": "a. Intended. Tasks needs a vendor before Order (S1-R25). The work order stays as today: a part with no vendor can be ordered there, and staff choose the vendor in Receive (S4-R15). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [],
+  "effect": "second list: change PR-S6-72 (C10006988), new PR-A2-19"
+ },
+ {
+  "question": 20,
+  "title": "Story 3 \"Obtain and share the PO reference\": which PO a work-order part lands on",
+  "choice": "a",
+  "note_verbatim": "a. A job's part always goes on that job's one PO, using the existing one if there is one (S3-R2, S3-R17). A reserved Draft left with no parts is removed, and only history or the Audit Log keeps it. If the Draft still has inventory parts, it stays for those. A PO already marked Placed after a phone order keeps its number, as S3-R17 says. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 17:26 UTC",
+  "held_cases": [
+   "PR-S3-45"
+  ],
+  "effect": "second list: change PR-S3-45 (C10006817), new PR-A2-21"
  },
  {
   "question": 21,
@@ -28,7 +124,8 @@
   "held_cases": [
    "PR-S3-20",
    "PR-S3-22"
-  ]
+  ],
+  "effect": "second list: change PR-S3-20 (C10006792), change PR-S3-22 (C10006794)"
  },
  {
   "question": 22,
@@ -38,7 +135,102 @@
   "answered": "2026-12-24 16:34 UTC",
   "held_cases": [
    "PR-S5-63"
-  ]
+  ],
+  "effect": "second list: change PR-S5-63 (C10006916), new PR-A2-09"
+ },
+ {
+  "question": 23,
+  "title": "Story 5: how a tester sees that a credited sale cannot be credited again",
+  "choice": "a",
+  "note_verbatim": "a. The credit action isn't offered for a part the customer was already credited for (S5-N7). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S5-62"
+  ],
+  "effect": "second list: change PR-S5-62 (C10006915), new PR-A2-22"
+ },
+ {
+  "question": 24,
+  "title": "Story 4 \"Hold estimates and confirm actual placement\": receiving a Draft line without the ordering permission",
+  "choice": "a",
+  "note_verbatim": "a. The Draft line shows read-only and isn't saved, like a line the user can't receive (S16-R20). Receiving a Draft line also needs the ordering permission (S4-R9). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S4-11"
+  ],
+  "effect": "second list: change PR-S4-11 (C10006835), change PR-S12-05 (C10007027)"
+ },
+ {
+  "question": 27,
+  "title": "Stories 3 and 4: saving with nothing changed (confirmation only)",
+  "choice": "a",
+  "note_verbatim": "a. Yes: no error and no change, and the Draft keeps its number. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [],
+  "effect": "confirmed, no change (the tests of a Draft reopened without a change)"
+ },
+ {
+  "question": 29,
+  "title": "Stories 3, 4 and 5: actions that overlap in time",
+  "choice": "a",
+  "note_verbatim": "a. All three as written: (i) the save completes and its message shows on the page underneath; (ii) Order Details Complete waits for the save, then clears the flag; (iii) the cancel is refused with \"The change could not be saved. Your entries are kept.\", and the dialog shows the new balance (S5-N4, S5-R10). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S3-52",
+   "PR-S4-29"
+  ],
+  "effect": "second list: change PR-S3-52 (C10006824), change PR-S4-29 (C10006853), change PR-S5-18 (C10006871)"
+ },
+ {
+  "question": 34,
+  "title": "Where a five-decimal unit cost is reopened, and a sixth decimal (Story 6)",
+  "choice": "a",
+  "note_verbatim": "a. The vendor invoice page and Edit Vendor Invoice both show the unit cost to five decimals (S6-R22). A sixth decimal can't be typed. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [
+   "PR-S6-49"
+  ],
+  "effect": "second list: change PR-S6-49 (C10006965)"
+ },
+ {
+  "question": 37,
+  "title": "How a receipt stops matching its vendor or location, and how staff resolve it (Story 6)",
+  "choice": "a",
+  "note_verbatim": "a. Switching location in another tab, or another user changing the PO's vendor, triggers the message (S6-E2). Staff close the window and start again from the current location. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S6-59"
+  ],
+  "effect": "second list: new PR-A2-08, change PR-S6-59 (C10006975), new PR-A2-14"
+ },
+ {
+  "question": 38,
+  "title": "Closing Receive Parts during a save, and Try Again pressed twice (Story 6)",
+  "choice": "a",
+  "note_verbatim": "a. X and Cancel are off until the save finishes, and Try Again is off while a retry runs. The same units can't be received twice (S6-N1). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S6-62"
+  ],
+  "effect": "second list: change PR-S6-62 (C10006978), new PR-A2-15, new PR-A2-26, new PR-A2-27"
+ },
+ {
+  "question": 40,
+  "title": "When \"More than ordered\" shows, and whether Qty Ordered changes (Story 6)",
+  "choice": "a",
+  "note_verbatim": "a. It shows on any receipt that isn't on a paid or closed vendor invoice, including on the bulk receive page (S6-R9). Qty Ordered stays at the original figure, and the extra shows as received. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 17:26 UTC",
+  "held_cases": [],
+  "effect": "second list: change PR-INV-087 (C10007651)"
+ },
+ {
+  "question": 41,
+  "title": "Which bin the bulk page uses for a part with several bins (Story 6)",
+  "choice": "a",
+  "note_verbatim": "a. The part's default bin (S6-R4). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [],
+  "effect": "confirmed, no change (PR-TP-B-07, PR-S6-40)"
  },
  {
   "question": 44,
@@ -64,7 +256,8 @@
    "PR-S9-30",
    "PR-S9-34",
    "PR-S9-60"
-  ]
+  ],
+  "effect": "second list: change PR-S9-02 (C10007029), change PR-INV-043 (C10007656), change PR-S9-10 (C10007037), change PR-INV-043-2 (C10007657), new PR-TP-C-04, new PR-A2-01, new PR-A2-02, new PR-A2-03"
  },
  {
   "question": 45,
@@ -75,7 +268,8 @@
   "held_cases": [
    "PR-S10-13",
    "PR-S10-15"
-  ]
+  ],
+  "effect": "confirmed, no change"
  },
  {
   "question": 59,
@@ -85,7 +279,17 @@
   "answered": "2026-12-24 16:34 UTC",
   "held_cases": [
    "PR-S13-10"
-  ]
+  ],
+  "effect": "confirmed, no change"
+ },
+ {
+  "question": 60,
+  "title": "Editing a saved vendor invoice's number or vendor to one already saved (S13-R72, S13-R61)",
+  "choice": "a",
+  "note_verbatim": "a. The edit is blocked, as S13-R72 says, for both the number and the vendor. The message is \"Invoice number [number] is already recorded for [vendor]. Enter a different number.\" The two vendor invoices are never merged. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [],
+  "effect": "second list: change PR-S13-18 (C10007191), new PR-A2-16, new PR-A2-31"
  },
  {
   "question": 62,
@@ -95,7 +299,32 @@
   "answered": "2026-12-24 16:34 UTC",
   "held_cases": [
    "PR-S13-131"
-  ]
+  ],
+  "effect": "confirmed, no change"
+ },
+ {
+  "question": 68,
+  "title": "Story 14, S14-R1 (and Story 15, S15-R3): how is a part-number or quantity edit saved on PO detail?",
+  "choice": "a",
+  "note_verbatim": "a. Staff edit in place on the row and save with the row's Save button, as on Tasks (S1-R21). This covers part number and quantity edits on PO detail (S14-R1). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [
+   "PR-S14-03",
+   "PR-S14-12",
+   "PR-S15-08"
+  ],
+  "effect": "second list: change PR-S14-03 (C10007312), change PR-S14-12 (C10007321), change PR-S15-08 (C10007364), new PR-A2-33"
+ },
+ {
+  "question": 69,
+  "title": "Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?",
+  "choice": "a",
+  "note_verbatim": "a. \"This part number already exists.\" still shows, with no tooltip naming the part. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S14-31"
+  ],
+  "effect": "second list: change PR-S14-31 (C10007340), new PR-A2-34"
  },
  {
   "question": 71,
@@ -105,7 +334,39 @@
   "answered": "2026-12-24 16:34 UTC",
   "held_cases": [
    "PR-S14-44"
-  ]
+  ],
+  "effect": "second list: change PR-S14-44 (C10007353)"
+ },
+ {
+  "question": 72,
+  "title": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
+  "choice": "a",
+  "note_verbatim": "a. Nothing new on the list, which keeps today's columns (S15-R2). Staff reach receipts and vendor invoices from the PO: its detail page and its History. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [
+   "PR-S15-06"
+  ],
+  "effect": "second list: change PR-S15-06 (C10007362)"
+ },
+ {
+  "question": 74,
+  "title": "Story 15, S15-R19: which row ⋮ menu has an Audit Log item?",
+  "choice": "a",
+  "note_verbatim": "a. No row menu in these two lists has Audit Log today, so the row's menu shows History without it (S15-R19). The Purchase Orders Audit Log is in the list's own menu (S15-R23). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [],
+  "effect": "second list: new PR-A2-37, new PR-A2-38"
+ },
+ {
+  "question": 76,
+  "title": "Story 15, S15-R18: what are the Audit Log entry names, and when is \"PO number assignment\" recorded?",
+  "choice": "a",
+  "note_verbatim": "a. Entries use the names S15-R18 gives, and today's names where they exist. PO number assignment is recorded when the part is first put on a PO. If a new event has neither, please list it and we'll give you the name. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [
+   "PR-S15-30"
+  ],
+  "effect": "second list: change PR-S15-30 (C10007386)"
  },
  {
   "question": 78,
@@ -115,7 +376,19 @@
   "answered": "2026-12-24 16:34 UTC",
   "held_cases": [
    "PR-S16-16"
-  ]
+  ],
+  "effect": "confirmed, no change"
+ },
+ {
+  "question": 82,
+  "title": "Story 18 \"Keep Accounting Hub bills and credits aligned\" · when \"Accounting completion still needs attention.\" shows (S18-R7)",
+  "choice": "a",
+  "note_verbatim": "a. It shows after every receipt whose vendor invoice is held (S13-R23) or can't be sent to Accounting Hub. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-S18-03"
+  ],
+  "effect": "second list: change PR-S18-03 (C10007495), change PR-INV-080 (C10007660)"
  },
  {
   "question": 86,
@@ -123,7 +396,30 @@
   "choice": "a",
   "note_verbatim": "a. Show the named reason where the PRD has one. For any other failure, show QuickBooks' own message as the reason (S17-R4, S17-R7). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
   "answered": "2026-12-24 16:34 UTC",
-  "held_cases": []
+  "held_cases": [],
+  "effect": "second list: new PR-A2-04"
+ },
+ {
+  "question": 87,
+  "title": "What staff see when sending a vendor invoice to Accounting Hub fails (high risk)",
+  "choice": "a",
+  "note_verbatim": "a. The receipt stays saved, and the vendor invoice shows that the send failed. Staff with See Financial Data and Vendor and order management › Create & Edit at that location can send it again from that vendor invoice in Vendor Invoices. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-INV-080"
+  ],
+  "effect": "second list: change PR-INV-080 (C10007660)"
+ },
+ {
+  "question": 88,
+  "title": "Deleting a work order after its received parts were returned (high risk)",
+  "choice": "b",
+  "note_verbatim": "b. If a PO's received parts were all returned and its work order is then deleted, the PO stays listed and can be opened. This is an exception to S5-R7, so its vendor invoices and returns still have a PO to point to. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [
+   "PR-INV-018"
+  ],
+  "effect": "second list: change PR-INV-018 (C10007662)"
  },
  {
   "question": 94,
@@ -133,6 +429,84 @@
   "answered": "2026-12-24 16:34 UTC",
   "held_cases": [
    "PR-D-64"
-  ]
+  ],
+  "effect": "second list: remove PR-D-64 (C10007735)"
+ },
+ {
+  "question": 96,
+  "title": "Settings › Work Orders: name of the numbering switch",
+  "choice": "a",
+  "note_verbatim": "a. \"Alternate purchase order numbering\", as in S3-R12. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [
+   "PR-D-68"
+  ],
+  "effect": "second list: remove PR-D-68 (C10007739)"
+ },
+ {
+  "question": 103,
+  "title": "Settings › Work Orders: saving the parts switches",
+  "choice": "a",
+  "note_verbatim": "a. Keep today's way of saving the Settings page, including the question before Require Ordering Parts is turned off. Its text changes to: \"Approved work-order parts and authorized part-sale parts that haven't been ordered move to the Receive tab, keeping their quantities. Their Overdue clock starts today.\" The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 17:26 UTC",
+  "held_cases": [
+   "PR-D-75"
+  ],
+  "effect": "second list: remove PR-D-75 (C10007746)"
+ },
+ {
+  "question": 108,
+  "title": "Work order part status after Pick: \"Picked\" on design board 19.10, \"Received\" in review decision OQ-41",
+  "choice": "a",
+  "note_verbatim": "a. A picked stock part shows Received, as today (OQ-41). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 17:26 UTC",
+  "held_cases": [
+   "PR-D-84"
+  ],
+  "effect": "second list: change PR-INV-005 (C10007541), remove PR-D-84 (C10007753)"
+ },
+ {
+  "question": 112,
+  "title": "With Require Receiving on, is Create Invoice blocked while a part is not received?",
+  "choice": "a",
+  "note_verbatim": "a. Blocked, as S8-R4 says. With Require Receiving Parts Before Completion on, staff can't create the invoice until the part is received or someone with Work orders › Receive later uses the exception. If ShopView allows it today, this is a change from today. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:17 UTC",
+  "held_cases": [],
+  "effect": "second list: change PR-INV-041-4 (C10007592)"
+ },
+ {
+  "question": 113,
+  "title": "Does clicking Pick change the work order's totals?",
+  "choice": "a",
+  "note_verbatim": "a. Today's screen is the rule: clicking Pick doesn't change the line total or Total Price (S1-R50). The OQ-40 review note was wrong on this, so please don't test against it. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [],
+  "effect": "second list: change PR-INV-094 (C10007668)"
+ },
+ {
+  "question": 116,
+  "title": "Staff without See Financial Data: how can they order, receive or invoice when the role editor turns it on?",
+  "choice": "a",
+  "note_verbatim": "a. The role editor stays as today. The rules for staff without See Financial Data cover those who receive with Vendor and order management › Create & Edit and don't have Order parts. They receive from Tasks, PO detail or the Purchase Orders list. Invoicing without See Financial Data isn't possible, as today. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [
+   "PR-INV-051",
+   "PR-INV-051-2",
+   "PR-S16-34",
+   "PR-S6-78",
+   "PR-S9-58"
+  ],
+  "effect": "second list: change PR-INV-051 (C10007602), change PR-INV-051-2 (C10007603), change PR-S16-34 (C10007465), change PR-S6-78 (C10006994), remove PR-S9-58 (C10007085)"
+ },
+ {
+  "question": 118,
+  "title": "Can a PO with a work order be closed as \"Receive As Order Fulfilled\" after the release?",
+  "choice": "a",
+  "note_verbatim": "a, with one correction. A PO with a work order can't be closed as fulfilled, so please remove that test. After release, an inventory PO can't be closed short either, because Receive no longer asks for the Delivery status (S5-R5). What hasn't arrived stays on the PO until it arrives or staff cancel it. A PO closed as Fulfilled before release stays closed. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 18:48 UTC",
+  "held_cases": [
+   "PR-S15-S20"
+  ],
+  "effect": "second list: remove PR-S15-S20 (C10007791)"
  }
 ]

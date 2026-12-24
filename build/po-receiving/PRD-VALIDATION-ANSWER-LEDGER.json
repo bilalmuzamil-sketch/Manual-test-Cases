@@ -1,7 +1,7 @@
 {
  "page": "https://claude.ai/artifact/C8sYzCrSx6ttkPBh9YvCDn",
  "made_by": "PRD Review session (PRD v146 review for Ammar Mughamis); read for facts only (Rule 118)",
- "read": "2026-12-24: 19 answered (questions 1-17, 37, 56) of 71 on the page (updated 24 Dec by the PRD Review session; questions 26, 33, 39, 41, 62 and 76 are closed there as answered in PRD comments of 22-23 Dec; 21 and 28 taken back).",
+ "read": "2026-12-24, last read after the answers saved at 17:48 UTC: 43 answered (questions 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 23, 24, 29, 30, 35, 37, 38, 47, 48, 51, 52, 54, 55, 56, 60, 64, 68, 69, 70, 72, 73, 74, 78). Card numbers are the ones shown on the page; the ids in the page's database are different.",
  "rule": "Rule 156",
  "feature_squad": "PO and Receiving",
  "answers": [
@@ -672,7 +672,7 @@
    "note_verbatim": "A, without a rename. The Inventory filter stays as today (section 2). The Tasks Inventory tab follows S2-R20 and counts on order and on draft on purpose, so the two lists can differ. \"Under-supplied\" isn't shown anywhere on Tasks; the tab is called Inventory, so no new name is needed. Total Qty is the figure the Inventory page shows today, with a negative count as zero. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
    "answered": "2026-12-23 13:44 UTC",
    "keeps_today_or_changes": "clarifies S2-R20",
-   "status": "to do 24 Dec 2026: see SECOND-LIST"
+   "status": "covered, no change"
   },
   {
    "question": 14,
@@ -681,7 +681,7 @@
    "note_verbatim": "A. The Assignee filter lists Unassigned, the staff S1-R33 names, and anyone else who is currently the assignee of a part on Tasks at that location. So every part can be found with the filter. S1-R22 stays as written: whoever last acted on the part is its assignee, and being listed gives no extra access. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
    "answered": "2026-12-23 13:47 UTC",
    "keeps_today_or_changes": "changes S1-R33",
-   "status": "to do 24 Dec 2026: see SECOND-LIST"
+   "status": "second list: change PR-S1-127 (C10006695)"
   },
   {
    "question": 15,
@@ -690,7 +690,7 @@
    "note_verbatim": "A, for staff without See Financial Data. They can't see the sell price, so Save doesn't ask them for it, on the row or in the bar's Save. The row still needs a description and a quantity. The part stays Requested, and stays on the Requested tab, until someone with See Financial Data enters a sell price (S1-R17). Staff who can see prices still need a sell price to save, as S1-R21 says. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
    "answered": "2026-12-23 17:21 UTC",
    "keeps_today_or_changes": "changes S1-R21",
-   "status": "to do 24 Dec 2026: see SECOND-LIST"
+   "status": "second list: new PR-A2-05, new PR-A2-06"
   },
   {
    "question": 16,
@@ -699,7 +699,7 @@
    "note_verbatim": "B, with one difference: the part shows on the Receive tab, not Auth To Order. With Require Ordering Parts off there is no Auth To Order tab (S1-R15). It stays off the PO and isn't placed again by itself (S5-R14, S5-R25). S4-R1 puts parts on the job's PO at approval, not after a removal. If the part arrives, staff receive it from the Receive tab and it goes on the job's PO. If the job no longer needs it, staff delete it from the job. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
    "answered": "2026-12-23 17:34 UTC",
    "keeps_today_or_changes": "same as question 22 on the question page",
-   "status": "to do 24 Dec 2026: see SECOND-LIST"
+   "status": "second list: change PR-S5-63 (C10006916)"
   },
   {
    "question": 17,
@@ -708,7 +708,79 @@
    "note_verbatim": "B. After a Cancel, the Open API shows 0 still to come for the cancelled units, the same as PO detail. Ordered keeps the original quantity (S2-R32). How the API returns this is decided with the API owner when that work starts, after the feature is built and signed off (SV-14670), so test it in that phase. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
    "answered": "2026-12-23 18:21 UTC",
    "keeps_today_or_changes": "keeps today",
-   "status": "to do 24 Dec 2026: see SECOND-LIST"
+   "status": "second list: new PR-A2-07"
+  },
+  {
+   "question": 18,
+   "title": "Deleting a partly received part from the job",
+   "choice": "A",
+   "note_verbatim": "A. Deleting the part from the job works like Cancel with \"The job still needs these\" unticked (S5-R6). The received units stay, and the PO's History keeps the ordered, received and cancelled quantities (S5-R11). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-20"
+  },
+  {
+   "question": 19,
+   "title": "Quick Receive onto a work-order line",
+   "choice": "A",
+   "note_verbatim": "A. Quick Receive offers only Approved and Complete lines on an open work order (S13-R9). A Complete line stays Complete. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: change PR-S6-72 (C10006988), new PR-A2-19"
+  },
+  {
+   "question": 20,
+   "title": "Delete PO could remove a PO that has a vendor invoice",
+   "choice": "B",
+   "note_verbatim": "B. As today, a PO with any vendor invoice is never removed, even if every line on that invoice is 0. For Delete PO (S5-R14), it counts as a PO with receipts. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-21"
+  },
+  {
+   "question": 23,
+   "title": "Where Freight sits in the customer's totals",
+   "choice": "A",
+   "note_verbatim": "A. Freight is counted in Subtotal everywhere except the Price Summary on the customer approval page, which leaves it out (S11-R21). Percentage discounts don't reduce it. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-22"
+  },
+  {
+   "question": 24,
+   "title": "The \"N Parts Waiting\" link after a part is moved to another job",
+   "choice": "B",
+   "note_verbatim": "B. As today, the link opens Receive Parts with every part this work order is waiting for, whichever PO each one is on. That includes a part that stayed on its original PO after a move (S7-R18). S12-R10 mentions only the work order's own PO. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:48 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: change PR-S12-05 (C10007027)"
+  },
+  {
+   "question": 29,
+   "title": "Adding parts to a work order from New PO",
+   "choice": "A",
+   "note_verbatim": "A. New PO follows the same rule as Quick Receive. To choose a job, staff need that job's ordering permission as well as Vendor and order management › Create & Edit (S16-R4). For a work order, that is Work orders › Order parts. So a Parts Technician with both can add parts to a work order, which they can't do today. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 17:26 UTC",
+   "keeps_today_or_changes": "changes today",
+   "status": "second list: new PR-A2-12"
+  },
+  {
+   "question": 30,
+   "title": "Export and Mark as Exported on Reports › QB Unexported",
+   "choice": "A",
+   "note_verbatim": "A. Only staff with See Financial Data and Vendor and order management › Create & Edit at that location (S17-R4) can use Export or Mark as Exported on a vendor invoice. This is a change from today. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "changes today",
+   "status": "second list: new PR-A2-23, new PR-A2-24"
+  },
+  {
+   "question": 35,
+   "title": "The Vendor column on the Purchase Orders list",
+   "choice": "B",
+   "note_verbatim": "B. As today, the Vendor column lists only vendors with parts still to receive, and \"+N\" counts only those. A vendor whose parts have all arrived no longer shows there. This is what \"as today\" means in S15-R20. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:48 UTC",
+   "keeps_today_or_changes": "keeps today",
+   "status": "second list: new PR-A2-25"
   },
   {
    "question": 37,
@@ -717,7 +789,70 @@
    "note_verbatim": "A only. Staff fix it with Edit Vendor Invoice, under the same rules as other vendor invoices (S13-R16). Delete Vendor Invoice isn't offered on a carrier invoice, as S13-R57 says. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
    "answered": "2026-12-24 16:34 UTC",
    "keeps_today_or_changes": "clarifies S13-R16, S13-R57",
-   "status": "to do 24 Dec 2026: see SECOND-LIST"
+   "status": "second list: new PR-A2-08"
+  },
+  {
+   "question": 38,
+   "title": "Old returns and Delete Vendor Invoice",
+   "choice": "A",
+   "note_verbatim": "A. Any return or credit linked to the vendor invoice blocks Delete Vendor Invoice (S13-R57). That includes a part returned from the work order, and returns made before release. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-26, new PR-A2-27"
+  },
+  {
+   "question": 47,
+   "title": "Remove Item on a job's PO line",
+   "choice": "A",
+   "note_verbatim": "A. The line leaves the PO, and only the PO's History records it (S5-R25). It doesn't show as Cancelled. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 17:26 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "covered, no change"
+  },
+  {
+   "question": 48,
+   "title": "Editing a vendor invoice while a correction waits",
+   "choice": "A",
+   "note_verbatim": "A. Edit Vendor Invoice isn't offered while a correction waits. Staff use Confirm Correction or Discard Correction first (S9-R13). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: change PR-S13-108 (C10007281)"
+  },
+  {
+   "question": 51,
+   "title": "A vendor invoice cancelled as Not A Separate Vendor Invoice",
+   "choice": "A",
+   "note_verbatim": "A. It stays on Vendor Invoices with the status \"Cancelled: Not A Separate Vendor Invoice\", and the Status filter gets that status. The Open API still leaves it out (S19-R9). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: change PR-S13-51 (C10007224), change PR-S13-62 (C10007235), change PR-D-47 (C10007717), new PR-A2-17"
+  },
+  {
+   "question": 52,
+   "title": "A core charge would no longer be taxed on Receive",
+   "choice": "B",
+   "note_verbatim": "B. As today, the default Tax includes the core charge: the vendor's rate applies to parts and cores (S6-R19, S6-R28). In your example, the tax is $12.00 and the total is $132.00. The bulk receive page works the same way. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:48 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-28"
+  },
+  {
+   "question": 54,
+   "title": "Completed jobs in the Tasks Add Part list",
+   "choice": "A",
+   "note_verbatim": "A. Open jobs only, as S13-R9 says: a work order before Complete, and a part sale before it is invoiced. Inventory is still offered. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-29"
+  },
+  {
+   "question": 55,
+   "title": "A new part number would go into the Part Library before anything is received",
+   "choice": "B",
+   "note_verbatim": "B. As today, a new part number goes into the Part Library and Inventory when the part is received, not when it is typed in Add Part or ordered (S1-R48). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:48 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-30"
   },
   {
    "question": 56,
@@ -726,8 +861,89 @@
    "note_verbatim": "B. A PO with no lines shows Parts Missing, whether it is a Draft or placed (S3-R25). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
    "answered": "2026-12-24 16:34 UTC",
    "keeps_today_or_changes": "PRD as written",
-   "status": "to do 24 Dec 2026: see SECOND-LIST"
+   "status": "covered, no change"
+  },
+  {
+   "question": 60,
+   "title": "Ordering onto a line the customer hasn't approved",
+   "choice": "A",
+   "note_verbatim": "A. On a work order, New PO and Add Part offer only approved lines, so nobody orders parts for work the customer hasn't approved (S4-R3). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-31"
+  },
+  {
+   "question": 64,
+   "title": "Alternate PO numbering and part sales",
+   "choice": "A",
+   "note_verbatim": "A. A part sale's PO keeps the part sale's number, for example P2-1062, with alternate numbering on or off (S3-R2, S3-R5). Alternate numbering applies only to work-order POs (S3-R12). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:48 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-32"
+  },
+  {
+   "question": 68,
+   "title": "Changing the quantity on a stock PO",
+   "choice": "A",
+   "note_verbatim": "A. Staff can change the quantity of a placed stock PO line on PO detail (S6-R29) until any of it is received, the same limit as for the part number (S14-R1). That limit is a change from today, when a partly received line can still be edited. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:48 UTC",
+   "keeps_today_or_changes": "changes today",
+   "status": "second list: new PR-A2-33"
+  },
+  {
+   "question": 69,
+   "title": "Changing an ordered part's quantity on the work order",
+   "choice": "A",
+   "note_verbatim": "A. Still allowed, as today. The PO's quantity changes too, and its History records the old and the new quantity (S15-R3). Cancel is still there for units the vendor won't send (S5-R5). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:48 UTC",
+   "keeps_today_or_changes": "keeps today",
+   "status": "second list: new PR-A2-34"
+  },
+  {
+   "question": 70,
+   "title": "Closing Receive Parts after typing details",
+   "choice": "A",
+   "note_verbatim": "A. If anything was typed, Cancel and X ask \"Discard entered details?\", with today's wording, wherever Receive Parts was opened. If nothing was typed, it closes at once. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: change PR-S9-28 (C10007055), change PR-S9-54 (C10007081), change PR-S10-26 (C10007114), change PR-S10-39 (C10007127), change PR-TP-B-03 (C10007950), change PR-TP-B-08 (C10007955), new PR-A2-35, new PR-A2-36"
+  },
+  {
+   "question": 72,
+   "title": "The sell price of a part on a Fixed Line Total line",
+   "choice": "A",
+   "note_verbatim": "A. The part's share of the fixed amount counts as its sell price. The box is read-only on the Requested tab, as on the work order. The part is Quoted once it has a description and a quantity (S1-R17). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 17:26 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-10"
+  },
+  {
+   "question": 73,
+   "title": "Who sees Margin on the Requested tab",
+   "choice": "A",
+   "note_verbatim": "A. As on the work order today (S1-R30), Margin on the Requested tab needs See Labor Details as well as See Financial Data. Without both, it stays blank. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:48 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: change PR-S1-86 (C10006654), new PR-A2-18"
+  },
+  {
+   "question": 74,
+   "title": "Cancelled parts on a line the customer hasn't approved",
+   "choice": "A",
+   "note_verbatim": "A. They go where S1-R29 puts them, as after Undo Placement. They aren't on Auth To Order until the line is approved, and they are on no tab if the line is declined. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 18:17 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: new PR-A2-37, new PR-A2-38"
+  },
+  {
+   "question": 78,
+   "title": "The date of a correction to a closed month",
+   "choice": "A",
+   "note_verbatim": "A. A held correction to a vendor invoice in a closed period is dated in the first open period (S9-R13). The day of the edit in S13-R52 stays for other holds. For example, with October closed and November open, a correction made on December 3 to an October invoice is dated in November. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+   "answered": "2026-12-24 17:26 UTC",
+   "keeps_today_or_changes": "PRD made clearer",
+   "status": "second list: change PR-S13-109 (C10007282), new PR-A2-11"
   }
  ],
- "unanswered": "Page questions 13 onward and the second list: no answer yet; each gets a ledger row and a case when answered (Rule 156)."
+ "unanswered": "Every other question on the page has no answer yet; each gets a ledger row and a case when answered (Rule 156)."
 }

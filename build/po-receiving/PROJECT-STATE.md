@@ -112,8 +112,9 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 - Folder currency note re-stamped 12/24/2026.
 - Question page: 119-126 added (126 questions); nothing withdrawn or renumbered, because Ammar is answering now and the PRD validation page points to today's numbers. Recommend renumbering only when he has finished.
 - Two approved tests left out because Ammar's 24 Dec answers changed them: PR-TP-C-04 (new) and PR-D-64 (update). Both are in the second list.
-- PRD and tech plan differences sheet (55 findings, 10 open): https://docs.google.com/spreadsheets/d/1i6Fv5KvXeBllflS-JjKDVoTRRqe6p2J1K5Ai0cXdN78/edit (owner only; source techplan-2026-12-24/sheet/).
-- NEXT, needs the QA lead's yes: second-list-2026-12-24/ (10 changed, 10 new, 26 wording only, 1 removal) from Ammar's 19 answers.
-- Held cases: 106 on 78 questions (HELD-CASES-2026-12-21.md).
+- PRD and tech plan differences sheet (55 findings, 9 open): https://docs.google.com/spreadsheets/d/1i6Fv5KvXeBllflS-JjKDVoTRRqe6p2J1K5Ai0cXdN78/edit (owner only; source techplan-2026-12-24/sheet/).
+- NEXT, needs the QA lead's yes: second-list-2026-12-24/ from all of Ammar's answers up to 24 Dec 19:20 UTC (46 on the question page, 43 on the PRD validation page): 57 changed, 39 new, 25 wording only, 6 removals. build.py (with part2.py) makes SECOND-LIST.json and the .md; gate.py checks it (exit 0, 121 tests, 0 format problems). TMS numbers of every draft: TMS-ID-MAP.json. PR-INV-041-4 and PR-INV-043-2 also move folder. PR-A2-27 needs a record made on staging before deployment (a vendor invoice with one unit returned).
+- Re-read both answer pages just before the write: Ammar is still answering.
+- Held cases: 106 today; the second list releases or removes 41, leaving 65 on 49 open questions (HELD-CASES-2026-12-21.md).
 - Staging before deployment: authorize part sale P2-3107 and retake its picture (C10007420); records for PR-TP-D-05 to -08; "before" pictures for PR-TP-D-11 (C10008002) before the preparation version; Require Ordering Parts off just before deployment, then the time added to C10007792 and C10007793.
 - Waits on SV-14670 (Open API, built last): C10007525, C10007530 and the other Open API line cases.

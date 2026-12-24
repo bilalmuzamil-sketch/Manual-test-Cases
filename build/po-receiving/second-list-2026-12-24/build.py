@@ -1,4 +1,4 @@
-"""PO and Receiving - second list, 24 Dec 2026: tests affected by Ammar's 17 answers (question page) and 11 answers (PRD Validation page).
+"""PO and Receiving - second list, 24 Dec 2026: tests affected by Ammar's answers of 23 and 24 December: 46 on the question page and the ones on the PRD Validation page that change a test.
 Nothing here is written to TMS until the QA lead says yes. Output SECOND-LIST.json, SECOND-LIST.md."""
 import json, copy, re, os
 P='/home/user/Manual-test-Cases/build/po-receiving/'
@@ -161,15 +161,17 @@ b.insert(1,"Run this test around midday in the first location's time zone, so no
 b=[p.replace('paid in full with a vendor payment of $340.00.','dated 5 days ago, paid in full with a vendor payment of $340.00.') for p in b]; assert any('5 days ago' in p for p in b)
 st=[t.replace('PR-S13-39',k) for t in c['steps']]+[f'Open "{k}-123-A1".']; ex=json.loads(json.dumps(c['expected'],ensure_ascii=False).replace('PR-S13-39',k))+[{'step':len(st),'results':["Its invoice date is today's date in the first location's time zone, not the original's date of 5 days ago."]}]
 new(k,'PR-S13-39',"PRD Validation page, closed-month question (card 78): the day of the edit stays for every other hold. This keeps the check the changed test above used to make.",title='A correction held for another reason is dated on the day of the edit',refs='SV-13726 (S13-R52 S13-R45)',pictures=[],preconditions=b,steps=st,expected=ex)
+exec(open(P+'second-list-2026-12-24/part2.py').read())
 # --- question 94: the two window checks the design test held; is there a test already?
 rm=[{'key':'PR-D-64','tms_id':D['PR-D-64']['tms_id'],'title':D['PR-D-64']['title'],'why':'Question 94: the window follows the PRD (title with a full stop, no subtitle), so the design version is no longer needed. The PRD version is already tested by PR-S1-100 to PR-S1-104.'}]
 rm+=[{'key':'PR-D-75','tms_id':D['PR-D-75']['tms_id'],'title':D['PR-D-75']['title'],'why':"Question 103: the Settings page keeps saving as today, so the design's extra line is not built. The question before the switch is already tested by PR-TP-A-01 to PR-TP-A-04 (C%s, C%s, C%s, C%s)."%tuple(IDS['PR-TP-A-0%d'%i] for i in (1,2,3,4))},
  {'key':'PR-D-84','tms_id':D['PR-D-84']['tms_id'],'title':D['PR-D-84']['title'],'why':'Question 108: the part shows "Received", not the design\'s "Picked". Tested by PR-INV-005 (C%s), changed above.'%IDS['PR-INV-005']}]
+rm+=rm2
 # --- wording only: Tiered Pricing's labels in the preconditions (live since 23 Dec)
 done={c['key'] for c in out}; word=[]
 OLDD='If the customer page shows pricing tiers, keep the customer on the Default tier.'
 for d in D.values():
-    if d.get('remove') or d['key'] in done: continue
+    if d.get('remove') or d['key'] in done or d['key'] in {r['key'] for r in rm}: continue
     pre=[MX if p_==MM else DEF if p_==OLDD else p_.replace('Make sure the location\'s pricing matrix gives a sell price','Make sure the "General Matrix" (Settings → PARTS → Pricing → "Matrices") gives, in its Default column, a sell price').replace('Make sure Settings → PARTS → Pricing has a pricing matrix row that covers a $120.00 cost with a 50% markup, so a $120.00 cost gives a $180.00 sell price.','Make sure the "General Matrix" (Settings → PARTS → Pricing → "Matrices") marks up a $120.00 cost by 50% in its Default column, so a $120.00 cost gives a $180.00 sell price.') for p_ in d['preconditions']]
     ex=json.loads(json.dumps(d['expected'],ensure_ascii=False).replace('from the default matrix','from the General Matrix'))
     if pre!=d['preconditions'] or ex!=d['expected']:

@@ -25,6 +25,9 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - After any script rewrites cases, prove that no expected result was lost: `build/testing-tools/lost_checks.py BEFORE AFTER` (L-36).
 - A screen with groups or tabs: write its starting state first (closed groups on Tasks), and prove "not listed" with a search (L-37).
 - Readiness gate: `build/testing-tools/tester_readiness_check.py`. Newest drafting pattern: `build/founder-mode/ship-to/answers-50-51-2026-12-23/make_drafts.py`.
+- A PO who is answering keeps answering: read the answer pages again right before finishing and right before the write, and never renumber questions meanwhile.
+- The PRD Validation page: the ids in its database are not the question numbers on its cards; use the card numbers in every record.
+- An answer about closing, permissions or a message touches tests that never name it: search every step that does that action (for example every Cancel after typing in Receive Parts), not only the held tests.
 
 ## When a design is involved
 - Its look counts, not only its words (L-01); check both directions and close every difference (L-02); exact letter case (L-04).
@@ -39,6 +42,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Deleting a question's row: find the row again right before, read back after (L-23).
 
 ## Before a TMS write
+- PO and Receiving: a draft made this month has no TMS number inside it; take it from `build/po-receiving/TMS-ID-MAP.json`, or lists print "CNone".
 - Calls, codes, run entries, endpoint list → `build/tms/TMS-FACTS.md`. Newest write pattern: `build/founder-mode/ship-to/tms-2026-12-23-v38/write.py`.
 - Photograph before and after in under a minute: `build/testing-tools/tms_snapshot_fast.py`.
 - The full results snapshot (`tms_results_snapshot.py`) reads 8 cases at a time since 24 Dec; start it in the background. Its comparison exits 1 for our own edits and removals too: read the list, not the code.
