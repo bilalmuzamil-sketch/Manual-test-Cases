@@ -43,3 +43,10 @@ Companies ZZAUTOTEST SV12577 Company A / B / D / E. Logins: Staff (a new shop ad
 - Stuck open checkouts on Company B from my own trial runs (never paid): 19858, 19859, 19860, 19861.
 - Mails: 19869's customer confirmation went to Staff; 19852 to A1; 19853 and 19854 to A3; every payment also to the shop's address.
 - Ready for Part 2: 14 unpaid Company A invoices, 7 unpaid Company B, 2 unpaid Company E, 3 open work orders (19886, 19887 Company A; 19888 Company B).
+- Also taken on the old code: card reader payment by Staff, Company B, S12577-19879 $174.04 (payment 52, invoice paid in ShopView, no customer login shows it); a $50 deposit by the shop admin on Company A's work order S12577-19887 (payment 51, no save-card option, no customer login shows it). The first reader try (S12577-19871, $203.05) was declined only because Stripe's test mode declines amounts ending in .05; payment 50 is canceled.
+- Card reader "ZZ SV12577 reader" registered at South Dallas Service Center (code simulated-wpe).
+
+## Resume here
+1. Wait for Stefan's switch (comment 84763). First proof of the new code: DN no longer shows payments 43 and 47.
+2. Part 2 order: 1, 12 (reads) -> 2, 3, 4, 5, 6, 7 -> 8, 10, 9 -> extras -> 11 -> 13 last.
+3. Don't use invoices ending in .05 with the card reader.
