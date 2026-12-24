@@ -1,0 +1,77 @@
+{
+ "claim": "A red \"Not found\" message shows when a person picks a Ship To on a work order and opens the asset page before the change has saved, although the change is saved.",
+ "title": "Ship To – A Red \"Not found\" Shows after Leaving the Work Order While the Ship To Is Saving",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "time between the pick and the click on the asset",
+    "value": "0.25 s and a double-click",
+    "why_it_could_cause_this": "after the save has finished the message does not show"
+   }
+  ],
+  "what_would_make_this_my_fault": "a script that clicks faster than a person",
+  "how_ruled_out": "a double-click does it too; saves take 1 to 14 seconds on this site",
+  "finding_gate": "n/a: read on the screen, no measuring tool used"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-24",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Ship To PRD (https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1044676610/Ship+To)",
+   "version": "40",
+   "section": "S5-R3",
+   "read_on": "2026-12-24",
+   "quote": ""
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "\"Ship To\" since 22 Dec: 10 messages read; Chris asked Dipesh for this change in #fs-bill-to-ship-to on 23 Dec 13:31 UTC; nothing withdraws it",
+  "jira_search": "\"Used before\", \"Already saved as\", \"Invoice not created\", \"Ship To\" since 60 days, all types: no ticket about this",
+  "newest_po_statements": "Question 56 (double-click opens the asset page) is open with Chris Ward; no sentence of the PRD covers leaving the page while it saves; Bill To behaves the same",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Work order Customer card > Bill To: the same red \"Not found\" after the same clicks, change saved (4 of 4 tries, e2e/tests/57, 24 Dec 13:48 UTC)",
+   "Work order Customer card > Ship To: 4 of 4 tries"
+  ],
+  "build_matches_app_standard": true,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 20,
+  "build": "v26.52.2-9d4c7d0",
+  "last_reproduced_at": "2026-12-24T13:49:00+00:00",
+  "evidence": "e2e/tests/56 and 57"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"Ship To\" AND created >= -60d AND issuetype in (Story Defect, Bug)",
+  "results_read": 36,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13631",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "after the save the page asks for the work order with the asset's number, because the address of the page has changed"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Work order > Customer card > Ship To > pick, then click the asset's name"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "The Ship To window and card are in v26.52.0-4188232; this newer PRD rule (23 Dec) is not built yet. Filed all the same on the QA lead's order of 24 Dec 2026 (Rule 112.10), so that its fix can be tracked."
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}

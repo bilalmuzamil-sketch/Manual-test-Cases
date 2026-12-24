@@ -10,8 +10,9 @@ tables in that script, never this file.
 **Bill To (TMS run 62, L0767–L0882):** the full write-up is `build/bill-to/LESSONS-BILL-TO.md` (written by the main session); the bullets below
 only state each entry's fact so nothing is lost — read the write-up before any Bill To test.
 
-## Facts (126)
+## Facts (127)
 
+- "The change was lost" was my script reloading the page while the save was still running (10006555) (L0956 · 2026-12-24)
 - A Passed that a new tester would not get: silent help of my scripts, and one false Passed (10005893) (L0949 · 2026-12-24)
 - Escape does nothing in the New Customer window while it loads; Ship To: 13 tests reworded and passed, three moved to Staging, and "waiting for others" checked person by person · Reword by exact, once-only replacements and read back (ship-to/run70/edit_tests.py); then fetch, make cases, rules (rules22.ts), run, look, post. (L0933 · 2026-12-24)
 - PRD v38 (S11-R5b): what changed, the one missing test, and checking "is anything not created / not run" · Run 62 holds 400 items = 392 judged + 8 retired Skipped (status 6, 10–15 Dec, PART3-PLAN.md) — not new work. 35 cases were edited 21 Dec 09:03/10:44 by TMS user 6 (priority 2 → 3/4 only; no new text version, results untouched). (L0928 · 2026-12-21)

@@ -524,3 +524,10 @@
 - One picture cannot show two pages: join the two pictures side by side (10007903 step 6).
 - In search words: marks / boxes too high on a printed invoice picture, A4 page height, misplaced mark on a PDF.
 #picture #evidence #annotate #marks #boxes #a4 #pdf #taxes #ship-to #posting
+
+## L0956 — 2026-12-24 — "The change was lost" was my script reloading the page while the save was still running (10006555)
+- Double-clicking a Ship To address opens the asset page. My script then waited 3.5 seconds and opened the work order by its address: a full page load, which cuts off a save still running (the site needed 13.6 seconds). The address looked lost. A person goes back through the search box, which does not cut it off. `rules05.ts` now waits for the save's answer.
+- **How it was settled:** record at the click what lies under the pointer, and when the save was sent / answered / cut off (`e2e/tests/56-double-click.spec.ts`). 24 of 24 tries saved.
+- **Real behaviour found on the way:** leave the work order for the asset page before the save ends and a red "Not found. Please try to resolve this." shows, because the page asks for the work order with the asset's number (`GET /api/work-orders/view/<asset id>` 400). Saved all the same. Bill To does it too (`e2e/tests/57-leave-while-saving.spec.ts`), Contact does not. No requirement covers it: not filed, added to Chris's question 56.
+- **The gate can be fooled by its own form:** `genuine_gate.py` accepted a remark written in the "quote" field. The quote field holds the requirement's own words or stays empty.
+#double-click #lost-change #page-reload #not-found #bill-to #ship-to #genuineness #slow-site
