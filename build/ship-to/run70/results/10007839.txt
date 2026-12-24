@@ -1,0 +1,7 @@
+Passed - Ship To test site (qb1.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 21:10 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: In the US QuickBooks stores the invoice's Ship To on its credit memos. → Passed
+- Step 1: The credit reaches QuickBooks as a credit memo. Seen: Credit memo CM-4446 (work order S13430-25976) is in QuickBooks. → Verified (Screenshot 1)
+- Step 2: The credit reaches QuickBooks as a credit memo. Seen: Credit memo CM-4447 (part sale P13430-516) is in QuickBooks. → Verified (Screenshot 2)
+- Step 3: Both hold their invoice's Ship To: street "9 Frank H Ogawa Plaza", Address 2 "Unit 5", city "Oakland", "California" by full name, "94612" and the country United States. Seen: Both credit memos hold "9 Frank H Ogawa Plaza", "Unit 5", "Oakland, California 94612 USA". → Verified (Screenshot 3)
+- Names on the screenshots carry "x3176" after the number, because every run makes its own records.
+- Note: QuickBooks shows a credit memo's shipping address on no screen, so it was read from the record's own data in QuickBooks and is written under the screenshot.

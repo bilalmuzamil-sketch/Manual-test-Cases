@@ -439,5 +439,99 @@
  "10005895": {
   "3.2": "Page 1, the first invoice, has only a Bill To; there is no Ship To on it.",
   "3.3": "Page 2, the second invoice, prints \"Ship To\" with the yard's name and \"1126 Water Street\" in the row beside Bill To. It stands at the right edge; that is a separate fault, already reported: https://shopview.atlassian.net/browse/SV-14839"
+ },
+ "10005761": {
+  "3.1": "\"Shipping to\" reads \"1301 Ellis Street\", \"Gate 3\", \"Kelowna British Columbia\", \"V1Y 8F1\".",
+  "3.2": "Invoice S13430-25943: tax 5.00, total 105.00, as in ShopView."
+ },
+ "10005762": {
+  "3.1": "Invoice S13430-25993: tax 12.00, total 112.00, as in ShopView.",
+  "3.2": "Every line has the tax code \"ST Ship To 12%\", the one this test's tax is matched to, although \"Shipping to\" is Spokane, Washington, USA."
+ },
+ "10005763": {
+  "6.1": "Credit memo CM-4439: tax $5.00, total $105.00, as in ShopView."
+ },
+ "10005764": {
+  "6.1": "Credit memo CM-4441: tax $5.00, total $105.00, as in ShopView."
+ },
+ "10005765": {
+  "7.1": "Credit memo CM-4450: total $105.00, the same as in step 3.",
+  "8.1": "The cheque \"Refund of credit CM-4450\" is for $105.00.",
+  "8.2": "The cheque has only \"Mailing address\", the customer's own one. There is no Ship To or shipping address on it."
+ },
+ "10005766": {
+  "3.1": "No shipping address: the invoice has only \"Billing address\". QuickBooks does not draw the \"Shipping to\" box when there is nothing in it.",
+  "3.2": "Invoice S13430-25946: total 105.00, as in ShopView."
+ },
+ "10005770": {
+  "1.1": "The part sale's Finance tab is open with \"Create Invoice\".",
+  "3.1": "Invoice P13430-509: \"Shipping to\" reads \"422 Macaw Avenue\", \"Vancouver British Columbia\", \"V5K 9F1\"."
+ },
+ "10007831": {
+  "3.1": "\"Ship to\" reads \"2 Frank H Ogawa Plaza\", \"Suite 300\", \"Oakland, California 94612 USA\".",
+  "3.2": "Invoice S13430-25945: sales tax $7.25, total $107.25, as in ShopView."
+ },
+ "10007836": {
+  "3.1": "\"Ship to\" reads \"7 Frank H Ogawa Plaza\", \"Oakland, California 94612 USA\".",
+  "3.2": "Invoice P13430-508: sales tax $7.25, total $107.25, as in ShopView.",
+  "1.1": "The part sale's Finance tab is open with \"Create Invoice\"."
+ },
+ "10007837": {
+  "3.1": "\"Ship to\" reads \"1307 Ellis Street\", \"Kelowna British Columbia\", \"V1Y 8G7\", \"CAN\".",
+  "3.2": "Invoice S13430-25951: sales tax $12.00, total $112.00, as in ShopView."
+ },
+ "10007832": {
+  "6.1": "Credit memo CM-4440: tax $12.00, total $112.00, as in ShopView."
+ },
+ "10007833": {
+  "6.1": "Credit memo CM-4442: total $107.25, the same as in step 3."
+ },
+ "10007834": {
+  "7.1": "Credit memo CM-4449: total $107.25, the same as in step 3.",
+  "8.1": "The check \"Refund of credit CM-4449\" is for $107.25.",
+  "8.2": "The check has only \"Mailing address\", the customer's own one. There is no Ship To or shipping address on it."
+ },
+ "10005767": {
+  "1.1": "Before: California $565.69, Arizona $38.40, No Tax Agency $32.25.",
+  "4.1": "Invoice S13430-25994: sales tax $12.00, total $112.00, as in ShopView.",
+  "5.1": "After: California $577.69, which is $12.00 more. Arizona $38.40 and No Tax Agency $32.25 did not change."
+ },
+ "10005768": {
+  "1.1": "Before: California $577.69, Arizona $38.40, No Tax Agency $32.25.",
+  "4.1": "Invoice S13430-25995: sales tax $12.00, total $112.00, as in ShopView.",
+  "5.1": "After: California $577.69 and Arizona $38.40, the same as before. The $12.00 is under \"No Tax Agency\" ($32.25 before, $44.25 now), which belongs to none of the states."
+ },
+ "10007902": {
+  "1.1": "Before: California $577.69, Arizona $38.40, No Tax Agency $44.25.",
+  "4.1": "\"Ship to\" reads \"1500 Marilla Street\", \"Dallas, Texas 75201 USA\".",
+  "4.3": "Invoice S13430-25996: sales tax $12.00, total $112.00, as in ShopView.",
+  "4.2": "The lines show \"Taxable (8%)\"; \"See the math\" on the invoice shows the sales tax rate \"California (8%)\".",
+  "5.1": "After: California $589.69, which is $12.00 more. Arizona $38.40 and No Tax Agency $44.25 did not change."
+ },
+ "10007835": {
+  "1.1": "Before: California $589.69, Arizona $38.40, No Tax Agency $44.25.",
+  "4.1": "There is no \"Ship to\" box on the invoice, only \"Bill to\". QuickBooks offers \"Add shipping info\" instead.",
+  "4.2": "Invoice S13430-26000: sales tax $5.00, total $105.00, as in ShopView.",
+  "5.1": "After: California $594.69, which is $5.00 more. Arizona $38.40 and No Tax Agency $44.25 did not change."
+ },
+ "10007838": {
+  "1.1": "Credit memo CM-4452 (work order S13430-25992) is in QuickBooks.",
+  "2.1": "Credit memo CM-4453 (part sale P13430-517) is in QuickBooks.",
+  "3.1": "Both credit memos hold \"1316 Ellis Street\", \"Unit 5\", \"Kelowna British Columbia\", \"V1Y 8F6\". For a Canadian address QuickBooks leaves the country out, as this test says."
+ },
+ "10007839": {
+  "1.1": "Credit memo CM-4446 (work order S13430-25976) is in QuickBooks.",
+  "2.1": "Credit memo CM-4447 (part sale P13430-516) is in QuickBooks.",
+  "3.1": "Both credit memos hold \"9 Frank H Ogawa Plaza\", \"Unit 5\", \"Oakland, California 94612 USA\"."
+ },
+ "10007905": {
+  "5.1": "Credit memo CM-4448 for S13430-25982 is in QuickBooks, marked paid by a refund, and the cheque for $105.00 is there too (it is on the last screenshot).",
+  "6.1": "Credit memo CM-4448 holds \"3717 Ellis Street\", \"Unit 7\", \"Kelowna British Columbia\", \"V1Z 3C7\". For a Canadian address QuickBooks leaves the country out, as this test says.",
+  "7.1": "The cheque has only \"Mailing address\", the customer's own one. There is no Ship To or shipping address on it."
+ },
+ "10007906": {
+  "5.1": "Credit memo CM-4451 for S13430-25983 is in QuickBooks, marked paid by a refund, and the check for $107.25 is there too (it is on the last screenshot).",
+  "6.1": "Credit memo CM-4451 holds \"10 Frank H Ogawa Plaza\", \"Unit 7\", \"Oakland, California 94612 USA\".",
+  "7.1": "The check has only \"Mailing address\", the customer's own one. There is no Ship To or shipping address on it."
  }
 }

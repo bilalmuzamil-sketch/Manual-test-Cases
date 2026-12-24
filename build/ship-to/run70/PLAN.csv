@@ -64,9 +64,9 @@ run_test,case,section,title,status,group,site,needs,marker,story
 370975,10005586,Add Address and Edit Address window,"Add Address closes at once on X, Cancel or Escape when nothing changed",Passed,A main,sv13430,,READY,SV-13629
 370976,10005587,Add Address and Edit Address window,Add Address asks before closing after a change,Passed,A main,sv13430,,READY,SV-13629
 370977,10005588,Add Address and Edit Address window,A click outside Add Address never closes it,Passed,A main,sv13430,,READY,SV-13629
-370978,10005589,Add Address and Edit Address window,Staging - Picking an Address 1 suggestion fills the address and an empty Name,Retest,A main,sv13430,,READY,SV-13629
-370979,10005590,Add Address and Edit Address window,Staging - An Address 1 suggestion keeps a Name that was already typed,Retest,A main,sv13430,,READY,SV-13629
-370980,10005591,Add Address and Edit Address window,"Staging - In Edit Address Name offers address suggestions, not other customers",Retest,A main,sv13430,,READY,SV-13629
+370978,10005589,Add Address and Edit Address window,Staging - Picking an Address 1 suggestion fills the address and an empty Name,Retest,E waiting,sv13430,,"HOLD - Google address suggestions do not open on the QA site sv13430; released when Ship To is on Staging, where they work",SV-13629
+370979,10005590,Add Address and Edit Address window,Staging - An Address 1 suggestion keeps a Name that was already typed,Retest,E waiting,sv13430,,"HOLD - Google address suggestions do not open on the QA site sv13430; released when Ship To is on Staging, where they work",SV-13629
+370980,10005591,Add Address and Edit Address window,"Staging - In Edit Address Name offers address suggestions, not other customers",Retest,E waiting,sv13430,,"HOLD - Google address suggestions do not open on the QA site sv13430; released when Ship To is on Staging, where they work",SV-13629
 370981,10005592,Add Address and Edit Address window,Typing in Country after a pick starts a new search,Passed,A main,sv13430,,READY,SV-13629
 370982,10005593,Add Address and Edit Address window,On a phone Add Address shows one column with full-width buttons,Passed,A main,sv13430,phone,READY,SV-13629
 371240,10005883,Add Address and Edit Address window,A held address in Edit Customer already counts for the duplicate check,Passed,A main,sv13430,,READY,SV-13629
@@ -344,25 +344,25 @@ run_test,case,section,title,status,group,site,needs,marker,story
 667276,10006543,Work Order Log and Sales Tax report,Change Customer to a customer with own tax writes one tax change entry,Passed,A main,sv13430,,READY,SV-13638
 667277,10006544,Work Order Log and Sales Tax report,Change Customer that leaves the Ship To unchanged writes no tax entry,Passed,A main,sv13430,,READY,SV-13638
 667293,10006561,Work Order Log and Sales Tax report,The Sales Tax report search does not find an invoice by its Ship To city,Passed,A main,sv13430,,READY,SV-13638
-371132,10005761,QuickBooks sync,In Canada an invoice reaches QuickBooks with its Ship To address,Untested,D QuickBooks,qb1,second tab,READY,SV-13639
-371133,10005762,QuickBooks sync,In Canada QuickBooks gets ShopView's own tax whatever the Ship To,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-371134,10005763,QuickBooks sync,In Canada a credit for an invoice with a Ship To reaches QuickBooks,Untested,D QuickBooks,qb1,second tab,READY,SV-13639
-371135,10005764,QuickBooks sync,In Canada a part sale credit with a Ship To reaches QuickBooks,Untested,D QuickBooks,qb1,second tab,READY,SV-13639
-371136,10005765,QuickBooks sync,In Canada the refund of a credit sends no Ship To address of its own,Untested,D QuickBooks,qb1,second tab,READY,SV-13639
-371137,10005766,QuickBooks sync,In Canada an invoice with This customer sends no shipping address,Untested,D QuickBooks,qb1,second tab,READY,SV-13639
-371138,10005767,QuickBooks sync,In the US QuickBooks keeps ShopView's tax total and only splits it,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-371139,10005768,QuickBooks sync,In a US state with no tax collected ShopView's tax total stays,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+371132,10005761,QuickBooks sync,In Canada an invoice reaches QuickBooks with its Ship To address,Passed,D QuickBooks,qb1,second tab,READY,SV-13639
+371133,10005762,QuickBooks sync,In Canada QuickBooks gets ShopView's own tax whatever the Ship To,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+371134,10005763,QuickBooks sync,In Canada a credit for an invoice with a Ship To reaches QuickBooks,Passed,D QuickBooks,qb1,second tab,READY,SV-13639
+371135,10005764,QuickBooks sync,In Canada a part sale credit with a Ship To reaches QuickBooks,Passed,D QuickBooks,qb1,second tab,READY,SV-13639
+371136,10005765,QuickBooks sync,In Canada the refund of a credit sends no Ship To address of its own,Passed,D QuickBooks,qb1,second tab,READY,SV-13639
+371137,10005766,QuickBooks sync,In Canada an invoice with This customer sends no shipping address,Passed,D QuickBooks,qb1,second tab,READY,SV-13639
+371138,10005767,QuickBooks sync,In the US QuickBooks keeps ShopView's tax total and only splits it,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+371139,10005768,QuickBooks sync,In a US state with no tax collected ShopView's tax total stays,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
 371140,10005769,QuickBooks sync,Without QuickBooks connected an invoice with a Ship To is created as usual,Passed,D QuickBooks,qb1,,READY,SV-13639
-371141,10005770,QuickBooks sync,In Canada a part sale invoice reaches QuickBooks with its Ship To,Untested,D QuickBooks,qb1,second tab,READY,SV-13639
+371141,10005770,QuickBooks sync,In Canada a part sale invoice reaches QuickBooks with its Ship To,Passed,D QuickBooks,qb1,second tab,READY,SV-13639
 396643,10005772,QuickBooks sync,Invoices made before the release are not sent to QuickBooks again,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
-697887,10007831,QuickBooks sync,In the US an invoice reaches QuickBooks with its Ship To address,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-697888,10007832,QuickBooks sync,In the US a credit for an invoice with a Ship To reaches QuickBooks,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-697889,10007833,QuickBooks sync,In the US a part sale credit with a Ship To reaches QuickBooks,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-697890,10007834,QuickBooks sync,In the US the refund of a credit sends no Ship To address of its own,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-697891,10007835,QuickBooks sync,In the US an invoice with This customer keeps ShopView's tax total,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-697892,10007836,QuickBooks sync,In the US a part sale invoice reaches QuickBooks with its Ship To,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-697893,10007837,QuickBooks sync,In the US a Ship To in Canada keeps its address and ShopView's tax total,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
-712503,10007902,QuickBooks sync,In the US a tax matched to a QuickBooks rate stays on that rate,Untested,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+697887,10007831,QuickBooks sync,In the US an invoice reaches QuickBooks with its Ship To address,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+697888,10007832,QuickBooks sync,In the US a credit for an invoice with a Ship To reaches QuickBooks,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+697889,10007833,QuickBooks sync,In the US a part sale credit with a Ship To reaches QuickBooks,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+697890,10007834,QuickBooks sync,In the US the refund of a credit sends no Ship To address of its own,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+697891,10007835,QuickBooks sync,In the US an invoice with This customer keeps ShopView's tax total,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+697892,10007836,QuickBooks sync,In the US a part sale invoice reaches QuickBooks with its Ship To,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+697893,10007837,QuickBooks sync,In the US a Ship To in Canada keeps its address and ShopView's tax total,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
+712503,10007902,QuickBooks sync,In the US a tax matched to a QuickBooks rate stays on that rate,Passed,D QuickBooks,qb1,US address/location + second tab,READY,SV-13639
 371142,10005773,AccountingHub,An invoice whose tax came from the Ship To reaches AccountingHub with it,Passed,C2 AccountingHub,sv13430,second tab,READY,SV-13640
 371143,10005774,AccountingHub,AccountingHub receives no Ship To address,Passed,C2 AccountingHub,sv13430,second tab,READY,SV-13640
 371144,10005775,AccountingHub,AccountingHub manual invoices have no Ship To,Passed,C2 AccountingHub,sv13430,second tab,READY,SV-13640
@@ -424,7 +424,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371192,10005830,Design — how it looks,Design: Work order Customer card shows Ship To under Bill To with a hint line,Passed,B design,sv13430,phone,READY,SV-13631
 371193,10005831,Design — how it looks,Design: Card Ship To reading This customer has no hint line,Passed,B design,sv13430,,READY,SV-13631
 371194,10005832,Design — how it looks,SV-14833 - Design: Work order Ship To list is 320 pixels wide with the tax on line 2,Failed,B design,sv13430,phone,READY,SV-13631
-371195,10005833,Design — how it looks,Design: Long and special-character names stay inside the Ship To list and card,Untested,B design,sv13430,,READY,SV-13632
+371195,10005833,Design — how it looks,Design: Long and special-character names stay inside the Ship To list and card,Untested,G cannot be done by hand,sv13430,,HOLD - the requirements do not say how a very long Ship To name shows on the work order Customer card; released when Chris answers question ,SV-13632
 371196,10005834,Design — how it looks,Design: Work order Add Address shows the Save to customer checkbox ticked,Passed,B design,sv13430,,READY,SV-13631
 371197,10005835,Design — how it looks,SV-14838 - Design: Other customers' addresses are suggested in a work order's Add Address,Failed,B design,sv13430,,READY,SV-13632
 371198,10005836,Design — how it looks,Design: A one-off Ship To sits right after the customer row with its pencil,Passed,B design,sv13430,phone,READY,SV-13631

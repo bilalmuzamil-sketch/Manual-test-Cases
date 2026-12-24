@@ -1,12 +1,13 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-**State 24 Dec 2026, 02:55 UTC — testing is ON, unattended (his order 19:18 UTC: "Keep on creating the story defects I will review them on Jira … continue unattended … keep yourself fully unblocked").** TMS Evidence Run, General scope, no PRD comparison.
+**State 24 Dec 2026, 04:15 UTC — testing is ON, unattended (his order 19:18 UTC: "Keep on creating the story defects I will review them on Jira … continue unattended … keep yourself fully unblocked").** TMS Evidence Run, General scope, no PRD comparison.
 - Story Defects are filed WHATEVER the story's status (23 Dec 21:20 UTC, Rule 112.9) and need NO per-ticket ask here: genuine_gate.py must pass, Assignee Dipesh, QA Assignee the QA lead, bare link as a bullet in Slack C0CMD090CSH thread 1798040807.304989, test Failed with the ticket, prefix sweep, `run70/DEFECTS-FILED.md`, `report/ship-to-tickets.csv`.
 - Status page https://claude.ai/artifact/GcjUncRbdPxER8fc59qT3V refreshed every hour (scheduled task trig_01DCvxPupkNzPaGufmfvjcUy at :58): make_status_csv.py → upload both CSVs as assets → ArtifactData batch on datasets/tests + datasets/tickets. Page HTML = db files/index.html.
 - Order: main → AccountingHub / Public API / browser-only / QuickBooks → customer portal → Design (portal is on loan, so design is being finished now).
 
-## Left (everything that can run today HAS run; 427 Passed, 14 Failed on 8 defects; 22 wait for others, 19 for Staging, 19 not run = 17 QuickBooks + 2 after 07:00 UTC)
-- QuickBooks records: `run70/qb-prepared.json` says which work order / credit belongs to which test. They wait to be READ in QuickBooks with his new sign-in (company QA 1 CA, then QA 1 US). 10005767, 768, 10007835, 10007902 need the QuickBooks report before AND after: make their invoice only when signed in. 10005762 needs a 12% tax made in QuickBooks QA 1 CA first.
+## Left (444 Passed, 14 Failed on 8 defects; 22 wait for others, 19 for Staging, 2 not run until 07:00 UTC)
+- QuickBooks: DONE, 21 tests posted 24 Dec 04:12 UTC (`run70/qb_fill.py`, kit `build/testing-tools/qbo/`, L0934 + L0938). The kept QuickBooks browser is no longer needed.
+- Dipesh: NO Slack message to him; the QA lead spoke to him in person.
 - After 07:00 UTC 24 Dec: 10005760, 10005915 (`run70/overnight.json`: S13430-21729, S13430-21725).
 - 14 tests wait for Dipesh's new build (10007889-99, 827, 910, 911): `curl -s https://sv13430.qa.shopview.com | grep app-version`, today v26.52.0-4188232.
 - Portal 10005777/78/79: on loan to SV-14396 (check: OPTIONS https://shopview-portal-feature-branch-2-hcmjtm.laravel.cloud/sso-login with Origin https://sv13430.qa.shopview.com).

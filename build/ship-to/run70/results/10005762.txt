@@ -1,0 +1,7 @@
+Passed - Ship To test site (qb1.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026, 03:29 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: In Canada QuickBooks gets ShopView's own tax whatever the Ship To. → Passed
+- Step 1: The estimate shows tax $12.00 and total $112.00. → Verified (Screenshot 1)
+- Step 2: The invoice is created with tax $12.00 and total $112.00. → Verified (Screenshot 2)
+- Step 3: Its tax amount is $12.00 and its total $112.00, the same as ShopView's. Seen: Invoice S13430-25993: tax 12.00, total 112.00, as in ShopView. → Verified (Screenshot 3)
+- Step 3: Its tax code is the one "ST-S13-2 HST" is matched to; the US shipping address did not change it. Seen: Every line has the tax code "ST Ship To 12%", the one this test's tax is matched to, although "Shipping to" is Spokane, Washington, USA. → Verified (Screenshot 3)
+- Names on the screenshots carry "x9932" after the number, because every run makes its own records.

@@ -387,7 +387,7 @@
 ## L0934 — 2026-12-24 — QuickBooks: the reusable kit (testing-tools/qbo) — keep one signed-in browser, read records, compare the tax report before/after
 - **When the QA lead sends a QuickBooks sign-in, do this, in this order (nothing needs working out again):** (1) save the export to `/tmp/qa-cookies/qbo-new.json`, chmod 600, and as `{cookies:{name:value}}` in `/tmp/intuit/qb-shipto-live.json`; (2) it is good only if `pageProperties` names `…qbo.intuit.com/app/homepage` and `qbo.currentcompanyid` is there; (3) `cp testing-tools/qbo/serve.mjs` is not needed: run `nohup node build/testing-tools/qbo/serve.mjs &` — ONE browser stays signed in, every other script connects to it (port 9333); (4) `company.mjs "QA 1 US"` switches company.
 - **Read a record:** `read.mjs "<case>|<number>|Invoice|<customer>"` (also `Credit Memo`, `Cheque` in Canada, `Check` in the US); for credits only the digits after the dash are searched. One at a time (three pages at once never finish). ~50 s each. `full.mjs <case>-Invoice` takes one tall picture with the address and the totals.
-- **A credit memo's shipping address shows on no screen, but the page loads it:** `out/<case>-CreditMemo-raw.txt` → `shipAddress.freeFormAddressLine` (the "automated check" the tests ask for). QuickBooks never returns a country for it.
+- **A credit memo's shipping address shows on no screen, but the page loads it:** `out/<case>-CreditMemo-raw.txt` → `shipAddress.freeFormAddressLine` (the "automated check" the tests ask for). For a Canadian address QuickBooks leaves the country out; a US company returns it ("USA", "CAN").
 - **Empty shipping address on a Canadian invoice:** the "Shipping to" box is not drawn at all.
 - **Sales Tax Liability Report:** `rep.mjs <tag>` = totals per agency as JSON + picture; run one ShopView invoice between two reports, nothing else on that company.
 - **New tax in QuickBooks Canada:** `add_tax_ca.mjs`; ShopView offers it from the second opening of its QuickBooks settings (the first load refreshes the list).
@@ -407,3 +407,12 @@
 ## L0937 — 2026-12-24 — Sales Tax Collected report lists only PAID invoices, by the day they were paid
 - An invoiced but unpaid work order is not on Reports → Sales Tax Collected; a partly paid one is. Pay it (Create Invoice → Cash → Make Payment) before looking for its row, and choose the payment day as the period.
 - #sales-tax #report #paid #ship-to → L0930
+
+## L0938 — 2026-12-24 — QuickBooks pictures and posting: from the open record to a finished TMS result; how a location's tax is set
+- **From QuickBooks to a posted result:** `full.mjs <stem>` writes the tall picture AND `<stem>-boxes.json` (every text with its place) → `ship-to/run70/qb_fill.py` puts pictures, marks and judged lines into the test's newest result → `post_run70.py`. Copy qb_fill.py for the next suite. 21 tests were posted this way in one go.
+- **Never click a QuickBooks "close" X to shut a tour pop-up:** on a credit memo it closes the record, and the picture shows an empty form with $0.00. That is my click, not a missing amount.
+- **Which tax rate a US invoice uses:** the lines only say "Taxable (8%)". `math.mjs <case>-Invoice` clicks "See the math", which names it ("California (8%)"); it needs about 18 seconds to fill. Look only, never save.
+- **Tax agencies of the US company:** QA 1 US collects for California and Arizona only (its Sales Tax Liability Report lists them); a Texas invoice's tax goes under "No Tax Agency".
+- **Setting a ShopView location's own tax:** `POST /api/workplaces/change` with the location's fields, `workplace_id`, `sales_tax_rounding_mode` and `tax: {id}`. Sending `tax_id` answers 201 and changes NOTHING, so always read the location back. `e2e/tests/24-location-tax.spec.ts` prints what the app itself sends.
+- **run.sh writes to its log, not to the screen:** read `/tmp/claude-0/st-<name>.log`.
+- #quickbooks #pictures #posting #location-tax #credit-memo #ship-to → L0934

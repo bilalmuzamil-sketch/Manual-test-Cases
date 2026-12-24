@@ -113,7 +113,7 @@ def files(ref):
             for path in sorted(glob.glob(os.path.join(ROOT, p))):
                 if path in seen: continue
                 seen.add(path)
-                if os.path.isfile(path) and 'ARCHIVE' not in path and not path.endswith('recall.py') and os.path.getsize(path) < 3_000_000: yield kind, path
+                if os.path.isfile(path) and 'ARCHIVE' not in path and not path.endswith('/recall.py') and os.path.getsize(path) < 3_000_000: yield kind, path
     # 10 Dec 2026 (QA lead: "there should not be a single learning/rule/playbook/skill/discovery ... not retrievable"): every other committed
     # note or script anywhere under build/ is indexed too — notes as 'project', scripts as 'tool' (1,031 files were invisible before).
     ls = subprocess.run(['git', '-C', ROOT, 'ls-files', 'build'], capture_output=True, text=True).stdout.split('\n')

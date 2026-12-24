@@ -1,0 +1,12 @@
+Passed - Ship To test site (qb1.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 21:15 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: In Canada the refund of a credit sends no Ship To address of its own. → Passed
+- Step 1: The invoice shows as paid. → Verified (Screenshot 1)
+- Step 2: The "Issue Credit" window opens. → Verified (Screenshot 2)
+- Step 3: The window shows the credit's total; note it. → Verified (Screenshot 3)
+- Step 4: "Cash" is selected. → Verified (Screenshot 4)
+- Step 5: The reason shows. → Verified (Screenshot 5)
+- Step 6: The credit is created and refunded; note its number. → Verified (Screenshot 6)
+- Step 7: Its total equals the one noted in step 3. Seen: Credit memo CM-4450: total $105.00, the same as in step 3. → Verified (Screenshot 7)
+- Step 8: The cheque is for the total noted in step 3. Seen: The cheque "Refund of credit CM-4450" is for $105.00. → Verified (Screenshot 8)
+- Step 8: It shows no Ship To address, as a refund does before Ship To. Seen: The cheque has only "Mailing address", the customer's own one. There is no Ship To or shipping address on it. → Verified (Screenshot 8)
+- Names on the screenshots carry "x1255" after the number, because every run makes its own records.

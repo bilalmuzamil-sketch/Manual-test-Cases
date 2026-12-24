@@ -45,7 +45,7 @@ def one(d):
             f = alt[0]
         k += 1; pic[s] = k; ls = [l for l in L if share[l['step']] == s]; marks = []
         for l in ls:
-            if ABS.search(l['was']): continue   # nothing to point at: the line says something is NOT there
+            if ABS.search(l['was'].replace('No Tax Agency', '')): continue   # nothing to point at: the line says something is NOT there
             if l.get('box') and l['step'] == s or (l.get('box') and TYPED.match(l['was'])): b = l['box']; marks += ['--mark', f"{b[0]},{b[1]},{b[2]},{b[3]}:good:Step {l['step']}: {cut(l['was'], 170)}"]
         ttl = f"Screenshot {k} · Step {ls[0]['step'] if ls[0]['step'] == s else str(ls[0]['step']) + '–' + str(s)} · Ship To test site: " + cut(' '.join(l['was'] for l in (ls[:2] if ls[0]['step'] == s else ls[-1:])), 150)
         out = f'{PICS}/{cid}-Screenshot-{k}.png'; jobs.append((f, out, ttl, marks[:12]))
@@ -73,6 +73,7 @@ def one(d):
         if any(n.startswith(k0) for n in j.get('notes', [])): body.append('- Note: ' + v0)
     PREP = {'10005698': 'the work order a developer prepared for this test was used: S13430-20950 of "Test-SV-13430 Shop A". The new work order is S13430-25954; its Ship To is "Test-SV-13430 Hint", as on the paid one, and not the customer\'s default "Test-SV-13430 Yard".', '10006539': 'the work order a developer prepared for this test was used: S13430-21557 of "Test-SV-13430 S27 Shop", with the Ship To "Test-SV-13430 S27 Job Site" and the deleted tax "Test-SV-13430 S27 Gone". The new work order is S13430-25955. Its tax line reads "GST (5%)"; the new line costs nothing, so the amount is $0.00.'}
     if cid in PREP: body = [b for b in body if not b.startswith('- Names on the screenshots')] + ['- Note: ' + PREP[cid]]
+    XN = f'{H}/extra_notes.json'; body += ['- Note: ' + n for n in json.load(open(XN)).get(cid, [])] if os.path.exists(XN) else []  # notes true for one test only
     txt = '\n'.join(body); open(f'{RES}/{cid}.txt', 'w').write(txt + '\n')
     if DRY: return ('DRY', cid, [k])
     if '--retext' in sys.argv:

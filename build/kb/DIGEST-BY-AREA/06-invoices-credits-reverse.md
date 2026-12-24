@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook INVOICING / PAYMENTS · playbook "Credit memo states — how to CREATE each one" · playbook "INVOICE-DESIGN LANE — ROUTES AND CONTROLS" · build/invoice-ui-refresh/PROJECT-STATE.md
 
-## Facts (11)
+## Facts (12)
 
+- QuickBooks pictures and posting: from the open record to a finished TMS result; how a location's tax is set · From QuickBooks to a posted result: full.mjs <stem> writes the tall picture AND <stem>-boxes.json (every text with its place) → ship-to/run70/qb_fill.py puts pictures, marks and judged lines into the test's newest result → post_run70.py. (L0938 · 2026-12-24)
 - "Invoice never reached Accounting Hub" was the Accounting Hub service being down · Probe this first next time an Accounting Hub check finds nothing. (L0877 · 2026-12-15)
 - Rule 153 sweep, Credit Terms run 66: what a new tester could not pass, and the screens for a credit memo's due date · The other 8 already read right for a new tester. (L0829 · 2026-12-11)
 - Never pipe the secret scanner into tail: the pipe's exit code is tail's, so a FAILED scan still lets && git commit run · Also learned 4 Dec on the Credit Terms QA site: Public API key = Settings → Open API → Create API Key ("Full Access"; shown once → /tmp/qa-openapi/key, chmod 600); spec at <api>/api/v1/openapi.json. (L0722 · 2026-12-04)
