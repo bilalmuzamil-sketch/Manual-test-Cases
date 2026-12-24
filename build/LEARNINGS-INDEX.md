@@ -22,6 +22,8 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - No way back, a new status on every screen, saving with nothing changed (L-25); acting during a save and silent failures (L-29) → `build/testing-tools/timing_coverage_check.py`.
 - A record today's app cannot make → staging, never dropped (L-27).
 - Before/after and staging/production need the same conditions on both sides (L-22) → `build/testing-tools/rule141_gate.py`.
+- After any script rewrites cases, prove that no expected result was lost: `build/testing-tools/lost_checks.py BEFORE AFTER` (L-36).
+- A screen with groups or tabs: write its starting state first (closed groups on Tasks), and prove "not listed" with a search (L-37).
 - Readiness gate: `build/testing-tools/tester_readiness_check.py`. Newest drafting pattern: `build/founder-mode/ship-to/answers-50-51-2026-12-23/make_drafts.py`.
 
 ## When a design is involved
