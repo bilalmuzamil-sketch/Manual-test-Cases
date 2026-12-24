@@ -4235,6 +4235,8 @@ verification session. I agreed to wait and saved the sign-ins, instead of asking
 
 His words: *"You have to make sure that you keep on learning and whatever you learn you keep on saving with yourself and that learning is always used when needed. Note anything you learn and save and it becomes not useable for whatever reason costing us to learning the same thing again is not acceptable."*
 
+**Scope (QA lead, 24 Dec 2026): *"this instruction was for this session and not for any other session."*** It binds this test case creation session and its own copy of the notes. I do not pass it to another session, put it in a handoff or message, or change another session's notes because of it (118).
+
 1. **Look first.** Before starting a job, and before working anything out from scratch, I open the part of `build/LEARNINGS-INDEX.md` for that job and run `python3 build/testing-tools/learn.py find <words>`.
 2. **Save in the same pass, not at the end.** A mistake goes to `build/LESSONS-REGISTER.md`; a fact about the app, TMS, QuickBooks or a tool goes to the playbook or the fact sheet, with how it is known (seen on screen, or read in the code) and the date. A learning that exists only in the chat is not saved.
 3. **Index it.** One line in `build/LEARNINGS-INDEX.md`, under the moment it is needed. The index stays short; details stay behind the pointer.

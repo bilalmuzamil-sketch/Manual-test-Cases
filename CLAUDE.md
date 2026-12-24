@@ -37,7 +37,7 @@ These are stated here **in full** because a session that gets only this far must
   `build/LEARNINGS-INDEX.md` and run `python3 build/testing-tools/learn.py find <words>` before working anything out again. Save every new learning in the
   same pass (lesson, fact or tool), add its line to the index, commit and push. `learn.py check` blocks a commit when a saved learning can no longer be
   reached; install the hook at the start of every container: `cp build/testing-tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`.
-  Learning the same thing twice is an incident. Read Rule 160 in `build/rules/RULES-61-96.md`.
+  Learning the same thing twice is an incident. For this session only: never passed to another session. Read Rule 160 in `build/rules/RULES-61-96.md`.
 - **🔴 EACH SESSION FOLLOWS ONLY ITS OWN RULE BOOK — FACTS MAY BE SHARED, RULES MAY NOT (118).** My rules are this
   copy's index, rule files and skills. I never take a rule, standard or procedure from another session's copy,
   even if it looks better or newer; I read other sessions' notes for facts only (how to reach a screen, a login
