@@ -48,7 +48,7 @@ export const field = (page: Page) => page.locator('[data-test-id=select_customer
 export const fieldReads = (page: Page, t: string) => expect.poll(async () => fieldText(page), { timeout: 10_000 }).toBe(t);
 /** The read-only Ship To (invoiced, history, no permission): plain text, no input. */
 export const locked = (page: Page) => page.locator('[data-test-id=text_ship_to]').filter({ visible: true }).last();
-export async function fieldText(page: Page) { if (!(await field(page).count()) && (await locked(page).count())) return norm(await locked(page).textContent()); return field(page).evaluate((e) => ((e as HTMLInputElement).value || (e as HTMLElement).innerText || '').trim()); }
+export async function fieldText(page: Page) { await field(page).or(locked(page)).first().waitFor({ timeout: 20_000 }).catch(() => {}); /* an invoice locks the field: for a moment neither form is there */ if (!(await field(page).count()) && (await locked(page).count())) return norm(await locked(page).textContent()); return field(page).evaluate((e) => ((e as HTMLInputElement).value || (e as HTMLElement).innerText || '').trim()); }
 export const menu = (page: Page) => page.locator('.q-menu:visible').last();
 /** An empty part sale opens its own Add Part window a moment after the page: closed as a user would, or it covers the card. */
 export async function noAddPart(page: Page) { const d = page.locator('.q-dialog:visible').filter({ hasText: /^\s*Add Part/ }); if (await d.count()) { await d.last().locator('button, i').filter({ hasText: /^\s*close\s*$/ }).first().click().catch(() => {}); await page.waitForTimeout(700); } }
