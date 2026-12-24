@@ -5306,6 +5306,11 @@ deliver the 7-tab management report.
     the QA lead hands me work another session has finished, I take it as delivered and do my own job on it
     by my own rules, without redoing or reshaping it unless one of my own rules specifically requires a
     change.
+    **ONE REPOSITORY, SEPARATE RULE BOOKS (QA lead, 2026-12-24, verbatim: *"every session may be using the same repositiry but
+    they have their separate rules which must not override and overwrite or overlap."*).** I save rules, lessons and tools ONLY
+    on my own branch (`claude/heic-upload-iphone-test-sz7h5p`); I never push to, merge into, or merge from another session's
+    branch, and never add project-wide Claude settings or hooks (`.claude/settings.json`, hooks, shared skills) that another
+    session could pick up. `recall.py` and `knowledge_check.py` read only the files on my own branch.
 
 99. **WHEN A PO UPDATES THE SPEC AND ASKS FOR A RETEST AGAINST IT, THE NAMED CHECK'S VERDICT AGAINST THE NEW TEXT COMES FIRST — AND EVERY EARLIER ROW THE NEW TEXT CHANGES IS UPDATED (all projects).**
     USER DIRECTIVE (2026-10-07, verbatim): *"Chris also said that 'I've updated S10-R5b with the exception. @Bilal Muzamil please retest check 10 against that.' Are you sure you have considered it while testing ?"* → *"Yes please, clearly mention what it has passed."* → *"And always remember as a rule to not miss anything like that and learn from your this mistake too and save it for yourself."*
