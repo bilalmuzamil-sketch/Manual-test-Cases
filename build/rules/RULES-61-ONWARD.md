@@ -5598,7 +5598,7 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 - **Gate:** `qa_comment_gate.py <draft> --inline-files N` refuses a plain `(PASSED)` and a hand-built media node in a new comment (`--edit-of-posted` when moving already-attached media).
 
 **AMENDED 2026-12-24 (QA lead, permanent) — A COMMENT'S PICTURES ARE READABLE WITHOUT ANYBODY PRESSING EDIT.** His words: *"I need to click EDIT button once for the images to apear proprly … othwewise they stay too small to be see."* After posting, the comment is edited once with the body from `size_comment_html.py` (each picture's own width and height, full width) and read back; `qa_comment_gate.py --edit-of-posted` refuses a picture without a size.
-**AND NO "Claude with …" LABEL ON JIRA COMMENTS (same day):** *"I do not want Jira o say Claude with the comments."* Comments go through his own Jira access once it is available; until then a comment is prepared and he is told, never posted through the Claude connection without saying so.
+**AND NO "Claude with …" LABEL ON JIRA COMMENTS (same day):** *"I do not want Jira o say Claude with the comments."* Every Jira comment goes through his own Jira key: `testing-tools/jira_comment_as_him.py` (confirmed by him on 24 Dec: only his name shows). Pictures: upload, post, sizes set in the same body. Never `addOrEditJiraIssueComment` for a new comment. Replacing one: post the copy, check it is the same, then delete the old one.
 
 ### STANDING RULE 155 — A TICKET THAT PASSES QA IS MOVED TO **QA Complete**, AND AN EMPTY **QA Assignee** IS SET TO THE QA LEAD (QA lead, 2026-12-14, permanent)
 
