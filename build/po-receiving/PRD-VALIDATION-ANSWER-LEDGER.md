@@ -187,6 +187,45 @@ Every answered question has at least one case. "covered" = an existing case alre
 | PR-S1-06 | [C10006574](https://shopview.testrail.io/index.php?/cases/view/10006574) | covered |  | With ordering not required, approved parts go straight to Receive |
 | PR-S15-S06 | [C10007420](https://shopview.testrail.io/index.php?/cases/view/10007420) | covered |  | Unordered part-sale parts move to Receive at release with Ordering off |
 
+## Answers read 24 Dec 2026 (questions 13 to 17, 37 and 56)
+
+19 of 71 questions on the page are answered. Cases for these seven: see second-list-2026-12-24/ (waiting for the QA lead's yes); 13 and 56 are already covered.
+
+### Question 13 — Two meanings of "Under-supplied"
+
+- **Choice:** A · **answered:** 2026-12-23 13:44 UTC · **keeps today or changes:** clarifies S2-R20
+- **Ammar's note (verbatim):** "A, without a rename. The Inventory filter stays as today (section 2). The Tasks Inventory tab follows S2-R20 and counts on order and on draft on purpose, so the two lists can differ. "Under-supplied" isn't shown anywhere on Tasks; the tab is called Inventory, so no new name is needed. Total Qty is the figure the Inventory page shows today, with a negative count as zero. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both."
+
+### Question 14 — The Assignee filter can't find some parts
+
+- **Choice:** A · **answered:** 2026-12-23 13:47 UTC · **keeps today or changes:** changes S1-R33
+- **Ammar's note (verbatim):** "A. The Assignee filter lists Unassigned, the staff S1-R33 names, and anyone else who is currently the assignee of a part on Tasks at that location. So every part can be found with the filter. S1-R22 stays as written: whoever last acted on the part is its assignee, and being listed gives no extra access. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both."
+
+### Question 15 — Saving a Requested row without a sell price
+
+- **Choice:** A · **answered:** 2026-12-23 17:21 UTC · **keeps today or changes:** changes S1-R21
+- **Ammar's note (verbatim):** "A, for staff without See Financial Data. They can't see the sell price, so Save doesn't ask them for it, on the row or in the bar's Save. The row still needs a description and a quantity. The part stays Requested, and stays on the Requested tab, until someone with See Financial Data enters a sell price (S1-R17). Staff who can see prices still need a sell price to save, as S1-R21 says. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both."
+
+### Question 16 — With Require Ordering Parts off, a part taken off its PO
+
+- **Choice:** B · **answered:** 2026-12-23 17:34 UTC · **keeps today or changes:** same as question 22 on the question page
+- **Ammar's note (verbatim):** "B, with one difference: the part shows on the Receive tab, not Auth To Order. With Require Ordering Parts off there is no Auth To Order tab (S1-R15). It stays off the PO and isn't placed again by itself (S5-R14, S5-R25). S4-R1 puts parts on the job's PO at approval, not after a removal. If the part arrives, staff receive it from the Receive tab and it goes on the job's PO. If the job no longer needs it, staff delete it from the job. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both."
+
+### Question 17 — Cancelled units would show as still to come in the Open API
+
+- **Choice:** B · **answered:** 2026-12-23 18:21 UTC · **keeps today or changes:** keeps today
+- **Ammar's note (verbatim):** "B. After a Cancel, the Open API shows 0 still to come for the cancelled units, the same as PO detail. Ordered keeps the original quantity (S2-R32). How the API returns this is decided with the API owner when that work starts, after the feature is built and signed off (SV-14670), so test it in that phase. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both."
+
+### Question 37 — Fixing a carrier invoice entered wrongly
+
+- **Choice:** A · **answered:** 2026-12-24 16:34 UTC · **keeps today or changes:** clarifies S13-R16, S13-R57
+- **Ammar's note (verbatim):** "A only. Staff fix it with Edit Vendor Invoice, under the same rules as other vendor invoices (S13-R16). Delete Vendor Invoice isn't offered on a carrier invoice, as S13-R57 says. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both."
+
+### Question 56 — Telling a phoned order apart from an empty Draft in the Drafts window
+
+- **Choice:** B · **answered:** 2026-12-24 16:34 UTC · **keeps today or changes:** PRD as written
+- **Ammar's note (verbatim):** "B. A PO with no lines shows Parts Missing, whether it is a Draft or placed (S3-R25). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both."
+
 ## Needs staging set-up before the feature reaches staging (Rules 149, 151)
 
 - New: PR-S15-S19 and PR-S15-S20 (PO closed short with "Receive as order fulfilled"; PR-S15-S20 also a screenshot of the part as "Awaiting"), PR-S15-S21 and PR-S15-S22 (part left at Auth To Order, then Require Ordering Parts turned off).

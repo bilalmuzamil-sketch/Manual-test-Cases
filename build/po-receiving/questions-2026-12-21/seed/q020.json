@@ -25,7 +25,7 @@
  ],
  "context": "S3-R2: \"Use one PO per work order … except as S3-R17 and S15-R22 allow.\" S3-R17 covers a part put on a reserved PO that is still Draft: \"the reserved PO becomes that destination's PO only if the destination has no PO … Otherwise the part goes on the destination's existing PO. Either way the reserved number is released and never reused.\" Two points are not stated: (a) a new PO saved with Save & Close whose part line has a work order as its Destination (S3-R21/S3-R22) — does that PO take the work order's number (as S3-R17 does for a reserved Draft), or does the line go on the work order's existing PO? (b) when the part goes on the job's existing PO, what happens to the reserved Draft PO itself (now without that part)? Why it matters: The tester has to know which PO number to look for after saving, and whether the reserved Draft should still be listed in Drafts.",
  "where": "PRD v146 S15-R22, S3-R17, S3-R2, S3-R21, S3-R22",
- "waiting": 2,
+ "waiting": 1,
  "n": 20,
  "pictures": [
   {
@@ -38,7 +38,6 @@
   }
  ],
  "held_cases": [
-  "PR-S3-11",
   "PR-S3-45"
  ]
 }

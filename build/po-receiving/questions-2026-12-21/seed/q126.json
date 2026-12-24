@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Keep one vendor invoice across POs",
+ "title": "Deleting a vendor invoice that someone else has just paid: which message shows?",
+ "stem": "The vendor invoice must not be deleted. Which message do staff see?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The yellow alert \"This invoice changed. Refresh to see the latest details. Your entries will be kept.\"",
+   "rec": true,
+   "why": "It says what happened. After the refresh, Delete Vendor Invoice is no longer offered."
+  },
+  {
+   "k": "b",
+   "t": "\"The vendor invoice could not be deleted.\" with Try Again.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Another message (please give the words).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S13-R57 gives the message for a delete that fails, with a Try Again button. S13-R11 gives the message for an invoice that changed while someone had it open. The tech plan asks engineers to test a payment and a delete at the same moment, but names no message. Example: Dana has the \"Delete vendor invoice 88524?\" question open. Sam pays the vendor invoice. Dana clicks \"Delete Vendor Invoice\". Try Again could never work here. The same goes for a return made in the meantime.",
+ "where": "PRD v146 S13-R57, S13-R11; tech plan of 24 Dec 2026, corrections tests",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 126
+}

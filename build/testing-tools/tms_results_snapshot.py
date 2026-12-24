@@ -16,6 +16,7 @@ import argparse
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tms_client import TMS  # noqa: E402
@@ -55,9 +56,11 @@ def snap(section, out, tms_folder=None):
     cases = tms_folder_cases(tms, tms_folder) if tms_folder else tracked_cases(tms, section)
     s = {"section": section, "tms_folder": tms_folder, "cases": sorted(cases), "runs": {}, "items": {},
          "case_state": {}}   # 1 Dec 2026 (Rule 142): each case's version, editor and time, so a person's edit made meanwhile is caught
-    for cid in sorted(cases):
+    def state(cid):   # 24 Dec 2026: 8 at a time (one by one took ~16 minutes for 1,300 cases)
         c = tms.case(cid); c = c.get("data", c)
-        s["case_state"][str(cid)] = {k: c.get(k) for k in ("version_no", "updated_by", "updated_at", "section_id", "deleted_at")}
+        return str(cid), {k: c.get(k) for k in ("version_no", "updated_by", "updated_at", "section_id", "deleted_at")}
+    with ThreadPoolExecutor(8) as ex:
+        s["case_state"].update(ex.map(state, sorted(cases)))   # a failed read raises, so nothing is left out silently
     for r in tms.get_all("/projects/1/runs"):
         hit = False
         for it in tms.get_all("/runs/%d/items" % r["id"]):

@@ -25,17 +25,14 @@
  ],
  "context": "The PRD says: S16-R5: \"Staff with receiving permission can record quantities. Only staff with See Financial Data can see costs, selling prices, margins, taxes and totals. This includes any part cost displayed in Tasks or Receive…\". S9-R1: \"Staff without See Financial Data receive at the PO's cost, as today, so their receipt doesn't change an existing price.\" S6-R20: \"Staff with receiving access but without the S6-R19 permissions can save the quantities received.\" S9-N2: \"Invoicing a customer while a part cost is pending shows no supplier cost to staff without See Financial Data…\". In today's ShopView (the role editor in the code we read, 22 Dec 2026): ticking \"Work orders › Order parts\" turns \"See Financial Data\" on and it can't be turned off while \"Order parts\" is ticked (a known ShopView rule, SV-8176), and \"Part sales\" and \"Invoicing & payments\" rights are cleared when \"See Financial Data\" is off. So a role with \"Order parts\" or \"Invoicing & payments\" and no \"See Financial Data\" can't be saved. The work order's Parts tab and its Receive button need \"Order parts\". Why it matters: 8 tests check what such staff see and save (receiving from the work order, Tasks money hidden, Receive Later, Quick Receive pricing, invoicing with a pending cost). A tester can't make the role they need, so these tests are on hold until you decide.",
  "where": "PRD v146 S16-R5, S16-R6, S9-R1, S6-R20, S9-N2, S16-R14; ShopView role editor (code read 22 Dec 2026)",
- "waiting": 8,
+ "waiting": 5,
  "n": 116,
  "pictures": [],
  "held_cases": [
   "PR-INV-051",
-  "PR-S6-53",
-  "PR-S6-78",
-  "PR-S16-17",
-  "PR-S16-18",
-  "PR-S16-34",
   "PR-INV-051-2",
+  "PR-S16-34",
+  "PR-S6-78",
   "PR-S9-58"
  ]
 }

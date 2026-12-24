@@ -35,11 +35,13 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Is it already settled by a source we hold? (L-20) → `build/skills/07-PO-QUESTIONS.md`.
 - Open the attached picture and see that it shows the claim (L-26).
 - Say whether each fact was seen on screen or only read in the code; code-only facts are not sent as facts (L-32).
+- Never renumber or withdraw while the PO is answering; read the answers again right before a write (L-38).
 - Deleting a question's row: find the row again right before, read back after (L-23).
 
 ## Before a TMS write
 - Calls, codes, run entries, endpoint list → `build/tms/TMS-FACTS.md`. Newest write pattern: `build/founder-mode/ship-to/tms-2026-12-23-v38/write.py`.
 - Photograph before and after in under a minute: `build/testing-tools/tms_snapshot_fast.py`.
+- The full results snapshot (`tms_results_snapshot.py`) reads 8 cases at a time since 24 Dec; start it in the background. Its comparison exits 1 for our own edits and removals too: read the list, not the code.
 - Read the other session's newest notes again right before writing (L-33).
 - Deleting a case empties it from closed runs too (L-24). Run the suite's own check again after writing (L-18).
 - A background write: check that it really started (L-12).
@@ -52,6 +54,9 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Invoiced work orders are locked; putting one back → `build/APP-ACTIONS-PLAYBOOK.md` "Putting an invoiced work order back to Approved on staging".
 - Changing location in a scripted browser → `build/APP-ACTIONS-PLAYBOOK.md` "Staging location in a scripted browser comes from localStorage".
 - Parts set-up → `build/APP-ACTIONS-PLAYBOOK.md` "§S — PARTS". A test site that sleeps looks like a sign-in failure → `build/APP-ACTIONS-PLAYBOOK.md` "A QA BRANCH CAN PUT ITSELF TO SLEEP".
+
+## Google Sheets
+- Filling a big sheet through the connector: `=IMPORTDATA(...)` gives #REF! (needs a click in the browser). Write the values with `update_values`; for columns that repeat another tab, write one formula with `repeatCell`, then paste values over it → `build/skills/23-TECH-PLAN-VS-PRD-SHEET.md`.
 
 ## QuickBooks
 - US and Canada are both covered, always (L-30, Rule 158) → `build/APP-ACTIONS-PLAYBOOK.md` "QuickBooks: US and Canada side by side".

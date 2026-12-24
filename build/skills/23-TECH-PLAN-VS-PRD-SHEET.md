@@ -81,3 +81,10 @@ for the same figure; our own test case needed correcting; tech plan gives the de
 1. Copy the sample with Drive `copy_file` (title as above). 2. Clear the rows below the headers on tabs 2 and 3 (keep the formatting).
 3. Fill tab 3 from the findings table and the answers, then tab 2 by grouping the same rows, then tab 1's counts from tabs 2 and 3.
 4. Re-check every count against tabs 2 and 3; re-read the conditional colours. 5. Commit the record file; give the QA lead the link in the report.
+
+## Filling the sheet (learned 24 Dec 2026, PO and Receiving)
+
+- Newest worked example: `build/po-receiving/techplan-2026-12-24/sheet/` (`rows.py` holds the differences, `build_sheet.py` puts in the real case numbers after the TMS write).
+- Copy the sample with Drive, clear the three tabs' values, unmerge the old Totals row, then write Findings with `update_values` (about 28 rows per call).
+- Second tab: Topic, PRD, plan and settled columns repeat Findings. Write them with one `repeatCell` formula each (`=Findings!B4`), then `copyPaste` with PASTE_VALUES. `=IMPORTDATA` does not work through the connector (#REF!).
+- Extend the three risk colour rules on Findings, colour the Group column by row range, read all three tabs back, export to PDF and look at it.

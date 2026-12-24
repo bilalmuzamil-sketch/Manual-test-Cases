@@ -107,8 +107,13 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 - An earlier apply attempt was stopped by me before any write (its 25-minute time limit would have cut the results snapshot short); its partial before-photo was deleted and the write was rerun from the start.
 - Question page https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7: q118 added (doc q118, same shape as q114-q117, read back equal to questions-2026-12-21/seed/q118.json); no other doc touched. PO-QUESTIONS-OPEN and HELD-CASES updated.
 
-## 24 Dec 2026: check against the engineering tech plan and Ammar's answers
-- All 1,216 live tests compared. Proposed, NOT in TMS yet: 268 changed, 91 new, 1 removed (C10006730 repeats C10006846); 47 of the changed tests come off hold.
-- 9 new questions drafted for Ammar; 4 of the open ones (11, 16, 78, 89) proposed for withdrawal, so 1-118 becomes 1-123. 82 further held tests then need only their question number changed.
-- After the QA lead's yes: PRD version check, photograph (Rule 142), write, run 99 union sync, question page, then the PRD and tech plan differences sheet with the real test numbers (skill 23).
-- The drafts, the plan and the PRD comments are only in the session folder `build/po-receiving/techplan-2026-12-24/` and `sources/` (not committed: saving the plan in this public repository was refused by the safety check).
+## 24 Dec 2026: engineering tech plan pass, WRITTEN TO TMS (QA lead: "Yes, do all of it for PO and Receiving")
+- TMS: 267 cases changed, 90 added (C10007920-C10008009), 1 removed (C10006730, repeated C10006846, no result), 5 moved to their right folder. Run 99: 1,041 -> 1,168 items (+127, none removed); 201 untested items moved to their new version. Rule 142 clean: no result, status, assignee or other person's edit changed (the three nightly runs lost only the removed case's untested item). Files: tms-2026-12-24/.
+- Folder currency note re-stamped 12/24/2026.
+- Question page: 119-126 added (126 questions); nothing withdrawn or renumbered, because Ammar is answering now and the PRD validation page points to today's numbers. Recommend renumbering only when he has finished.
+- Two approved tests left out because Ammar's 24 Dec answers changed them: PR-TP-C-04 (new) and PR-D-64 (update). Both are in the second list.
+- PRD and tech plan differences sheet (55 findings, 10 open): https://docs.google.com/spreadsheets/d/1i6Fv5KvXeBllflS-JjKDVoTRRqe6p2J1K5Ai0cXdN78/edit (owner only; source techplan-2026-12-24/sheet/).
+- NEXT, needs the QA lead's yes: second-list-2026-12-24/ (10 changed, 10 new, 26 wording only, 1 removal) from Ammar's 19 answers.
+- Held cases: 106 on 78 questions (HELD-CASES-2026-12-21.md).
+- Staging before deployment: authorize part sale P2-3107 and retake its picture (C10007420); records for PR-TP-D-05 to -08; "before" pictures for PR-TP-D-11 (C10008002) before the preparation version; Require Ordering Parts off just before deployment, then the time added to C10007792 and C10007793.
+- Waits on SV-14670 (Open API, built last): C10007525, C10007530 and the other Open API line cases.
