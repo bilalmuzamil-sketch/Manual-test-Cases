@@ -89,3 +89,8 @@ Recall: portal login, Stripe reader, deposit -> used playbook BU.
 Learning check: playbook BV, one lessons row, two self-test lines added.
 - Stefan answered (84768, 24 Dec 07:51 CST): Pay at Terminal not asking who is how it should work today; his test step 6 was wrong. Reader point closed.
 - Chris agreed to both questions in 84729 (comment 84772, 24 Dec 08:24 CST: 'Agreed on both, I think this is the safest route.'), so check 12 is confirmed as intended. SV-14855 assigned to Stefan Vukovic 08:14 CST, no comments yet.
+
+## Staging round (asked 24 Dec 2026, ticket in TESTING STAGE since 10:28 CST)
+- PR #586 merged to develop 15:28 UTC (merge b458f325). 53ee409d..97c13c29 adds only SV-13308 (service request emails) and SV-14720 (estimate on phones): payment code same as tested.
+- staging.portal.shopview.com runs the fix (Payment Methods page has company headings + "Saved for"; manifest cae40f6ae031). Production still old (fd2ea67b94bc). Staging app v26.52.3-236367c.
+- BLOCKED at sign-in 15:45 UTC: staging quick-login 401 sso_required with every saved session. Needs fresh cookies. Scripts for staging are in /tmp/sv12577s (local only).
