@@ -88,3 +88,4 @@ Recall: portal login, Stripe reader, deposit -> used playbook BU.
 - Open: Stefan's answer on reader payments; Chris's answer to 84729 (past email changes).
 Learning check: playbook BV, one lessons row, two self-test lines added.
 - Stefan answered (84768, 24 Dec 07:51 CST): Pay at Terminal not asking who is how it should work today; his test step 6 was wrong. Reader point closed.
+- Chris agreed to both questions in 84729 (comment 84772, 24 Dec 08:24 CST: 'Agreed on both, I think this is the safest route.'), so check 12 is confirmed as intended. SV-14855 assigned to Stefan Vukovic 08:14 CST, no comments yet.
