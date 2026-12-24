@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §J. TestRail API · playbook "§W — WRITING A PASS'S RESULTS INTO A TESTRAIL RUN" · build/skills/09-TEST-EXECUTION.md · build/testing-tools/push_results_to_run.py · Rules 113, 122, 123, 130, 132, 133, 135, 148, 158
 
-## Facts (71)
+## Facts (72)
 
+- After an answer from the product owner or a new ticket: sweep ALL tests for old notes, and look for another session's check · Sweep the run's tests for question \d+ is, released when, does not fail this test; every ticket needs a test that FAILS until it is fixed. (L0962 · 2026-12-24)
 - Creating a new test in the TMS from a script · The new test is only in the library; ask before it goes into a run (Rule 158). (L0959 · 2026-12-24)
 - A new build arrives with "Ready for QA" defects: how to retest fast without a false verdict (Ship To, 11 defects in one morning) · Read Jira AND the build number first; a new build restarts the site: the first 5 minutes give "quick-login answered HTTP 503" and pages that load for 60 s. (L0941 · 2026-12-24)
 - Two named ways of testing a TMS run (Rule 168): "TMS Evidence Run" vs "Automation Hand-over Build"; ask him which every time · the routine is now post → page refresh → commit → watch, for every section and every Part 2/3 step, until the pass ends; a promise of "I'll update it myself" is a step in that routine, never a memory. (L0926 · 2026-12-19)

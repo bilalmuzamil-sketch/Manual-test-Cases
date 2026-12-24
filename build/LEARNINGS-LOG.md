@@ -566,3 +566,10 @@
 - **Test site sign-in ended 24 Dec 15:27 UTC although a new one had come at 15:01:** the "new" test-site value was of the same Google session. The Staging value of the same message opens the test site too. Try every value he sent before asking for another.
 - In search words: tooltip does not show headless, hover full name, sign-in ended early, Staging sign-in works on the test site.
 #hover #tooltip #headless #long-name #sign-in #ship-to
+
+## L0962 — 2026-12-24 — After an answer from the product owner or a new ticket: sweep ALL tests for old notes, and look for another session's check
+- After Chris answered questions 53-59, nine tests still said "Question N is with Chris Ward", and C10006555 excused the very message that SV-14863 is about, so no test would show the fix. Sweep the run's tests for `question \d+ is`, `released when`, `does not fail this test`; every ticket needs a test that FAILS until it is fixed.
+- The build verification session had listed 28 tests at 15:13 UTC in its own notes (`origin/claude/build-verification-setup-aieu36`, `build/ship-to-bv/FINDINGS-2026-12-23.md`); nobody sent them here. When he speaks of "the review" and no list is known: `git fetch origin`, then the newest commits of the other branches.
+- A version number alone does not say "not corrected": compare the wording, or `updated_at`, with what was meant to change.
+- In search words: corrections from the review not in TMS, old question notes in tests, 28 listed tests.
+#product-owner #old-notes #review #other-session #tms #ship-to
