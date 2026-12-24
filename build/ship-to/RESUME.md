@@ -2,7 +2,7 @@
 
 ## 24 Dec 14:45 UTC (newest)
 - Chris's answers 53-59 applied. Filed: SV-14859 (10005833 Failed), SV-14861 (new test 10007917, Failed), SV-14862 (10007811 Failed), SV-14863 (10006555 stays Passed).
-- His yes 14:46 UTC done: 10007910, 10007911 reworded and Passed; 10007917 added to run 70, Failed (SV-14861). Same-street test 10007918 added 15:34 UTC, Failed (SV-14861, widened); 10005833 reworded to PRD v41, Failed at steps 1 and 2 (hover too, SV-14859). 502 counted: 479 Passed, 4 Failed, 19 wait for Staging. sv13430 uses the Staging sign-in value since 15:32 UTC.
+- His yes 14:46 UTC done: 10007910, 10007911 reworded and Passed; 10007917 added to run 70, Failed (SV-14861). Same-street test 10007918 added 15:34 UTC, Failed (SV-14861, widened); 10005833 reworded to PRD v41, Failed at steps 1 and 2 (hover too, SV-14859). 16:02 UTC: review of 28 tests done (`run70/edit_review28.py`: 12 reworded, 16 moved to their normal folders, move = POST /cases/{id}/move); 10006555 Failed (SV-14863). 502 counted: 478 Passed, 5 Failed (all with an open Story Defect), 19 wait for Staging. sv13430 uses the Staging sign-in value since 15:32 UTC.
 - When a ticket is Ready for QA: specs 58/60 (long name), 62 (rename), 65 (same street), 66 (hover), 10007811, 57 (leave while saving).
 - Staging: STAGING-READY.md; sign-ins of 24 Dec 15:01 UTC (sv13430, Staging, QuickBooks) work, last about 12 h; before records all there; no setting to switch off for Ship To (his answer); waits for his word on the deploy.
 

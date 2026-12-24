@@ -30,7 +30,7 @@ Looked at and NOT filed: Edit Asset "no message" (my picture was late: the red m
 
 Looked at and NOT filed 24 Dec: two red messages in Edit Asset ("Name already used" + "Failed to save asset.") — the window shows both for ANY refused save (e2e/tests/61).
 | [SV-14862](https://shopview.atlassian.net/browse/SV-14862) | SV-13633 | Edit Asset shows two red messages for one refused save; Chris (24 Dec): "one error pop-up, not two" (S3-N6) | 10007811 Failed |
-| [SV-14863](https://shopview.atlassian.net/browse/SV-14863) | SV-13631 | False red "Not found" when the user leaves the work order while the Ship To (or Bill To) is saving; Chris (24 Dec): one fix for both lists | 10006555 stays Passed (its text allows it) |
+| [SV-14863](https://shopview.atlassian.net/browse/SV-14863) | SV-13631 | False red "Not found" when the user leaves the work order while the Ship To (or Bill To) is saving; Chris (24 Dec): one fix for both lists | 10006555 Failed since 24 Dec 16:0x UTC (excuse taken out with his yes) |
 
 Correction 24 Dec 14:38 UTC: the two red messages in Edit Asset ARE filed (SV-14862). The window shows both for any refused save, but Chris's message of 24 Dec 14:15 UTC asks for one.
 

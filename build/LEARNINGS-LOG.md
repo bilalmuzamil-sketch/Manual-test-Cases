@@ -571,5 +571,6 @@
 - After Chris answered questions 53-59, nine tests still said "Question N is with Chris Ward", and C10006555 excused the very message that SV-14863 is about, so no test would show the fix. Sweep the run's tests for `question \d+ is`, `released when`, `does not fail this test`; every ticket needs a test that FAILS until it is fixed.
 - The build verification session had listed 28 tests at 15:13 UTC in its own notes (`origin/claude/build-verification-setup-aieu36`, `build/ship-to-bv/FINDINGS-2026-12-23.md`); nobody sent them here. When he speaks of "the review" and no list is known: `git fetch origin`, then the newest commits of the other branches.
 - A version number alone does not say "not corrected": compare the wording, or `updated_at`, with what was meant to change.
-- In search words: corrections from the review not in TMS, old question notes in tests, 28 listed tests.
+- **Moving a test to another folder:** `POST /cases/{id}/move` with `{"section_id": N}`; a PATCH with section_id answers 200 and moves nothing. The run keeps the test's own folder name, so `run70/items.json` tells where it belongs. The version number does not change.
+- In search words: move a test case to another folder in the TMS, corrections from the review not in TMS, old question notes in tests, 28 listed tests.
 #product-owner #old-notes #review #other-session #tms #ship-to

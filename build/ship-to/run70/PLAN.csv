@@ -136,7 +136,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 667283,10006550,Ship To on the work order and part sale Customer card,"Create Invoice can't be used until a Ship To change has saved, then uses it",Passed,A main,sv13430,printed document,READY,SV-13631
 667284,10006551,Ship To on the work order and part sale Customer card,A discount above the subtotal still invoices the Ship To just picked,Passed,A main,sv13430,printed document,READY,SV-13631
 667285,10006552,Ship To on the work order and part sale Customer card,"The Ship To field can't be used while a pick saves, then takes a second pick",Passed,A main,sv13430,,READY,SV-13631
-667286,10006555,Ship To on the work order and part sale Customer card,Double-clicking a Ship To address makes one change and one log entry,Passed,A main,sv13430,,READY,SV-13631
+667286,10006555,Ship To on the work order and part sale Customer card,SV-14863 - Double-clicking a Ship To address makes one change and one log entry,Failed,A main,sv13430,,READY,SV-13631
 667287,10006556,Ship To on the work order and part sale Customer card,A refused Ship To change keeps the old Ship To and tax without a reload,Passed,A main,sv13430,second tab,READY,SV-13631
 667290,10006557,Ship To on the work order and part sale Customer card,"Edit Address stays open until the edit has saved, then the new address is used",Passed,A main,sv13430,,READY,SV-13631
 697859,10007803,Ship To on the work order and part sale Customer card,In history mode a Ship To equal to the customer's own address is not shown,Passed,A main,sv13430,,READY,SV-13631
@@ -243,7 +243,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371080,10005705,Ship To and the document's tax,The Ship To's tax wins over the customer's own tax,Passed,A main,sv13430,,READY,SV-13635
 371081,10005706,Ship To and the document's tax,A Ship To with no tax picked over This customer keeps the customer's tax,Passed,A main,sv13430,,READY,SV-13635
 371082,10005707,Ship To and the document's tax,This customer removes the Ship To's tax and the tax falls back,Passed,A main,sv13430,,READY,SV-13635
-371083,10005708,Ship To and the document's tax,With no tax left the toast says the tax changed back,Skipped,Z retired,-,,READY,SV-13635
+371083,10005708,Ship To and the document's tax,With no tax left the toast says the tax changed back,Skipped,Z retired,-,,"HOLD - retired on 12/24/2026 (QA lead): the app always keeps one default tax for the company, so no user can create this situation",SV-13635
 371084,10005709,Ship To and the document's tax,"A Ship To tax change moves only the balance, not the deposit",Passed,A main,sv13430,,READY,SV-13635
 371085,10005710,Ship To and the document's tax,A tax used by an open document's Ship To cannot be deleted,Passed,A main,sv13430,,READY,SV-13635
 371086,10005711,Ship To and the document's tax,A part sale takes the tax of a Ship To picked by hand,Passed,A main,sv13430,,READY,SV-13635
@@ -488,7 +488,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 396658,10005676,Not runnable by a manual tester,If the asset's save fails its new addresses are not kept,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13633
 396659,10005677,Not runnable by a manual tester,Pointing an asset at another customer's address is refused,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13633
 396660,10005678,Not runnable by a manual tester,Without Customers Create & Edit no address can be added from an asset,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,READY,SV-13633
-396661,10005771,Not runnable by a manual tester,A failed QuickBooks sync of a Ship To invoice goes to the Unexported report,Passed,G2 in my test browser (his yes 23 Dec),qb1,second tab,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13639
+396661,10005771,Not runnable by a manual tester,A failed QuickBooks sync of a Ship To invoice goes to the Unexported report,Passed,G2 in my test browser (his yes 23 Dec),qb1,second tab,READY,SV-13639
 396662,10005779,Not runnable by a manual tester,The invoice data the portal reads includes the Ship To,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13641
 712485,10007825,Not runnable by a manual tester,Continue in the discount window waits for a Ship To change still saving,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13631
 712486,10007826,Not runnable by a manual tester,Continue shows why no invoice was made when the Ship To change did not save,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13631

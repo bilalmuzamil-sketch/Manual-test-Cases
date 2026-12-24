@@ -5690,6 +5690,8 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 
 ---
 
+**AMENDED 2026-12-24 (QA lead: *"make sure that all the failed test cases must have a story defect too"*).** Every Failed test's newest result names a **Story Defect that is open and that names this test** in its "Test case" part. Two tests for one cause share one ticket, and the ticket lists both. Proof before any report: `python3 build/testing-tools/failed_have_tickets.py <run>` = 0 (reads the run and Jira live; tests waiting for Staging are listed apart). A line in a test that excuses a fault with an open ticket is taken out (with his yes), so the test fails until the fix (L0962).
+
 ### STANDING RULE 160 — EVERY TEST THAT NEEDS BEFORE/AFTER DATA HAS ITS "BEFORE" SNAPSHOT FROM STAGING, TAKEN ALWAYS BEFORE THE FEATURE IS DEPLOYED TO STAGING (QA lead, 2026-12-15, permanent)
 
 **His words (15 Dec 2026):** *"Make sure that they have the REQUIRE before/after data/snapshot from staging, and if any other test case also needs it should have it from staging ALWAYS before the feature is deployed to staging."*

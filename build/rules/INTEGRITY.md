@@ -488,3 +488,4 @@ the Rule 27 tie), skills `00-COMMON-CORE.md` (×2) and `13-CROSS-SESSION-SAFETY.
 - 2026-12-24: **Rule 171** added at the end of `RULES-61-ONWARD.md` (QA lead: "make a permanent rule that all the tests which yoi mark as passed on TMS must only be marked as passed when they would also be passed of a new QA runs it") — replaces Rule 153 clause 2's "no per-test ask"; gate `build/testing-tools/new_qa_gate.py`; index row in CLAUDE.md §2.
 
 - 2026-12-24: **Rule 172** added at the end of `RULES-61-ONWARD.md` (QA lead: "Make sure that you drop nothing which you are already doing after getting my. Ew message, make it a permanent rule") — list `build/IN-FLIGHT.md`; index row 172; KNOWLEDGE-MAP row.
+- 2026-12-24: Rule 159 amended (every Failed test names an open Story Defect that names it; tool failed_have_tickets.py). QA lead's words in the rule.
