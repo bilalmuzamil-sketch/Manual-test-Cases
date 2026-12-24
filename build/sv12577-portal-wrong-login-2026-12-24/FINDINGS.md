@@ -132,3 +132,19 @@ Learning check: playbook BV, one lessons row, two self-test lines added.
 - Old staging payments also checked against receipts in Gmail: only one readable (S3-44431), same address then and now. Asked Stefan in comment 84800: (1) Hal NoAccessYet's Stripe customer email -> old-email@example.com, (2) Stripe test form for ZZ US Texas, (3) per-location switch keeping Texas + form for ZZ US California. Then run: 12, ACH, per location.
 - Portal Team Tools addresses (opened 24 Dec, sign-in pages only): staging = https://staging.teamtools.portal.shopview.com/ ; https://teamtools.portal.shopview.com/ (the link in Confluence 887521306) has no "staging" in its name, so treat it as live. Both accept only pre-authorized Google accounts; no Google session here, so not signed in.
 - Order matters: finish the Stripe form for ZZ US Texas and test ACH BEFORE the per-location switch (with no connected account the switch does not ask which location keeps it).
+
+## Round 3 results (24 Dec 2026, about 17:50-18:10 UTC): all three PASSED, SV-12577 back to Ready for Production
+Recall: portal payments staging, per location, ACH -> used playbook BW. Sources read at start 17:50 UTC and again before posting (status Blocked, newest comment 84802 Stefan). Builds unchanged: portal manifest cae40f6ae031, ShopView v26.52.3-236367c. Set-up verified first: shop payments_mode per_location; both accounts US, charges enabled, ACH active. Cards + ACH switched on per location by me.
+| Check | What was seen | Result |
+|---|---|---|
+| 12 | Hal: Visa 4242 listed about 16:05 UTC; after Stefan put an old email on his Stripe customer the card is gone, payment 666 still listed; after he added a Mastercard the payment is gone and its receipt = 404; staff open 666 | PASS |
+| ACH customer | Pia S3001-1008, payment 684: Processing, then Succeeded; ShopView = paid | PASS |
+| ACH staff, chosen contact | Rob S3001-1009, 687: Rob had 0 payments before, 1 after; ShopView = paid | PASS |
+| ACH staff, contact without email | Company Q S3001-1016, 685: only staff open it; ShopView = paid. Control S3001-1017 not paid = invoiced | PASS |
+| Receipts by link, ids 676-700 | Pia: only company P. Rob: only 687 | PASS |
+| Per location | Visa saved at California: offered at California (1014, 1015, 1020), not at Texas (1007). Mastercard saved at Texas: offered at Texas (1018), not at California (1020). Two groups named by location; dialog "Saved for: ZZ US Texas"; removing Texas card leaves California. Shop list at each location shows only that location's payments | PASS |
+- Not a leak test done here: a customer login with the US shop admin's own email (done with cards on the shared shop earlier today).
+- New ticket SV-14883: Add Payment Method refused at both locations ("No payment methods are enabled for this shop"); code reads the shop-wide setting. Not tried live on production.
+- Seen, already tracked: SV-13709 (an older cancelled try hides a newer open checkout; staff also lose the Cancel button).
+- Annotation check: 9 marks, all measured, review crops viewed or seen at full size in the exhibits; clean.
+- Pre-post gate run: builds, ticket state, figures, images read back (84792: 17 table rows, 3 images; SV-14883: 1 image). Reply to Stefan 84803. 6-hourly check turned off.

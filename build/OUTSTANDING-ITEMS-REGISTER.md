@@ -1662,4 +1662,4 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 | SV-12510 | 'only on QA environment' line added (Rule 128) | Milos / Chris wording |
 | SV-12135..12141, SV-11688 | QA assignee Mudassir — left to him (QA lead 10 Nov) | — |
 
-- **SV-12577 (24 Dec 2026, Ready for Production):** main fix passed on staging (84792). Three checks left on staging (check 12, ACH, Stripe per location): waiting on Stefan Vukovic for three set-up steps asked in comment 84800 on 24 Dec. Checked every 6 hours (trig_018dUkQfnds9k8mwhCKWAkZ5, QA lead 24 Dec). Follow-up SV-14855 In Progress with him.
+- **SV-12577 (24 Dec 2026): nothing outstanding.** Every check passed on staging (84792), Ready for Production. Separate tickets: SV-14855 (Code Review), SV-14883 (Open, new: can't add a card with one Stripe account per location).

@@ -21,10 +21,22 @@ h3. What was checked on staging
 |9|Portal access turned off for one company: its cards and payments go, the other company's stay|{color:#14823C}*PASSED*{color}|
 |10|Invitation not accepted yet: the payment works, the person sees it, and there is no option to save the card|{color:#14823C}*PASSED*{color}|
 |11|Refunds: the customer and the shop get an email, and only the shop when the contact has no email|{color:#14823C}*PASSED*{color}|
+|12|Email changed before the fix: the old saved card is gone, and after a new card is added the older payment is gone too. Staff still see it (_added 24 December 2026, 13:11 EST_)|{color:#14823C}*PASSED*{color}|
 |13|Email changes: capital letters only changes nothing. With a new email, neither the new nor the old login shows the old payments or cards|{color:#14823C}*PASSED*{color}|
+|Bank|Bank payments (ACH), at a US test shop: paid by the customer, by staff for a chosen contact, and by staff for a company whose contact has no email. All three cleared, and the invoices are Paid in ShopView. Each customer login sees only its own (_added 24 December 2026, 13:11 EST_)|{color:#14823C}*PASSED*{color}|
+|Locations|One Stripe account per location: a card saved at one location isn't offered at the other, each location has its own heading and card, and removing one leaves the other (_added 24 December 2026, 13:11 EST_)|{color:#14823C}*PASSED*{color}|
 |Extra|Every receipt opened by its direct link from each customer login: only their own open|{color:#14823C}*PASSED*{color}|
 
-h3. Being finished on staging
-_Updated on 24 December 2026, 12:11 EST: this section replaces "Not checked on staging"._
-* *Check 12 (email changed before the fix):* passed on the QA site, with the same payment code that is now on staging. I'm repeating it on staging.
-* *Bank payments (ACH) and one Stripe account per location:* I made a separate US test shop on staging for these, and test them there next.
+h3. The last three checks
+_Updated on 24 December 2026, 13:11 EST: this section replaces "Being finished on staging". All three passed._
+
+*Email changed before the fix*
+!SV-12577-staging-older-email.png|width=1000,height=636!
+_The customer no longer sees his older payment (1). The shop still does (2)._
+
+*Bank payments and one Stripe account per location*
+!SV-12577-staging-bank-and-locations.png|width=1000,height=1476!
+_The shop sees all three bank payments (1 to 3). A customer sees only his own (4). Each location keeps its own saved card (5 and 6)._
+
+h3. Found along the way
+[SV-14883|https://shopview.atlassian.net/browse/SV-14883]: in a shop with one Stripe account per location, a customer can't add a card from the Payment Methods page. This fix didn't cause it.
