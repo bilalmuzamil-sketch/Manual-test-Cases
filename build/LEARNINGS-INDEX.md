@@ -13,6 +13,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - A message or sign-ins outside test case creation: do nothing with them, ask who they were for (L-31, Rule 159).
 
 ## Before writing or changing test cases
+- A PowerTools link (powertools.shopview.com/md-viewer/…) opens only with a ShopView Google sign-in: ask the QA lead for the .md file at once.
 - Set-up belongs to the case and to nothing else; no case leans on another (L-11). Nothing is held for what a tester can obtain (L-10).
 - One action per step (L-08); split independent checks (L-09); a changed case is changed top to bottom (L-06).
 - A tester must be able to set it up (L-14); "does not appear" needs a control (L-15); say what is seen, not "as in the design" (L-16).
@@ -28,6 +29,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Run the whole checklist, no line unticked (L-05); long names, special characters, and layout that must not move (L-21) → `build/skills/21-DESIGN-DRIVE-PROTOCOL.md`.
 
 ## Before a question goes to the PO
+- First read the comments under the PRD page: the PO may have answered there while the page version stayed the same (L-35).
 - Is it already settled by a source we hold? (L-20) → `build/skills/07-PO-QUESTIONS.md`.
 - Open the attached picture and see that it shows the claim (L-26).
 - Say whether each fact was seen on screen or only read in the code; code-only facts are not sent as facts (L-32).
