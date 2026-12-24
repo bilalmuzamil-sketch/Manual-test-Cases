@@ -1,0 +1,31 @@
+Found while testing [SV-12577|https://shopview.atlassian.net/browse/SV-12577]
+
+h3. Summary
+When a shop deactivates or deletes a staff member in ShopView, that person can't sign in to ShopView any more, but keeps their staff access in the Customer Portal. They still see the invoices of all the shop's customers.
+*Where it happens:* Reproducible on production, and also on the test site it was found on: [sv12577.qa.shopview.com|https://sv12577.qa.shopview.com] (deleted staff member). The SV-12577 fix didn't cause it.
+
+h3. Steps to reproduce
+Use production: [https://app.shopview.com|https://app.shopview.com]. You need a shop admin login, a second browser (or a private window), and an email address you can open.
+# As the admin, click your profile picture at the top right, then *Settings*. In the left menu, click *Staff*, then the blue *New Staff Member* button. Add a test person with your spare email address.
+# In the second browser, open the invitation email, click *Accept Invitation* and set a password.
+# Still in the second browser, click the round initials at the top right, then *Customer Portal*. It opens in a new tab and lists the shop's invoices. Leave it open.
+# Back in the admin's browser, find the test person under *Staff* and click the pencil icon at the right end of their row. At the bottom of the window, click *Deactivate Account*.
+# In the second browser, refresh the Customer Portal tab. The invoices of all the shop's customers are still there:
+
+!deactivated-staff-still-in-portal.png|width=1000,height=571!
+
+h3. Expected behaviour
+Once a staff member is deactivated or deleted, they lose their staff access to the Customer Portal straight away. How that should work is for [~accountid:712020:1f21c3b6-c183-4d46-9561-7b79f0e197ab] and [~accountid:712020:aa00b8d6-a71f-4259-8919-82a304227c20] to decide.
+*Where this comes from:* ShopView's own message above the *Deactivate Account* button: _"Deactivating the account signs this person out of every hub, including AccountingHub and PeopleHub."_ It doesn't name the Customer Portal.
+
+h3. Current behaviour
+||What I did on production||ShopView sign-in||Customer Portal||
+|Deactivated a staff member|Refused|The open portal tab still showed the shop's invoices, from at least 16 customers|
+|Deleted a staff member|Refused|The open portal tab still showed the shop's invoices|
+|Deleted a staff member who also has a customer login for the portal|Refused|They could sign in to the portal again in a new browser, and still saw the shop's invoices|
+
+A deleted staff member with no customer login couldn't sign in to the portal again once signed out.
+
+*Code reference:* the portal gives staff access at sign-in ([AuthService.php, lines 102-141|https://github.com/ShopView/shopview-portal/blob/e870687bf6e2df841f5ca4f854422206499be0b9/app/Services/AuthService.php#L102-L141]). I found nothing in the portal that takes it away when the person is deactivated or deleted in ShopView.
+
+Tested on production (ShopView v26.52.3-937bb3e) on 24 December 2026.

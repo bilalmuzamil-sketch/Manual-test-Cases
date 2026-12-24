@@ -1,0 +1,43 @@
+{panel:borderColor=#14823C|bgColor=#E3FCEF}
+*OVERALL QA STATUS: PASSED*
+{panel}
+A customer login no longer shows another company's payments, cards or receipts. I tested the fix on the customer portal for [sv12577.qa.shopview.com|https://sv12577.qa.shopview.com] (ShopView build v26.52.3-0ab9196, PR #586) on 24 December 2026, at Iron Ridge Truck & Trailer Repair, with Stripe test cards.
+
+h3. Before and after
+The same Company D login, before and after the fix:
+
+!SV-12577-before-and-after.png|width=1000,height=894!
+
+h3. What I tested
+||#||Test||What happened||Status||
+|1|The bug is gone|The Company D login shows no Company B payments or cards, and can't open the receipts. A1's payment and card didn't change.|PASSED|
+|2|Staff pay, company has no contact email|Staff weren't asked who it was for. Stripe showed no saved cards and no option to save one. The invoice is paid, and only staff see the payment.|PASSED|
+|3|Staff pay for A1 and save the card|A1 sees the payment and the Mastercard, and got an email. A2 sees neither.|PASSED|
+|4|A1 pays|The saved cards were offered and the payment worked.|PASSED|
+|5|Several invoices at once|Two Company A invoices for A1 worked like test 3. Two Company B invoices worked like test 2.|PASSED|
+|6|Card reader|Both invoices are paid, and no customer login sees the Company B payment. See my question below about the Company A one.|PASSED|
+|7|Deposit|$50.00 went to the right work order (S12577-19886). There was no option to save the card, and no customer login sees it.|PASSED|
+|8|One person, two companies|Each company has its own heading and card. Only that company's card was offered when paying. The remove window named the right company, and only that card was removed.|PASSED|
+|9|Access removed|Company E's card, payment and receipt disappeared. Company A's stayed.|PASSED|
+|10|Invitation not accepted yet|The payment worked and the person sees it. There was no option to save the card.|PASSED|
+|11|Refunds|A1 and the shop got emails for the test 3 refund. Only the shop got one for the test 2 refund.|PASSED|
+|12|Email changed before the fix (A3)|The saved card is gone. After A3 added a card, the older payments disappeared too. Staff still see them.|PASSED|
+|13|Email changed now|Changing only capital letters changed nothing for A2. A1's new login shows no old cards or payments, and the old login no longer shows Company A.|PASSED|
+|14|The reported case again, from start to finish with the fix|Staff were also a Company D contact and paid a Company B invoice. I then changed that contact's email, and a new person accepted the invitation. The new login shows nothing from Company B.|PASSED|
+|15|Every receipt link on every customer login|I opened all 30 payments from today on 10 customer logins. Each login could only open its own.|PASSED|
+
+*Test 8:* one person with a card for each company
+
+!SV-12577-one-person-two-companies.png|width=1000,height=441!
+
+h3. Question for Stefan
+[~accountid:712020:b60d0335-ad52-459c-b20c-490448734cda] test 6 says to pay on the reader "for A1", and that A1 then sees the payment. *Pay at Terminal* never asks who the payment is for, so only staff see it (S12577-19881, $174.04). It's the same when paying several invoices at once. PR #586 doesn't change those screens. *Is that how it should work?*
+
+To see it: as Staff, open Company A invoice S12577-19862. Click *Pay Now*, which asks who the payment is for. Close it and click *Pay at Terminal*, which goes straight to the amount.
+
+!SV-12577-reader-does-not-ask-who.png|width=450,height=866!
+
+h3. Not tested
+* *Bank payment (ACH):* this shop only takes cards, because its Stripe account is Canadian.
+* *A Stripe account per location:* this shop has one Stripe account for all its locations.
+* *Former staff paying as a customer:* I couldn't set this up, because a staff member deleted in ShopView keeps their staff access in the portal. I'm looking into that separately.

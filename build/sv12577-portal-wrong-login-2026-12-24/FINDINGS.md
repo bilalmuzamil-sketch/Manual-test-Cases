@@ -79,3 +79,11 @@ Companies ZZAUTOTEST SV12577 Company A / B / D / E. Logins: Staff (a new shop ad
 Deleting a staff member in ShopView does not remove their staff access to the customer portal. Deleted 12:43 UTC (gone from the staff list); the open session kept the shop's payments, and a fresh sign-in after a password reset also worked at 12:44. The portal has no handler for staff removal (app/Jobs/Webhook has contact/invoice/org/avatar only; same 7 files on main). Jira search: no ticket found. The person also had an accepted Company D contact. Because of this, "former staff must accept an invitation first" from the PR could not be tested.
 
 Recall: portal login, Stripe reader, deposit -> used playbook BU.
+
+## Outcome (24 Dec 2026)
+- QA lead's choice: Passed, with the reader point as a question to Stefan. Comment 84767 posted by token, read back (panel, 3 pictures, 16-row table, mention). QAcomplete added, status QA Complete, QA Assignee already Bilal Muzamil.
+- Pre-post gate: portal 82a9786643f9 and ShopView v26.52.3-0ab9196 unchanged, PR head 53ee409d, ticket unchanged since 84766, key logins re-read, mails checked, every picture mark reviewed full size.
+- Separate finding filed as SV-14855 (Bug, Medium, Customer Portal, Relates SV-12577). Production v26.52.3-937bb3e: deactivated and deleted test staff kept the open portal session with shop-wide invoices (16+ customers); ShopView sign-in refused (401). A deleted person with a customer login can sign in fresh; without one the portal refuses. No duplicate found.
+- Production test data left: staff "ZZAUTOTEST SV12577 Deactivated" (deactivated), "Leaver" (deleted), customer "ZZAUTOTEST SV12577 Leaver Co".
+- Open: Stefan's answer on reader payments; Chris's answer to 84729 (past email changes).
+Learning check: playbook BV, one lessons row, two self-test lines added.

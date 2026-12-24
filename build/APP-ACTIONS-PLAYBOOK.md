@@ -6827,3 +6827,13 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - **Invoices by API:** `POST /api/work-orders/{id}/lines/create-from-canned-line`, `change-mileage` (text value), `lines/change-story`, `lines/change-status`, `change-status`, `invoices/create` (`scripts/inv.py`, about 5 s each, 5 at a time). `curl` needs `-g` when the address has `[ ]`.
 - **Card reader in test mode:** Settings: Point of Sale → location → **Register Simulate** → code `simulated-wpe`. Then invoice → **Pay at Terminal** → Continue → pick the reader → **Send to Terminal** (the card is presented by itself). Stripe's test mode DECLINES amounts ending in .05, so use another invoice before calling it a failure.
 - **Portal deposit:** Deposits → Collect Deposit → pick the work order → amount → Continue online → Continue to checkout. The work order must not be invoiced yet.
+
+### §BV. Portal extras: refunds need balance, several invoices, portal staff access, ShopView staff on production (SV-12577, proven 24 Dec 2026)
+- **Refund button greyed out in the portal:** the Payments page shows "Available balance for refunds: $0.00". Pay an invoice with test card `4000 0000 0000 0077` (money is available at once), then refund: row icon **Issue Refund** -> Continue -> **Confirm Refund**.
+- **Pay several invoices together (staff):** the check boxes only appear after filtering to one customer: `/invoices?customerId[0]=<company id>`; tick, then Pay Online / Pay at Terminal.
+- **Leave an unpaid checkout:** Cancel Payment -> **Expire Checkout**.
+- **Who sees a payment:** open `/payments/<id>/receipt` for every id on every login (200 opens, 404 refused). Also test with another customer's email typed on the Stripe page.
+- **Portal staff access is only added at sign-in and never removed** (SV-14855): deactivating or deleting staff in ShopView leaves it.
+- **New staff member by API:** `POST /api/iam/create {email, first_name, last_name, role_id, departments:[id], workplace_id}`; department ids from `GET /api/departments?workplace_id=`. An empty department gives 500. The invitation link is only in the mail's HTML. Find the person with `GET /api/staff?search=`.
+- **Deactivate on screen:** Settings -> Staff -> pencil at the row's end -> **Deactivate Account** (no second question for a plain user). **Delete** is refused once the person has task history.
+- One admin login at a time on production: a browser sign-in ends the API session (`session_expired`).

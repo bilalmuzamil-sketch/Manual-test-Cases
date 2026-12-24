@@ -1661,3 +1661,5 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 | SV-12268 | rewritten with production evidence per new Rule 128 | — |
 | SV-12510 | 'only on QA environment' line added (Rule 128) | Milos / Chris wording |
 | SV-12135..12141, SV-11688 | QA assignee Mudassir — left to him (QA lead 10 Nov) | — |
+
+- **SV-12577 (24 Dec 2026, QA Complete):** waiting on Stefan Vukovic: should *Pay at Terminal* ask who the payment is for (comment 84767)? Waiting on Chris Ward: Stefan's question about past email changes (comment 84729). Follow-up SV-14855 (deactivated/deleted staff keep portal access) is Open for Milos Vasic / Chris Ward.
