@@ -120,3 +120,9 @@ Learning check: playbook BV, one lessons row, two self-test lines added.
 - Pre-post gate: builds unchanged, ticket unchanged since 84772, 4 logins re-read; annotation check: 6 marks, 6 review crops viewed, all clean. Posted 84792 (11:14 CST), read back: panel, 14 table rows, 1 attachment; height fixed in place. Moved to Ready for Production.
 - Side effect: the staging shop's payment notification list has colleagues' addresses, so they got the mails for these test payments and refunds.
 - Left on staging: all of the above plus staff "Sam StaffAdmin" (Admin), and simulated reader "ZZ SV12577 reader" at Staging Heavy Duty.
+
+## Round 3: the three things first written as "not checked on staging" (QA lead, 24 Dec: never say that before every route is tried)
+- Own US shop on staging so the shared shop is untouched: "ZZAUTOTEST SV12577 US Shop" (org 2ef32cb7), locations ZZ US Texas + ZZ US California, customers US P (Pia, email), US Q (no email), US R (Rob), invoices S3001-1006..1012 and S3002-1013..1015. Shared Foothills shop is Canadian: portal code blocks bank payments for Canadian Stripe accounts, and the per-location switch is permanent.
+- Set-up facts: a location made by `POST /api/workplaces/create` has no tax, and then `/api/workplaces` and work order create answer 500: send `/api/workplaces/change` with a tax object. ShopPay turned on for this org only: `POST /api/organization/feature-flags` with `Authorization: Bearer <POST /api/token>` of the staging admin (cookie alone = 404). The portal re-reads features every 10 minutes.
+- Per-location switch = Team Tools for the Portal > Clients > ⋯ > Per-location payment accounts, needs the permission "Can switch to per location payment account" (Confluence 887521306).
+- Check 12: the state (contact keeps a Stripe customer with an older email) can only be left by the old code; staging payments don't store the receipt email, so old staging contacts can't be told apart from there.
