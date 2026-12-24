@@ -514,3 +514,11 @@
 ## L0954 — 2026-12-24 — "No default tax" makes ShopView fail, and it is still no defect
 - With the company default tax switched off in the database (Dipesh), creating a work order and picking "This customer" both answer 500 and no message shows. ShopView itself never lets anyone switch the default tax off (400 "there must be one default tax at all times"), and the Ship To PRD always ends at "the organization's default tax". A state only a developer can make is our own set-up: `genuine_gate.py` refuses it. The test (10005708) is what needs a decision.
 #default-tax #500 #genuineness #ship-to
+
+## L0955 — 2026-12-24 — Before posting: does each picture itself show the claim? Four kinds that did not, and their fixes
+- **Confirm window instead of the result:** a step that clicks through "Are you sure" had its first picture at the window. `post_run70.py` now takes the last picture of the step (step-Nb.png) when the line says deleted / no longer listed / change is saved and / moves to.
+- **Boxes 50 points too high on printed documents:** the printout is A4, not Letter, and the page size is packed away inside the PDF, so the fallback 792 was used. `rules05.ts` now takes the height from the picture. Results posted before 24 Dec 13:00 UTC can carry such a box; the text on the page is right.
+- **Totals below the window edge:** run with `ST_H=1500` when a step names a tax or a total on the Finance tab.
+- **"Is listed" on the Taxes page was never asserted** (`taxRow` only returns the row, it does not check it), and the picture could show an empty loading table. `rules.ts` now waits for the row. A helper that returns a locator proves nothing: put `expect(...).toBeVisible()` around it.
+- One picture cannot show two pages: join the two pictures side by side (10007903 step 6).
+#picture #evidence #annotate #a4 #pdf #taxes #ship-to #posting

@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/printer-friendly-wo/PROJECT-STATE.md · playbook "INVOICE-DESIGN LANE — ROUTES AND CONTROLS"
 
-## Facts (13)
+## Facts (14)
 
+- Before posting: does each picture itself show the claim? Four kinds that did not, and their fixes · "Is listed" on the Taxes page was never asserted (taxRow only returns the row, it does not check it), and the picture could show an empty loading table. rules.ts now waits for the row. (L0955 · 2026-12-24)
 - A right result with a wrong picture: the comparison print wrote over the evidence picture (10005893) · Caught by looking at the picture before posting. rules11.ts now copies the first picture before the second print. (L0953 · 2026-12-24)
 - A claim carried from an old result went into a PO question unchecked; the QA lead caught it ("I doubt it") (L0900 · 2026-12-17)
 - Where a batch invoice is printed; AccountingHub list filters; boxing PDF blocks for pictures · Runner: run62/s19.mjs (ONLY=296724 | 296730 with WANT_LOC='South Dallas Service Center' | 396674). (L0810 · 2026-12-10)

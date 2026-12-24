@@ -43,6 +43,8 @@ def one(d):
             alt = sorted(glob.glob(f'{d}/step-*.png'), key=lambda p: int(re.search(r'step-(\d+)', p).group(1))); alt = [p for p in alt if int(re.search(r'step-(\d+)', p).group(1)) >= s]
             if not alt: return ('no picture', cid, [s])
             f = alt[0]
+        after = sorted(glob.glob(f'{d}/step-{s}[b-z].png'))   # 24 Dec 2026: "it is deleted / saved" is shown by the picture AFTER the confirm window, not by the window itself
+        if after and any(re.search(r'is deleted|are deleted|no longer listed|change is saved and|become one|moves to', l['was']) for l in L if l['step'] == s): f = after[-1]
         k += 1; pic[s] = k; ls = [l for l in L if share[l['step']] == s]; marks = []
         for l in ls:
             if ABS.search(l['was'].replace('No Tax Agency', '')): continue   # nothing to point at: the line says something is NOT there
