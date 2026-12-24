@@ -95,3 +95,28 @@ Learning check: playbook BV, one lessons row, two self-test lines added.
 - staging.portal.shopview.com runs the fix (Payment Methods page has company headings + "Saved for"; manifest cae40f6ae031). Production still old (fd2ea67b94bc). Staging app v26.52.3-236367c.
 - BLOCKED at sign-in 15:45 UTC: staging quick-login 401 sso_required with every saved session. Needs fresh cookies. Scripts for staging are in /tmp/sv12577s (local only).
 - 24 Dec: QA lead approved the +sv12577 email variations on staging and its portal, Stripe test mode only.
+- Recall: "staging portal login stripe card reader" -> used playbook §BO, §BU, §BV.
+- 24 Dec 15:55-16:15 UTC, staging portal cae40f6ae031, app v26.52.3-236367c, shop Foothills / Staging Heavy Duty. Fresh sv_sso_session from the QA lead (that cookie alone is enough).
+- Companies "ZZAUTOTEST SV12577 Staging A/B/D/E/F/H"; invoices S2-48917..48945; portal payments 658-675.
+
+| Check | Staging proof | Result |
+|---|---|---|
+| 1 | Staff paid B (661), then D contact's email changed; two more B payments after it (671 or 672 batch, 675 reader). New D login: no payments, no cards, receipt 661 = Not Found | PASS |
+| 2 | S2-48923: never asked who, no saved cards, no save option, Stripe asks for an email | PASS |
+| 3 | S2-48920 for Ana One, Mastercard saved: hers only, mail only to her | PASS |
+| 4 | S2-48917, S2-48938 | PASS |
+| 5 | 48921+48922 for Ana Two; 48942+48943 for B | PASS |
+| 6 | Reader: 48936 (A), 48945 (B); both paid after a few seconds; staff only | PASS |
+| 7 | Deposits on S2-48933 (A, 667) and S2-48932 (B, 665); no save option; staff only | PASS |
+| 8 | Cora: headings per company, only Visa 4242 offered for A, "Saved for ... Staging A", Mastercard kept | PASS |
+| 9 | E access off: E card and payments gone, A and F stay; access back on | PASS |
+| 10 | Cora pays F S2-48944, not accepted: sees it, no save option. Also Hal: paid for before access, sees only his after accepting | PASS |
+| 11 | Refund 662 (A) -> Ana One + shop; refund 661 (B) -> shop only | PASS |
+| 13 | Ana Two capitals only: unchanged. Ana One new email: new login and old login both empty | PASS |
+| Extra | Receipts 655-680 on each login: own only; staff all | PASS |
+
+- Not done: 12 (needs old code), ACH (off at this shop), Stripe account per location (org uses one shared account).
+- Limit: the "all receipts" read of Ana One was taken only after her email change (a script error lost the earlier one); her own list was read before it.
+- Pre-post gate: builds unchanged, ticket unchanged since 84772, 4 logins re-read; annotation check: 6 marks, 6 review crops viewed, all clean. Posted 84792 (11:14 CST), read back: panel, 14 table rows, 1 attachment; height fixed in place. Moved to Ready for Production.
+- Side effect: the staging shop's payment notification list has colleagues' addresses, so they got the mails for these test payments and refunds.
+- Left on staging: all of the above plus staff "Sam StaffAdmin" (Admin), and simulated reader "ZZ SV12577 reader" at Staging Heavy Duty.

@@ -1,0 +1,29 @@
+{panel:borderColor=#14823C|bgColor=#E3FCEF}
+*OVERALL QA STATUS: PASSED ON STAGING*
+{panel}
+The fix works on staging. A customer login no longer shows another company's payments, cards or receipts. I tested on [staging.portal.shopview.com|https://staging.portal.shopview.com] (ShopView build v26.52.3-236367c, with PR #586) on 24 December 2026, at Staging Heavy Duty, with Stripe test cards and newly made companies and logins.
+
+h3. The reported problem on staging
+A staff admin paid Company B, whose contact has no email. Then the email on that admin's own Company D contact was changed, and the new person signed in.
+!SV-12577-staging-result.png|width=1100,height=1044!
+_The shop sees Company B's payments (1 to 4). The Company D login sees no payments (5) and no cards (6), and Company B's receipt doesn't open from its direct link either._
+
+h3. What was checked on staging
+||#||Check||Result||
+|1|The reported problem is gone|{color:#14823C}*PASSED*{color}|
+|2|Staff pay a company whose contact has no email: no saved cards shown, no option to save the card, and only staff see the payment|{color:#14823C}*PASSED*{color}|
+|3|Staff pay for a chosen contact and save the card: only that contact sees the payment and the card, and gets the email|{color:#14823C}*PASSED*{color}|
+|4|A customer pays with their own saved card|{color:#14823C}*PASSED*{color}|
+|5|Two invoices paid at once, for a chosen contact and for the company with no email|{color:#14823C}*PASSED*{color}|
+|6|Card reader, for both companies: the invoices are paid, and only staff see the payments|{color:#14823C}*PASSED*{color}|
+|7|Deposit on a work order, for both companies: no option to save the card, and no customer login shows it|{color:#14823C}*PASSED*{color}|
+|8|One person in two companies: each company has its own heading and card, only that company's card is offered, and removing a card names the right company|{color:#14823C}*PASSED*{color}|
+|9|Portal access turned off for one company: its cards and payments go, the other company's stay|{color:#14823C}*PASSED*{color}|
+|10|Invitation not accepted yet: the payment works, the person sees it, and there is no option to save the card|{color:#14823C}*PASSED*{color}|
+|11|Refunds: the customer and the shop get an email, and only the shop when the contact has no email|{color:#14823C}*PASSED*{color}|
+|13|Email changes: capital letters only changes nothing. With a new email, neither the new nor the old login shows the old payments or cards|{color:#14823C}*PASSED*{color}|
+|Extra|Every receipt opened by its direct link from each customer login: only their own open|{color:#14823C}*PASSED*{color}|
+
+h3. Not checked on staging
+* *Check 12 (email changed before the fix):* it needs the old code, which staging no longer has. It passed on the QA site.
+* *Bank payments (ACH) and one Stripe account per location:* bank payments are switched off on staging, and all its locations share one Stripe account.

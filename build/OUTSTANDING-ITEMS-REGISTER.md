@@ -1662,4 +1662,4 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 | SV-12510 | 'only on QA environment' line added (Rule 128) | Milos / Chris wording |
 | SV-12135..12141, SV-11688 | QA assignee Mudassir — left to him (QA lead 10 Nov) | — |
 
-- **SV-12577 (24 Dec 2026, QA Complete):** nothing open from QA. Stefan confirmed the card reader behaviour (84768); Chris agreed to both of Stefan's questions (84772, 24 Dec 08:24 CST: past email changes, and removing the K.N.T. login's access to the other customer's card). Follow-up SV-14855 (deactivated/deleted staff keep portal access) is Open, assigned to Stefan Vukovic; how it should work is for Milos Vasic / Chris Ward.
+- **SV-12577 (24 Dec 2026, Ready for Production):** passed on staging (84792). Nothing open from QA. Not on Production yet. Follow-up SV-14855 (deactivated/deleted staff keep portal access) is In Progress with Stefan Vukovic.

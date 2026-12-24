@@ -6837,3 +6837,11 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - **New staff member by API:** `POST /api/iam/create {email, first_name, last_name, role_id, departments:[id], workplace_id}`; department ids from `GET /api/departments?workplace_id=`. An empty department gives 500. The invitation link is only in the mail's HTML. Find the person with `GET /api/staff?search=`.
 - **Deactivate on screen:** Settings -> Staff -> pencil at the row's end -> **Deactivate Account** (no second question for a plain user). **Delete** is refused once the person has task history.
 - One admin login at a time on production: a browser sign-in ends the API session (`session_expired`).
+
+### §BW — Portal payments on STAGING (proven 24 Dec 2026, SV-12577)
+- Sign-in needs only a fresh `sv_sso_session`; then `quick-login` admin. A new staff admin: §BU/§BV steps with cookie domain `.staging.shopview.com`.
+- Staging Heavy Duty is on Stripe test mode (one shared Canadian account, bank payments off). Service lines: `GET /api/work-orders/canned-lines?limit=100` (pick `total_parts` 0).
+- **Every payment and refund there also mails the shop's notification list, which holds colleagues' addresses** (portal: Settings: Payments > Payment Notifications). Keep test payments few and tell the QA lead.
+- After a card reader payment the invoice says Unpaid for a few seconds, then Paid: re-read before calling it a fault.
+- After a contact's email changes, the old login's first page can still show the old list for a moment: reload before judging.
+- Jira picture: always give `width` AND `height` in `!file.png|width=W,height=H!`; with width alone it was stored 183 high and squashed.
