@@ -15,7 +15,7 @@ for f in [a for a in sys.argv[1:] if not a.startswith('--')]:
     print(cid, outs)
     if '--dry' in sys.argv: continue
     if cid in led and '--force' not in sys.argv: print('already posted'); continue
-    r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': s['status'], 'comment': '\n'.join(s['lines']), 'version': 'v26.52.0-4188232', **({'defects': s['defects']} if s.get('defects') else {})}), f'{B}/run-items/{item[cid]}/results'])
+    r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': s['status'], 'comment': '\n'.join(s['lines']), 'version': __import__('re').search(r'build (v[0-9.]+-[0-9a-f]+)', s['lines'][0]).group(1), **({'defects': s['defects']} if s.get('defects') else {})}), f'{B}/run-items/{item[cid]}/results'])
     if 'id' not in r: sys.exit(f'{cid} NOT posted: {str(r)[:300]}')
     att = [c(['-X', 'POST', '-F', f'file=@{o};type=image/png', f"{B}/results/{r['id']}/attachments"]).get('id') for o in outs]
     led[cid] = {'result': r['id'], 'status': s['status'], 'pictures': att}; json.dump(led, open(LED, 'w'), indent=1); print('posted', cid, r['id'], att)

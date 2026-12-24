@@ -82,9 +82,9 @@ test,case,area,title,site,state,waiting_on,ticket
 383947,10005929,Add Address and Edit Address window,Deleting a saved address frees its Name for a new address that Save keeps,Test site,Passed,,
 383948,10005930,Add Address and Edit Address window,Renaming a saved address frees its old Name for a new address that Save keeps,Test site,Passed,,
 396623,10005931,Add Address and Edit Address window,"Add, delete, then rename to the freed Name in Edit Customer all save together",Test site,Passed,,
-712489,10007889,Add Address and Edit Address window,Two suites in the same building can both be saved,Test site,Failed,Developer fix (SV-14843),SV-14843
-712490,10007890,Add Address and Edit Address window,"The same suite in the same building is refused, however it is typed",Test site,Failed,Developer fix (SV-14843),SV-14843
-712491,10007893,Add Address and Edit Address window,"An address can't be edited onto another saved one, but another suite is fine",Test site,Failed,Developer fix (SV-14843),SV-14843
+712489,10007889,Add Address and Edit Address window,Two suites in the same building can both be saved,Test site,Passed,,
+712490,10007890,Add Address and Edit Address window,"The same suite in the same building is refused, however it is typed",Test site,Passed,,
+712491,10007893,Add Address and Edit Address window,"An address can't be edited onto another saved one, but another suite is fine",Test site,Passed,,
 370983,10005597,Tax on a Ship To address,"Taxes lists Default Tax Settings first, then the shop's taxes with rates",Test site,Passed,,
 370984,10005598,Tax on a Ship To address,An address used before with a tax brings that tax pre-selected,Test site,Passed,,
 370985,10005599,Tax on a Ship To address,A tax already picked is not replaced by the earlier tax,Test site,Passed,,
@@ -98,9 +98,9 @@ test,case,area,title,site,state,waiting_on,ticket
 371274,10005881,Tax on a Ship To address,Without Work orders Create & Edit editing a taxed address keeps its tax,Test site,Passed,,
 697858,10007815,Tax on a Ship To address,Edit Address keeps a saved Default Tax Settings and shows only the hint,Test site,Passed,,
 712480,10007881,Tax on a Ship To address,No Used before hint when the pre-selected tax was used on two streets,Test site,Passed,,
-712492,10007894,Tax on a Ship To address,Edit Address shows the Used before hint for the same street too,Test site,Failed,Developer fix (SV-14844),SV-14844
+712492,10007894,Tax on a Ship To address,Edit Address shows the Used before hint for the same street too,Test site,Passed,,
 712493,10007895,Tax on a Ship To address,The Used before hint appears once the user picks another tax,Test site,Failed,Developer fix (SV-14844),SV-14844
-712494,10007896,Tax on a Ship To address,"A tax picked before typing the address stays, and the hint shows",Test site,Failed,Developer fix (SV-14844),SV-14844
+712494,10007896,Tax on a Ship To address,"A tax picked before typing the address stays, and the hint shows",Test site,Passed,,
 712507,10007913,Tax on a Ship To address,The Used before line shows when it names another tax than the one filled in,Test site,Passed,,
 712508,10007914,Tax on a Ship To address,The Used before line goes away when you pick the tax it names,Test site,Failed,Developer fix (SV-14844),SV-14844
 712509,10007915,Tax on a Ship To address,Edit Address hides the Used before line while its own tax is the one named,Test site,Failed,Developer fix (SV-14844),SV-14844
@@ -143,14 +143,14 @@ test,case,area,title,site,state,waiting_on,ticket
 697861,10007808,Ship To on the work order and part sale Customer card,Picking a Ship To deleted in another tab is refused and keeps the old one,Test site,Passed,,
 697862,10007817,Ship To on the work order and part sale Customer card,Create Invoice at the top can't be used until a Ship To change has saved,Test site,Passed,,
 697872,10007818,Ship To on the work order and part sale Customer card,Create Invoice on the lines bar uses the Ship To just picked,Test site,Passed,,
-697873,10007827,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice after a Ship To change says why",Test site,Failed,Developer fix (SV-14845),SV-14845
+697873,10007827,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice after a Ship To change says why",Test site,Passed,,
 697874,10007828,Ship To on the work order and part sale Customer card,Create invoice in the work order's menu uses the Ship To just picked,Test site,Passed,,
 697875,10007830,Ship To on the work order and part sale Customer card,In history an older version with no customer address uses the current one,Test site,Passed,,
 712481,10007885,Ship To on the work order and part sale Customer card,"In history an older version shows a Ship To at another place, read-only",Test site,Passed,,
-712495,10007891,Ship To on the work order and part sale Customer card,A one-off address in another suite is accepted on a work order,Test site,Failed,Developer fix (SV-14843),SV-14843
-712496,10007898,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice on a part sale says why",Test site,Failed,Developer fix (SV-14845),SV-14845
-712510,10007910,Ship To on the work order and part sale Customer card,"After the no-connection message, the next Create Invoice click works",Test site,Failed,Developer fix (SV-14845),SV-14845
-712511,10007911,Ship To on the work order and part sale Customer card,"On a part sale, Create Invoice works after the no-connection message",Test site,Failed,Developer fix (SV-14845),SV-14845
+712495,10007891,Ship To on the work order and part sale Customer card,A one-off address in another suite is accepted on a work order,Test site,Passed,,
+712496,10007898,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice on a part sale says why",Test site,Passed,,
+712510,10007910,Ship To on the work order and part sale Customer card,"After the no-connection message, the next Create Invoice click works",Test site,Waiting for others,Chris: question 58 on his Ship To Questions page (what the Ship To field shows while there is no internet),
+712511,10007911,Ship To on the work order and part sale Customer card,"On a part sale, Create Invoice works after the no-connection message",Test site,Waiting for others,Chris: question 58 on his Ship To Questions page (what the Ship To field shows while there is no internet),
 371019,10005636,The Ship To list and copying another customer's address,The work order Ship To list shows every address with its tax,Test site,Passed,,
 371020,10005637,The Ship To list and copying another customer's address,A long saved address name ends in dots and its tax still shows,Test site,Passed,,
 371021,10005638,The Ship To list and copying another customer's address,Typing three letters in Name lists other customers' addresses,Test site,Passed,,
@@ -181,7 +181,7 @@ test,case,area,title,site,state,waiting_on,ticket
 371251,10005888,The Ship To list and copying another customer's address,Left-out addresses do not use up the five suggestions,Test site,Passed,,
 383936,10005921,The Ship To list and copying another customer's address,A copied address whose Name this customer already uses is refused,Test site,Passed,,
 712482,10007882,The Ship To list and copying another customer's address,A tax that comes with a picked suggestion is not replaced by an earlier tax,Test site,Passed,,
-712497,10007892,The Ship To list and copying another customer's address,Another customer's address in a different suite is still suggested,Test site,Failed,Developer fix (SV-14843),SV-14843
+712497,10007892,The Ship To list and copying another customer's address,Another customer's address in a different suite is still suggested,Test site,Passed,,
 371040,10005661,Ship To on the asset,Edit Asset shows Ship To reading This customer with its help line,Test site,Passed,,
 371041,10005662,Ship To on the asset,New Asset shows Ship To reading This customer with its help line,Test site,Passed,,
 371042,10005663,Ship To on the asset,The asset list names the customer's default beside This customer,Test site,Passed,,
@@ -392,14 +392,14 @@ test,case,area,title,site,state,waiting_on,ticket
 371163,10005801,Design,Design: Customer page shows the default Ship To with Change on its own line,Test site,Passed,,
 371164,10005802,Design,Design: Customer with no default Ship To shows no Ship To line,Test site,Passed,,
 371165,10005803,Design,Design: Without Customers Create & Edit the Ship To line shows with no Change,Test site,Passed,,
-371166,10005804,Design,Design: Change opens the Ship To window with the help line above the field,Test site,Failed,"Developer fix (SV-14835, SV-14836)","SV-14835, SV-14836"
+371166,10005804,Design,Design: Change opens the Ship To window with the help line above the field,Test site,Passed,,
 371167,10005805,Design,Design: Ship To window asks before closing after a new pick,Test site,Passed,,
 371168,10005806,Design,Design: New Customer shows Ship To after Bill Invoices To,Test site,Passed,,
 371169,10005807,Design,Design: Edit Customer shows Ship To with its help line,Test site,Passed,,
-371170,10005808,Design,"Design: Edit Customer Ship To list shows rows, check mark and pencils",Test site,Failed,Developer fix (SV-14835),SV-14835
+371170,10005808,Design,"Design: Edit Customer Ship To list shows rows, check mark and pencils",Test site,Passed,,
 371171,10005809,Design,Design: Counter Sale's Edit Customer has no Ship To field,Test site,Passed,,
-371172,10005810,Design,Design: Typing a name in Add Address lists other customers' addresses,Test site,Failed,Developer fix (SV-14838),SV-14838
-371173,10005811,Design,Design: A picked suggestion fills the window and shows the Copied from line,Test site,Failed,Developer fix (SV-14838),SV-14838
+371172,10005810,Design,Design: Typing a name in Add Address lists other customers' addresses,Test site,Passed,,
+371173,10005811,Design,Design: A picked suggestion fills the window and shows the Copied from line,Test site,Passed,,
 371174,10005812,Design,Design: A new address held in Edit Customer is listed before Save,Test site,Passed,,
 371175,10005813,Design,Design: Add Address window shows its fields in order,Test site,Passed,,
 371176,10005814,Design,Design: State/Province searches as you type and Country pins Canada and US,Test site,Passed,,
@@ -420,10 +420,10 @@ test,case,area,title,site,state,waiting_on,ticket
 371191,10005829,Design,Design: On a phone the Ship To list and Add Address fit one column,Test site,Passed,,
 371192,10005830,Design,Design: Work order Customer card shows Ship To under Bill To with a hint line,Test site,Passed,,
 371193,10005831,Design,Design: Card Ship To reading This customer has no hint line,Test site,Passed,,
-371194,10005832,Design,Design: Work order Ship To list is 320 pixels wide with the tax on line 2,Test site,Failed,Developer fix (SV-14833),SV-14833
+371194,10005832,Design,Design: Work order Ship To list is 320 pixels wide with the tax on line 2,Test site,Passed,,
 371195,10005833,Design,Design: Long and special-character names stay inside the Ship To list and card,Test site,Waiting for others,Chris: question 57 on his Ship To Questions page (a very long Ship To name is cut off on the customer card),
 371196,10005834,Design,Design: Work order Add Address shows the Save to customer checkbox ticked,Test site,Passed,,
-371197,10005835,Design,Design: Other customers' addresses are suggested in a work order's Add Address,Test site,Failed,Developer fix (SV-14838),SV-14838
+371197,10005835,Design,Design: Other customers' addresses are suggested in a work order's Add Address,Test site,Passed,,
 371198,10005836,Design,Design: A one-off Ship To sits right after the customer row with its pencil,Test site,Passed,,
 371199,10005837,Design,Design: Without Customers Create & Edit the work order list shows no pencils,Test site,Passed,,
 371200,10005838,Design,"Design: Without Customers Create & Edit, Add Address has no Save checkbox",Test site,Passed,,
@@ -440,18 +440,18 @@ test,case,area,title,site,state,waiting_on,ticket
 371211,10005849,Design,Design: Part sale Customer card shows Bill To then Ship To,Test site,Passed,,
 371212,10005850,Design,Design: Counter Sale part sale lists only the customer row and Add Address,Test site,Passed,,
 371213,10005851,Design,Design: Asset page shows Ship To after Drivetrain,Test site,Passed,,
-371214,10005852,Design,Design: Edit Asset shows Ship To above Notes with its help line,Test site,Failed,"Developer fix (SV-14834, SV-14836)","SV-14834, SV-14836"
-371215,10005853,Design,Design: New Asset shows Ship To on This customer with its help line,Test site,Failed,"Developer fix (SV-14834, SV-14836)","SV-14834, SV-14836"
+371214,10005852,Design,Design: Edit Asset shows Ship To above Notes with its help line,Test site,Passed,,
+371215,10005853,Design,Design: New Asset shows Ship To on This customer with its help line,Test site,Passed,,
 371216,10005854,Design,Design: Asset Ship To list shows the customer default and no pencils,Test site,Passed,,
 371217,10005855,Design,Design: A held address in Edit Asset shows checked with a pencil until Save,Test site,Passed,,
 371218,10005856,Design,Design: Edit Asset hides Ship To when there is nothing to pick,Test site,Passed,,
 371219,10005857,Design,"Design: Picking only, the asset list has no Add Address and no pencils",Test site,Passed,,
 371220,10005858,Design,"Design: Modern invoice prints separate Bill To, Ship To and Remit boxes",Test site,Passed,,
-371221,10005859,Design,"Design: Customer, Bill To and Ship To print a full-width Ship To banner",Test site,Failed,Developer fix (SV-14837),SV-14837
+371221,10005859,Design,"Design: Customer, Bill To and Ship To print a full-width Ship To banner",Test site,Passed,,
 371222,10005860,Design,Design: Modern and legacy estimates print the current Ship To,Test site,Passed,,
 371223,10005861,Design,Design: Part sale invoice prints the Ship To box and block,Test site,Passed,,
-371224,10005862,Design,Design: Batch invoice adds the Ship To block beside Bill To,Test site,Failed,Developer fix (SV-14839),SV-14839
-371225,10005863,Design,Design: Credit memo prints Credit To and Ship To side by side,Test site,Failed,Developer fix (SV-14839),SV-14839
+371224,10005862,Design,Design: Batch invoice adds the Ship To block beside Bill To,Test site,Passed,,
+371225,10005863,Design,Design: Credit memo prints Credit To and Ship To side by side,Test site,Passed,,
 371226,10005864,Design,Design: Part sale credit prints Credit To and Ship To boxes,Test site,Passed,,
 371227,10005865,Design,Design: Print Work Order shows a Ship To row after Company,Test site,Passed,,
 371228,10005866,Design,Design: Long and special-character Ship To names stay inside printed blocks,Test site,Passed,,
@@ -459,10 +459,10 @@ test,case,area,title,site,state,waiting_on,ticket
 371230,10005868,Design,Design: Sales Tax Collected shows a Ship To column after Customer,Test site,Passed,,
 371231,10005869,Design,Design: Edit Customer with no saved addresses shows both fields on This customer,Test site,Passed,,
 371232,10005870,Design,Design: Documents with no Ship To print as they did before,Test site,Passed,,
-371233,10005871,Design,Design: Ship To lists are readable in dark mode,Test site,Failed,"Developer fix (SV-14833, SV-14840)","SV-14833, SV-14840"
-371234,10005872,Design,Design: Add Address and the customer card are readable in dark mode,Test site,Failed,Developer fix (SV-14838),SV-14838
+371233,10005871,Design,Design: Ship To lists are readable in dark mode,Test site,Passed,,
+371234,10005872,Design,Design: Add Address and the customer card are readable in dark mode,Test site,Passed,,
 371235,10005873,Design,Design: Opening and closing the card Ship To list leaves the card in place,Test site,Passed,,
-371236,10005874,Design,Design: Long and special-character customer names stay inside the suggestions,Test site,Failed,Developer fix (SV-14838),SV-14838
+371236,10005874,Design,Design: Long and special-character customer names stay inside the suggestions,Test site,Passed,,
 371237,10005875,Design,Design: A long Ship To city keeps the Sales Tax report columns in place,Test site,Passed,,
 371238,10005878,Design,Design: Add Address from New Customer starts on the Country picked there,Test site,Passed,,
 371264,10005876,Design,Design: Printed Ship To city line keeps the postal code whole,Test site,Passed,,
@@ -492,7 +492,7 @@ test,case,area,title,site,state,waiting_on,ticket
 712504,10007897,Not runnable by a manual tester,"Create Invoice shows once why the Ship To did not save, then creates it",Test site,Failed,Developer fix (SV-14845),SV-14845
 712505,10007905,Not runnable by a manual tester,In Canada a refunded credit's credit memo keeps the invoice's Ship To,QuickBooks test site,Passed,,
 712506,10007906,Not runnable by a manual tester,In the US a refunded credit's credit memo keeps the invoice's Ship To,QuickBooks test site,Passed,,
-712515,10007912,Not runnable by a manual tester,"Continue shows the not-created message once, then creates the invoice",Test site,Passed,,
+712515,10007912,Not runnable by a manual tester,"Continue shows the not-created message once, then creates the invoice",Test site,Failed,Developer fix (SV-14845),SV-14845
 697895,10007840,To be Run On Staging,In Canada a This customer invoice still shows the customer's own shipping,Staging,Waiting for Staging,Ship To to reach Staging,
 697896,10007841,To be Run On Staging,In Canada a credit with This customer reaches QuickBooks as before Ship To,Staging,Waiting for Staging,Ship To to reach Staging,
 697897,10007842,To be Run On Staging,In the US a part sale and its credit reach QuickBooks as before Ship To,Staging,Waiting for Staging,Ship To to reach Staging,

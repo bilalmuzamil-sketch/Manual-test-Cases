@@ -1,0 +1,23 @@
+{
+ "case": "10007912",
+ "status": 5,
+ "defects": "SV-14845",
+ "lines": [
+  "**Failed at step 2** - Ship To test site (sv13430.qa.shopview.com), build v26.52.2-901dfd2, 24 Dec 2026.",
+  "- **Step 2: the next click on Continue makes no invoice.** (Screenshot 1)",
+  "- How to see it: make a Ship To change fail to save (done in the test browser only) on a job whose discount is larger than its subtotal. Click Create Invoice, then Continue. After the message has gone, click Create Invoice and Continue again.",
+  "- Fails against: Ship To PRD v40, S5-E3: \"Either message shows once: the next click on Create Invoice or Continue creates the invoice with the Ship To the field shows.\"",
+  "- What changed since the last run: this worked in the build before (v26.52.0). It stopped working in this build.",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14845"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s19fm-070515/run-10007912-·-Continue-sh-06c65-e-then-creates-th-c10007912/step-2.png",
+   "title": "Step 2 · After the second try",
+   "marks": [
+    "2905,175,240,75:bad:Step 2: no invoice was made. Create Invoice still shows."
+   ]
+  }
+ ]
+}

@@ -4,7 +4,7 @@ Failed / Blocked are written by hand with post_hand.py. Ledger results/posted.js
 import csv, glob, json, os, re, subprocess, sys
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
-H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(f'{H}/../../..'); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
+H = os.path.dirname(os.path.abspath(__file__)); BUILD = os.environ.get('ST_BUILD') or subprocess.run("curl -s -m 20 https://sv13430.qa.shopview.com | grep -oE 'v[0-9]+\\.[0-9.]+-[0-9a-f]+' | head -1", shell=True, capture_output=True, text=True).stdout.strip() or sys.exit('no build read from the site'); ROOT = os.path.abspath(f'{H}/../../..'); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
 sec = sys.argv[1]; DRY = '--dry' in sys.argv; ONLY = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
 RES = f'{H}/results'; os.makedirs(RES, exist_ok=True); PICS = '/tmp/claude-0/st-pics'; os.makedirs(PICS, exist_ok=True); LED = f'{RES}/posted.json'
 posted = json.load(open(LED)) if os.path.exists(LED) else {}; judged = json.load(open(f'{H}/judged.json')) if os.path.exists(f'{H}/judged.json') else {}
@@ -54,7 +54,7 @@ def one(d):
         r = subprocess.run(['/usr/bin/python3', f'{ROOT}/build/testing-tools/annotate_v2.py', f, out, '--title', ttl, '--scale', '2'] + marks, capture_output=True, text=True)
         if not os.path.exists(out): return ('annotate failed', cid, [r.stderr[-200:]])
     when = datetime.fromtimestamp(os.path.getmtime(f'{d}/result.json'), timezone.utc).strftime('%d %b %Y, %H:%M UTC'); title = re.sub(r'^SV-\d+ - ', '', cs['title'])
-    site = 'sv13430' if cid == '10005769' else plan.get(cid, {}).get('site', 'sv13430'); body = [f'Passed - Ship To test site ({site}.qa.shopview.com), build v26.52.0-4188232, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
+    site = 'sv13430' if cid == '10005769' else plan.get(cid, {}).get('site', 'sv13430'); body = [f'Passed - Ship To test site ({site}.qa.shopview.com), build {BUILD}, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
     for l in L:
         o = J.get(f"{l['step']}.{l['k']}") or l.get('seen'); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + o + ' ') if o else ''}→ Verified (Screenshot {pic[share[l['step']]]})")
     sx = 'x' + j['stamp']; body.append(f'- Names on the screenshots carry "{sx}" after the number, because every run makes its own records.')
@@ -78,7 +78,7 @@ def one(d):
     if DRY: return ('DRY', cid, [k])
     if '--retext' in sys.argv:
         r = c(['-X', 'PATCH', '-H', 'Content-Type: application/json', '--data', json.dumps({'comment': txt}), f"{B}/results/{posted[cid]['result']}"]); return ('retext', cid, [str(r)[:160]])
-    r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': 1, 'comment': txt, 'version': 'v26.52.0-4188232'}), f"{B}/run-items/{j['item']}/results"])
+    r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': 1, 'comment': txt, 'version': BUILD}), f"{B}/run-items/{j['item']}/results"])
     if 'id' not in r: return ('POST FAILED', cid, [str(r)[:200]])
     att = [c(['-X', 'POST', '-F', f'file=@{o};type=image/png', f"{B}/results/{r['id']}/attachments"]).get('id') for _, o, _, _ in jobs]
     posted[cid] = {'item': j['item'], 'result': r['id'], 'pictures': len(att), 'missing_att': sum(1 for a in att if not a), 'at': when}; json.dump(posted, open(LED, 'w'), indent=1); return ('posted', cid, [len(att), posted[cid]['missing_att']])

@@ -429,3 +429,20 @@
 - Changing a location with no tax = 400 "Missing required parameter"; creating a location with no tax = 201, but the server fills in some tax of the organization by itself; deleting a tax that a location uses = 400; a brand-new organization gives its location "Exempt".
 - So only a developer (old data) can make it: Ship To tests 10005708, 10005906 wait for that. Proof scripts: `ship-to/e2e/tests/25-, 26-, 28-, 30-*.spec.ts`.
 - #location #tax #developer-record #ship-to → L0938, L0939
+
+## L0941 — 2026-12-24 — A new build arrives with "Ready for QA" defects: how to retest fast without a false verdict (Ship To, 11 defects in one morning)
+- **Read Jira AND the build number first;** a new build restarts the site: the first 5 minutes give "quick-login answered HTTP 503" and pages that load for 60 s. A run that failed then is run again, never judged.
+- **Retest every test of the ticket, not only the ticket's own picture:** SV-14845 looked fixed (the message shows) but its test's next step (the second click makes the invoice) fails, and the fix broke Continue, which had worked. Two tickets were half fixed.
+- **"Nothing happened after a click" is checked three ways before it is a fault:** slower clicks (9 s apart), the requests the page sends, and a control run where nothing fails (`ship-to/e2e/tests/33-second-click.spec.ts`, MODE=route|abort|clean). The served code (tools/chunks.py) then showed why.
+- **My own faults found on the way:** a set-up rule that skipped "the same address with Address 2 …" (10007893); a wait for the spinner that never stops while offline, so the message had faded before the picture (`calm()` in engine.ts now waits 0.7 s when offline).
+- **An address added in Edit Customer does not fill the Ship To field:** PRD S1-R10 "A new saved address is never the default until it is picked." Tests 10007889 step 12 and 10007890 step 14 say otherwise; the wording is the fault, not the app.
+- **TMS:** a posted result and its attachments can be neither edited nor deleted (404/405). Look at EVERY picture before posting; a wrong one means posting the result again.
+- **Marks on printed pages** (PDF pictures) come out too high: place them by hand as fractions (`run70` boxes) and look at the picture.
+- **Jira:** `executeWrite editJiraIssue` with `responseFields` keeps the answer to one line; the plain editJiraIssue tool returns the whole ticket.
+- #retest #new-build #ready-for-qa #half-fixed #ship-to → L0939, L0475
+
+## L0942 — 2026-12-24 — Sales Tax Collected: issuing a credit does not add a credit row; how to ask the report directly
+- A credit issued from an invoice (paid or unpaid) is "Unapplied" and the report shows nothing for it; using it on ANOTHER invoice, or reversing it while unapplied, adds nothing either (all seen 24 Dec, build v26.52.2). No credit row exists for the whole quarter at South Dallas or Fort Worth.
+- Ask the report's own data: `GET /api/reporting/sales-tax-report?dateRange=today|this_month…&search=<invoice number>` → `credits`, `creditTax`, `rowType`, `shipTo` per row (`ship-to/e2e/tests/35-tax-report-search.spec.ts`). Do not walk a whole year of it: it slows the whole test site.
+- The customer's Invoices tab stores the type as "credit" and only shows it as "Credit": match with /credit/i.
+- #sales-tax #credit #applied #report #ship-to → L0937

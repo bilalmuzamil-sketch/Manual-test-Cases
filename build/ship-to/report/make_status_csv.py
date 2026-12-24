@@ -20,6 +20,7 @@ for r in csv.DictReader(open('../run70/PLAN.csv')):
     s, w = r['status'], ''
     if s == 'Passed': st = 'Passed'
     elif s == 'Failed': st, w = 'Failed', 'Developer fix' + (f' ({ticket})' if ticket else '')
+    elif s == 'Blocked' and r['case'] in HOLD: st, w = 'Waiting for others', HOLD[r['case']]   # run, and only a person's answer is missing (24 Dec 2026)
     elif s == 'Blocked': st, w = 'Blocked', 'See the comment in the test run'
     elif title.startswith('Staging - '): st, w = 'Waiting for Staging', 'Ship To to reach Staging (the address suggestions work there, not on the test site)'
     elif r['case'] in HOLD: st, w = 'Waiting for others', HOLD[r['case']]

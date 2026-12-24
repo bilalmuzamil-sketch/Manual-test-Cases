@@ -15,3 +15,9 @@ Each passed genuine_gate.py first (tickets/<folder>/GENUINE.json).
 | [SV-14845](https://shopview.atlassian.net/browse/SV-14845) | SV-13631 | Create Invoice: neither "Invoice not created" message (PRD v37/v38, S5-E3); Continue does it right — not in the build yet, filed to track it (Rule 112.10) | 10007827, 10007897, 10007898, 10007910, 10007911 Failed |
 
 Looked at and NOT filed: Edit Asset "no message" (my picture was late: the red message does show) · "Delete Address" window title (the app uses both styles, requirements silent) · batch invoice in the older layout (the design says so).
+
+## Retest 24 Dec 2026, build v26.52.2-901dfd2
+- **QA Complete** (comment with pictures, label QAcomplete): SV-14833, SV-14834, SV-14835, SV-14836, SV-14837, SV-14838, SV-14839, SV-14840, SV-14843.
+- **Half fixed, still Open** (comment "QA Status: Failed" with what is left): SV-14844 (the grey line does not hide when its own tax is picked: 10007895, 10007914, 10007915) · SV-14845 (after "could not be saved" the next Create Invoice / Continue makes no invoice: 10007897, 10007912; Continue worked in the build before).
+- 10007910, 10007911 Blocked on Chris's question 58 only.
+
