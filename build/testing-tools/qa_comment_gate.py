@@ -12,14 +12,15 @@ Exit 0 = may post, 1 = refused (reasons printed).
 (data-type="media" with a data-id) in a draft that has not been posted, unless --edit-of-posted is given (moving media that is already attached),
 and counts --inline-files N as the pictures that will be appended.
 After posting, read the issue's attachment list back: it must hold every picture.
-Usage: python3 build/testing-tools/qa_comment_gate.py <comment.html|.md|.txt> [--inline-files N] [--edit-of-posted]   ·   --selftest"""
+Rule 170 (24 Dec 2026): a Failed comment must @mention the developer; --half-fixed also wants the opening sentence that points to the previous comment.
+Usage: python3 build/testing-tools/qa_comment_gate.py <comment.html|.md|.txt> [--inline-files N] [--half-fixed] [--edit-of-posted]   ·   --selftest"""
 import re, sys, html, os, tempfile
 
 
 GREEN = re.compile(r'<strong>\s*<span style="color:\s*#36b37e">\s*\(PASSED\b[^)]*\)\s*</span>\s*</strong>|<span style="color:\s*#36b37e">\s*<strong>\s*\(PASSED\b[^)]*\)\s*</strong>\s*</span>', re.I)  # either order: Jira stores span>strong
 
 
-def judge(raw, inline_files=0, edit_of_posted=False):
+def judge(raw, inline_files=0, edit_of_posted=False, half_fixed=False):
     text = html.unescape(re.sub(r'<[^>]+>', '\n', raw)); lines = [l.strip() for l in text.splitlines() if l.strip()]
     bad = []
     first = re.sub(r'[*_→\->\s]+', ' ', lines[0]).strip() if lines else ''
@@ -38,6 +39,8 @@ def judge(raw, inline_files=0, edit_of_posted=False):
     other = {'Passed': ('FAILED', 'BLOCKED'), 'Failed': ('PASSED', 'BLOCKED'), 'Blocked': ('PASSED', 'FAILED')}.get(st, ())
     for o in other:
         if re.search(r'\(%s\b' % o, text): bad.append(f'says {st} but lists a ({o}) check — one status per comment (Rule 162): move it to its own comment')
+    if st == 'Failed' and not re.search(r'data-type="mention"|\[~[^\]]+\]|(^|\s)@[A-Z][a-z]+', raw): bad.append('a Failed comment must @mention the assigned developer (Rule 170)')
+    if st == 'Failed' and half_fixed and not re.search(r'everything that has been fixed is confirmed in the previous comment', text, re.I): bad.append('a half-fixed ticket: the comment must open with "Everything that has been fixed is confirmed in the previous comment (checks …). What still needs a fix is listed below." (Rule 170)')
     if st == 'Blocked':
         if not re.search(r'data-type="mention"|\[~[^\]]+\]|(^|\s)@[A-Z][a-z]+', raw): bad.append('a Blocked comment must @mention the people who can unblock it (Rule 162)')
         if not re.search(r'information needed|what is needed', text, re.I): bad.append('a Blocked comment must carry an "Information needed" list: one complete ask per person (Rule 162)')
@@ -57,6 +60,8 @@ def selftest():
         ('refuse Blocked with a passed check', f'<p>→ QA Status: Blocked</p>{site}<ol><li>a (PASSED)</li><li>b (BLOCKED)</li></ol>{pic}<p>Information needed:</p>{ment}', False),
         ('refuse Blocked without a mention', f'<p>→ QA Status: Blocked</p>{site}<ol><li>b (BLOCKED)</li></ol>{pic}<p>Information needed: something</p>', False),
         ('refuse Blocked without the asks', f'<p>→ QA Status: Blocked</p>{site}<ol><li>b (BLOCKED)</li></ol>{pic}<p>{ment} please look</p>', False),
+        ('refuse Failed without a mention', f'<p>→ QA Status: Failed</p>{site}<ol><li>a (FAILED)</li></ol>{pic}', False),
+        ('accept Failed with a mention', f'<p>→ QA Status: Failed</p>{site}<p>{ment}</p><ol><li>a (FAILED)</li></ol>{pic}', True),
         ('refuse no status line', f'<p>Retest done</p>{site}{pic}', False),
         ('refuse no picture', f'<p>→ QA Status: Passed</p>{site}', False),
     ]
@@ -75,6 +80,6 @@ if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == '--selftest': sys.exit(selftest())
     a = sys.argv[1:]; raw = open(a[0], encoding='utf-8').read()
     nf = int(a[a.index('--inline-files') + 1]) if '--inline-files' in a else 0
-    bad, pics = judge(raw, nf, '--edit-of-posted' in a)
+    bad, pics = judge(raw, nf, '--edit-of-posted' in a, '--half-fixed' in a)
     if bad: print('REFUSED (Rules 154/162):\n- ' + '\n- '.join(bad)); sys.exit(1)
     print(f'OK (Rules 154/162): status line, link, date, {pics} picture(s)')
