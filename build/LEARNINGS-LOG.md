@@ -518,7 +518,8 @@
 ## L0955 — 2026-12-24 — Before posting: does each picture itself show the claim? Four kinds that did not, and their fixes
 - **Confirm window instead of the result:** a step that clicks through "Are you sure" had its first picture at the window. `post_run70.py` now takes the last picture of the step (step-Nb.png) when the line says deleted / no longer listed / change is saved and / moves to.
 - **Boxes 50 points too high on printed documents:** the printout is A4, not Letter, and the page size is packed away inside the PDF, so the fallback 792 was used. `rules05.ts` now takes the height from the picture. Results posted before 24 Dec 13:00 UTC can carry such a box; the text on the page is right.
-- **Totals below the window edge:** run with `ST_H=1500` when a step names a tax or a total on the Finance tab.
+- **Totals below the window edge** (about 45 work-order tests): `engine.ts` now scrolls to the document's Total before the picture whenever a line of the step names a tax or a total on the Finance tab. (`ST_H` works only together with a window size the test names.)
+- Results already posted with a wrong box: `run70/fix_a4_boxes.py` moves the box in the kept run (picture and time stay), then `post_run70.py --force` with that run's own `ST_BUILD`; 31 were posted again that way without running anything.
 - **"Is listed" on the Taxes page was never asserted** (`taxRow` only returns the row, it does not check it), and the picture could show an empty loading table. `rules.ts` now waits for the row. A helper that returns a locator proves nothing: put `expect(...).toBeVisible()` around it.
 - One picture cannot show two pages: join the two pictures side by side (10007903 step 6).
 - In search words: marks / boxes too high on a printed invoice picture, A4 page height, misplaced mark on a PDF.
