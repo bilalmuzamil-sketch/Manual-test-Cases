@@ -1033,19 +1033,23 @@ st-p11-dark-lists-1-dark.png
 [img]
 STEPS:
 - Open work order "ST-D-33-1" (type its number in the search box at the top of the page and click its row in the results).
+ - Rest the mouse pointer on the name in the "Ship To" field of the Customer card for a few seconds.
  - Click the "Ship To" field on the Customer card.
  - Press Escape.
 EXPECTED:
 Step 1:
- - The card's Ship To value stays inside the card: it wraps or ends in "…", never running past the card's right edge or over the hint line "200 Main Street, Fort Saskatchewan".
+ - The card's Ship To value stays inside the card: it ends in "…", never running past the card's right edge or over the hint line "200 Main Street, Fort Saskatchewan".
 Step 2:
+ - The full name "ST-D-33 NorthernPlainsHeavyTruckAndTrailerServiceYardNumberThree" shows in a small box by the field, as it does for a long Bill To name.
+Step 3:
  - Each long name shows on one line ending in "…"; no name runs over the row below or past the list's right edge.
  - Line 2 of each row wraps if needed, and "GST (5%)" is fully visible on every row.
  - The special-character name shows &, ', [less-than sign], [greater-than sign] and the double quote exactly as typed.
-Step 3:
+Step 4:
  - The list closes and the card looks as it did in step 1.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
-AUTOMATION: HOLD - the requirements do not say how a very long Ship To name shows on the work order Customer card; released when Chris answers question 57 on the Ship To Questions page
+Based on Ship To PRD version 41, S5-R2 (story SV-13631): "A name too long for the field ends in "…", and the full name shows on hover or tap, as Bill To does."
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
+AUTOMATION: READY
 
 ### item 371196 · case 10005834 · Design: Work order Add Address shows the Save to customer checkbox ticked
 PRE:

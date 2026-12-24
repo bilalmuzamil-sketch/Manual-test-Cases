@@ -35,3 +35,4 @@ Looked at and NOT filed 24 Dec: two red messages in Edit Asset ("Name already us
 Correction 24 Dec 14:38 UTC: the two red messages in Edit Asset ARE filed (SV-14862). The window shows both for any refused save, but Chris's message of 24 Dec 14:15 UTC asks for one.
 
 24 Dec 15:28 UTC: SV-14861 widened (title, steps, second picture): the same STREET ("Already saved as …") is refused again after correcting it too, seen twice (ST-TS-7550, ST-TS-21942; `e2e/tests/65-street-after-refusal.spec.ts`), control saves, Edit Asset right. Reported by the QA lead. No test covers the street case yet.
+24 Dec 15:35 UTC: test 10007918 (same street) added to run 70, Failed with SV-14861; SV-14859 now also says that resting the mouse on the name shows nothing (second picture).

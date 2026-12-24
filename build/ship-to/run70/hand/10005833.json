@@ -1,10 +1,9 @@
 {"case":"10005833","status":5,"defects":"SV-14859","lines":[
-"**Failed at step 1** - Ship To test site (sv13430.qa.shopview.com), build v26.52.2-9d4c7d0, 24 Dec 2026.",
+"**Failed at steps 1 and 2** - Ship To test site (sv13430.qa.shopview.com), build v26.52.2-9d4c7d0, 24 Dec 2026.",
 "- **Step 1: the long Ship To name is cut off in the middle of a word, with no \"…\".** The card shows \"… Northern Pla\" and nothing says that the name goes on. (Screenshot 1)",
-"- Bill To just above it has an equally long name and ends in \"…\", as it should.",
-"- The same happens on a part sale.",
-"- How to see it: pick a saved address with a long name in the Ship To field of a work order, then look at the Customer card.",
+"- **Step 2: resting the mouse on the Ship To name shows nothing.** The full name of a long Bill To shows in a small box in the same way. (Screenshot 2)",
+"- How to see it: pick a saved address with a long name in the Ship To field of a work order, look at the Customer card, then rest the mouse on the name.",
 "- Fails against: Ship To PRD v41, S5-R2: \"A name too long for the field ends in \"…\", and the full name shows on hover or tap, as Bill To does.\"",
 "- What to do: run this test again when the ticket is fixed.",
 "Follow the status here https://shopview.atlassian.net/browse/SV-14859"],
-"pics":[{"src":"/tmp/claude-0/shipto/tl.png","title":"Step 1 · Customer card on a work order and on a part sale","marks":[]}]}
+"pics":[{"src":"/tmp/claude-0/shipto/tl.png","title":"Step 1 · Customer card on a work order and on a part sale","marks":[]},{"src":"/tmp/claude-0/shipto/tl2.png","title":"Step 2 · The mouse rests on the name","marks":[]}]}

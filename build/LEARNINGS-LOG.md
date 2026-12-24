@@ -559,3 +559,10 @@
 - **Company switches of both sites side by side:** `GET /api/organizations/settings` (test "settings" in spec 63). Staging 24 Dec: requireReview, requireMileage, requireVendorInvoiceNumber all off; the test site has all three on. Internal Work Orders on at Staging.
 - In search words: before records Staging still there, QuickBooks choose your company, compare company settings Staging test site.
 #staging #before-records #quickbooks #sign-in #settings #ship-to → L0934
+
+## L0961 — 2026-12-24 — "Hover shows nothing in my browser" was my mouse on the wrong spot: tooltips DO show headless
+- Earlier the same day I hovered the middle of the Bill To label box and got no tooltip, and wrote hover off as not testable. The tooltip hangs on the NAME itself: find the smallest element whose text (or input value) is the name, move the mouse in steps onto it, wait 2 seconds (`ship-to/e2e/tests/66-long-name-hover.spec.ts`). Bill To then shows its full name; Ship To shows nothing (SV-14859 step 2). Always hover a control that must show one.
+- "Rest the mouse pointer on the name …" is now an engine step (`e2e/rules21.ts`), with "ends in …" read from the element's own style.
+- **Test site sign-in ended 24 Dec 15:27 UTC although a new one had come at 15:01:** the "new" test-site value was of the same Google session. The Staging value of the same message opens the test site too. Try every value he sent before asking for another.
+- In search words: tooltip does not show headless, hover full name, sign-in ended early, Staging sign-in works on the test site.
+#hover #tooltip #headless #long-name #sign-in #ship-to

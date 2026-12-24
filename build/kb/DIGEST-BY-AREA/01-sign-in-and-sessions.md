@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §A. Auth & session · playbook "THE THREE-COOKIE LADDER ON A QA BRANCH API HOST" · playbook "CORRECTION 2026-09-17 — sv_sso_session DOES EXPIRE" · build/SITE-FACTS.md (sign-in per site) · build/skills/14-ACCESS-RESILIENCE.md · build/ENVIRONMENT-CREDENTIALS.md
 
-## Facts (95)
+## Facts (96)
 
+- "Hover shows nothing in my browser" was my mouse on the wrong spot: tooltips DO show headless · Always hover a control that must show one. (L0961 · 2026-12-24)
 - A learning only counts when it can be found again: save, then PROVE it (QA lead, this session) · His words: "whatever I learn … is always used when needed … it becomes not useable for whatever reason costing us to learning the same thing again is not acceptable." For THIS session's rule book only (Rule 119). (L0935 · 2026-12-24)
 - QuickBooks: the reusable kit (testing-tools/qbo) — keep one signed-in browser, read records, compare the tax report before/after · Read a record: read.mjs "<case>|<number>|Invoice|<customer>" (also Credit Memo, Cheque in Canada, Check in the US); for credits only the digits after the dash are searched. (L0934 · 2026-12-24)
 - Getting ready for a new suite (Ship To, run 70) in minutes: what to read, and three checks that need no sign-in · TMS results of a run test: GET /run-items/{item}/results (not /runs/{run}/items/{item}/results → 404). (L0929 · 2026-12-23)
