@@ -62,3 +62,20 @@ Companies ZZAUTOTEST SV12577 Company A / B / D / E. Logins: Staff (a new shop ad
 - 7 PASS: $50 on 19886, no save option, no customer sees it.
 - 8: C has one card per company under its own heading; paying 19856 offers only Visa, 19874 only Mastercard.
 - 10 PASS (19889 Company F, not accepted): pays, sees it, no save option. 9 PASS: Company E access off -> its card, payment, receipt and invoice link gone; A and F stay; access on -> back.
+- 8 PASS: remove window says "Saved for: Iron Ridge ... Company E"; only that card removed. (A login with one company shows no "Saved for" line.)
+- 11 PASS: refund of 19882 -> A1 and shop mailed; refund of 19877 -> shop only. Needed Stripe balance first: test card 4000 0000 0000 0077.
+- 12 PASS second half: after A3 added a card, both older payments disappear from A3; staff still open both receipts.
+- 13 PASS: A2 (given a card + payment first) unchanged by a capitals-only change. A1 new email: one invitation, new login sees no cards, payments or receipts; old login empty.
+- Extra PASS: full replay on the fix (staff also a Company D contact, pays Company B, contact's email changes, new person accepts): new login sees nothing.
+- Extra PASS: contact without portal access, staff pays for them, access then turned on: ONE invitation, own payment visible after accepting.
+- Extra PASS: staff can't press Next without choosing a contact. Typing A1's email on the Stripe page gives A1 nothing. Quick Charge lands on no login. Staff's Payment Methods view matches.
+- Final matrix (12 logins x receipts 43-72): each customer opens only their own; staff all (matrix-final).
+- ShopView: all paid invoices show Paid, balance 0. QuickBooks not connected on this branch.
+- G (two old payments): two headings, Visa only under Company E although saved while paying Company A. Same person, no leak. Stefan (84766) expected one shared heading IF both used one Stripe customer.
+- Not possible here: bank payment (Canadian Stripe account, card only); one Stripe account per location (shop has one shared account); deleting a contact whose company has vehicles.
+- MISMATCH with the handoff: check 6 says pay at the reader "for A1" and A1 sees it. No reader screen asks who (single, several invoices). PayNowButton/BatchPaymentModal/TerminalPaymentStep not in PR #586's diff, so same as before the fix. Payment paid and visible to staff only.
+
+## Separate finding, not from this PR (unverified on production)
+Deleting a staff member in ShopView does not remove their staff access to the customer portal. Deleted 12:43 UTC (gone from the staff list); the open session kept the shop's payments, and a fresh sign-in after a password reset also worked at 12:44. The portal has no handler for staff removal (app/Jobs/Webhook has contact/invoice/org/avatar only; same 7 files on main). Jira search: no ticket found. The person also had an accepted Company D contact. Because of this, "former staff must accept an invitation first" from the PR could not be tested.
+
+Recall: portal login, Stripe reader, deposit -> used playbook BU.
