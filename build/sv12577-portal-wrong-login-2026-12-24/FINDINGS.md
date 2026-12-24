@@ -69,7 +69,7 @@ Companies ZZAUTOTEST SV12577 Company A / B / D / E. Logins: Staff (a new shop ad
 - Extra PASS: full replay on the fix (staff also a Company D contact, pays Company B, contact's email changes, new person accepts): new login sees nothing.
 - Extra PASS: contact without portal access, staff pays for them, access then turned on: ONE invitation, own payment visible after accepting.
 - Extra PASS: staff can't press Next without choosing a contact. Typing A1's email on the Stripe page gives A1 nothing. Quick Charge lands on no login. Staff's Payment Methods view matches.
-- Final matrix (12 logins x receipts 43-72): each customer opens only their own; staff all (matrix-final).
+- Final matrix (11 logins x receipts 43-72): each customer opens only their own; staff all (matrix-final).
 - ShopView: all paid invoices show Paid, balance 0. QuickBooks not connected on this branch.
 - G (two old payments): two headings, Visa only under Company E although saved while paying Company A. Same person, no leak. Stefan (84766) expected one shared heading IF both used one Stripe customer.
 - Not possible here: bank payment (Canadian Stripe account, card only); one Stripe account per location (shop has one shared account); deleting a contact whose company has vehicles.
