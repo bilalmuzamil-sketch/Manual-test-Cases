@@ -11,7 +11,7 @@ MAX = {INDEX: 24000, CORE: 130000}   # the old 738 KB CLAUDE.md was cut off on l
 rd = lambda p: open(os.path.join(ROOT, p), encoding='utf-8', errors='replace').read()
 
 def sources():
-    pats = [INDEX, REG, 'build/APP-ACTIONS-PLAYBOOK.md', 'build/LEARNINGS-LOG.md', 'build/PO-QUESTIONS-OPEN.md', 'build/tms/*.md', 'build/skills/*.md', 'build/rules/RULES-*.md', 'build/*/PROJECT-STATE.md', 'build/founder-mode/*/PROJECT-STATE.md',
+    pats = [INDEX, REG, 'build/APP-ACTIONS-PLAYBOOK.md', 'build/LEARNINGS-LOG.md', 'build/PO-QUESTIONS-OPEN.md', 'build/OUTSTANDING-ITEMS-REGISTER.md', 'build/tms/*.md', 'build/skills/*.md', 'build/rules/RULES-*.md', 'build/*/PROJECT-STATE.md', 'build/founder-mode/*/PROJECT-STATE.md',
             'build/**/PATH-MAP.md', 'build/founder-mode/*/*LEDGER*.md', 'build/OBSERVED-UI-LABELS-*.md', 'build/testing-tools/*.py', 'build/testing-tools/*.mjs']
     out = []
     for p in pats:
@@ -27,7 +27,7 @@ def find(words, top=12):
         if code: lines = lines[:25]
         block, start, blocks = [], 0, []
         for i, l in enumerate(lines + ['# end']):
-            if (l.startswith('#') and not code) or l.startswith('| L-') or i == len(lines):
+            if (l.startswith('#') and not code) or l.startswith('| L-') or (l.startswith('| ') and 'OUTSTANDING' in f) or i == len(lines):
                 if block: blocks.append((start, block))
                 block, start = [], i
             block.append(l)
