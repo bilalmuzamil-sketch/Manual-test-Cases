@@ -1,0 +1,8 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026, 02:41 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Invoices printed together each print their own Ship To. → Passed
+- Step 1: The invoices list opens. → Verified (Screenshot 1)
+- Step 2: Both invoices are selected. → Verified (Screenshot 2)
+- Step 3: The PDF holds both invoices. → Verified (Screenshot 3)
+- Step 3: The first invoice (ST-S11-26-1) prints no Ship To. Seen: Page 1, the first invoice, has only a Bill To; there is no Ship To on it. → Verified (Screenshot 3)
+- Step 3: The second invoice (ST-S11-26-2) prints "Ship To" with "ST-S11-26 Yard" and "1126 Water Street" in its address row, in the older invoice layout: "Legacy design and batch invoice: Ship To is added to the row" (S11-R6). Seen: Page 2, the second invoice, prints "Ship To" with the yard's name and "1126 Water Street" in the row beside Bill To. It stands at the right edge; that is a separate fault, already reported: https://shopview.atlassian.net/browse/SV-14839 → Verified (Screenshot 3)
+- Names on the screenshots carry "x4323" after the number, because every run makes its own records.

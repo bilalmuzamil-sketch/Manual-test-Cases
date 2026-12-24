@@ -558,7 +558,7 @@
    ],
    "2": [
     "The Edit Asset window opens.",
-    "It has no \"Merge\" button either: two assets become one only when the VIN is changed here to one another asset already has."
+    "It has no \"Merge\" button either."
    ],
    "3": [
     "The window closes and both assets are still there."
@@ -1058,7 +1058,7 @@
  {
   "id": "10007907",
   "item": "712512",
-  "title": "Completing a work order with another customer's VIN does not merge assets",
+  "title": "Completing a work order with another customer's VIN merges the two assets",
   "pre": [
    "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Work Orders).",
    "Have a customer created for this test, \"ST-V38-6 Shop\", with a saved Ship To address \"ST-V38-6 Yard\" (3806 Main Street, Vernon, British Columbia V1T 4D6) and an asset \"ST-V38-6 Unit A\" with no VIN and Ship To \"ST-V38-6 Yard\".",
@@ -1073,10 +1073,10 @@
    "Type any number in Mileage if it is asked.",
    "Click \"Finish Work Order\".",
    "Click \"Add To Customer\".",
-   "Click \"Are You Sure?\".",
+   "Click \"Are You Sure?\". If the app then asks for the mileage, type any number and click \"Finish Work Order\".",
    "Open the customer page of \"ST-V38-6 Shop\" (Customers in the top menu, then click the name).",
    "Click the Assets tab.",
-   "Click the row of \"ST-V38-6 Unit A\"."
+   "Click the row of \"ST-V38-6 Unit B\"."
   ],
   "exp": {
    "1": [
@@ -1104,10 +1104,10 @@
     "The customer page opens."
    ],
    "9": [
-    "Both \"ST-V38-6 Unit A\" and \"ST-V38-6 Unit B\" are listed: the two assets were not merged."
+    "\"ST-V38-6 Unit B\" is listed and \"ST-V38-6 Unit A\" is not: \"When the VIN belongs to another customer's asset and the user picks \"Add To Customer\" while completing a work order, the two assets merge, the same as in Edit Asset.\" (S7-R10, version 40)"
    ],
    "10": [
-    "The asset details show \"Ship To: ST-V38-6 Yard\"."
+    "The asset details show \"Ship To: ST-V38-6 Yard\": \"The kept asset keeps its Ship To; it takes the merged asset's only when it has none.\" (S7-R10)"
    ]
   }
  },

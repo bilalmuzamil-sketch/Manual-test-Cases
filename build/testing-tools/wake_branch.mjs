@@ -10,12 +10,15 @@ import fs from 'fs';
 const { chromium } = pw;
 const branch = process.argv[2] || 'sv9315';
 const maxMin = Number(process.argv[3] || 6);
-const PORT = fs.readFileSync('/tmp/atlassian/bridge-port.txt','utf8').trim();
+// 24 Dec 2026: the bridge may not run in this machine — then use the machine's own proxy (HTTPS_PROXY), else the page is chrome-error and nothing wakes
+import net from 'net'; const PORT = fs.existsSync('/tmp/atlassian/bridge-port.txt') ? fs.readFileSync('/tmp/atlassian/bridge-port.txt','utf8').trim() : '';
+const alive = PORT && await new Promise((r) => { const k = net.connect(Number(PORT), '127.0.0.1', () => { k.destroy(); r(true); }); k.on('error', () => r(false)); });
+const PROXY = alive ? `http://127.0.0.1:${PORT}` : process.env.HTTPS_PROXY || process.env.https_proxy;
 const log=(...a)=>console.log(new Date().toISOString().slice(11,19),...a);
 
 const b = await chromium.launch({
   executablePath: process.env.CHROME_BIN || '/opt/pw-browsers/chromium-1194/chrome-linux/chrome',
-  headless:true, proxy:{server:`http://127.0.0.1:${PORT}`},
+  headless:true, proxy:{server:PROXY},
   args:['--no-sandbox','--ignore-certificate-errors']});
 const c = await b.newContext({ignoreHTTPSErrors:true});
 const p = await c.newPage();

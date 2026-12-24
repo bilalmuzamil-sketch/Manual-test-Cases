@@ -822,7 +822,7 @@ Step 3:
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
-### item 697855 · case 10007809 · The browser's Back button does not close Edit Customer
+### item 697855 · case 10007809 · The browser's Back button closes Edit Customer, as in every window today
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
  - Have a customer created for this test, "ST-TP-7 Shop".
@@ -836,11 +836,12 @@ Step 1:
 Step 2:
  - The Edit Customer window opens.
 Step 3:
- - The Edit Customer window stays open: going back a page never closes it.
+ - The Edit Customer window closes and the page you were on before the customer page opens.
+Decision 24 Dec 2026 (QA lead): Back works as in every window of the app today. Question 55 is with Chris Ward.
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
-### item 697856 · case 10007810 · The browser's Back button does not close New Work Order
+### item 697856 · case 10007810 · The browser's Back button closes New Work Order, as in every window today
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
 STEPS:
@@ -853,7 +854,8 @@ Step 1:
 Step 2:
  - The New Work Order window opens.
 Step 3:
- - The New Work Order window stays open: going back a page never closes it.
+ - The New Work Order window closes and the page you were on before the work order list opens.
+Decision 24 Dec 2026 (QA lead): Back works as in every window of the app today. Question 55 is with Chris Ward.
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 

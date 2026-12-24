@@ -1015,6 +1015,7 @@ STEPS:
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
  - Double-click "ST-T6 Yard" in the list.
+ - If another page opened (the second click can land on the asset link behind the list), open work order ST-T6 again: type its number in the search box at the top of the page and click its row in the results.
  - Click the Finance tab.
  - Click the three dots at the top right of the work order (on its Lines tab), then "Audit Log" (the "Work Order Log" window opens).
 EXPECTED:
@@ -1025,13 +1026,16 @@ Step 2:
 Step 3:
  - The list opens with "ST-T6 Yard" in it.
 Step 4:
- - The field reads "ST-T6 Yard".
- - One toast shows, reading "Tax changed to ST-T6 HST (12%)."; no second toast follows.
+ - The list closes.
+ - If the work order stays open, one toast shows, reading "Tax changed to ST-T6 HST (12%)."; no second toast follows. If the asset page opens, no toast shows.
 Step 5:
- - The tax is "ST-T6 HST": $12.00 on $100.00, total $112.00.
+ - The "Ship To" field of work order ST-T6 reads "ST-T6 Yard".
 Step 6:
+ - The tax is "ST-T6 HST": $12.00 on $100.00, total $112.00.
+Step 7:
  - Exactly one "Ship To changed" entry is there: "This customer → ST-T6 Yard · 1806 Water Street · Kelowna, British Columbia V1Y 9P7".
  - Exactly one tax change entry is there, from the location's tax to "ST-T6 HST".
+Decision 24 Dec 2026 (QA lead): the second click may open the asset page, as it does with the Bill To list today. Question 56 is with Chris Ward.
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 

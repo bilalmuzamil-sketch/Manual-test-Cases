@@ -1,0 +1,12 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026, 02:43 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Double-clicking a Ship To address makes one change and one log entry. → Passed
+- Step 1: Work order ST-T6 opens. → Verified (Screenshot 1)
+- Step 2: The "Ship To" field reads "This customer". → Verified (Screenshot 2)
+- Step 3: The list opens with "ST-T6 Yard" in it. → Verified (Screenshot 3)
+- Step 4: The list closes. → Verified (Screenshot 4)
+- Step 4: If the work order stays open, one toast shows, reading "Tax changed to ST-T6 HST (12%)."; no second toast follows. If the asset page opens, no toast shows. → Verified (Screenshot 4)
+- Step 5: The "Ship To" field of work order ST-T6 reads "ST-T6 Yard". → Verified (Screenshot 5)
+- Step 6: The tax is "ST-T6 HST": $12.00 on $100.00, total $112.00. → Verified (Screenshot 6)
+- Step 7: Exactly one "Ship To changed" entry is there: "This customer → ST-T6 Yard · 1806 Water Street · Kelowna, British Columbia V1Y 9P7". → Verified (Screenshot 7)
+- Step 7: Exactly one tax change entry is there, from the location's tax to "ST-T6 HST". → Verified (Screenshot 7)
+- Names on the screenshots carry "x2577" after the number, because every run makes its own records.

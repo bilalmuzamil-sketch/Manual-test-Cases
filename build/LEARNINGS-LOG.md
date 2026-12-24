@@ -373,3 +373,13 @@
 - **A posted TMS result comment cannot be edited** (PATCH /results/<id> answers 404): post a corrected result on top.
 - **A QuickBooks cookie export that cannot work can be told before trying it:** `pageProperties` naming `accounts.intuit.com/app/sign-in`, a host-only cookie of `accounts.intuit.com`, and `analytics_session_id.last_access` hours old mean it was copied from Intuit's sign-in page, not from an open company (his 23 Dec 21:20 UTC export: six ways in, all landed on the sign-in page). Ask for the export from the tab where the company's home page is open, sent straight away.
 - **Ship To: the story's status never holds back a defect** (QA lead 23 Dec, Rule 112.9).
+
+## L0933 — 2026-12-24 — Ship To: 13 tests reworded and passed, three moved to Staging, and "waiting for others" checked person by person
+- **Before asking the PO, read his question page AND the live requirements again:** the question I was about to ask (units merged by "Add To Customer") had been asked by the build verification session and answered 7 hours earlier; the page had moved from v38 to v40. The version is in `getConfluenceContent` → `snapshotToken` ("v:40").
+- **"Waiting for others" needs three facts per test: who, what, and proof that they were told** (Slack / the page). Checked on 24 Dec: 4 tests waited on changes that were only in the requirements and 2 on a record nobody had asked for.
+- **Google address suggestions are a widget my text search cannot see** (no `.pac-item`): judge by the picture. They work on Staging, not on QA sites (revoked key).
+- **Escape "does nothing" in New / Edit Customer = the window is still loading its lists** (~4 s at the first opening after a page load; the X is blocked too; closes at once afterwards). A developer's mocked copy has no loading, so he cannot reproduce it. Proof: `e2e/tests/22-escape-when.spec.ts`, `23-escape-loading.spec.ts`. Vary the WAIT before calling a key "ignored".
+- **QA site asleep: `wake_branch.mjs` died without the old bridge**; it now falls back to HTTPS_PROXY. quick-login 403 = asleep (302 to sleep.qa), ~90 s to wake.
+- **Adding a "Decision …" line to a test's Expected: `make_cases.py` must skip it**, or it is read as one more expected result of the last step.
+- Reword by exact, once-only replacements and read back (`ship-to/run70/edit_tests.py`); then fetch, make cases, rules (`rules22.ts`), run, look, post.
+- #ship-to #run-70 #reword #chris #waiting #escape #sleep → L0932, L0644
