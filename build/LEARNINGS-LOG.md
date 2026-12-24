@@ -530,4 +530,5 @@
 - **How it was settled:** record at the click what lies under the pointer, and when the save was sent / answered / cut off (`e2e/tests/56-double-click.spec.ts`). 24 of 24 tries saved.
 - **Real behaviour found on the way:** leave the work order for the asset page before the save ends and a red "Not found. Please try to resolve this." shows, because the page asks for the work order with the asset's number (`GET /api/work-orders/view/<asset id>` 400). Saved all the same. Bill To does it too (`e2e/tests/57-leave-while-saving.spec.ts`), Contact does not. No requirement covers it: not filed, added to Chris's question 56.
 - **The gate can be fooled by its own form:** `genuine_gate.py` accepted a remark written in the "quote" field. The quote field holds the requirement's own words or stays empty.
+- In search words: red Not found message shows after leaving the work order while the change is still saving.
 #double-click #lost-change #page-reload #not-found #bill-to #ship-to #genuineness #slow-site
