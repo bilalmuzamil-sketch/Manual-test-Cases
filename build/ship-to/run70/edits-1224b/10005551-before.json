@@ -1,0 +1,8 @@
+{
+ "id": 10005551,
+ "title": "If saving a customer fails its new addresses are not kept",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Customers \u2192 Create &amp; Edit&#039;.</li><li>This check needs the customer&#039;s save to fail, which a tester cannot cause from the screen.</li></ul>",
+ "steps": "<ol><li>In Edit Customer, add a Ship To address &#34;ST-S1-26 Yard&#34; and click &#34;Save&#34; while the customer save fails.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The app&#039;s standard error toast shows and the Edit Customer window stays open.</li><li>&#34;ST-S1-26 Yard&#34; is not saved to the customer: nothing is half saved.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026</p>",
+ "version_no": 3
+}

@@ -1,0 +1,26 @@
+{
+ "case": "10005779",
+ "status": 1,
+ "lines": [
+  "Passed - Ship To test site (sv13430.qa.shopview.com) with its customer portal, build v26.52.2-9d4c7d0, 24 Dec 2026, 11:26 UTC.",
+  "- What the test checks holds: the invoice data the portal reads includes the Ship To. → Passed",
+  "- Step 1: the data the portal loads for invoice S13430-24240 holds its Ship To: \"ST-S15-1x7704 Yard\", 1501 Ellis Street, Kelowna, British Columbia, V1Y 9J1, Canada. → Verified (Screenshot 1)",
+  "- Step 1: it is read-only. The invoice page shows the Ship To in the printed invoice and offers nothing to change it. → Verified (Screenshot 2)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/portal/data.png",
+   "title": "Step 1 · The Ship To in the data the portal loads",
+   "marks": [
+    "60,270,700,560:good:The invoice's Ship To, complete"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/portal/run-1-2-full.png",
+   "title": "Step 1 · The same invoice in the portal",
+   "marks": [
+    "1700,1100,860,200:good:Ship To in the printed invoice; nothing to change it"
+   ]
+  }
+ ]
+}

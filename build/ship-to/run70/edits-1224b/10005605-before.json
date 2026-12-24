@@ -1,0 +1,8 @@
+{
+ "id": 10005605,
+ "title": "Setting a Ship To tax without the permission is refused",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Customers \u2192 Create &amp; Edit&#039; but not &#039;Work orders \u2192 Create &amp; Edit&#039;.</li><li>This check needs a save request with a tax, which the window never sends for this user (Taxes is disabled).</li></ul>",
+ "steps": "<ol><li>Send a Ship To address save that sets a tax.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Refused with &#34;You need permission to change a work order&#039;s tax to set the tax on a Ship To.&#34;</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026</p>",
+ "version_no": 3
+}

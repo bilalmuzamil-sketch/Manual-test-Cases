@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/printer-friendly-wo/PROJECT-STATE.md · playbook "INVOICE-DESIGN LANE — ROUTES AND CONTROLS"
 
-## Facts (12)
+## Facts (13)
 
+- A right result with a wrong picture: the comparison print wrote over the evidence picture (10005893) · Caught by looking at the picture before posting. rules11.ts now copies the first picture before the second print. (L0953 · 2026-12-24)
 - A claim carried from an old result went into a PO question unchecked; the QA lead caught it ("I doubt it") (L0900 · 2026-12-17)
 - Where a batch invoice is printed; AccountingHub list filters; boxing PDF blocks for pictures · Runner: run62/s19.mjs (ONLY=296724 | 296730 with WANT_LOC='South Dallas Service Center' | 396674). (L0810 · 2026-12-10)
 - Read the existing ticket's comments before re-diagnosing: the QA PDF 30-second limit was already confirmed there · Before measuring a failure that resembles an open ticket: listJiraIssueComments on that ticket first (Rule 140 check 5 is also where the cause is often written). (L0691 · 2026-11-12)

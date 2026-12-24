@@ -1,0 +1,8 @@
+{
+ "id": 10005771,
+ "title": "A failed QuickBooks sync of a Ship To invoice goes to the Unexported report",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039;, &#039;Work orders \u2192 Create &amp; Edit&#039;, &#039;Invoicing &amp; payments \u2192 View&#039;, &#039;Invoicing &amp; payments \u2192 Create &amp; Edit&#039; and &#039;See Financial Data&#039;.</li><li>The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.</li><li>This check needs the QuickBooks sync to fail, which a tester cannot cause on purpose.</li></ul>",
+ "steps": "<ol><li>Create an invoice with a Ship To while the sync fails.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The invoice appears in the Unexported report.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026</p>",
+ "version_no": 3
+}

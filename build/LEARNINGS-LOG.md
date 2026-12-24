@@ -496,3 +496,21 @@
 ## L0951 — 2026-12-24 — How to make a real No Charge work order, and the first switch-on of Internal Work Orders
 - **Real No Charge work order:** Internal Work Orders must be switched on the FIRST time on the screen (Settings → Work Orders → toggle → "Do This Later"; the server answers 409 otherwise), later by request; a category in `POST /api/internal-work-orders/categories {list:"no_charge",name,requires_original_work_order:false,quickbooks_accounts:[]}`; then the work order menu "Convert to No Charge" (`rules11.ts`).
 #no-charge #internal-work-orders #switch #work-order #convert-to-no-charge
+
+## L0952 — 2026-12-24 — "The server accepts it although the person has no permission": can a person do it on the screen? Take the permission away while the window is open
+- **Question:** a request sent behind the screen adds a Ship To address for a person without Customers > Create & Edit (test 10005678). Real defect or not?
+- **Test through the screen** (`ship-to/e2e/tests/54-permission-taken-away.spec.ts`): the person has Edit Asset open with a new address typed; an admin unticks the permission on Roles & Permissions; the person clicks Save. ShopView signs the person out the moment the role changes ("Session expired, please log in again." / "Failed to save asset."), nothing is saved. So nobody can reach it on the screen, and `genuine_gate.py` refuses the ticket (check 9, SV-11276).
+- Editing a role: open `/administration/roles-permissions/<role id>/edit`, tick/untick, Save, then "Confirm Permission Updates" > Confirm.
+- Role users of ROLE_USERS are enrolled at South Dallas only: `ST_WORKPLACE="South Dallas"`; at Fort Worth the server answers 403 location_access_revoked.
+- 10005678 had been a false Passed on 23 Dec: the refusal came from a missing VIN, not from the permission. A refusal proves the rule only when its message names that rule.
+#permission #role #server #behind-the-screen #genuineness #session-expired #ship-to
+
+## L0953 — 2026-12-24 — A right result with a wrong picture: the comparison print wrote over the evidence picture (10005893)
+- The test prints twice (with a Ship To, then with "This customer" to compare). Both prints use the same file name, so the picture showed the document WITHOUT Ship To under a "prints the Ship To" line. Caught by looking at the picture before posting. `rules11.ts` now copies the first picture before the second print.
+- Always look at the contact sheet (`cs.py`) of every picture before posting, also when the script says ok.
+- Never edit `lanes_new_tester.sh` while it runs: bash reads it line by line and starts the old queue again.
+#picture #evidence #print #comparison #ship-to
+
+## L0954 — 2026-12-24 — "No default tax" makes ShopView fail, and it is still no defect
+- With the company default tax switched off in the database (Dipesh), creating a work order and picking "This customer" both answer 500 and no message shows. ShopView itself never lets anyone switch the default tax off (400 "there must be one default tax at all times"), and the Ship To PRD always ends at "the organization's default tax". A state only a developer can make is our own set-up: `genuine_gate.py` refuses it. The test (10005708) is what needs a decision.
+#default-tax #500 #genuineness #ship-to

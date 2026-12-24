@@ -1,0 +1,21 @@
+{
+ "case": "10005678",
+ "status": 2,
+ "lines": [
+  "**Blocked at step 1** - Ship To test site (sv13430.qa.shopview.com), build v26.52.2-9d4c7d0, 24 Dec 2026, 12:00 UTC. It waits for the QA lead's decision.",
+  "- **Step 1: the server does not refuse it.** A person who may only view customers can still add a Ship To address behind the screen. Both ways were accepted and both addresses were saved. (Screenshot 1)",
+  "- On the screen this person cannot do it: \"Add Address\" does not show.",
+  "- The requirement says: \"Without 'Customers → Create & Edit', \"Add Address\" and the edit icon on unsaved rows are absent, and the server refuses adding an address.\" (Ship To PRD v40, S7-N2)",
+  "- The Passed result of 23 Dec was wrong: that request was refused because of a missing VIN, not because of the permission.",
+  "- What to do: nothing for now. It becomes Failed with a ticket, or Passed, when the QA lead has decided."
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/portal/perm.png",
+   "title": "Step 1 · What was sent and what the test site answered",
+   "marks": [
+    "60,342,1960,236:bad:Accepted, although this person may not add addresses"
+   ]
+  }
+ ]
+}

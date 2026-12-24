@@ -33,6 +33,8 @@ export const ROLE_USERS = {
   // Ship To (23 Dec 2026): a full-permission person who can reach the test location only; and one with the other permission gaps its tests name
   oneloc:     { role: 'ZZ ST OneLoc',     off: [],                   email: 'zz.st.oneloc@qa.shopview.local' },
   noaparcust: { role: 'ZZ BT NoAPARCust', off: ['apar', 'custView'], email: 'zz.bt.noaparcust@qa.shopview.local' },
+  // Ship To 10005678: its Customers > Create & Edit is taken away while an Edit Asset window is open (24 Dec 2026)
+  addrperm:   { role: 'ZZ ST AddrPerm',   off: ['invView', 'psCE'],  email: 'zz.st.addrperm@qa.shopview.local' },
 } as const;
 export type RoleKey = keyof typeof ROLE_USERS;
 
@@ -40,7 +42,7 @@ const coll = (d: any): any[] => (Array.isArray(d) ? d : d?.collection ?? []);
 async function findStaff(s: Session, email: string) { return coll((await call(s, '/api/staff?limit=200&search=' + encodeURIComponent(email))).j?.data).find((x: any) => String(x.email).toLowerCase() === email); }
 
 /** Index of a permission switch/checkbox on the open role page (the SMALLEST block holding the row text — a large ancestor matches every row). */
-const idxOf = (page: Page, spec: Spec) => page.evaluate((spec) => {
+export const idxOf = (page: Page, spec: Spec) => page.evaluate((spec) => {
   const ts = [...document.querySelectorAll('[role=switch], [role=checkbox]')];
   const lab = (t: Element) => { let r: any = t; for (let k = 0; k < 4 && r.parentElement; k++) { r = r.parentElement; if (r.innerText.trim().length > 3) break; } return r.innerText.replace(/subdirectory_arrow_right/g, '').replace(/\s+/g, ' ').trim(); };
   if (spec.sw) { const ex = ts.findIndex((t) => t.getAttribute('role') === 'switch' && lab(t) === spec.sw); return ex >= 0 ? ex : ts.findIndex((t) => t.getAttribute('role') === 'switch' && lab(t).startsWith(spec.sw + ' ')); }

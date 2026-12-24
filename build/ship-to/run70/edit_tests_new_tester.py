@@ -60,7 +60,6 @@ OLD = {   # Bill To (run 62) and Credit Terms (run 66)
  '10000935': {P: [('"Location B" has no Remit To set.', '"Location B" ' + SELF)]}, '10005339': {P: [('"Location B" has no Remit To set.', '"Location B" ' + SELF)]},
  '10005391': {P: [('Make sure the test location has no Remit To set.', 'Make sure the test location ' + SELF)]}, '10005399': {P: [('Make sure the test location has no Remit To set.', 'Make sure the test location ' + SELF)]},
  '10006545': {},
- '723885': {'title': 'Switching location keeps the same terms, counts and default', S: [('with the location switcher at the top right.', 'with the location switcher at the top right, then open the Credit Terms page again (switching location opens another page).')], X: [('The page reloads and shows exactly the same rows', 'Credit Terms shows exactly the same rows')]},
  '723900': {X: [('are the same six as before the release (App Settings, Service, Parts, Finance, Data Import, View/Manage Wages).', 'are the same seven as before the release (App Settings, Service, Parts, Finance, Integrations, Data Import, View/Manage Wages).')]},
  '723991': {S: [('Press Escape.', 'Click an empty part of the page.')]}, '723992': {S: [('Press Escape.', 'Click an empty part of the page.')]},
  '724011': {S: [('Click "Cancel".', 'Click the X at the top right of the window (if it asks "Are you sure you want to close this dialog?", click "Close").')]},
@@ -74,7 +73,7 @@ def rep(t, a, b, esc=True):
     if esc: a, b = q(a), q(b)
     if a == '<li>': return t.replace(a, b, 1), 1
     return t.replace(a, b), t.count(a)
-NOTAIL = '10007838 10007839 10007905 10007906 10005779 10005698 10006539 10007911'.split()   # not run again on this build: their closing line stays
+NOTAIL = '10007838 10007839 10007905 10007906 10005698 10006539 10007911 10005483 10005413 10005425 10005525 10005359 10000935 10005339 10005391 10005399 10006545'.split()   # not run again on this build: their closing line stays
 TAIL = re.compile(r'<p>(?:Last checked against build|Partly checked against build|Not yet checked against)[^<]*</p>(\s*(?:<p>AUTOMATION: [^<]*</p>)?)')
 def tail(i, t):
     """the closing lines: the build it was last checked on; an old 'not available on the build' becomes READY; a HOLD stays"""

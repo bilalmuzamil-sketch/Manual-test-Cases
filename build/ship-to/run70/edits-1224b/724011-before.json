@@ -1,0 +1,8 @@
+{
+ "id": 724011,
+ "title": "New Customer checks the name only after typing or on Save",
+ "preconditions": "<ul><li>Sign in as an Admin at the test location.</li><li>Start on the Customers page (click Customers in the top menu).</li></ul>",
+ "steps": "<ol><li>Click &#34;New Customer&#34;.</li><li>Click the Credit Terms dropdown without typing a name.</li><li>Press Escape.</li><li>Type &#34;x&#34; in Customer Name.</li><li>Delete the x.</li><li>Click the Credit Limit field.</li><li>Click &#34;Cancel&#34;.</li><li>Click &#34;New Customer&#34;.</li><li>Click Save without typing anything.</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The &#34;New Customer&#34; window opens.</li></ul><p>Step 2:</p><ul><li>No &#34;Customer name is a required field&#34; message shows.</li></ul><p>Step 3:</p><ul><li>The dropdown closes.</li></ul><p>Step 4:</p><ul><li>The name reads x.</li></ul><p>Step 5:</p><ul><li>The Name field is empty.</li></ul><p>Step 6:</p><ul><li>The message &#34;Customer name is a required field&#34; shows under the name.</li></ul><p>Step 7:</p><ul><li>The window closes.</li></ul><p>Step 8:</p><ul><li>The &#34;New Customer&#34; window opens.</li></ul><p>Step 9:</p><ul><li>The message &#34;Customer name is a required field&#34; shows and the customer is not created.</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 5
+}

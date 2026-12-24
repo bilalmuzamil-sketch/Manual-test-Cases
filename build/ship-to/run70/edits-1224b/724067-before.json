@@ -1,0 +1,8 @@
+{
+ "id": 724067,
+ "title": "Staging - A customer with a blank term counts as COD and gets no warning",
+ "preconditions": "<p>Customer records from before the Credit Terms release (blank term; COD or Credit Hold still holding an old credit limit) are not available on the QA branch, will be tested on Staging environment</p><ul><li>Sign in as an Admin at the test location.</li><li>Have customer A, from before the release, with a blank credit term, a credit limit of $500.00 and unpaid invoices totalling $600.00.</li><li>Start on the Work Orders page (click Work Orders in the top menu).</li></ul>",
+ "steps": "<ol><li>Click &#34;Create Work Order&#34;.</li><li>Pick customer A as the customer.</li><li>Click &#34;Save&#34; in the New Work Order window.</li></ol>",
+ "expected": "<p>Step 1:</p><ul><li>The New Work Order window opens.</li></ul><p>Step 2:</p><ul><li>The window shows customer A as the customer.</li></ul><p>Step 3:</p><ul><li>No over-credit confirmation opens.</li><li>The New Work Order goes straight on as for any customer.</li></ul><p></p><p>Last checked against build v26.48.1-ab5ea0b (QA site sv-11638-credit-te-fedc26) on 12/3/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 8
+}

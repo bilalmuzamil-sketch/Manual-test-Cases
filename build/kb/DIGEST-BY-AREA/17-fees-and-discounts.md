@@ -7,6 +7,7 @@ tables in that script, never this file.
 
 **See also:** build/fees-discounts/PROJECT-STATE.md · playbook §F. Adjustments / Fees & Discounts · playbook "FEES & DISCOUNTS (qb env)"
 
-## Facts (1)
+## Facts (2)
 
+- "No default tax" makes ShopView fail, and it is still no defect · ShopView itself never lets anyone switch the default tax off (400 "there must be one default tax at all times"), and the Ship To PRD always ends at "the organization's default tax". (L0954 · 2026-12-24)
 - The company-wide default tax: how it is set, and why "no default tax" needs a developer · No screen has it. is_default:false = 400 "there must be one default tax at all times"; the default tax cannot be deleted. (L0950 · 2026-12-24)
