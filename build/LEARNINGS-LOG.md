@@ -1118,3 +1118,9 @@ On the Ship To site (24 Dec) a click on an invoice row in the portal did nothing
 
 ## L0075 — 2026-12-24 — Never pipe `source ensure_bridge.sh`: its settings are lost and the browser fails as if the site were down
 `source build/testing-tools/ensure_bridge.sh | tail -1` runs in a side shell, so the bridge settings never reach the next command; the browser then hangs or stops with an error. Send its text to a file instead: `source build/testing-tools/ensure_bridge.sh > /dev/null 2>&1`.
+
+## L0076 — 2026-12-24 — When a question is answered or a ticket is filed, look for the old notes in ALL tests: "Question N is with", holds that wait for it, and lines that excuse the defect
+24 Dec: after Chris answered questions 53 to 59 and four tickets were filed, ten tests still said "Question N is with Chris Ward" or were on hold for the answer, and C10006555 passed because a line in it excuses the very message ticket SV-14863 is about, so no test would show the fix. Search every test in the run for "Question \d+ is with", "released when", "does not fail this test", and check that each ticket has a test that FAILS until it is fixed.
+
+## L0077 — 2026-12-24 — ensure_bridge.sh now starts from any folder and says FAILED when nothing listens
+24 Dec: started from another folder it could not find its own program, printed "OK" with an empty port, and every browser step failed with ERR_PROXY_CONNECTION_FAILED, which looks like the site being down. Fixed in `build/testing-tools/ensure_bridge.sh`: the program's path is absolute and an empty port says FAILED. If ERR_PROXY_CONNECTION_FAILED shows, the helper is down, not the site: source it again and read the port.

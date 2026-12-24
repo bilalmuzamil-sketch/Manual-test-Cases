@@ -29,7 +29,8 @@ LOG=$DIR/bridge.log
 PORTFILE=$DIR/bridge-port.txt
 KEY=$DIR/mitm.key
 CRT=$DIR/mitm.crt
-BRIDGE=build/atlassian-login/bridge.mjs
+# absolute, so that it starts from any folder (24 Dec 2026)
+BRIDGE="$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/../.." && pwd)/build/atlassian-login/bridge.mjs"
 
 # `source`d or executed? `exit` from a sourced file kills the CALLER's shell, and the documented
 # invocation is `source`, so bail out with the right verb for the context.
@@ -133,5 +134,5 @@ if [ "$_e" != "${HTTPS_PROXY:-}" ]; then
 fi
 
 export BRIDGE_PORT="$_p"
-echo "bridge: OK -- BRIDGE_PORT=$BRIDGE_PORT egress=$_e"
+if [ -n "$BRIDGE_PORT" ]; then echo "bridge: OK -- BRIDGE_PORT=$BRIDGE_PORT egress=$_e"; else echo "bridge: FAILED -- no port, nothing is listening"; false; fi
 _quit 0
