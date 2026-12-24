@@ -9,6 +9,16 @@
             "statusMessage": "Activating the repo's pre-commit checks (secret scan, CLAUDE.md §1 size cap)"
           }
         ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/build/testing-tools/learn.py\" hook",
+            "timeout": 20,
+            "statusMessage": "Loading the saved learnings (Rule 130)"
+          }
+        ]
       }
     ],
     "PreToolUse": [
@@ -21,6 +31,55 @@
             "timeout": 30,
             "onFailure": "block",
             "statusMessage": "Checking that no unproved question goes out (Rule 127)"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|Write|Edit|Agent|mcp__Slack__slack_read_thread|mcp__Slack__slack_read_channel|mcp__Slack__slack_send_message|mcp__Slack__slack_send_message_draft|mcp__claude-artifacts__db_write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/build/testing-tools/learn.py\" hook",
+            "timeout": 10,
+            "statusMessage": "Looking up what was already learned about this (Rule 130)"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/build/testing-tools/learn.py\" hook",
+            "timeout": 10,
+            "statusMessage": "Looking up what was already learned about this (Rule 130)"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/build/testing-tools/learn.py\" hook",
+            "timeout": 10,
+            "statusMessage": "Looking up what was already learned about this (Rule 130)"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/build/testing-tools/learn.py\" hook",
+            "timeout": 10,
+            "statusMessage": "Looking up what was already learned about this (Rule 130)"
           }
         ]
       }

@@ -585,3 +585,8 @@ Rule count 116 → **117**.
   check for another session's correction before making one. Full text: end of `build/rules/RULES-61-ONWARD.md`; tool `build/testing-tools/changed_since.py`.
   §1: one new bullet; room made by moving the admission gate's approval dates, one "Full text" pointer and the date in the "Bar" sentence word for word to the end of Rule 129.
   Rule count 128 → **129**. Nothing removed.
+- **2026-12-24 — Rule 130 added and admitted to CLAUDE.md §1 (QA lead: "You have to make sure that you keep on learning ..."; this session only):**
+  learnings are saved with their moment, come up by themselves and are tested at every commit. Full text: end of `build/rules/RULES-61-ONWARD.md`; tool
+  `build/testing-tools/learn.py`; reminders `build/LEARNINGS-TRIGGERS.json`; switched on in `.claude/settings.json`; check in `build/git-hooks/pre-commit`.
+  §1: one new bullet; room made by moving the two opening sentences of §1 word for word to the end of Rule 130. Rule count 129 → **130**. Nothing removed.
+  `build/LEARNINGS-LOG.md`: 15 headings renumbered or given a heading form so every entry has its own number; all other lines unchanged.

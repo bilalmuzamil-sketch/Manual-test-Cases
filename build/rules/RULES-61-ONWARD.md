@@ -4621,3 +4621,26 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     Bar (2026-10-08):
     100% authentic — every label/route/setting/data step seen on the build this pass; walk a
     helper's draft before writing it.
+
+130. **EVERY LEARNING IS SAVED THE SAME TURN, STAYS USABLE, AND COMES UP WHEN IT IS NEEDED: NOTHING IS LEARNT TWICE
+    (this session only, permanent, QA lead, 2026-12-24).**
+    **Recorded, verbatim:** *"You have to make sure that you keep on learning and whatever you learn you keep on saving with yourself and that
+    learning is always used when needed. Note anything you learn and save and it becomes not useable for whatever reason costing us to learning
+    the same thing again is not acceptable."* and *"Note this instruction was for this session and not for any other session."*
+    **SCOPE:** the build verification session and its own branch. It is not handed to any other session as an order.
+    **THE RULE.**
+    **(a) Save** in the same turn, with `python3 build/testing-tools/learn.py add`: what happened, what to do, and THE MOMENT it is needed. A
+    learning without that moment is refused; it goes into `build/LEARNINGS-LOG.md` and `build/LEARNINGS-TRIGGERS.json` together, then commit and push (29).
+    **(b) Use.** Reminders come up by themselves (`.claude/settings.json`): on his message, before a command or a write, and on what came back.
+    A reminder that comes up is followed, or the reason not to is said. Before working something out from scratch: `learn.py find <words>`.
+    **(c) Keep usable.** Every commit that touches the learnings, the tool or the settings runs `learn.py check`: each learning is found by its
+    own title, each has a reminder, each reminder comes up on its example, no number is used twice, and the reminders are switched on. Otherwise the commit is refused.
+    It also runs when the session starts and after the conversation was shortened. "BROKEN" there is repaired before any other work.
+    **(d) Learnt twice = a fault.** The same turn: find why it did not come up, widen its reminder with the words of the real case, and tell him.
+    **(e) Superseded** learnings stay in the log; their reminder is changed to the new fact, so an old one never comes up as true.
+    Honest limit: a reminder knows only the words it was given; (d) is how it gets better.
+
+    **§1 text moved here on 2026-12-24, word for word, to make room for Rule 130 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):**
+    ## 1 · CRITICAL CORE — obey these even if you read nothing else
+    Every **imperative** here is stated in full, because a session that gets only this far must still be
+    safe. The **evidence** for each one lives in the rule or skill the bullet points at.

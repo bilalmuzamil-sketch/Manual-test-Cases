@@ -20,7 +20,7 @@ The previous CLAUDE.md was **738 KB / roughly 183,000 tokens**, and it was **TRU
 AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSENT** while believing
 they had read the whole file. A rule you have never seen is a rule you will break.
 
-**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **129 numbered Standing Rules**.
+**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **130 numbered Standing Rules**.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -29,9 +29,6 @@ old file did; grep it, or read the relevant `RULES-*.md`.
 ---
 
 ## 1 · CRITICAL CORE — obey these even if you read nothing else
-
-Every **imperative** here is stated in full, because a session that gets only this far must still be
-safe. The **evidence** for each one lives in the rule or skill the bullet points at.
 
 > **🔒 §1 ADMISSION GATE (Rule 72).** A §1 bullet is **≤ 400 bytes PER SUBJECT and
 > states the IMPERATIVE ONLY**; a **compound standard** whose imperatives alone exceed that is **ONE
@@ -178,6 +175,8 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
 - **🛑 QUICK-LOGIN IS THE ROUTE, AND ONE COOKIE ONLY.** `node build/testing-tools/qa-branch-boot.mjs <branch>
   <route> admin`; carry `sv_sso_session` only, HOST-ONLY;
   judge by `fe_permissions.length`, not `role.name`. Traps: playbook §A.
+- **SAVE EVERY LEARNING, USE IT, NEVER LEARN IT TWICE (130).** Learnt ⇒ `learn.py add`, same turn; before working
+  anything out ⇒ `learn.py find`; follow a reminder that comes up.
 - **BEFORE ANY CORRECTION, READ IT LIVE: ANOTHER SESSION MAY HAVE DONE IT (129).** Right: leave it; partly right: fix
   only the rest; wrong: fix it.
 - **AUTOMATED CASES ARE READ-ASSESSED, THEN HELD FOR THE QA LEAD (71).** Never change or delete a case
@@ -227,7 +226,7 @@ safe. The **evidence** for each one lives in the rule or skill the bullet points
   changed** — check `created_by == 1` before the write; no general go-ahead reaches them and we do not re-ask.
   Automated cases still need his go-ahead (71).
 
-## 2 · THE RULE INDEX — all 129 rules, and where each one lives
+## 2 · THE RULE INDEX — all 130 rules, and where each one lives
 
 **Read the rule in its file before applying it.** One line per rule; the line is a locator, not the
 rule. Generated from the split files' own headers.
@@ -308,7 +307,7 @@ rule. Generated from the split files' own headers.
 | **59** | RE-READ THE SOURCES IMMEDIATELY BEFORE THE WRITES BEGIN — a second currency check, not only the |
 | **60** | THE BUILD WILL NEVER BE DECLARED FINAL — SEPARATE WHAT DEPENDS ON THE BUILD FROM WHAT DOES NOT |
 
-### `build/rules/RULES-61-ONWARD.md` — rules 61–129 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
+### `build/rules/RULES-61-ONWARD.md` — rules 61–130 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
 
 | # | Rule (short title) |
 |---|---|
@@ -381,6 +380,7 @@ rule. Generated from the split files' own headers.
 | **127** | NO QUESTION GOES TO A DEVELOPER OR THE PRODUCT OWNER UNTIL ITS PROOF IS ON FILE — seven checks answered in a claim file, `question_gate.py --check` exits 0, then `--seal` to the exact text; a developer only for "built differently from what was agreed"; every fact seen on the site; an automatic block (`question_block.py`) refuses Slack messages, drafts and question-page writes without it; his yes is still needed (QA lead, 2026-12-23) |
 | **128** | WHAT WAS ONLY READ IN THE CODE IS ALWAYS TESTED ON SCREEN TOO — a claim about what the app does that comes from the code, a developer, another session or a document is walked on the site with our own records before it is reported as fact, becomes a question, or changes, holds or releases a test; every button and way out of that window, twice, with a control; what can't be walked yet is called "read only, not seen" and is walked first when it can be; the screen never becomes the expected result (57/114) (QA lead, 2026-12-23) |
 | **129** | BEFORE CORRECTING ANYTHING, CHECK AGAIN WHETHER ANOTHER SESSION ALREADY DID — read it live right before the change, judge that correction against the requirement, the screen and the wording check; right ⇒ leave it, partly right ⇒ fix only the rest, wrong ⇒ correct it and say so; tests, questions, notes and files alike; tool `changed_since.py` (QA lead, 2026-12-24) |
+| **130** | EVERY LEARNING IS SAVED THE SAME TURN, STAYS USABLE AND COMES UP WHEN NEEDED; nothing is learnt twice — `learn.py add` saves it together with the moment it is needed, reminders come up by themselves, every commit tests them; learnt twice ⇒ widen its reminder the same turn and tell him; THIS SESSION ONLY (QA lead, 2026-12-24) |
 
 **Operator forms** (the rule bodies are all in `build/rules/RULES-61-ONWARD.md`): **95** →
 `build/skills/TOKEN-DISCIPLINE-CHARTER.md` · **96** → `build/skills/17-REGRESSION-IMPACT-V1-TO-V2.md`
@@ -499,8 +499,8 @@ one from scratch. Schema: `build/testing-tools/seeding/MANIFEST-SCHEMA.md`. Work
 seeder prints its count**, and **a branch redeploy is the usual reason data "disappeared" — check the
 build marker before explaining any change in behaviour.**
 
-**Other standing infrastructure docs:** `build/LEARNINGS-LOG.md` (**the continuous, retrievable ledger of
-every learning — append the moment you learn something durable; read/grep it to retrieve ALL learnings**) ·
+**Other standing infrastructure docs:** `build/LEARNINGS-LOG.md` (**every learning; save with
+`python3 build/testing-tools/learn.py add`, search with `learn.py find`, reminders in `build/LEARNINGS-TRIGGERS.json`, Rule 130**) ·
 `build/PROCESS-CATALOG.md` (every callable process) ·
 `build/APP-ACTIONS-PLAYBOOK.md` (proven staging/QA action recipes — **read before any staging
 action**; §J TestRail case-field traps, §K production access, **§W writing a pass's results into a

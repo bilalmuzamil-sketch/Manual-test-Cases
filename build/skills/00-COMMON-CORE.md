@@ -3,6 +3,7 @@
 > **Read this FIRST, then the skill you were called for.** Every skill file (`01`–`07`) points here
 > instead of repeating this material, so a fix lands in one place instead of seven.
 >
+> **Rule 130: save with `python3 build/testing-tools/learn.py add`, search with `learn.py find <words>`; reminders come up by themselves.**
 > **📒 ALSO READ / KEEP CURRENT: `build/LEARNINGS-LOG.md`** — the continuous, retrievable ledger of every
 > durable learning (traps, fixes, access facts, corrected mistakes, QA-lead rulings). **Skim it at
 > cold-start** (or `git grep -n "#tag" build/LEARNINGS-LOG.md` for a topic), and **append to it the moment

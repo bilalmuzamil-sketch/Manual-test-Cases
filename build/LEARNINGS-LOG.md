@@ -19,6 +19,9 @@
    destination in the entry's **Graduated-to** field. This log is the index that points at where it lives.
 4. **Commit this file with the work** (Rule 29). It is durable memory; `/tmp` and context are not.
 
+> **Since 2026-12-24 (Rule 130): save with `python3 build/testing-tools/learn.py add <new.json>`, never by hand; search with `learn.py find <words>`.
+> The reminders in `build/LEARNINGS-TRIGGERS.json` bring a learning up by themselves; every commit tests them.**
+
 ## 🔎 HOW TO RETRIEVE — get ALL learnings, or just the ones you need
 
 - **All learnings, newest first:** read this file top-to-bottom (it is kept small — details live behind
@@ -398,7 +401,7 @@ add the SINGULAR anchor word ("...find the Received later permission **toggle**"
 route — a step-1 like "Open the line's actions" must name where ("On the work order's **Lines tab**, open
 the line's three-dot **menu**..."). Pointer: `build/simple-flow-v2/build-verify-2026-09-09/runnable-edits.json`.
 
-### L0019 · 2026-09-10 · #rule #qa-lead #methodology
+### L0019b (first saved as a second L0019) · 2026-09-10 · #rule #qa-lead #methodology
 **STANDING RULE (QA lead, 2026-09-10): never act on anyone else's comment or finding without
 consulting him first.** Verbatim: *"Dont trust viktoria's finding (though you can see anyone's finding
 in the comment if that helps you for anything but ask me always before taking any decision based on
@@ -448,7 +451,7 @@ filters by CATEGORY name: typing "receiv" collapses the WO category and hides it
 "Received later" you must expand the Work orders category (search "order" or scroll), a UI quirk that can
 read as "the permission is absent" when it is present. Recorded in `build/OBSERVED-UI-LABELS-sv8683.md`.
 
-### L0017 · 2026-09-09 · #probe #playwright #mistake-corrected
+### L0017b (first saved as a second L0017) · 2026-09-09 · #probe #playwright #mistake-corrected
 **A keyboard test is void unless focus is PROVEN to be where the user's would be.** C45051 read as a
 failure ("Escape does not close the inline row") purely because an earlier step had clicked at
 (20,300), moving focus to the page body — Escape then went to the document, not the row. Re-run with
@@ -456,7 +459,7 @@ failure ("Escape does not close the inline row") purely because an earlier step 
 closes silently, populated row raises the discard guard with "Keep Editing" focused. **Always capture
 `document.activeElement` immediately BEFORE a key press and record it alongside the result.**
 
-### L0018 · 2026-09-09 · #probe #shopview-app #mistake-corrected
+### L0018b (first saved as a second L0018) · 2026-09-09 · #probe #shopview-app #mistake-corrected
 **An absent option may just be absent from your SELECTOR.** C45055 read as a failure ("no Create as a
 new part action in the typeahead") because the probe enumerated `.q-menu .q-item` — and this action is
 not rendered as a `q-item`, and only appears when the typed text matches NOTHING. Searching a matching
@@ -486,7 +489,7 @@ suite where 47 cases had never been checked against the current spec — a bite 
 Related: L0014 (a provenance line is a claim about when a case was written, never proof the version is
 current), Rules 31/54/59/43.
 
-### L0015 · 2026-09-09 · #methodology #probe #mistake-corrected
+### L0015b (first saved as a second L0015) · 2026-09-09 · #methodology #probe #mistake-corrected
 **Three would-be defects died on verification in one session — the cheap check is always a second,
 different measurement.** All three looked real on the first probe and were false: (a) **C45003** — the
 inline row's close control reads "Cancel" not "X", but the CASE ITSELF already says it is labelled
@@ -497,7 +500,7 @@ gave opacity 1. (c) **C44997** — the discard confirmation looked absent becaus
 dialogs by `offsetParent`, which is **null for `position: fixed`** and therefore for every Quasar
 dialog; judged by geometry plus computed style, the dialog was plainly there.
 
-### L0016 · 2026-09-09 · #probe #playwright #shopview-app
+### L0016b (first saved as a second L0016) · 2026-09-09 · #probe #playwright #shopview-app
 **Visibility must be judged by geometry + computed style, never by `offsetParent`.** Use
 `r.width>0 && r.height>0 && display!=='none' && visibility!=='hidden' && opacity>0.01` on
 `getBoundingClientRect()`/`getComputedStyle()`. `offsetParent` is null for fixed-position elements, so
@@ -627,7 +630,7 @@ that caught it: (a) read the SOURCE (spec §S4-R21 documented the reduced row), 
 Build ≠ document is escalated, never resolved by rewriting cases (Rule 57/63) — and never asserted from an
 unverified session state. Keep this reflex.
 
-## L0034 — 2026-09-10 · a probe that mutates shared state must restore it in a `finally`, and the restore must not need a fresh login
+## L0034b (first saved as a second L0034) — 2026-09-10 · a probe that mutates shared state must restore it in a `finally`, and the restore must not need a fresh login
 
 **What happened.** `probe105_noneditable.mjs` moves a work order to **Declined** to test the
 "work order became non-editable under your open row" cases, then puts it back. Its final restore
@@ -648,7 +651,7 @@ must:
 endpoint, `GET /api/work-orders?limit=200`. That misread cost a probe run and left the same work
 order Declined the first time round.
 
-## L0035 — 2026-09-10 · a work order LINE is a table row, not an expansion panel — and it has its own test-ids
+## L0035b (first saved as a second L0035) — 2026-09-10 · a work order LINE is a table row, not an expansion panel — and it has its own test-ids
 
 **Three probe runs were lost to guessing this.** Every earlier probe in this pass opened the Lines
 tab with `[...document.querySelectorAll('.q-expansion-item')].forEach(i => i.querySelector('.q-item')?.click())`
@@ -678,7 +681,7 @@ canned line ("Out of adjustment"), so a line can NOT be found again by a descrip
 Find it by diffing the line-id list before and after, which is what the probes now do.
 
 
-## L0036 — 2026-09-10 · work order lines are EXPANDED BY DEFAULT, so clicking "expand" collapses them
+## L0036b (first saved as a second L0036) — 2026-09-10 · work order lines are EXPANDED BY DEFAULT, so clicking "expand" collapses them
 
 A follow-on to L0035, and the reason a corrected probe still failed. Having learned that lines are
 table rows with a `button_line_expand_<lineId>` of their own, the obvious next move — click it to
@@ -703,7 +706,7 @@ collapsed line at row 49 has no Add Part row beneath it at all.
 **Also visible in that dump:** a line carries `button_action_complete_line_<lineId>` — the UI's own
 Complete action — so a line can be completed by clicking rather than by the status API.
 
-## L0036 — 2026-09-10 · FIVE FALSE BLOCKERS IN ONE SESSION, ALL THE SAME MISTAKE: MY INSTRUMENT BROKE AND I BLAMED THE PRODUCT
+## L0036c (first saved as a second L0036) — 2026-09-10 · FIVE FALSE BLOCKERS IN ONE SESSION, ALL THE SAME MISTAKE: MY INSTRUMENT BROKE AND I BLAMED THE PRODUCT
 
 **The QA lead, 2026-09-10:** *"I do not want you to block yourself on something I have unblocked you
 previously... you must set up a mechanism to unblock yourself so that when you are doing something in
@@ -754,7 +757,7 @@ blocker.**
 **The one question that would have caught all five:** *"what is the most likely way this is my own
 mistake?"* Five for five, there was an obvious answer and I had not asked.
 
-## L0037 — 2026-09-10 · the chain went idle between steps and the QA lead had to ask
+## L0037b (first saved as a second L0037) — 2026-09-10 · the chain went idle between steps and the QA lead had to ask
 
 **What happened.** `probe126` finished at 07:36. The next probe was not launched. At 07:39 the QA
 lead asked *"Are you done? I do not see any running task etc."* Nothing was blocked, nothing was
@@ -780,7 +783,7 @@ state without checking the thing that would have told me it was wrong.* L0036 �
 without checking my instrument. L0037 — reported progress without checking anything was still running.
 The cure in both cases is a committed, executable check rather than an intention to remember.
 
-## L0038 — 2026-09-10 · Rule 103 said "ask", so a STATUS line slipped through in shorthand
+## L0038b (first saved as a second L0038) — 2026-09-10 · Rule 103 said "ask", so a STATUS line slipped through in shorthand
 
 **Hours after recording Rule 103** ("every ask in his language"), this went to the QA lead:
 
@@ -808,7 +811,7 @@ Verified against the offending sentence: it catches all seven.
 *"114 pass; 10 are finished but can't be written up until you say yes to one bug report; nothing left
 to test"* is information he can act on.
 
-## L0039 — 2026-09-10 · a defect was drafted quoting spec rules I had never opened
+## L0039b (first saved as a second L0039) — 2026-09-10 · a defect was drafted quoting spec rules I had never opened
 
 **What happened.** The Declined defect draft cited **S1-N1** and **S1-N2** as its source. Both were
 quoted from my own notes and from our own case text. The QA lead asked *"where in the specs does it
@@ -902,21 +905,24 @@ Vladimir's cases, no committed secrets, production is not a test environment.
 
 ---
 
+## L0042 — 2026-09-10
 **L0042 (2026-09-10) — A separated-steps case can STILL have its main preconds/expected field broken by an API write; the separated-steps render check will not catch it.** When correcting C43850 (Vladimir's, separated-steps, `custom_steps_separated` with `markdown_editor_id=1`), the 6 steps rendered fine but the **`custom_preconds`** field — a *main markdown field*, written via API — landed in an escaping `<div class="markdown">` container and showed the tester literal `<p>`/`</p>`. Separated-step content (med=1) is loaded client-side and does NOT use the `markdown fr-view` container, so a scan that only looks at `custom_steps_separated` (or the static `<div class="markdown">` fetch, which is empty for separated-steps cases) reports "clean" while the preconds is broken. **Two facts to carry:** (1) the served page for a separated-steps case must be read in a **real browser** (Playwright), not urllib — the steps are AJAX-rendered and absent from the static HTML; scan `document.body.innerText` for literal `<p>|</p>|<br>|<ol>|<li>|<hr>`. (2) Any MAIN field (preconds/steps/expected) you write via API on a case whose container is escaping still needs the **UI/Froala repair** (`inst.html.set` on `#<field>_display`, set the backing `#<field>` value + dispatch `change` to enable `#accept`, Save) to flip it to `fr-view` — even when the rest of the case uses separated steps. The UI save preserved the separated steps untouched (verified: still 6 steps, med=1, content identical). Reinforces L0028 (API write on an already-escaping container re-escapes) and L0034 (check `custom_steps_separated`, not just `custom_steps`).
 
 ---
 
+## L0043 — 2026-09-10
 **L0043 (2026-09-10) — SOURCE VERIFICATION READS THE WHOLE DOCUMENT AND EVERY LINK IT NAMES — NEVER JUST THE REQUIREMENT BODY (QA lead, 2026-09-10; promoted to Standing Rule 108).** On the Invoice Design Selection re-verification the QA lead had to prompt three times: (1) read the Questions/answers at the bottom of the spec; (2) open the tickets the spec links (e.g. SV-9872); (3) "read EVERYTHING… open every ticket link ALWAYS… including the links to other sources given in the document." The requirement body (Story 1–5) had NOT changed between reads — every material movement lived in **Section 8.1/8.2 decision cells** (Q6 recorded option (a); Q10 decided; Q12 gained option C; Q17 refined), in the **User Feedback Summary (Section 9)** strings, in the **Change Log**, and in the **linked tickets** (Q7 defect cluster SV-9819/9778/9790/9693 that Legacy reintroduces; SV-9821 now OBSOLETE → replaced by the live SV-9832 Bug still in Code Review; SV-9870 the 45%-paper set). A verification that read only the requirement section would have missed all of it. **THE RULE:** a full source verification reads the ENTIRE source — requirement body + the full question/answer/decision log (Q1..QN, N grows over time, today Q22) + the User Feedback Summary + the Change Log + and it OPENS AND READS every ticket / page / design link the document references, recursively for the ones that bear on the requirement. Decision cells, answered questions, feedback strings and linked tickets are all sources (Rule 57). Encoded in `build/skills/02-SOURCE-CHECK.md` and Standing Rule 108.
 
 ---
 
+## L0044 — 2026-09-16
 **L0044 (2026-09-16) — THE "AUTH TO ORDER" PART STATUS HAS TWO PRECONDITIONS; A PART SEEN WITHOUT THEM SHOWS "AWAITING", AND CALLING "AUTH TO ORDER" ABSENT FROM THAT IS A FALSE NEGATIVE (QA lead caught it live).** Build-verifying the Inline free-typed-part cases C45013 (Tech View) / C45054 (Full View) on staging `v26.36.7`, I added free-typed parts and saw their status render as **"Awaiting"** (action **"Receive"**), in BOTH tech and full view, and was about to report that the build does not show the documented **"Auth to order"** status — a build-vs-document deviation. It was WRONG. On a work-order **Parts** row the status **"Auth to order"** (action **"Order"**) appears ONLY when BOTH conditions hold: **(1) the parent LINE is Authorized/Approved** (open Edit Line → its **Status** field reads **"Authorized"**; the line chip shows "Approved"), **AND (2) the part's Source = Vendor** (a special order bought from a vendor), **not Source = Inventory**. A part sourced from Inventory, or a part on a line that is not yet authorized, does **not** show "Auth to order". Once a vendor part is ordered it moves on to **"Awaiting" → Receive**, so "Awaiting" is a LATER state than "Auth to order", not a rename of it. Proof, same build: WO `S2-32218` carried both at once — `(SP-NEW-989)` a vendor part on an Approved line at **"Auth to order" / Order**, and `(SP-NEW-898)` already-ordered at **"Awaiting" / Receive**. The QA lead's screenshot showed the free-typed part `(fdgfdgdfg) fdgdf` with **Source = Vendor** on an **Authorized** line reading **"Auth To Order"**.
 
 **Why it happened (the Rule-104 failure, again).** I observed ONE condition — my test part landed as inventory-sourced / on a non-authorized line → "Awaiting" — and generalised to "the status is absent / the build shows Awaiting instead". That is the same shape as L0037 (icon-only "Change Customer" control I nearly called absent) and L0036 (five false blockers): a negative claim made without proving the instrument reached the state that PRODUCES the thing. A part status is CONDITION-DEPENDENT; before ever judging one absent, set the two conditions above and re-observe.
 
 **Carry forever, and it is encoded in `build/inline-add-edit-parts/probe_inline_surfaces.mjs` (header + a status note) and `build/inline-add-edit-parts/PROJECT-STATE.md`:** the WO-line part-status vocabulary on this build includes at least **Requested** (line Needs Approval), **Auth to order** (line Authorized + Source Vendor → action Order), **Awaiting** (ordered → action Receive), **Approved/Complete** (line-level). To build-verify any case that asserts a specific part status, first reach the exact line-status + part-source combination that produces it — never infer absence from a part observed in a different combination.
 
-## 2026-10-01 — L: QA branch sv8181 (DVI V2) is behind Cloudflare → needs THREE cookies, not one
+## L0041b — 2026-10-01 — L: QA branch sv8181 (DVI V2) is behind Cloudflare → needs THREE cookies, not one
 Unlike CloudFront+nginx QA branches (sv_sso_session only), **sv8181.qa.shopview.com requires
 sv_sso_session + PHPSESSID + cf_clearance** (cf_clearance UA-bound → Chrome-131 UA). Boot via
 `qa-branch-boot.mjs sv8181 <route> admin` (sso file) works once the bridge is up and NODE_USE_ENV_PROXY=1.
@@ -924,12 +930,13 @@ API host = sv8181api.qa.shopview.com (no dot before "api"). Full map + routes: b
 DVI lives under Settings → SERVICE → "Inspection Templates" (no top-nav Inspections link); /inspections and
 /inspection-templates are dead routes on this build.
 
-## 2026-10-01 — 🔴 STANDING RULE (QA lead, permanent): NEVER GO IDLE WAITING FOR A MESSAGE
+## L0041c — 2026-10-01 — 🔴 STANDING RULE (QA lead, permanent): NEVER GO IDLE WAITING FOR A MESSAGE
 The QA lead directed: **stop ONLY when (a) you have a question for me, or (b) the given task is fully done.**
 Never pause to "check in" and wait. Keep working continuously across the whole task — observe, align, stamp,
 gate, report — committing as you go. The only legitimate stops are a genuine question put to him, or full
 completion of the task. Reinforces Rule 105 (never idle while work remains). Applies to every session.
 
+## L0045 — 2026-10-02
 **L0045 (2026-10-02) — BUILD-VERIFICATION MUST NOT HARDCODE AN EPHEMERAL QA BRANCH HOST IN PRECONDITIONS.**
 A full re-verification of the Dashboard suite (group 12166, sv490) found ALL 61 of our cases hardcoded a DEAD QA
 branch host — "sv8311.qa.shopview.com" — in their preconditions (and 5 automated cases carried it inside their
@@ -941,6 +948,7 @@ named only in the "Last checked against build vX" stamp (deliverable convention)
 (3) When scanning for stale paths, grep the raw case bodies for host patterns (svNNNN.qa.shopview.com), not only UI labels.
 Fix applied: removed the parenthetical host across 61 cases, substance-guarded at token level, served scan 61/61 fr-view.
 
+## L0046 — 2026-10-02
 **L0046 (2026-10-02) — "BUILD-VERIFY SOMEONE ELSE'S AUTOMATED CASES" ≠ CONVERT THEM TO MANUAL.**
 QA lead authorised including Vladimir's cases in Dashboard build-verification (explicit override of Rule 38, surfaced
 per Rule 63). Vlad's 3 were automated E2E specs (template "Steps", storage-state / API-seeded preconditions, per-step
@@ -950,6 +958,7 @@ change than verification). They were build-accurate (Reports→Technician Effici
 "No data for selected date range") so they were LEFT UNCHANGED. When the QA lead wants to be told of changes to another
 author's cases, "no change needed" is the best outcome and must be reported as such.
 
+## L0047 — 2026-10-05
 **L0047 (2026-10-05) — RULE 115: BUILD-VERIFICATION'S DEFINITION OF DONE IS A CASE THE MANUAL TESTER CAN READ AND RUN.**
 The manual tester (Nebojsa) reported Dashboard cases he "does not know what they mean and has no clue how to
 run/automate." Root cause: cases authored in an earlier session carried developer jargon (reportsPageAccess,
@@ -966,27 +975,37 @@ exit 0 before reporting a suite build-verified). A manual tester must NEVER agai
 unclear/unrunnable. Also: when a tester is actively editing a suite, detect by updated_by/updated_on and never edit a
 case they already changed (Rules 83/86).
 
+## L0048 — 2026-10-05
 **L0048 (2026-10-05) — PRECONDITIONS MUST BE BUILD-VERIFIED RUNNABLE, AND THE PRECISE GATE BEATS THE BROAD SCAN (QA lead, 2nd manual-tester complaint).** Nebojsa reported Simple Flow V2 preconditions "wrong". CONFIRMED by reading what he changed in his own cases (C44597/C44601): our preconditions used a vague role ("signed in with the permissions the step needs") and asserted a start state without the gating Work Order SETTING or concrete data — and in the wizard cases the screen only appears when a setting (Require Tech Story ON) leaves something outstanding, so the test was literally unreachable as written. THE SCOPE TRAP: a broad heuristic ("behavior mentions complete/approve/receive → needs a setting") flagged 45 of 52 — almost all FALSE POSITIVES, because most SFV2 preconditions already name the exact permission, route and setting (e.g. C44592 "signed in with 'Receive later' + Require Receiving Parts Before Completion ON"). The PRECISE gate (the literal vague phrase OR a state assertion with no setting and no UI route) flagged the 3 genuine ones (C44552, C44594, C44595). LESSON: before any mass precondition rewrite, READ the actual text and trust the precise gate — rewriting a good precondition risks a NEW wrong one. THE FIX STANDARD (match the tester's own): name the exact role + permissions · every gating Work Order/org setting with its on/off state · the concrete customer/vehicle/work-order/line data to build · the UI route to reach it — settings VERIFIED on the live build (prod v26.40.7-e1021b1: the eight Work Order toggles confirmed; exact label is "Require Tech Story" singular, not "Tech Stories"). Enforced by the Rule-115 amendment in check_tester_runnable.py (precondition check). Never edit a case the tester already edited (C44596 left as Nebojsa's).
 
+## L0049 — 2026-10-05
 **L0049 (2026-10-05) — A PASSING GATE IS NOT A READ; I SKIPPED 5 BROKEN CASES BECAUSE THE CHECK DIDN'T FLAG THEM (QA lead caught it).** Told to fix the Simple Flow V2 cases Bilal created and Vlad edited, I reported "Vlad's were written well, no fix needed" — based only on check_tester_runnable.py not flagging them. I had not read them. All 5 were broken (C44587 even said receive "via Order parts", which is impossible without See Financial Data; C44575 needed Needs Approval lines but never named Require Approval for New Lines). WHY THE GATE MISSED THEM: its state detector only matched a few phrasings ("a work order with…"), and it accepted "Open a work order you can still change: top menu…" as a route — but a route to OPEN a record is not a way to BUILD the state the test needs. RULES: (1) "the check passed" may never be reported as "the case is fine" for a case the QA lead explicitly named — READ it. (2) The gate is a triage tool; any case in scope of an explicit instruction gets a human read. (3) The precondition gate now also requires BUILD steps (add/approve/decline/order/receive/invoice/create) for a non-trivial state, and flags "as configured"/"e.g. via". (4) Where a case's setup and the spec disagree on a permission (Vlad: "Order/Receive Parts"; spec: Vendor & Order Mgmt: Create & Edit), the SPEC wins (57) and the build's real label is used.
 
+## L0050 — 2026-10-05
 **L0050 (2026-10-05) — WALK THE SEEDING FLOW END TO END THROUGH THE SCREEN; THE PRECONDITIONS WERE MISSING FOUR REQUIRED STEPS.** Part Sales cases (built and earlier "build-verified" from labels only) said "Add Part and fill the row … Order and confirm … Receive and confirm". Walking it once on sv9667 v26.40.7 showed: New Vendor refuses to save without **Taxes**; Add Part is a **dialog** with a required **Quantity**; a new sale's parts read **Requested** and need **Authorize** before **Order** appears; the **Receive parts** dialog will not receive until each row has a **part number** (type + Enter) and the part row a **Cost**; **New Customer Payment** pre-fills EVERY open invoice of the customer (my test paid two other sales — reversed via Customers → customer → Payments → trash → Reverse, and restored). None of this is visible from a label probe. **Rule: before stamping a suite whose cases seed data, perform the seed once through the UI exactly as the precondition says, and copy each required field/button into the precondition.** Evidence: build/founder-mode-part-sales/build-verify-2026-10-05/seed-*.
 
+## L0051 — 2026-10-05
 **L0051 (2026-10-05) — ON A QA BRANCH ONLY TWO PEOPLE CAN SIGN IN; MULTI-USER CASES MUST SAY HOW.** `/api/quick-login/users` lists only **Admin** ("Admin ShopView") and **Tech** ("Tech ShopView", Technician). Cases saying "User B (e.g. Dana Lee) … sign in as User C" are unrunnable as written. Pattern now written into Notifications cases: User A = Admin; User B = Tech in a private window; User C/D = Tech after giving it that role (Settings → Staff → edit icon → Role → Save & Close, sign out/in); tag-only users can be any staff. Email checks for quick-login users cannot be read by a tester → say so in the case, keep the inbox half.
 
+## L0052 — 2026-10-05
 **L0052 (2026-10-05) — GATE FALSE POSITIVES/NEGATIVES FIXED IN check_tester_runnable.py.** Missed: "You are signed in as a user with …" / "You are signed in with …" (vague role) — now flagged; it caught 42 Part Sales cases that passed the 10-05 morning sweep. False positives removed: "iPad" (camelCase rule), "P99-4021" (a record number, not a p99 percentile). Provenance headed "Source - where" (hyphen) is now excluded from the tester-text scan like "Source —".
 
+## L0053 — 2026-10-06
 **L0053 (2026-10-06) — EACH SESSION WORKS BY ITS OWN RULE BOOK; DO NOT MIX THEM (QA lead).** I reported that the test-writing session's rule book numbers its rules differently from this one, proposed merging the two, and in my Part Sales plan I had listed one of its rules as a standard for my own work. QA lead: *"the test session has its own rules, your session has your own rules … when it completes its job I hand over to you to work on them based on your rules. Why are you mixing them up? You work as per your rules, the test creation session is working per its own rules."* **Rule: this build-verification lane applies ONLY the rules in this branch's CLAUDE.md and build/rules/. Another session's rule book is not read as instructions, not merged, and its numbering is not reported as a problem.** A case handed over is taken as delivered and build-verified by this lane's rules (layout and Expected wording are left as the authoring session wrote them, Rules 57/114).
 
+## L0054 — 2026-10-08
 **L0054 (2026-10-08) — A HELPER'S DRAFT IS NOT EVIDENCE; WALK EVERY NEW SETUP CLAIM BEFORE WRITING (QA lead's permanent 100% rule, Rule 115 amendment).** Three layout helpers rewrote 170 cases. My damage check (`layout_check.py`: Expected unchanged · step references intact · quoted labels and key setup actions not dropped · own customer per case) caught dropped line/approval/lead steps, but NOT new claims the helpers added: helpers assumed site behaviour ("Asset Here?" drives Asset on Site; Declined left out of counts). Rule: list every setup action/label a draft adds that is not in the observed-labels file, walk it on the build, and only then write; cases that depend on an unwalked item are held. Also: "not seen" notes must not quote the unseen label verbatim in the observed file — the label gate counts any appearance as seen. **Correction the same day (QA lead):** where a case needs a second user who signs in, "invite the user, accept the invitation and set a password" is the case's requirement and stays — *"If that is the requirement of the test cases then leave it like that."*
 
+## L0055 — 2026-10-08
 **L0055 (2026-10-08) — I OVERSTEPPED THE LANE AND LOST THE QA LEAD A DAY; THE LANE LIMIT IS NOW PERMANENT (Rule 115 amendment 2).** I read "100% seen on the build" as "build every state and watch the behaviour", so I ran shift-prompt experiments, read actual Parts/Returns results, tried to delete staff to seed a deleted-user line, and briefed a helper to "walk" 83 regression cases, which it did by running them end to end. QA lead: *"Why were you overstepping? You have wasted my whole day … make it a permanent rule for yourself to never overstep ever."* Rule: confirm labels/routes/settings/setup screens exist and match the build glossary — nothing more; never run the test or read its result; anything beyond ⇒ stop and ask with the time it would take.
 
+## L0056 — 2026-10-09
 **L0056 (2026-10-09) — "WORKPLACE" IS THE LOCATION, AND IT IS CHANGED FROM THE PROFILE ICON AT THE TOP RIGHT (QA lead, permanent; prompted by C88615 https://shopview.testrail.io/index.php?/cases/view/88615).** The Dashboard cases told the tester to change workplace in two different, wrong ways: *"the workplace selector at the top left (it shows the workplace name, e.g. ShopHub)"* and *"the workplace selector at the right of the top bar (e.g. QA Testing)"*. "ShopHub" at the top left is NOT a location, and "QA Testing" is not a location name on the QA site. I simplified C88615 and C88633 keeping that wording because it was "already in the case", which is not the same as true. QA lead, verbatim: *"'Workplace' is the location and it can be selected from the top right by clicking you profile icon and selecting your workplace/location."* His screenshot (2026-10-09) shows the route: top right, the current location name (e.g. `Staging Heavy Duty - 9919`) beside your initials → click the profile icon (initials) → under `Change Location:` click the orange button showing the current location → pick from the list (e.g. `QB Location` · `Staging Heavy Duty - 9919` · `Staging Lethbridge - 4310`); the current one is ticked. Same route already observed on sv10043 (`build/wo-board-tech-view/OBSERVED-UI-LABELS-sv10043.md`: initials → `Change Location:`). **Rules: (1) in any case, "workplace" / "location" selection is written as this route — never "top left", never "ShopHub", never a workplace selector on the left; (2) wording "already in the case" is NOT evidence that it is true — when two cases in one suite describe the same control differently, at least one is wrong: stop and establish which on the build (or from the QA lead) before reusing either; (3) an example location name must be one the tester can actually see in that list, or be marked plainly as an example.**
 
+## L0057 — 2026-10-09
 **L0057 (2026-10-09) — IN BUILD VERIFICATION, ASK BEFORE GOING PAST THE LANE, AND ONLY PROCEED ON YES (QA lead, permanent).** During the Dashboard refine pass I created and invoiced a test work order and clocked time to see buttons that only appear mid-process, without asking. QA lead: refine passes may do that (skill 21), but *"when you are build verifying something and you are unable to find something and finding that requires you to go beyond your limits ASK ME with the time it would take to complete if I say YES only then proceed other wise stay in limit and lane."* Also: *"Need not to clean any data ever."* Recorded in Rule 115 (amendment 2, 2026-10-09 addition) and the CLAUDE.md §1 lane-limit bullet.
 
-## L0042 — 2026-10-23 — A cap that is written down but never measured will be breached silently; enforce it at commit
+## L0042b (first saved as a second L0042) — 2026-10-23 — A cap that is written down but never measured will be breached silently; enforce it at commit
 
 §1 of CLAUDE.md reached 31,167 bytes against a 20,000-byte cap because the size check existed (`check_section1_size.py`) but
 nothing ran it, so every ruling was appended "just one bullet" at a time. Found out only when a new ruling (Rule 116) had nowhere
@@ -1022,12 +1041,12 @@ Evidence: `build/bill-to-bv/state-check/FINDINGS-2026-12-16.md`, `rules-bill-to.
 ## L0058 — Finish the action, not only the click (Ship To, 2026-12-23)
 A window that opens after the click is part of the step. "Create Invoice", "Issue Refund" and changing a contact each open a window or rename a button that the tests did not mention; closing the payment window with its X
 even removes the invoice. When confirming a step, go to its end on our own record and write what the tester must press. Also: outside-connection requests go to the address printed on the API Documentation page, not the site's
-own address (that one answers 200 with a web page, which looks like success). Evidence: `build/ship-to-bv/probe/w51`, `w82`–`w85`, `w89`.
+own address (that one answers 200 with a web page, which looks like success). Evidence: `build/ship-to-bv/probe/w51_terms.mjs`, `w82`–`w85`, `w89`.
 
 ## L0059 — "There is no way on screen" needs the product code's button AND its conditions (Ship To, 2026-12-23)
 I reported that a work order cannot be made from an inspection. It can: "Build lines" → "A new work order", but the button shows only for a completed inspection with an item marked "Not OK", and my asset had no inspection.
 A button that needs a certain record is invisible until that record exists. Before calling a route missing: list the feature's components in the code of the build (`grep -rl <feature> app/src/components`), read what each button's
-"show if" needs, make that record, look again. Also search the other features' answered product owner questions first: "reopen a paid work order" was already answered for Bill To (question 42). Evidence: `build/ship-to-bv/probe/w104`–`w113`.
+"show if" needs, make that record, look again. Also search the other features' answered product owner questions first: "reopen a paid work order" was already answered for Bill To (question 42). Evidence: `build/ship-to-bv/probe/w104_insp.mjs`–`w113`.
 
 ## L0060 — When a handed-over QuickBooks session looks signed out, suspect the script first (Ship To, 2026-12-23)
 My own block on sign-in requests (meant to protect the session) stopped QuickBooks from finishing its normal silent sign-in, so a good session showed the sign-in page. Block only sign-OUT requests, let the rest through, and save
@@ -1071,3 +1090,22 @@ Any one unanswered: no question is drafted; tell the QA lead what is missing.
 Question 51 said that completing a work order never merges two assets. I had walked "Yes" twice and only READ that the other ways do the same. "Add To Customer", in the same window, merges them (two walks). Chris had already put the wrong general sentence into S7-R10.
 Do: list every button of the window, walk each on the site with new records, then write the sentence, limited to what was walked. **Now Rule 128.**
 Also: a setting's switch reads "off" until the settings page has loaded. Wait, and check a second switch you know is on before believing it.
+
+## L0067 — 2026-12-24 — A learning only counts when it comes up by itself at the moment it is needed (QA lead: "Note anything you learn and save and it becomes not useable for whatever reason costing us to learning the same thing again is not acceptable")
+This file had 84 entries in four formats, 13 of them under a number already taken, and nothing showed one at the right moment; whoever did not think of searching learned it again. Copying another session's search tool did not help either: it needed 20 seconds and buried the right entry under long old registers.
+Do: save with `python3 build/testing-tools/learn.py add`, which asks for the moment it is needed; the reminder then shows by itself (`build/LEARNINGS-TRIGGERS.json`), and every commit tests that each entry can be found and each reminder fires. Learned something twice? The trigger was wrong: widen it in the same turn. **Rule 130.**
+
+## L0068 — 2026-12-23 — Quick login on a QA site: wait up to 20 seconds, and a second try needs the sign-in cookie put back
+`qa-branch-boot.mjs` waited a fixed 9 seconds, then cleared ALL cookies before its second try, the sign-in too, so the second try could never work and a good sign-in looked expired. Fixed in the tool. Before telling the QA lead that a sign-in has run out, run the boot twice and look at the page it stops on. The qb1 site takes the same value as sv13430.
+
+## L0069 — 2026-12-24 — READY needs the control's EFFECT seen, not only its label (C10005589, C10005590, C10005591)
+I marked three tests Ready because "Address 1" was there. The step after it, Google's address suggestions opening, never happens on sv13430; the test run found it. Before "Ready", see every thing the expected result says appears actually appear on THAT site. Google address suggestions work on Staging, not on sv13430.
+
+## L0070 — 2026-12-24 — A push can time out without a word: compare the two commit numbers
+`timeout 60 git push -q` ended silently and the branch on GitHub was still the old commit. After every push compare `git rev-parse HEAD` with `git ls-remote origin <branch>`; push again when they differ.
+
+## L0071 — 2026-12-24 — The other session may already have made the correction you planned
+C10007907 and C10005674 were corrected overnight, while my plan for them was still waiting. Run `changed_since.py show` right before writing, judge what is there now, change only what is still wrong. 28 more tests had changed too. **Rule 129.**
+
+## L0072 — 2026-12-23 — When the product owner has answered: the answer, the whole new requirements page, then every test that says the old thing
+The answer log of the question page (`answers/<his id>/log`, newest `updatedAt`) gives the choice; his note names the requirements version. Read that version whole, compare it line by line with the saved one (`build/ship-to-bv/state-check/PRD-ship-to-v*.md`, names replaced), then search ALL test texts for the changed rule: question 52 named one test, a second one (C10005674) said "only" and was wrong too.

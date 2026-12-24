@@ -24,4 +24,13 @@ if git diff --cached --name-only | grep -qE '^(CLAUDE\.md|build/rules/RULES-[^/]
   fi
   echo "$out" | grep -E 'NOTHING DROPPED|CORE GUARD' >&2
 fi
+if git diff --cached --name-only | grep -qE '^(build/LEARNINGS-LOG\.md|build/LEARNINGS-TRIGGERS\.json|build/testing-tools/learn\.py|\.claude/settings\.json)$'; then
+  if ! out=$(python3 build/testing-tools/learn.py check 2>&1); then
+    echo "$out" | head -12 >&2; echo "pre-commit: a saved learning could not be found or its reminder does not come up (Rule 130). Repair it first." >&2; exit 1
+  fi
+  echo "$out" >&2
+  for e in SessionStart UserPromptSubmit PreToolUse PostToolUse PostToolUseFailure; do
+    python3 -c "import json,sys; h=json.load(open('.claude/settings.json'))['hooks'].get('$e',[]); sys.exit(0 if 'learn.py' in json.dumps(h) else 1)" || { echo "pre-commit: learning reminders are switched off for $e in .claude/settings.json (Rule 130)." >&2; exit 1; }
+  done
+fi
 exit 0
