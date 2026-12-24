@@ -4,7 +4,7 @@
 - Chris's answers 53-59 applied. Filed: SV-14859 (10005833 Failed), SV-14861 (new test 10007917, Failed), SV-14862 (10007811 Failed), SV-14863 (10006555 stays Passed).
 - His yes 14:46 UTC done: 10007910, 10007911 reworded and Passed; 10007917 added to run 70, Failed (SV-14861). 501 counted: 479 Passed, 3 Failed, 19 wait for Staging.
 - When a ticket is Ready for QA: specs 58/60 (long name), 62 (rename), 10007811, 57 (leave while saving).
-- Staging: STAGING-READY.md; sign-ins of 24 Dec 15:01 UTC (sv13430, Staging, QuickBooks) work, last about 12 h; before records all there; waits for his word (W31).
+- Staging: STAGING-READY.md; sign-ins of 24 Dec 15:01 UTC (sv13430, Staging, QuickBooks) work, last about 12 h; before records all there; no setting to switch off for Ship To (his answer); waits for his word on the deploy.
 
 **State 24 Dec 2026, 13:00 UTC — testing is ON, unattended (he is travelling; "continue unattended", "Make sure no defect is created without running through the Genuinness pass").** TMS Evidence Run, General scope, no PRD comparison.
 - Story Defects are filed WHATEVER the story's status (23 Dec 21:20 UTC, Rule 112.9), and ALSO when the rule is not built yet (24 Dec, Rule 112.10) and need NO per-ticket ask here: genuine_gate.py must pass, Assignee Dipesh, QA Assignee the QA lead, bare link as a bullet in Slack C0CMD090CSH thread 1798040807.304989, test Failed with the ticket, prefix sweep, `run70/DEFECTS-FILED.md`, `report/ship-to-tickets.csv`.
