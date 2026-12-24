@@ -13,7 +13,7 @@ only state each entry's fact so nothing is lost — read the write-up before any
 ## Facts (129)
 
 - Read the product owner's own message to the developer too: two error messages for one refused save became a defect · So after any answer from a product owner, read all three before judging: the page, the PRD change, and the message in the channel. (L0958 · 2026-12-24)
-- "Name already used" when two people save at once: what each window does, and how to test it quickly · After a refusal, renaming or deleting the new address does not help: the refused name is still sent first (SV-14861). (L0957 · 2026-12-24)
+- "Name already used" when two people save at once: what each window does, and how to test it quickly · When a defect's cause is "the window sends the refused change again", try EVERY refusal of that window before filing, not only the one in the question. (L0957 · 2026-12-24)
 - "The change was lost" was my script reloading the page while the save was still running (10006555) (L0956 · 2026-12-24)
 - A Passed that a new tester would not get: silent help of my scripts, and one false Passed (10005893) (L0949 · 2026-12-24)
 - Escape does nothing in the New Customer window while it loads; Ship To: 13 tests reworded and passed, three moved to Staging, and "waiting for others" checked person by person · Reword by exact, once-only replacements and read back (ship-to/run70/edit_tests.py); then fetch, make cases, rules (rules22.ts), run, look, post. (L0933 · 2026-12-24)

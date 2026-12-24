@@ -535,6 +535,7 @@
 
 ## L0957 — 2026-12-24 — "Name already used" when two people save at once: what each window does, and how to test it quickly
 - Edit Customer keeps EVERY change made in the window and sends them in order at each Save (`ship_to_address_changes`: create "Yard", then change to "Yard Two"). After a refusal, renaming or deleting the new address does not help: the refused name is still sent first (SV-14861). Without a refusal the same rename saves fine. Edit Asset sends only the end state and works.
+- **The same street behaves the same way** ("Already saved as …", `e2e/tests/65-street-after-refusal.spec.ts`). When a defect's cause is "the window sends the refused change again", try EVERY refusal of that window before filing, not only the one in the question.
 - Fast check without two people: add the address in the window, save the same name behind the screen (`H.addAddr`), then click Save (`e2e/tests/62-rename-after-refusal.spec.ts`, HOW=rename|delete|fresh, 1 minute). `fresh` is the control and must save.
 - A control that ends "nothing saved" proves nothing until its answer has come: the site needed more than 14 seconds; wait for the answer (45 s), not for a fixed time.
 - In search words: rename address after refusal still refused, held changes, later save refused, two browser tabs same name.

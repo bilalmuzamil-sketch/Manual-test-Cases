@@ -33,3 +33,5 @@ Looked at and NOT filed 24 Dec: two red messages in Edit Asset ("Name already us
 | [SV-14863](https://shopview.atlassian.net/browse/SV-14863) | SV-13631 | False red "Not found" when the user leaves the work order while the Ship To (or Bill To) is saving; Chris (24 Dec): one fix for both lists | 10006555 stays Passed (its text allows it) |
 
 Correction 24 Dec 14:38 UTC: the two red messages in Edit Asset ARE filed (SV-14862). The window shows both for any refused save, but Chris's message of 24 Dec 14:15 UTC asks for one.
+
+24 Dec 15:28 UTC: SV-14861 widened (title, steps, second picture): the same STREET ("Already saved as …") is refused again after correcting it too, seen twice (ST-TS-7550, ST-TS-21942; `e2e/tests/65-street-after-refusal.spec.ts`), control saves, Edit Asset right. Reported by the QA lead. No test covers the street case yet.

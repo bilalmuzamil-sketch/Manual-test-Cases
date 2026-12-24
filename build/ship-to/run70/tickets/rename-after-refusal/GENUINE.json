@@ -1,6 +1,6 @@
 {
- "claim": "In Edit Customer, after a save was refused with \"Name already used\", renaming the new address and saving again is refused with the same message; the window keeps sending the refused name first.",
- "title": "Ship To – Renaming the Address after \"Name already used\" in Edit Customer Is Refused Again",
+ "claim": "In Edit Customer, after a save was refused because another person saved the same Name or the same street first, correcting the new address and saving again is refused with the same message; the window keeps sending the refused address first.",
+ "title": "Ship To – Correcting the Address after a Refused Save in Edit Customer Is Refused Again",
  "C1_own_setup": {
   "state_made_through_screen": true,
   "settings_checked": [
@@ -48,10 +48,10 @@
   "only_styling_differs": false
  },
  "C5_reproduced": {
-  "times": 3,
+  "times": 5,
   "build": "v26.52.2-9d4c7d0",
-  "last_reproduced_at": "2026-12-24T14:34:00+00:00",
-  "evidence": "customers ST-TP-9x43904, ST-TR-99189 (rename), ST-TR-98 (delete and add again) — e2e/tests/59 and 62"
+  "last_reproduced_at": "2026-12-24T15:25:00+00:00",
+  "evidence": "name: ST-TP-9x43904, ST-TR-99189, ST-TR-58607 (e2e/tests/59, 62); street: ST-TS-7550, ST-TS-21942 (e2e/tests/65; control ST-TS-7783 saves, Edit Asset ST-TS-8175 saves)"
  },
  "C6_duplicate": {
   "jql": "project = SV AND text ~ \"\\\"Name already used\\\"\"",
