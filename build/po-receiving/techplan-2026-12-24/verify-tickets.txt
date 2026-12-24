@@ -1,0 +1,370 @@
+## SV-14670 Vendor invoice API update for PRD-27 Story 19 | Blocked | 2026-12-23T12:12-0500
+PRD-27 Story 19 (S19-R1 to R10) needs the vendor invoice API to return each line's current destination, every PO on a multi-PO vendor invoice, and hold status and deletions in list, detail and updates. Engineering defines the fields with the owner. Needed before or with the PRD-27 release.
+Scope update · 23 December 2026
+SV-14670 excludes vendor invoice hold status on all endpoints and deletion reporting in incremental sync. This decision supersedes the S19-R9 scope in the original description above. We are also deferring Draft/Placed behavior for PO lines.
+- 5. Hold status (S19-R9). Defer hold_status on list, detail and incremental sync until Story 13 implements holds and stores the data. Keep payment_status unchanged. PRD comment on holds
+- 6. Deletions and cancellations (S19-R9). Skip deletion records and include_deleted. Respect core visibility rules for deleted or cancelled invoices in ordinary list and detail reads. Revisit if ShopView adopts a common soft-delete mechanism across tables. Do not add a one-off flag for vendor invoices. PRD comment on deletions
+- 7. PO line placement (S19-R2). Defer is_placed on PO list/detail and automatic placement on receipt until the purchasing feature stores line placement. Preserve current PO creation behavior.
+Public API implementation handoff
+PRD-27, draft v1.3 · Story 19 (SV-13732) · All routes use /api/v1. Extend the existing invoice reads and PO receive operation. Add one read-only corrections endpoint. No new PO endpoint or database tables in this ticket.
+Vendor invoice reads
+GET /vendor-invoices · GET /vendor-invoices/{id} · GET /vendor-invoices?updated_since=…
+- 1. All purchase orders (S19-R2, R10). Add purchase_orders[] with id and number. Keep purchase_order_id and purchase_order_number pointing to the lowest PO. Sort the sequence after the dash numerically, then use the full number, ignoring case, for ties or nonnumeric values. I2-998 precedes S2-1050. A single PO yields one entry.
+- 2. Current destinations (S19-R1, R3, R6, R8). Add lines[].destinations[] with type (work_order, part_sale or inventory), quantity and, for jobs, work_order_id and work_order_number. Use reliable line assignments under both numbering settings. Never infer a destination from the invoice type or a number prefix.
+- 3. Original purchase (S19-R4, R5). Add nullable lines[].original_source with the original type, purchase_order_id and applicable job reference. Keep the original source through reassignments. Preserve the original line ID, PO, invoice identity and amounts.
+- 9. Missing references and errors (S19-R4, R7). Return the readable invoice with HTTP 200. Use original_source: null when the source is unavailable and destinations: [] when no destination can be reliably disclosed. Preserve existing API errors, including 404 for an unknown or foreign invoice. The retry button belongs to the UI.
+List and sync. Both currently return headers only. Keep full lines on detail. The proposed list and sync format adds only the line ID, original source and destinations for each line. Load related records in batches after paging invoices to preserve counts and totals. Changes to PO links, assignments and corrections must advance the parent invoice’s updated_at so existing sync clients see the change.
+4. Correction history (S19-R5)
+New GET /vendor-invoices/{id}/corrections. Use the existing vendor_invoices:read scope and cursor pagination. Each correction identifies vendor_invoice_line_id, previous and new destinations, quantity, changed_by_staff_id and changed_at in UTC. Return every permitted move in sequence. Keep history out of ordinary invoice responses. Read recorded corrections only. Preserve organization, location, record and financial access across all reads. Grant no new write or reposting rights.
+8. Receive one PO (S19-R2, S13-R3, R4, R72)
+POST /purchase-orders/{id}/receive · Keep one PO per request and the existing purchase_orders:write scope.
+- Raise the invoice number limit from 21 to 100 characters. Reject 101 with HTTP 422. Compare numbers after trimming surrounding spaces and ignoring case. Different vendors can reuse the same number.
+- For a duplicate from the same vendor at the same location, including on another PO, return HTTP 409 without adding a receipt or changing stock. For a visible invoice, return a message such as “Vendor invoice INV-555 already exists. Use Continue Receiving in ShopView.” Keep restricted details private and preserve idempotent retries.
+- Resolve the actual receipt vendor before checking duplicates. Align the API reservation, duplicate lookup and both shared receive handlers with the core rule. Check subsequent lookups by invoice number so they cannot pick up another vendor’s delivery. Coordinate cross-location handling with Story 13.
+Implementation order and dependencies
+- Start with contract tests and existing data. In OpenApiVendorInvoiceQueryRepository and the invoice output DTOs, follow inventory_delivery_item.order_item_id → inventory_order_item.part_request_id → work_order_part_request.work_order_id. Check inventory_order.work_order_id for original attribution only where reliable. See DeliveryViewQueryHandler::fetchPartOwnershipRows(). Its single header fallback cannot represent mixed lines.
+- Use Story 13 (SV-13726) for authoritative multi-PO links and Story 7 (SV-13720) for split quantities and correction history. Today RequestedPartsReceived can create one delivery per PO with a shared invoice number. Preserve separate records unless core explicitly links them. Never merge by invoice number or reconstruct history from the current job.
+- Update ReceivePurchaseOrderInput, ReceiveController, DbalInvoiceNumberUsageQueryRepository, AcceptDeliveryCommandHandler and ReceiveRequestedPartsCommandHandler together with shared validation and error messages.
+Acceptance checks
+- Verify single and multiple POs, numeric sorting and ties, mixed work orders, part sales and inventory. Ten filters split 6 to a job and 4 to stock must stay one line of 10, with one line amount and one invoice total.
+- Move a line from S2-1042 to S2-1057 and then to Inventory. Verify original attribution, both correction records, current quantities, stable pagination and incremental sync. Test missing historical links, restricted records and cross-organization isolation.
+- Cover inventory and job receipts, 100/101 characters, duplicate numbers across POs, different vendors, concurrent submissions and idempotent replay. Assert no extra invoice or stock movement on rejection.
+- Run scoped backend checks and functional tests under api/tests/Functional/OpenApi/. Regenerate api/openapi/openapi.yaml with composer openapi:dump and update docs/api/v1/ including the sync guide and changelog. Use a limited-access API key in QA for the applicable checks in Phase 6 (SV-14764) and Phase 12 (SV-14770). Do not mark deferred requirements as verified.
+COMMENTS {"total": 1, "comments": [{"id": "84654", "author": {"accountId": "712020:6b466fe0-7dff-4109-8133-3d7b83d0626d", "displayName": "Dusan Bulovan"}, "body": "<p data-local-id=\"4a8815b2c7ca\"><span data-local-id=\"02eaef4b-6d84-43c3-b2be-4571cd2efe35\" data-type=\"mention\" data-user-id=\"712020:37a92665-6e4f-4143-a186-0de104b9ca68\">@Ammar Mughamis</span> hey mate, I\u2019ve done the investigation and just wanted to let you know that opening/extending the public API needs to be done as the last step. So firstly the whole feature needs to be implemented and validated and only once it\u2019s signed off I can take it from there. Feel free to ping me once your team is done with the feature and will gladly deal with the public API. Cheers.</p>", "created": "2026-12-23T12:12-0500"}]}
+## SV-14759 Fast POs · Verify Phase 1: Preserve access and legacy reads | Board Backlog | 2026-12-23T10:59-0500
+Verification ticket for **Phase 1 · Preserve access and legacy reads** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 1 · Preserve access and legacy reads”. Milan Zivanovic has the current copy.
+**Depends on:** nothing
+**Covers:** FR-011, FR-018, FR-026, FR-032, FR-048, FR-058, FR-063–FR-064, FR-074, FR-092, FR-118, FR-126–FR-128, FR-161, FR-181–FR-182, FR-185–FR-187, FR-192, FR-195, FR-204, FR-206, FR-208, FR-229, FR-244, FR-248, FR-251, FR-254, FR-260–FR-261, FR-263, FR-268–FR-269, FR-272, FR-276–FR-277, FR-283, FR-285, FR-288, FR-300, FR-313, FR-326, FR-329–FR-330, FR-340, FR-345–FR-347, FR-349, FR-354, FR-357, FR-362, FR-365–FR-366, FR-380, FR-382–FR-383, FR-391–FR-392, FR-406, FR-408–FR-414, FR-418, FR-423, FR-429, FR-433–FR-434, FR-437–FR-452, FR-455–FR-456, FR-467, NFR-010–NFR-013
+**Stories:**
+* [SV-13715] · S1 Gather and follow parts needs
+* [SV-13716] · S2 Order work-order parts and inventory
+* [SV-6941] · S3 Obtain and share the PO reference
+* [SV-13717] · S4 Hold estimates and confirm actual placement
+* [SV-13718] · S5 Correct preparation and resolve actual commitments
+* [SV-13719] · S6 Receive actual quantities in one flow
+* [SV-13720] · S7 Track delivery problems and corrections
+* [SV-13721] · S8 Receive when a packing slip comes before the vendor invoice
+* [SV-13722] · S9 Price parts at receipt and complete missing costs
+* [SV-13723] · S10 Enter vendor and carrier freight on Receive
+* [SV-13724] · S11 Show work-order freight and vendor extras
+* [SV-13726] · S13 Keep one vendor invoice across POs
+* [SV-13727] · S14 Keep confirmed alternate part numbers searchable
+* [SV-13728] · S15 Find POs and trace purchasing history
+* [SV-13729] · S16 Preserve page permissions and financial visibility
+* [SV-13730] · S17 Keep QuickBooks bills complete and recoverable
+* [SV-13731] · S18 Keep Accounting Hub bills and credits aligned
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /order/:id and /parts/orders, compare a vendor viewer with a job buyer: hidden totals are absent from responses, aggregates and sort order, not only from the screen.
+* \[ \] Deleting or removing from a PO without Vendor and order management › Delete is refused by the API as well as the UI; the job-side exception still works.
+* \[ \] A direct request carrying a financial field from a user without financial access is rejected, even when the value is unchanged.
+* \[ \] Existing POs, vendor invoices and receipts open and read as before.
+* \[ \] Release A carries only Phase 1's compatibility work and changes nothing a client sees. The rights changes (hidden amounts, refused financial edits, delete rights, the Parts menu and PO line actions) arrive with Release B.
+* \[ \] Receiving and adding a line check different rights: a vendor editor without the job's ordering right can receive a part already on that job's PO but can't add a job line; a job buyer without Vendor and order management › Create & Edit can receive on their job's PO but can't add a line to it (S16-R20, S2-R29).
+* \[ \] After Phase 4 ships, revisit /parts/tasks with each view-only role: each sees only the rows its right permits.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14760 Fast POs · Verify Phase 2: Confirm alternate numbers and correct matching | Board Backlog | 2026-12-22T12:56-0500
+Verification ticket for **Phase 2 · Confirm alternate numbers and correct matching** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 2 · Confirm alternate numbers and correct matching”. Milan Zivanovic has the current copy.
+**Depends on:** Phase 1
+**Covers:** FR-386–FR-403, FR-446, NFR-009
+**Stories:**
+* [SV-13727] · S14 Keep confirmed alternate part numbers searchable
+* [SV-13729] · S16 Preserve page permissions and financial visibility
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /parts/inventory as a catalog editor, link an alternate number and choose Current; as a viewer, look up the old number: it is found, with no edit action and no quantity from another location.
+* \[ \] 332.34 and 33234 stay different parts through create, import and receipt matching.
+* \[ \] Linking a number another part already uses shows the conflict and saves nothing; no stock moves.
+* \[ \] Receiving under an older alias changes only Last received.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14761 Fast POs · Verify Phase 3: Reserve, place and correct purchases | Board Backlog | 2026-12-24T05:25-0500
+Verification ticket for **Phase 3 · Reserve, place and correct purchases** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 3 · Reserve, place and correct purchases”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 1, 2
+**Covers:** FR-008, FR-011, FR-013–FR-014, FR-018, FR-025, FR-033, FR-037–FR-040, FR-054–FR-173, FR-181–FR-188, FR-203, FR-205, FR-246, FR-269, FR-272, FR-327, FR-340–FR-341, FR-376, FR-386, FR-409, FR-413–FR-414, FR-416, FR-422–FR-423, FR-430, FR-437–FR-439, FR-441, FR-481, NFR-005–NFR-006
+**Stories:**
+* [SV-13715] · S1 Gather and follow parts needs
+* [SV-13716] · S2 Order work-order parts and inventory
+* [SV-6941] · S3 Obtain and share the PO reference
+* [SV-13717] · S4 Hold estimates and confirm actual placement
+* [SV-13718] · S5 Correct preparation and resolve actual commitments
+* [SV-13719] · S6 Receive actual quantities in one flow
+* [SV-13721] · S8 Receive when a packing slip comes before the vendor invoice
+* [SV-13722] · S9 Price parts at receipt and complete missing costs
+* [SV-13726] · S13 Keep one vendor invoice across POs
+* [SV-13727] · S14 Keep confirmed alternate part numbers searchable
+* [SV-13728] · S15 Find POs and trace purchasing history
+* [SV-13729] · S16 Preserve page permissions and financial visibility
+* [SV-13732] · S19 Expose truthful vendor invoice line destinations
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /parts/orders and /order/:id as a buyer, reserve an empty draft PO, place a phone order and finish its lines.
+* \[ \] Approval, PO creation, preview, email and PDF do not mark anything placed.
+* \[ \] Two buyers reserving at the same time get distinct PO numbers; existing PO numbers are unchanged.
+* \[ \] At /workorders/:id as an advisor, the assigned PO survives a later order.
+* \[ \] On PO detail, swap the part on an unreceived inventory line with Vendor and order management › Create & Edit; the swap is refused once any quantity is received.
+* \[ \] Cancel removes only the remainder; the launch-day delete exception works.
+* \[ \] Switching Require Ordering Parts off shows “Approved work-order parts and authorized part-sale parts that haven't been ordered move to the Receive tab, keeping their quantities. Their Overdue clock starts today.” Switching it on shows today's text.
+* \[ \] At a location with one requested and one quoted work-order part, two approved unordered service parts and one authorized unordered part-sale part, the switch-off count line reads “3 parts at this location are affected by this requirement today.” with no second sentence. Switching on shows today's count line, unchanged.
+* \[ \] After release, switch Require Ordering Parts off with an approved service part and an authorized part-sale part that haven't been ordered: both move to Receive with their quantities, their Overdue clock starts that day, and no manual order is recorded. Saving the setting off again doesn't restart the clock.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14762 Fast POs · Verify Phase 4: Build Tasks and inventory replenishment | Board Backlog | 2026-12-22T12:57-0500
+Verification ticket for **Phase 4 · Build Tasks and inventory replenishment** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 4 · Build Tasks and inventory replenishment”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 1–3
+**Covers:** FR-001–FR-053, FR-055, FR-059–FR-067, FR-069–FR-085, FR-098–FR-100, FR-118, FR-129–FR-131, FR-158–FR-161, FR-175, FR-181, FR-195–FR-196, FR-202, FR-246, FR-386, FR-409, FR-413, FR-445, FR-451, NFR-001–NFR-005, NFR-013
+**Stories:**
+* [SV-13715] · S1 Gather and follow parts needs
+* [SV-13716] · S2 Order work-order parts and inventory
+* [SV-6941] · S3 Obtain and share the PO reference
+* [SV-13717] · S4 Hold estimates and confirm actual placement
+* [SV-13718] · S5 Correct preparation and resolve actual commitments
+* [SV-13719] · S6 Receive actual quantities in one flow
+* [SV-13721] · S8 Receive when a packing slip comes before the vendor invoice
+* [SV-13727] · S14 Keep confirmed alternate part numbers searchable
+* [SV-13728] · S15 Find POs and trace purchasing history
+* [SV-13729] · S16 Preserve page permissions and financial visibility
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /parts/tasks as a purchasing clerk, open each tab at desktop and narrow widths: no lost columns and no link the role can't open.
+* \[ \] Expand, sort, edit a row and order across jobs; the moved line is highlighted.
+* \[ \] Requested tab bar Save with one invalid row among three saves nothing and shows “Couldn’t save.” with Try Again, keeping every typed value. Save Changes on leaving the page saves the valid rows and keeps the failed edits.
+* \[ \] Replenishment: Min 4, Max 10, stock −2, placed 3 and draft 1 suggests 6.
+* \[ \] The overdue label first appears on day 11, and Assignee shows the last eligible actor.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14763 Fast POs · Verify Phase 5: Receive physical quantities through one command | Board Backlog | 2026-12-23T11:00-0500
+Verification ticket for **Phase 5 · Receive physical quantities through one command** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 5 · Receive physical quantities through one command”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 1–4
+**Covers:** FR-012, FR-028, FR-034, FR-036, FR-087, FR-095, FR-126, FR-144–FR-146, FR-148, FR-174–FR-224, FR-229, FR-234, FR-239–FR-254, FR-271, FR-282–FR-299, FR-320–FR-321, FR-324–FR-329, FR-336–FR-338, FR-365–FR-366, FR-375–FR-376, FR-380–FR-381, FR-386–FR-390, FR-427, FR-440–FR-442, FR-444, FR-448–FR-450, FR-481, NFR-007–NFR-009, NFR-012
+**Stories:**
+* [SV-13715] · S1 Gather and follow parts needs
+* [SV-6941] · S3 Obtain and share the PO reference
+* [SV-13717] · S4 Hold estimates and confirm actual placement
+* [SV-13718] · S5 Correct preparation and resolve actual commitments
+* [SV-13719] · S6 Receive actual quantities in one flow
+* [SV-13720] · S7 Track delivery problems and corrections
+* [SV-13721] · S8 Receive when a packing slip comes before the vendor invoice
+* [SV-13722] · S9 Price parts at receipt and complete missing costs
+* [SV-13723] · S10 Enter vendor and carrier freight on Receive
+* [SV-13725] · S12 Open Receive Parts from Waiting On Parts
+* [SV-13726] · S13 Keep one vendor invoice across POs
+* [SV-13727] · S14 Keep confirmed alternate part numbers searchable
+* [SV-13728] · S15 Find POs and trace purchasing history
+* [SV-13729] · S16 Preserve page permissions and financial visibility
+* [SV-13732] · S19 Expose truthful vendor invoice line destinations
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] From /workorders, /workorders/:id, /parts/part-sale/:id, /order/:id, /parts/tasks and /parts/inventory as a receiver, the same Receive Parts modal opens, and closing it restores the starting page, filters, scroll and focus.
+* \[ \] At /bulk-receive, each invoice group saves once; a failed group stays for retry and completed groups are not resubmitted.
+* \[ \] A part with more than one bin at the location offers a bin choice starting on its default bin; the bulk receive page does not.
+* \[ \] Receiving more than ordered shows “More than ordered: …” and asks “Receive more than is on the order?”; the API refuses an unconfirmed excess. Ten filters matched six and four and changed to five and five need no confirmation.
+* \[ \] At /bulk-receive, receiving more than ordered shows the same “More than ordered: …” warning and asks “Receive more than is on the order?” before saving, as Receive Parts does; cancelling keeps the entries.
+* \[ \] Every save records where it came from: bulk_receive, receive_parts with its entry point, quick_receive, open_api or legacy_endpoint.
+* \[ \] A receiver without Part Library and Inventory › Create & Edit can change a line's part number, and the job line takes the new number.
+* \[ \] Invoice numbers accept 100 characters.
+* \[ \] Quick Receive starts at Vendor and its focus order matches design boards 20.2 and 20.16.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14764 Fast POs · Verify Phase 6: Keep one payable, manage duplicate decisions and holds | Board Backlog | 2026-12-22T12:57-0500
+Verification ticket for **Phase 6 · Keep one payable, manage duplicate decisions and holds** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 6 · Keep one payable, manage duplicate decisions and holds”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 1, 3, 5
+**Covers:** FR-178, FR-182, FR-188–FR-189, FR-191, FR-193–FR-194, FR-206–FR-208, FR-213–FR-221, FR-223–FR-238, FR-266, FR-269–FR-272, FR-277, FR-281, FR-284, FR-290, FR-292, FR-300–FR-301, FR-322–FR-385, FR-453–FR-463, FR-470, FR-474, FR-487, FR-493, NFR-008, NFR-014
+**Stories:**
+* [SV-13719] · S6 Receive actual quantities in one flow
+* [SV-13720] · S7 Track delivery problems and corrections
+* [SV-13722] · S9 Price parts at receipt and complete missing costs
+* [SV-13723] · S10 Enter vendor and carrier freight on Receive
+* [SV-13724] · S11 Show work-order freight and vendor extras
+* [SV-13726] · S13 Keep one vendor invoice across POs
+* [SV-13730] · S17 Keep QuickBooks bills complete and recoverable
+* [SV-13731] · S18 Keep Accounting Hub bills and credits aligned
+* [SV-13732] · S19 Expose truthful vendor invoice line destinations
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /parts/deliveries and /parts/delivery/:id as a financial editor, one invoice covering several POs stays one payable.
+* \[ \] With access to one location only, only that location's share action is offered.
+* \[ \] Payment is refused until every hold clears; each hold reason shows its own badge and next action.
+* \[ \] Duplicate invoice numbers follow the confirm and separate-document rules, and the 100-character limit applies on edit.
+* \[ \] A QuickBooks-only failure creates no export hold.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14765 Fast POs · Verify Phase 7: Price receipts and preserve unknown costs | Board Backlog | 2026-12-22T22:47-0500
+Verification ticket for **Phase 7 · Price receipts and preserve unknown costs** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 7 · Price receipts and preserve unknown costs”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 5, 6
+**Covers:** FR-024, FR-031–FR-032, FR-040, FR-177, FR-179, FR-182, FR-192, FR-204, FR-206, FR-208–FR-211, FR-243–FR-244, FR-249, FR-252, FR-254–FR-281, FR-329, FR-365–FR-366
+**Stories:**
+* [SV-13715] · S1 Gather and follow parts needs
+* [SV-13719] · S6 Receive actual quantities in one flow
+* [SV-13721] · S8 Receive when a packing slip comes before the vendor invoice
+* [SV-13722] · S9 Price parts at receipt and complete missing costs
+* [SV-13726] · S13 Keep one vendor invoice across POs
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /parts/tasks and /parts/delivery/:id as a receiver without financial visibility, save a Quick Receive line with an unknown cost.
+* \[ \] As an authorized editor, set its first cost: the part reprices once and the hold clears.
+* \[ \] Fixed Labor $200.00 with a part going from $90.00 to $99.00 totals $299.00; a $250.00 Fixed Line Total keeps both its total and its part price, and a part with no price on such a line is still unpriced after its first cost; a Fixed Sell Price keeps its price.
+* \[ \] No price change on Internal or No Charge work orders or on a no-charge line, through the new Receive Parts path as well as today's.
+* \[ \] Five-place cost rounds at the line total: 0.08333 × 1.5 = 0.12.
+Product settled the Fixed Line Total rule on the PRD page: on such a line the part's price and the line total both stay the same at receipt and only the cost changes, following Tiered Pricing.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14766 Fast POs · Verify Phase 8: Route supplier charges and customer freight | Board Backlog | 2026-12-24T05:31-0500
+Verification ticket for **Phase 8 · Route supplier charges and customer freight** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 8 · Route supplier charges and customer freight”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 5–7
+**Covers:** FR-200, FR-206–FR-207, FR-259, FR-282–FR-319, FR-326, FR-328–FR-329
+**Stories:**
+* [SV-13719] · S6 Receive actual quantities in one flow
+* [SV-13722] · S9 Price parts at receipt and complete missing costs
+* [SV-13723] · S10 Enter vendor and carrier freight on Receive
+* [SV-13724] · S11 Show work-order freight and vendor extras
+* [SV-13726] · S13 Keep one vendor invoice across POs
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /parts/deliveries and /order/:id as a financial buyer, add carrier freight and split vendor freight evenly; any rounding difference lands on the first eligible line.
+* \[ \] With recovery selected, /workorders/:id shows one taxable Freight row per job, and the saved invoice total matches its PDF.
+* \[ \] 5% shop supplies on $200.00 of lines with $15.00 freight is $10.00, while a percentage Processing Fee on the same work order is charged on a grand total that does include that freight.
+* \[ \] A no-charge line on a billable job gets no customer freight share.
+* \[ \] Supplier freight never changes part price, average cost or margin.
+* \[ \] On a $10.00 vendor invoice, a $10.01 discount shows “A discount can't take the vendor invoice below $0.00. Record the rest with Create Credit once the vendor invoice is saved.” under the discount and saves nothing; a $10.00 discount saves at $0.00. Edit Vendor Invoice is checked under Phase 9 (SV-14767).
+* \[ \] The Customer Portal shows the work order's Freight line once on the invoice and on the approval page's estimate, and leaves it out of the approval page's prices, as fee lines are today (S11-R21).
+Product settled the fee base on the PRD page: the Processing Fee is the one fee whose percentage base includes Freight; every other percentage fee and shop supplies leaves it out.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14767 Fast POs · Verify Phase 9: Correct, return, credit and reverse | Board Backlog | 2026-12-24T05:31-0500
+Verification ticket for **Phase 9 · Correct, return, credit and reverse** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 9 · Correct, return, credit and reverse”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 5–8
+**Covers:** FR-223–FR-238, FR-268–FR-269, FR-271–FR-272, FR-280, FR-313, FR-327, FR-329, FR-340–FR-343, FR-354, FR-359–FR-364, FR-369, FR-374, FR-376–FR-378, FR-383–FR-385, FR-456, FR-483–FR-484, FR-486, FR-491–FR-492
+**Stories:**
+* [SV-13720] · S7 Track delivery problems and corrections
+* [SV-13722] · S9 Price parts at receipt and complete missing costs
+* [SV-13724] · S11 Show work-order freight and vendor extras
+* [SV-13726] · S13 Keep one vendor invoice across POs
+* [SV-13730] · S17 Keep QuickBooks bills complete and recoverable
+* [SV-13732] · S19 Expose truthful vendor invoice line destinations
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /parts/delivery/:id as an AP editor, correct an unpaid invoice in place, then a partially paid one: the second creates a linked credit or additional invoice.
+* \[ \] Inspect the linked document, the original posted amount and Returns › Credits; a held linked credit is not listed until confirmed.
+* \[ \] Compare duplicate cancellation with Delete as a user who has Delete.
+* \[ \] A split above the outstanding quantity asks for the over-receipt confirmation instead of failing.
+* \[ \] Lowering a job line from 4 to 3 keeps the job part at 4, with 1 back on Receive.
+* \[ \] A supplier credit or a deleted vendor invoice that leaves a job's Freight line above the vendor freight raises Needs Freight Review; Mark Reviewed by a job editor clears it and the job's Audit Log shows who and when.
+* \[ \] In Edit Vendor Invoice, a $10.01 discount on a $10.00 vendor invoice shows “A discount can't take the vendor invoice below $0.00. Record the rest with Create Credit once the vendor invoice is saved.” and saves nothing; a $10.00 discount saves at $0.00.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14768 Fast POs · Verify Phase 10: Deliver Accounting Hub postings and hold changes | Board Backlog | 2026-12-22T12:58-0500
+Verification ticket for **Phase 10 · Deliver Accounting Hub postings and hold changes** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 10 · Deliver Accounting Hub postings and hold changes”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 6–9, D7 for deployment
+**Covers:** FR-284–FR-285, FR-289–FR-290, FR-292, FR-294, FR-297–FR-298, FR-302, FR-304, FR-307, FR-312, FR-319, FR-340, FR-356, FR-369–FR-373, FR-411, FR-464–FR-467, FR-469–FR-470, FR-472–FR-479, NFR-015
+**Stories:**
+* [SV-13723] · S10 Enter vendor and carrier freight on Receive
+* [SV-13724] · S11 Show work-order freight and vendor extras
+* [SV-13726] · S13 Keep one vendor invoice across POs
+* [SV-13728] · S15 Find POs and trace purchasing history
+* [SV-13731] · S18 Keep Accounting Hub bills and credits aligned
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] shopview-accounting: its own static gates and tests pass, and its consumers accept both the old and the new event versions.
+* \[ \] At /accounting/settings and /accounting/purchases/bills as an accounting administrator, map Freight, retry once and inspect the one bill and its per-line routing.
+* \[ \] As a payment operator, held bills are excluded from manual payments and payment runs.
+* \[ \] Replaying the same revision posts nothing twice.
+* \[ \] Hold-state changes arrive even before a bill exists.
+* \[ \] Deployment follows the release sequence: Accounting Hub consumers before the new purchasing flow.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14769 Fast POs · Verify Phase 11: Synchronize QuickBooks and recover failures | Board Backlog | 2026-12-22T12:59-0500
+Verification ticket for **Phase 11 · Synchronize QuickBooks and recover failures** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 11 · Synchronize QuickBooks and recover failures”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 6–9, shared mappings in 10
+**Covers:** FR-284–FR-285, FR-289–FR-290, FR-292, FR-294, FR-297–FR-298, FR-302, FR-304, FR-307, FR-312, FR-319, FR-326–FR-327, FR-340–FR-342, FR-356, FR-359, FR-368–FR-369, FR-411, FR-453–FR-463, FR-468–FR-469, FR-471, NFR-014
+**Stories:**
+* [SV-13723] · S10 Enter vendor and carrier freight on Receive
+* [SV-13724] · S11 Show work-order freight and vendor extras
+* [SV-13726] · S13 Keep one vendor invoice across POs
+* [SV-13728] · S15 Find POs and trace purchasing history
+* [SV-13730] · S17 Keep QuickBooks bills complete and recoverable
+* [SV-13731] · S18 Keep Accounting Hub bills and credits aligned
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /reports/unexported-items and /parts/delivery/:id as a financial editor, retry an eligible failed bill: one external ID, stock unchanged.
+* \[ \] A QuickBooks-only failure leaves the invoice payable.
+* \[ \] An invoice number over 21 characters exports as its last 21; a same-vendor collision queues its reason and retries with a distinct reference.
+* \[ \] A delete QuickBooks refuses after the check passed stays in QB Unexported without restoring stock.
+* \[ \] A disconnected shop gets no failed export.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}
+## SV-14770 Fast POs · Verify Phase 12: Expose history, reports and public changes and verify activation | Board Backlog | 2026-12-24T05:25-0500
+Verification ticket for **Phase 12 · Expose history, reports and public changes and verify activation** of the Fast, Flexible Purchase Orders and Receiving tech plan. Walk it after the phase is implemented, fix any bug found, then mark this ticket Done.
+**PRD:** [Fast, Flexible Purchase Orders and Receiving], Draft v1.3 (page version 146)
+**Tech plan:** “Implementation Phases › Phase 12 · Expose history, reports and public changes and verify activation”. Milan Zivanovic has the current copy.
+**Depends on:** Phases 1–11
+**Covers:** FR-006, FR-008, FR-014, FR-018, FR-041–FR-042, FR-118, FR-144–FR-152, FR-155–FR-157, FR-246, FR-264–FR-268, FR-272–FR-274, FR-277, FR-281, FR-323–FR-325, FR-335, FR-339, FR-352–FR-354, FR-359, FR-404–FR-436, FR-447, FR-480–FR-494, NFR-010–NFR-011, NFR-016
+**Stories:**
+* [SV-13715] · S1 Gather and follow parts needs
+* [SV-13717] · S4 Hold estimates and confirm actual placement
+* [SV-13718] · S5 Correct preparation and resolve actual commitments
+* [SV-13721] · S8 Receive when a packing slip comes before the vendor invoice
+* [SV-13722] · S9 Price parts at receipt and complete missing costs
+* [SV-13726] · S13 Keep one vendor invoice across POs
+* [SV-13728] · S15 Find POs and trace purchasing history
+* [SV-13729] · S16 Preserve page permissions and financial visibility
+* [SV-13732] · S19 Expose truthful vendor invoice line destinations
+**Verification checklist**
+* \[ \] Static gates on the changed files: BE cs-fix, PHPStan and Pest; FE ESLint, Vitest and vue-tsc.
+* \[ \] Migrations run on a fresh database and `doctrine:migrations:diff` reports no changes; the previous release still reads and writes the migrated schema.
+* \[ \] `bin/smoke-test.sh` against the running API shows no 500s.
+* \[ \] At /parts/orders, /parts/deliveries and /workorders/:id as a clerk and as a financial viewer, histories and search scope match each role.
+* \[ \] At /reports, AP aging and its export agree on the same held, posted and carrier invoices.
+* \[ \] History shows the actual actor, time, old and new values; legacy records show the incomplete-history notice.
+* \[ \] Public API: line destinations, hold status, original line IDs, and a 6 + 4 split of ten each come back correctly for a scoped token.
+* \[ \] Public API: PO list and detail show each line's placed state, and receiving a Draft line places it. SV-14670 defers this and the hold status to a separate ticket; both are still needed for this release.
+* \[ \] Public API: a deleted vendor invoice and one cancelled with Not A Separate Vendor Invoice leave list and detail, and `updated_since` returns neither. The sync guide no longer says vendor invoices are never deleted: it says updates don't report deletions, so integrations recheck the full list.
+* \[ \] Switching the setting on and off follows the release and switch-off rule for existing service and part-sale parts.
+* \[ \] Breadcrumbs replace the back arrow on PO detail, the vendor invoice page, Create Return, Create Credit, the bulk receive page, both history pages and a work order opened from Tasks, with the trails in the tech plan. List pages have none, and a reload keeps the trail.
+When every verification ticket under [SV-13714] is Done, the feature is ready for QA.
+COMMENTS {"total": 0}

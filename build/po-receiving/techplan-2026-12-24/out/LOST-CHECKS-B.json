@@ -1,0 +1,1543 @@
+[
+ {
+  "key": "PR-S6-55",
+  "id": 10006971,
+  "title": "Money on Receive Parts shows a dollar sign, commas and two decimals",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Purchase Orders list shows the PO's total as $1,234.50 with no CAD or USD label."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S6-79",
+  "id": 10006995,
+  "title": "Double-clicking Receive Parts in Quick Receive saves one receipt",
+  "group": "B (handled here)",
+  "lost_results": [
+   "Exactly one new inventory PO holds \"PR-S6-79 Filter\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S7-05",
+  "id": 10007004,
+  "title": "Without access to Create Return the vendor invoice has no return buttons",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Returns page opens with no \"Create Return\" button, so this role cannot open the Create Return page."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S7-06",
+  "id": 10007005,
+  "title": "A return from a vendor invoice leaves that vendor invoice unchanged",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The return of 1 \"PR-S7-6 Filter\" is listed as its own record, separate from the receipt on \"PR-S7-6-320\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S7-11",
+  "id": 10007010,
+  "title": "A credit on a paid vendor invoice stays unapplied on Returns Credits",
+  "group": "B (handled here)",
+  "lost_results": [
+   "Vendor invoice \"PR-S7-11-330\" still shows paid, total $20.00.",
+   "Vendor invoice \"PR-S7-11-331\" still shows $25.00 owing; the credit was not applied to it and no refund was recorded."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S7-13",
+  "id": 10007012,
+  "title": "A failed return save shows the Returns page's usual message",
+  "group": "B (handled here)",
+  "lost_results": [
+   "No return of \"PR-S7-13 Filter\" was recorded."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S8-01",
+  "id": 10007013,
+  "title": "With only a packing slip the job line completes but the work order waits",
+  "group": "B (handled here)",
+  "lost_results": [
+   "No vendor invoice exists for \"PR-S8-1 Filter\"; the packing slip added nothing.",
+   "The Vendor Invoices list opens with its search box."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S8-02",
+  "id": 10007014,
+  "title": "Receive Later shows Awaiting Vendor Invoice and lets the work order go on",
+  "group": "B (handled here)",
+  "lost_results": [
+   "No vendor invoice exists for \"PR-S8-2 Filter\", while the list shows."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S8-06",
+  "id": 10007018,
+  "title": "A Complete part sale is invoiced while a vendor part is still on order",
+  "group": "B (handled here)",
+  "lost_results": [
+   "Vendor invoice \"PR-S8-6-70\" is listed with total $160.00."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S9-14",
+  "id": 10007041,
+  "title": "A cost typed on a $0.00 inventory line sets Avg Cost and sell price",
+  "group": "other group",
+  "lost_results": [
+   "The PO that holds the filters shows \"Partial Delivery\"."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S9-15",
+  "id": 10007042,
+  "title": "A filled-in inventory cost can be changed on Receive",
+  "group": "other group",
+  "lost_results": [
+   "The PO that holds the filters shows \"Partial Delivery\"."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S9-25",
+  "id": 10007052,
+  "title": "Double-clicking Receive Parts saves the receipt once",
+  "group": "other group",
+  "lost_results": [
+   "Vendor invoice 92501 is listed once, with a total of $80.00 (10 × $8.00)."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S9-37",
+  "id": 10007064,
+  "title": "A paid vendor invoice cost correction re-averages stock left only",
+  "group": "other group",
+  "lost_results": [
+   "An additional vendor invoice of $10.00 (10 × ($9.00 − $8.00)) is linked to vendor invoice 93701.",
+   "Vendor invoice 93701 still totals $80.00."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S9-38",
+  "id": 10007065,
+  "title": "A job cost correction keeps the selling price and the invoice",
+  "group": "other group",
+  "lost_results": [
+   "An additional vendor invoice of $13.00 ($93.00 − $80.00) is linked to vendor invoice 93801."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S9-41",
+  "id": 10007068,
+  "title": "A partly paid vendor invoice is corrected like a paid one",
+  "group": "other group",
+  "lost_results": [
+   "An additional vendor invoice of $10.00 (10 × $1.00) is linked to vendor invoice 94101.",
+   "Vendor invoice 94101 still totals $100.00 with $50.00 paid."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S9-42",
+  "id": 10007069,
+  "title": "A correction in a closed period waits for confirmation",
+  "group": "other group",
+  "lost_results": [
+   "The correction shows the hold reason \"Closed period correction waiting for confirmation\".",
+   "It is dated in December 2026, the first open period."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S9-45",
+  "id": 10007072,
+  "title": "A QuickBooks client's correction in a closed month is not held",
+  "group": "other group",
+  "lost_results": [
+   "No row shows \"Closed period correction waiting for confirmation\".",
+   "The correction of 94501 is listed with no hold reason."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S10-11",
+  "id": 10007099,
+  "title": "Record Carrier Invoice is hidden on Vendor Invoices without permission",
+  "group": "other group",
+  "lost_results": [
+   "The Vendor Invoices list opens with its search box.",
+   "\"Record Carrier Invoice\" does not show."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S10-25",
+  "id": 10007113,
+  "title": "Saving a carrier invoice returns to the open receipt intact",
+  "group": "other group",
+  "lost_results": [
+   "Vendor invoice P102501 from \"PR-S10-25 Carrier\" is listed with a total of $31.50 ($30.00 + 5% tax).",
+   "Its row shows no work order, part sale or PO.",
+   "Vendor invoice 102501 from \"PR-S10-25 Vendor\" totals $20.00 (1 × $20.00) with no freight added."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S10-26",
+  "id": 10007114,
+  "title": "Cancel in the carrier box keeps the receipt and saves nothing",
+  "group": "other group",
+  "lost_results": [
+   "No vendor invoice from \"PR-S10-26 Carrier\" is listed; vendor invoices of other vendors still show."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S10-29",
+  "id": 10007117,
+  "title": "A carrier added with New Vendor can be found in the Carrier box",
+  "group": "other group",
+  "lost_results": [
+   "\"New Vendor\" shows above the vendor list."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S10-35",
+  "id": 10007123,
+  "title": "Double-clicking Receive Parts with freight saves freight once",
+  "group": "other group",
+  "lost_results": [
+   "Vendor invoice 103501 is listed once, total $50.00 ($40.00 + $10.00 freight)."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S10-39",
+  "id": 10007127,
+  "title": "A saved carrier invoice when the parts receipt is then cancelled",
+  "group": "other group",
+  "lost_results": [
+   "Vendor invoice P103901 from \"PR-S10-39 Carrier\" is listed or not as the PO's answer to the question on this case says."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S13-04",
+  "id": 10007177,
+  "title": "Same invoice number from two vendors saves as two vendor invoices",
+  "group": "other group",
+  "lost_results": [
+   "QuickBooks shows two separate bills numbered \"PR-S13-04-123\": $300.00 for \"PR-S13-04 Napa\" and $160.00 for \"PR-S13-04 Fleet\"."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S13-63",
+  "id": 10007236,
+  "title": "A posted vendor invoice that is later held keeps its status",
+  "group": "other group",
+  "lost_results": [
+   "The hose shows \"Qty Received\" 1 and its Cost box shows \"Cost missing\"."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S13-75",
+  "id": 10007248,
+  "title": "Different vendors on one work-order PO give separate invoices",
+  "group": "other group",
+  "lost_results": [
+   "Two separate bills show: $300.00 and $160.00."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S13-92",
+  "id": 10007265,
+  "title": "Paid invoice header fields are disabled with the paid reason",
+  "group": "other group",
+  "lost_results": [
+   "Each header field is disabled with the tooltip \"A delivery has already been paid. Delete payment before editing.\""
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S13-93",
+  "id": 10007266,
+  "title": "Closed-period invoice header fields are disabled",
+  "group": "other group",
+  "lost_results": [
+   "Each header field is disabled with the tooltip \"This transaction is in a closed accounting period.\""
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S14-01",
+  "id": 10007310,
+  "title": "Edit a work-order part number on the Tasks Receive tab",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Catalog list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-21",
+  "id": 10007330,
+  "title": "Add an alternate part number with the confirmation",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-22",
+  "id": 10007331,
+  "title": "Cancel on the link confirmation saves nothing",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-23",
+  "id": 10007332,
+  "title": "Adding a number already on the part shows a message",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-24",
+  "id": 10007333,
+  "title": "The link confirmation shows for every new alternate number",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-25",
+  "id": 10007334,
+  "title": "Double-clicking Save Link saves the alternate number once",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-26",
+  "id": 10007335,
+  "title": "Set an alternate number as Current",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-27",
+  "id": 10007336,
+  "title": "Receiving under an old number changes Last received, not Current",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens.",
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-28",
+  "id": 10007337,
+  "title": "A user without Part Library rights cannot link or set Current",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-29",
+  "id": 10007338,
+  "title": "A number already used by another part blocks the link",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-30",
+  "id": 10007339,
+  "title": "A receipt still saves while a number conflict stays unsaved",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens.",
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-31",
+  "id": 10007340,
+  "title": "Conflict when the user can't see the other part",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-32",
+  "id": 10007341,
+  "title": "Different numbers are never joined without a saved link",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-33",
+  "id": 10007342,
+  "title": "A linked number finds the part at another location, stock stays apart",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens.",
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-34",
+  "id": 10007343,
+  "title": "A linked number gives no stock view of a location the user can't access",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list for \"PR-S14-34 North\" opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-35",
+  "id": 10007344,
+  "title": "Another company's catalog is not shown by a linked number",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens.",
+   "The Catalog list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-36",
+  "id": 10007345,
+  "title": "Part numbers that differ only by a period both save",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-37",
+  "id": 10007346,
+  "title": "An exact duplicate inventory part number is still blocked",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-38",
+  "id": 10007347,
+  "title": "Case, space, hyphen and asterisk differences are still duplicates",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-39",
+  "id": 10007348,
+  "title": "An inactive matching part number shows the inactive part message",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-40",
+  "id": 10007349,
+  "title": "Renaming a part counts periods in the duplicate check",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-41",
+  "id": 10007350,
+  "title": "Inventory import counts periods in the duplicate check",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-42",
+  "id": 10007351,
+  "title": "Tasks Add Part to Inventory counts periods in the duplicate check",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S14-47",
+  "id": 10007356,
+  "title": "Old POs and issued invoices keep their numbers after a Current change",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list opens."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S15-26",
+  "id": 10007382,
+  "title": "Freight on an inventory receipt does not show on Part History",
+  "group": "other group",
+  "lost_results": [
+   "The Purchase Orders list opens and lists the PO for \"PR-S15-26 Vendor\"."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S15-S11",
+  "id": 10007425,
+  "title": "Deleting a release-day PO sends its work-order part back to Auth To Order",
+  "group": "other group",
+  "lost_results": [
+   "The Purchase Orders list opens and lists the PO."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S15-S12",
+  "id": 10007426,
+  "title": "Deleting a release-day PO sends its part-sale part back to Auth To Order",
+  "group": "other group",
+  "lost_results": [
+   "The Purchase Orders list opens and lists the PO."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S15-S13",
+  "id": 10007427,
+  "title": "Deleting a release-day PO with an inventory line puts nothing on Tasks",
+  "group": "other group",
+  "lost_results": [
+   "The Purchase Orders list opens and lists the PO."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S14-48",
+  "id": 10007787,
+  "title": "The duplicate part number message reads as before the release",
+  "group": "B (handled here)",
+  "lost_results": [
+   "A message ending \"already exists at this location.\" shows and the part is not saved."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S16-05",
+  "id": 10007436,
+  "title": "Delete Vendor Invoice is not offered without Delete permission",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The list shows vendor invoice \"PR-S16-5-INV\"."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S16-06",
+  "id": 10007437,
+  "title": "Delete Vendor Invoice is offered to a user with Delete permission",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The list shows vendor invoice \"PR-S16-6-INV\"."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S16-22",
+  "id": 10007453,
+  "title": "Opening the Edit Vendor Invoice address without permission shows it read-only",
+  "group": "B (handled here)",
+  "lost_results": [
+   "Vendor invoice \"PR-S16-22-INV\" still shows 1 \"PR-S16-22 Horn\" (nothing changed)."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-S16-31",
+  "id": 10007462,
+  "title": "PO History hides money from a user without See Financial Data",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The list shows the PO for \"PR-S16-31 Vendor\"."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S16-32",
+  "id": 10007463,
+  "title": "Vendor invoice History hides money from a user without See Financial Data",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The list shows \"PR-S16-32-INV\"."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-S17-01",
+  "id": 10007469,
+  "title": "A received vendor invoice makes one QuickBooks bill with the same total",
+  "group": "other group",
+  "lost_results": [
+   "Exactly one bill numbered \"PRS17-1-88501\" exists, for \"PR-S17-1 Vendor\".",
+   "It shows the part line $120.00 on the mapped parts account, tax $6.00 on the mapped tax account and a total of $126.00."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S17-03",
+  "id": 10007471,
+  "title": "A vendor invoice number over 21 characters uses its last 21 in QuickBooks",
+  "group": "other group",
+  "lost_results": [
+   "One bill exists with the number \"7-3-ABCDEFGHIJKLMNOPQ\" for \"PR-S17-3 Vendor\", total $14.00."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S17-04",
+  "id": 10007472,
+  "title": "A shortened reference already used shows in QB Unexported with its reason",
+  "group": "other group",
+  "lost_results": [
+   "The row \"BBBBPRS17-4-REF-000000001\" shows a \"QB Unexported\" badge in its Status cell, with \"QuickBooks reference already used by another vendor invoice\" and a \"Retry\" button under it."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S17-07",
+  "id": 10007475,
+  "title": "QB Unexported vendor invoice is not a hold and shows on every list view",
+  "group": "other group",
+  "lost_results": [
+   "The row \"PRS17-7-88507\" shows \"QB Unexported\", the reason \"Freight Account Needed\" and a \"Retry\" button in its Status cell."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S17-10",
+  "id": 10007478,
+  "title": "Retry is not offered without See Financial Data",
+  "group": "other group",
+  "lost_results": [
+   "The list opens."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S17-11",
+  "id": 10007479,
+  "title": "Retry is not offered without Vendor and order management Create & Edit",
+  "group": "other group",
+  "lost_results": [
+   "The list opens."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S17-16",
+  "id": 10007484,
+  "title": "The QuickBooks bill note lists every PO on the vendor invoice",
+  "group": "other group",
+  "lost_results": [
+   "There is one bill \"PRS17-16-88516\", total $274.00."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S17-21",
+  "id": 10007489,
+  "title": "A shop not connected to QuickBooks never shows a QuickBooks failure",
+  "group": "other group",
+  "lost_results": [
+   "\"PRS17-21-88521\" shows with no \"QB Unexported\" badge and no \"Retry\"."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S18-05",
+  "id": 10007497,
+  "title": "Freight with no Freight account saves the receipt and holds the vendor invoice",
+  "group": "other group",
+  "lost_results": [
+   "\"PRS18-5-88605\" shows Total Cost $95.00, Status \"Pending/Held\" and a \"Needs Export Review\" badge."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S18-16",
+  "id": 10007508,
+  "title": "QuickBooks shop: unmapped vendor charge goes to QB Unexported, Retry once mapped",
+  "group": "other group",
+  "lost_results": [
+   "The row shows \"QB Unexported\" with \"Vendor Charges Account Needed\" and \"Retry\"; Status \"Unpaid\", no \"Needs Export Review\"."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-S18-29",
+  "id": 10007521,
+  "title": "An Accounting Hub problem never shows as QB Unexported or a new receipt",
+  "group": "other group",
+  "lost_results": [
+   "\"PRS18-29-88629\" shows \"Needs Export Review\" and no \"QB Unexported\" badge."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-INV-060",
+  "id": 10007613,
+  "title": "A $0.00 vendor payment settles an unpaid invoice and its credit",
+  "group": "other group",
+  "lost_results": [
+   "In QuickBooks, both the bill and the credit are closed."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-INV-097",
+  "id": 10007779,
+  "title": "A US QuickBooks company still gets its bill with no tax, as before",
+  "group": "other group",
+  "lost_results": [
+   "The Purchase Orders list opens.",
+   "Receive Parts opens with 3 \"PR-INV-97 Brake Pad\" at $40.00.",
+   "\"Vendor Invoice #\" shows \"PRINV97-1\".",
+   "Subtotal reads $120.00 (3 × $40.00).",
+   "A tax box opens.",
+   "Total reads $126.00 ($120.00 + $6.00 tax).",
+   "The receipt saves; Vendor Invoices lists \"PRINV97-1\" for $126.00.",
+   "One bill numbered \"PRINV97-1\" is found, for \"PR-INV-97 Vendor\".",
+   "The bill has the part line $120.00 and no tax amount from ShopView."
+  ],
+  "done": "NOT handled: owner group to put back"
+ },
+ {
+  "key": "PR-D-02",
+  "id": 10007672,
+  "title": "Design: Tasks shows four tabs in order and opens on Requested",
+  "group": "B (handled here)",
+  "lost_results": [
+   "Four tabs show, left to right: \"Requested\", \"Auth To Order\", \"Inventory\", \"Receive\", each followed by its count.",
+   "The \"Requested\" tab is the selected tab."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-03",
+  "id": 10007673,
+  "title": "Design: Auth To Order tab is hidden when ordering is not required",
+  "group": "B (handled here)",
+  "lost_results": [
+   "Three tabs show, left to right: \"Requested\", \"Inventory\", \"Receive\".",
+   "There is no \"Auth To Order\" tab between \"Requested\" and \"Inventory\".",
+   "The tab row has no gap where \"Auth To Order\" would be, as in the attached design picture \"flow1-1-22-require-ordering-parts-is-off-no-auth-to-order-tab.png\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-04",
+  "id": 10007674,
+  "title": "Design: Tasks toolbar shows its controls in the right order",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The toolbar sits under the tabs and above the table.",
+   "\"Search\" is at the left end of the toolbar.",
+   "At the right, left to right: \"Group By\", \"Assignee\", \"Drafts\" with a count in brackets, \"Quick Receive\", \"Add Part\", \"⋮\".",
+   "\"Add Part\" is a blue filled button with white text.",
+   "\"Drafts\" and \"Quick Receive\" are white buttons with a grey border and dark text, as in the attached design picture \"main-tasks-requested-1440.png\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-05",
+  "id": 10007675,
+  "title": "Design: Requested tab shows its columns in order",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-06",
+  "id": 10007676,
+  "title": "Design: Auth To Order tab shows its columns in order",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-07",
+  "id": 10007677,
+  "title": "Design: Inventory tab shows its columns in order",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-08",
+  "id": 10007678,
+  "title": "Design: Receive tab shows PO, PO Created and Status and has no Margin",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-09",
+  "id": 10007679,
+  "title": "Design: Tasks column headers are grey, bold and not in capitals",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The header texts are grey, semi-bold and smaller than the row texts, on a white background.",
+   "The headers are written as \"Work Order\", \"Part Number\": first letters capital, the rest small, never all capitals."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-10",
+  "id": 10007680,
+  "title": "Design: A work order group row shows its number, vehicle and count",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-11",
+  "id": 10007681,
+  "title": "Design: An open group has a light background and a line between groups",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-12",
+  "id": 10007682,
+  "title": "Design: Opening and closing a group does not move any column",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-13",
+  "id": 10007683,
+  "title": "Design: Changing Group By does not move any column",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-14",
+  "id": 10007684,
+  "title": "Design: Sorting by PO Created does not move any column",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-15",
+  "id": 10007685,
+  "title": "Design: Searching Tasks does not move any column",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-16",
+  "id": 10007686,
+  "title": "Design: An open group row stays pinned under the headers while scrolling",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-17",
+  "id": 10007687,
+  "title": "Design: Every Tasks tab fits 1440 and 1536 px with no sideways scroll",
+  "group": "B (handled here)",
+  "lost_results": [
+   "On \"Requested\" every column shows in full, from \"Work Order\" to \"Margin\", with the row buttons, and there is no sideways scroll bar on the page or the table."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-18",
+  "id": 10007688,
+  "title": "Design: Long texts on Tasks wrap or end with ... and show in full on hover",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-19",
+  "id": 10007689,
+  "title": "Design: Long names keep the Drafts window readable",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Drafts\" button shows a count of at least 2 in brackets."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-20",
+  "id": 10007690,
+  "title": "Design: Long vendor names keep the Purchase Orders list readable",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The columns read \"Work Order\", \"Purchase Order Number\", \"Vendor\", \"Order Status\", \"Created On\", \"Ordered By\", \"Total Cost\", \"Note\", \"Actions\".",
+   "The long vendor name ends with \"...\" inside the \"Vendor\" column and does not push \"Actions\" off the page.",
+   "The special-character vendor name shows exactly as typed.",
+   "There is no sideways scroll bar, as in the attached design picture \"main-purchase-orders-1440.png\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-21",
+  "id": 10007691,
+  "title": "Design: Assignee chip lists Unassigned first and shows the first choice",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Assignee\" chip is white with grey text, to the right of \"Group By\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-22",
+  "id": 10007692,
+  "title": "Design: Group By chip turns blue for Vendor and shows an x on hover",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The chip reads \"Group By: Work Order\" in grey text on white, left of \"Assignee\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-23",
+  "id": 10007693,
+  "title": "Design: The black selection bar counts parts in collapsed groups",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-24",
+  "id": 10007694,
+  "title": "Design: Checkboxes are indented by level and show a minus when partly ticked",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-25",
+  "id": 10007695,
+  "title": "Design: An edited row shows an amber Unsaved label beside Save",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-26",
+  "id": 10007696,
+  "title": "Design: A row's Save is greyed out with a tooltip saying what is missing",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-27",
+  "id": 10007697,
+  "title": "Design: Sell Price amounts are centred in their column on Tasks",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-28",
+  "id": 10007698,
+  "title": "Design: A partly received part shows remaining count with Cancel under it",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-29",
+  "id": 10007699,
+  "title": "Design: Messages after an action on Tasks show at the bottom right",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-30",
+  "id": 10007700,
+  "title": "Design: + Add Part link sits under work order groups but not vendor groups",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-31",
+  "id": 10007701,
+  "title": "Design: The Tasks Add Part row asks for the destination first",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-32",
+  "id": 10007702,
+  "title": "Design: Drafts button opens a window with Open PO on each row",
+  "group": "B (handled here)",
+  "lost_results": [
+   "A white \"Drafts\" button with the count in brackets shows between \"Assignee\" and \"Quick Receive\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-33",
+  "id": 10007703,
+  "title": "Design: Drafts button is hidden when no purchase order is a draft",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The toolbar shows \"Group By\", \"Assignee\", \"Quick Receive\", \"Add Part\" and \"⋮\".",
+   "There is no \"Drafts\" button between \"Assignee\" and \"Quick Receive\", and no empty gap where it would be."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-34",
+  "id": 10007704,
+  "title": "Design: Receive Parts from Tasks has no Purchase Order Details card",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-35",
+  "id": 10007705,
+  "title": "Design: Receive Parts from a PO keeps the Purchase Order Details card",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The purchase order for \"PR-D-35 Vendor\" is listed."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-36",
+  "id": 10007706,
+  "title": "Design: Receive Parts button stays pale until the invoice number is typed",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-37",
+  "id": 10007707,
+  "title": "Design: Tax opens a box on hover and totals line up at the right",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-38",
+  "id": 10007708,
+  "title": "Design: An empty cost box on Receive Parts is outlined in amber",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-39",
+  "id": 10007709,
+  "title": "Design: Record Carrier Invoice box has four fields and no tax field",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-40",
+  "id": 10007710,
+  "title": "Design: Quick Receive sits left of Add Part and beside Inventory Search",
+  "group": "B (handled here)",
+  "lost_results": [
+   "A white \"Quick Receive\" button with a grey border sits directly left of the blue \"Add Part\" button.",
+   "A \"Quick Receive\" button sits next to \"Search\", as in the attached design picture \"flow20-20-10-inventory-a-quick-receive-button-next-to-search.png\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-41",
+  "id": 10007711,
+  "title": "Design: Quick Receive opens with today's date and its buttons in one row",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-42",
+  "id": 10007712,
+  "title": "Design: New PO shows Please add parts to order before a part is added",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Purchase Orders list shows a blue \"New PO\" button."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-43",
+  "id": 10007713,
+  "title": "Design: PO detail shows its parts columns in order",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The purchase order is listed."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-44",
+  "id": 10007714,
+  "title": "Design: A draft PO with no lines says No part lines on this PO yet.",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The purchase order for \"PR-D-44 Vendor\" is listed."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-45",
+  "id": 10007715,
+  "title": "Design: Purchase Orders ⋮ sits right of New PO with Audit Log first",
+  "group": "B (handled here)",
+  "lost_results": [
+   "A \"⋮\" button sits directly right of the blue \"New PO\" button.",
+   "There is no \"Drafts\" button on this page, even though a draft exists (the \"Drafts\" button shows on Tasks)."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-46",
+  "id": 10007716,
+  "title": "Design: Purchase Order Log keeps its columns as more events load",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Purchase Orders list shows."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-47",
+  "id": 10007717,
+  "title": "Design: Vendor Invoices shows Status pills and its two filters",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The row for \"PR-D-47-INV\" shows a grey \"Unpaid\" pill in the \"Status\" column.",
+   "The column headers are in Title Case, as in the attached design picture \"main-vendor-invoices-1440.png\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-48",
+  "id": 10007718,
+  "title": "Design: Vendor Invoices shows Note on hover and ⋮ right after the last column",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Note\" column of \"PR-D-48-INV\" shows only the word \"Note\" and the column stays narrow.",
+   "The row's \"⋮\" sits directly after the last column, not pushed to the far right edge of the page."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-49",
+  "id": 10007719,
+  "title": "Design: A vendor invoice with no line cost shows Needs Export Review",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The row \"PR-D-49-INV\" shows one \"Needs Export Review\" warning badge and its Status reads \"Pending/Held\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-50",
+  "id": 10007720,
+  "title": "Design: Create Return and Create Credit sit beside Edit Vendor Invoice",
+  "group": "B (handled here)",
+  "lost_results": [
+   "\"PR-D-50-INV\" is listed."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-51",
+  "id": 10007721,
+  "title": "Design: Part Numbers window shows Number and Status with Current in green",
+  "group": "B (handled here)",
+  "lost_results": [
+   "\"PR-D-51 Oil filter\" is listed."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-52",
+  "id": 10007722,
+  "title": "Design: Look up a part at another location shows four columns",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Inventory list shows."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-54",
+  "id": 10007724,
+  "title": "Design: Undo Placement stays pale until a reason is typed",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-55",
+  "id": 10007725,
+  "title": "Design: Delete PO asks with a plain box and a red Delete PO button",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The purchase order is listed."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-56",
+  "id": 10007726,
+  "title": "Design: Esc on a filled Add Part row asks to discard it",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-58",
+  "id": 10007728,
+  "title": "Design: Parts lists and Quick Receive fit 1440 and 1536 px wide",
+  "group": "B (handled here)",
+  "lost_results": [
+   "Every column shows in full, from \"Work Order\" to \"Actions\", with no sideways scroll bar.",
+   "Every column shows in full, from \"Work Order\" to the row \"⋮\", with no sideways scroll bar.",
+   "Every column shows in full with no sideways scroll bar."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-59",
+  "id": 10007729,
+  "title": "Design: Page and window titles use the design's sizes and weights",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The title \"Tasks\" is the largest text on the page, semi-bold and dark grey, the same size as in the attached design picture \"main-tasks-requested-1440.png\" at 100% zoom.",
+   "The title \"Purchase Orders\" has the same size and weight as \"Tasks\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-79",
+  "id": 10007731,
+  "title": "Design: A core row on Receive Parts follows its part and cannot be ticked",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The purchase order is listed."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-60",
+  "id": 10007757,
+  "title": "Design: A failed receipt save ends its message with Try again.",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-61",
+  "id": 10007732,
+  "title": "Design: A used part number shows This part number already exists.",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-62",
+  "id": 10007733,
+  "title": "Design: Status tooltip names Location shares above the printed total",
+  "group": "B (handled here)",
+  "lost_results": [
+   "\"PR-D-62-INV\" shows its status pill and the \"Needs Export Review\" badge."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-63",
+  "id": 10007734,
+  "title": "Design: The Group By chip reads only Group By while Work Order is chosen",
+  "group": "B (handled here)",
+  "lost_results": [
+   "Parts are grouped by work order and the chip reads \"Group By\", in grey text on white, without the words \": Work Order\"."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-64",
+  "id": 10007735,
+  "title": "Design: Leaving Tasks with unsaved lines shows the designed warning",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "restored in DRAFTS-B"
+ },
+ {
+  "key": "PR-D-67",
+  "id": 10007738,
+  "title": "Design: Quick Receive's greyed-out button names what is missing",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-69",
+  "id": 10007740,
+  "title": "Design: The Drafts window shows PO, Missing, Vendor, Created, Created By",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Drafts\" button shows."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-70",
+  "id": 10007741,
+  "title": "Design: The receive windows head their part list Receive parts",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-71",
+  "id": 10007742,
+  "title": "Design: Receive Parts has Destination and PO columns",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-72",
+  "id": 10007743,
+  "title": "Design: The Receive tab puts Status between Vendor and PO",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-73",
+  "id": 10007744,
+  "title": "Design: Receive Parts cuts off long descriptions inside their box",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The purchase order is listed."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-74",
+  "id": 10007745,
+  "title": "Design: The New PO parts table is wider than its window",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The Purchase Orders list shows."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-77",
+  "id": 10007748,
+  "title": "Design: The Tasks Add Part row shows a message for an empty field",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-81",
+  "id": 10007750,
+  "title": "Design: The PO column header tooltip says the cell is blank until ordered",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-82",
+  "id": 10007751,
+  "title": "Design: A Tasks search with no match says No parts match your search",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-85",
+  "id": 10007754,
+  "title": "Design: Receive Parts adds a vendor charge with + Add Vendor Charge",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-86",
+  "id": 10007755,
+  "title": "Design: Create Return and Create Credit are white, also on the history page",
+  "group": "B (handled here)",
+  "lost_results": [
+   "\"PR-D-86-INV\" is listed."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ },
+ {
+  "key": "PR-D-87",
+  "id": 10007756,
+  "title": "Design: Quick Receive opens with one blank part row ready",
+  "group": "B (handled here)",
+  "lost_results": [
+   "The \"Requested\" tab is selected."
+  ],
+  "done": "kept as is: the check is trivial or proven by another result"
+ }
+]

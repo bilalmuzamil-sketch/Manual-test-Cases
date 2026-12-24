@@ -1,0 +1,292 @@
+[
+ {
+  "tag": "Q-DEL",
+  "area": "PO and Receiving",
+  "story": "Bring existing purchasing work into the release",
+  "title": "Deleting a PO that was already open on release day: do its parts go back to Tasks?",
+  "stem": "Your answer of 21 December and the tech plan say different things. Which one do engineers build?",
+  "options": [
+   {
+    "k": "a",
+    "t": "My answer of 21 December stands: the job part goes back to the Tasks tab it belongs on (for example Auth To Order), as with any other PO. Engineering drops the release-day exception.",
+    "rec": true,
+    "why": "It is the newer answer, and the part does not disappear from Tasks while it still has to be bought."
+   },
+   {
+    "k": "b",
+    "t": "The exception stays as written in S15-R31: the parts return to no Tasks tab. The 21 December answer is withdrawn.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Your answer to PRD Validation question 3 (21 Dec 2026): \"S15-R31 predates the Dec 18 decision that release-day POs show on the Receive tab (S15-R5). Deleting one follows S5-R14 like any PO: job parts go to the tab S1-R29 gives them, and inventory lines leave the PO.\" The PRD, S15-R31, and the tech plan still say: \"None return to a Tasks tab, for work-order, part-sale and inventory lines alike.\" Example: PO S2-48295 was open on release day. Its radiator is received, its hose is not. Staff delete the PO. By your answer the hose is on Auth To Order again. By the plan it is on no Tasks tab, so nobody sees it still has to be bought. Our four tests follow your answer.",
+  "where": "PRD v146 S15-R31, S5-R14; PRD Validation question 3 (21 Dec 2026); tech plan of 24 Dec 2026, launch deletion exception",
+  "waiting": 0,
+  "pictures": [],
+  "held_cases": [],
+  "tests": [
+   "PR-S5-42",
+   "PR-S15-S11",
+   "PR-S15-S12",
+   "PR-S15-S13"
+  ]
+ },
+ {
+  "tag": "Q-USTAX",
+  "area": "PO and Receiving",
+  "story": "Send one accurate bill to QuickBooks",
+  "title": "US QuickBooks companies: the bill is sent with no tax, as today. Is that in the plan?",
+  "stem": "You answered on 21 December that US QuickBooks companies keep today's behaviour, with no tax on the bill. The tech plan describes one bill with tax for everyone. Does your answer stand?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Yes. For a US QuickBooks company no tax is sent, as today. Outside the US ShopView sends its own tax. Engineering adds the US exception.",
+    "rec": true,
+    "why": "It keeps US bills working as they do today."
+   },
+   {
+    "k": "b",
+    "t": "No. US bills carry the vendor invoice tax too.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Your answer to PRD Validation question 9 (21 Dec 2026): \"outside the US: ShopView sends its own tax on new and updated bills, as S17-R2 says… For US QuickBooks companies we keep today's behaviour: no tax is sent, since US bills have no tax.\" The tech plan says: \"The QuickBooks bill has the same total, part lines, tax, freight and vendor charge amounts as the ShopView vendor invoice, each on its mapped account.\" No exception for US companies is written. Example: 3 brake pads at $40.00 and $6.00 tax. Canada: the bill is $126.00. US: the bill is $120.00 with no tax. We test both countries, following your answer.",
+  "where": "PRD v146 S17-R2; PRD Validation question 9 (21 Dec 2026); tech plan of 24 Dec 2026, QuickBooks bill",
+  "waiting": 0,
+  "pictures": [],
+  "held_cases": [],
+  "tests": [
+   "PR-S17-01",
+   "PR-INV-097"
+  ]
+ },
+ {
+  "tag": "Q-NOVENDOR",
+  "area": "PO and Receiving",
+  "story": "Receive work-order parts from the work order",
+  "title": "Can a part with no vendor still be ordered from the work order?",
+  "stem": "The PRD says yes, as today. The tech plan says an order without a vendor is refused. Which is right on the work order's Order button?",
+  "options": [
+   {
+    "k": "a",
+    "t": "It can be ordered. It then shows on the Receive tab with \"Vendor Missing\", and staff choose the vendor when they receive it. Only Tasks asks for the vendor first.",
+    "rec": true,
+    "why": "It is what S4-R15 says and how the app works today."
+   },
+   {
+    "k": "b",
+    "t": "The work order's Order button also refuses it until a vendor is chosen (please give the message).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S4-R15: \"A part with no vendor can be ordered, as today, and staff choose its vendor in Receive (S6-R2).\" The tech plan, in the part about placing orders, says: \"Reject missing vendor for placement\". It may be meant for Tasks only, where S1-R25 already greys out Order for such a part, but it does not say so. Example: work order S2-1057 has an approved hose with no vendor, and staff click its blue Order button. Our test follows the PRD.",
+  "where": "PRD v146 S4-R15, S1-R25, S6-R2; tech plan of 24 Dec 2026, order placement",
+  "waiting": 0,
+  "pictures": [],
+  "held_cases": [],
+  "tests": [
+   "PR-S4-06"
+  ]
+ },
+ {
+  "tag": "Q-STOCKADD",
+  "area": "PO and Receiving",
+  "story": "Order selected parts together",
+  "title": "Stock added with \"Add Part\" on a work order's PO: same PO or an inventory PO?",
+  "stem": "On a work order's PO, staff click Add Part and leave Destination on Inventory. Where does the new line go?",
+  "options": [
+   {
+    "k": "a",
+    "t": "On a separate inventory PO, and its number is shown.",
+    "rec": true,
+    "why": "S2-R11 keeps stock and job parts on different POs, and it matches your answer for a part that belongs to a different job."
+   },
+   {
+    "k": "b",
+    "t": "On the work order's PO that is open.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S2-R29: \"Destination starts as Inventory (S3-R23); staff choose the PO's work order or part sale, or another, and the new line goes on the PO and on the job chosen.\" S2-R11: \"Keep job parts on their work-order PO and inventory parts on a separate inventory PO\". Your comment of 22 Dec 2026 (question 3) says a part for a different job goes on that job's own PO; it does not mention stock. Example: on PO S2-1057, which holds a radiator for work order S2-1057, staff add 4 filters for stock.",
+  "where": "PRD v146 S2-R29, S2-R11, S3-R23; PRD comment, question 3 (22 Dec 2026)",
+  "waiting": 1,
+  "pictures": [],
+  "held_cases": [
+   "PR-TP-A-18"
+  ],
+  "tests": [
+   "PR-TP-A-18"
+  ]
+ },
+ {
+  "tag": "Q-APIFREIGHT",
+  "area": "PO and Receiving",
+  "story": "Expose truthful vendor invoice line destinations",
+  "title": "Open API: are freight and vendor charges part of this release?",
+  "stem": "You answered on 21 December that freight and each vendor charge are returned with the vendor invoice. The ticket for it (SV-14670) does not list them. Are they still in this release?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Yes. Add them to SV-14670 or to the separate ticket for hold status and placed state.",
+    "rec": true,
+    "why": "It is your 21 December answer. Without them another system reads a total it cannot explain."
+   },
+   {
+    "k": "b",
+    "t": "No, later. The test waits until then.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Your answer to PRD Validation question 10 (21 Dec 2026): \"Total stays the amount owed, as it is today. Freight and each vendor charge are returned too…\" SV-14670 as rewritten on 23 Dec 2026 lists POs, destinations, corrections, receiving and errors, with no freight or vendor charge. Example: a filter $100.00, freight $15.00 and a fuel surcharge of $5.00. Another system reads the total $120.00, but only $100.00 of lines.",
+  "where": "PRD v146 S19; PRD Validation question 10 (21 Dec 2026); SV-14670",
+  "waiting": 0,
+  "pictures": [],
+  "held_cases": [],
+  "tests": [
+   "PR-S19-12"
+  ]
+ },
+ {
+  "tag": "Q-QBDELETE",
+  "area": "PO and Receiving",
+  "story": "Send one accurate bill to QuickBooks",
+  "title": "A deleted vendor invoice that QuickBooks refused to delete: where do staff retry?",
+  "stem": "The vendor invoice is gone from ShopView's list, so its row and its Retry button are gone too. Where do staff see the refused delete and retry it?",
+  "options": [
+   {
+    "k": "a",
+    "t": "On Reports › QB Unexported, with the reason and a Retry button (please give the words of the reason).",
+    "rec": true,
+    "why": "That page exists today and does not need the vendor invoice's row."
+   },
+   {
+    "k": "b",
+    "t": "The row stays on Vendor Invoices, with the badge and Retry, until QuickBooks accepts the delete.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "Your comment of 22 Dec 2026 (question 6): \"If QuickBooks refuses a delete after the check passed, keep a retryable delete in QB Unexported without restoring stock.\" S17-R4: \"On Vendor Invoices, its Status cell shows a QB Unexported badge, with the reason and a Retry button under it.\" Example: vendor invoice 88524 is deleted in ShopView and QuickBooks then refuses. Staff look for it on Vendor Invoices and it is not there.",
+  "where": "PRD v146 S17-R4; PRD comment, question 6 (22 Dec 2026)",
+  "waiting": 0,
+  "pictures": [],
+  "held_cases": [],
+  "tests": []
+ },
+ {
+  "tag": "Q-QRFIN",
+  "area": "PO and Receiving",
+  "story": "Receive actual quantities in one flow",
+  "title": "Quick Receive for a job, for staff without See Financial Data: can it happen at all?",
+  "stem": "S6-R46 says what the Sell Price of a job line is for these staff. Since your comment of 22 December, adding a part to a job also needs the job's ordering permission. As we read the app's code (not seen on screen), that permission always switches See Financial Data on. So nobody could be in this situation. Is that right?",
+  "options": [
+   {
+    "k": "a",
+    "t": "Yes. The role editor stays as it is today, and S6-R46 and S6-R50 apply only to Inventory lines for these staff. The test for a job line is removed.",
+    "rec": true,
+    "why": "It protects amounts as today and needs no new work."
+   },
+   {
+    "k": "b",
+    "t": "No. The role editor will allow Order parts without See Financial Data, and the test stays.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "No. For these staff Quick Receive does not ask for the ordering permission.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S6-R46: \"For staff without See Financial Data, the Sell Price takes the part's sell price, or $0.00, as Add Part does today, and the first cost entered prices it\". Your comment (question 2): \"Adding a part to a job this way needs that job's ordering permission as well as Vendor and order management › Create & Edit (for a part sale, Part sales › Create & Edit).\" This goes with the question on staff without See Financial Data. Example: a pad arrives for work order S2-1057. In Quick Receive, a user without See Financial Data is offered only Inventory, so the sell price rule for a job line never applies.",
+  "where": "PRD v146 S6-R46, S6-R50; PRD comment, question 2 (22 Dec 2026)",
+  "waiting": 1,
+  "pictures": [],
+  "held_cases": [
+   "PR-S6-78"
+  ],
+  "tests": [
+   "PR-S6-78"
+  ]
+ },
+ {
+  "tag": "Q-HELDDATE",
+  "area": "PO and Receiving",
+  "story": "Price parts at receipt and complete missing costs",
+  "title": "A correction waiting because its month is closed: which date does it get?",
+  "stem": "Two sentences in the PRD give different dates. Which one is right?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The first open period.",
+    "rec": true,
+    "why": "The rule for corrections (S9-R13) and the tech plan both say it."
+   },
+   {
+    "k": "b",
+    "t": "The day staff made the edit.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "The day of the edit while it waits, and the first open period once it is confirmed.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S9-R13: \"A correction affecting a closed period is dated in the first open period\". S13-R52: \"The held change is dated on the day of the edit, in the vendor invoice location's time zone.\" The tech plan says: \"A closed-period correction is held for confirmation in the first open period\". Example: November is closed, December and January are open. On January 8 staff correct a November vendor invoice by $10.00. The first sentence puts the $10.00 in December, the second in January. The date also decides which month cannot be closed while the correction waits.",
+  "where": "PRD v146 S9-R13, S13-R52; tech plan of 24 Dec 2026, corrections",
+  "waiting": 0,
+  "pictures": [],
+  "held_cases": [],
+  "tests": [
+   "PR-S9-42",
+   "PR-S9-43",
+   "PR-S13-108",
+   "PR-TP-C-11",
+   "PR-TP-C-12"
+  ]
+ },
+ {
+  "tag": "Q-DELRACE",
+  "area": "PO and Receiving",
+  "story": "Keep one vendor invoice across POs",
+  "title": "Deleting a vendor invoice that someone else has just paid: which message shows?",
+  "stem": "The vendor invoice must not be deleted. Which message do staff see?",
+  "options": [
+   {
+    "k": "a",
+    "t": "The yellow alert \"This invoice changed. Refresh to see the latest details. Your entries will be kept.\"",
+    "rec": true,
+    "why": "It says what happened. After the refresh, Delete Vendor Invoice is no longer offered."
+   },
+   {
+    "k": "b",
+    "t": "\"The vendor invoice could not be deleted.\" with Try Again.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "Another message (please give the words).",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "context": "S13-R57 gives the message for a delete that fails, with a Try Again button. S13-R11 gives the message for an invoice that changed while someone had it open. The tech plan asks engineers to test a payment and a delete at the same moment, but names no message. Example: Dana has the \"Delete vendor invoice 88524?\" question open. Sam pays the vendor invoice. Dana clicks \"Delete Vendor Invoice\". Try Again could never work here. The same goes for a return made in the meantime.",
+  "where": "PRD v146 S13-R57, S13-R11; tech plan of 24 Dec 2026, corrections tests",
+  "waiting": 0,
+  "pictures": [],
+  "held_cases": [],
+  "tests": [
+   "PR-TP-C-24",
+   "PR-TP-C-25"
+  ]
+ }
+]
