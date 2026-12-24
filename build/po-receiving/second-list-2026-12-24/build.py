@@ -1,8 +1,11 @@
-"""PO and Receiving - second list, 24 Dec 2026: tests affected by Ammar's 12 answers (question page) and 7 answers (PRD Validation page).
+"""PO and Receiving - second list, 24 Dec 2026: tests affected by Ammar's 17 answers (question page) and 11 answers (PRD Validation page).
 Nothing here is written to TMS until the QA lead says yes. Output SECOND-LIST.json, SECOND-LIST.md."""
 import json, copy, re, os
 P='/home/user/Manual-test-Cases/build/po-receiving/'
 D={d['key']:d for d in json.load(open(P+'drafts/ALL-DRAFTS-2026-12-21.json'))}
+IDS=json.load(open(P+'TMS-ID-MAP.json'))
+for k_,d_ in D.items():
+    if not d_.get('tms_id'): d_['tms_id']=IDS.get(k_)
 M={m['key']:m for m in json.load(open(P+'techplan-2026-12-24/MERGED.json'))}
 NB='AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026'
 MX='Make sure the "General Matrix" (Settings → PARTS → Pricing → "Matrices") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.'
@@ -119,8 +122,49 @@ new('PR-A2-08','PR-S13-22','PRD Validation question 37: a carrier invoice entere
  preconditions=[x.replace('PR-S13-22','PR-A2-08') for x in D['PR-S13-22']['preconditions']]+['The carrier invoice is unpaid and its month is open.'],pictures=[],
  steps=['Open "Vendor Invoices".','Type "PR-A2-08-FRT" in the search box.','Click the "PR-A2-08-FRT" row\'s "⋮".','Click "Edit Vendor Invoice".','Change the freight amount from $30.00 to 35.00.','Click "Save Vendor Invoice".'],
  expected=E('The Vendor Invoices list opens.','The carrier invoice "PR-A2-08-FRT" is listed for $30.00.','The menu lists "Edit Vendor Invoice" and does not list "Delete Vendor Invoice".','The carrier invoice opens as a form.','The amount shows $35.00.',['"Vendor Invoice PR-A2-08-FRT saved." shows.','The carrier invoice totals $35.00.']))
+
+# ===== answers of 24 Dec 17:26 UTC (question page 16, 20, 40, 103, 108; PRD Validation cards 29, 47, 72, 78)
+# --- question 20
+c=D['PR-S3-45']
+upd('PR-S3-45',"Question 20: a reserved Draft left with no parts is removed; only the history or the Audit Log keeps it.",title="A reserved Draft left with no parts is removed",pictures=[],
+ preconditions=[p.replace("'Vendor and order management → Create & Edit'","'Vendor and order management → View', 'Vendor and order management → Create & Edit'") for p in c['preconditions']],
+ steps=c['steps'][:6]+['Open "Purchase Orders".','Search for the Draft PO number you wrote down.',"Replace it with the work order's number.",'Open that PO.','Open "Tasks".','Click the "Drafts" button, if it shows.'],
+ expected=[dict(e) for e in c['expected'][:6]]+[{'step':i,'results':r} for i,r in ((7,['The Purchase Orders list opens.']),(8,['No PO with that number is listed.']),(9,["The work order's one PO is listed."]),(10,['It lists "PR-S3-45 Filter" and "PR-S3-45 Radiator".']),(11,['The Tasks page opens.']),(12,['The Drafts window does not list the Draft PO number you wrote down. If there is no "Drafts" button, there are no drafts left, which is also right.']))])
+# --- question 40
+upd('PR-INV-087',"Question 40: the ordered quantity stays at the original figure and the extra shows as received. The test said the opposite (the PO quantity goes up, as it does today), so it is no longer a before-and-after comparison.",
+ title='Receiving more than ordered keeps the ordered quantity on the PO',folder_path='PO and Receiving > Receive actual quantities in one flow',refs='SV-13719 (S6-R9) SV-13716 (S2-R32)',pictures=[],
+ preconditions=['Sign in as a user whose role has \'Vendor and order management → View\', \'Vendor and order management → Create & Edit\' and \'See Financial Data\'.','Have a vendor created for this test, "PR-INV-87 Vendor".','Have an inventory PO created for this test for "PR-INV-87 Vendor", with one placed line: "PR-INV-87 Filter" (part number PRINV87-FLT, quantity 2, cost $5.00), nothing received. Write down its PO number.'],
+ steps=D['PR-INV-087']['steps'][:9]+['Type the PO number in the search box at the top of the page.','Click the PO in the search results.'],
+ expected=E('The Parts page opens.','The Purchase Orders list opens.','Receive Parts opens.','"PR-INV-87 Filter" is ticked.','"Vendor Invoice #" shows PR-INV-87-1.','"Invoice Date" shows the date.','The line shows "More than ordered: 2 ordered originally, 0 already received."','A question asks "Receive more than is on the order?"','The receipt saves.','The PO shows in the results.','PO detail shows "PR-INV-87 Filter" with Ordered 2, Received 3 and Outstanding 0.'))
+# --- question 108
+x=rep('PR-INV-005','"PR-INV-5 Wiper" has no "Pick" button and does not show "In Stock".','"PR-INV-5 Wiper" shows "Received", has no "Pick" button and does not show "In Stock".')
+upd('PR-INV-005','Question 108: with picking off, an approved stock part shows "Received", as today.',title='With picking off an approved inventory part shows Received without Pick',**x)
+# --- validation card 29
+k='PR-A2-12'; b=[p.replace('PR-S3-9',k) for p in D['PR-S3-09']['preconditions']]
+b[0]="Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'Work orders → Order parts'. The role does not have 'Work order lines → Create & Edit'."
+new(k,'PR-S3-09',"PRD Validation page, New PO question (card 29): Work orders › Order parts and Vendor and order management › Create & Edit are enough to put a part on a work order from New PO; editing work order lines is not needed.",title='New PO adds a part to a job for staff who cannot edit work order lines',refs='SV-6941, SV-13729 (S3-R23 S16-R4)',pictures=[],preconditions=b,
+ steps=[t.replace('PR-S3-9',k) for t in D['PR-S3-09']['steps']],expected=json.loads(json.dumps(D['PR-S3-09']['expected'],ensure_ascii=False).replace('PR-S3-9',k)))
+# --- validation card 72
+k='PR-A2-10'
+new(k,'PR-S1-74',"PRD Validation page, Fixed Line Total question (card 72): the part's share of the fixed amount is its sell price, the box is read-only, and the part is Quoted once it has a description and a quantity.",title='On a Fixed Line Total line, a Requested part needs no typed sell price',refs='SV-13715 (S1-R17 S1-R21 S1-R31)',pictures=[],
+ preconditions=[p.replace('PR-S1-74',k) for p in D['PR-S1-74']['preconditions'][:4]]+[f'Have a work order for customer "{k} Customer" with one line that is not approved, set to Fixed Line Total $150.00, with no labor and one part, "{k}-ROTOR" (no description, quantity 1, vendor "{k} Vendor", cost $50.00).',f'Open the work order and note the sell price it shows for "{k}-ROTOR".']+D['PR-S1-74']['preconditions'][5:],
+ steps=['Click "Tasks" under "Supply Chain" in the Parts left navigation.',f'Type "{k}" in Search.','Expand the work order group.',f'Click the Sell Price of "{k}-ROTOR".','Click the Description cell.',f'Type "{k} Rotor".','Click the row\'s "Save".','Open the work order.'],
+ expected=E('Tasks opens on the "Requested" tab.','The group is listed.',f'"{k}-ROTOR" shows the sell price you noted on the work order.','Nothing opens to type in: the sell price is read-only.','The cell opens for typing.','The Description shows the text.',"The row saves without asking for a sell price and leaves the Requested tab.",f'"{k}-ROTOR" shows "Quoted", and the line still totals $150.00.'))
+# --- validation card 78
+c=D['PR-S13-109']; pre=[p for p in c['preconditions']]
+pre[-1]='Have vendor invoice "PR-S13-109-INV" from "PR-S13-109 Vendor" for 1 part at $100.00, posted, paid in full and dated two months ago.'
+pre.append('Make sure that in Accounting Hub the month two months ago is closed, and last month and this month are open (for example, on December 3: October closed, November and December open).')
+upd('PR-S13-109',"PRD Validation page, closed-month question (card 78): a held correction to a vendor invoice in a closed month is dated in the first open month, not on the day of the edit.",title='A held closed-month correction is dated in the first open month',refs='SV-13722 (S9-R13) SV-13726 (S13-R52 S13-R56)',preconditions=pre,
+ expected=[dict(e) if e['step']!=5 else {'step':5,'results':["The credit's date is in last month, the first open month. It is not today's date and not in the invoice's own month."]} for e in c['expected']])
+k='PR-A2-11'; c=D['PR-S13-39']; b=[p.replace('PR-S13-39',k) for p in c['preconditions']]
+b.insert(1,"Run this test around midday in the first location's time zone, so no date rolls over during the test.")
+b=[p.replace('paid in full with a vendor payment of $340.00.','dated 5 days ago, paid in full with a vendor payment of $340.00.') for p in b]; assert any('5 days ago' in p for p in b)
+st=[t.replace('PR-S13-39',k) for t in c['steps']]+[f'Open "{k}-123-A1".']; ex=json.loads(json.dumps(c['expected'],ensure_ascii=False).replace('PR-S13-39',k))+[{'step':len(st),'results':["Its invoice date is today's date in the first location's time zone, not the original's date of 5 days ago."]}]
+new(k,'PR-S13-39',"PRD Validation page, closed-month question (card 78): the day of the edit stays for every other hold. This keeps the check the changed test above used to make.",title='A correction held for another reason is dated on the day of the edit',refs='SV-13726 (S13-R52 S13-R45)',pictures=[],preconditions=b,steps=st,expected=ex)
 # --- question 94: the two window checks the design test held; is there a test already?
 rm=[{'key':'PR-D-64','tms_id':D['PR-D-64']['tms_id'],'title':D['PR-D-64']['title'],'why':'Question 94: the window follows the PRD (title with a full stop, no subtitle), so the design version is no longer needed. The PRD version is already tested by PR-S1-100 to PR-S1-104.'}]
+rm+=[{'key':'PR-D-75','tms_id':D['PR-D-75']['tms_id'],'title':D['PR-D-75']['title'],'why':"Question 103: the Settings page keeps saving as today, so the design's extra line is not built. The question before the switch is already tested by PR-TP-A-01 to PR-TP-A-04 (C%s, C%s, C%s, C%s)."%tuple(IDS['PR-TP-A-0%d'%i] for i in (1,2,3,4))},
+ {'key':'PR-D-84','tms_id':D['PR-D-84']['tms_id'],'title':D['PR-D-84']['title'],'why':'Question 108: the part shows "Received", not the design\'s "Picked". Tested by PR-INV-005 (C%s), changed above.'%IDS['PR-INV-005']}]
 # --- wording only: Tiered Pricing's labels in the preconditions (live since 23 Dec)
 done={c['key'] for c in out}; word=[]
 OLDD='If the customer page shows pricing tiers, keep the customer on the Default tier.'

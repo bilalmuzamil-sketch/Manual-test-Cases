@@ -2,7 +2,7 @@
 
 Tests affected by Ammar's answers of 23 and 24 December. Nothing here is in TMS yet.
 
-## New · Saving a draft PO again as a Draft does not place it
+## Change C10006771 · Saving a draft PO again as a Draft does not place it
 
 Why: Question 18: Save as Draft never places the order; Save & Close places it when the PO has a vendor, a part and a destination for every part.
 
@@ -29,7 +29,7 @@ Why: Question 18: Save as Draft never places the order; Save & Close places it w
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
-## New · A failed number reservation shows Try Again and makes one Draft
+## Change C10006792 · A failed number reservation shows Try Again and makes one Draft
 
 Why: Question 21: the number is reserved when staff choose Save as Draft; before that it is only a preview.
 
@@ -65,7 +65,7 @@ Why: Question 21: the number is reserved when staff choose Save as Draft; before
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
-## New · The next-number preview refreshes each time New PO opens
+## Change C10006794 · The next-number preview refreshes each time New PO opens
 
 Why: Question 21: until Save as Draft, the number shown is only a preview.
 
@@ -98,7 +98,7 @@ Why: Question 21: until Save as Draft, the number shown is only a preview.
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
-## New · With ordering off, a removed part is on no PO until it is received
+## Change C10006916 · With ordering off, a removed part is on no PO until it is received
 
 Why: Question 22 (and PRD Validation question 16): the part shows on the Receive tab but is on no PO until it is received; then it goes on the job's PO.
 
@@ -176,7 +176,7 @@ Why: Question 22, for Delete PO: no test covered a deleted PO while ordering is 
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
-## New · Cost notice on a work-order line after a cost edit on Receive
+## Change C10007029 · Cost notice on a work-order line after a cost edit on Receive
 
 Why: Question 44: Tiered Pricing is live, so its shorter notice shows.
 
@@ -198,7 +198,7 @@ Why: Question 44: Tiered Pricing is live, so its shorter notice shows.
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
-## New · Receiving at a new cost keeps the line's margin
+## Change C10007656 · Receiving at a new cost keeps the line's margin
 
 Why: Question 44: a line priced by Default still keeps its margin ($99.00); the notice is the shorter one.
 
@@ -231,7 +231,7 @@ Why: Question 44: a line priced by Default still keeps its margin ($99.00); the 
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
-## New · A price typed before the part had a cost is replaced at its first cost
+## Change C10007037 · A price typed before the part had a cost is replaced at its first cost
 
 Why: Question 44: from Tiered Pricing, the first cost prices the part, also over a price typed before.
 
@@ -259,7 +259,7 @@ Why: Question 44: from Tiered Pricing, the first cost prices the part, also over
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
-## New · Typing the first cost on Receive Parts replaces a sell price typed before
+## Change C10007657 · Typing the first cost on Receive Parts replaces a sell price typed before
 
 Why: Question 44: the first cost replaces a sell price typed before it. The test moves out of "What must not change" because this did change on 23 December.
 
@@ -406,7 +406,7 @@ Why: Question 44: a first cost on a tier customer's part.
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
-## New · A number typed on the Requested tab is received on the part with that number
+## Change C10007353 · A number typed on the Requested tab is received on the part with that number
 
 Why: Question 71: the sign is the Part Library page. The receipt is listed under the part with exactly the same number, periods included.
 
@@ -478,7 +478,7 @@ Why: Question 86: a failure without its own reason in the PRD shows QuickBooks' 
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
-## New · Assignee menu lists Unassigned, staff who can order and current assignees
+## Change C10006695 · Assignee menu lists Unassigned, staff who can order and current assignees
 
 Why: PRD Validation question 14: the filter also lists anyone who is currently the assignee of a part on Tasks at that location.
 
@@ -629,14 +629,253 @@ Why: PRD Validation question 37: a carrier invoice entered wrongly is fixed with
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
+## Change C10006817 · A reserved Draft left with no parts is removed
+
+Why: Question 20: a reserved Draft left with no parts is removed; only the history or the Audit Log keeps it.
+
+**Preconditions**
+
+- Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.
+- Work at one location for the whole test.
+- Make sure Settings → Work Orders → 'Require Ordering Parts' is on.
+- Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.
+- Have a vendor created for this test, "PR-S3-45 Vendor".
+- Have a work order created for this test for customer "PR-S3-45 Customer", with one approved line and an existing PO (its part "PR-S3-45 Filter" ordered from "PR-S3-45 Vendor").
+- Have a Draft PO saved for this test with no vendor and no lines (write down its number).
+
+**Steps and expected results**
+
+1. Open the Draft PO from "Purchase Orders".
+   - The Draft PO opens
+2. Click "Add Part".
+   - The add-part row opens
+3. In the Destination box, choose the work order created for this test.
+   - The Destination box shows the work order
+4. Type "PR-S3-45 Radiator" in the part number box.
+   - The row shows "PR-S3-45 Radiator"
+5. Type 1 in "Quantity".
+   - Quantity reads 1
+6. Save the new part.
+   - "PR-S3-45 Radiator" is saved on the work order's PO
+7. Open "Purchase Orders".
+   - The Purchase Orders list opens.
+8. Search for the Draft PO number you wrote down.
+   - No PO with that number is listed.
+9. Replace it with the work order's number.
+   - The work order's one PO is listed.
+10. Open that PO.
+   - It lists "PR-S3-45 Filter" and "PR-S3-45 Radiator".
+11. Open "Tasks".
+   - The Tasks page opens.
+12. Click the "Drafts" button, if it shows.
+   - The Drafts window does not list the Draft PO number you wrote down. If there is no "Drafts" button, there are no drafts left, which is also right.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
+
+## Change C10007651 · Receiving more than ordered keeps the ordered quantity on the PO
+
+Why: Question 40: the ordered quantity stays at the original figure and the extra shows as received. The test said the opposite (the PO quantity goes up, as it does today), so it is no longer a before-and-after comparison.
+
+**Preconditions**
+
+- Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.
+- Have a vendor created for this test, "PR-INV-87 Vendor".
+- Have an inventory PO created for this test for "PR-INV-87 Vendor", with one placed line: "PR-INV-87 Filter" (part number PRINV87-FLT, quantity 2, cost $5.00), nothing received. Write down its PO number.
+
+**Steps and expected results**
+
+1. Click "Parts" in the top menu.
+   - The Parts page opens.
+2. Click "Purchase Orders" in the Parts left navigation.
+   - The Purchase Orders list opens.
+3. On the PO's row, click "Receive".
+   - Receive Parts opens.
+4. Tick "PR-INV-87 Filter".
+   - "PR-INV-87 Filter" is ticked.
+5. Type "PR-INV-87-1" in "Vendor Invoice #".
+   - "Vendor Invoice #" shows PR-INV-87-1.
+6. Type the current date in "Invoice Date" as MM/DD/YYYY.
+   - "Invoice Date" shows the date.
+7. Set "Qty Received" to 3.
+   - The line shows "More than ordered: 2 ordered originally, 0 already received."
+8. Click "Receive Parts (1)".
+   - A question asks "Receive more than is on the order?"
+9. Confirm receiving more than is on the order.
+   - The receipt saves.
+10. Type the PO number in the search box at the top of the page.
+   - The PO shows in the results.
+11. Click the PO in the search results.
+   - PO detail shows "PR-INV-87 Filter" with Ordered 2, Received 3 and Outstanding 0.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
+
+## Change C10007541 · With picking off an approved inventory part shows Received without Pick
+
+Why: Question 108: with picking off, an approved stock part shows "Received", as today.
+
+**Preconditions**
+
+- Sign in as a user whose role has 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'.
+- Make sure Settings → Work Orders → 'Require Picking Inventory Parts' is off.
+- Have an inventory part created for this test, "PR-INV-5 Wiper" (part number PRINV5-WP), with Total Qty 5.
+- Have a work order created for this test for the customer "PR-INV-5 Customer", with one estimate line, not yet approved, holding "PR-INV-5 Wiper" from inventory, quantity 1.
+
+**Steps and expected results**
+
+1. Open the work order.
+   - The work order opens and the line shows as not approved.
+2. Approve the line.
+   - The line shows as approved.
+   - "PR-INV-5 Wiper" shows "Received", has no "Pick" button and does not show "In Stock".
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
+
+## New · New PO adds a part to a job for staff who cannot edit work order lines
+
+Why: PRD Validation page, New PO question (card 29): Work orders › Order parts and Vendor and order management › Create & Edit are enough to put a part on a work order from New PO; editing work order lines is not needed.
+
+**Preconditions**
+
+- Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'Work orders → Order parts'. The role does not have 'Work order lines → Create & Edit'.
+- Work at one location for the whole test.
+- Make sure Settings → Work Orders → 'Require Ordering Parts' is on.
+- Have a vendor created for this test, "PR-A2-12 Vendor".
+- Have a work order created for this test for customer "PR-A2-12 Customer", with one approved line "PR-A2-12 Line A" and no PO yet.
+
+**Steps and expected results**
+
+1. Click "Purchase Orders" under "Supply Chain" in the Parts left navigation (top menu "Parts").
+   - The Purchase Orders list opens
+2. Click "New PO".
+   - The "New Purchase Order" window opens
+3. Choose "PR-A2-12 Vendor" in the Vendor box.
+   - The Vendor box shows "PR-A2-12 Vendor"
+4. In the first part line, type "PR-A2-12 Hose" in the part number box.
+   - The part line shows "PR-A2-12 Hose"
+5. Type 1 in "Quantity".
+   - The part line shows "PR-A2-12 Hose" with Quantity 1
+6. In the Destination box, choose the work order created for this test.
+   - The Destination box shows the work order
+7. Click "Add".
+   - The "PR-A2-12 Hose" line, quantity 1, moves into the parts table with the work order as its Destination.
+8. Click "Save & Close".
+   - No "Which line is this part for?" dialog opens
+   - The message "Saved PO [number] as ordered with PR-A2-12 Vendor." shows straight away
+9. Open the work order.
+   - The work order opens.
+10. Click the "Parts" tab.
+   - "PR-A2-12 Hose" is listed under "PR-A2-12 Line A" with the status "Awaiting"
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
+
+## New · On a Fixed Line Total line, a Requested part needs no typed sell price
+
+Why: PRD Validation page, Fixed Line Total question (card 72): the part's share of the fixed amount is its sell price, the box is read-only, and the part is Quoted once it has a description and a quantity.
+
+**Preconditions**
+
+- Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data'.
+- Make sure Settings → Work Orders → 'Require Ordering Parts' is on.
+- Every record below is at your active location.
+- Have a vendor named "PR-A2-10 Vendor".
+- Have a work order for customer "PR-A2-10 Customer" with one line that is not approved, set to Fixed Line Total $150.00, with no labor and one part, "PR-A2-10-ROTOR" (no description, quantity 1, vendor "PR-A2-10 Vendor", cost $50.00).
+- Open the work order and note the sell price it shows for "PR-A2-10-ROTOR".
+- Start on the Parts page (top menu "Parts").
+
+**Steps and expected results**
+
+1. Click "Tasks" under "Supply Chain" in the Parts left navigation.
+   - Tasks opens on the "Requested" tab.
+2. Type "PR-A2-10" in Search.
+   - The group is listed.
+3. Expand the work order group.
+   - "PR-A2-10-ROTOR" shows the sell price you noted on the work order.
+4. Click the Sell Price of "PR-A2-10-ROTOR".
+   - Nothing opens to type in: the sell price is read-only.
+5. Click the Description cell.
+   - The cell opens for typing.
+6. Type "PR-A2-10 Rotor".
+   - The Description shows the text.
+7. Click the row's "Save".
+   - The row saves without asking for a sell price and leaves the Requested tab.
+8. Open the work order.
+   - "PR-A2-10-ROTOR" shows "Quoted", and the line still totals $150.00.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
+
+## Change C10007282 · A held closed-month correction is dated in the first open month
+
+Why: PRD Validation page, closed-month question (card 78): a held correction to a vendor invoice in a closed month is dated in the first open month, not on the day of the edit.
+
+**Preconditions**
+
+- Sign in as a user with "Vendor and order management → View", "Vendor and order management → Create & Edit" and "See Financial Data" at the location.
+- Run this test around midday in the location's time zone, so no date rolls over during the test; every date in this test is in the location's time zone.
+- Work at one location for the whole test.
+- Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.
+- Have a vendor created for this test, "PR-S13-109 Vendor".
+- Have vendor invoice "PR-S13-109-INV" from "PR-S13-109 Vendor" for 1 part at $100.00, posted, paid in full and dated two months ago.
+- Make sure that in Accounting Hub the month two months ago is closed, and last month and this month are open (for example, on December 3: October closed, November and December open).
+
+**Steps and expected results**
+
+1. Open vendor invoice "PR-S13-109-INV".
+   - The vendor invoice page for "PR-S13-109-INV" opens.
+2. Click "Edit Vendor Invoice".
+   - The page turns into the form.
+3. Change the cost to 90.00.
+   - "PR-S13-109-INV-C1" is suggested.
+4. Click "Save Correction".
+   - "Correction PR-S13-109-INV-C1 saved." shows.
+5. Open credit "PR-S13-109-INV-C1" from the original invoice page.
+   - The credit's date is in last month, the first open month. It is not today's date and not in the invoice's own month.
+6. Start a new vendor payment for "PR-S13-109 Vendor".
+   - Credit "PR-S13-109-INV-C1" cannot be applied while held, and "PR-S13-109-INV" still reads Paid.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
+
+## New · A correction held for another reason is dated on the day of the edit
+
+Why: PRD Validation page, closed-month question (card 78): the day of the edit stays for every other hold. This keeps the check the changed test above used to make.
+
+**Preconditions**
+
+- Sign in as a user with "Vendor and order management → View", "Vendor and order management → Create & Edit" and "See Financial Data" at both locations.
+- Run this test around midday in the first location's time zone, so no date rolls over during the test.
+- Use two locations that share the same company books, called the first location and the second location below.
+- Make sure the location is connected to neither QuickBooks nor Accounting Hub.
+- Have a vendor created for this test, "PR-A2-11 Vendor" with no tax rate.
+- At the first location, have vendor invoice "PR-A2-11-123" from "PR-A2-11 Vendor" for a radiator at $300.00 plus freight $40.00, total $340.00, dated 5 days ago, paid in full with a vendor payment of $340.00.
+- At the second location, have vendor invoice "PR-A2-11-123" from "PR-A2-11 Vendor" for $160.00, confirmed as a location share with printed total $500.00.
+
+**Steps and expected results**
+
+1. Open vendor invoice "PR-A2-11-123" at the first location.
+   - The vendor invoice page for "PR-A2-11-123" opens.
+2. Click "Edit Vendor Invoice".
+   - The page turns into the form.
+3. Change the radiator cost to 350.00.
+   - An "Additional Invoice Number" field appears with "PR-A2-11-123-A1".
+4. Click "Save Correction".
+   - "Correction PR-A2-11-123-A1 saved." shows.
+5. Go to "Vendor Invoices" at the first location.
+   - The Vendor Invoices list opens.
+6. Search "PR-A2-11-123".
+   - The original "PR-A2-11-123" row still reads Paid, $340.00.
+   - A row "PR-A2-11-123-A1" for $50.00 ($350.00 − $300.00) shows the "Needs Export Review" badge with "Over the printed total" ($340.00 + $50.00 + $160.00 = $550.00).
+7. Open "PR-A2-11-123-A1".
+   - Its invoice date is today's date in the first location's time zone, not the original's date of 5 days ago.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
+
 ## Wording only (26 tests)
 
 The preconditions name the General Matrix (Settings → PARTS → Pricing → Matrices) and the Default tier, because Tiered Pricing renamed them on 23 December. Steps and results do not change.
 
-- CNone Rotor cost fills the sell price from the matrix and Save quotes it
-- CNone A typed sell price replaces the matrix price before Save
-- CNone Quick Receive Add Part adds a line, moves the cursor and prices from the matrix
-- CNone Quick Receive without See Financial Data saves the cost missing
+- C10006638 Rotor cost fills the sell price from the matrix and Save quotes it
+- C10006639 A typed sell price replaces the matrix price before Save
+- C10006987 Quick Receive Add Part adds a line, moves the cursor and prices from the matrix
+- C10006993 Quick Receive without See Financial Data saves the cost missing
 - C10006994 A Quick Receive job line without See Financial Data is priced at its first cost
 - C10007028 Receiving a part at a higher cost keeps the line's margin
 - C10007030 New sell price is rounded to the cent with half a cent rounding up
@@ -650,16 +889,18 @@ The preconditions name the General Matrix (Settings → PARTS → Pricing → Ma
 - C10007039 A mistyped cost reprices and the price fix is in the history
 - C10007041 A cost typed on a $0.00 inventory line sets Avg Cost and sell price
 - C10007042 A filled-in inventory cost can be changed on Receive
-- CNone Inventory sell price follows the part category's pricing matrix
-- CNone An inventory part with a Fixed Sell Price keeps its sell price
-- CNone A filled-in inventory cost can be changed on the bulk receive page
+- C10007044 Inventory sell price follows the part category's pricing matrix
+- C10007045 An inventory part with a Fixed Sell Price keeps its sell price
+- C10007049 A filled-in inventory cost can be changed on the bulk receive page
 - C10007057 On an invoiced work order a part with no price gets the matrix price
 - C10007087 A Quick Receive line saved with no cost is priced by its first cost
-- CNone Freight shares on stock lines leave cost, Avg Cost and price alone
-- CNone A $0.00-cost part with no price takes the matrix price at its new cost
-- CNone A part with no price on a Fixed Line Total line stays without a price
-- CNone A no-charge line keeps its price while the billable line reprices
+- C10007106 Freight shares on stock lines leave cost, Avg Cost and price alone
+- C10007967 A $0.00-cost part with no price takes the matrix price at its new cost
+- C10007968 A part with no price on a Fixed Line Total line stays without a price
+- C10007970 A no-charge line keeps its price while the billable line reprices
 
 ## Remove
 
-- CNone "Design: Leaving Tasks with unsaved lines shows the designed warning". Question 94: the window follows the PRD (title with a full stop, no subtitle), so the design version is no longer needed. The PRD version is already tested by PR-S1-100 to PR-S1-104.
+- C10007735 "Design: Leaving Tasks with unsaved lines shows the designed warning". Question 94: the window follows the PRD (title with a full stop, no subtitle), so the design version is no longer needed. The PRD version is already tested by PR-S1-100 to PR-S1-104.
+- C10007746 "Design: Turning a parts switch shows a confirmation line". Question 103: the Settings page keeps saving as today, so the design's extra line is not built. The question before the switch is already tested by PR-TP-A-01 to PR-TP-A-04 (C10007920, C10007921, C10007922, C10007923).
+- C10007753 "Design: With picking off, an approved stock part shows Picked". Question 108: the part shows "Received", not the design's "Picked". Tested by PR-INV-005 (C10007541), changed above.
