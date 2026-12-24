@@ -36,4 +36,10 @@ if ! python3 "$SCANNER" --staged; then
     exit 1
 fi
 
+# Rule 160: a saved learning that can no longer be reached blocks the commit.
+if ! python3 "$REPO_ROOT/build/testing-tools/learn.py" check; then
+    echo "pre-commit: BLOCKED — a saved learning is out of reach (see above). Fix the index or the pointer." >&2
+    exit 1
+fi
+
 exit 0

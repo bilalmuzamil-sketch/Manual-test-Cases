@@ -1,0 +1,58 @@
+# Learnings index: open the part for the job in hand BEFORE starting it (Rule 160)
+
+One line per thing learned, grouped by the moment it is needed. The full text is behind the pointer. Not here? Search everything:
+`python3 build/testing-tools/learn.py find <words>` (for example `learn.py find merge asset VIN`).
+Learned something new? Save it in the same pass: a mistake → `build/LESSONS-REGISTER.md`; how the app, TMS, QuickBooks or a tool works → `build/APP-ACTIONS-PLAYBOOK.md` or `build/tms/TMS-FACTS.md`; then one line here. `learn.py check` runs at every commit.
+
+## At the start of a session or after a container restart
+- My notes live on the branch `claude/slack-session-setup-7v5itm`. The repository's default branch is another session's and does not have them: on a new session, check out this branch first.
+- `/tmp` is empty and git hooks are gone: run `cp build/testing-tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`. Secret scan: `build/testing-tools/scan_secrets.py`.
+- TMS still works with a placeholder key → `build/APP-ACTIONS-PLAYBOOK.md` "§U — TMS access after a container restart".
+- Tools can break silently: `build/testing-tools/tool_health_check.py` (L-19). A hidden check result is no check (L-07).
+- What is open: `build/PO-QUESTIONS-OPEN.md`, then the feature's own PROJECT-STATE.md.
+- A message or sign-ins outside test case creation: do nothing with them, ask who they were for (L-31, Rule 159).
+
+## Before writing or changing test cases
+- Set-up belongs to the case and to nothing else; no case leans on another (L-11). Nothing is held for what a tester can obtain (L-10).
+- One action per step (L-08); split independent checks (L-09); a changed case is changed top to bottom (L-06).
+- A tester must be able to set it up (L-14); "does not appear" needs a control (L-15); say what is seen, not "as in the design" (L-16).
+- His model case is compared part by part before rollout (L-17). Green gates are not proof: read live cases in full (L-13).
+- State check asked first, for example reverse before Change Customer on an invoiced document (L-28).
+- No way back, a new status on every screen, saving with nothing changed (L-25); acting during a save and silent failures (L-29) → `build/testing-tools/timing_coverage_check.py`.
+- A record today's app cannot make → staging, never dropped (L-27).
+- Before/after and staging/production need the same conditions on both sides (L-22) → `build/testing-tools/rule141_gate.py`.
+- Readiness gate: `build/testing-tools/tester_readiness_check.py`. Newest drafting pattern: `build/founder-mode/ship-to/answers-50-51-2026-12-23/make_drafts.py`.
+
+## When a design is involved
+- Its look counts, not only its words (L-01); check both directions and close every difference (L-02); exact letter case (L-04).
+- Run the whole checklist, no line unticked (L-05); long names, special characters, and layout that must not move (L-21) → `build/skills/21-DESIGN-DRIVE-PROTOCOL.md`.
+
+## Before a question goes to the PO
+- Is it already settled by a source we hold? (L-20) → `build/skills/07-PO-QUESTIONS.md`.
+- Open the attached picture and see that it shows the claim (L-26).
+- Say whether each fact was seen on screen or only read in the code; code-only facts are not sent as facts (L-32).
+- Deleting a question's row: find the row again right before, read back after (L-23).
+
+## Before a TMS write
+- Calls, codes, run entries, endpoint list → `build/tms/TMS-FACTS.md`. Newest write pattern: `build/founder-mode/ship-to/tms-2026-12-23-v38/write.py`.
+- Photograph before and after in under a minute: `build/testing-tools/tms_snapshot_fast.py`.
+- Read the other session's newest notes again right before writing (L-33).
+- Deleting a case empties it from closed runs too (L-24). Run the suite's own check again after writing (L-18).
+- A background write: check that it really started (L-12).
+
+## Jira tickets
+- Editing a description can drop pictures: list them before, compare after (L-03) → `build/APP-ACTIONS-PLAYBOOK.md` "Jira description edits that keep images".
+
+## The app, for steps and set-up
+- Assets, VIN merges, completing a work order, Create Invoice, going offline → `build/APP-ACTIONS-PLAYBOOK.md` "§V — Assets, VINs and creating invoices".
+- Invoiced work orders are locked; putting one back → `build/APP-ACTIONS-PLAYBOOK.md` "Putting an invoiced work order back to Approved on staging".
+- Changing location in a scripted browser → `build/APP-ACTIONS-PLAYBOOK.md` "Staging location in a scripted browser comes from localStorage".
+- Parts set-up → `build/APP-ACTIONS-PLAYBOOK.md` "§S — PARTS". A test site that sleeps looks like a sign-in failure → `build/APP-ACTIONS-PLAYBOOK.md` "A QA BRANCH CAN PUT ITSELF TO SLEEP".
+
+## QuickBooks
+- US and Canada are both covered, always (L-30, Rule 158) → `build/APP-ACTIONS-PLAYBOOK.md` "QuickBooks: US and Canada side by side".
+- Sign-in and which company belongs to which site → `build/APP-ACTIONS-PLAYBOOK.md` "§T — SIGN-IN QUICK GUIDE".
+
+## How to save a learning so that it stays right and stays used
+- Do not turn one bad run into "never": prove the cause first → `build/LEARNING-DISCIPLINE.md`.
+- Saved but unreachable is the same as not saved (L-34). Older lessons, September 2026: `build/LEARNINGS-LOG.md` (searched by `learn.py find`).

@@ -4230,3 +4230,16 @@ Was it meant for me? I recommend sending it to that session, because [reason]."
 
 Why: on 23 Dec 2026 a Ship To message with sign-ins and "do not start build verification for the pending things until I give you the go ahead" was meant for the build
 verification session. I agreed to wait and saved the sign-ins, instead of asking whether it was for me (L-31).
+
+## Rule 160 — WHAT IS LEARNED ONCE IS SAVED, STAYS REACHABLE, AND IS USED (QA lead, 24 Dec 2026, PERMANENT)
+
+His words: *"You have to make sure that you keep on learning and whatever you learn you keep on saving with yourself and that learning is always used when needed. Note anything you learn and save and it becomes not useable for whatever reason costing us to learning the same thing again is not acceptable."*
+
+1. **Look first.** Before starting a job, and before working anything out from scratch, I open the part of `build/LEARNINGS-INDEX.md` for that job and run `python3 build/testing-tools/learn.py find <words>`.
+2. **Save in the same pass, not at the end.** A mistake goes to `build/LESSONS-REGISTER.md`; a fact about the app, TMS, QuickBooks or a tool goes to the playbook or the fact sheet, with how it is known (seen on screen, or read in the code) and the date. A learning that exists only in the chat is not saved.
+3. **Index it.** One line in `build/LEARNINGS-INDEX.md`, under the moment it is needed. The index stays short; details stay behind the pointer.
+4. **Commit and push it at once** (29), on the branch I work on.
+5. **Prove it is reachable.** `learn.py check` runs in the pre-commit hook and refuses the commit when a lesson is missing from the index, a pointer is dead, or a file has grown so large that it would be cut off on loading. The hook is installed at the start of every container (index, first part).
+6. **A learning is reusable or it is not finished:** a script written twice becomes a tool in `build/testing-tools/`.
+7. **If something is learned a second time, that is an incident:** I tell the QA lead, find out why the first one was not used, and fix that cause (L-34).
+8. Wrong learnings are corrected where they stand, with what was wrong and why (`build/LEARNING-DISCIPLINE.md`). Rules still need his yes (72); other sessions' notes stay facts only (118).

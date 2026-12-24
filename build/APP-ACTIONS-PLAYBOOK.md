@@ -3379,3 +3379,16 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
   `build/founder-mode/ship-to/staging-before-2026-12-22/quickbooks/MANIFEST-QB.md`.
 - Part sale: closing "New Customer Payment" with its X removes the invoice. Use "Charge Account".
 - "See the math" on a US invoice shows the rate, not a split by tax agency.
+
+## §V — Assets, VINs and creating invoices: facts from Ship To (saved 24 Dec 2026)
+"Seen" = seen on sv13430, build v26.52.0-4188232, by the build verification session. "Code" = read in the app's code only: check on screen before saying it happens.
+- **Same customer, Edit Asset** (seen): changing the VIN to one another asset of that customer has, Save, then "Yes" in the "Warning!" window merges the two. The asset that already had the VIN stays. The asset page has no Merge button.
+- **Same customer, completing a work order** (seen twice): the same window and the same "Yes", but the work order only moves to the other asset; both assets stay.
+- **Another customer's VIN** (seen by the PRD Review session for Edit Asset): the window offers "Change VIN/Serial #" and "Add To Customer". The second needs a second click on the same button, which then reads "Are You Sure?" (code).
+- **Another customer's VIN while completing a work order** (code): it sends the same asset change as Edit Asset, which merges. PRD v38 says it must not. C10007907 checks it.
+- Code: `VehicleDuplicateWarningDialog.vue`, `useVinDuplicateResolution.ts`, `VehicleManager::mergeVehicles`.
+- "Require Review Before Completion" (Settings → Work Orders) is for the whole organization and must be off to reach "Finish Work Order"; turn it back on after.
+- Change Customer lists only customers that have a contact (seen). A paid work order has no "New Payment" button (seen).
+- Working offline: saved Ship To addresses load only while online: open the "Ship To" list once BEFORE turning the internet off (seen).
+- "Create Invoice" opens "New Customer Payment"; closing that window with its X removes the invoice.
+- "Discount exceeds subtotal" and its "Continue" button appear when the work order discount is larger than the subtotal (for example $150.00 off $100.00).

@@ -115,7 +115,7 @@ def testrail_host(json_path=None, default=DEFAULT_HOST):
 # ---------------------------------------------------------------------------------------
 # Shopview TMS (tms.shopview.com) -- added 2026-10-26 when case management moved from
 # TestRail to TMS. Same three-place search, same reason (one search, never a private copy).
-# Auth per the TMS OpenAPI (build/tms/tms-openapi-2026-10-26.json): an API key `svtm_...`
+# Auth per the TMS OpenAPI (live at https://tms.shopview.com/api/v1/docs): an API key `svtm_...`
 # sent as `Authorization: Bearer <key>`. Keys are issued in TMS under Settings > API keys
 # and are shown only once.
 # ---------------------------------------------------------------------------------------

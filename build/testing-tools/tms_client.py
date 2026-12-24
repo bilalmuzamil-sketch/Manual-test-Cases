@@ -1,12 +1,9 @@
 #!/usr/bin/env python3
 """Shopview TMS (tms.shopview.com) API client -- the TMS counterpart of the TestRail helpers.
 
-Written 2026-10-26 when case management moved from TestRail to TMS. Every endpoint, enum and
-limit below comes from the TMS OpenAPI document snapshotted at
-build/tms/tms-openapi-2026-10-26.json (GET https://tms.shopview.com/api/v1/docs), EXCEPT the
-case/section request-body field names: the OpenAPI types those bodies only as `object`, so the
-names were read from the TMS front-end code (CaseEditor / sectionTree / queries chunks) and are
-marked UNVERIFIED until the first live write reads them back. See build/tms/TMS-FACTS.md.
+Written 2026-10-26 when case management moved from TestRail to TMS. The live API document is at
+GET https://tms.shopview.com/api/v1/docs; every endpoint in it, plus the calls proven in real writes, is in
+build/tms/TMS-FACTS.md. Case bodies (create, update, move) have been written and read back many times since.
 
 NEVER hard-code a key. The key is resolved by load_creds.tms_key() (env var / /tmp only).
 

@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–159** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–160** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -33,6 +33,11 @@ old file did; grep it, or read the relevant `RULES-*.md`.
 
 These are stated here **in full** because a session that gets only this far must still be safe.
 
+- **🔴 WHAT IS LEARNED ONCE IS SAVED, STAYS REACHABLE, AND IS USED (160, 24 Dec 2026, PERMANENT).** Before any job, open its part of
+  `build/LEARNINGS-INDEX.md` and run `python3 build/testing-tools/learn.py find <words>` before working anything out again. Save every new learning in the
+  same pass (lesson, fact or tool), add its line to the index, commit and push. `learn.py check` blocks a commit when a saved learning can no longer be
+  reached; install the hook at the start of every container: `cp build/testing-tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`.
+  Learning the same thing twice is an incident. Read Rule 160 in `build/rules/RULES-61-96.md`.
 - **🔴 EACH SESSION FOLLOWS ONLY ITS OWN RULE BOOK — FACTS MAY BE SHARED, RULES MAY NOT (118).** My rules are this
   copy's index, rule files and skills. I never take a rule, standard or procedure from another session's copy,
   even if it looks better or newer; I read other sessions' notes for facts only (how to reach a screen, a login
@@ -755,6 +760,7 @@ job.** Each file is a complete cold-start specification.
 | `build/skills/21-DESIGN-DRIVE-PROTOCOL.md` | **Any design is provided or changes (Rule 124, amended 9 Oct 2026)** — get the export, read every file, one-click sweep, the text inventory of the design's files (zero unclassified), the targeted flow drive, the proof file; nothing handed to build verification before it passes |
 | `build/skills/22-TESTING-SUITE-CURRENCY-CHECK-V2.md` | **Any currency check, or "are the tests outdated against the sources?" (Rule 125)** — ask V1 or V2 first; V2 = full source check, no TestRail edits, a gap sheet for the owning QA and a colour-coded question sheet for the PO; how to build and verify the Google Sheets |
 | `build/skills/23-TECH-PLAN-VS-PRD-SHEET.md` | **Every new testing suite with a tech plan (QA lead, 3 Dec 2026)** — build the PRD and tech plan differences Google Sheet from the sample (Credit Terms), in neutral wording (never "wrong" or blame): how each difference was settled, a worked example each, what following only the PRD or only the plan would have done, what changed in the cases and the risk |
+| `build/LEARNINGS-INDEX.md` | **Before every job (Rule 160)** — one line per thing learned, grouped by the moment it is needed; `build/testing-tools/learn.py find <words>` searches everything else |
 | `build/LESSONS-REGISTER.md` | **Before any suite, design drive or currency check (Rule 126)** — every past incident, its root cause and what to do every time now |
 | `build/skills/IDEAL-TEST-CASE-STANDARD.md` | **The LOCKED shape of every case (Rule 117)** — concise title · seed values as examples beside the standard QA steps · runnable in the build's own glossary · Expected = runnable observations with the verbatim quote kept for reproducibility. Worked example C154586. Read before authoring/editing any case |
 | `build/skills/COVERAGE-MATRIX.md` | Checking that a session learning is actually carried by a skill |
