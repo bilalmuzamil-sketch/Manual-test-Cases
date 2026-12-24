@@ -1,0 +1,5 @@
+// 46-org-default-tax-screen.spec.ts — where the organization-wide default tax is set: opens the edit window of HST BC and reads the served code that mentions a default tax (read only, nothing is saved)
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import * as H from '../st.js';
+test('org default screen', async ({ s }) => { test.setTimeout(85000); const p = s.page; const js = new Set<string>(); p.on('response', async (r) => { if (/\.js(\?|$)/.test(r.url())) js.add(r.url()); });
+  await p.goto(new URL('/administration/taxes', p.url()).href); await p.locator('tbody tr').filter({ hasText: 'HST BC' }).first().click({ timeout: 20000 }); await p.waitForTimeout(2500); await p.screenshot({ path: '/tmp/claude-0/shipto/tax-edit.png' }); console.log('DLG', (await p.locator('.q-dialog, main').last().innerText()).replace(/\s+/g, ' ').slice(0, 600));
+  for (const u of js) { const t = await (await p.request.get(u)).text().catch(() => ''); for (const m of t.matchAll(/.{0,120}(?:isDefault|is_default|defaultTax|default_tax|taxes\/[a-z-]+).{0,120}/g)) if (/tax/i.test(m[0])) console.log('CODE', u.split('/').pop(), m[0]); } });

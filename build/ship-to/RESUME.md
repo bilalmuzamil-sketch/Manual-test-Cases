@@ -13,6 +13,11 @@
 - 16 release-day tests + 3 address-suggestion tests wait for Staging. Sign-ins end 24 Dec 15:27 UTC.
 - A posted TMS result cannot be edited or deleted: post a corrected one.
 
+## 24 Dec ~11:00 UTC — Rule 171 (new tester must pass it too)
+- Audit `build/new-qa-audit-2026-12-24.md`: corrections prepared, NOTHING edited; waits for his yes (W28). On yes: correct (backup first, as `run70/edit_tests.py`), re-run scripts twice, `new_qa_gate.py --approve`, post 10005906 and the corrected 10005893.
+- 10005906 passes (`rules09.ts`; run with ST_HELD=1 ST_WORKPLACE="ZZAUTOTEST Spare Location"). 10005708 needs the default tax off: draft to Dipesh (W29); when done, tell him so he puts both back.
+- Company default tax: only GST is marked now (HST BC was marked too until my probe of 24 Dec). Internal Work Orders was switched on for the first time on 24 Dec and is off again.
+
 ## How it runs
 - `e2e/rerun.sh <section> <tag> [ids]` (ST_WORKPLACE, ST_SOLO=1), at most 4 lanes; `e2e/queue.sh` runs lanes one after another. Checker = `e2e/engine.ts` + `rules*.ts`.
 - After posting: `run70_snapshot.py x.json --compare snap-70-start.json`, `tms_prefix_sweep.py --run 70`, page refresh, commit.

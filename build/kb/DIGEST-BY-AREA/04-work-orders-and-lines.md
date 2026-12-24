@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §C. Work Orders · playbook §D. WO Lines · playbook "§Y — WORK ORDER LINES: EVERY STATUS AND EVERY OPERATION" · playbook "CREATE INVOICE IS GATED ON THE WORK ORDER BEING COMPLETE" · playbook "PROVEN: UI-driven WO seeding"
 
-## Facts (26)
+## Facts (27)
 
+- How to make a real No Charge work order, and the first switch-on of Internal Work Orders (L0951 · 2026-12-24)
 - Credit Terms run 66: production invoice routes, a dated credit memo, other-location work orders, and the A/P/A-R report filters · Pick a canned line with total_parts === 0 (GET /api/work-orders/canned-lines?pagination[rowsPerPage]=50, production Truck Hill 1 has "Empty line7"). (L0735 · 2026-12-04)
 - Scarce real records: run the read-only test first, and pick an asset before Save in New Work Order · With a non-renewable record: run and VERIFY the non-destructive test first, then the destructive ones. (L0730 · 2026-12-04)
 - Editing a running chain script: insert at least TWO lines past the job now running · A line inserted directly after the running job's line (p56b3 before run s5i, while s5h ran) was SKIPPED; an env P56B_OUT= edit to the next line was also ignored (p56b2 wrote into p56b/). (L0647 · 2026-11-11)

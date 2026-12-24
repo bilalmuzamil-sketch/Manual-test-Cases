@@ -13,6 +13,9 @@ for f in [a for a in sys.argv[1:] if not a.startswith('--')]:
         if not os.path.exists(out): sys.exit(f'{cid} picture {k}: {r.stderr[-300:]}')
         outs.append(out)
     print(cid, outs)
+    if s['status'] == 1:
+        sys.path.insert(0, f'{ROOT}/build/testing-tools'); import new_qa_gate; why = new_qa_gate.check(cid, '\n'.join(s['lines']))  # Rule 171
+        if why: print(cid, 'NOT posted, ask the QA lead first (Rule 171):', *why, sep='\n  - '); continue
     if '--dry' in sys.argv: continue
     if cid in led and '--force' not in sys.argv: print('already posted'); continue
     r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': s['status'], 'comment': '\n'.join(s['lines']), 'version': __import__('re').search(r'build (v[0-9.]+-[0-9a-f]+)', s['lines'][0]).group(1), **({'defects': s['defects']} if s.get('defects') else {})}), f'{B}/run-items/{item[cid]}/results'])

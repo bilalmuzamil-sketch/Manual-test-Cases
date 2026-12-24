@@ -75,6 +75,8 @@ def one(d):
     if cid in PREP: body = [b for b in body if not b.startswith('- Names on the screenshots')] + ['- Note: ' + PREP[cid]]
     XN = f'{H}/extra_notes.json'; body += ['- Note: ' + n for n in json.load(open(XN)).get(cid, [])] if os.path.exists(XN) else []  # notes true for one test only
     txt = '\n'.join(body); open(f'{RES}/{cid}.txt', 'w').write(txt + '\n')
+    sys.path.insert(0, f'{ROOT}/build/testing-tools'); import new_qa_gate; why = new_qa_gate.check(cid, txt, j.get('notes', []))  # Rule 171: a new tester must pass it too
+    if why: return ('ask the QA lead first (Rule 171)', cid, why)
     if DRY: return ('DRY', cid, [k])
     if '--retext' in sys.argv:
         r = c(['-X', 'PATCH', '-H', 'Content-Type: application/json', '--data', json.dumps({'comment': txt}), f"{B}/results/{posted[cid]['result']}"]); return ('retext', cid, [str(r)[:160]])

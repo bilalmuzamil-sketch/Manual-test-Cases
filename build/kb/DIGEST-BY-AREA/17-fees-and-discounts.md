@@ -7,6 +7,6 @@ tables in that script, never this file.
 
 **See also:** build/fees-discounts/PROJECT-STATE.md · playbook §F. Adjustments / Fees & Discounts · playbook "FEES & DISCOUNTS (qb env)"
 
-## Facts (0)
+## Facts (1)
 
-- (no L-entry lands here yet — use the See also pointers)
+- The company-wide default tax: how it is set, and why "no default tax" needs a developer · No screen has it. is_default:false = 400 "there must be one default tax at all times"; the default tax cannot be deleted. (L0950 · 2026-12-24)

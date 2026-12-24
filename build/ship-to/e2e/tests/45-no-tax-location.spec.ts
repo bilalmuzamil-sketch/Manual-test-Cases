@@ -1,0 +1,6 @@
+// 45-no-tax-location.spec.ts — reads the location without a tax ("ZZAUTOTEST Spare Location"), the taxes marked default, and what the app's own code says about the organization-wide default tax (read only)
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import * as H from '../st.js';
+test('no tax location', async ({ s }) => { test.setTimeout(70000); const g = async (u: string) => { const r = await H.call(s, u); const d = r.j?.data; return (Array.isArray(d) ? d : d?.collection ?? d ?? []) as any; };
+  const w = (await g('/api/workplaces?per_page=100')) as any[]; console.log('LOCS', JSON.stringify(w.map((y) => [y.name, y.tax?.name ?? y.tax]))); console.log('SPARE', JSON.stringify(w.find((y) => /Spare/.test(y.name))));
+  const t = (await g('/api/taxes?pagination%5BrowsPerPage%5D=1000')) as any[]; console.log('TAXN', t.length, 'DEFAULTS', JSON.stringify(t.filter((y) => y.default || y.is_default || y.isDefault)), 'ONE', JSON.stringify(t[0]));
+  const p = s.page; await p.goto(new URL('/administration/taxes', p.url()).href); await p.waitForTimeout(5000); console.log('AT', p.url(), (await p.locator('main').innerText().catch(() => '')).slice(0, 700)); await p.screenshot({ path: '/tmp/claude-0/shipto/taxes.png' }); });

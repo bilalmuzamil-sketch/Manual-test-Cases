@@ -1,0 +1,3 @@
+// 48-internal-wo-switch.spec.ts — reads the organization settings and the No Charge / internal categories (read only): can a No Charge work order be made on this site?
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import * as H from '../st.js';
+test('internal wo', async ({ s }) => { test.setTimeout(60000); const d = (await H.call(s, '/api/organizations/settings')).j?.data; console.log('SET', JSON.stringify(d)); for (const l of ['internal', 'no_charge']) for (const a of [0, 1]) { const r = await H.call(s, `/api/internal-work-orders/categories?list=${l}&archived=${a}`); console.log('CAT', l, a, r.status, JSON.stringify(r.j).slice(0, 400)); } });

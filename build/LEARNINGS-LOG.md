@@ -374,7 +374,7 @@
 - **A QuickBooks cookie export that cannot work can be told before trying it:** `pageProperties` naming `accounts.intuit.com/app/sign-in`, a host-only cookie of `accounts.intuit.com`, and `analytics_session_id.last_access` hours old mean it was copied from Intuit's sign-in page, not from an open company (his 23 Dec 21:20 UTC export: six ways in, all landed on the sign-in page). Ask for the export from the tab where the company's home page is open, sent straight away.
 - **Ship To: the story's status never holds back a defect** (QA lead 23 Dec, Rule 112.9).
 
-## L0933 — 2026-12-24 — Ship To: 13 tests reworded and passed, three moved to Staging, and "waiting for others" checked person by person
+## L0933 — 2026-12-24 — Escape does nothing in the New Customer window while it loads; Ship To: 13 tests reworded and passed, three moved to Staging, and "waiting for others" checked person by person
 - **Before asking the PO, read his question page AND the live requirements again:** the question I was about to ask (units merged by "Add To Customer") had been asked by the build verification session and answered 7 hours earlier; the page had moved from v38 to v40. The version is in `getConfluenceContent` → `snapshotToken` ("v:40").
 - **"Waiting for others" needs three facts per test: who, what, and proof that they were told** (Slack / the page). Checked on 24 Dec: 4 tests waited on changes that were only in the requirements and 2 on a record nobody had asked for.
 - **Google address suggestions are a widget my text search cannot see** (no `.pac-item`): judge by the picture. They work on Staging, not on QA sites (revoked key).
@@ -481,3 +481,18 @@
 ## L0948 — 2026-12-24 — A ticket is Ready for QA but the new build is not on the site yet: wait for the build, then retest
 - **"Ready for QA" can come minutes before the build:** read the page's `last-modified` and `app-version` and wait until they change (24 Dec: ticket 09:54, build 10:00 UTC, v26.52.2-9d4c7d0), then about 3 minutes for the restart.
 - **Two misreads of mine in the retest:** a message still on screen from the click before counts as "shown again" (wait until it is gone); an unpaid part sale's record carries no invoice, the payment window lists it. #ship-to #retest #build #ready-for-qa #deploy
+
+## L0949 — 2026-12-24 — A Passed that a new tester would not get: silent help of my scripts, and one false Passed (10005893)
+- **How to find them fast:** every engine run writes `notes` in its result.json. `build/testing-tools/new_qa_gate.py` reads the result text and those notes; run it over a whole results folder. 39 of 470 Ship To results were flagged; Bill To and Credit Terms were searched through their newest result comments in TMS (`tms_prefix_sweep.items(run)` + `/run-items/<id>/results`).
+- **False Passed:** the No Charge set-up request got 404 and the script only noted it, so 10005893 was checked on an ordinary work order. A refused set-up request must throw. Repeated for real: prints Ship To correctly.
+#new-tester #passed #false-pass #rule-171 #audit
+
+## L0950 — 2026-12-24 — The company-wide default tax: how it is set, and why "no default tax" needs a developer
+- `POST /api/taxes/<id>` with the tax's own values plus `is_default:true` makes it THE default and takes the mark off every other tax (rate ids stay the same). No screen has it. `is_default:false` = 400 "there must be one default tax at all times"; the default tax cannot be deleted.
+- A fresh site can carry two marks (GST and HST BC on sv13430); the first change leaves one. Since 24 Dec only GST is marked there.
+- Dipesh emptied the tax of "ZZAUTOTEST Spare Location" (24 Dec 10:29 UTC). There the company default really applies when a Ship To's tax goes away (10005906 passes: 5% default). Do not edit that location or make part sales there. `rules09.ts` puts GST back after every run.
+#tax #default-tax #organization #no-tax-location #ship-to
+
+## L0951 — 2026-12-24 — How to make a real No Charge work order, and the first switch-on of Internal Work Orders
+- **Real No Charge work order:** Internal Work Orders must be switched on the FIRST time on the screen (Settings → Work Orders → toggle → "Do This Later"; the server answers 409 otherwise), later by request; a category in `POST /api/internal-work-orders/categories {list:"no_charge",name,requires_original_work_order:false,quickbooks_accounts:[]}`; then the work order menu "Convert to No Charge" (`rules11.ts`).
+#no-charge #internal-work-orders #switch #work-order #convert-to-no-charge

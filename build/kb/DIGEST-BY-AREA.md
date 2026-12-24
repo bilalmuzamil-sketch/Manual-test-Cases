@@ -6,7 +6,7 @@ below with its reason — proved by `python3 build/testing-tools/check_digest_co
 `python3 build/testing-tools/build_digest.py` and the coverage check in the SAME pass.** To move an entry to another area, reword a bullet,
 record a supersession or a "no lasting fact", edit the tables at the top of `build_digest.py` — never these generated files.
 
-Learnings: **948 L-numbers** (961 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
+Learnings: **951 L-numbers** (964 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
 are covered). Superseded entries are cited inside the bullet that replaced them ("supersedes L0xyz"). Near-duplicate entries in one area are one bullet citing all.
 
 | # | Area | Part | Bullets | L-entries |
@@ -14,20 +14,20 @@ are covered). Superseded entries are cited inside the bullet that replaced them 
 | 01 | Sign-in and sessions (QA sites, Staging, production, cookies, quick-login) | `build/kb/DIGEST-BY-AREA/01-sign-in-and-sessions.md` | 95 | 96 |
 | 02 | Sites and environments (which site has what, builds changing) | `build/kb/DIGEST-BY-AREA/02-sites-and-environments.md` | 38 | 38 |
 | 03 | Locations and time zones | `build/kb/DIGEST-BY-AREA/03-locations-and-time-zones.md` | 30 | 31 |
-| 04 | Work orders and lines | `build/kb/DIGEST-BY-AREA/04-work-orders-and-lines.md` | 26 | 26 |
+| 04 | Work orders and lines | `build/kb/DIGEST-BY-AREA/04-work-orders-and-lines.md` | 27 | 27 |
 | 05 | Parts, part sales, inventory, picking | `build/kb/DIGEST-BY-AREA/05-parts-part-sales-inventory-picking.md` | 35 | 35 |
 | 06 | Invoices, credits, reverse | `build/kb/DIGEST-BY-AREA/06-invoices-credits-reverse.md` | 13 | 13 |
 | 07 | Payments, deposits, refunds | `build/kb/DIGEST-BY-AREA/07-payments-deposits-refunds.md` | 10 | 10 |
-| 08 | Customers, contacts, Bill To, credit terms | `build/kb/DIGEST-BY-AREA/08-customers-contacts-bill-to-credit-terms.md` | 124 | 124 |
+| 08 | Customers, contacts, Bill To, credit terms | `build/kb/DIGEST-BY-AREA/08-customers-contacts-bill-to-credit-terms.md` | 126 | 126 |
 | 09 | Roles and permissions | `build/kb/DIGEST-BY-AREA/09-roles-and-permissions.md` | 27 | 27 |
-| 10 | Reports and lists (filters, exports, aging) | `build/kb/DIGEST-BY-AREA/10-reports-and-lists.md` | 112 | 112 |
+| 10 | Reports and lists (filters, exports, aging) | `build/kb/DIGEST-BY-AREA/10-reports-and-lists.md` | 111 | 111 |
 | 11 | Printed documents / PDF | `build/kb/DIGEST-BY-AREA/11-printed-documents-pdf.md` | 12 | 12 |
 | 12 | Customer portal and card reader | `build/kb/DIGEST-BY-AREA/12-customer-portal-and-card-reader.md` | 4 | 4 |
 | 13 | QuickBooks | `build/kb/DIGEST-BY-AREA/13-quickbooks.md` | 5 | 5 |
 | 14 | Accounting Hub | `build/kb/DIGEST-BY-AREA/14-accounting-hub.md` | 4 | 4 |
 | 15 | Schedule / WO board / tech view | `build/kb/DIGEST-BY-AREA/15-schedule-wo-board-tech-view.md` | 117 | 117 |
 | 16 | Global search | `build/kb/DIGEST-BY-AREA/16-global-search.md` | 36 | 36 |
-| 17 | Fees and discounts | `build/kb/DIGEST-BY-AREA/17-fees-and-discounts.md` | 0 | 0 |
+| 17 | Fees and discounts | `build/kb/DIGEST-BY-AREA/17-fees-and-discounts.md` | 1 | 1 |
 | 18 | Google Analytics events | `build/kb/DIGEST-BY-AREA/18-google-analytics-events.md` | 7 | 7 |
 | 19 | Invoice design / UI layout | `build/kb/DIGEST-BY-AREA/19-invoice-design-ui-layout.md` | 7 | 7 |
 | 20 | TestRail / TMS (results, runs, case editing, prefixes) | `build/kb/DIGEST-BY-AREA/20-testrail-tms.md` | 70 | 70 |
