@@ -1,6 +1,6 @@
 # SV-12577 - Customer Portal: another customer's invoice and card on an unrelated login
 
-Status: NOT STARTED on screen. Waiting for a fresh QA sign-in and the mode answers (24 Dec 2026).
+Status: PART 1 DONE on the old code (24 Dec 2026). Waiting for Stefan to switch the portal to the fix (asked in comment 84763). API mode, no recording, no technical section (QA lead).
 Recall: customer portal sso login stripe saved card contact invitation -> used playbook BO (portal sign-in), BQ (Stripe fields), lessons 182-187 (portal traps), SV-9697 (a card payment that completed end to end).
 
 ## Read live 24 Dec 2026
@@ -26,3 +26,20 @@ Added by us:
 - PR's own unticked boxes: former staff must accept an invitation first; contact first created by a payment gets ONE invitation; company names when two companies share a Stripe customer
 - PR: contact moved to another company; contact deleted; staff can't skip the contact when one with an email exists
 - money: invoice paid and balance right in ShopView after every payment; what QuickBooks would receive (Rule 121)
+
+## Part 1 result (old code, 24 Dec 2026, 11:16-11:40 UTC)
+Companies ZZAUTOTEST SV12577 Company A / B / D / E. Logins: Staff (a new shop admin), A1, A2, A3 (old email), A3N (A3's new email), C (A+E, no payments yet), G (A+E, paid on the old code), DN (new person on Staff's Company D contact).
+| Invoice | Who paid | For | Card | Portal payment id |
+|---|---|---|---|---|
+| S12577-19869 $174.04 | Staff | Company B, never asked who | Visa, saved | 43 |
+| S12577-19870 $145.04 | Staff, after the D email change | Company B; Stripe OFFERED the saved 4242 from 19869 | saved 4242 | 47 |
+| S12577-19852 $145.04 | A1 | itself | Visa, saved | 44 |
+| S12577-19853 $406.09 | A3 | itself | Visa, saved | 45 |
+| S12577-19854 $174.04 | Staff | picked A3 | saved 4242 | 46 |
+| S12577-19855 $203.05 | G | Company A | Visa, saved | 48 |
+| S12577-19873 $174.04 | G | Company E; the card saved while paying for Company A was offered | saved 4242 | 49 |
+- BUG RECREATED: DN sees payments 43 and 47 (Company B), the Visa 4242, and opens both receipts by direct link. The Stripe page for 19869 showed the STAFF email.
+- Receipts by direct link, every login: ev/receipts-before.json. Only DN could open something that isn't theirs.
+- Stuck open checkouts on Company B from my own trial runs (never paid): 19858, 19859, 19860, 19861.
+- Mails: 19869's customer confirmation went to Staff; 19852 to A1; 19853 and 19854 to A3; every payment also to the shop's address.
+- Ready for Part 2: 14 unpaid Company A invoices, 7 unpaid Company B, 2 unpaid Company E, 3 open work orders (19886, 19887 Company A; 19888 Company B).
