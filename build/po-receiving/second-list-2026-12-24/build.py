@@ -130,7 +130,7 @@ for d in D.values():
     ex=json.loads(json.dumps(d['expected'],ensure_ascii=False).replace('from the default matrix','from the General Matrix'))
     if pre!=d['preconditions'] or ex!=d['expected']:
         w=copy.deepcopy(d); w.update(preconditions=pre,expected=ex,action='update',why='Wording only: Tiered Pricing renamed the default matrix to "General Matrix" and gives every customer a tier.'); word.append(w)
-json.dump({'date':'2026-12-24','status':'waiting for the QA lead\'s yes; nothing written','cases':out,'wording_only':word,'remove':rm},open('SECOND-LIST.json','w'),indent=1,ensure_ascii=False)
+json.dump({'date':'2026-12-24','status':'waiting for the QA lead\'s yes; nothing written','cases':out,'wording_only':word,'remove':rm},open(P+'second-list-2026-12-24/SECOND-LIST.json','w'),indent=1,ensure_ascii=False)
 for c in out:
     assert len(c['title'])<=80,(c['key'],len(c['title'])); assert len(c['steps'])==len(c['expected']),(c['key'],len(c['steps']),len(c['expected'])); assert ';' not in c['title']
 md=['# PO and Receiving: second list (24 Dec 2026)','','Tests affected by Ammar\'s answers of 23 and 24 December. Nothing here is in TMS yet.','']
@@ -140,5 +140,5 @@ for c in out:
     md+=['',c['automation'],'']
 md+=['## Wording only (%d tests)'%len(word),'','The preconditions name the General Matrix (Settings → PARTS → Pricing → Matrices) and the Default tier, because Tiered Pricing renamed them on 23 December. Steps and results do not change.','']+['- C%s %s'%(w['tms_id'],w['title']) for w in word]+['']
 md+=['## Remove','']+['- C%s "%s". %s'%(r['tms_id'],r['title'],r['why']) for r in rm]
-open('PO and Receiving - second list (24 Dec 2026).md','w').write('\n'.join(md)+'\n'); print(len(out),sum(c['action']=='update' for c in out),sum(c['action']=='create' for c in out))
+open(P+'second-list-2026-12-24/PO and Receiving - second list (24 Dec 2026).md','w').write('\n'.join(md)+'\n'); print(len(out),sum(c['action']=='update' for c in out),sum(c['action']=='create' for c in out))
 print('wording',len(word),[w['key'] for w in word])

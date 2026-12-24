@@ -142,6 +142,40 @@ Why: Question 22 (and PRD Validation question 16): the part shows on the Receive
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
 
+## New · With ordering off, a deleted PO leaves its part on Receive and on no PO
+
+Why: Question 22, for Delete PO: no test covered a deleted PO while ordering is off.
+
+**Preconditions**
+
+- Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.
+- Work at one location for the whole test.
+- Make sure Settings → Work Orders → 'Require Ordering Parts' is off.
+- Have a vendor created for this test, "PR-A2-09 Vendor".
+- Have a work order created for this test for customer "PR-A2-09 Customer" with one approved line holding "PR-A2-09 Hose" (quantity 1, cost $20.00, vendor "PR-A2-09 Vendor"), ordered, nothing received.
+- Start on the work order's PO detail page.
+
+**Steps and expected results**
+
+1. Open the PO's "⋮" menu.
+   - The menu lists "Delete PO".
+2. Click "Delete PO".
+   - The confirmation opens.
+3. Click "Delete PO" in the confirmation.
+   - The PO is deleted.
+4. Click "Parts" in the top menu.
+   - The Parts page opens.
+5. Click "Tasks" under "Supply Chain" in the Parts left navigation.
+   - Tasks opens, with no "Auth To Order" tab.
+6. Click the "Receive" tab.
+   - The Receive tab opens.
+7. Type "PR-A2-09" in Search.
+   - The group for "PR-A2-09 Customer" is listed.
+8. Expand the group for "PR-A2-09 Customer".
+   - "PR-A2-09 Hose" is listed with no PO number: it was not ordered again by itself.
+
+AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
+
 ## New · Cost notice on a work-order line after a cost edit on Receive
 
 Why: Question 44: Tiered Pricing is live, so its shorter notice shows.
@@ -594,6 +628,37 @@ Why: PRD Validation question 37: a carrier invoice entered wrongly is fixed with
    - The carrier invoice totals $35.00.
 
 AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026
+
+## Wording only (26 tests)
+
+The preconditions name the General Matrix (Settings → PARTS → Pricing → Matrices) and the Default tier, because Tiered Pricing renamed them on 23 December. Steps and results do not change.
+
+- CNone Rotor cost fills the sell price from the matrix and Save quotes it
+- CNone A typed sell price replaces the matrix price before Save
+- CNone Quick Receive Add Part adds a line, moves the cursor and prices from the matrix
+- CNone Quick Receive without See Financial Data saves the cost missing
+- C10006994 A Quick Receive job line without See Financial Data is priced at its first cost
+- C10007028 Receiving a part at a higher cost keeps the line's margin
+- C10007030 New sell price is rounded to the cent with half a cent rounding up
+- C10007031 A manually overridden price reprices when the cost changes
+- C10007032 A part with a Fixed Sell Price keeps its price on a work order
+- C10007033 On a Fixed Line Total line only the cost changes at receipt
+- C10007034 On a Fixed Labor line the line total changes with the part price
+- C10007035 A line received twice at two costs takes the latest price for all
+- C10007036 A part with no price gets the matrix price without its freight share
+- C10007038 A blank price on an estimate draft is suggested from the matrix
+- C10007039 A mistyped cost reprices and the price fix is in the history
+- C10007041 A cost typed on a $0.00 inventory line sets Avg Cost and sell price
+- C10007042 A filled-in inventory cost can be changed on Receive
+- CNone Inventory sell price follows the part category's pricing matrix
+- CNone An inventory part with a Fixed Sell Price keeps its sell price
+- CNone A filled-in inventory cost can be changed on the bulk receive page
+- C10007057 On an invoiced work order a part with no price gets the matrix price
+- C10007087 A Quick Receive line saved with no cost is priced by its first cost
+- CNone Freight shares on stock lines leave cost, Avg Cost and price alone
+- CNone A $0.00-cost part with no price takes the matrix price at its new cost
+- CNone A part with no price on a Fixed Line Total line stays without a price
+- CNone A no-charge line keeps its price while the billable line reprices
 
 ## Remove
 
