@@ -8,7 +8,7 @@
 ## Left (24 Dec 13:00 UTC, build v26.52.2-9d4c7d0)
 - All 11 Ship To defects are QA Complete. Jira comments only through `jira_comment_as_him.py` (L0946, L0947).
 - Rule 171 corrections: all applied and run twice (`new-qa-audit-2026-12-24.md`); fresh results posted with checked pictures.
-- **Waiting (6):** QA lead W30: also the words of 10006555 step 4 (stays Passed); 10005678 (Blocked, ticket refused by genuine_gate), 10005708 (retire?), 10005777 (`hand/10005777.json` ready; two words "PDF" to correct, then post) · Chris q57 (10005833), q58 (10007910, 10007911; script ready), q59 (10007811 stays Passed until he answers).
+- **Waiting (3), all Chris:** q57 (10005833), q58 (10007910, 10007911; script ready). q59: 10007811 stays Passed until he answers. W30 answered A ×4 and done (`edit_w30.py`): 10005678 and 10005777 Passed, 10005708 retired, 10006555 reworded.
 - 16 release-day tests + 3 address-suggestion tests wait for Staging. Sign-in for sv13430 ends 24 Dec 15:27 UTC; the QuickBooks sign-in has ended (4 credit-memo tests were not run on v26.52.2; they are Passed on v26.52.0).
 - Dipesh has put the tax back on "ZZAUTOTEST Spare Location" (seen 24 Dec 13:45 UTC); GST is the company default again. 10005906 cannot run again without him.
 - A posted TMS result cannot be edited or deleted: post a corrected one.

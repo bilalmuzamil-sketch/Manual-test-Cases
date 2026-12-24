@@ -1,0 +1,8 @@
+{
+ "id": 10005678,
+ "title": "Without Customers Create & Edit the server refuses adding an address",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Work orders \u2192 Create &amp; Edit&#039;, can open Edit Asset and does not have &#039;Customers \u2192 Create &amp; Edit&#039;.</li><li>This check needs a request that adds an address, which the window never offers this user.</li></ul><p><strong>Attached pictures</strong></p><p>st-p07-asset-pick-only-1-limited.png</p><p><img src=\"/api/v1/attachments/6300\" alt=\"st-p07-asset-pick-only-1-limited.png\" /></p>",
+ "steps": "<ol><li>Send an asset save that adds a new Ship To address.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The request is refused and no address is added.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026</p>",
+ "version_no": 3
+}

@@ -262,18 +262,37 @@
  {
   "id": "10005678",
   "item": "396660",
-  "title": "Without Customers Create & Edit the server refuses adding an address",
+  "title": "Without Customers Create & Edit no address can be added from an asset",
   "pre": [
-   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', can open Edit Asset and does not have 'Customers → Create & Edit'.",
-   "This check needs a request that adds an address, which the window never offers this user."
+   "Have a customer created for this test, \"ST-S7-18 Shop\", with an asset \"ST-S7-18 Unit\" and a saved Ship To address \"ST-S7-18 Yard\" (718 Main Street, Vernon, British Columbia V1T 3B9)."
   ],
   "steps": [
-   "Send an asset save that adds a new Ship To address."
+   "Open asset \"ST-S7-18 Unit\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Pick \"ST-S7-18 Yard\".",
+   "Click \"Save\".",
+   "Click the edit icon beside the asset's name again, then click the \"Ship To\" field."
   ],
   "exp": {
    "1": [
-    "The request is refused and no address is added."
+    "The asset page opens."
+   ],
+   "2": [
+    "The \"Ship To\" field shows."
+   ],
+   "3": [
+    "The list shows the customer row and \"ST-S7-18 Yard\" only: no \"Add Address\" and no edit icon, so no new address can be typed."
+   ],
+   "4": [
+    "The field reads \"ST-S7-18 Yard\"."
+   ],
+   "5": [
+    "The asset details show \"Ship To: ST-S7-18 Yard\"."
+   ],
+   "6": [
+    "The list still shows only the customer row and \"ST-S7-18 Yard\": no address was added."
    ]
   }
  },
