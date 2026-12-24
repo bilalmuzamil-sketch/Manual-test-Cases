@@ -1109,3 +1109,6 @@ C10007907 and C10005674 were corrected overnight, while my plan for them was sti
 
 ## L0072 — 2026-12-23 — When the product owner has answered: the answer, the whole new requirements page, then every test that says the old thing
 The answer log of the question page (`answers/<his id>/log`, newest `updatedAt`) gives the choice; his note names the requirements version. Read that version whole, compare it line by line with the saved one (`build/ship-to-bv/state-check/PRD-ship-to-v*.md`, names replaced), then search ALL test texts for the changed rule: question 52 named one test, a second one (C10005674) said "only" and was wrong too.
+
+## L0073 — 2026-12-24 — Existing Ship To tests are not changed; a different check is a new test (QA lead)
+The other session is finalizing the Ship To tests. Order word for word: `build/ship-to-bv/README.md` item 21. No edit, move or delete of an existing one, also not its marker or "last checked" line. Needed differently: a new test in run 70. Exception: the test itself is wrong and would fail for that reason; prove it, read it live, name it to him, correct only that. The stop is built into `build/bill-to-bv/tms/tms_client.py`.

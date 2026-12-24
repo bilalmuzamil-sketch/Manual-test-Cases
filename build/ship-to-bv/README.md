@@ -75,3 +75,9 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
 19. (23 Dec, later) **The Slack draft to Dipesh is withdrawn: neither question was valid** (last section of `FINDINGS-2026-12-23.md`). C10007903 and C10005890 wait for a decision by Chris, not Dipesh; the question is proposed to the QA lead, not on the page. Also: the Escape-key question in that chat was withdrawn by the QA lead in person; don't answer or raise it.
 
 20. (23 Dec, later) Question 51 is on Chris's page; C10007903 and C10005890 on hold for it. **State: 495 = 446 Ready · 10 not on the build · 37 on hold or run by us · 2 retired.** Every question from now on first passes `build/testing-tools/question_gate.py`.
+
+21. **(24 Dec) STOP ON CHANGING SHIP TO TESTS.** QA lead, verbatim: *"Regarding the test cases for Ship TO the other session is finalizing them, do not change any test cases for ship to now, we would rather add a new case if we need to test something differently in the same RUN for Ship To but would not change/edit any existing test, unless that existing test will fail due to being wrong."*
+   What it means here: (a) no existing Ship To test is edited, moved or deleted: not its text, not its marker or "last checked" line, also after a new version; what a check shows goes into
+   `FINDINGS-2026-12-23.md` and to the QA lead. (b) Something needs testing differently ⇒ a NEW test, added to run 70. (c) Only exception: an existing test that will fail because the TEST is wrong;
+   prove it against the newest requirements and the screen, read it live first (Rule 129), name it to him, then correct only what is wrong. A test that fails because the APP is wrong is not changed.
+   Enforced in `build/bill-to-bv/tms/tms_client.py` (`ship_to_stop`).

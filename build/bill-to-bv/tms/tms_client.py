@@ -21,6 +21,7 @@ Set TMS_DRY_RUN=1 to print every write instead of sending it.
 import datetime
 import json
 import os
+import re
 import sys
 import time
 
@@ -65,6 +66,11 @@ def case_payload(allow_automated=False, **f):
     return f
 
 
+# QA lead, 24 Dec 2026: another session is finalizing the Ship To tests; existing ones are not changed, moved or deleted from here,
+# unless a test WILL FAIL BECAUSE IT IS WRONG. New Ship To tests, run entries and results are not touched by this stop.
+# The one way through, per named test: SHIPTO_WRONG="10005674: <why the test itself is wrong>".
+SHIP_TO_SECTIONS = set(range(10000170, 10000190)) | {10000258, 10000259, 10000260}
+
 class TMS:
     def __init__(self, log_path=None):
         self.base = tms_host() + "/api/v1"
@@ -81,7 +87,20 @@ class TMS:
             fh.write(json.dumps({"at": datetime.datetime.utcnow().isoformat() + "Z", "op": op,
                                  "target": target, "http": status, "verification": verification}) + "\n")
 
+    def ship_to_stop(self, method, path):
+        m = re.match(r"/(cases|sections)/(\d+)(/move|/restore)?(\?|$)", path)
+        if method == "GET" or not m:
+            return
+        n = int(m.group(2))
+        if (n if m.group(1) == "sections" else self.case(n)["section_id"]) not in SHIP_TO_SECTIONS:
+            return
+        if m.group(1) == "cases" and re.search(r"(^|;)\s*C?%d\s*:\s*\S.{14,}" % n, os.environ.get("SHIPTO_WRONG", "")):
+            return
+        raise RuntimeError("STOPPED: Ship To test or folder %d is not changed (QA lead, 24 Dec 2026). Add a new test instead; "
+                           "only a test that will fail because it is wrong may be corrected: SHIPTO_WRONG=\"%d: <why>\"" % (n, n))
+
     def call(self, method, path, body=None, params=None, retries=6):
+        self.ship_to_stop(method, path)
         if self.dry and method != "GET":
             print("DRY-RUN", method, path, json.dumps(body)[:300])
             return 0, None
