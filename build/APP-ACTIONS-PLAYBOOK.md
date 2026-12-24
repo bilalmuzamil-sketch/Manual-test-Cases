@@ -6806,3 +6806,11 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - `python3 build/testing-tools/knowledge_check.py` — run at session start and after saving a lesson. It asks 25+ saved questions and fails if a lesson no longer comes back, if two sections share a name, or if a pointer leads nowhere; it also lists recent findings folders no book mentions.
 - **When saving a lesson, add one line to `build/testing-tools/recall-selftest.tsv`** in the words a person would search with, then run the check.
 - Recent passes worth opening before similar work: `build/billto-regression-watch-2026-12-21/` (Bill To: 12 release checks, what each needed and which can't be built on screen), `build/screenshot-audit-2026-12-18/` (how to re-check pictures already posted on Jira), `build/qa-onboarding-answers-2026-12-09/` (66 "how does ShopView work" questions with answers page).
+
+### §BT. Post to Jira under Bilal's own name: use the saved token, not the Claude connector (2026-12-24)
+
+- The "Shop View" environment holds a network secret for `shopview.atlassian.net` ("ShopView Jira email and API token"). The network adds it to every request to that host, so a plain `curl https://shopview.atlassian.net/rest/api/3/...` is already signed in as Bilal Muzamil. No cookies, no login, no value in the container.
+- Check first: `curl -s https://shopview.atlassian.net/rest/api/3/myself` must return 200 and "Bilal Muzamil" (read 24 Dec; add/edit comments, attachments, edit ticket and move status all allowed on SV).
+- For every Jira WRITE (comment, edit, attachment, label, status, new ticket) use this route: `build/testing-tools/jira_post_qa.py`, `jira_edit_comment.py`, `jira_to_status.py`, or curl. They work without `/tmp/atlassian/cookies.txt`.
+- Use the `mcp__Atlassian_MCP__*` connector for reading only. QA lead, 24 Dec: Jira comments must go under his name, not Claude's.
+- If it returns 401, the token expired or was removed: ask for it with the secure form (`request_credential`, host `shopview.atlassian.net`, type basic: Atlassian email + API token). Never in chat.
