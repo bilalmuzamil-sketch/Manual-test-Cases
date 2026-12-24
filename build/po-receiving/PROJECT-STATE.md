@@ -107,3 +107,8 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 - An earlier apply attempt was stopped by me before any write (its 25-minute time limit would have cut the results snapshot short); its partial before-photo was deleted and the write was rerun from the start.
 - Question page https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7: q118 added (doc q118, same shape as q114-q117, read back equal to questions-2026-12-21/seed/q118.json); no other doc touched. PO-QUESTIONS-OPEN and HELD-CASES updated.
 
+## 24 Dec 2026: check against the engineering tech plan and Ammar's answers
+- All 1,216 live tests compared. Proposed, NOT in TMS yet: 268 changed, 91 new, 1 removed (C10006730 repeats C10006846); 47 of the changed tests come off hold.
+- 9 new questions drafted for Ammar; 4 of the open ones (11, 16, 78, 89) proposed for withdrawal, so 1-118 becomes 1-123. 82 further held tests then need only their question number changed.
+- After the QA lead's yes: PRD version check, photograph (Rule 142), write, run 99 union sync, question page, then the PRD and tech plan differences sheet with the real test numbers (skill 23).
+- The drafts, the plan and the PRD comments are only in the session folder `build/po-receiving/techplan-2026-12-24/` and `sources/` (not committed: saving the plan in this public repository was refused by the safety check).
