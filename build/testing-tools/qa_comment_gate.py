@@ -15,6 +15,8 @@ After posting, read the issue's attachment list back: it must hold every picture
 Rule 170 (24 Dec 2026): a Failed comment must @mention the developer; --half-fixed also wants the opening sentence that points to the previous comment.
 Rule 170 amendment (24 Dec 2026): --ticket-status "<Jira status read live now>" is REQUIRED for a new comment, and only "Ready for QA" or "Testing QA" pass:
 a ticket the developer has not handed over is not retested, not commented with a QA verdict and not moved.
+24 Dec 2026: pictures appended with inlineFileId carry NO size, so Jira shows them tiny. After posting ALWAYS edit the comment once with the body from
+size_comment_html.py (true width and height, full width); --edit-of-posted refuses a picture without a size.
 Usage: python3 build/testing-tools/qa_comment_gate.py <comment.html|.md|.txt> --ticket-status "<live status>" [--inline-files N] [--half-fixed] [--edit-of-posted]   ·   --selftest"""
 import re, sys, html, os, tempfile
 
@@ -39,6 +41,10 @@ def judge(raw, inline_files=0, edit_of_posted=False, half_fixed=False):
     if not edit_of_posted and re.search(r'data-type="media"[^>]*data-id="', raw):
         bad.append('hand-built media node in a new comment: it will NOT be attached — upload, then pass the ids as inlineFileId (Rule 154, 17 Dec)')
     pics += inline_files
+    if edit_of_posted:
+        for m0 in re.finditer(r'<div data-type="media"[^>]*>', raw):
+            if not (re.search(r'data-width="\d+"', m0[0]) and re.search(r'data-height="\d+"', m0[0])):
+                bad.append('a picture without data-width and data-height: Jira draws it tiny until somebody edits the comment (QA lead, 24 Dec) — build the body with size_comment_html.py'); break
     if pics == 0: bad.append('no inline annotated picture')
     n_passed = len(re.findall(r'\(PASSED\b', text)); n_green = len(GREEN.findall(raw))
     if n_passed != n_green: bad.append(f'{n_passed - n_green} "(PASSED)" not bold green — write <strong><span style="color: #36b37e">(PASSED)</span></strong> (QA lead, 17 Dec)')
@@ -55,7 +61,7 @@ def judge(raw, inline_files=0, edit_of_posted=False, half_fixed=False):
 
 
 def selftest():
-    pic = '<figure data-type="media-single"><div data-type="media" data-id="x"></div></figure>'
+    pic = '<figure data-type="media-single"><div data-type="media" data-id="x" data-width="10" data-height="10"></div></figure>'
     G = '<strong><span style="color: #36b37e">(PASSED)</span></strong>'
     site = '<p>Retested on https://sv12289.qa.shopview.com, 15 Dec 2026.</p>'
     ment = '<span data-type="mention" data-user-id="1">@Dipesh</span>'
@@ -80,7 +86,9 @@ def selftest():
     for name, body, want in cases:
         bad, _ = judge(body, edit_of_posted=True); got = not bad
         print(('PASS ' if got == want else 'FAIL ') + name + ('' if got == want else f'  — {bad}')); ok &= got == want
-    ok2 = all(handed_over(x) for x in ('Ready for QA', 'TESTING QA')) and not any(handed_over(x) for x in ('Open', 'Ready to Fix', 'In Progress', 'Code Review', 'Rejected from Testing', 'QA Complete', '', None))
+    b3, _ = judge(f'<p>→ QA Status: Passed</p>{site}<ol><li>a {G}</li></ol>' + pic.replace(' data-width="10" data-height="10"', ''), edit_of_posted=True); ok3 = bool(b3)
+    print(('PASS ' if ok3 else 'FAIL ') + 'refuse a posted picture without its size')
+    ok2 = ok3 and all(handed_over(x) for x in ('Ready for QA', 'TESTING QA')) and not any(handed_over(x) for x in ('Open', 'Ready to Fix', 'In Progress', 'Code Review', 'Rejected from Testing', 'QA Complete', '', None))
     print(('PASS ' if ok2 else 'FAIL ') + 'only Ready for QA / Testing QA count as handed over to QA')
     return 0 if (ok and ok0 and ok1 and ok2) else 1
 

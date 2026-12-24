@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/skills/06-DEFECT-PREP.md · playbook "Filing a defect ticket — the organisation's required format" · playbook "§Z — jira.sh OUTPUT CARRIES A STATUS SUFFIX" · build/ATLASSIAN-JIRA-ACCESS-METHOD.md · Rules 62, 112, 113, 120, 140, 143, 152, 154, 155, 162
 
-## Facts (48)
+## Facts (49)
 
+- Pictures in a Jira comment looked tiny until he pressed Edit and Save; and Jira's "Claude with <name>" label (L0946 · 2026-12-24)
 - My mistake: I tested and rejected two tickets that were still Open, before the developer's fix was on the site (SV-14844, SV-14845) · Red flags I passed: the status read "Open" on my own screen just before posting; Jira had no direct move; Rule 155 clause 3 already said never to force a ticket from another status. (L0945 · 2026-12-24)
 - Rejecting a half-fixed ticket: the Jira steps, and the checks that stopped me from writing something wrong (Ship To, SV-14844 / SV-14845) · Jira route from Open to Rejected from Testing, kept as a fact only: Ready to Fix (id 4) → In Progress (5) → Code Review (6) → Ready for QA (7) → TESTING QA (target status) → REJECTED FROM TESTING (target status). (L0943 · 2026-12-24)
 - "Not built yet" is tested and filed (Ship To): three tickets, and two rules that turned out to be built already · The QA lead's instruction (Rule 112.10): a PRD or test rule that the build does not have is run, marked Failed and gets a Story Defect. (L0939 · 2026-12-24)
