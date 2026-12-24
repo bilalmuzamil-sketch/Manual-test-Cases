@@ -383,3 +383,27 @@
 - **Adding a "Decision …" line to a test's Expected: `make_cases.py` must skip it**, or it is read as one more expected result of the last step.
 - Reword by exact, once-only replacements and read back (`ship-to/run70/edit_tests.py`); then fetch, make cases, rules (`rules22.ts`), run, look, post.
 - #ship-to #run-70 #reword #chris #waiting #escape #sleep → L0932, L0644
+
+## L0934 — 2026-12-24 — QuickBooks: the reusable kit (testing-tools/qbo) — keep one signed-in browser, read records, compare the tax report before/after
+- **When the QA lead sends a QuickBooks sign-in, do this, in this order (nothing needs working out again):** (1) save the export to `/tmp/qa-cookies/qbo-new.json`, chmod 600, and as `{cookies:{name:value}}` in `/tmp/intuit/qb-shipto-live.json`; (2) it is good only if `pageProperties` names `…qbo.intuit.com/app/homepage` and `qbo.currentcompanyid` is there; (3) `cp testing-tools/qbo/serve.mjs` is not needed: run `nohup node build/testing-tools/qbo/serve.mjs &` — ONE browser stays signed in, every other script connects to it (port 9333); (4) `company.mjs "QA 1 US"` switches company.
+- **Read a record:** `read.mjs "<case>|<number>|Invoice|<customer>"` (also `Credit Memo`, `Cheque` in Canada, `Check` in the US); for credits only the digits after the dash are searched. One at a time (three pages at once never finish). ~50 s each. `full.mjs <case>-Invoice` takes one tall picture with the address and the totals.
+- **A credit memo's shipping address shows on no screen, but the page loads it:** `out/<case>-CreditMemo-raw.txt` → `shipAddress.freeFormAddressLine` (the "automated check" the tests ask for). QuickBooks never returns a country for it.
+- **Empty shipping address on a Canadian invoice:** the "Shipping to" box is not drawn at all.
+- **Sales Tax Liability Report:** `rep.mjs <tag>` = totals per agency as JSON + picture; run one ShopView invoice between two reports, nothing else on that company.
+- **New tax in QuickBooks Canada:** `add_tax_ca.mjs`; ShopView offers it from the second opening of its QuickBooks settings (the first load refreshes the list).
+- **Two ShopView records with stock sent to QuickBooks at the same second clash** ("Business Validation Error … another user …"): run QuickBooks tests one after another.
+- #quickbooks #sign-in #credit-memo #shipping-address #sales-tax-report #ship-to → L0932, L0822
+
+## L0935 — 2026-12-24 — A learning only counts when it can be found again: save, then PROVE it (QA lead, this session)
+- His words: "whatever I learn … is always used when needed … it becomes not useable for whatever reason costing us to learning the same thing again is not acceptable." For THIS session's rule book only (Rule 119).
+- So: scripts never stay in /tmp (the QuickBooks readers nearly did); every learning names its tool by path; after saving, `python3 build/testing-tools/prove_recall.py` must find it with the words a later session would type (the questions live in `build/testing-tools/recall_questions.json`; the self-test runs them).
+- #learning #recall #rule-127
+
+
+## L0936 — 2026-12-24 — Google address suggestions do not open on a QA site; they do on Staging
+- Typing a street in Address 1 (or a Name in Edit Address) offers Google addresses on Staging and nothing on QA sites: the QA sites' Google key is marked revoked. Move such tests to Staging (Rule 144). The list is Google's own widget: judge it by the picture, text search finds nothing. Proof script `ship-to/e2e/tests/20-suggest.spec.ts`.
+- #address #google #suggestions #qa-site #staging → L0933
+
+## L0937 — 2026-12-24 — Sales Tax Collected report lists only PAID invoices, by the day they were paid
+- An invoiced but unpaid work order is not on Reports → Sales Tax Collected; a partly paid one is. Pay it (Create Invoice → Cash → Make Payment) before looking for its row, and choose the payment day as the period.
+- #sales-tax #report #paid #ship-to → L0930

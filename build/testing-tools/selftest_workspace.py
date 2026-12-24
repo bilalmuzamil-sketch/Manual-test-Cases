@@ -59,6 +59,7 @@ def main(quick=False):
     # 10 Dec 2026 (QA lead: nothing written may be unretrievable): every committed note/script under build/ must be in recall.py's index
     rc, out = run(['python3', f'{T}/check_recall_coverage.py']); check('knowledge: every committed note and script is searchable by recall.py', rc == 0, out[-300:])
     # 16 Dec 2026 (QA lead: "no learning should go in waste"): the digest by area cites every L-entry (or lists it as no lasting fact)
+    rc, out = run(['python3', f'{T}/prove_recall.py']); check('knowledge: saved learnings are found again with ordinary words, and every new one has a question (prove_recall.py, QA lead 24 Dec 2026)', rc == 0, out[-300:])
     rc, out = run(['python3', f'{T}/check_digest_coverage.py']); check('knowledge: the digest by area covers every learning (run build_digest.py after a new L-entry)', rc == 0, out[-300:])
     # 3 · search: finds known anchors in every kind of store, rules with amendments, single sections
     for q, want in [('google analytics without access', 'APP-ACTIONS-PLAYBOOK'), ('sign in to staging', 'KNOWLEDGE-MAP'),

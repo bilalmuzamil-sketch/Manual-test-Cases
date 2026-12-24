@@ -5061,6 +5061,15 @@ like that even when I don't ask you to learn from what you are doing or from wha
 
 ---
 
+### 127 — AMENDMENT 2026-12-24 (QA lead): A LEARNING MUST BE FOUND AGAIN, AND THAT IS PROVED WHEN IT IS SAVED
+
+> *"You have to make sure that you keep on learning and whatever you learn you keep on saving with yourself and that learning is always used when needed. Note anything you learn and save and it becomes not useable for whatever reason costing us to learning the same thing again is not acceptable. Note this instruction is for this session and not for any other session"*
+
+1. Every new learning gets a question in `build/testing-tools/recall_questions.json`, in the words a later search would use; `prove_recall.py` must exit 0 before the work is committed (the self-test runs it).
+2. A script that did real work is committed as a tool the same hour; nothing useful stays only in `/tmp`.
+3. Before new work, the learning is looked up AND used; meeting a problem that an entry already answers is itself a fault of the entry: fix its words and add the question that failed.
+4. For this copy's rule book only (Rule 119).
+
 ## RULE 128 — NO FILE IS EVER TOO BIG TO USE: THE MORE WE KNOW, THE FASTER WE WORK (QA lead 2026-10-13)
 
 **QA lead, 2026-10-13, verbatim:** *"you should have a permanent solution for something you told me earlier where you confessed
