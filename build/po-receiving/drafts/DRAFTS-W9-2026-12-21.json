@@ -55,7 +55,7 @@
   {
    "key": "PR-D-02",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007672,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Tasks shows four tabs in order and opens on Requested",
    "preconditions": [
@@ -78,11 +78,13 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "Four tabs show, left to right: \"Requested\", \"Auth To Order\", \"Inventory\", \"Receive\", each followed by its count.",
+      "The \"Requested\" tab is the selected tab."
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R2, S1-R36)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
@@ -98,7 +100,7 @@
   {
    "key": "PR-D-03",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007673,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Auth To Order tab is hidden when ordering is not required",
    "preconditions": [
@@ -121,11 +123,14 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "Three tabs show, left to right: \"Requested\", \"Inventory\", \"Receive\".",
+      "There is no \"Auth To Order\" tab between \"Requested\" and \"Inventory\".",
+      "The tab row has no gap where \"Auth To Order\" would be, as in the attached design picture \"flow1-1-22-require-ordering-parts-is-off-no-auth-to-order-tab.png\"."
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R2, S1-R15)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-22-require-ordering-parts-is-off-no-auth-to-order-tab.png",
@@ -142,7 +147,7 @@
   {
    "key": "PR-D-04",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007674,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Tasks toolbar shows its controls in the right order",
    "preconditions": [
@@ -167,7 +172,12 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "The toolbar sits under the tabs and above the table.",
+      "\"Search\" is at the left end of the toolbar.",
+      "At the right, left to right: \"Group By\", \"Assignee\", \"Drafts\" with a count in brackets, \"Quick Receive\", \"Add Part\", \"⋮\".",
+      "\"Add Part\" is a blue filled button with white text.",
+      "\"Drafts\" and \"Quick Receive\" are white buttons with a grey border and dark text, as in the attached design picture \"main-tasks-requested-1440.png\"."
      ]
     },
     {
@@ -177,7 +187,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R36, S1-R42, S1-R33, S1-R45); SV-6941 (S3-R15)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
@@ -449,7 +459,7 @@
   {
    "key": "PR-D-09",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007679,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Tasks column headers are grey, bold and not in capitals",
    "preconditions": [
@@ -475,7 +485,9 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "The header texts are grey, semi-bold and smaller than the row texts, on a white background.",
+      "The headers are written as \"Work Order\", \"Part Number\": first letters capital, the rest small, never all capitals."
      ]
     },
     {
@@ -487,7 +499,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R37)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-receive-1440.png",
@@ -503,11 +515,11 @@
   {
    "key": "PR-D-10",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007680,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: A work order group row shows its number, vehicle and count",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
@@ -549,7 +561,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R18)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
@@ -1031,7 +1043,7 @@
   {
    "key": "PR-D-17",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007687,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Every Tasks tab fits 1440 and 1536 px with no sideways scroll",
    "preconditions": [
@@ -1063,7 +1075,8 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "On \"Requested\" every column shows in full, from \"Work Order\" to \"Margin\", with the row buttons, and there is no sideways scroll bar on the page or the table."
      ]
     },
     {
@@ -1092,7 +1105,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R38)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
@@ -1182,7 +1195,7 @@
   {
    "key": "PR-D-19",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007689,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Long names keep the Drafts window readable",
    "preconditions": [
@@ -1208,7 +1221,8 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "The \"Drafts\" button shows a count of at least 2 in brackets."
      ]
     },
     {
@@ -1221,7 +1235,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-6941 (S3-R15)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-drafts-1440.png",
@@ -1237,7 +1251,7 @@
   {
    "key": "PR-D-20",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007690,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Long vendor names keep the Purchase Orders list readable",
    "preconditions": [
@@ -1264,7 +1278,11 @@
     {
      "step": 2,
      "results": [
-      "The Purchase Orders list opens."
+      "The Purchase Orders list opens.",
+      "The columns read \"Work Order\", \"Purchase Order Number\", \"Vendor\", \"Order Status\", \"Created On\", \"Ordered By\", \"Total Cost\", \"Note\", \"Actions\".",
+      "The long vendor name ends with \"...\" inside the \"Vendor\" column and does not push \"Actions\" off the page.",
+      "The special-character vendor name shows exactly as typed.",
+      "There is no sideways scroll bar, as in the attached design picture \"main-purchase-orders-1440.png\"."
      ]
     },
     {
@@ -1274,7 +1292,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13728 (S15-R20)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/visual/main-purchase-orders-1440.png",
@@ -1290,7 +1308,7 @@
   {
    "key": "PR-D-21",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007691,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Assignee chip lists Unassigned first and shows the first choice",
    "preconditions": [
@@ -1319,7 +1337,8 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "The \"Assignee\" chip is white with grey text, to the right of \"Group By\"."
      ]
     },
     {
@@ -1359,7 +1378,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R33, S1-R57)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-38-tasks-the-assignee-filter-is-a-multi-select-chip.png",
@@ -1376,7 +1395,7 @@
   {
    "key": "PR-D-22",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007692,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Group By chip turns blue for Vendor and shows an x on hover",
    "preconditions": [
@@ -1406,7 +1425,8 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "The chip reads \"Group By: Work Order\" in grey text on white, left of \"Assignee\"."
      ]
     },
     {
@@ -1441,7 +1461,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R45)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-31-a-line-moves-on-tasks-its-group-opens-scrolls-into-view-and-.png",
@@ -1457,11 +1477,11 @@
   {
    "key": "PR-D-23",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007693,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: The black selection bar counts parts in collapsed groups",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\", \"Work orders › Order parts\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
@@ -1524,7 +1544,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13716 (S2-R25, S2-R19)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-1-tasks-tick-auth-to-order-parts-across-work-orders-part-sale.png",
@@ -1607,11 +1627,11 @@
   {
    "key": "PR-D-25",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007695,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: An edited row shows an amber Unsaved label beside Save",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\", \"Work order lines › Create & Edit\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
@@ -1664,7 +1684,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R51, S1-R21)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-35-a-line-with-unsaved-edits-shows-unsaved-beside-its-save-butt.png"
@@ -1680,11 +1700,11 @@
   {
    "key": "PR-D-26",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007696,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: A row's Save is greyed out with a tooltip saying what is missing",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\", \"Work order lines › Create & Edit\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Have a vendor created for this test, \"PR-D-26 Vendor\".",
@@ -1743,7 +1763,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R21)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-9-requested-a-part-stays-here-until-it-has-a-description-a-qua.png",
@@ -1880,11 +1900,11 @@
   {
    "key": "PR-D-29",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007699,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Messages after an action on Tasks show at the bottom right",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\", \"Work orders › Order parts\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
@@ -1938,7 +1958,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R36); SV-13716 (S2-R14)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-2-after-order-the-ordered-lines-leave-auth-to-order-they-show-.png"
@@ -1954,11 +1974,11 @@
   {
    "key": "PR-D-30",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007700,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: + Add Part link sits under work order groups but not vendor groups",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\", \"Work orders › Order parts\", \"Work order lines › Create & Edit\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
@@ -2033,7 +2053,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R44, S1-R48)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-21-requested-add-part-on-a-work-order-group-expands-the-group.png",
@@ -2050,14 +2070,15 @@
   {
    "key": "PR-D-31",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007701,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: The Tasks Add Part row asks for the destination first",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\", \"Work orders › Order parts\", \"Work order lines › Create & Edit\", \"Part sales › Create & Edit\", \"Part Library and Inventory › View\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
-    "Have a Part Library part created for this test, \"PR-D-31 Wiper blade\" (part number PR-D-31-WIP)."
+    "Have a Part Library part created for this test, \"PR-D-31 Wiper blade\" (part number PR-D-31-WIP).",
+    "Have an open work order and an open part sale created for this test, both for the customer \"PR-D-31 Customer\"."
    ],
    "steps": [
     "Click \"Parts\" in the top menu.",
@@ -2089,7 +2110,7 @@
     {
      "step": 4,
      "results": [
-      "A list opens with \"Inventory\" pinned at the top, then the open work orders and part sales, as in the attached design picture \"flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png\"."
+      "A list opens with \"Inventory\" pinned at the top, then the open work orders and part sales, including the two for \"PR-D-31 Customer\", as in the attached design picture \"flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png\"."
      ]
     },
     {
@@ -2099,7 +2120,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R48)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-16-add-part-one-row-destination-first-inventory-pinned-at-the-t.png",
@@ -2115,7 +2136,7 @@
   {
    "key": "PR-D-32",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007702,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Drafts button opens a window with Open PO on each row",
    "preconditions": [
@@ -2142,7 +2163,8 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "A white \"Drafts\" button with the count in brackets shows between \"Assignee\" and \"Quick Receive\"."
      ]
     },
     {
@@ -2160,7 +2182,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R36); SV-6941 (S3-R15)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow2-2-8-drafts-each-po-that-is-still-missing-something.png",
@@ -2177,7 +2199,7 @@
   {
    "key": "PR-D-33",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007703,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Drafts button is hidden when no purchase order is a draft",
    "preconditions": [
@@ -2200,11 +2222,13 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "The toolbar shows \"Group By\", \"Assignee\", \"Quick Receive\", \"Add Part\" and \"⋮\".",
+      "There is no \"Drafts\" button between \"Assignee\" and \"Quick Receive\", and no empty gap where it would be."
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-6941 (S3-R15)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
@@ -2687,11 +2711,11 @@
   {
    "key": "PR-D-40",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007710,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Quick Receive sits left of Add Part and beside Inventory Search",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Part Library and Inventory › View\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
@@ -2711,7 +2735,8 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "A white \"Quick Receive\" button with a grey border sits directly left of the blue \"Add Part\" button."
      ]
     },
     {
@@ -2723,11 +2748,12 @@
     {
      "step": 4,
      "results": [
-      "The Inventory page opens."
+      "The Inventory page opens.",
+      "A \"Quick Receive\" button sits next to \"Search\", as in the attached design picture \"flow20-20-10-inventory-a-quick-receive-button-next-to-search.png\"."
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R36); SV-13719 (S6-R42)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow20-20-1-tasks-a-secondary-quick-receive-button-left-of-add-part.png",
@@ -2809,7 +2835,7 @@
   {
    "key": "PR-D-42",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007712,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: New PO shows Please add parts to order before a part is added",
    "preconditions": [
@@ -2832,7 +2858,8 @@
     {
      "step": 2,
      "results": [
-      "The Purchase Orders list opens."
+      "The Purchase Orders list opens.",
+      "The Purchase Orders list shows a blue \"New PO\" button."
      ]
     },
     {
@@ -2844,7 +2871,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-6941 (S3-R14)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png",
@@ -2970,7 +2997,7 @@
   {
    "key": "PR-D-45",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007715,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Purchase Orders ⋮ sits right of New PO with Audit Log first",
    "preconditions": [
@@ -2995,7 +3022,9 @@
     {
      "step": 2,
      "results": [
-      "The Purchase Orders list opens."
+      "The Purchase Orders list opens.",
+      "A \"⋮\" button sits directly right of the blue \"New PO\" button.",
+      "There is no \"Drafts\" button on this page, even though a draft exists (the \"Drafts\" button shows on Tasks)."
      ]
     },
     {
@@ -3005,7 +3034,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-6941 (S3-R15); SV-13728 (S15-R23)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow9-9-6-purchase-orders-the-after-new-po-opens-audit-log.png",
@@ -3101,7 +3130,7 @@
   {
    "key": "PR-D-47",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007717,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Vendor Invoices shows Status pills and its two filters",
    "preconditions": [
@@ -3127,7 +3156,9 @@
     {
      "step": 2,
      "results": [
-      "The Vendor Invoices list opens."
+      "The Vendor Invoices list opens.",
+      "The row for \"PR-D-47-INV\" shows a grey \"Unpaid\" pill in the \"Status\" column.",
+      "The column headers are in Title Case, as in the attached design picture \"main-vendor-invoices-1440.png\"."
      ]
     },
     {
@@ -3143,7 +3174,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13726 (S13-R53, S13-R23)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png",
@@ -3161,7 +3192,7 @@
   {
    "key": "PR-D-48",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007718,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Vendor Invoices shows Note on hover and ⋮ right after the last column",
    "preconditions": [
@@ -3186,7 +3217,9 @@
     {
      "step": 2,
      "results": [
-      "The Vendor Invoices list opens."
+      "The Vendor Invoices list opens.",
+      "The \"Note\" column of \"PR-D-48-INV\" shows only the word \"Note\" and the column stays narrow.",
+      "The row's \"⋮\" sits directly after the last column, not pushed to the far right edge of the page."
      ]
     },
     {
@@ -3196,7 +3229,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13726 (S13-R55, S13-R56)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow17-17-1-vendor-invoices-row-only-the-actions-that-apply-s13-r56.png",
@@ -3213,7 +3246,7 @@
   {
    "key": "PR-D-49",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007719,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: A vendor invoice with no line cost shows Needs Export Review",
    "preconditions": [
@@ -3239,7 +3272,8 @@
     {
      "step": 2,
      "results": [
-      "The Vendor Invoices list opens."
+      "The Vendor Invoices list opens.",
+      "The row \"PR-D-49-INV\" shows one \"Needs Export Review\" warning badge and its Status reads \"Pending/Held\"."
      ]
     },
     {
@@ -3257,7 +3291,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13726 (S13-R23, S13-R28, S13-R53, S13-R63)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow17-17-19-vendor-invoice-that-needs-export-review-the-edit-vendor-invo.png",
@@ -3351,11 +3385,11 @@
   {
    "key": "PR-D-51",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007721,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Part Numbers window shows Number and Status with Current in green",
    "preconditions": [
-    "Sign in as a user whose role has \"Inventory › Create & Edit\" at the location.",
+    "Sign in as a user whose role has \"Part Library and Inventory › Create & Edit\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Have an inventory part created for this test, \"PR-D-51 Oil filter\", with part number PR-D-51-OF1."
@@ -3394,7 +3428,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13727 (S14-R1, S14-R9)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow12-12-2-part-numbers-dialog-current-and-last-received-alternates-add.png",
@@ -3411,11 +3445,11 @@
   {
    "key": "PR-D-52",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007722,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Look up a part at another location shows four columns",
    "preconditions": [
-    "Sign in as a user who works at two locations and whose role has \"Inventory › Create & Edit\" at both.",
+    "Sign in as a user who works at two locations and whose role has \"Part Library and Inventory › Create & Edit\" at both.",
     "Work at the first location.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Have an inventory part created for this test at the second location, \"PR-D-52 Oil filter\" (part number PR-D-52-OF1), with 4 in stock."
@@ -3453,7 +3487,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13727 (S14-R1)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow12-12-6-look-up-at-another-location-found-by-either-number-stock-sta.png"
@@ -3525,11 +3559,11 @@
   {
    "key": "PR-D-54",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007724,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Undo Placement stays pale until a reason is typed",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location. The role also has \"Vendor and order management › Delete\".",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\", \"Work orders › Order parts\" and \"See Financial Data\" at the location. The role also has \"Vendor and order management › Delete\".",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
@@ -3591,7 +3625,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13718 (S5-R16, S5-R2, S5-R19)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow8-8-1-undo-placement-reason-required-only-before-receipt.png",
@@ -3746,11 +3780,11 @@
   {
    "key": "PR-D-57",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007727,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Waiting On Parts shows a blue N Parts Waiting link",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
@@ -3770,7 +3804,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13725 (S12-R9)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow10-10-1-work-orders-list-the-waiting-on-parts-column-when-staff-turn.png"
@@ -3785,11 +3819,11 @@
   {
    "key": "PR-D-58",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007728,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Parts lists and Quick Receive fit 1440 and 1536 px wide",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Part Library and Inventory › View\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom."
    ],
@@ -3813,7 +3847,8 @@
     {
      "step": 2,
      "results": [
-      "The Purchase Orders list opens."
+      "The Purchase Orders list opens.",
+      "Every column shows in full, from \"Work Order\" to \"Actions\", with no sideways scroll bar."
      ]
     },
     {
@@ -3825,7 +3860,8 @@
     {
      "step": 4,
      "results": [
-      "The Vendor Invoices list opens."
+      "The Vendor Invoices list opens.",
+      "Every column shows in full, from \"Work Order\" to the row \"⋮\", with no sideways scroll bar."
      ]
     },
     {
@@ -3837,7 +3873,8 @@
     {
      "step": 6,
      "results": [
-      "The Inventory page opens."
+      "The Inventory page opens.",
+      "Every column shows in full with no sideways scroll bar."
      ]
     },
     {
@@ -3853,7 +3890,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R38); SV-13719 (S6-R25)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/visual/main-purchase-orders-1440.png",
@@ -3872,7 +3909,7 @@
   {
    "key": "PR-D-59",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007729,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Page and window titles use the design's sizes and weights",
    "preconditions": [
@@ -3899,7 +3936,8 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "The title \"Tasks\" is the largest text on the page, semi-bold and dark grey, the same size as in the attached design picture \"main-tasks-requested-1440.png\" at 100% zoom."
      ]
     },
     {
@@ -3911,7 +3949,8 @@
     {
      "step": 4,
      "results": [
-      "The Purchase Orders list opens."
+      "The Purchase Orders list opens.",
+      "The title \"Purchase Orders\" has the same size and weight as \"Tasks\"."
      ]
     },
     {
@@ -3921,7 +3960,7 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R36); SV-13719 (S6-R25)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/visual/main-tasks-requested-1440.png",
@@ -4238,7 +4277,7 @@
   {
    "key": "PR-D-62",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007733,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Status tooltip names Location shares above the printed total",
    "preconditions": [
@@ -4262,7 +4301,8 @@
     {
      "step": 2,
      "results": [
-      "The Vendor Invoices list opens."
+      "The Vendor Invoices list opens.",
+      "\"PR-D-62-INV\" shows its status pill and the \"Needs Export Review\" badge."
      ]
     },
     {
@@ -4288,7 +4328,7 @@
   {
    "key": "PR-D-63",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007734,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: The Group By chip reads only Group By while Work Order is chosen",
    "preconditions": [
@@ -4310,7 +4350,8 @@
     {
      "step": 2,
      "results": [
-      "Tasks opens."
+      "Tasks opens.",
+      "Parts are grouped by work order and the chip reads \"Group By\", in grey text on white, without the words \": Work Order\"."
      ]
     }
    ],
@@ -5042,14 +5083,15 @@
   {
    "key": "PR-D-75",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007746,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Turning a parts switch shows a confirmation line",
    "preconditions": [
     "Sign in as a user whose role has \"Settings › App Settings\".",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
-    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on."
+    "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
+    "Have a work order created for this test with one approved line holding the part \"PR-D-75 Hose\" (quantity 1, cost $10.00, vendor \"PR-D-75 Vendor\"), not yet ordered, so at least one part will move."
    ],
    "steps": [
     "Click the profile button at the right end of the top bar.",
@@ -5057,7 +5099,9 @@
     "Click \"Settings\" in the left navigation.",
     "Click the \"Work Orders\" tab.",
     "Turn off \"Require Ordering Parts\".",
-    "Turn on \"Require Ordering Parts\"."
+    "Confirm the change in the dialog.",
+    "Turn on \"Require Ordering Parts\".",
+    "Confirm the change in the dialog."
    ],
    "expected": [
     {
@@ -5087,13 +5131,27 @@
     {
      "step": 5,
      "results": [
-      "The switch saves at once, with no Save button, and a line reads \"Require Ordering Parts is now off.\""
+      "A confirmation dialog opens and reads \"Approved work-order parts and authorized part-sale parts that haven't been ordered move to the Receive tab, keeping their quantities. Their Overdue clock starts today.\"",
+      "Its count line reads \"[N] parts at this location are affected by this requirement today.\", with N at least 1, and does not add \"No record is changed by this switch.\""
      ]
     },
     {
      "step": 6,
      "results": [
-      "A line reads \"Require Ordering Parts is now on.\""
+      "The dialog closes, the switch shows off with no Save button to click, and a line reads \"Require Ordering Parts is now off.\""
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A confirmation dialog opens and reads \"Parts already on a work order keep the state they are in.\"",
+      "Its count line reads \"[N] parts at this location are affected by this requirement today. No record is changed by this switch.\""
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The dialog closes, the switch shows on with no Save button to click, and a line reads \"Require Ordering Parts is now on.\""
      ]
     }
    ],
@@ -5104,7 +5162,7 @@
     "build/po-receiving/design-2026-12-21/shots/flow19-19-12-alternate-numbering-turned-on-the-confirmation-line.png"
    ],
    "held": true,
-   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers question 103.",
+   "hold_reason": "question 103: whether each parts switch saves at once with a confirmation line, as the design shows, or keeps today's way of saving. The confirmation dialog itself is settled (Q15, Q19).",
    "basis": [
     "S3-R12",
     "S1-R15"
@@ -6137,7 +6195,7 @@
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Adding a part to a work order on Tasks says where it went",
    "preconditions": [
-    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\" and \"See Financial Data\" at the location.",
+    "Sign in as a user whose role has \"Vendor and order management › Create & Edit\", \"Work orders › View\", \"Work orders › Order parts\", \"Work order lines › Create & Edit\" and \"See Financial Data\" at the location.",
     "Work at one location for every step of this test.",
     "Use a desktop browser window 1440 pixels wide, at 100% browser zoom.",
     "Make sure Settings → Work Orders → \"Require Ordering Parts\" is on.",
@@ -6212,13 +6270,13 @@
      ]
     }
    ],
-   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
    "refs": "SV-13715 (S1-R48 S1-R20)",
    "pictures": [
     "build/po-receiving/design-2026-12-21/shots/flow1-1-10-after-the-sell-price-is-entered-and-saved-the-part-moves-to-.png"
    ],
    "held": false,
-   "hold_reason": null,
+   "hold_reason": "",
    "basis": [
     "S1-R48",
     "S1-R20",

@@ -9051,7 +9051,7 @@
  {
   "key": "PR-INV-073",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007663,
   "folder_path": "PO and Receiving > What must not change",
   "title": "Order parts right alone shows Receive on the Purchase Orders list",
   "preconditions": [
@@ -9062,7 +9062,8 @@
    "Click \"Parts\" in the top menu.",
    "Click \"Purchase Orders\" in the Parts left navigation.",
    "Type the work order's number in the list's search.",
-   "Click the PO's row."
+   "Click the PO's row.",
+   "Click \"Receive\" on PO detail."
   ],
   "expected": [
    {
@@ -9088,16 +9089,22 @@
     "results": [
      "PO detail opens with a \"Receive\" button."
     ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with \"PR-INV-73 Pump\", and \"Qty Received\" can be typed in."
+    ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 89)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R2), SV-13729 (S16-R20), INV-73",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png",
    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO: an existing test, the PRD and the product disagree on who sees Receive (question 89).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S6-R2",
    "S16-R20",
@@ -9800,6 +9807,7 @@
    "Click \"Order (1)\" in the bar.",
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Click the \"Assignee\" chip.",
    "Tick your own name."
   ],
@@ -9837,23 +9845,29 @@
    {
     "step": 6,
     "results": [
-     "The work order's group is listed with \"PR-INV-98-HOSE\"."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Assignee menu opens."
+     "The work order's group is listed with \"PR-INV-98-HOSE\"."
     ]
    },
    {
     "step": 8,
     "results": [
+     "The Assignee menu opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
      "The group with \"PR-INV-98-HOSE\" is still listed: you are its assignee."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R3) SV-13715 (S1-R22 S1-R7) PRD Validation Q11",
   "pictures": [],
   "held": false,
@@ -9968,6 +9982,7 @@
    "Click the \"Parts\" tab.",
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Click the \"Assignee\" chip.",
    "Tick your own name."
   ],
@@ -10011,23 +10026,29 @@
    {
     "step": 7,
     "results": [
-     "The work order's group is listed with \"PR-INV-100-PAD\"."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Assignee menu opens."
+     "The work order's group is listed with \"PR-INV-100-PAD\"."
     ]
    },
    {
     "step": 9,
     "results": [
+     "The Assignee menu opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
      "The group with \"PR-INV-100-PAD\" is still listed: you are its assignee."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R3) SV-13715 (S1-R22) SV-13721 (S8-R4) PRD Validation Q11",
   "pictures": [],
   "held": false,

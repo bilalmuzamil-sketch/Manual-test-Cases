@@ -1,0 +1,3233 @@
+{
+ "date": "2026-12-24",
+ "feature_squad": "PO and Receiving",
+ "what": "QA lead 24 Dec 2026: \"Yes, do all of it for PO and Receiving\". Left out: PR-TP-C-04 and PR-D-64 (Ammar answers of 24 Dec contradict the approved text; second list)",
+ "counts": {
+  "update": 267,
+  "create": 90,
+  "held": 13
+ },
+ "remove": [
+  {
+   "key": "PR-S2-18",
+   "tms_id": 10006730,
+   "survivor": "PR-S4-22",
+   "survivor_id": 10006846
+  }
+ ],
+ "cases": [
+  {
+   "key": "PR-S1-139",
+   "action": "update",
+   "tms_id": 10006707,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "On staging, the blue New pill beside Tasks ends for everyone at one time",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-42",
+   "action": "update",
+   "tms_id": 10006895,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "Release-day PO: Delete PO keeps the received part, rest goes to Auth To Order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-52",
+   "action": "update",
+   "tms_id": 10007079,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "Continue Receiving adds only to the chosen pre-release vendor invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-134",
+   "action": "update",
+   "tms_id": 10007307,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "Pre-release vendor invoice takes a new receipt on the latest one",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S15-S06",
+   "action": "update",
+   "tms_id": 10007420,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "An authorized part sale's unordered part moves to Receive at release",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-S15-S11",
+   "action": "update",
+   "tms_id": 10007425,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "Deleting a release-day PO sends its work-order part back to Auth To Order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S15-S12",
+   "action": "update",
+   "tms_id": 10007426,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "Deleting a release-day PO sends its part-sale part back to Auth To Order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S15-S13",
+   "action": "update",
+   "tms_id": 10007427,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "Deleting a release-day PO with an inventory line puts nothing on Tasks",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S1-32",
+   "action": "update",
+   "tms_id": 10006600,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Parts could not be loaded shows Try Again and keeps the parts on screen",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S1-79",
+   "action": "update",
+   "tms_id": 10006647,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "A failed row save shows Couldn’t save and keeps the typed price",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S1-80",
+   "action": "update",
+   "tms_id": 10006648,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "When one of three ticked rows cannot be saved, the bar Save saves none",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S1-107",
+   "action": "update",
+   "tms_id": 10006675,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Save Changes with one row failing saves the others and stays on Tasks",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S2-09",
+   "action": "update",
+   "tms_id": 10006721,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "A failed Order saves nothing and keeps the ticks and entries",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S19-01",
+   "action": "update",
+   "tms_id": 10007523,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: each vendor invoice line returns its own destination",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-S19-02",
+   "action": "update",
+   "tms_id": 10007524,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: PO fields return the lowest PO and a new field lists every PO",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-S19-03",
+   "action": "update",
+   "tms_id": 10007525,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: a created PO is placed, and receiving a Draft line places it",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-S19-04",
+   "action": "update",
+   "tms_id": 10007526,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: a second receive call with the same invoice number is refused",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-S19-05",
+   "action": "update",
+   "tms_id": 10007527,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: an original source that is not recorded is reported as unavailable",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-S19-06",
+   "action": "update",
+   "tms_id": 10007528,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: a reassigned part reads its current job and keeps its original",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-S19-07",
+   "action": "update",
+   "tms_id": 10007529,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: a split line reads each destination and its quantity",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-S19-08",
+   "action": "update",
+   "tms_id": 10007530,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: a held vendor invoice is returned with its hold status",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-S19-09",
+   "action": "update",
+   "tms_id": 10007531,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: vendor invoice data follows the connected app’s access",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-S1-59",
+   "action": "update",
+   "tms_id": 10006627,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Applying a filter keeps the vendor grouping",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S1-122",
+   "action": "update",
+   "tms_id": 10006690,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Add Part does not offer Inventory to staff who cannot add stock orders",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S1-136",
+   "action": "update",
+   "tms_id": 10006704,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Headers show in full and Sell Price amounts are centred",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S2-08",
+   "action": "update",
+   "tms_id": 10006720,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "An Inventory part a teammate just ordered is not ordered again",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S2-12",
+   "action": "update",
+   "tms_id": 10006724,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Saving a row a teammate changed offers Refresh and keeps the typed cost",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S2-24",
+   "action": "update",
+   "tms_id": 10006736,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Add Part on a PO does not offer an invoiced work order as destination",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S3-07",
+   "action": "update",
+   "tms_id": 10006779,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "A work order with two lines asks which line the part is for",
+   "held": true,
+   "hold_reason": "Waiting on the PO, question 117: S3-R27 does not say whether the which-line window opens on \"Add\" or on \"Save & Close\" in New PO"
+  },
+  {
+   "key": "PR-S3-10",
+   "action": "update",
+   "tms_id": 10006782,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "A New PO line for a part sale shows on the part sale and on Tasks",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S3-11",
+   "action": "update",
+   "tms_id": 10006783,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "New PO saved with a work-order line takes the work order's PO number",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S3-13",
+   "action": "update",
+   "tms_id": 10006785,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "A part sale's PO number is the part sale's number",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S3-42",
+   "action": "update",
+   "tms_id": 10006814,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "Add Part for a two-line work order asks which line and uses the job's own PO",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S3-48",
+   "action": "update",
+   "tms_id": 10006820,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "A later purchase on a part sale goes on its existing PO",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S4-01",
+   "action": "update",
+   "tms_id": 10006825,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "With ordering required, approving a line puts its part on Auth To Order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S4-02",
+   "action": "update",
+   "tms_id": 10006826,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "With ordering off, approving a part with no vendor sends it to Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S4-03",
+   "action": "update",
+   "tms_id": 10006827,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "With ordering off, authorizing a part sale sends its part to Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S4-05",
+   "action": "update",
+   "tms_id": 10006829,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Order on the work order orders only that part",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S4-06",
+   "action": "update",
+   "tms_id": 10006830,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "A part with no vendor can be ordered and gets its vendor in Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S4-07",
+   "action": "update",
+   "tms_id": 10006831,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Completing a line keeps its parts' Order button",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S4-09",
+   "action": "update",
+   "tms_id": 10006833,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Order on Tasks orders only the ticked part and sends it to Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S4-11",
+   "action": "update",
+   "tms_id": 10006835,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "A user who can receive but not order and a Draft work-order line",
+   "held": true,
+   "hold_reason": "Waiting on the PO, question 24"
+  },
+  {
+   "key": "PR-S5-05",
+   "action": "update",
+   "tms_id": 10006858,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Removing an unplaced part from a Draft keeps the job's need",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-11",
+   "action": "update",
+   "tms_id": 10006864,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Cancel with the job still needing them makes the rest its own Auth To Order part",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-12",
+   "action": "update",
+   "tms_id": 10006865,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Cancel with the tick box cleared lowers the job's quantity",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-13",
+   "action": "update",
+   "tms_id": 10006866,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Cancelling the only unit with the box cleared takes the part off the job",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-14",
+   "action": "update",
+   "tms_id": 10006867,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "On a paid work order the tick box is locked and Order places the rest",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-16",
+   "action": "update",
+   "tms_id": 10006869,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Cancel from the Receive tab Status column",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-17",
+   "action": "update",
+   "tms_id": 10006870,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "A short receipt on an inventory PO asks no delivery status question",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-18",
+   "action": "update",
+   "tms_id": 10006871,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Cancelling more than is still to come is refused after a teammate receives",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-20",
+   "action": "update",
+   "tms_id": 10006873,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Remove Item sends a work-order part back to Auth To Order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-21",
+   "action": "update",
+   "tms_id": 10006874,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "With ordering off, a removed part goes back to Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-22",
+   "action": "update",
+   "tms_id": 10006875,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Removing a part whose line awaits approval sends it to Requested",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-27",
+   "action": "update",
+   "tms_id": 10006880,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "On a Complete work order a removed part can be ordered again",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-36",
+   "action": "update",
+   "tms_id": 10006889,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Delete PO keeps received lines and returns unreceived job parts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-43",
+   "action": "update",
+   "tms_id": 10006896,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Undo Placement on Tasks returns only the ticked part",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-44",
+   "action": "update",
+   "tms_id": 10006897,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Undoing the last placed line puts the vendor order back to Draft",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-45",
+   "action": "update",
+   "tms_id": 10006898,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "An undone part on a line awaiting approval with a sell price leaves Tasks",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-46",
+   "action": "update",
+   "tms_id": 10006899,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "An undone part on a line awaiting approval without a price is Requested",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-47",
+   "action": "update",
+   "tms_id": 10006900,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "With ordering off, an undone part stays on the Receive tab as Draft",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-48",
+   "action": "update",
+   "tms_id": 10006901,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "An undone inventory part stays Draft and off the Inventory tab when covered",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-49",
+   "action": "update",
+   "tms_id": 10006902,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "An undone inventory part below Min shows On draft PO on the Inventory tab",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-50",
+   "action": "update",
+   "tms_id": 10006903,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Undo Placement is disabled when the user cannot undo every ticked part",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-51",
+   "action": "update",
+   "tms_id": 10006904,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Undo Placement is blocked once the vendor order has received parts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-52",
+   "action": "update",
+   "tms_id": 10006905,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Without Delete permission the blocked tooltip shows its first sentence only",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-53",
+   "action": "update",
+   "tms_id": 10006906,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Parts sent to Receive on approval show the approval tooltip on Undo",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-54",
+   "action": "update",
+   "tms_id": 10006907,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "When several reasons apply, Undo shows only the first tooltip",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-55",
+   "action": "update",
+   "tms_id": 10006908,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "A failed Undo Placement on Tasks keeps the part placed",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-59",
+   "action": "update",
+   "tms_id": 10006912,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Double-clicking Cancel in the confirmation cancels once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S5-60",
+   "action": "update",
+   "tms_id": 10006913,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "A PO with one vendor order still waiting is not Fulfilled",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-02",
+   "action": "update",
+   "tms_id": 10006918,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "A part with no vendor is received under the vendor chosen on Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-03",
+   "action": "update",
+   "tms_id": 10006919,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receive on Tasks opens with only the ticked parts ticked and listed first",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-04",
+   "action": "update",
+   "tms_id": 10006920,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receive Parts saves only the ticked parts, once, when double-clicked",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-05",
+   "action": "update",
+   "tms_id": 10006921,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "One invoice date, defaulting to today, is saved for two POs",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-06",
+   "action": "update",
+   "tms_id": 10006922,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "An invoice date in a closed accounting period saves nothing",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-08",
+   "action": "update",
+   "tms_id": 10006924,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Saving a receipt from Tasks returns to the same tab, search and grouping",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-09",
+   "action": "update",
+   "tms_id": 10006925,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receipt saved shows no vendor invoice link without vendor invoice access",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-10",
+   "action": "update",
+   "tms_id": 10006926,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receiving fewer than ordered offers Cancel and leaves 1 remaining",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-11",
+   "action": "update",
+   "tms_id": 10006927,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receive Parts keeps the same Tab order from Tasks and from PO detail",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-12",
+   "action": "update",
+   "tms_id": 10006928,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receive on a Purchase Orders row opens the receive window",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-22",
+   "action": "update",
+   "tms_id": 10006938,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receive Parts shows the standard columns and a destination line",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-25",
+   "action": "update",
+   "tms_id": 10006941,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Editing part number and description on Receive updates the PO and job",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-26",
+   "action": "update",
+   "tms_id": 10006942,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receive Parts lets staff fill in a missing inventory part number",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-27",
+   "action": "update",
+   "tms_id": 10006943,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Changing Vendor on Receive moves the parts and the vendor invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-28",
+   "action": "update",
+   "tms_id": 10006944,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receive Parts button counts ticked parts and its tooltip names the first gap",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-29",
+   "action": "update",
+   "tms_id": 10006945,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "A paid vendor invoice number disables Receive Parts with its tooltip",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-30",
+   "action": "update",
+   "tms_id": 10006946,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Continue Receiving saves to the saved vendor invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-32",
+   "action": "update",
+   "tms_id": 10006948,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Ticking a part on Tasks locks other vendors' parts with a tooltip",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-33",
+   "action": "update",
+   "tms_id": 10006949,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Without Create & Edit a work order receive cannot set a missing vendor",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-34",
+   "action": "update",
+   "tms_id": 10006950,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "From Tasks any receiver can set a missing vendor",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-35",
+   "action": "update",
+   "tms_id": 10006951,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "From PO detail a receiver with View can set a missing vendor",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-39",
+   "action": "update",
+   "tms_id": 10006955,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receiving puts inventory parts in the default bin once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-43",
+   "action": "update",
+   "tms_id": 10006959,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "A retired part on an order line can still be received",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-44",
+   "action": "update",
+   "tms_id": 10006960,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "When the vendor bills fewer than arrived the rest stays to receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-45",
+   "action": "update",
+   "tms_id": 10006961,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receiving more than is on the order asks first and keeps the original quantity",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-53",
+   "action": "update",
+   "tms_id": 10006969,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Receivers without See Financial Data save quantities with no amounts shown",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-54",
+   "action": "update",
+   "tms_id": 10006970,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "See Financial Data without Create & Edit shows amounts locked",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-55",
+   "action": "update",
+   "tms_id": 10006971,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Money on Receive Parts shows a dollar sign, commas and two decimals",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-56",
+   "action": "update",
+   "tms_id": 10006972,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "An inventory PO and a work order PO are received on one vendor invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-57",
+   "action": "update",
+   "tms_id": 10006973,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "A part sale part ordered first is received with a work order part",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-59",
+   "action": "update",
+   "tms_id": 10006975,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "A receipt that no longer matches its vendor or location asks to resolve",
+   "held": true,
+   "hold_reason": "question 37: S6-E2 does not say how the mismatch arises or how staff resolve it."
+  },
+  {
+   "key": "PR-S6-60",
+   "action": "update",
+   "tms_id": 10006976,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "A failed receipt save keeps the entries and Try Again saves once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-61",
+   "action": "update",
+   "tms_id": 10006977,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "A change by another user offers Refresh, which keeps entries and saves nothing",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-62",
+   "action": "update",
+   "tms_id": 10006978,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Closing Receive Parts while it saves does not lose or double the receipt",
+   "held": true,
+   "hold_reason": "question 38: The PRD does not say what closing Receive Parts during a save does."
+  },
+  {
+   "key": "PR-S6-66",
+   "action": "update",
+   "tms_id": 10006982,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Sell shows only on job lines and a changed Sell becomes the part's price",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-72",
+   "action": "update",
+   "tms_id": 10006988,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Quick Receive destination lists open jobs and asks which line",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-79",
+   "action": "update",
+   "tms_id": 10006995,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Double-clicking Receive Parts in Quick Receive saves one receipt",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S6-82",
+   "action": "update",
+   "tms_id": 10006998,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "One supplier line for a work order and stock opens with the split prefilled",
+   "held": true,
+   "hold_reason": "question 35: S6-R3/S7-R10/S7-R18 do not say how a supplier line is split or moved between jobs, or on which screen."
+  },
+  {
+   "key": "PR-S7-05",
+   "action": "update",
+   "tms_id": 10007004,
+   "folder_path": "PO and Receiving > Track delivery problems and corrections",
+   "title": "Without access to Create Return the vendor invoice has no return buttons",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S7-06",
+   "action": "update",
+   "tms_id": 10007005,
+   "folder_path": "PO and Receiving > Track delivery problems and corrections",
+   "title": "A return from a vendor invoice leaves that vendor invoice unchanged",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S7-11",
+   "action": "update",
+   "tms_id": 10007010,
+   "folder_path": "PO and Receiving > Track delivery problems and corrections",
+   "title": "A credit on a paid vendor invoice stays unapplied on Returns Credits",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S7-13",
+   "action": "update",
+   "tms_id": 10007012,
+   "folder_path": "PO and Receiving > Track delivery problems and corrections",
+   "title": "A failed return save shows the Returns page's usual message",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S8-01",
+   "action": "update",
+   "tms_id": 10007013,
+   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
+   "title": "With only a packing slip the job line completes but the work order waits",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S8-02",
+   "action": "update",
+   "tms_id": 10007014,
+   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
+   "title": "Receive Later shows Awaiting Vendor Invoice and lets the work order go on",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S8-03",
+   "action": "update",
+   "tms_id": 10007015,
+   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
+   "title": "After Receive Later the vendor invoice is received once on the same PO",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S8-04",
+   "action": "update",
+   "tms_id": 10007016,
+   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
+   "title": "Receive Later is not offered without the Receive later right",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S8-05",
+   "action": "update",
+   "tms_id": 10007017,
+   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
+   "title": "With receiving not required a waiting part does not stop completion",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S8-06",
+   "action": "update",
+   "tms_id": 10007018,
+   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
+   "title": "A Complete part sale is invoiced while a vendor part is still on order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S8-07",
+   "action": "update",
+   "tms_id": 10007019,
+   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
+   "title": "With ordering off a part sale's vendor part skips Order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-01",
+   "action": "update",
+   "tms_id": 10007028,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "Receiving a part at a higher cost keeps the line's margin",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-03",
+   "action": "update",
+   "tms_id": 10007030,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "New sell price is rounded to the cent with half a cent rounding up",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-04",
+   "action": "update",
+   "tms_id": 10007031,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A manually overridden price reprices when the cost changes",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-05",
+   "action": "update",
+   "tms_id": 10007032,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A part with a Fixed Sell Price keeps its price on a work order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-06",
+   "action": "update",
+   "tms_id": 10007033,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "On a Fixed Line Total line only the cost changes at receipt",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-07",
+   "action": "update",
+   "tms_id": 10007034,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "On a Fixed Labor line the line total changes with the part price",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-08",
+   "action": "update",
+   "tms_id": 10007035,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A line received twice at two costs takes the latest price for all",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-09",
+   "action": "update",
+   "tms_id": 10007036,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A part with no price gets the matrix price without its freight share",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-11",
+   "action": "update",
+   "tms_id": 10007038,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A blank price on an estimate draft is suggested from the matrix",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-12",
+   "action": "update",
+   "tms_id": 10007039,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A mistyped cost reprices and the price fix is in the history",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-14",
+   "action": "update",
+   "tms_id": 10007041,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A cost typed on a $0.00 inventory line sets Avg Cost and sell price",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-15",
+   "action": "update",
+   "tms_id": 10007042,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A filled-in inventory cost can be changed on Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-21",
+   "action": "update",
+   "tms_id": 10007048,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A missing cost entered later re-averages with the older stock",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-25",
+   "action": "update",
+   "tms_id": 10007052,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "Double-clicking Receive Parts saves the receipt once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-30",
+   "action": "update",
+   "tms_id": 10007057,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "On an invoiced work order a part with no price gets the matrix price",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-34",
+   "action": "update",
+   "tms_id": 10007061,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "An internal work order keeps its price when a part is received",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-36",
+   "action": "update",
+   "tms_id": 10007063,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A no-charge line's freight share is not charged to the customer",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-37",
+   "action": "update",
+   "tms_id": 10007064,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A paid vendor invoice cost correction re-averages stock left only",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-38",
+   "action": "update",
+   "tms_id": 10007065,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A job cost correction keeps the selling price and the invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-41",
+   "action": "update",
+   "tms_id": 10007068,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A partly paid vendor invoice is corrected like a paid one",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-42",
+   "action": "update",
+   "tms_id": 10007069,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A closed-period cost change waits and leaves Avg Cost as it was",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-45",
+   "action": "update",
+   "tms_id": 10007072,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A paid invoice's correction in a month closed in QuickBooks is not held",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S9-60",
+   "action": "update",
+   "tms_id": 10007087,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A Quick Receive line saved with no cost is priced by its first cost",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S10-11",
+   "action": "update",
+   "tms_id": 10007099,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "Record Carrier Invoice is hidden on Vendor Invoices without permission",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S10-13",
+   "action": "update",
+   "tms_id": 10007101,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "$20.00 split across three lines leaves the first line a cent lower",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S10-15",
+   "action": "update",
+   "tms_id": 10007103,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "$1.00 split across six lines puts the whole difference on the first",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S10-16",
+   "action": "update",
+   "tms_id": 10007104,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "Lines added later with Continue Receiving carry no freight share",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S10-25",
+   "action": "update",
+   "tms_id": 10007113,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "Saving a carrier invoice returns to the open receipt intact",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S10-26",
+   "action": "update",
+   "tms_id": 10007114,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "Cancel in the carrier box keeps the receipt and saves nothing",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S10-35",
+   "action": "update",
+   "tms_id": 10007123,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "Double-clicking Receive Parts with freight saves freight once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S10-39",
+   "action": "update",
+   "tms_id": 10007127,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "A saved carrier invoice stays when the parts receipt is cancelled",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S11-27",
+   "action": "update",
+   "tms_id": 10007154,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "The Processing Fee is worked out with the Freight line included",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S11-28",
+   "action": "update",
+   "tms_id": 10007155,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "The portal's card convenience fee is charged on the total with Freight",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S11-30",
+   "action": "update",
+   "tms_id": 10007157,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "A part sale's total includes the Freight line and its tax",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-01",
+   "action": "update",
+   "tms_id": 10007174,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Two POs from one vendor save as one vendor invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-02",
+   "action": "update",
+   "tms_id": 10007175,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Work order, part sale and inventory POs on one vendor invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-03",
+   "action": "update",
+   "tms_id": 10007176,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Vendor invoice number takes 100 characters and refuses the 101st",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-04",
+   "action": "update",
+   "tms_id": 10007177,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Same invoice number from two vendors saves as two vendor invoices",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-05",
+   "action": "update",
+   "tms_id": 10007178,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "QuickBooks bill number keeps the last 21 characters",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-07",
+   "action": "update",
+   "tms_id": 10007180,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Same vendor and number at this location asks to add to it",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-08",
+   "action": "update",
+   "tms_id": 10007181,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Cancel on Add to vendor invoice adds nothing",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-09",
+   "action": "update",
+   "tms_id": 10007182,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Adding to a vendor invoice adds the typed tax and freight",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-10",
+   "action": "update",
+   "tms_id": 10007183,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Adding to a vendor invoice keeps its saved invoice date",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-11",
+   "action": "update",
+   "tms_id": 10007184,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Duplicate check ignores letter case and surrounding spaces",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-12",
+   "action": "update",
+   "tms_id": 10007185,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Add to vendor invoice shows no total without See Financial Data",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-15",
+   "action": "update",
+   "tms_id": 10007188,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A paid vendor invoice number cannot take more parts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-16",
+   "action": "update",
+   "tms_id": 10007189,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A closed-period vendor invoice number cannot take more parts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-17",
+   "action": "update",
+   "tms_id": 10007190,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Bulk receive page refuses a number that cannot take more parts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-18",
+   "action": "update",
+   "tms_id": 10007191,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Changing a saved vendor invoice number to an existing one is refused",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-19",
+   "action": "update",
+   "tms_id": 10007192,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Continue Receiving brings the second radiator onto the same invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-24",
+   "action": "update",
+   "tms_id": 10007197,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Two users receiving onto one vendor invoice record each quantity once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-25",
+   "action": "update",
+   "tms_id": 10007198,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Double-clicking Add to Vendor Invoice adds the parts once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-26",
+   "action": "update",
+   "tms_id": 10007199,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Tax and vendor charges show as soon as Receive Parts opens",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-27",
+   "action": "update",
+   "tms_id": 10007200,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A negative vendor charge works as a discount",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-28",
+   "action": "update",
+   "tms_id": 10007201,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A vendor charge saves with no tax",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-29",
+   "action": "update",
+   "tms_id": 10007202,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "The trash icon removes a vendor charge",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-30",
+   "action": "update",
+   "tms_id": 10007203,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Without See Financial Data there is no tax or vendor charge",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-33",
+   "action": "update",
+   "tms_id": 10007206,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Each location's share works out tax on its own parts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-34",
+   "action": "update",
+   "tms_id": 10007207,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Freight on one share splits only over that share's lines",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-51",
+   "action": "update",
+   "tms_id": 10007224,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Not A Separate Vendor Invoice takes the stock off and restores Avg Cost",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-54",
+   "action": "update",
+   "tms_id": 10007227,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A blank cost shows Cost missing and holds the vendor invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-55",
+   "action": "update",
+   "tms_id": 10007228,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Typing a cost removes the Cost missing highlight",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-58",
+   "action": "update",
+   "tms_id": 10007231,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "An unconfirmed $0.00 cost holds the vendor invoice",
+   "held": true,
+   "hold_reason": "question 63: S13-R28 holds a $0.00 cost staff have not entered or confirmed, but the PRD does not say how a tester makes or tells an unconfirmed $0.00 from a confirmed one."
+  },
+  {
+   "key": "PR-S13-63",
+   "action": "update",
+   "tms_id": 10007236,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A posted vendor invoice that is later held keeps its status",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-75",
+   "action": "update",
+   "tms_id": 10007248,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Different vendors on one work-order PO give separate invoices",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-76",
+   "action": "update",
+   "tms_id": 10007249,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Two deliveries on one PO export as two QuickBooks bills",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-77",
+   "action": "update",
+   "tms_id": 10007250,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "One vendor invoice across two POs is one QuickBooks bill",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-79",
+   "action": "update",
+   "tms_id": 10007252,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Paying a vendor invoice does not receive any parts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-89",
+   "action": "update",
+   "tms_id": 10007262,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Lowering a work-order line's quantity sends the rest to Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-94",
+   "action": "update",
+   "tms_id": 10007267,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Description change on a paid invoice saves in place",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-95",
+   "action": "update",
+   "tms_id": 10007268,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A part-number change on a paid invoice saves in place and moves stock",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-99",
+   "action": "update",
+   "tms_id": 10007272,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Wrong vendor on a paid invoice is fixed with a full credit",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-100",
+   "action": "update",
+   "tms_id": 10007273,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Lines returned by a full credit join the right vendor's order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-102",
+   "action": "update",
+   "tms_id": 10007275,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A cost correction on an invoiced job updates its cost, not its price",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-111",
+   "action": "update",
+   "tms_id": 10007284,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A date in a closed period cannot be saved",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-117",
+   "action": "update",
+   "tms_id": 10007290,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Deleting a vendor invoice returns stock and Avg Cost",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-123",
+   "action": "update",
+   "tms_id": 10007296,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Delete on an invoiced job keeps cost and flags Needs Freight Review",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-124",
+   "action": "update",
+   "tms_id": 10007297,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Receiving again after delete on an invoiced job takes the new cost",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-125",
+   "action": "update",
+   "tms_id": 10007298,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Deleting a Quick Receive invoice takes its parts off",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-130",
+   "action": "update",
+   "tms_id": 10007303,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Delete on a closed internal work order sends the part back to Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-131",
+   "action": "update",
+   "tms_id": 10007304,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Deleting after the stock was used takes Total Qty below zero",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S13-138",
+   "action": "update",
+   "tms_id": 10007786,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Continue Receiving is refused when QuickBooks has closed the invoice date",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S14-08",
+   "action": "update",
+   "tms_id": 10007317,
+   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+   "title": "Part number locks on a cancelled line on PO detail",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S15-20",
+   "action": "update",
+   "tms_id": 10007376,
+   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
+   "title": "Inventory orders for two vendors go on separate POs",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S15-50",
+   "action": "update",
+   "tms_id": 10007406,
+   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
+   "title": "Vendor invoice page opened from the list shows its breadcrumbs",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-S15-51",
+   "action": "update",
+   "tms_id": 10007407,
+   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
+   "title": "Vendor invoice page opened from Receive Parts shows its breadcrumbs",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-S15-59",
+   "action": "update",
+   "tms_id": 10007788,
+   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
+   "title": "A vendor invoice opened from global search shows its breadcrumbs",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-S16-02",
+   "action": "update",
+   "tms_id": 10007433,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Create & Edit user receives a placed inventory PO line",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-09",
+   "action": "update",
+   "tms_id": 10007440,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Order parts user cancels the unreceived rest of a work-order part",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-10",
+   "action": "update",
+   "tms_id": 10007441,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "No Cancel on an inventory line the user cannot receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-11",
+   "action": "update",
+   "tms_id": 10007442,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Order parts user receives the radiator but sees inventory filters read-only",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-12",
+   "action": "update",
+   "tms_id": 10007443,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Part sales user receives a part-sale line but not an inventory line",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-14",
+   "action": "update",
+   "tms_id": 10007445,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Order parts user orders a work-order part and undoes the placement",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-15",
+   "action": "update",
+   "tms_id": 10007446,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Without Order parts a work-order part cannot be ordered on Tasks",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-16",
+   "action": "update",
+   "tms_id": 10007447,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Without Order parts, Add Part cannot put a part on the work order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-17",
+   "action": "update",
+   "tms_id": 10007448,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Tasks hides every money amount without See Financial Data",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-18",
+   "action": "update",
+   "tms_id": 10007449,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Receive Parts without See Financial Data records quantities only",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-19",
+   "action": "update",
+   "tms_id": 10007450,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Freight and carrier invoice need Create & Edit as well as financial access",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-22",
+   "action": "update",
+   "tms_id": 10007453,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Opening the Edit Vendor Invoice address without permission shows it read-only",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-29",
+   "action": "update",
+   "tms_id": 10007460,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Permission removed while Receive is open: nothing is saved",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S16-34",
+   "action": "update",
+   "tms_id": 10007465,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "Receive Later on a work order works with the Receive later permission only",
+   "held": true,
+   "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor"
+  },
+  {
+   "key": "PR-S17-04",
+   "action": "update",
+   "tms_id": 10007472,
+   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+   "title": "A shortened reference already used shows in QB Unexported with its reason",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-S17-05",
+   "action": "update",
+   "tms_id": 10007473,
+   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+   "title": "Retry on a reused reference sends the bill with a new shortened reference",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-S17-06",
+   "action": "update",
+   "tms_id": 10007474,
+   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+   "title": "Saving a receipt that cannot go to QuickBooks says so and keeps the receipt",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S17-07",
+   "action": "update",
+   "tms_id": 10007475,
+   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+   "title": "QB Unexported vendor invoice is not a hold and shows on every list view",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S17-16",
+   "action": "update",
+   "tms_id": 10007484,
+   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+   "title": "The QuickBooks bill note lists every PO on the vendor invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S17-21",
+   "action": "update",
+   "tms_id": 10007489,
+   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+   "title": "A shop not connected to QuickBooks never shows a QuickBooks failure",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S18-02",
+   "action": "update",
+   "tms_id": 10007494,
+   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
+   "title": "Stock, job, freight and vendor charge lines post to their own accounts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S18-05",
+   "action": "update",
+   "tms_id": 10007497,
+   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
+   "title": "Freight with no Freight account saves the receipt and holds the vendor invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S18-16",
+   "action": "update",
+   "tms_id": 10007508,
+   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
+   "title": "QuickBooks shop: unmapped vendor charge goes to QB Unexported, Retry once mapped",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-S18-29",
+   "action": "update",
+   "tms_id": 10007521,
+   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
+   "title": "An Accounting Hub problem never shows as QB Unexported or a new receipt",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-INV-073",
+   "action": "update",
+   "tms_id": 10007663,
+   "folder_path": "PO and Receiving > What must not change",
+   "title": "Order parts right alone shows Receive on the Purchase Orders list",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-INV-098",
+   "action": "update",
+   "tms_id": 10007780,
+   "folder_path": "PO and Receiving > What must not change",
+   "title": "Order (n) on the work order still orders a Requested part",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-INV-100",
+   "action": "update",
+   "tms_id": 10007782,
+   "folder_path": "PO and Receiving > What must not change",
+   "title": "Completing with receiving not required still orders every unordered vendor part",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-D-02",
+   "action": "update",
+   "tms_id": 10007672,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Tasks shows four tabs in order and opens on Requested",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-03",
+   "action": "update",
+   "tms_id": 10007673,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Auth To Order tab is hidden when ordering is not required",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-04",
+   "action": "update",
+   "tms_id": 10007674,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Tasks toolbar shows its controls in the right order",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-09",
+   "action": "update",
+   "tms_id": 10007679,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Tasks column headers are grey, bold and not in capitals",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-10",
+   "action": "update",
+   "tms_id": 10007680,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A work order group row shows its number, vehicle and count",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-17",
+   "action": "update",
+   "tms_id": 10007687,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Every Tasks tab fits 1440 and 1536 px with no sideways scroll",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-19",
+   "action": "update",
+   "tms_id": 10007689,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Long names keep the Drafts window readable",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-20",
+   "action": "update",
+   "tms_id": 10007690,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Long vendor names keep the Purchase Orders list readable",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-21",
+   "action": "update",
+   "tms_id": 10007691,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Assignee chip lists Unassigned first and shows the first choice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-22",
+   "action": "update",
+   "tms_id": 10007692,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Group By chip turns blue for Vendor and shows an x on hover",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-23",
+   "action": "update",
+   "tms_id": 10007693,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The black selection bar counts parts in collapsed groups",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-25",
+   "action": "update",
+   "tms_id": 10007695,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: An edited row shows an amber Unsaved label beside Save",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-26",
+   "action": "update",
+   "tms_id": 10007696,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A row's Save is greyed out with a tooltip saying what is missing",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-29",
+   "action": "update",
+   "tms_id": 10007699,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Messages after an action on Tasks show at the bottom right",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-30",
+   "action": "update",
+   "tms_id": 10007700,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: + Add Part link sits under work order groups but not vendor groups",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-31",
+   "action": "update",
+   "tms_id": 10007701,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The Tasks Add Part row asks for the destination first",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-32",
+   "action": "update",
+   "tms_id": 10007702,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Drafts button opens a window with Open PO on each row",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-33",
+   "action": "update",
+   "tms_id": 10007703,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Drafts button is hidden when no purchase order is a draft",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-40",
+   "action": "update",
+   "tms_id": 10007710,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Quick Receive sits left of Add Part and beside Inventory Search",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-42",
+   "action": "update",
+   "tms_id": 10007712,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: New PO shows Please add parts to order before a part is added",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-45",
+   "action": "update",
+   "tms_id": 10007715,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Purchase Orders ⋮ sits right of New PO with Audit Log first",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-47",
+   "action": "update",
+   "tms_id": 10007717,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Vendor Invoices shows Status pills and its two filters",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-48",
+   "action": "update",
+   "tms_id": 10007718,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Vendor Invoices shows Note on hover and ⋮ right after the last column",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-49",
+   "action": "update",
+   "tms_id": 10007719,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: A vendor invoice with no line cost shows Needs Export Review",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-51",
+   "action": "update",
+   "tms_id": 10007721,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Part Numbers window shows Number and Status with Current in green",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-52",
+   "action": "update",
+   "tms_id": 10007722,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Look up a part at another location shows four columns",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-54",
+   "action": "update",
+   "tms_id": 10007724,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Undo Placement stays pale until a reason is typed",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-57",
+   "action": "update",
+   "tms_id": 10007727,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Waiting On Parts shows a blue N Parts Waiting link",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-58",
+   "action": "update",
+   "tms_id": 10007728,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Parts lists and Quick Receive fit 1440 and 1536 px wide",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-59",
+   "action": "update",
+   "tms_id": 10007729,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Page and window titles use the design's sizes and weights",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-D-62",
+   "action": "update",
+   "tms_id": 10007733,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Status tooltip names Location shares above the printed total",
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers question 92."
+  },
+  {
+   "key": "PR-D-63",
+   "action": "update",
+   "tms_id": 10007734,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: The Group By chip reads only Group By while Work Order is chosen",
+   "held": true,
+   "hold_reason": "Design version of a design-vs-PRD difference; released or removed the day the PO answers question 93."
+  },
+  {
+   "key": "PR-D-75",
+   "action": "update",
+   "tms_id": 10007746,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Turning a parts switch shows a confirmation line",
+   "held": true,
+   "hold_reason": "question 103: whether each parts switch saves at once with a confirmation line, as the design shows, or keeps today's way of saving. The confirmation dialog itself is settled (Q15, Q19)."
+  },
+  {
+   "key": "PR-D-95",
+   "action": "update",
+   "tms_id": 10007776,
+   "folder_path": "PO and Receiving > Design — how it looks",
+   "title": "Design: Adding a part to a work order on Tasks says where it went",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-01",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Switching Require Ordering Parts off says which parts move to Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-02",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "The switch-off confirmation counts only the parts that will move",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-03",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Switching Require Ordering Parts on asks with its own confirmation text",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-04",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Switching ordering off later moves approved parts to the Receive tab",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-05",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Switching ordering off leaves Requested and Quoted parts where they are",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-06",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Parts moved by switching ordering off are Overdue 10 days after 11 days",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-07",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "A part with no vendor moved by the switch shows Vendor Missing on Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-08",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Switching ordering off does not record the moved part as ordered by staff",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-09",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Switching ordering back on leaves the moved parts on the Receive tab",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-10",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "The Drafts window shows 50 POs on a page and the 51st on the next",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-11",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Ticks stay when moving between pages of the same Tasks tab",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-12",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Order covers ticked parts on both pages of the tab",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-13",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "A work order with 105 matching parts shows all 105 when opened",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-14",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "One New PO for stock and two jobs makes three POs and shows all numbers",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-15",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "New PO for a work order that already has a PO adds to that PO",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-16",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Add Part for a different job goes on that job's own existing PO",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-17",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "A reserved Draft with stock keeps its number when a job part is added",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-18",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Add Part left on Inventory from a work order's PO",
+   "held": true,
+   "hold_reason": "question 122"
+  },
+  {
+   "key": "PR-TP-A-19",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "New PO does not offer work orders to staff who cannot order for them",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-20",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "New PO does not offer part sales to staff who cannot edit part sales",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-21",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Staff who only order for jobs can receive but not add a part on the job's PO",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-22",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Order names every ticked part that teammates already ordered",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-23",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "title": "Order on an old work order page does not order the part a second time",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-24",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Typing a new search at once shows only the last search's parts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-25",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Switching location while a tab is loading never shows the old location's parts",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-26",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Undo Placement is refused when a teammate received the part meanwhile",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-27",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "Delete PO keeps a part a teammate received while the question was open",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-A-28",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "title": "A Draft PO a teammate just ordered cannot be discarded",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-01",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Cancel on the bulk page's more-than-ordered question keeps the entries",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-02",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Confirming more than ordered on the bulk receive page saves the higher count",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-03",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Cancel on the more-than-ordered question keeps Receive Parts open",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-04",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Quick Receive does not offer work orders without the Order parts permission",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-05",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Quick Receive does not offer part sales without Part sales Create & Edit",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-06",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "With alternate numbering on, Quick Receive gives the work order PO an A number",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-07",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "The bulk receive page puts a two-bin part into its default bin",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-08",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Receive Parts refuses a discount that takes the vendor invoice below $0.00",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-09",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A discount that brings the vendor invoice to exactly $0.00 saves",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-10",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "The bulk receive page takes a 100-character invoice number, not 101",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-11",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "The bulk page groups invoice numbers that differ only in capitals or spaces",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-12",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "One failed PO on the bulk page does not undo or repeat the saved one",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-13",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Two people receiving the same part at once receive it only once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-14",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+   "title": "Two people linking one number to two parts: only the first link saves",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-16",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
+   "title": "The Purchase Orders list shows no totals without See Financial Data",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-17",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "With one cost missing, Receive Parts totals the costs that are known",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-B-18",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Raising a split supplier line above its total asks before saving",
+   "held": true,
+   "hold_reason": "question 35: how one supplier line matched to a job and to stock is made in the app."
+  },
+  {
+   "key": "PR-TP-C-01",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "New freight on a later receipt goes only to the parts of that receipt",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-02",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "Later freight left unticked does not change the job's Freight line",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-03",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A $0.00-cost part with no price takes the matrix price at its new cost",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-05",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A part with no price on a Fixed Line Total line stays without a price",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-06",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A No Charge work order keeps its price when a part is received",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-07",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A no-charge line keeps its price while the billable line reprices",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-08",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Edit Vendor Invoice refuses a discount that goes below $0.00",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-09",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Edit Vendor Invoice saves a discount that brings the total to $0.00",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-10",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Raising Qty Received on a paid invoice adds the stock and an -A1 invoice",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-11",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A raised quantity in a closed period moves nothing before it is confirmed",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-12",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Confirming a raised quantity in a closed period moves the stock once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-13",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Discarding a raised quantity in a closed period leaves the stock alone",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-14",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Confirm Separate Documents needs rights at all three matching locations",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-15",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "The same number at a location with other company books is not held",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-16",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "The Processing Fee also counts the tax on the Freight line",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-17",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "A fee set as a percentage of the subtotal leaves the Freight line out",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-18",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Lowering a job line from 4 to 3 keeps 4 on the job and 1 on Receive",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-19",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A held credit is not on Returns Credits until it is confirmed",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-20",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "Mark Reviewed is not offered to staff who cannot edit the work order",
+   "held": true,
+   "hold_reason": "The place of Needs Freight Review and Mark Reviewed on the work order is not stated (question 55)."
+  },
+  {
+   "key": "PR-TP-C-21",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "The estimate on the customer approval page shows Freight once",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-22",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Edit Vendor Invoice takes a 100-character number and refuses the 101st",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-23",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Continue Receiving is refused when the invoice was paid in the meantime",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-24",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Delete Vendor Invoice is refused when it was paid in the meantime",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-25",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Delete Vendor Invoice is refused when a return was made in the meantime",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-26",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Two location shares confirmed at the same time cannot both pass the total",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-27",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "With two hold reasons, clearing one leaves the invoice held for the other",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-C-28",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A vendor invoice with one cost missing totals the costs that are known",
+   "held": false,
+   "hold_reason": ""
+  },
+  {
+   "key": "PR-TP-D-01",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
+   "title": "Reloading PO detail opened from Tasks keeps its breadcrumbs",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-02",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
+   "title": "Reloading a work order opened from Tasks keeps its breadcrumbs",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-03",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
+   "title": "Reloading a vendor invoice opened from Receive Parts keeps its breadcrumbs",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-04",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
+   "title": "A refused Delete PO keeps the breadcrumbs back to Tasks",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-05",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "With ordering off, release keeps the part's quantity and records no order",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-06",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "With ordering off, requested and quoted parts do not move at release",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-07",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "With ordering off, a part with no vendor shows Vendor Missing after release",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-08",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "On staging, a partly received part takes the receiver as its assignee",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-09",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+   "title": "With no accounting connected, a new vendor invoice never shows QB Unexported",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-10",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
+   "title": "A payment run skips a vendor invoice held after the run was scheduled",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-11",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "The preparation release changes nothing staff see on the Parts pages",
+   "held": false,
+   "hold_reason": null
+  },
+  {
+   "key": "PR-TP-D-12",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: a deleted vendor invoice leaves list, detail and updates",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-TP-D-13",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: a vendor invoice cancelled as not separate leaves list and updates",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-TP-D-14",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: the correction history lists every move of a line in order",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-TP-D-15",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: a 100-character invoice number is accepted, 101 is refused",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-TP-D-16",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: receiving more than ordered is accepted without a question",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-TP-D-17",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: two vendors can use the same vendor invoice number",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  },
+  {
+   "key": "PR-TP-D-18",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+   "title": "API: a moved line brings its vendor invoice into the updates",
+   "held": false,
+   "hold_reason": "API-only behaviour: a manual tester has no API tool."
+  }
+ ]
+}

@@ -690,7 +690,8 @@
    "Open that PO.",
    "Hover over the line's part number.",
    "Go to \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S14-08-CL\" in \"Search\"."
   ],
   "expected": [
    {
@@ -721,11 +722,17 @@
    {
     "step": 5,
     "results": [
-     "No row for \"PR-S14-08-CL\" is listed (a cancelled line is not on the Receive tab), while other parts waiting to be received are listed as usual."
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S14-08-CL\" is not on this tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13727 (S14-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-11-po-detail-expand-all-rows-collapse-all-rows-delete-po-s5-r13.png"
@@ -5709,6 +5716,7 @@
   "steps": [
    "Go to \"Tasks\".",
    "Click the \"Inventory\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Click \"Order\" on the \"PR-S15-20-A\" row.",
    "Click \"Order\" on the \"PR-S15-20-B\" row.",
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
@@ -5723,29 +5731,35 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S15-20-A\" is under \"PR-S15-20 Napa\" and \"PR-S15-20-B\" under \"PR-S15-20 Parts Co\"."
+     "The Inventory tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S15-20-A\" is ordered."
+     "\"PR-S15-20-A\" is under \"PR-S15-20 Napa\" and \"PR-S15-20-B\" under \"PR-S15-20 Parts Co\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S15-20-B\" is ordered."
+     "\"PR-S15-20-A\" is ordered."
     ]
    },
    {
     "step": 5,
     "results": [
+     "\"PR-S15-20-B\" is ordered."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
      "Two separate inventory POs are listed, one for \"PR-S15-20 Napa\" and one for \"PR-S15-20 Parts Co\", with no \"+1\" in Vendor."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13728 (S15-R15)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png"
@@ -7869,17 +7883,18 @@
    {
     "step": 2,
     "results": [
-     "The vendor invoice page shows \"Vendor Invoices › Delivery: [number]\" at the top left, with the number the product owner names."
+     "The vendor invoice page shows \"Vendor Invoices › Delivery: PR-S15-50-INV\" at the top left.",
+     "There is no back arrow and no \"Back\" button."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 73)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13728 (S15-R27)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png"
   ],
-  "held": true,
-  "hold_reason": "question 73",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S15-R27"
   ],
@@ -7954,17 +7969,18 @@
    {
     "step": 8,
     "results": [
-     "The page shows \"Receive Parts › Delivery: [number]\" at the top left."
+     "The page shows \"Receive Parts › Delivery: PR-S15-51-INV\" at the top left.",
+     "There is no back arrow and no \"Back\" button."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 73)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13728 (S15-R27)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png"
   ],
-  "held": true,
-  "hold_reason": "question 73",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S15-R27"
   ],
@@ -8687,50 +8703,58 @@
  {
   "key": "PR-S15-S06",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007420,
   "folder_path": "PO and Receiving > To be Run On Staging",
-  "title": "Unordered part-sale parts move to Receive at release with Ordering off",
+  "title": "An authorized part sale's unordered part moves to Receive at release",
   "preconditions": [
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
    "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View' and 'See Financial Data'.",
-   "Work at a location you can access, and note its time zone.",
-   "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
+   "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+   "Make sure 'Require Ordering Parts' (Settings → Work Orders) was off when the feature was deployed to staging and has stayed off since. It is one setting for the whole staging company, not per location.",
    "Have a vendor created for this test, \"PR-S15-S06 Vendor\".",
-   "Before the feature is deployed to staging, have an open part sale created for this test with one vendor part \"PR-S15-S06-FL\" (description \"PR-S15-S06 Filter\"), quantity 1, cost $25.00, vendor \"PR-S15-S06 Vendor\", not ordered.",
-   "Before the feature is deployed to staging, have a screenshot taken of the part sale (attached to this case)."
+   "On staging, before the feature was deployed there, part sale P2-3107 for customer \"PR-S15-S06 Customer\" was authorized with the \"Authorize\" button. It holds one vendor part \"PR-S15-S06-FL\" (description \"PR-S15-S06 Filter\", quantity 1, cost $25.00, vendor \"PR-S15-S06 Vendor\"), not ordered.",
+   "Have a \"before\" picture of the authorized part sale with its part not ordered, taken on staging before the deployment (attached to this test)."
   ],
   "steps": [
-   "Go to \"Tasks\".",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Receive\" tab.",
-   "Expand the group."
+   "Type \"PR-S15-S06\" in Search.",
+   "Expand the part sale's group."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "Tasks opens."
+     "Tasks opens on the \"Requested\" tab."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The part sale's group is listed."
+     "The Receive tab opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The row \"PR-S15-S06-FL\" is listed with no \"Overdue\" pill (its clock starts on the deployment day)."
+     "The group for part sale P2-3107 is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S15-S06-FL\" is listed with quantity 1.",
+     "The row has no \"Overdue\" pill (its clock starts on the deployment day)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13728 (S15-R32 S15-R10)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13728 (S15-R32 S15-R10) SV-13715 (S1-R15)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-32-receive-tab-a-po-created-column-after-po.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S15-R32",
    "S15-R10"
@@ -8970,7 +8994,9 @@
    "Click \"Delete PO\" in the confirmation.",
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Auth To Order\" tab.",
-   "Click the \"Receive\" tab."
+   "Open each group that holds this test's parts, with the group's arrow.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S11-A\" in \"Search\"."
   ],
   "expected": [
    {
@@ -9012,17 +9038,29 @@
    {
     "step": 7,
     "results": [
-     "\"PR-S15-S11-A\" is listed in the group for \"PR-S15-S11 Customer\" with quantity 2 and an \"Order\" button."
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 8,
     "results": [
-     "No \"PR-S15-S11-A\" row is listed, while the tab itself shows."
+     "\"PR-S15-S11-A\" is listed in the group for \"PR-S15-S11 Customer\" with quantity 2 and an \"Order\" button."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S15-S11-A\" is not on this tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R14 S5-R13) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png",
@@ -9062,7 +9100,9 @@
    "Click \"Delete PO\" in the confirmation.",
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Auth To Order\" tab.",
-   "Click the \"Receive\" tab."
+   "Open each group that holds this test's parts, with the group's arrow.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S12-A\" in \"Search\"."
   ],
   "expected": [
    {
@@ -9104,17 +9144,29 @@
    {
     "step": 7,
     "results": [
-     "\"PR-S15-S12-A\" is listed in the group for the part sale of \"PR-S15-S12 Customer\" with quantity 2 and an \"Order\" button."
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 8,
     "results": [
-     "No \"PR-S15-S12-A\" row is listed, while the tab itself shows."
+     "\"PR-S15-S12-A\" is listed in the group for the part sale of \"PR-S15-S12 Customer\" with quantity 2 and an \"Order\" button."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S15-S12-A\" is not on this tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R14 S5-R13) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png",
@@ -9154,6 +9206,7 @@
    "Click \"Delete PO\" in the confirmation.",
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Receive\" tab.",
+   "Type \"PR-S15-S13-A\" in \"Search\".",
    "Click the \"Inventory\" tab."
   ],
   "expected": [
@@ -9196,17 +9249,23 @@
    {
     "step": 7,
     "results": [
-     "No \"PR-S15-S13-A\" row is listed, while the tab itself shows."
+     "The Receive tab opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "No \"PR-S15-S13-A\" row is listed, while the tab itself shows."
+     "\"No parts match your search.\" shows: \"PR-S15-S13-A\" is not on this tab."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Inventory tab opens with \"PR-S15-S13-A\" still in \"Search\" and shows \"No parts match your search.\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R14 S5-R13) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png",
@@ -9694,18 +9753,18 @@
    {
     "step": 2,
     "results": [
-     "The vendor invoice page opens and shows \"Vendor Invoices › Delivery: [number]\" at the top left, with the number the product owner names.",
+     "The vendor invoice page opens and shows \"Vendor Invoices › Delivery: PR-S15-59-INV\" at the top left.",
      "The breadcrumb does not start with \"Receive Parts\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 73)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13728 (S15-R27) SV-13726 (S13-R15)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png"
   ],
-  "held": true,
-  "hold_reason": "question 73",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S15-R27",
    "S13-R15"

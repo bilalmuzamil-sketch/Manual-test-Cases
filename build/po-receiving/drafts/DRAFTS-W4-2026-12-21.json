@@ -2,13 +2,14 @@
  {
   "key": "PR-S9-01",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007028,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "Receiving a part at a higher cost keeps the line's margin",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-1 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-1 Customer\", with a part line \"PR-S9-1 Brake Pad\" (quantity 1, cost $60.00, price $90.00), and its job line approved by the customer.",
    "Order \"PR-S9-1 Brake Pad\" from \"PR-S9-1 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-1 Brake Pad\"."
@@ -47,14 +48,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R1 S9-R33 S9-E2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png",
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R1",
    "S9-R33",
@@ -103,13 +104,14 @@
  {
   "key": "PR-S9-03",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007030,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "New sell price is rounded to the cent with half a cent rounding up",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-3 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-3 Customer\", with part lines \"PR-S9-3 Clamp\" (quantity 1, cost $7.00, price $10.00) and \"PR-S9-3 Washer\" (quantity 1, cost $2.00, price $1.01).",
    "Order those parts from \"PR-S9-3 Vendor\" so they sit on one placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-3 Clamp\"."
@@ -154,13 +156,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R1"
   ],
@@ -169,13 +171,14 @@
  {
   "key": "PR-S9-04",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007031,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A manually overridden price reprices when the cost changes",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-4 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-4 Customer\", with a part line \"PR-S9-4 Brake Pad\" (quantity 1, cost $60.00, price $95.00), where the $95.00 price was typed over the suggested price.",
    "Order \"PR-S9-4 Brake Pad\" from \"PR-S9-4 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-4 Brake Pad\"."
@@ -212,13 +215,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R20 S9-E2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R20",
    "S9-E2"
@@ -228,7 +231,7 @@
  {
   "key": "PR-S9-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007032,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A part with a Fixed Sell Price keeps its price on a work order",
   "preconditions": [
@@ -236,6 +239,7 @@
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-5 Vendor\", with no default tax.",
    "Have a part created for this test, \"PR-S9-5 Fixed Pad\", with a Fixed Sell Price of $120.00.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-5 Customer\", with a part line \"PR-S9-5 Fixed Pad\" (quantity 1, cost $60.00, price $120.00).",
    "Order \"PR-S9-5 Fixed Pad\" from \"PR-S9-5 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-5 Fixed Pad\"."
@@ -273,13 +277,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R20 S9-E2 S9-R24)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R20",
    "S9-E2",
@@ -290,13 +294,14 @@
  {
   "key": "PR-S9-06",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007033,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
-  "title": "On a Fixed Line Total line the part reprices and the total stays",
+  "title": "On a Fixed Line Total line only the cost changes at receipt",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-6 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-6 Customer\", with a job line set to Fixed Line Total $250.00 that holds the part \"PR-S9-6 Brake Pad\" (quantity 1, cost $60.00, price $90.00).",
    "Order \"PR-S9-6 Brake Pad\" from \"PR-S9-6 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-6 Brake Pad\"."
@@ -329,18 +334,19 @@
    {
     "step": 4,
     "results": [
-     "\"PR-S9-6 Brake Pad\" shows price $99.00 ($66.00 × $90.00 ÷ $60.00).",
+     "\"PR-S9-6 Brake Pad\" shows cost $66.00.",
+     "Its price still reads $90.00, not $99.00 ($66.00 × $90.00 ÷ $60.00).",
      "The job line total still reads $250.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R20 S9-E2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R20",
    "S9-E2"
@@ -350,13 +356,14 @@
  {
   "key": "PR-S9-07",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007034,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "On a Fixed Labor line the line total changes with the part price",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-7 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-7 Customer\", with a job line of $200.00 Fixed Labor that holds the part \"PR-S9-7 Brake Pad\" (quantity 1, cost $60.00, price $90.00), so the line totals $290.00.",
    "Order \"PR-S9-7 Brake Pad\" from \"PR-S9-7 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-7 Brake Pad\"."
@@ -394,13 +401,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R20)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R20"
   ],
@@ -409,13 +416,14 @@
  {
   "key": "PR-S9-08",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007035,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A line received twice at two costs takes the latest price for all",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-8 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-8 Customer\", with a part line \"PR-S9-8 Rotor\" (quantity 4, cost $10.00, price $15.00).",
    "Order \"PR-S9-8 Rotor\" from \"PR-S9-8 Vendor\" so it sits on a placed PO that is not yet received.",
    "Have 2 of the 4 already received at $10.00 on vendor invoice 90800, so 2 are still waiting.",
@@ -462,13 +470,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R33)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R33"
   ],
@@ -477,7 +485,7 @@
  {
   "key": "PR-S9-09",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007036,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A part with no price gets the matrix price without its freight share",
   "preconditions": [
@@ -485,6 +493,7 @@
    "Work at one location where your role has these permissions.",
    "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
    "Have a vendor created for this test, \"PR-S9-9 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-9 Customer\", with a part line \"PR-S9-9 Starter\" (quantity 1, cost $100.00, price no price yet).",
    "Order \"PR-S9-9 Starter\" from \"PR-S9-9 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-9 Starter\"."
@@ -536,14 +545,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R2 S9-E1 S9-R29)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png",
    "build/po-receiving/design-2026-12-21/shots/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R2",
    "S9-E1",
@@ -614,7 +623,7 @@
  {
   "key": "PR-S9-11",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007038,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A blank price on an estimate draft is suggested from the matrix",
   "preconditions": [
@@ -622,6 +631,7 @@
    "Work at one location where your role has these permissions.",
    "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
    "Have a vendor created for this test, \"PR-S9-11 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-11 Customer\", with a part line \"PR-S9-11 Sensor\" (quantity 1, cost no cost, price no price), still an estimate that has not been sent to the customer.",
    "Order \"PR-S9-11 Sensor\" from \"PR-S9-11 Vendor\" so it sits on a placed PO that is not yet received.",
    "Have \"PR-S9-11 Sensor\" received at cost $40.00 on vendor invoice 91101."
@@ -645,13 +655,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-12-tasks-waiting-on-parts-receive-on-a-part-that-has-no-cost-ye.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R2"
   ],
@@ -660,7 +670,7 @@
  {
   "key": "PR-S9-12",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007039,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A mistyped cost reprices and the price fix is in the history",
   "preconditions": [
@@ -668,6 +678,7 @@
    "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-12 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-12 Customer\", with a part line \"PR-S9-12 Brake Pad\" (quantity 1, cost $60.00, price $90.00).",
    "Order \"PR-S9-12 Brake Pad\" from \"PR-S9-12 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-12 Brake Pad\"."
@@ -719,13 +730,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R24 S9-R15)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R24",
    "S9-R15"
@@ -804,7 +815,7 @@
  {
   "key": "PR-S9-14",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007041,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A cost typed on a $0.00 inventory line sets Avg Cost and sell price",
   "preconditions": [
@@ -889,11 +900,12 @@
    {
     "step": 10,
     "results": [
-     "The line \"PR-S9-14 Oil Filter\" shows cost $12.50."
+     "The line \"PR-S9-14 Oil Filter\" shows cost $12.50.",
+     "The PO shows \"Partial Delivery\" (4 of 5 received)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R32 S9-R34)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png",
@@ -910,7 +922,7 @@
  {
   "key": "PR-S9-15",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007042,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A filled-in inventory cost can be changed on Receive",
   "preconditions": [
@@ -996,11 +1008,12 @@
     "step": 10,
     "results": [
      "The line \"PR-S9-15 Air Filter\" shows cost $8.50.",
-     "The History panel under the lines still shows the line ordered at $8.00."
+     "The History panel under the lines still shows the line ordered at $8.00.",
+     "The PO shows \"Partial Delivery\" (9 of 10 received)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R32)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png",
@@ -1407,9 +1420,9 @@
  {
   "key": "PR-S9-21",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007048,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
-  "title": "Missing cost entered later when other stock was already on hand",
+  "title": "A missing cost entered later re-averages with the older stock",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -1481,17 +1494,17 @@
     "step": 9,
     "results": [
      "The quantity in stock reads 10.",
-     "Avg Cost reads the value the PO gives in answer to the question on this case."
+     "Avg Cost reads $8.80 ((6 × $8.00 + 4 × $10.00) ÷ 10)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 54)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R32)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-20-edit-vendor-invoice-the-line-with-no-cost-shows-the-amber-co.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD does not say how Avg Cost is recalculated when the blank-cost units are mixed with older stock (question 54).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R32"
   ],
@@ -1780,7 +1793,7 @@
  {
   "key": "PR-S9-25",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007052,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "Double-clicking Receive Parts saves the receipt once",
   "preconditions": [
@@ -1841,11 +1854,12 @@
    {
     "step": 7,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "Vendor invoice 92501 is listed once, with a total of $80.00 (10 × $8.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R32)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png"
@@ -2158,7 +2172,7 @@
  {
   "key": "PR-S9-30",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007057,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "On an invoiced work order a part with no price gets the matrix price",
   "preconditions": [
@@ -2167,6 +2181,7 @@
    "Make sure Settings → Work Orders → \"Require Receiving Parts Before Completion\" is off.",
    "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
    "Have a vendor created for this test, \"PR-S9-30 Vendor\", with no default tax.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-30 Customer\", with part lines \"PR-S9-30 Horn\" (quantity 1, cost no cost, price no price) and \"PR-S9-30 Fuse Kit\" (quantity 1, cost $10.00, price $20.00).",
    "Order those parts from \"PR-S9-30 Vendor\" so they sit on one placed PO that is not yet received.",
    "Have the work order invoiced, with an invoice total of $20.00 and no tax.",
@@ -2205,13 +2220,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R30 S9-R2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-13-qty-ordered-on-receive-for-an-invoiced-or-paid-work-order-or.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R30",
    "S9-R2"
@@ -2458,9 +2473,9 @@
  {
   "key": "PR-S9-34",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007061,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
-  "title": "Internal and No Charge work orders keep their prices on receipt",
+  "title": "An internal work order keeps its price when a part is received",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -2500,15 +2515,15 @@
     "step": 4,
     "results": [
      "\"PR-S9-34 Lamp\" shows cost $44.00.",
-     "Its price still reads $60.00."
+     "Its price still reads $60.00, not $66.00 ($44.00 × $60.00 ÷ $40.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R21)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R21"
   ],
@@ -2620,9 +2635,9 @@
  {
   "key": "PR-S9-36",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007063,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
-  "title": "A no-charge line's freight share on a billable work order",
+  "title": "A no-charge line's freight share is not charged to the customer",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -2680,17 +2695,17 @@
    {
     "step": 7,
     "results": [
-     "The Freight line reads $10.00, the share of the billable line only."
+     "The Freight line reads $10.00, the share of \"PR-S9-36 Lamp\" only ($20.00 ÷ 2), not $20.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 57)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R21 S11-R20)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD does not say whether a no-charge line's freight share is left out of the job's Freight line (question 57).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R21",
    "S11-R20"
@@ -2700,7 +2715,7 @@
  {
   "key": "PR-S9-37",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007064,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A paid vendor invoice cost correction re-averages stock left only",
   "preconditions": [
@@ -2772,7 +2787,9 @@
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "An additional vendor invoice 93701-A1 of $10.00 (10 × ($9.00 − $8.00)) is listed.",
+     "Vendor invoice 93701 still reads Paid, $80.00."
     ]
    },
    {
@@ -2801,7 +2818,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R12 S9-R18)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-4-linked-credits-and-additional-vendor-invoices-credits-on-ret.png",
@@ -2818,7 +2835,7 @@
  {
   "key": "PR-S9-38",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007065,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A job cost correction keeps the selling price and the invoice",
   "preconditions": [
@@ -2886,7 +2903,9 @@
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "An additional vendor invoice 93801-A1 of $13.00 ($93.00 − $80.00) is listed.",
+     "Vendor invoice 93801 still reads Paid, $80.00."
     ]
    },
    {
@@ -2898,7 +2917,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-E3 S9-R12 S9-R24 S9-R9)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-4-linked-credits-and-additional-vendor-invoices-credits-on-ret.png"
@@ -3101,7 +3120,7 @@
  {
   "key": "PR-S9-41",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007068,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A partly paid vendor invoice is corrected like a paid one",
   "preconditions": [
@@ -3168,11 +3187,13 @@
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "An additional vendor invoice 94101-A1 of $10.00 (10 × $1.00) is listed.",
+     "Vendor invoice 94101 still reads Partial, total $100.00 with $50.00 paid."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R18 S9-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-4-linked-credits-and-additional-vendor-invoices-credits-on-ret.png"
@@ -3188,9 +3209,9 @@
  {
   "key": "PR-S9-42",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007069,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
-  "title": "A correction in a closed period waits for confirmation",
+  "title": "A closed-period cost change waits and leaves Avg Cost as it was",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
    "Work at a location that uses Accounting Hub with Fiscal Period Closure live, where November 2026 is closed and December 2026 is the first open period.",
@@ -3257,7 +3278,9 @@
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "An additional vendor invoice 94201-A1 of $10.00 (10 × $1.00) is listed with \"Closed period correction waiting for confirmation\".",
+     "Vendor invoice 94201 still reads Unpaid, $80.00."
     ]
    },
    {
@@ -3280,7 +3303,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R13)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-5-closed-period-correction-waits-for-confirmation-s9-r13.png"
@@ -3496,15 +3519,15 @@
  {
   "key": "PR-S9-45",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007072,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
-  "title": "A QuickBooks client's correction in a closed month is not held",
+  "title": "A paid invoice's correction in a month closed in QuickBooks is not held",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
    "Work at a location connected to a QuickBooks sandbox company whose books are closed through November 30, 2026.",
    "Have a vendor created for this test, \"PR-S9-45 Vendor\", with no default tax.",
    "Have an inventory part created for this test, \"PR-S9-45 Rotor\", with no other stock at this location.",
-   "Have 10 × \"PR-S9-45 Rotor\" received at $8.00 on vendor invoice 94501 from \"PR-S9-45 Vendor\", dated November 10, 2026, exported to QuickBooks, unpaid."
+   "Have 10 × \"PR-S9-45 Rotor\" received at $8.00 on vendor invoice 94501 from \"PR-S9-45 Vendor\", dated November 10, 2026, exported to QuickBooks and paid in full with a vendor payment of $80.00."
   ],
   "steps": [
    "Click \"Parts\" in the top menu.",
@@ -3535,7 +3558,7 @@
    {
     "step": 3,
     "results": [
-     "The vendor invoice totals $80.00."
+     "The vendor invoice shows as paid, total $80.00."
     ]
    },
    {
@@ -3547,13 +3570,14 @@
    {
     "step": 5,
     "results": [
-     "The line Total reads $90.00."
+     "The line Total reads $90.00 (10 × $9.00).",
+     "\"Additional Invoice Number\" shows 94501-A1."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The correction saves with no error message."
+     "\"Correction 94501-A1 saved.\" shows."
     ]
    },
    {
@@ -3565,7 +3589,9 @@
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "Vendor invoice 94501-A1 is listed at $10.00 (10 × $1.00). Neither its row nor the row of 94501 shows \"Closed period correction waiting for confirmation\".",
+     "Vendor invoice 94501 still reads Paid, $80.00."
     ]
    },
    {
@@ -3587,10 +3613,10 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13722 (S9-R13)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13722 (S9-R13 S9-R12) SV-13726 (S13-R64 S13-R16)",
   "pictures": [
-   "build/po-receiving/design-2026-12-21/shots/flow17-17-5-closed-period-correction-waits-for-confirmation-s9-r13.png"
+   "build/po-receiving/design-2026-12-21/shots/flow17-17-4-linked-credits-and-additional-vendor-invoices-credits-on-ret.png"
   ],
   "held": false,
   "hold_reason": "",
@@ -4010,7 +4036,7 @@
  {
   "key": "PR-S9-52",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007079,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Continue Receiving adds only to the chosen pre-release vendor invoice",
   "preconditions": [
@@ -4025,7 +4051,7 @@
    "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open the ⋮ menu on the row of 95201 that shows the PO of \"PR-S9-52 Customer A\".",
    "Click \"Continue Receiving\".",
-   "Click \"Receive Parts (1)\".",
+   "Click \"Save to Saved Invoice (1)\".",
    "Open the vendor invoice 95201 that shows the PO of \"PR-S9-52 Customer A\".",
    "Open the vendor invoice 95201 that shows the PO of \"PR-S9-52 Customer B\"."
   ],
@@ -4073,7 +4099,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R25 S13-N3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png"
@@ -4526,13 +4552,14 @@
  {
   "key": "PR-S9-60",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007087,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A Quick Receive line saved with no cost is priced by its first cost",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
    "Have a work order created for this test for customer \"PR-S9-60 Customer\", with a part line \"PR-S9-60 Gauge\" (quantity 1, cost no cost, price $0.00), received with Quick Receive by a user without 'See Financial Data' on vendor invoice 96001, so its cost is missing."
   ],
   "steps": [
@@ -4588,13 +4615,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R24 S6-R50)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-20-edit-vendor-invoice-the-line-with-no-cost-shows-the-amber-co.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S9-R24",
    "S6-R50"
@@ -5336,11 +5363,12 @@
  {
   "key": "PR-S10-11",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007099,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
   "title": "Record Carrier Invoice is hidden on Vendor Invoices without permission",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'. Their role does not have 'See Financial Data'.",
+   "Have a vendor created for this test, \"PR-S10-11 Vendor\", with one saved vendor invoice 101101 for any part.",
    "Work at one location where your role has these permissions."
   ],
   "steps": [
@@ -5357,11 +5385,12 @@
    {
     "step": 2,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens with its search box and vendor invoice 101101.",
+     "\"Record Carrier Invoice\" does not show on the page."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13723 (S10-R18 S10-R17)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-3-vendor-invoices-record-carrier-invoice-carrier-invoice-numbe.png"
@@ -5468,9 +5497,9 @@
  {
   "key": "PR-S10-13",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007101,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
-  "title": "$20.00 split across three lines",
+  "title": "$20.00 split across three lines leaves the first line a cent lower",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -5508,18 +5537,18 @@
     "step": 4,
     "results": [
      "Each line shows its share in the Freight column.",
-     "The three shares read the cents the PO's answer to the question on this case gives.",
-     "The shares add up to $20.00."
+     "\"PR-S10-13 Bolt\", the first line added, shows $6.66. \"PR-S10-13 Nut\" and \"PR-S10-13 Washer\" show $6.67 each.",
+     "The shares add up to $20.00 ($6.66 + $6.67 + $6.67)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 45)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13723 (S10-R6 S10-R7)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD says only that the first line takes a cent over or short; how the base share is rounded ($6.66 or $6.67) is not stated (question 45).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S10-R6",
    "S10-R7"
@@ -5619,9 +5648,9 @@
  {
   "key": "PR-S10-15",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007103,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
-  "title": "$1.00 split across six lines",
+  "title": "$1.00 split across six lines puts the whole difference on the first",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -5659,18 +5688,18 @@
     "step": 4,
     "results": [
      "Each line shows its share in the Freight column.",
-     "The six shares read the cents the PO's answer to the question on this case gives.",
-     "The shares add up to $1.00."
+     "\"PR-S10-15 Part 1\", the first line added, shows $0.15. The other five lines show $0.17 each.",
+     "The shares add up to $1.00 ($0.15 + 5 × $0.17)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 45)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13723 (S10-R6 S10-R7)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png"
   ],
-  "held": true,
-  "hold_reason": "$1.00 over six lines leaves more than one cent to place; the PRD covers only one cent over or short (question 45).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S10-R6",
    "S10-R7"
@@ -5680,7 +5709,7 @@
  {
   "key": "PR-S10-16",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007104,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
   "title": "Lines added later with Continue Receiving carry no freight share",
   "preconditions": [
@@ -5696,7 +5725,7 @@
    "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Open the ⋮ menu on the row of vendor invoice 101601.",
    "Click \"Continue Receiving\".",
-   "Click \"Receive Parts (1)\".",
+   "Click \"Save to Saved Invoice (1)\".",
    "Open vendor invoice 101601."
   ],
   "expected": [
@@ -5739,7 +5768,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13723 (S10-R6)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png"
@@ -6481,7 +6510,7 @@
  {
   "key": "PR-S10-25",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007113,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
   "title": "Saving a carrier invoice returns to the open receipt intact",
   "preconditions": [
@@ -6571,11 +6600,13 @@
    {
     "step": 11,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "Vendor invoice P102501 from \"PR-S10-25 Carrier\" is listed with a total of $31.50 ($30.00 + 5% tax $1.50). Its row shows no work order, part sale or PO.",
+     "Vendor invoice 102501 from \"PR-S10-25 Vendor\" totals $20.00 (1 × $20.00), with no freight added."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13723 (S10-R3 S10-R4 S10-N2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-2-carrier-invoice-saved-as-its-own-vendor-invoice-not-linked-t.png",
@@ -6593,7 +6624,7 @@
  {
   "key": "PR-S10-26",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007114,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
   "title": "Cancel in the carrier box keeps the receipt and saves nothing",
   "preconditions": [
@@ -6603,6 +6634,7 @@
    "Have a second vendor created for this test as the carrier, \"PR-S10-26 Carrier\", with a default tax of 5%.",
    "Have a work order created for this test for customer \"PR-S10-26 Customer\", with a part line \"PR-S10-26 Bolt\" (quantity 2, cost $20.00, price $30.00).",
    "Order \"PR-S10-26 Bolt\" from \"PR-S10-26 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Have another vendor invoice 102600 from \"PR-S10-26 Vendor\" already saved for any part.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S10-26 Bolt\"."
   ],
   "steps": [
@@ -6669,11 +6701,12 @@
    {
     "step": 9,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "Vendor invoice 102600 is listed. No vendor invoice from \"PR-S10-26 Carrier\" is listed."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13723 (S10-R3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-1-receive-parts-the-separate-record-carrier-invoice-link-opens.png"
@@ -7365,7 +7398,7 @@
  {
   "key": "PR-S10-35",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007123,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
   "title": "Double-clicking Receive Parts with freight saves freight once",
   "preconditions": [
@@ -7433,7 +7466,8 @@
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "Vendor invoice 103501 is listed once, total $50.00 (2 × $20.00 + $10.00 freight)."
     ]
    },
    {
@@ -7443,7 +7477,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13723 (S10-R1 S11-R20)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png",
@@ -7717,9 +7751,9 @@
  {
   "key": "PR-S10-39",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007127,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
-  "title": "A saved carrier invoice when the parts receipt is then cancelled",
+  "title": "A saved carrier invoice stays when the parts receipt is cancelled",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -7727,6 +7761,7 @@
    "Have a second vendor created for this test as the carrier, \"PR-S10-39 Carrier\", with a default tax of 5%.",
    "Have a work order created for this test for customer \"PR-S10-39 Customer\", with a part line \"PR-S10-39 Bolt\" (quantity 2, cost $20.00, price $30.00).",
    "Order \"PR-S10-39 Bolt\" from \"PR-S10-39 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Have another vendor invoice 103900 from \"PR-S10-39 Vendor\" already saved for any part.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S10-39 Bolt\"."
   ],
   "steps": [
@@ -7792,17 +7827,19 @@
    {
     "step": 9,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "Vendor invoice P103901 from \"PR-S10-39 Carrier\" is listed with a total of $31.50 ($30.00 + 5% tax $1.50).",
+     "Vendor invoice 103900 is listed and 103901 is not: the parts receipt was not saved."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 49)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13723 (S10-R3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-1-receive-parts-the-separate-record-carrier-invoice-link-opens.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD does not say whether a carrier invoice saved from Receive Parts stays when that parts receipt is cancelled (question 49).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S10-R3"
   ],
@@ -9683,16 +9720,16 @@
  {
   "key": "PR-S11-27",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007154,
   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
-  "title": "A fee set as a percentage of the grand total leaves freight out",
+  "title": "The Processing Fee is worked out with the Freight line included",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Invoicing & payments → View', 'See Financial Data', 'Work order lines → Create & Edit' and 'Settings → App Settings'.",
    "Work at one location where your role has these permissions.",
    "Make sure this location's sales tax rate is 0%.",
-   "Make sure a fee of 10% of the grand total applies to work orders at this location, and no other fee applies.",
+   "Have a fee template \"PR-S11-27 Fee\" on the Fees & Discounts page in settings: Type \"Processing Fee\", Calculation Type \"% of Grand Total\", 10%, not taxable.",
    "Have a vendor created for this test, \"PR-S11-27 Vendor\", with no default tax.",
-   "Have a work order created for this test for customer \"PR-S11-27 Customer\", with a part line \"PR-S11-27 Bolt\" (quantity 1, cost $100.00, price $200.00).",
+   "Have a work order created for this test for customer \"PR-S11-27 Customer\", with \"PR-S11-27 Fee\" as its only fee and no shop supplies, and with a part line \"PR-S11-27 Bolt\" (quantity 1, cost $100.00, price $200.00).",
    "Order \"PR-S11-27 Bolt\" from \"PR-S11-27 Vendor\" so it sits on a placed PO that is not yet received.",
    "Have its parts received from \"PR-S11-27 Vendor\" on vendor invoice 112701 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line."
   ],
@@ -9710,12 +9747,12 @@
    {
     "step": 2,
     "results": [
-     "The fee reads $20.00 (10% × $200.00), not $21.50 (10% × $215.00).",
-     "The total reads $235.00 ($200.00 + $15.00 + $20.00)."
+     "The Processing Fee reads $21.50 (10% × ($200.00 + $15.00)), not $20.00 (10% × $200.00).",
+     "The total reads $236.50 ($200.00 + $15.00 + $21.50)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13724 (S11-R23)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-3-work-order-s2-1042-after-the-receipt-the-parts-are-received-.png"
@@ -9730,38 +9767,46 @@
  {
   "key": "PR-S11-28",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007155,
   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
-  "title": "A card processing fee includes the Freight line",
+  "title": "The portal's card convenience fee is charged on the total with Freight",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Make sure this location's sales tax rate is 0% and no shop supplies or other fees apply.",
-   "Make sure a card processing fee of 3% applies to card payments at this location.",
+   "Make sure customer portal card payments are on at this location, with a card convenience fee of 3% passed to the customer.",
    "Have a vendor created for this test, \"PR-S11-28 Vendor\", with no default tax.",
+   "Have customer \"PR-S11-28 Customer\" created for this test, with access to the customer portal.",
    "Have a work order created for this test for customer \"PR-S11-28 Customer\", with a part line \"PR-S11-28 Bolt\" (quantity 1, cost $100.00, price $200.00).",
    "Order \"PR-S11-28 Bolt\" from \"PR-S11-28 Vendor\" so it sits on a placed PO that is not yet received.",
    "Have its parts received from \"PR-S11-28 Vendor\" on vendor invoice 112801 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line, and then invoiced for $215.00."
   ],
   "steps": [
-   "Open the work order for \"PR-S11-28 Customer\".",
-   "Start a card payment for the full invoice."
+   "Sign in to the customer portal as \"PR-S11-28 Customer\".",
+   "Open the invoice.",
+   "Start a card payment for the full amount."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The invoice totals $215.00 ($200.00 + $15.00)."
+     "The customer portal opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The card processing fee reads $6.45 (3% × $215.00), not $6.00 (3% × $200.00)."
+     "The invoice totals $215.00 ($200.00 + $15.00 Freight)."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The convenience fee reads $6.45 (3% × $215.00), not $6.00 (3% × $200.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13724 (S11-R23)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-3-work-order-s2-1051-invoiced-air-filters-received-oil-filters.png"
@@ -9826,9 +9871,9 @@
  {
   "key": "PR-S11-30",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007157,
   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
-  "title": "A part sale's total includes the Freight line",
+  "title": "A part sale's total includes the Freight line and its tax",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -9844,23 +9889,23 @@
    {
     "step": 1,
     "results": [
-     "The part sale total includes $10.00 freight with the tax the PO's answer gives."
+     "The part sale total reads $64.80: parts $50.00 (2 × $25.00) + Freight $10.00 + 8% tax $4.80."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The invoice total equals the part sale total."
+     "The invoice total reads $64.80, the same as the part sale."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 52)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13724 (S11-R24 S11-R21)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-4-part-sale-record-p2-1059-as-today-parts-notes-stats-finance-.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD does not say whether a part sale's Freight line is taxable (question 52).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S11-R24",
    "S11-R21"

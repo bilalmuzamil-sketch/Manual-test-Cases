@@ -591,7 +591,8 @@
    "Open the work order.",
    "Click the \"Parts\" tab.",
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -680,6 +681,12 @@
    },
    {
     "step": 14,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 15,
     "results": [
      "\"PR-S3-7 Hose\" is listed in the work order's group on the Receive tab"
     ]
@@ -897,7 +904,7 @@
  {
   "key": "PR-S3-10",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006782,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A New PO line for a part sale shows on the part sale and on Tasks",
   "preconditions": [
@@ -917,7 +924,8 @@
    "Click \"Save & Close\".",
    "Open the part sale.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -983,11 +991,17 @@
    {
     "step": 11,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
      "\"PR-S3-10 Wiper\" is listed in the part sale's group on the Receive tab"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-6941 (S3-R22)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-10-after-save-close-the-part-is-on-the-line-chosen-on-receive-a.png",
@@ -1003,7 +1017,7 @@
  {
   "key": "PR-S3-11",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006783,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "New PO saved with a work-order line takes the work order's PO number",
   "preconditions": [
@@ -1022,7 +1036,8 @@
    "Type 1 in \"Quantity\".",
    "In the Destination box, choose the work order created for this test.",
    "Click \"Add\".",
-   "Click \"Save & Close\"."
+   "Click \"Save & Close\".",
+   "Search \"Purchase Orders\" for \"PR-S3-11 Vendor\"."
   ],
   "expected": [
    {
@@ -1073,15 +1088,21 @@
      "The message \"Saved PO [number] as ordered with PR-S3-11 Vendor.\" shows",
      "The PO number in the message is the work order's own number"
     ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "One PO is listed for the vendor, numbered with the work order's number: no inventory PO was made beside it."
+    ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 20)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-6941 (S3-R2 S3-R22)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-10-after-save-close-the-part-is-on-the-line-chosen-on-receive-a.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 20 (which PO a New PO with a work-order line becomes).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S3-R2",
    "S3-R22"
@@ -1170,6 +1191,7 @@
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S3-13 Battery\".",
    "Click \"Order\".",
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
@@ -1185,36 +1207,42 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S3-13 Battery\" is listed in the part sale's group and is not ticked"
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S3-13 Battery\" is ticked"
+     "\"PR-S3-13 Battery\" is listed in the part sale's group and is not ticked"
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S3-13 Battery\" leaves the Auth To Order tab"
+     "\"PR-S3-13 Battery\" is ticked"
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Purchase Orders list opens"
+     "\"PR-S3-13 Battery\" leaves the Auth To Order tab"
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "One PO is listed for the part sale",
      "Its PO number is exactly the part sale's number"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-6941 (S3-R2 S3-R18)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-4-part-sale-record-p2-1059-as-today-parts-notes-stats-finance-.png"
@@ -3361,15 +3389,16 @@
  {
   "key": "PR-S3-42",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006814,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
-  "title": "Add Part on PO detail for a two-line work order asks which line",
+  "title": "Add Part for a two-line work order asks which line and uses the job's own PO",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
    "Have a vendor created for this test, \"PR-S3-42 Vendor\".",
-   "Have a work order created for this test for customer \"PR-S3-42 Customer\", with two approved lines, \"PR-S3-42 Line A\" and \"PR-S3-42 Line B\".",
+   "Have a work order created for this test for customer \"PR-S3-42 Customer\", with two approved lines, \"PR-S3-42 Line A\" and \"PR-S3-42 Line B\", and no PO yet. Note its number.",
    "Have an ordered inventory PO created for this test with vendor \"PR-S3-42 Vendor\" and one line, part \"PR-S3-42 Filter\" (quantity 2), nothing received."
   ],
   "steps": [
@@ -3382,7 +3411,10 @@
    "Choose \"PR-S3-42 Line A\".",
    "Click \"Add Part\".",
    "Open the work order.",
-   "Click the \"Parts\" tab."
+   "Click the \"Parts\" tab.",
+   "Open \"Purchase Orders\".",
+   "Search for the work order's number.",
+   "Open that PO."
   ],
   "expected": [
    {
@@ -3431,7 +3463,8 @@
    {
     "step": 8,
     "results": [
-     "The dialog closes and \"PR-S3-42 Hose\" is a line on the PO"
+     "The dialog closes.",
+     "The open inventory PO still lists only \"PR-S3-42 Filter\"."
     ]
    },
    {
@@ -3445,10 +3478,28 @@
     "results": [
      "\"PR-S3-42 Hose\" is listed under \"PR-S3-42 Line A\" and not under \"PR-S3-42 Line B\""
     ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "One PO is listed, numbered with the work order's number."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "It lists \"PR-S3-42 Hose\" with quantity 1 and does not list \"PR-S3-42 Filter\"."
+    ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-6941 (S3-R27 S3-R26)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-6941, SV-13716 (S3-R27 S3-R26 S2-R29)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-11-add-part-on-a-po-that-already-has-lines-destination-is-chose.png",
    "build/po-receiving/design-2026-12-21/shots/flow2-2-6-save-close-with-a-work-order-destination-which-line-is-this-.png"
@@ -3956,6 +4007,7 @@
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S3-48 Cable\".",
    "Click \"Order\".",
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
@@ -3972,41 +4024,47 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S3-48 Cable\" is listed in the part sale's group"
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S3-48 Cable\" is ticked"
+     "\"PR-S3-48 Cable\" is listed in the part sale's group"
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S3-48 Cable\" leaves the Auth To Order tab"
+     "\"PR-S3-48 Cable\" is ticked"
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Purchase Orders list opens"
+     "\"PR-S3-48 Cable\" leaves the Auth To Order tab"
     ]
    },
    {
     "step": 6,
     "results": [
-     "Only one PO is listed for the part sale, numbered with the part sale's number"
+     "The Purchase Orders list opens"
     ]
    },
    {
     "step": 7,
     "results": [
+     "Only one PO is listed for the part sale, numbered with the part sale's number"
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "The PO shows two vendor orders: \"PR-S3-48 Vendor A\" with \"PR-S3-48 Battery\" and \"PR-S3-48 Vendor B\" with \"PR-S3-48 Cable\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-6941 (S3-R18 S3-R11)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-9-one-po-per-work-order-several-vendors-po-s2-1057-holds-a-nap.png"
@@ -4325,7 +4383,7 @@
  {
   "key": "PR-S4-01",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006825,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "With ordering required, approving a line puts its part on Auth To Order",
   "preconditions": [
@@ -4340,7 +4398,9 @@
    "Click \"Approve\" on \"PR-S4-1 Line\".",
    "Open \"Tasks\".",
    "Click the \"Auth To Order\" tab.",
-   "Click the \"Receive\" tab."
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S4-1 Radiator\" in \"Search\"."
   ],
   "expected": [
    {
@@ -4359,18 +4419,30 @@
    {
     "step": 3,
     "results": [
-     "\"PR-S4-1 Radiator\" is listed in the work order's group",
-     "Its tick box is not ticked"
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S4-1 Radiator\" is not listed on the Receive tab; the tab and its toolbar are shown"
+     "\"PR-S4-1 Radiator\" is listed in the work order's group",
+     "Its tick box is not ticked"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S4-1 Radiator\" is not on this tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R1 S4-R2 S4-R3 S4-N1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow10-10-5-work-order-s2-1042-a-line-waiting-for-authorization-shows-ap.png",
@@ -4389,7 +4461,7 @@
  {
   "key": "PR-S4-02",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006826,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "With ordering off, approving a part with no vendor sends it to Receive",
   "preconditions": [
@@ -4404,6 +4476,7 @@
    "Click \"Approve\" on \"PR-S4-2 Line\".",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Open \"Purchase Orders\".",
    "Search for the work order's number."
   ],
@@ -4425,24 +4498,30 @@
    {
     "step": 3,
     "results": [
-     "\"PR-S4-2 Hose\" is listed in the work order's group",
-     "It shows \"Vendor Missing\""
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens"
+     "\"PR-S4-2 Hose\" is listed in the work order's group",
+     "It shows \"Vendor Missing\""
     ]
    },
    {
     "step": 5,
     "results": [
+     "The Purchase Orders list opens"
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
      "One PO is listed for the work order, numbered with the work order's number"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R1 S4-R2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-3-work-order-parts-tab-with-ordering-off-no-order-button-parts.png",
@@ -4474,7 +4553,8 @@
   "steps": [
    "Authorize the part sale.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -4492,11 +4572,17 @@
    {
     "step": 3,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
      "\"PR-S4-3 Battery\" is listed in the part sale's group"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-4-tasks-with-ordering-off-requested-inventory-and-receive-no-a.png"
@@ -4558,7 +4644,7 @@
  {
   "key": "PR-S4-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006829,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Order on the work order orders only that part",
   "preconditions": [
@@ -4573,7 +4659,9 @@
    "Click \"Order\" in the \"PR-S4-5 Radiator\" row.",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
-   "Click the \"Auth To Order\" tab."
+   "Open each group that holds this test's parts, with the group's arrow.",
+   "Click the \"Auth To Order\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow."
   ],
   "expected": [
    {
@@ -4592,18 +4680,30 @@
    {
     "step": 3,
     "results": [
-     "\"PR-S4-5 Radiator\" is listed",
-     "\"PR-S4-5 Thermostat\" is not listed on the Receive tab"
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 4,
     "results": [
+     "\"PR-S4-5 Radiator\" is listed",
+     "\"PR-S4-5 Thermostat\" is not listed on the Receive tab"
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Auth To Order tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
      "\"PR-S4-5 Thermostat\" is listed and \"PR-S4-5 Radiator\" is not"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R15 S4-R6)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow10-10-4-work-order-s2-1057-parts-tab-as-today-parts-grouped-by-line-.png"
@@ -4619,7 +4719,7 @@
  {
   "key": "PR-S4-06",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006830,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "A part with no vendor can be ordered and gets its vendor in Receive",
   "preconditions": [
@@ -4634,6 +4734,7 @@
    "Click \"Order\" in the \"PR-S4-6 Hose\" row.",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S4-6 Hose\".",
    "Click \"Assign Vendor\".",
    "Choose \"PR-S4-6 Vendor\"."
@@ -4654,30 +4755,36 @@
    {
     "step": 3,
     "results": [
-     "\"PR-S4-6 Hose\" is listed",
-     "It shows \"Vendor Missing\""
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S4-6 Hose\" is ticked"
+     "\"PR-S4-6 Hose\" is listed",
+     "It shows \"Vendor Missing\""
     ]
    },
    {
     "step": 5,
     "results": [
-     "A vendor list opens"
+     "\"PR-S4-6 Hose\" is ticked"
     ]
    },
    {
     "step": 6,
     "results": [
+     "A vendor list opens"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "\"PR-S4-6 Hose\" shows \"PR-S4-6 Vendor\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R15)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-5-receive-with-ordering-off-a-part-with-no-vendor-shows-assign.png"
@@ -4692,7 +4799,7 @@
  {
   "key": "PR-S4-07",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006831,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Completing a line keeps its parts' Order button",
   "preconditions": [
@@ -4707,6 +4814,7 @@
    "Mark \"PR-S4-7 Line\" as completed.",
    "Open \"Tasks\".",
    "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Open the work order's Parts tab again.",
    "Click \"Order\" in the \"PR-S4-7 Belt\" row."
   ],
@@ -4727,23 +4835,29 @@
    {
     "step": 3,
     "results": [
-     "\"PR-S4-7 Belt\" is still listed in the work order's group"
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S4-7 Belt\" still shows \"Order\""
+     "\"PR-S4-7 Belt\" is still listed in the work order's group"
     ]
    },
    {
     "step": 5,
     "results": [
+     "\"PR-S4-7 Belt\" still shows \"Order\""
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
      "\"PR-S4-7 Belt\" shows \"Awaiting\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R19)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow10-10-4-work-order-s2-1057-parts-tab-as-today-parts-grouped-by-line-.png"
@@ -4820,7 +4934,7 @@
  {
   "key": "PR-S4-09",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006833,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "Order on Tasks orders only the ticked part and sends it to Receive",
   "preconditions": [
@@ -4835,7 +4949,8 @@
    "Open the work order's group.",
    "Tick \"PR-S4-9 Radiator\".",
    "Click \"Order\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -4861,11 +4976,17 @@
    {
     "step": 4,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "\"PR-S4-9 Radiator\" is listed on the Receive tab"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R6 S4-R3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-1-tasks-tick-auth-to-order-parts-across-work-orders-part-sale.png"
@@ -4954,13 +5075,15 @@
  {
   "key": "PR-S4-11",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006835,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
   "title": "A user who can receive but not order and a Draft work-order line",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View'. The role can receive this line but has no 'Work orders → Order parts' and no 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and does not have 'Work orders → Order parts'.",
    "Work at one location for the whole test.",
-   "Have a work order created for this test for customer \"PR-S4-11 Customer\" whose PO has a Draft line \"PR-S4-11 Hose\" (quantity 2) not yet ordered.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-S4-11 Vendor\".",
+   "Have a work order created for this test for customer \"PR-S4-11 Customer\" whose PO has a Draft line \"PR-S4-11 Hose\" (quantity 2, vendor \"PR-S4-11 Vendor\") not yet ordered.",
    "Start on the work order's PO detail page."
   ],
   "steps": [
@@ -4971,13 +5094,13 @@
    {
     "step": 1,
     "results": [
-     "Receive Parts opens"
+     "Receive Parts opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S4-11 Hose\" line shows as the PO answers (read-only, or not listed)"
+     "The \"PR-S4-11 Hose\" line shows as the PO answers (read-only, or not listed)."
     ]
    }
   ],
@@ -4987,7 +5110,7 @@
    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
   ],
   "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 24.",
+  "hold_reason": "Waiting on the PO, question 24",
   "basis": [
    "S4-R9"
   ],
@@ -6402,7 +6525,7 @@
  {
   "key": "PR-S5-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006858,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Removing an unplaced part from a Draft keeps the job's need",
   "preconditions": [
@@ -6418,7 +6541,8 @@
    "Click \"Remove Item\" on the \"PR-S5-5 Hose\" Draft line.",
    "Confirm the removal.",
    "Open \"Tasks\".",
-   "Click the \"Auth To Order\" tab."
+   "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -6442,11 +6566,17 @@
    {
     "step": 4,
     "results": [
+     "The Auth To Order tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "\"PR-S5-5 Hose\" is listed in the work order's group"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R3 S5-N3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-10-remove-this-item-from-the-po-confirmation.png"
@@ -6798,7 +6928,8 @@
    "Open the work order for \"PR-S5-11 Customer\".",
    "Click the \"Parts\" tab.",
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
-   "Click the \"Auth To Order\" tab."
+   "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -6839,11 +6970,17 @@
    {
     "step": 6,
     "results": [
+     "The Auth To Order tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "\"PR-S5-11 Filter\" is listed in the work order's group with quantity 4 and its own \"Order\" button."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R6 S5-R5 S5-E2) PRD Validation Q2",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"
@@ -6878,7 +7015,8 @@
    "Click \"Cancel\" in the confirmation.",
    "Open the work order's Parts tab.",
    "Open \"Tasks\".",
-   "Click the \"Auth To Order\" tab."
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S5-12 Filter\" in \"Search\"."
   ],
   "expected": [
    {
@@ -6917,12 +7055,17 @@
    {
     "step": 6,
     "results": [
-     "\"PR-S5-12 Filter\" is not listed in the work order's group",
-     "The Auth To Order tab is shown"
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S5-12 Filter\" is not on this tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R6 S5-E2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"
@@ -6938,7 +7081,7 @@
  {
   "key": "PR-S5-13",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006866,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Cancelling the only unit with the box cleared takes the part off the job",
   "preconditions": [
@@ -6956,7 +7099,8 @@
    "Open the PO's History.",
    "Open the work order's Parts tab.",
    "Open \"Tasks\".",
-   "Click the \"Auth To Order\" tab."
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S5-13 Rotor\" in \"Search\"."
   ],
   "expected": [
    {
@@ -7002,12 +7146,17 @@
    {
     "step": 7,
     "results": [
-     "\"PR-S5-13 Rotor\" is not listed",
-     "The Auth To Order tab is shown"
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S5-13 Rotor\" is not on this tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R6 S5-E4 S5-R11)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"
@@ -7024,7 +7173,7 @@
  {
   "key": "PR-S5-14",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006867,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "On a paid work order the tick box is locked and Order places the rest",
   "preconditions": [
@@ -7042,6 +7191,7 @@
    "Click \"Cancel\" in the confirmation.",
    "Open \"Tasks\".",
    "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S5-14 Filter\".",
    "Click \"Order\".",
    "Open the work order's PO again."
@@ -7077,29 +7227,35 @@
    {
     "step": 5,
     "results": [
-     "\"PR-S5-14 Filter\" is listed in the work order's group with quantity 4"
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S5-14 Filter\" is ticked"
+     "\"PR-S5-14 Filter\" is listed in the work order's group with quantity 4"
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"PR-S5-14 Filter\" leaves the Auth To Order tab"
+     "\"PR-S5-14 Filter\" is ticked"
     ]
    },
    {
     "step": 8,
     "results": [
+     "\"PR-S5-14 Filter\" leaves the Auth To Order tab"
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
      "The PO shows the 4 \"PR-S5-14 Filter\" on order again, not received"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-E3 S5-R6 S5-R24)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"
@@ -7197,7 +7353,7 @@
  {
   "key": "PR-S5-16",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006869,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Cancel from the Receive tab Status column",
   "preconditions": [
@@ -7205,7 +7361,7 @@
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-16 Vendor\".",
    "Have an inventory PO created for this test with vendor \"PR-S5-16 Vendor\" and one line \"PR-S5-16 Filter\" (quantity 10, cost $5.00), with 6 received on vendor invoice \"PR-S5-16 INV\" and 4 still to come.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Find \"PR-S5-16 Filter\".",
@@ -7235,7 +7391,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R5 S5-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"
@@ -7251,7 +7407,7 @@
  {
   "key": "PR-S5-17",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006870,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "A short receipt on an inventory PO asks no delivery status question",
   "preconditions": [
@@ -7267,7 +7423,8 @@
    "Type \"PR-S5-17 INV\" as the vendor invoice number.",
    "Save the receipt.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -7305,11 +7462,17 @@
    {
     "step": 6,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "\"PR-S5-17 Filter\" is listed with \"4 remaining\" and \"Cancel\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R5 S5-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png"
@@ -7325,48 +7488,57 @@
  {
   "key": "PR-S5-18",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006871,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
-  "title": "Cancel confirmed after another user received more",
+  "title": "Cancelling more than is still to come is refused after a teammate receives",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit'. Have a second user, \"PR-S5-18 User B\", with the same permissions.",
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-18 Vendor\".",
    "Have an inventory PO created for this test with vendor \"PR-S5-18 Vendor\" and one line \"PR-S5-18 Filter\" (quantity 10, cost $5.00), with 6 received on vendor invoice \"PR-S5-18 INV\" and 4 still to come.",
-   "Use two browsers, one signed in as each user, both on the PO's detail page."
+   "Have a second user \"PR-S5-18 Teammate\" with the same permissions, signed in in a second browser, with \"Receive Parts\" open on this PO, \"PR-S5-18 INV2\" typed as the vendor invoice number and 2 typed in \"Qty Received\", not saved yet.",
+   "In the first browser, start on the PO's detail page."
   ],
   "steps": [
    "In the first browser, click \"Cancel\" on the \"PR-S5-18 Filter\" line.",
-   "In the second browser, receive 2 more \"PR-S5-18 Filter\".",
-   "In the first browser, click \"Cancel\" in the confirmation."
+   "In the second browser, click \"Receive Parts (1)\".",
+   "In the first browser, click \"Cancel\" in the confirmation.",
+   "In the first browser, reload the page."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The confirmation asks to cancel 4"
+     "A confirmation titled \"Cancel the 4 PR-S5-18 Filter not yet received?\" opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The receipt saves with 8 received"
+     "The receipt saves: 8 received (6 + 2), 2 still to come."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Received units are not cancelled; the result is as the PO answers"
+     "\"The change could not be saved. Your entries are kept.\" shows with a \"Try Again\" button.",
+     "Nothing says the parts were cancelled."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The line shows 8 received and 2 still to come (10 − 8); none is cancelled."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 29)",
-  "refs": "SV-13718 (S5-N4)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13718 (S5-N4 S5-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 29.",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S5-N4"
   ],
@@ -7411,7 +7583,7 @@
  {
   "key": "PR-S5-20",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006873,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Remove Item sends a work-order part back to Auth To Order",
   "preconditions": [
@@ -7428,6 +7600,7 @@
    "Open the PO's History.",
    "Open \"Tasks\".",
    "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Open the work order's Parts tab."
   ],
   "expected": [
@@ -7460,18 +7633,24 @@
    {
     "step": 5,
     "results": [
-     "\"PR-S5-20 Hose\" is listed in the work order's group"
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"PR-S5-20 Hose\" is listed in the work order's group"
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"PR-S5-20 Hose\" shows a blue \"Order\" button",
      "It is not shown as \"Awaiting\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R25)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-10-remove-this-item-from-the-po-confirmation.png"
@@ -7486,7 +7665,7 @@
  {
   "key": "PR-S5-21",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006874,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "With ordering off, a removed part goes back to Receive",
   "preconditions": [
@@ -7501,7 +7680,8 @@
    "Click \"Remove Item\" on the \"PR-S5-21 Hose\" line.",
    "Click \"Remove Item\" in the confirmation.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -7525,11 +7705,17 @@
    {
     "step": 4,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "\"PR-S5-21 Hose\" is listed in the work order's group"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R25)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-10-remove-this-item-from-the-po-confirmation.png",
@@ -7545,7 +7731,7 @@
  {
   "key": "PR-S5-22",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006875,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Removing a part whose line awaits approval sends it to Requested",
   "preconditions": [
@@ -7560,7 +7746,8 @@
    "Click \"Remove Item\" on the \"PR-S5-22 Mirror\" line.",
    "Click \"Remove Item\" in the confirmation.",
    "Open \"Tasks\".",
-   "Click the \"Requested\" tab."
+   "Click the \"Requested\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -7584,11 +7771,17 @@
    {
     "step": 4,
     "results": [
+     "The Requested tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "\"PR-S5-22 Mirror\" is listed in the work order's group"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R25)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-10-remove-this-item-from-the-po-confirmation.png"
@@ -7783,7 +7976,7 @@
  {
   "key": "PR-S5-27",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006880,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "On a Complete work order a removed part can be ordered again",
   "preconditions": [
@@ -7800,6 +7993,7 @@
    "Click \"Remove Item\" in the confirmation.",
    "Open \"Tasks\".",
    "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S5-27 Hose\".",
    "Click \"Order\"."
   ],
@@ -7825,23 +8019,29 @@
    {
     "step": 4,
     "results": [
-     "\"PR-S5-27 Hose\" is listed in the work order's group"
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S5-27 Hose\" is ticked"
+     "\"PR-S5-27 Hose\" is listed in the work order's group"
     ]
    },
    {
     "step": 6,
     "results": [
+     "\"PR-S5-27 Hose\" is ticked"
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "\"PR-S5-27 Hose\" leaves the Auth To Order tab and is on the Receive tab"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R24 S5-R25)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-10-remove-this-item-from-the-po-confirmation.png"
@@ -8295,6 +8495,7 @@
    "Click \"Delete PO\" in the confirmation.",
    "Open \"Tasks\".",
    "Click the \"Auth To Order\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Open \"Vendor Invoices\".",
    "Open \"PR-S5-36 INV\".",
    "Open the work order's Parts tab."
@@ -8328,31 +8529,37 @@
    {
     "step": 5,
     "results": [
-     "\"PR-S5-36 Oil Filter\" and \"PR-S5-36 Air Filter\" are listed in the work order's group"
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Vendor Invoices list opens"
+     "\"PR-S5-36 Oil Filter\" and \"PR-S5-36 Air Filter\" are listed in the work order's group"
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The Vendor Invoices list opens"
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "\"PR-S5-36 Radiator\" is still listed on the invoice",
      "Its total still reads $250.00 (1 × $250.00)"
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "\"PR-S5-36 Radiator\" is still received",
      "\"PR-S5-36 Oil Filter\" and \"PR-S5-36 Air Filter\" show a blue \"Order\" button, not \"Awaiting\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R14 S5-R13)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png"
@@ -8767,7 +8974,9 @@
    "Click \"Delete PO\" in the confirmation.",
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Click the \"Receive\" tab.",
+   "Type \"PR-S5-42 Hose\" in \"Search\".",
    "Open work order S2-48295.",
    "Click the \"Parts\" tab."
   ],
@@ -8799,30 +9008,42 @@
    {
     "step": 5,
     "results": [
-     "\"PR-S5-42 Hose\" is listed in the work order's group with an \"Order\" button."
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S5-42 Hose\" is not listed, while the tab itself shows."
+     "\"PR-S5-42 Hose\" is listed in the work order's group with an \"Order\" button."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The work order opens."
+     "The Receive tab opens."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S5-42 Hose\" is not on this tab."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "\"PR-S5-42 Radiator\" is still received.",
      "\"PR-S5-42 Hose\" shows a blue \"Order\" button, not \"Awaiting\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R14) SV-13728 (S15-R31 S15-R5) PRD Validation Q3",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-8-delete-po-delete-po-a-plain-confirmation.png"
@@ -8841,7 +9062,7 @@
  {
   "key": "PR-S5-43",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006896,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Undo Placement on Tasks returns only the ticked part",
   "preconditions": [
@@ -8850,7 +9071,7 @@
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-43 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-43 Customer\" with one approved line holding \"PR-S5-43 Radiator\" and \"PR-S5-43 Thermostat\" (vendor \"PR-S5-43 Vendor\"), both ordered on the same vendor order, nothing received.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-43 Radiator\".",
@@ -8859,6 +9080,7 @@
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Open the work order's PO from \"Purchase Orders\"."
   ],
   "expected": [
@@ -8899,11 +9121,17 @@
    {
     "step": 6,
     "results": [
-     "\"PR-S5-43 Radiator\" is listed in the work order's group"
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "\"PR-S5-43 Radiator\" is listed in the work order's group"
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "\"PR-S5-43 Radiator\" shows \"Draft\"",
      "\"PR-S5-43 Thermostat\" shows \"Ordered\"",
@@ -8911,7 +9139,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R16 S5-R17 S5-R2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -8928,7 +9156,7 @@
  {
   "key": "PR-S5-44",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006897,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Undoing the last placed line puts the vendor order back to Draft",
   "preconditions": [
@@ -8937,7 +9165,7 @@
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-44 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-44 Customer\" with one approved line holding \"PR-S5-44 Radiator\" (vendor \"PR-S5-44 Vendor\"), ordered alone on its vendor order, nothing received.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-44 Radiator\".",
@@ -8993,7 +9221,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R17 S5-R16 S5-R2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png",
@@ -9011,7 +9239,7 @@
  {
   "key": "PR-S5-45",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006898,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "An undone part on a line awaiting approval with a sell price leaves Tasks",
   "preconditions": [
@@ -9020,7 +9248,7 @@
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-45 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-45 Customer\" with line \"PR-S5-45 Line\" holding \"PR-S5-45 Mirror\" (description, quantity 1, sell price $90.00, vendor \"PR-S5-45 Vendor\"), ordered, nothing received, and the line's approval since taken back.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-45 Mirror\".",
@@ -9029,6 +9257,7 @@
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Click the \"Requested\" tab.",
+   "Type \"PR-S5-45 Mirror\" in \"Search\".",
    "Open the work order's PO from \"Purchase Orders\"."
   ],
   "expected": [
@@ -9065,18 +9294,23 @@
    {
     "step": 6,
     "results": [
-     "\"PR-S5-45 Mirror\" is not listed",
-     "The Requested tab is shown"
+     "The Requested tab opens."
     ]
    },
    {
     "step": 7,
     "results": [
+     "\"No parts match your search.\" shows: \"PR-S5-45 Mirror\" is not on this tab."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "The PO still lists \"PR-S5-45 Mirror\" as \"Draft\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9091,7 +9325,7 @@
  {
   "key": "PR-S5-46",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006899,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "An undone part on a line awaiting approval without a price is Requested",
   "preconditions": [
@@ -9100,7 +9334,7 @@
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S5-46 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-46 Customer\" with line \"PR-S5-46 Line\" holding \"PR-S5-46 Mirror\" (quantity 1, no sell price, vendor \"PR-S5-46 Vendor\"), ordered, nothing received, and the line's approval since taken back.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-46 Mirror\".",
@@ -9108,7 +9342,8 @@
    "Type \"PR-S5-46 Not approved\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
-   "Click the \"Requested\" tab."
+   "Click the \"Requested\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -9144,11 +9379,17 @@
    {
     "step": 6,
     "results": [
+     "The Requested tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "\"PR-S5-46 Mirror\" is listed in the work order's group"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9163,7 +9404,7 @@
  {
   "key": "PR-S5-47",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006900,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "With ordering off, an undone part stays on the Receive tab as Draft",
   "preconditions": [
@@ -9172,7 +9413,7 @@
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S5-47 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-47 Customer\" with an approved line whose part \"PR-S5-47 Hose\" (vendor \"PR-S5-47 Vendor\") was added with \"Add Part\" on its PO and placed with \"Order\" there, nothing received.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-47 Hose\".",
@@ -9220,7 +9461,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9235,7 +9476,7 @@
  {
   "key": "PR-S5-48",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006901,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "An undone inventory part stays Draft and off the Inventory tab when covered",
   "preconditions": [
@@ -9243,7 +9484,7 @@
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-48 Vendor\".",
    "Have a tracked inventory part created for this test, \"PR-S5-48 Wiper\", with Min 4, Max 10, Total Qty 1 and vendor \"PR-S5-48 Vendor\", ordered 6 from the Inventory tab, nothing received.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-48 Wiper\".",
@@ -9252,6 +9493,7 @@
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
    "Click the \"Inventory\" tab.",
+   "Type \"PR-S5-48 Wiper\" in \"Search\".",
    "Open the inventory PO from \"Purchase Orders\"."
   ],
   "expected": [
@@ -9288,18 +9530,23 @@
    {
     "step": 6,
     "results": [
-     "\"PR-S5-48 Wiper\" is not listed (1 in stock + 0 on order + 6 on draft PO = 7, above Min 4)",
-     "The Inventory tab is shown"
+     "The Inventory tab opens."
     ]
    },
    {
     "step": 7,
     "results": [
+     "\"No parts match your search.\" shows: \"PR-S5-48 Wiper\" is not on this tab (1 in stock + 0 on order + 6 on draft PO = 7, above Min 4)."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "\"PR-S5-48 Wiper\" is still on the PO as a Draft line of 6"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R18)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9314,7 +9561,7 @@
  {
   "key": "PR-S5-49",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006902,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "An undone inventory part below Min shows On draft PO on the Inventory tab",
   "preconditions": [
@@ -9322,7 +9569,7 @@
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-49 Vendor\".",
    "Have a tracked inventory part created for this test, \"PR-S5-49 Wiper\", with Min 4, Max 10, Total Qty 1 and vendor \"PR-S5-49 Vendor\", ordered 2 from the Inventory tab, nothing received.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-49 Wiper\".",
@@ -9330,7 +9577,8 @@
    "Type \"PR-S5-49 Not sent\" in \"Reason\".",
    "Tick \"No order was given to the vendor for these parts.\"",
    "Click \"Undo Placement\" in the dialog.",
-   "Click the \"Inventory\" tab."
+   "Click the \"Inventory\" tab.",
+   "Open the vendor's group with its arrow."
   ],
   "expected": [
    {
@@ -9366,12 +9614,18 @@
    {
     "step": 6,
     "results": [
+     "The Inventory tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "\"PR-S5-49 Wiper\" is listed (1 + 0 + 2 = 3, at or below Min 4)",
      "Its On draft PO reads 2 and its On order reads 0"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R18)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9386,7 +9640,7 @@
  {
   "key": "PR-S5-50",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006903,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Undo Placement is disabled when the user cannot undo every ticked part",
   "preconditions": [
@@ -9396,7 +9650,7 @@
    "Have a vendor created for this test, \"PR-S5-50 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-50 Customer\" with \"PR-S5-50 Radiator\" (vendor \"PR-S5-50 Vendor\") ordered, nothing received.",
    "Have a part sale created for this test for customer \"PR-S5-50 Buyer\" with \"PR-S5-50 Battery\" (vendor \"PR-S5-50 Vendor\") ordered, nothing received.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-50 Radiator\".",
@@ -9423,7 +9677,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R19)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9438,7 +9692,7 @@
  {
   "key": "PR-S5-51",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006904,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Undo Placement is blocked once the vendor order has received parts",
   "preconditions": [
@@ -9446,7 +9700,7 @@
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-51 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-51 Customer\" whose vendor order from \"PR-S5-51 Vendor\" holds \"PR-S5-51 Filter\" (1 of 2 received) and \"PR-S5-51 Hose\" (nothing received).",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-51 Hose\".",
@@ -9475,7 +9729,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-N5 S5-N1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9491,7 +9745,7 @@
  {
   "key": "PR-S5-52",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006905,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Without Delete permission the blocked tooltip shows its first sentence only",
   "preconditions": [
@@ -9500,7 +9754,7 @@
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-52 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-52 Customer\" whose vendor order from \"PR-S5-52 Vendor\" holds \"PR-S5-52 Filter\" (1 of 2 received) and \"PR-S5-52 Hose\" (nothing received).",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-52 Hose\".",
@@ -9521,7 +9775,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-N5)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9536,7 +9790,7 @@
  {
   "key": "PR-S5-53",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006906,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Parts sent to Receive on approval show the approval tooltip on Undo",
   "preconditions": [
@@ -9545,7 +9799,7 @@
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S5-53 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-53 Customer\" with an approved line holding \"PR-S5-53 Hose\" (vendor \"PR-S5-53 Vendor\"), which went to the Receive tab on approval.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-53 Hose\".",
@@ -9566,7 +9820,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-N6 S5-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9582,7 +9836,7 @@
  {
   "key": "PR-S5-54",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006907,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "When several reasons apply, Undo shows only the first tooltip",
   "preconditions": [
@@ -9594,7 +9848,7 @@
    "Have a work order created for this test for customer \"PR-S5-54 Customer\" with an approved line holding \"PR-S5-54 Hose\" (vendor \"PR-S5-54 Vendor\"), which went to the Receive tab on approval.",
    "Have a part sale created for this test for customer \"PR-S5-54 Buyer\" with \"PR-S5-54 Battery\" (vendor \"PR-S5-54 Vendor\") placed, nothing received.",
    "Have a second work order created for this test for customer \"PR-S5-54 Customer B\" whose vendor order from \"PR-S5-54 Vendor\" holds \"PR-S5-54 Filter\" (1 of 2 received) and \"PR-S5-54 Clamp\" (nothing received).",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-54 Hose\".",
@@ -9642,7 +9896,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-N6 S5-R19 S5-N5)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9659,7 +9913,7 @@
  {
   "key": "PR-S5-55",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006908,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "A failed Undo Placement on Tasks keeps the part placed",
   "preconditions": [
@@ -9668,7 +9922,7 @@
    "Use a computer where you can turn the network connection off and on (Wi-Fi switch or network cable).",
    "Have a vendor created for this test, \"PR-S5-55 Vendor\".",
    "Have a work order created for this test for customer \"PR-S5-55 Customer\" with \"PR-S5-55 Radiator\" (vendor \"PR-S5-55 Vendor\") ordered, nothing received.",
-   "Start on \"Tasks\" on the \"Receive\" tab."
+   "Start on \"Tasks\" on the \"Receive\" tab, and open the group that holds this test's parts with its arrow (groups start closed)."
   ],
   "steps": [
    "Tick \"PR-S5-55 Radiator\".",
@@ -9732,7 +9986,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
@@ -9958,7 +10212,7 @@
  {
   "key": "PR-S5-59",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006912,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "Double-clicking Cancel in the confirmation cancels once",
   "preconditions": [
@@ -9974,7 +10228,8 @@
    "Double-click \"Cancel\" in the confirmation.",
    "Open the PO's History.",
    "Open \"Tasks\".",
-   "Click the \"Auth To Order\" tab."
+   "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -10006,11 +10261,17 @@
    {
     "step": 5,
     "results": [
+     "The Auth To Order tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
      "\"PR-S5-59 Filter\" is listed once with quantity 4, not 8"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R5 S5-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"
@@ -10026,7 +10287,7 @@
  {
   "key": "PR-S5-60",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006913,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
   "title": "A PO with one vendor order still waiting is not Fulfilled",
   "preconditions": [
@@ -10040,7 +10301,8 @@
    "Click \"Cancel\" on the \"PR-S5-60 Filter\" line.",
    "Click \"Cancel\" in the confirmation.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow."
   ],
   "expected": [
    {
@@ -10067,12 +10329,18 @@
    {
     "step": 4,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "\"PR-S5-60 Filter\" is not listed",
      "\"PR-S5-60 Hose\" is still listed"
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"

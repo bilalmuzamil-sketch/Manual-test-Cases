@@ -2,7 +2,7 @@
  {
   "key": "PR-S13-01",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007174,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Two POs from one vendor save as one vendor invoice",
   "preconditions": [
@@ -16,6 +16,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick the \"PR-S13-01 Radiator\" row.",
    "Tick the \"PR-S13-01 Filter\" row.",
    "Click \"Receive\".",
@@ -35,23 +36,29 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists both parts."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists both parts."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The filter row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The filter row is ticked."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "Receive Parts opens with both parts in one table.",
      "Under the radiator's description, a line shows its work order and its PO.",
@@ -59,25 +66,25 @@
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "\"Vendor Invoice #\" shows \"PR-S13-01-INV\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The receipt saves with no error."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The list shows exactly one row for \"PR-S13-01-INV\".",
      "Its \"Order number\" reads \"Multiple orders\".",
@@ -85,7 +92,7 @@
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The vendor invoice page lists both POs.",
      "The radiator line shows its work order as its destination.",
@@ -95,7 +102,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R1 S13-R2 S13-R7 S13-R8 S13-R15 S13-R17)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png",
@@ -117,7 +124,7 @@
  {
   "key": "PR-S13-02",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007175,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Work order, part sale and inventory POs on one vendor invoice",
   "preconditions": [
@@ -132,6 +139,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick the \"PR-S13-02 Radiator\" row.",
    "Tick the \"PR-S13-02 Pads\" row.",
    "Tick the \"PR-S13-02 Filter\" row.",
@@ -150,48 +158,54 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the three parts."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists the three parts."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The pads row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The filter row is ticked."
+     "The pads row is ticked."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The filter row is ticked."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "Receive Parts opens with the three parts in one table.",
      "Subtotal reads $560.00 ($300.00 + $160.00 + 4 × $25.00)."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "\"Vendor Invoice #\" shows \"PR-S13-02-INV\"."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The receipt saves with no error."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The vendor invoice page lists all three POs.",
      "The radiator line shows the work order, the pads line shows the part sale, and the filter line shows \"Inventory\".",
@@ -199,7 +213,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R17 S13-R7 S13-R15)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png",
@@ -217,7 +231,7 @@
  {
   "key": "PR-S13-03",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007176,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Vendor invoice number takes 100 characters and refuses the 101st",
   "preconditions": [
@@ -230,6 +244,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-03 Radiator\" row.",
    "Click \"Receive\".",
    "Type 1 in \"Qty Received\".",
@@ -247,50 +262,56 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the radiator."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-03 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-03 Radiator\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Qty Received\" shows 1."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"Qty Received\" shows 1."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The message \"Vendor invoice number can be at most 100 characters.\" shows.",
      "\"Qty Received\" still shows 1."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The message goes away.",
      "The field shows 100 characters."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The receipt saves.",
      "Vendor Invoices lists the invoice under the full 100-character number."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png"
@@ -305,7 +326,7 @@
  {
   "key": "PR-S13-04",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007177,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Same invoice number from two vendors saves as two vendor invoices",
   "preconditions": [
@@ -320,6 +341,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-04 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-04-123\" in \"Vendor Invoice #\".",
@@ -339,59 +361,65 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-04 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-04 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "No \"Add to vendor invoice\" question appears."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves with no question about a duplicate."
+     "No \"Add to vendor invoice\" question appears."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves with no question about a duplicate."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The list shows two rows numbered \"PR-S13-04-123\": one for \"PR-S13-04 Napa\" at $300.00 and one for \"PR-S13-04 Fleet\" at $160.00."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "QuickBooks shows a bill numbered \"PR-S13-04-123\" for \"PR-S13-04 Napa\" at $300.00."
+     "The list shows two rows numbered \"PR-S13-04-123\": one for \"PR-S13-04 Napa\" at $300.00 and one for \"PR-S13-04 Fleet\" at $160.00."
     ]
    },
    {
     "step": 10,
     "results": [
+     "QuickBooks shows a bill numbered \"PR-S13-04-123\" for \"PR-S13-04 Napa\" at $300.00."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
      "QuickBooks shows a separate bill numbered \"PR-S13-04-123\" for \"PR-S13-04 Fleet\" at $160.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R3 S13-R4 S13-R14)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
@@ -408,7 +436,7 @@
  {
   "key": "PR-S13-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007178,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "QuickBooks bill number keeps the last 21 characters",
   "preconditions": [
@@ -421,6 +449,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-05 Radiator\" row.",
    "Click \"Receive\".",
    "Type \"ABCDEFGHIJ-0123456789-KLMNOPQR\" (30 characters) in \"Vendor Invoice #\".",
@@ -437,42 +466,48 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the radiator."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-05 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-05 Radiator\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows all 30 characters."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The field shows all 30 characters."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The receipt saves.",
      "Vendor Invoices shows the full number \"ABCDEFGHIJ-0123456789-KLMNOPQR\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
-     "One bill for $75.00 is listed with the bill number \"-0123456789-KLMNOPQR\" (the last 21 characters)."
+     "One bill for $75.00 is listed with the bill number \"J-0123456789-KLMNOPQR\" (the last 21 characters)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R3)",
   "pictures": [],
   "held": false,
@@ -521,7 +556,7 @@
  {
   "key": "PR-S13-07",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007180,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Same vendor and number at this location asks to add to it",
   "preconditions": [
@@ -535,6 +570,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-07 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-07-INV\" in \"Vendor Invoice #\".",
@@ -553,29 +589,35 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-07 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-07 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-07-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The field shows \"PR-S13-07-INV\"."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "A dialog titled \"Add to vendor invoice PR-S13-07-INV?\" opens.",
      "It reads \"Vendor invoice PR-S13-07-INV from PR-S13-07 Vendor already exists. These parts will be added to it.\"",
@@ -584,25 +626,25 @@
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The dialog closes and the receipt saves."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The list still shows only one row for \"PR-S13-07-INV\", total $350.00 ($200.00 + $150.00), with \"Multiple orders\" in \"Order number\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R4 S13-R10 S13-R5 S13-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
@@ -620,7 +662,7 @@
  {
   "key": "PR-S13-08",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007181,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Cancel on Add to vendor invoice adds nothing",
   "preconditions": [
@@ -634,6 +676,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-08 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-08-INV\" in \"Vendor Invoice #\".",
@@ -651,49 +694,55 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-08 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-08 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-08-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"Add to vendor invoice PR-S13-08-INV?\" dialog opens."
+     "The field shows \"PR-S13-08-INV\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The \"Add to vendor invoice PR-S13-08-INV?\" dialog opens."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The dialog closes.",
      "Receive Parts is still open with \"PR-S13-08-INV\" in \"Vendor Invoice #\"."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The vendor invoice still lists only the radiator, total $200.00.",
      "The pads are not on it."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R10 S13-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
@@ -709,7 +758,7 @@
  {
   "key": "PR-S13-09",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007182,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Adding to a vendor invoice adds the typed tax and freight",
   "preconditions": [
@@ -724,6 +773,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-09 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-09-INV\" in \"Vendor Invoice #\".",
@@ -747,84 +797,90 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-09 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-09 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-09-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Tax box opens for typing."
+     "The field shows \"PR-S13-09-INV\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Tax shows $2.50."
+     "The Tax box opens for typing."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The freight box opens."
+     "Tax shows $2.50."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Vendor Freight Amount\" shows 3.00."
+     "The freight box opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "\"Split evenly\" is chosen."
+     "\"Vendor Freight Amount\" shows 3.00."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "\"Split evenly\" is chosen."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "The receipt summary shows a Freight row of $3.00.",
      "Total reads $155.50 ($150.00 + $2.50 + $3.00)."
     ]
    },
    {
-    "step": 12,
+    "step": 13,
     "results": [
      "The \"Add to vendor invoice PR-S13-09-INV?\" dialog shows the new total $370.50 ($215.00 + $155.50)."
     ]
    },
    {
-    "step": 13,
+    "step": 14,
     "results": [
      "The receipt saves."
     ]
    },
    {
-    "step": 14,
+    "step": 15,
     "results": [
      "The summary shows Subtotal $350.00 ($200.00 + $150.00), Tax $12.50 ($10.00 + $2.50), Freight $8.00 ($5.00 + $3.00) and Total $370.50."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R4 S13-R10 S13-R68)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png",
@@ -842,7 +898,7 @@
  {
   "key": "PR-S13-10",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007183,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Adding to a vendor invoice keeps its saved invoice date",
   "preconditions": [
@@ -857,6 +913,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-10 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-10-INV\" in \"Vendor Invoice #\".",
@@ -875,60 +932,66 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-10 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-10 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-10-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Invoice Date\" shows 12/10/2026."
+     "The field shows \"PR-S13-10-INV\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The \"Add to vendor invoice PR-S13-10-INV?\" dialog opens."
+     "\"Invoice Date\" shows 12/10/2026."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The receipt saves."
+     "The \"Add to vendor invoice PR-S13-10-INV?\" dialog opens."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The vendor invoice's Invoice Date still reads 12/01/2026.",
      "Both the radiator and the pads are listed."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 59)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
   ],
-  "held": true,
-  "hold_reason": "question 59: S13-R4 keeps the saved invoice date when a receipt with another date is added, while S6-R25 refuses different dates on the bulk page; which applies on Receive Parts is not confirmed.",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S13-R4"
   ],
@@ -937,7 +1000,7 @@
  {
   "key": "PR-S13-11",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007184,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Duplicate check ignores letter case and surrounding spaces",
   "preconditions": [
@@ -951,6 +1014,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-11 Pads\" row.",
    "Click \"Receive\".",
    "Type \" PR-S13-11-inv \" (a space, the number in lower case, a space) in \"Vendor Invoice #\".",
@@ -966,35 +1030,41 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-11 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-11 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows the typed text."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
+     "The field shows the typed text."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "The \"Add to vendor invoice PR-S13-11-INV?\" dialog opens, naming the saved invoice \"PR-S13-11-INV\" from \"PR-S13-11 Vendor\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R4 S13-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
@@ -1010,7 +1080,7 @@
  {
   "key": "PR-S13-12",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007185,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Add to vendor invoice shows no total without See Financial Data",
   "preconditions": [
@@ -1024,6 +1094,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-12 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-12-INV\" in \"Vendor Invoice #\".",
@@ -1039,36 +1110,42 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-12 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with no Cost, Sell or Total column and no Tax row."
+     "The \"PR-S13-12 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-12-INV\"."
+     "Receive Parts opens with no Cost, Sell or Total column and no Tax row."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The field shows \"PR-S13-12-INV\"."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The \"Add to vendor invoice PR-S13-12-INV?\" dialog opens with its text \"Vendor invoice PR-S13-12-INV from PR-S13-12 Vendor already exists. These parts will be added to it.\"",
      "The dialog shows no total amount."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R10 S16-R5)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png",
@@ -1267,7 +1344,7 @@
  {
   "key": "PR-S13-15",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007188,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "A paid vendor invoice number cannot take more parts",
   "preconditions": [
@@ -1281,6 +1358,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-15 Pads\" row.",
    "Click \"Receive\".",
    "Type 1 in \"Qty Received\".",
@@ -1300,35 +1378,41 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-15 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-15 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Qty Received\" shows 1."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-15-INV\"."
+     "\"Qty Received\" shows 1."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-15-INV\"."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "Under \"Vendor Invoice #\", \"Vendor invoice already exists\" shows with \"Vendor invoice PR-S13-15-INV from PR-S13-15 Vendor can't take more parts. Correct the number.\"",
      "An \"Open existing invoice\" link shows.",
@@ -1337,25 +1421,25 @@
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "A tooltip reads \"Vendor invoice PR-S13-15-INV from PR-S13-15 Vendor can't take more parts. Correct the number.\""
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The vendor invoice page for \"PR-S13-15-INV\" opens, showing Paid and the radiator only."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "Receive Parts opens again with the pads, \"Qty Received\" 1 and \"PR-S13-15-INV\" still entered."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R72 S13-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4a-state-a-paid-or-closed-period-vendor-invoice-number-is-block.png"
@@ -1371,7 +1455,7 @@
  {
   "key": "PR-S13-16",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007189,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "A closed-period vendor invoice number cannot take more parts",
   "preconditions": [
@@ -1386,6 +1470,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-16 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-16-INV\" in \"Vendor Invoice #\".",
@@ -1401,29 +1486,35 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-16 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-16 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-16-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-16-INV\"."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"Vendor invoice already exists\" shows with \"Vendor invoice PR-S13-16-INV from PR-S13-16 Vendor can't take more parts. Correct the number.\"",
      "\"Receive Parts\" is disabled.",
@@ -1431,7 +1522,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R72 S13-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4a-state-a-paid-or-closed-period-vendor-invoice-number-is-block.png"
@@ -1447,7 +1538,7 @@
  {
   "key": "PR-S13-17",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007190,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Bulk receive page refuses a number that cannot take more parts",
   "preconditions": [
@@ -1464,7 +1555,8 @@
    "Type \"PR-S13-17-INV\" in \"Vendor Invoice #\" on the vendor card.",
    "Click \"Receive Selected\" at the bottom of the page.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -1507,11 +1599,17 @@
    {
     "step": 7,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "The 5 filters are still listed as waiting to be received."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R72 S13-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-5-bulk-receive-page-as-updated-this-year-sv-14242-vendor-cards.png"
@@ -1527,9 +1625,9 @@
  {
   "key": "PR-S13-18",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007191,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
-  "title": "Changing a saved vendor invoice number to an existing one",
+  "title": "Changing a saved vendor invoice number to an existing one is refused",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
    "Work at one location for the whole test.",
@@ -1540,7 +1638,9 @@
    "Open vendor invoice \"PR-S13-18-B\" from \"Vendor Invoices\".",
    "Click \"Edit Vendor Invoice\".",
    "Change the invoice number to \"PR-S13-18-A\".",
-   "Click \"Save Vendor Invoice\"."
+   "Click \"Save Vendor Invoice\".",
+   "Go to \"Vendor Invoices\".",
+   "Search \"PR-S13-18-\"."
   ],
   "expected": [
    {
@@ -1564,17 +1664,29 @@
    {
     "step": 4,
     "results": [
-     "The save is refused and \"PR-S13-18-B\" keeps its number and its $50.00 total."
+     "The save is refused."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Two rows show: \"PR-S13-18-A\" at $100.00 and \"PR-S13-18-B\" at $50.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 60)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R72 S13-R61)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-2-edit-vendor-invoice-save-vendor-invoice-and-save-correction-.png"
   ],
-  "held": true,
-  "hold_reason": "question 60: S13-R72 says changing a saved invoice's number or vendor to an existing one is blocked, while S13-R61 says the S13-R4 check (which asks to add) runs on edit; which happens, and its message, is not stated.",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S13-R72",
    "S13-R61"
@@ -1584,7 +1696,7 @@
  {
   "key": "PR-S13-19",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007192,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Continue Receiving brings the second radiator onto the same invoice",
   "preconditions": [
@@ -1601,7 +1713,7 @@
    "Click the row's \"⋮\".",
    "Click \"Continue Receiving\".",
    "Type 1 in \"Qty Received\" for the radiator.",
-   "Click \"Receive Parts\".",
+   "Click \"Save to Saved Invoice (1)\".",
    "Search \"PR-S13-19-INV\" again in \"Vendor Invoices\"."
   ],
   "expected": [
@@ -1649,7 +1761,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-N5 S13-N3 S13-R5 S13-R56)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png",
@@ -1929,7 +2041,7 @@
  {
   "key": "PR-S13-24",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007197,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Two users receiving onto one vendor invoice record each quantity once",
   "preconditions": [
@@ -1944,12 +2056,14 @@
   "steps": [
    "In browser 1, open \"Tasks\".",
    "In browser 1, click the \"Receive\" tab.",
+   "In browser 1, open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the radiators.",
    "Click \"Receive\".",
    "In browser 1, type 2 in \"Qty Received\".",
    "In browser 1, type \"PR-S13-24-INV\" in \"Vendor Invoice #\".",
    "In browser 2, open \"Tasks\".",
    "In browser 2, click the \"Receive\" tab.",
+   "In browser 2, open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the hoses.",
    "Click \"Receive\".",
    "In browser 2, type 3 in \"Qty Received\".",
@@ -1969,96 +2083,108 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The row for the radiators is ticked."
+     "This test's parts show."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Browser 1 shows the radiators."
+     "The row for the radiators is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Qty Received\" shows 2."
+     "Browser 1 shows the radiators."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-24-INV\"."
+     "\"Qty Received\" shows 2."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Tasks opens."
+     "\"Vendor Invoice #\" shows \"PR-S13-24-INV\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The row for the hoses is ticked."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 10,
     "results": [
-     "Browser 2 shows the hoses."
+     "This test's parts show."
     ]
    },
    {
     "step": 11,
     "results": [
-     "\"Qty Received\" shows 3."
+     "The row for the hoses is ticked."
     ]
    },
    {
     "step": 12,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-24-INV\"."
+     "Browser 2 shows the hoses."
     ]
    },
    {
     "step": 13,
     "results": [
-     "Browser 1 saves the receipt."
+     "\"Qty Received\" shows 3."
     ]
    },
    {
     "step": 14,
     "results": [
-     "Browser 2 shows the \"Add to vendor invoice PR-S13-24-INV?\" dialog (or the refresh alert), with the hose entries still filled in."
+     "\"Vendor Invoice #\" shows \"PR-S13-24-INV\"."
     ]
    },
    {
     "step": 15,
     "results": [
-     "The receipt saves."
+     "Browser 1 saves the receipt."
     ]
    },
    {
     "step": 16,
+    "results": [
+     "Browser 2 shows the \"Add to vendor invoice PR-S13-24-INV?\" dialog (or the refresh alert), with the hose entries still filled in."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 18,
     "results": [
      "One vendor invoice \"PR-S13-24-INV\" lists 2 radiators and 3 hoses, each quantity once.",
      "Total reads $230.00 (2 × $100.00 + 3 × $10.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-N1 S13-R11 S13-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
@@ -2075,7 +2201,7 @@
  {
   "key": "PR-S13-25",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007198,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Double-clicking Add to Vendor Invoice adds the parts once",
   "preconditions": [
@@ -2089,6 +2215,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-25 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-25-INV\" in \"Vendor Invoice #\".",
@@ -2106,48 +2233,54 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the pads."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-25 Pads\" row is ticked."
+     "The Receive tab lists the pads."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The \"PR-S13-25 Pads\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-25-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"Add to vendor invoice PR-S13-25-INV?\" dialog opens."
+     "\"Vendor Invoice #\" shows \"PR-S13-25-INV\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves once."
+     "The \"Add to vendor invoice PR-S13-25-INV?\" dialog opens."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The receipt saves once."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The pads are listed once, quantity 1.",
      "Total reads $350.00 ($200.00 + $150.00), not $500.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R5 S13-N1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
@@ -2163,7 +2296,7 @@
  {
   "key": "PR-S13-26",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007199,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Tax and vendor charges show as soon as Receive Parts opens",
   "preconditions": [
@@ -2175,6 +2308,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-26 Radiator\" row.",
    "Click \"Receive\".",
    "Click \"+ Vendor charge\".",
@@ -2190,35 +2324,41 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the radiator."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-26 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with a \"Tax\" row and a \"+ Vendor charge\" link at the bottom."
+     "The \"PR-S13-26 Radiator\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "A charge row appears with a name box, an amount box and a trash icon."
+     "Receive Parts opens with a \"Tax\" row and a \"+ Vendor charge\" link at the bottom."
     ]
    },
    {
     "step": 6,
     "results": [
+     "A charge row appears with a name box, an amount box and a trash icon."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "A tooltip reads \"To enter a discount, type a negative amount.\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R6)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png"
@@ -2233,7 +2373,7 @@
  {
   "key": "PR-S13-27",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007200,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "A negative vendor charge works as a discount",
   "preconditions": [
@@ -2246,6 +2386,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-27 Radiator\" row.",
    "Click \"Receive\".",
    "Click on \"Tax\".",
@@ -2266,66 +2407,72 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the radiator."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-27 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with Subtotal $100.00."
+     "The \"PR-S13-27 Radiator\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Tax box opens for typing."
+     "Receive Parts opens with Subtotal $100.00."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Total reads $105.00 ($100.00 + $5.00)."
+     "The Tax box opens for typing."
     ]
    },
    {
     "step": 7,
     "results": [
-     "A charge row appears."
+     "Total reads $105.00 ($100.00 + $5.00)."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "A charge row appears."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The summary shows a \"PR-S13-27 Discount\" row of -$5.00.",
      "Total reads $100.00 ($100.00 + $5.00 − $5.00)."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "\"Vendor Invoice #\" shows \"PR-S13-27-INV\"."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The receipt saves."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "The summary shows Subtotal $100.00, Tax $5.00, \"PR-S13-27 Discount\" -$5.00 and Total $100.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R6 S13-R68)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png"
@@ -2341,7 +2488,7 @@
  {
   "key": "PR-S13-28",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007201,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "A vendor charge saves with no tax",
   "preconditions": [
@@ -2354,6 +2501,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-28 Radiator\" row.",
    "Click \"Receive\".",
    "Click \"+ Vendor charge\".",
@@ -2371,47 +2519,53 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the radiator."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-28 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with Tax $0.00."
+     "The \"PR-S13-28 Radiator\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "A charge row appears."
+     "Receive Parts opens with Tax $0.00."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Total reads $112.00 ($100.00 + $0.00 tax + $12.00)."
+     "A charge row appears."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-28-INV\"."
+     "Total reads $112.00 ($100.00 + $0.00 tax + $12.00)."
     ]
    },
    {
     "step": 8,
     "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-28-INV\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
      "The receipt saves and the vendor invoice total reads $112.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R6)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png"
@@ -2426,7 +2580,7 @@
  {
   "key": "PR-S13-29",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007202,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "The trash icon removes a vendor charge",
   "preconditions": [
@@ -2438,6 +2592,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-29 Radiator\" row.",
    "Click \"Receive\".",
    "Click \"+ Vendor charge\".",
@@ -2454,42 +2609,48 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the radiator."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-29 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with Total $100.00."
+     "The \"PR-S13-29 Radiator\" row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "A charge row appears."
+     "Receive Parts opens with Total $100.00."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Total reads $108.00 ($100.00 + $8.00)."
+     "A charge row appears."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "Total reads $108.00 ($100.00 + $8.00)."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The charge row is gone.",
      "Total reads $100.00 again."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R6)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png"
@@ -2504,7 +2665,7 @@
  {
   "key": "PR-S13-30",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007203,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Without See Financial Data there is no tax or vendor charge",
   "preconditions": [
@@ -2516,6 +2677,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-30 Radiator\" row.",
    "Click \"Receive\"."
   ],
@@ -2529,24 +2691,30 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the radiator."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-30 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The \"PR-S13-30 Radiator\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "Receive Parts opens with the radiator and its \"Qty Received\" box.",
      "No \"Tax\" row, no \"+ Vendor charge\" link and no Cost, Sell or Total column show."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R6 S16-R5)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
@@ -2730,7 +2898,7 @@
  {
   "key": "PR-S13-33",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007206,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Each location's share works out tax on its own parts",
   "preconditions": [
@@ -2748,7 +2916,7 @@
    "Tick the \"PR-S13-33 Pads\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-33-123\" in \"Vendor Invoice #\".",
-   ".",
+   "Look at the Tax and Total rows under the lines.",
    "Click \"Receive Parts\".",
    "Open vendor invoice \"PR-S13-33-123\" at the second location."
   ],
@@ -2809,7 +2977,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R37)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-7-held-duplicate-napa-invoice-88-is-already-recorded-at-calgar.png"
@@ -2824,7 +2992,7 @@
  {
   "key": "PR-S13-34",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007207,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Freight on one share splits only over that share's lines",
   "preconditions": [
@@ -2838,6 +3006,7 @@
   "steps": [
    "At the first location, open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick the \"PR-S13-34 Radiator\" row.",
    "Tick the \"PR-S13-34 Hose\" row.",
    "Click \"Receive\".",
@@ -2859,73 +3028,79 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists both parts."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists both parts."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The hose row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Receive Parts shows the two parts."
+     "The hose row is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-34-123\"."
+     "Receive Parts shows the two parts."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The freight box opens."
+     "\"Vendor Invoice #\" shows \"PR-S13-34-123\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Vendor Freight Amount\" shows 40.00."
+     "The freight box opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Split evenly\" is chosen."
+     "\"Vendor Freight Amount\" shows 40.00."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "\"Split evenly\" is chosen."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "A Freight column shows $20.00 on each line ($40.00 ÷ 2).",
      "Total reads $340.00 ($200.00 + $100.00 + $40.00)."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "The receipt saves with the warning \"This vendor invoice number is already used at another location.\""
     ]
    },
    {
-    "step": 12,
+    "step": 13,
     "results": [
      "The pads line carries no freight share and no Freight row shows.",
      "Total reads $160.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R37)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-7-held-duplicate-napa-invoice-88-is-already-recorded-at-calgar.png"
@@ -4109,7 +4284,7 @@
  {
   "key": "PR-S13-51",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007224,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Not A Separate Vendor Invoice takes the stock off and restores Avg Cost",
   "preconditions": [
@@ -4128,6 +4303,7 @@
    "Open the \"PR-S13-51 Filter\" part again.",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Open the purchase order's history."
   ],
   "expected": [
@@ -4164,17 +4340,23 @@
    {
     "step": 6,
     "results": [
-     "The 2 filters are back on the Receive tab."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 7,
     "results": [
+     "The 2 filters are back on the Receive tab."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "The vendor invoice history records \"Not A Separate Vendor Invoice\" with who chose it and when."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R44 S13-R49 S13-R50)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-8-not-a-separate-vendor-invoice-receipt-reversed-or-blocked.png"
@@ -4336,7 +4518,7 @@
  {
   "key": "PR-S13-54",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007227,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "A blank cost shows Cost missing and holds the vendor invoice",
   "preconditions": [
@@ -4348,11 +4530,13 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-54 Radiator\" row.",
    "Click \"Receive\".",
    "Type \"PR-S13-54-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts\".",
-   "Open vendor invoice \"PR-S13-54-INV\" from \"Vendor Invoices\"."
+   "Open vendor invoice \"PR-S13-54-INV\" from \"Vendor Invoices\".",
+   "Click \"Edit Vendor Invoice\"."
   ],
   "expected": [
    {
@@ -4364,43 +4548,54 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the radiator."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-54 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The \"PR-S13-54 Radiator\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The empty Cost box has an amber outline and \"Cost missing\" under it.",
      "The outline is amber, not red."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "The field shows \"PR-S13-54-INV\"."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The receipt saves (the blank cost does not stop it)."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
-     "The \"Needs Export Review\" badge shows with \"Line cost missing\" under it.",
-     "The line's Cost box shows the amber outline and \"Cost missing\" in the form when \"Edit Vendor Invoice\" is clicked."
+     "The \"Needs Export Review\" badge shows with \"Line cost missing\" under it."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The line's empty Cost box shows the amber outline and \"Cost missing\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R28 S13-R70 S13-R23 S13-R53)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png",
@@ -4419,7 +4614,7 @@
  {
   "key": "PR-S13-55",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007228,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Typing a cost removes the Cost missing highlight",
   "preconditions": [
@@ -4431,6 +4626,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S13-55 Radiator\" row.",
    "Click \"Receive\".",
    "Type 120.00 in the radiator's Cost box."
@@ -4445,30 +4641,36 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists the radiator."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The \"PR-S13-55 Radiator\" row is ticked."
+     "The Receive tab lists the radiator."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Cost box shows the amber outline and \"Cost missing\"."
+     "The \"PR-S13-55 Radiator\" row is ticked."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The Cost box shows the amber outline and \"Cost missing\"."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The amber outline and \"Cost missing\" go away.",
      "Total reads $120.00 (1 × $120.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R70)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png",
@@ -4630,7 +4832,7 @@
  {
   "key": "PR-S13-58",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007231,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "An unconfirmed $0.00 cost holds the vendor invoice",
   "preconditions": [
@@ -4642,6 +4844,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the line.",
    "Click \"Receive\".",
    "Type \"PR-S13-58-INV\" in \"Vendor Invoice #\".",
@@ -4658,35 +4861,41 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The row for the line is ticked."
+     "This test's parts show."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with the line at $0.00."
+     "The row for the line is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-58-INV\"."
+     "Receive Parts opens with the line at $0.00."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "The field shows \"PR-S13-58-INV\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The badge shows \"Needs Export Review\" with \"Line cost missing\"."
     ]
@@ -4965,7 +5174,7 @@
  {
   "key": "PR-S13-63",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007236,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "A posted vendor invoice that is later held keeps its status",
   "preconditions": [
@@ -4984,7 +5193,7 @@
    "Click \"Continue Receiving\".",
    "Type 1 in \"Qty Received\" for the hose.",
    "Leave the hose's Cost box blank.",
-   "Click \"Receive Parts\".",
+   "Click \"Save to Saved Invoice (1)\".",
    "Search \"PR-S13-63-INV\" again in \"Vendor Invoices\".",
    "Hover over the status."
   ],
@@ -5044,7 +5253,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R53 S13-R31 S13-R62)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png"
@@ -5607,7 +5816,7 @@
  {
   "key": "PR-S13-75",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007248,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Different vendors on one work-order PO give separate invoices",
   "preconditions": [
@@ -5620,12 +5829,14 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the radiator.",
    "Click \"Receive\".",
    "Type \"PR-S13-75-N1\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts\".",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the pads.",
    "Click \"Receive\".",
    "Type \"PR-S13-75-F1\" in \"Vendor Invoice #\".",
@@ -5645,95 +5856,107 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The row for the radiator is ticked."
+     "This test's parts show."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with the radiator and \"PR-S13-75 Napa\" as vendor."
+     "The row for the radiator is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-75-N1\"."
+     "Receive Parts opens with the radiator and \"PR-S13-75 Napa\" as vendor."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "The field shows \"PR-S13-75-N1\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Tasks opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The row for the pads is ticked."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 10,
     "results": [
-     "Receive Parts opens with the pads and \"PR-S13-75 Fleet\" as vendor."
+     "This test's parts show."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The field shows \"PR-S13-75-F1\"."
+     "The row for the pads is ticked."
     ]
    },
    {
     "step": 12,
     "results": [
-     "The receipt saves."
+     "Receive Parts opens with the pads and \"PR-S13-75 Fleet\" as vendor."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The Vendor Invoices list opens."
+     "The field shows \"PR-S13-75-F1\"."
     ]
    },
    {
     "step": 14,
     "results": [
-     "Two rows show: \"PR-S13-75-N1\" from \"PR-S13-75 Napa\" $300.00 and \"PR-S13-75-F1\" from \"PR-S13-75 Fleet\" $160.00, both on the same purchase order."
+     "The receipt saves."
     ]
    },
    {
     "step": 15,
     "results": [
-     "A bill of $300.00 shows."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 16,
     "results": [
+     "Two rows show: \"PR-S13-75-N1\" from \"PR-S13-75 Napa\" $300.00 and \"PR-S13-75-F1\" from \"PR-S13-75 Fleet\" $160.00, both on the same purchase order."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "A bill of $300.00 shows."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
      "A separate bill of $160.00 shows."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R14)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-10-vendor-invoices-po-s2-1057-received-from-two-vendors-gives-t.png",
@@ -5749,7 +5972,7 @@
  {
   "key": "PR-S13-76",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007249,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Two deliveries on one PO export as two QuickBooks bills",
   "preconditions": [
@@ -5762,6 +5985,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the radiators.",
    "Click \"Receive\".",
    "Type 1 in \"Qty Received\".",
@@ -5769,6 +5993,7 @@
    "Click \"Receive Parts\".",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the radiator still to receive.",
    "Click \"Receive\".",
    "Type 1 in \"Qty Received\".",
@@ -5788,101 +6013,113 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The row for the radiators is ticked."
+     "This test's parts show."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with the radiators, 2 to receive."
+     "The row for the radiators is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Qty Received\" shows 1."
+     "Receive Parts opens with the radiators, 2 to receive."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The field shows \"PR-S13-76-A\"."
+     "\"Qty Received\" shows 1."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "The field shows \"PR-S13-76-A\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "Tasks opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "Tasks opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The row for the radiator still to receive is ticked."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 11,
     "results": [
-     "Receive Parts opens with 1 radiator to receive."
+     "This test's parts show."
     ]
    },
    {
     "step": 12,
     "results": [
-     "\"Qty Received\" shows 1."
+     "The row for the radiator still to receive is ticked."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The field shows \"PR-S13-76-B\"."
+     "Receive Parts opens with 1 radiator to receive."
     ]
    },
    {
     "step": 14,
     "results": [
-     "The receipt saves with no \"Add to vendor invoice\" question."
+     "\"Qty Received\" shows 1."
     ]
    },
    {
     "step": 15,
     "results": [
-     "The Vendor Invoices list opens."
+     "The field shows \"PR-S13-76-B\"."
     ]
    },
    {
     "step": 16,
     "results": [
-     "Two rows show for the same purchase order: \"PR-S13-76-A\" $200.00 and \"PR-S13-76-B\" $200.00."
+     "The receipt saves with no \"Add to vendor invoice\" question."
     ]
    },
    {
     "step": 17,
     "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "Two rows show for the same purchase order: \"PR-S13-76-A\" $200.00 and \"PR-S13-76-B\" $200.00."
+    ]
+   },
+   {
+    "step": 19,
+    "results": [
      "Two bills show: \"PR-S13-76-A\" $200.00 and \"PR-S13-76-B\" $200.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R14)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-10-vendor-invoices-po-s2-1057-received-from-two-vendors-gives-t.png"
@@ -5897,7 +6134,7 @@
  {
   "key": "PR-S13-77",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007250,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "One vendor invoice across two POs is one QuickBooks bill",
   "preconditions": [
@@ -5911,6 +6148,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick the \"PR-S13-77 Radiator\" row.",
    "Tick the \"PR-S13-77 Filter\" row.",
    "Click \"Receive\".",
@@ -5930,59 +6168,65 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists both parts."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists both parts."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The filter row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Receive Parts opens with both parts."
+     "The filter row is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The field shows \"PR-S13-77-INV\"."
+     "Receive Parts opens with both parts."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "The field shows \"PR-S13-77-INV\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 9,
     "results": [
-     "One row reads \"Multiple orders\", total $340.00 ($300.00 + 2 × $20.00), with \"Posted\" beside the status."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 10,
     "results": [
+     "One row reads \"Multiple orders\", total $340.00 ($300.00 + 2 × $20.00), with \"Posted\" beside the status."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
      "Exactly one bill numbered \"PR-S13-77-INV\" shows, total $340.00, with the radiator line $300.00 and the filter line $40.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R1 S13-R17)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png"
@@ -6036,7 +6280,7 @@
  {
   "key": "PR-S13-79",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007252,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Paying a vendor invoice does not receive any parts",
   "preconditions": [
@@ -6050,7 +6294,8 @@
    "Go to \"Vendor Invoices\".",
    "Search \"PR-S13-79-INV\".",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -6074,11 +6319,17 @@
    {
     "step": 4,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "The radiator row still shows \"1 remaining\" (2 ordered − 1 received)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R12)",
   "pictures": [],
   "held": false,
@@ -6677,7 +6928,7 @@
  {
   "key": "PR-S13-89",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007262,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Lowering a work-order line's quantity sends the rest to Receive",
   "preconditions": [
@@ -6693,7 +6944,8 @@
    "Click \"Save Vendor Invoice\".",
    "Open the work order.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -6735,11 +6987,17 @@
    {
     "step": 7,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "The hose shows with 3 to receive."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R61 S13-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png"
@@ -6991,7 +7249,7 @@
  {
   "key": "PR-S13-94",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007267,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Description change on a paid invoice saves in place",
   "preconditions": [
@@ -7032,13 +7290,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 66)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png"
   ],
-  "held": true,
-  "hold_reason": "question 66: S13-R16 lets number, date and description change in place with Create & Edit, but also keeps a paid invoice's header disabled; whether these changes are allowed on a paid invoice is not stated.",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S13-R16"
   ],
@@ -7047,20 +7305,23 @@
  {
   "key": "PR-S13-95",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007268,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
-  "title": "Part-number change on an inventory line of a paid invoice",
+  "title": "A part-number change on a paid invoice saves in place and moves stock",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
    "Work at one location for the whole test.",
-   "Have a vendor created for this test, \"PR-S13-95 Vendor\".",
-   "Have inventory parts \"PR-S13-95 Filter\" and \"PR-S13-95 Filter B\", and vendor invoice \"PR-S13-95-INV\" from \"PR-S13-95 Vendor\" for 2 \"PR-S13-95 Filter\" at $20.00, paid in full."
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-S13-95 Vendor\", with no tax rate.",
+   "Have two inventory parts with In Stock 0, \"PR-S13-95 Filter\" and \"PR-S13-95 Filter B\", and then vendor invoice \"PR-S13-95-INV\" from \"PR-S13-95 Vendor\" for 2 \"PR-S13-95 Filter\" at $20.00, total $40.00, paid in full (In Stock of \"PR-S13-95 Filter\" now 2)."
   ],
   "steps": [
    "Open vendor invoice \"PR-S13-95-INV\".",
    "Click \"Edit Vendor Invoice\".",
    "Change the line part number to \"PR-S13-95 Filter B\".",
-   "Click the save button."
+   "Click \"Save Vendor Invoice\".",
+   "Open the \"PR-S13-95 Filter\" part.",
+   "Open the \"PR-S13-95 Filter B\" part."
   ],
   "expected": [
    {
@@ -7078,23 +7339,37 @@
    {
     "step": 3,
     "results": [
-     "The line shows \"PR-S13-95 Filter B\"."
+     "The line shows \"PR-S13-95 Filter B\".",
+     "Total still reads $40.00 (2 × $20.00) and no \"Credit memo number\" or \"Additional Invoice Number\" field shows."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Stock moves 2 from \"PR-S13-95 Filter\" to \"PR-S13-95 Filter B\"."
+     "\"Vendor Invoice PR-S13-95-INV saved.\" shows and no linked document is created.",
+     "The vendor invoice still reads Paid, $40.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "In Stock reads 0 (2 − 2)."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "In Stock reads 2 (0 + 2)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 67)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png"
   ],
-  "held": true,
-  "hold_reason": "question 67: S13-R16 calls a part-number change on an inventory line a correction, but does not say what a tester sees when the total stays the same on a paid invoice (in place or a credit plus an additional invoice).",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S13-R16"
   ],
@@ -7320,7 +7595,7 @@
  {
   "key": "PR-S13-99",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007272,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Wrong vendor on a paid invoice is fixed with a full credit",
   "preconditions": [
@@ -7339,7 +7614,8 @@
    "Click \"Returns\" in the Parts left navigation.",
    "Open \"Credits\".",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -7393,11 +7669,17 @@
    {
     "step": 9,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
      "The radiator is back on the Receive tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-4-linked-credits-and-additional-vendor-invoices-credits-on-ret.png"
@@ -7412,7 +7694,7 @@
  {
   "key": "PR-S13-100",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007273,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Lines returned by a full credit join the right vendor's order",
   "preconditions": [
@@ -7424,6 +7706,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick the \"PR-S13-100 Radiator\" row.",
    "Tick the \"PR-S13-100 Filter\" row.",
    "Click \"Receive\".",
@@ -7444,65 +7727,71 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists both parts."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The radiator row is ticked."
+     "The Receive tab lists both parts."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The filter row is ticked."
+     "The radiator row is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Receive Parts opens with both lines."
+     "The filter row is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor\" shows \"PR-S13-100 Fleet\"."
+     "Receive Parts opens with both lines."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-100-F1\"."
+     "\"Vendor\" shows \"PR-S13-100 Fleet\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The receipt saves on vendor invoice \"PR-S13-100-F1\" from \"PR-S13-100 Fleet\"."
+     "\"Vendor Invoice #\" shows \"PR-S13-100-F1\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The radiator sits in a \"PR-S13-100 Fleet\" vendor order under the same purchase order."
+     "The receipt saves on vendor invoice \"PR-S13-100-F1\" from \"PR-S13-100 Fleet\"."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Purchase Orders list opens."
+     "The radiator sits in a \"PR-S13-100 Fleet\" vendor order under the same purchase order."
     ]
    },
    {
     "step": 11,
     "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
      "A new placed inventory purchase order for \"PR-S13-100 Fleet\" holds the filter."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R60)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-9-one-po-per-work-order-several-vendors-po-s2-1057-holds-a-nap.png"
@@ -7582,15 +7871,15 @@
  {
   "key": "PR-S13-102",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007275,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
-  "title": "Correction on an invoiced job keeps its cost and price",
+  "title": "A cost correction on an invoiced job updates its cost, not its price",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
    "Work at one location for the whole test.",
    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
    "Have a vendor created for this test, \"PR-S13-102 Vendor\" with no tax rate.",
-   "Have a work order for \"PR-S13-102 Customer\" with part \"PR-S13-102 Radiator\", cost $80.00, sell price $120.00, received on vendor invoice \"PR-S13-102-INV\" from \"PR-S13-102 Vendor\" (paid in full), and the work order then invoiced."
+   "Have a work order for \"PR-S13-102 Customer\" with part \"PR-S13-102 Radiator\", cost $80.00, sell price $120.00, received on vendor invoice \"PR-S13-102-INV\" from \"PR-S13-102 Vendor\" (paid in full), and the work order then invoiced for $120.00 with no tax."
   ],
   "steps": [
    "Open vendor invoice \"PR-S13-102-INV\".",
@@ -7615,7 +7904,8 @@
    {
     "step": 3,
     "results": [
-     "The cost shows 93.00."
+     "The cost shows 93.00.",
+     "\"Additional Invoice Number\" shows \"PR-S13-102-INV-A1\"."
     ]
    },
    {
@@ -7627,12 +7917,13 @@
    {
     "step": 5,
     "results": [
-     "The radiator line still reads cost $80.00 and sell price $120.00, and the invoice amount is unchanged."
+     "The radiator line reads cost $93.00 ($80.00 + $13.00). Its sell price still reads $120.00.",
+     "The customer invoice still totals $120.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13726 (S13-R16)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13726 (S13-R16) SV-13722 (S9-E3 S9-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-4-linked-credits-and-additional-vendor-invoices-credits-on-ret.png"
   ],
@@ -8164,7 +8455,7 @@
  {
   "key": "PR-S13-111",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007284,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "A date in a closed period cannot be saved",
   "preconditions": [
@@ -8179,6 +8470,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the radiator.",
    "Click \"Receive\".",
    "Type \"PR-S13-111-INV\" in \"Vendor Invoice #\".",
@@ -8195,42 +8487,48 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The row for the radiator is ticked."
+     "This test's parts show."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The row for the radiator is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-111-INV\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The date shows 11/15/2026."
+     "\"Vendor Invoice #\" shows \"PR-S13-111-INV\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The date shows 11/15/2026."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "\"This can't be saved because November 2026 is closed in Accounting. Choose a date in an open period, or ask your accounting administrator to reopen November 2026.\" shows.",
      "Nothing saves: the radiator stays on the Receive tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R32)",
   "pictures": [],
   "held": false,
@@ -8487,7 +8785,7 @@
  {
   "key": "PR-S13-117",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007290,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Deleting a vendor invoice returns stock and Avg Cost",
   "preconditions": [
@@ -8504,6 +8802,7 @@
    "Open the \"PR-S13-117 Filter\" part.",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Open the purchase order history."
   ],
   "expected": [
@@ -8540,17 +8839,23 @@
    {
     "step": 6,
     "results": [
-     "The 2 filters are back on the Receive tab."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 7,
     "results": [
+     "The 2 filters are back on the Receive tab."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "The deletion shows with who, when, \"PR-S13-117-INV\" and \"PR-S13-117 Vendor\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R57 S13-R50)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png"
@@ -8838,7 +9143,7 @@
  {
   "key": "PR-S13-123",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007296,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Delete on an invoiced job keeps cost and flags Needs Freight Review",
   "preconditions": [
@@ -8854,7 +9159,8 @@
    "Click \"Delete Vendor Invoice\" in the dialog.",
    "Open the work order.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -8891,11 +9197,17 @@
    {
     "step": 6,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "The radiator is back on the Receive tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R57 S13-R59)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-16-delete-vendor-invoice-on-an-invoiced-job-needs-freight-revie.png"
@@ -8911,7 +9223,7 @@
  {
   "key": "PR-S13-124",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007297,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Receiving again after delete on an invoiced job takes the new cost",
   "preconditions": [
@@ -8923,6 +9235,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the radiator.",
    "Click \"Receive\".",
    "Type 310.00 in Cost.",
@@ -8940,47 +9253,53 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The row for the radiator is ticked."
+     "This test's parts show."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens."
+     "The row for the radiator is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Cost shows $310.00."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" shows \"PR-S13-124-INV2\"."
+     "Cost shows $310.00."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "\"Vendor Invoice #\" shows \"PR-S13-124-INV2\"."
     ]
    },
    {
     "step": 8,
     "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
      "The radiator's cost reads $310.00 and its sell price still reads $420.00; the issued invoice is unchanged."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R59)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-16-delete-vendor-invoice-on-an-invoiced-job-needs-freight-revie.png"
@@ -8995,7 +9314,7 @@
  {
   "key": "PR-S13-125",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007298,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Deleting a Quick Receive invoice takes its parts off",
   "preconditions": [
@@ -9010,7 +9329,11 @@
    "Click \"Delete Vendor Invoice\" in the dialog.",
    "Open the work order.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S13-125 Belt\" in \"Search\".",
+   "Type \"PR-S13-125 Hose\" in \"Search\".",
+   "Open \"Purchase Orders\".",
+   "Search for \"PR-S13-125 Vendor\"."
   ],
   "expected": [
    {
@@ -9046,11 +9369,35 @@
    {
     "step": 6,
     "results": [
-     "Neither the belts nor the hose are on the Receive tab, and the empty purchase orders are gone."
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S13-125 Belt\" is not on this tab."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"No parts match your search.\" shows: \"PR-S13-125 Hose\" is not on this tab."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "No purchase order for \"PR-S13-125 Vendor\" is listed: the empty ones are gone."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R71)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-22-delete-vendor-invoice-saved-by-quick-receive-its-parts-and-t.png"
@@ -9306,20 +9653,24 @@
  {
   "key": "PR-S13-130",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007303,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
-  "title": "Delete on a closed internal work order",
+  "title": "Delete on a closed internal work order sends the part back to Receive",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Vendor and order management → Delete\" and \"See Financial Data\" at the location.",
    "Work at one location for the whole test.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
    "Have a vendor created for this test, \"PR-S13-130 Vendor\".",
-   "Have a closed Internal work order with part \"PR-S13-130 Radiator\" received on vendor invoice \"PR-S13-130-INV\" from \"PR-S13-130 Vendor\", unpaid."
+   "Have a closed Internal work order with part \"PR-S13-130 Radiator\" received at $300.00 on vendor invoice \"PR-S13-130-INV\" from \"PR-S13-130 Vendor\", unpaid."
   ],
   "steps": [
    "Open the row \"⋮\" of \"PR-S13-130-INV\".",
    "Click \"Delete Vendor Invoice\".",
    "Click \"Delete Vendor Invoice\" in the dialog.",
-   "Open the work order."
+   "Open the work order.",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -9343,17 +9694,36 @@
    {
     "step": 4,
     "results": [
-     "The work order stays closed and the radiator's cost on it does not change."
+     "The work order is still closed.",
+     "The radiator's cost still reads $300.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-S13-130 Radiator\" is listed as waiting to be received."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 64)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R66)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png"
   ],
-  "held": true,
-  "hold_reason": "question 64: S13-R66 depends on Internal Work Orders (SV-11665), which is not released; whether this case is in this release is not confirmed.",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S13-R66"
   ],
@@ -9362,9 +9732,9 @@
  {
   "key": "PR-S13-131",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007304,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
-  "title": "Delete when the stock has already been used",
+  "title": "Deleting after the stock was used takes Total Qty below zero",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Vendor and order management → Delete\" and \"See Financial Data\" at the location.",
    "Work at one location for the whole test.",
@@ -9399,17 +9769,17 @@
    {
     "step": 4,
     "results": [
-     "Total Qty reads -2."
+     "Total Qty reads -2 (0 − 2)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 62)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R57 S13-N4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-15-delete-vendor-invoice-the-row-the-dialog-and-the-result.png"
   ],
-  "held": true,
-  "hold_reason": "question 62: S13-R57/N4 say Total Qty can go below zero \"as today\", but there is no delete today; what a tester sees is not stated.",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S13-R57",
    "S13-N4"
@@ -9546,7 +9916,7 @@
  {
   "key": "PR-S13-134",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007307,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "Pre-release vendor invoice takes a new receipt on the latest one",
   "preconditions": [
@@ -9560,6 +9930,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the row for the pads.",
    "Click \"Receive\".",
    "Type \"PR-S13-134-OLD\" in \"Vendor Invoice #\".",
@@ -9578,53 +9949,59 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab of \"Tasks\" opens."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The row for the pads is ticked."
+     "This test's parts show."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Receive Parts opens with the pads."
+     "The row for the pads is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S13-134-OLD\"."
+     "Receive Parts opens with the pads."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"Add to vendor invoice PR-S13-134-OLD?\" dialog names the most recent purchase order, in the form \"Vendor invoice PR-S13-134-OLD from PR-S13-134 Vendor (PO ...) already exists. These parts will be added to it.\""
+     "The field shows \"PR-S13-134-OLD\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "The \"Add to vendor invoice PR-S13-134-OLD?\" dialog names the most recent purchase order, in the form \"Vendor invoice PR-S13-134-OLD from PR-S13-134 Vendor (PO ...) already exists. These parts will be added to it.\""
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The receipt saves."
     ]
    },
    {
     "step": 9,
     "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
      "Two rows for \"PR-S13-134-OLD\" still show; the pads are on the most recent one only."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R4 S13-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
@@ -9831,7 +10208,7 @@
    "Click the row's \"⋮\".",
    "Click \"Continue Receiving\".",
    "Type 1 in \"Qty Received\" for the radiator.",
-   "Click \"Receive Parts\"."
+   "Click \"Save to Saved Invoice (1)\"."
   ],
   "expected": [
    {
@@ -9872,11 +10249,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/22/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R64 S13-N3) PRD Validation Q7",
   "pictures": [],
   "held": false,
-  "hold_reason": null,
+  "hold_reason": "",
   "basis": [
    "S13-R64",
    "S13-N3",

@@ -1,0 +1,138 @@
+[
+ {
+  "question": 11,
+  "title": "How long the New pill shows",
+  "choice": "a",
+  "note_verbatim": "a, with one change. The pill shows for 5 working days (Monday to Friday) from release day. It ends at one fixed time for everyone, not by each location's time zone (S1-R41). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-S1-139"
+  ]
+ },
+ {
+  "question": 18,
+  "title": "What \"confirming a draft\" means",
+  "choice": "a",
+  "note_verbatim": "a, with a correction. Save as Draft never places the order. Save & Close does place it when the PO has a vendor and at least one part, and every part has a destination (S3-R14, S3-R20). If any of these is missing, it offers Save as Draft instead. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-S2-59"
+  ]
+ },
+ {
+  "question": 21,
+  "title": "Story 3: when the number is reserved, and is there a next-number preview",
+  "choice": "b",
+  "note_verbatim": "b. The number is reserved when staff choose Save as Draft. Until then, the number shown is only a preview, so staff quote the number on the saved draft (S3-R4). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-S3-20",
+   "PR-S3-22"
+  ]
+ },
+ {
+  "question": 22,
+  "title": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
+  "choice": "b",
+  "note_verbatim": "b. After Remove Item or Delete PO, the part shows on the Receive tab but is on no PO until it is received. It isn't placed again by itself (S5-R14, S5-R25). When it arrives, staff receive it from the Receive tab and it goes on the job's PO. This matches our answer to question 16 on the other page. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-S5-63"
+  ]
+ },
+ {
+  "question": 44,
+  "title": "Price and notice when a part is received at a new cost: which rule applies at this feature's release",
+  "choice": "b",
+  "note_verbatim": "b. Tiered Pricing went live on December 23, before this feature, so test its pricing rules and the shorter notice (S9-R1, S9-R2). One exception: on a Fixed Line Total line, a new cost changes only the cost. The part price and the line total stay the same, and an unpriced part takes no matrix or tier price. This replaces the Fixed Line Total sentence in S9-R20. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-INV-043",
+   "PR-INV-043-2",
+   "PR-S9-01",
+   "PR-S9-02",
+   "PR-S9-03",
+   "PR-S9-04",
+   "PR-S9-05",
+   "PR-S9-06",
+   "PR-S9-07",
+   "PR-S9-08",
+   "PR-S9-09",
+   "PR-S9-10",
+   "PR-S9-11",
+   "PR-S9-12",
+   "PR-S9-30",
+   "PR-S9-34",
+   "PR-S9-60"
+  ]
+ },
+ {
+  "question": 45,
+  "title": "Story 10 — Rounding of freight shares when more than one cent is left",
+  "choice": "a",
+  "note_verbatim": "a. Round each share to the nearest cent. The first line in the receiving table takes whatever is left over or short, even if it is more than a cent (S10-R6). For example, $20.00 over three lines is $6.66, $6.67 and $6.67. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-S10-13",
+   "PR-S10-15"
+  ]
+ },
+ {
+  "question": 59,
+  "title": "A receipt added to a saved vendor invoice with a different invoice date (S13-R4, S6-R25)",
+  "choice": "a",
+  "note_verbatim": "a. The saved vendor invoice keeps its invoice date, with no extra message (S13-R4). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-S13-10"
+  ]
+ },
+ {
+  "question": 62,
+  "title": "Deleting a vendor invoice whose stock was already used (S13-R57, S13-N4)",
+  "choice": "a",
+  "note_verbatim": "a. Delete goes ahead and Total Qty can go below zero, with no extra warning (S13-R57, S13-N4). The delete confirmation already says the stock comes off. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-S13-131"
+  ]
+ },
+ {
+  "question": 71,
+  "title": "Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?",
+  "choice": "b",
+  "note_verbatim": "b. The sign is the part's Part Library page. After the part is received, the receipt is listed under the part with exactly the same number, periods included (S14-R12). So a receipt for 332.34 shows on 332.34, not on 33234. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-S14-44"
+  ]
+ },
+ {
+  "question": 78,
+  "title": "Story 16 · which permission decides Add Part on a placed work-order PO (S16-R1 and S16-R4)",
+  "choice": "c",
+  "note_verbatim": "c. Both are needed: Vendor and order management › Create & Edit, and the destination's ordering permission (S2-R29, S16-R4). For a work order, that is Work orders › Order parts. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-S16-16"
+  ]
+ },
+ {
+  "question": 86,
+  "title": "Story 17 · which missing setups put a vendor invoice in QB Unexported (no draft held)",
+  "choice": "a",
+  "note_verbatim": "a. Show the named reason where the PRD has one. For any other failure, show QuickBooks' own message as the reason (S17-R4, S17-R7). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": []
+ },
+ {
+  "question": 94,
+  "title": "Tasks \"unsaved changes\" window: subtitle, missing state, when it shows, title punctuation",
+  "choice": "a",
+  "note_verbatim": "a. Follow S1-R52. Add the \"[N] lines need finishing\" state, show the window when staff choose Receive too, and leave out the subtitle. The title keeps its full stop: \"You have unsaved changes on [N] lines.\" The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "answered": "2026-12-24 16:34 UTC",
+  "held_cases": [
+   "PR-D-64"
+  ]
+ }
+]

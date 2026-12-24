@@ -58,7 +58,7 @@
  {
   "key": "PR-S6-02",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006918,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A part with no vendor is received under the vendor chosen on Receive",
   "preconditions": [
@@ -70,6 +70,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Open the work order.",
    "Click \"Receive\" on \"PR-S6-2 Hose\".",
    "Click \"Assign Vendor\".",
@@ -90,18 +91,24 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-2 Hose\" is listed under the work order's PO with no vendor.",
-     "\"PR-S6-2 Belt\" is listed under \"PR-S6-2 Napa\"."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The work order opens."
+     "\"PR-S6-2 Hose\" is listed under the work order's PO with no vendor.",
+     "\"PR-S6-2 Belt\" is listed under \"PR-S6-2 Napa\"."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "The \"Receive Parts\" window opens.",
      "Only \"PR-S6-2 Hose\" is ticked, and its line shows \"Vendor Missing\" with an \"Assign Vendor\" button.",
@@ -109,51 +116,51 @@
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "A vendor choice opens on the line."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The \"PR-S6-2 Hose\" line shows \"PR-S6-2 Napa\" and \"Vendor Missing\" is gone."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "\"Vendor Invoice #\" reads \"PR-S6-2-881\"."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The window closes and the work order shows \"PR-S6-2 Hose\" as received.",
      "\"PR-S6-2 Belt\" still shows waiting to be received."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The Parts page opens."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "One vendor invoice from \"PR-S6-2 Napa\" is listed, total $15.00 (1 × $15.00, tax $0.00).",
      "It holds \"PR-S6-2 Hose\" only; \"PR-S6-2 Belt\" is not on it, while \"PR-S6-2 Hose\" is."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R1 S6-R2 S6-E11)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-5-receive-with-ordering-off-a-part-with-no-vendor-shows-assign.png"
@@ -170,7 +177,7 @@
  {
   "key": "PR-S6-03",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006919,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receive on Tasks opens with only the ticked parts ticked and listed first",
   "preconditions": [
@@ -182,6 +189,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-3 Part D\".",
    "Tick \"PR-S6-3 Part B\".",
    "Click \"Receive\".",
@@ -197,23 +205,29 @@
    {
     "step": 2,
     "results": [
-     "The five parts are listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-3 Part D\" is ticked."
+     "The five parts are listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-3 Part B\" is ticked."
+     "\"PR-S6-3 Part D\" is ticked."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"PR-S6-3 Part B\" is ticked."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "A window titled \"Receive Parts\" opens over Tasks, with no \"Purchase Order Details\" card.",
      "\"PR-S6-3 Part D\" and \"PR-S6-3 Part B\" are ticked and are the first two lines.",
@@ -221,7 +235,7 @@
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The window closes and the \"Receive\" tab shows again.",
      "\"PR-S6-3 Part B\" and \"PR-S6-3 Part D\" are still ticked.",
@@ -229,7 +243,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R1 S6-R25 S6-N1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png"
@@ -246,7 +260,7 @@
  {
   "key": "PR-S6-04",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006920,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receive Parts saves only the ticked parts, once, when double-clicked",
   "preconditions": [
@@ -258,6 +272,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-4 Filter A\".",
    "Tick \"PR-S6-4 Filter B\".",
    "Click \"Receive\".",
@@ -278,67 +293,73 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-4 Filter A\" and \"PR-S6-4 Filter B\" are listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-4 Filter A\" is ticked."
+     "\"PR-S6-4 Filter A\" and \"PR-S6-4 Filter B\" are listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-4 Filter B\" is ticked."
+     "\"PR-S6-4 Filter A\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The \"Receive Parts\" window opens and the save button reads \"Receive Parts (2)\"."
+     "\"PR-S6-4 Filter B\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The save button reads \"Receive Parts (1)\"."
+     "The \"Receive Parts\" window opens and the save button reads \"Receive Parts (2)\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-4-301\"."
+     "The save button reads \"Receive Parts (1)\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-4-301\"."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The window closes once and Tasks shows again with \"Receipt saved\".",
      "\"PR-S6-4 Filter A\" is no longer listed on the \"Receive\" tab, while \"PR-S6-4 Filter B\" is still listed."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The Parts page opens."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "Exactly one vendor invoice is listed.",
      "Its total is $10.00 (1 × $10.00, tax $0.00) and it holds \"PR-S6-4 Filter A\" only."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-N1 S6-R38 S6-R25)",
   "pictures": [],
   "held": false,
@@ -353,7 +374,7 @@
  {
   "key": "PR-S6-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006921,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "One invoice date, defaulting to today, is saved for two POs",
   "preconditions": [
@@ -368,6 +389,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-5 Filter\".",
    "Tick \"PR-S6-5 Brake Pad\".",
    "Click \"Receive\".",
@@ -388,67 +410,73 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-5 Filter\" and \"PR-S6-5 Brake Pad\" are listed under \"PR-S6-5 Napa\", on two different POs."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-5 Filter\" is ticked."
+     "\"PR-S6-5 Filter\" and \"PR-S6-5 Brake Pad\" are listed under \"PR-S6-5 Napa\", on two different POs."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-5 Brake Pad\" is ticked."
+     "\"PR-S6-5 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"PR-S6-5 Brake Pad\" is ticked."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The \"Receive Parts\" window opens with both parts ticked.",
      "There is one \"Invoice Date\" and it reads today's date as MM/DD/YYYY."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "\"Vendor Invoice #\" reads \"PR-S6-5-77\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "\"Invoice Date\" reads yesterday's date."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The window closes and Tasks shows \"Receipt saved\"."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The Parts page opens."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "One vendor invoice is listed for both POs, total $50.00 (2 × $10.00 + 1 × $30.00, tax $0.00).",
      "Its invoice date reads yesterday's date and its date received reads today's date."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R1 S6-R2 S6-R25)",
   "pictures": [],
   "held": false,
@@ -463,7 +491,7 @@
  {
   "key": "PR-S6-06",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006922,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "An invoice date in a closed accounting period saves nothing",
   "preconditions": [
@@ -477,6 +505,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-6 Filter\".",
    "Click \"Receive\".",
    "Type \"PR-S6-6-12\" in \"Vendor Invoice #\".",
@@ -495,55 +524,61 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-6 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-6 Filter\" is ticked."
+     "\"PR-S6-6 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S6-6 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-6-12\"."
+     "The \"Receive Parts\" window opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Invoice Date\" reads 11/20/2026."
+     "\"Vendor Invoice #\" reads \"PR-S6-6-12\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "\"Invoice Date\" reads 11/20/2026."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "A message reads \"This can't be saved because November 2026 is closed in Accounting. Choose a date in an open period\" and goes on to say how to reopen November 2026.",
      "The window stays open with \"PR-S6-6-12\" and 11/20/2026 still entered and \"PR-S6-6 Filter\" still ticked."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "\"Invoice Date\" reads today's date."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The window closes and Tasks shows \"Receipt saved\".",
      "\"PR-S6-6 Filter\" is no longer listed on the \"Receive\" tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R1)",
   "pictures": [],
   "held": false,
@@ -623,7 +658,7 @@
  {
   "key": "PR-S6-08",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006924,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Saving a receipt from Tasks returns to the same tab, search and grouping",
   "preconditions": [
@@ -639,6 +674,7 @@
    "Type \"PR-S6-8\" in the search box.",
    "Click the \"Group By\" chip.",
    "Choose \"Vendor\".",
+   "Open the \"PR-S6-8 Napa\" group with its arrow, if it is closed.",
    "Tick \"PR-S6-8 Filter A\".",
    "Click \"Receive\".",
    "Type \"PR-S6-8-55\" in \"Vendor Invoice #\".",
@@ -655,7 +691,7 @@
    {
     "step": 2,
     "results": [
-     "The three parts are listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
@@ -679,23 +715,29 @@
    {
     "step": 6,
     "results": [
-     "\"PR-S6-8 Filter A\" is ticked."
+     "\"PR-S6-8 Filter A\" and the other \"PR-S6-8 Napa\" parts show."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The \"Receive Parts\" window opens titled \"Receive Parts\"."
+     "\"PR-S6-8 Filter A\" is ticked."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-8-55\"."
+     "The \"Receive Parts\" window opens titled \"Receive Parts\"."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-8-55\"."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The \"Receive\" tab shows again with \"PR-S6-8\" still in the search box and the chip still reading \"Group By: Vendor\".",
      "\"PR-S6-8 Filter A\" is no longer listed, while \"PR-S6-8 Filter B\" and \"PR-S6-8 Belt\" are still listed.",
@@ -703,13 +745,13 @@
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The vendor invoice page for \"PR-S6-8-55\" opens, holding \"PR-S6-8 Filter A\", total $10.00 (1 × $10.00, tax $0.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R10 S6-R25)",
   "pictures": [],
   "held": false,
@@ -723,7 +765,7 @@
  {
   "key": "PR-S6-09",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006925,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receipt saved shows no vendor invoice link without vendor invoice access",
   "preconditions": [
@@ -735,6 +777,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-9 Filter\".",
    "Click \"Receive\".",
    "Type \"PR-S6-9-56\" in \"Vendor Invoice #\".",
@@ -750,29 +793,35 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-9 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-9 Filter\" is ticked."
+     "\"PR-S6-9 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S6-9 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-9-56\"."
+     "The \"Receive Parts\" window opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-9-56\"."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The \"Receive\" tab shows again and \"Receipt saved\" shows.",
      "\"Receipt saved\" has no link to the vendor invoice, while the message itself shows.",
@@ -780,7 +829,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R10) SV-13729 (S16-R20)",
   "pictures": [],
   "held": false,
@@ -794,7 +843,7 @@
  {
   "key": "PR-S6-10",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006926,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receiving fewer than ordered offers Cancel and leaves 1 remaining",
   "preconditions": [
@@ -806,6 +855,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-10 Filter\".",
    "Click \"Receive\".",
    "Change \"Qty Received\" for \"PR-S6-10 Filter\" to 1.",
@@ -823,48 +873,54 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-10 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-10 Filter\" is ticked."
+     "\"PR-S6-10 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Receive Parts\" window opens and \"Qty Received\" for \"PR-S6-10 Filter\" reads 2."
+     "\"PR-S6-10 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Cancel\" is offered on the \"PR-S6-10 Filter\" line for the 1 not received."
+     "The \"Receive Parts\" window opens and \"Qty Received\" for \"PR-S6-10 Filter\" reads 2."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-10-40\"."
+     "\"Cancel\" is offered on the \"PR-S6-10 Filter\" line for the 1 not received."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-10-40\"."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The \"Receive\" tab shows again and \"PR-S6-10 Filter\" is still listed.",
      "Its Status column reads \"1 remaining\" with \"Cancel\" under it."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "A tooltip reads \"1 of 2 received\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R40 S6-R9)",
   "pictures": [],
   "held": false,
@@ -878,7 +934,7 @@
  {
   "key": "PR-S6-11",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006927,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receive Parts keeps the same Tab order from Tasks and from PO detail",
   "preconditions": [
@@ -890,6 +946,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-11 Filter\".",
    "Click \"Receive\".",
    "Press Tab until the cursor is back in \"Vendor Invoice #\", writing down each field and button it stops on.",
@@ -910,65 +967,71 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-11 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-11 Filter\" is ticked."
+     "\"PR-S6-11 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Receive Parts\" window opens with the cursor in \"Vendor Invoice #\"."
+     "\"PR-S6-11 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "You have a list of the fields and buttons in the order the cursor visited them."
+     "The \"Receive Parts\" window opens with the cursor in \"Vendor Invoice #\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The window closes."
+     "You have a list of the fields and buttons in the order the cursor visited them."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Parts page opens."
+     "The window closes."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "PO detail opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The receive window opens with the cursor in \"Vendor Invoice #\"."
+     "PO detail opens."
     ]
    },
    {
     "step": 11,
     "results": [
+     "The receive window opens with the cursor in \"Vendor Invoice #\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
      "The fields and buttons of the window come in the same order as on the list you wrote from Tasks, apart from the \"Purchase Order Details\" card, which only this window shows."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R25 S6-R27)",
   "pictures": [],
   "held": false,
@@ -982,11 +1045,11 @@
  {
   "key": "PR-S6-12",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006928,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receive on a Purchase Orders row opens the receive window",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-12 Napa\".",
    "Have an inventory PO for \"PR-S6-12 Napa\" holding part \"PR-S6-12 Filter\" (quantity 1, cost $10.00), placed and not received."
   ],
@@ -1013,7 +1076,8 @@
     "step": 3,
     "results": [
      "The receive window opens over the Purchase Orders list with \"PR-S6-12 Filter\" ticked.",
-     "Its title and whether it shows the \"Purchase Order Details\" card follow the product owner's answer."
+     "Its title reads \"Purchase Order\" followed by the PO number.",
+     "The \"Purchase Order Details\" card shows in the window."
     ]
    },
    {
@@ -1023,11 +1087,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 30)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R25)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 30: S6-R25 does not say whether Receive on a Purchase Orders row is titled like PO detail or 'Receive Parts'.",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S6-R25"
   ],
@@ -1854,7 +1918,7 @@
  {
   "key": "PR-S6-22",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006938,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receive Parts shows the standard columns and a destination line",
   "preconditions": [
@@ -1867,6 +1931,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-22 Radiator\".",
    "Tick \"PR-S6-22 Filter\".",
    "Click \"Receive\"."
@@ -1881,23 +1946,29 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-22 Radiator\" and \"PR-S6-22 Filter\" are listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-22 Radiator\" is ticked."
+     "\"PR-S6-22 Radiator\" and \"PR-S6-22 Filter\" are listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-22 Filter\" is ticked."
+     "\"PR-S6-22 Radiator\" is ticked."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "\"PR-S6-22 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The columns are, in this order: \"Part Number\", \"Description\", \"Cost\", \"Sell\", \"Qty Ordered\", \"Qty Received\" and \"Total\".",
      "There is no \"Items Per Package\", \"Freight\" or destination column, while the seven columns above show.",
@@ -1908,7 +1979,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R26 S6-R29 S6-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
@@ -2090,7 +2161,7 @@
  {
   "key": "PR-S6-25",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006941,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Editing part number and description on Receive updates the PO and job",
   "preconditions": [
@@ -2102,6 +2173,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-25 Hose\".",
    "Click \"Receive\".",
    "Change the part number of the line to \"PR-S6-25 Hose-2\".",
@@ -2123,71 +2195,77 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-25 Hose\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-25 Hose\" is ticked."
+     "\"PR-S6-25 Hose\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S6-25 Hose\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The part number reads \"PR-S6-25 Hose-2\"."
+     "The \"Receive Parts\" window opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The description reads \"Upper radiator hose\"."
+     "The part number reads \"PR-S6-25 Hose-2\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-25-37\"."
+     "The description reads \"Upper radiator hose\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The receipt is saved."
+     "\"Vendor Invoice #\" reads \"PR-S6-25-37\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The part shows part number \"PR-S6-25 Hose-2\" and description \"Upper radiator hose\", received."
+     "The receipt is saved."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Parts page opens."
+     "The part shows part number \"PR-S6-25 Hose-2\" and description \"Upper radiator hose\", received."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 12,
     "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
      "The PO line shows part number \"PR-S6-25 Hose-2\" and description \"Upper radiator hose\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R37 S6-R26)",
   "pictures": [],
   "held": false,
@@ -2201,7 +2279,7 @@
  {
   "key": "PR-S6-26",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006942,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receive Parts lets staff fill in a missing inventory part number",
   "preconditions": [
@@ -2216,7 +2294,9 @@
    "Click \"Receive\".",
    "Type \"PR-S6-26-GSK\" as its part number.",
    "Type \"PR-S6-26-38\" in \"Vendor Invoice #\".",
-   "Click \"Receive Parts (1)\"."
+   "Click \"Receive Parts (1)\".",
+   "Type \"PR-S6-26-GSK\" in the search box at the top of the page.",
+   "Click the purchase order in the search results."
   ],
   "expected": [
    {
@@ -2258,11 +2338,23 @@
    {
     "step": 7,
     "results": [
-     "The receipt is saved and PO detail shows the line with part number \"PR-S6-26-GSK\", received."
+     "The receipt is saved."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The search results list a purchase order holding \"PR-S6-26-GSK\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "PO detail shows the line with part number \"PR-S6-26-GSK\", received."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R37)",
   "pictures": [],
   "held": false,
@@ -2275,7 +2367,7 @@
  {
   "key": "PR-S6-27",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006943,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Changing Vendor on Receive moves the parts and the vendor invoice",
   "preconditions": [
@@ -2291,6 +2383,8 @@
    "Change \"Vendor\" to \"PR-S6-27 Valley\".",
    "Type \"PR-S6-27-60\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
+   "Type \"PR-S6-27 Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
    "Click \"Parts\" in the top menu.",
    "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-27-60\" in the search box."
@@ -2336,29 +2430,41 @@
    {
     "step": 7,
     "results": [
-     "The receipt is saved and PO detail shows \"PR-S6-27 Filter\" received from \"PR-S6-27 Valley\"."
+     "The receipt is saved."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Parts page opens."
+     "The search results list a purchase order holding \"PR-S6-27 Filter\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Vendor Invoices list opens."
+     "PO detail shows \"PR-S6-27 Filter\" received from \"PR-S6-27 Valley\"."
     ]
    },
    {
     "step": 10,
     "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
      "One vendor invoice is listed under \"PR-S6-27 Valley\", total $20.00 (2 × $10.00), and none under \"PR-S6-27 Napa\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R37) SV-13720 (S7-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-8-receive-parts-vendor-is-editable.png"
@@ -2374,7 +2480,7 @@
  {
   "key": "PR-S6-28",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006944,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receive Parts button counts ticked parts and its tooltip names the first gap",
   "preconditions": [
@@ -2386,6 +2492,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-28 Part A\".",
    "Tick \"PR-S6-28 Part B\".",
    "Tick \"PR-S6-28 Part C\".",
@@ -2412,101 +2519,107 @@
    {
     "step": 2,
     "results": [
-     "The three parts are listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-28 Part A\" is ticked."
+     "The three parts are listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-28 Part B\" is ticked."
+     "\"PR-S6-28 Part A\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S6-28 Part C\" is ticked."
+     "\"PR-S6-28 Part B\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The button reads \"Receive Parts (3)\"."
+     "\"PR-S6-28 Part C\" is ticked."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The button reads \"Receive Parts (2)\"."
+     "The button reads \"Receive Parts (3)\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The button reads \"Receive Parts (1)\"."
+     "The button reads \"Receive Parts (2)\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The button is disabled."
+     "The button reads \"Receive Parts (1)\"."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The tooltip reads \"Tick the parts you received.\", the first gap, although \"Vendor Invoice #\" is also empty."
+     "The button is disabled."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The button reads \"Receive Parts (1)\" and is still disabled."
+     "The tooltip reads \"Tick the parts you received.\", the first gap, although \"Vendor Invoice #\" is also empty."
     ]
    },
    {
     "step": 12,
     "results": [
-     "The tooltip reads \"Enter the vendor invoice number.\""
+     "The button reads \"Receive Parts (1)\" and is still disabled."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The button is still disabled."
+     "The tooltip reads \"Enter the vendor invoice number.\""
     ]
    },
    {
     "step": 14,
     "results": [
-     "The tooltip reads \"Vendor invoice number can be at most 100 characters.\""
+     "The button is still disabled."
     ]
    },
    {
     "step": 15,
     "results": [
-     "The button is enabled."
+     "The tooltip reads \"Vendor invoice number can be at most 100 characters.\""
     ]
    },
    {
     "step": 16,
     "results": [
-     "The button is disabled."
+     "The button is enabled."
     ]
    },
    {
     "step": 17,
     "results": [
+     "The button is disabled."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
      "The tooltip reads \"Enter the invoice date as MM/DD/YYYY.\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R38 S6-R1)",
   "pictures": [],
   "held": false,
@@ -2520,7 +2633,7 @@
  {
   "key": "PR-S6-29",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006945,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A paid vendor invoice number disables Receive Parts with its tooltip",
   "preconditions": [
@@ -2533,6 +2646,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-29 Filter\".",
    "Click \"Receive\".",
    "Type \"PR-S6-29-800\" in \"Vendor Invoice #\".",
@@ -2549,23 +2663,29 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-29 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-29 Filter\" is ticked."
+     "\"PR-S6-29 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S6-29 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The \"Receive Parts\" window opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "\"Vendor invoice already exists\" shows directly under \"Vendor Invoice #\".",
      "Below it, \"Vendor invoice PR-S6-29-800 from PR-S6-29 Napa can't take more parts. Correct the number.\" shows.",
@@ -2573,19 +2693,19 @@
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The tooltip reads \"Vendor invoice PR-S6-29-800 from PR-S6-29 Napa can't take more parts. Correct the number.\""
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The warning is gone and \"Receive Parts (1)\" is enabled."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R38)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4a-state-a-paid-or-closed-period-vendor-invoice-number-is-block.png"
@@ -2600,30 +2720,32 @@
  {
   "key": "PR-S6-30",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006946,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Continue Receiving saves to the saved vendor invoice",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S6-30 Napa\", with tax rate 0%.",
-   "Have a work order created for this test with parts \"PR-S6-30 Radiator\" (quantity 1, cost $400.00) and \"PR-S6-30 Brake Pad\" (quantity 1, cost $150.00), both from \"PR-S6-30 Napa\", ordered and not received.",
-   "Have a second work order created for this test with part \"PR-S6-30 Hose\" (quantity 1, cost $50.00, vendor \"PR-S6-30 Napa\"), ordered and not received; staff only later learn the hose belongs to this work order, so it is left out of the first receipt."
+   "Have a work order created for this test with parts \"PR-S6-30 Radiator\" (quantity 1, cost $400.00), \"PR-S6-30 Brake Pad\" (quantity 1, cost $150.00) and \"PR-S6-30 Hose\" (quantity 1, cost $50.00), all from \"PR-S6-30 Napa\", ordered on the work order's PO and not received."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Click the arrow on the group row of the work order.",
    "Tick \"PR-S6-30 Radiator\".",
    "Tick \"PR-S6-30 Brake Pad\".",
    "Click \"Receive\".",
    "Type \"PR-S6-30-600\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (2)\".",
-   "Click \"Parts\" in the top menu.",
-   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation.",
    "Open vendor invoice \"PR-S6-30-600\".",
    "Click \"Continue Receiving\".",
-   "Tick \"PR-S6-30 Hose\".",
-   "Click \"Save to Saved Invoice (1)\"."
+   "Make sure \"PR-S6-30 Hose\" is ticked.",
+   "Click \"Save to Saved Invoice (1)\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation.",
+   "Type \"PR-S6-30-600\" in the search box.",
+   "Open vendor invoice \"PR-S6-30-600\"."
   ],
   "expected": [
    {
@@ -2635,43 +2757,43 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-30 Radiator\", \"PR-S6-30 Brake Pad\" and \"PR-S6-30 Hose\" are listed."
+     "The Receive tab lists the work order as a closed group."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-30 Radiator\" is ticked."
+     "\"PR-S6-30 Radiator\", \"PR-S6-30 Brake Pad\" and \"PR-S6-30 Hose\" show under it."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-30 Brake Pad\" is ticked."
+     "\"PR-S6-30 Radiator\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S6-30 Brake Pad\" is ticked and \"PR-S6-30 Hose\" is not."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-30-600\" and Total reads $550.00 ($400.00 + $150.00)."
+     "The \"Receive Parts\" window opens."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt is saved."
+     "\"Vendor Invoice #\" reads \"PR-S6-30-600\" and Total reads $550.00 ($400.00 + $150.00)."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Parts page opens."
+     "The receipt is saved and only \"PR-S6-30 Hose\" is still listed for the work order."
     ]
    },
    {
@@ -2683,13 +2805,14 @@
    {
     "step": 10,
     "results": [
-     "The vendor invoice page shows total $550.00 and a \"Continue Receiving\" button."
+     "The vendor invoice page shows total $550.00 and a \"Continue Receiving\" button, because the hose on its PO is still to be received."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The receive window opens for \"PR-S6-30-600\" and its save button reads \"Save to Saved Invoice\" with a count."
+     "The receive window opens for \"PR-S6-30-600\" with \"PR-S6-30 Hose\" listed.",
+     "Its save button reads \"Save to Saved Invoice\" with a count."
     ]
    },
    {
@@ -2702,11 +2825,30 @@
    {
     "step": 13,
     "results": [
-     "Vendor invoice \"PR-S6-30-600\" holds the three parts, total $600.00, and no second vendor invoice exists."
+     "The receipt is saved."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "Exactly one vendor invoice is listed, total $600.00."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "It holds \"PR-S6-30 Radiator\", \"PR-S6-30 Brake Pad\" and \"PR-S6-30 Hose\".",
+     "\"Continue Receiving\" is no longer offered, because its PO has nothing left to receive."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R38 S6-E8 S6-R13)",
   "pictures": [],
   "held": false,
@@ -2790,7 +2932,7 @@
  {
   "key": "PR-S6-32",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006948,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Ticking a part on Tasks locks other vendors' parts with a tooltip",
   "preconditions": [
@@ -2802,6 +2944,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-32 Filter\".",
    "Hover over the tick box of \"PR-S6-32 Belt\".",
    "Untick \"PR-S6-32 Filter\"."
@@ -2816,29 +2959,35 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-32 Filter\" and \"PR-S6-32 Belt\" are listed and both tick boxes can be ticked."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-32 Filter\" is ticked and the tick box of \"PR-S6-32 Belt\" is disabled."
+     "\"PR-S6-32 Filter\" and \"PR-S6-32 Belt\" are listed and both tick boxes can be ticked."
     ]
    },
    {
     "step": 4,
     "results": [
-     "A tooltip reads \"Receive one vendor at a time. Untick the other vendor to pick this one.\""
+     "\"PR-S6-32 Filter\" is ticked and the tick box of \"PR-S6-32 Belt\" is disabled."
     ]
    },
    {
     "step": 5,
     "results": [
+     "A tooltip reads \"Receive one vendor at a time. Untick the other vendor to pick this one.\""
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
      "The tick box of \"PR-S6-32 Belt\" can be ticked again."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R2 S6-N2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-34-receive-tab-ticking-a-part-locks-the-other-vendors.png"
@@ -2854,7 +3003,7 @@
  {
   "key": "PR-S6-33",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006949,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Without Create & Edit a work order receive cannot set a missing vendor",
   "preconditions": [
@@ -2870,7 +3019,8 @@
    "Type \"PR-S6-33-82\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow."
   ],
   "expected": [
    {
@@ -2913,11 +3063,17 @@
    {
     "step": 7,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "\"PR-S6-33 Hose\" is still listed, while \"PR-S6-33 Belt\" is not."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R2) SV-13729 (S16-R20)",
   "pictures": [],
   "held": false,
@@ -2931,7 +3087,7 @@
  {
   "key": "PR-S6-34",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006950,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "From Tasks any receiver can set a missing vendor",
   "preconditions": [
@@ -2943,6 +3099,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-34 Hose\".",
    "Click \"Receive\".",
    "Click \"Assign Vendor\".",
@@ -2960,47 +3117,53 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-34 Hose\" is listed with no vendor."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-34 Hose\" is ticked."
+     "\"PR-S6-34 Hose\" is listed with no vendor."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"PR-S6-34 Hose\" line shows \"Vendor Missing\" with an \"Assign Vendor\" button."
+     "\"PR-S6-34 Hose\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "A vendor choice opens."
+     "The \"PR-S6-34 Hose\" line shows \"Vendor Missing\" with an \"Assign Vendor\" button."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The line shows \"PR-S6-34 Napa\"."
+     "A vendor choice opens."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-34-83\"."
+     "The line shows \"PR-S6-34 Napa\"."
     ]
    },
    {
     "step": 8,
     "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-34-83\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
      "Tasks shows again with \"Receipt saved\" and \"PR-S6-34 Hose\" is no longer listed."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R2 S6-R25)",
   "pictures": [],
   "held": false,
@@ -3014,7 +3177,7 @@
  {
   "key": "PR-S6-35",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006951,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "From PO detail a receiver with View can set a missing vendor",
   "preconditions": [
@@ -3031,7 +3194,9 @@
    "Click \"Assign Vendor\".",
    "Choose \"PR-S6-35 Napa\".",
    "Type \"PR-S6-35-84\" in \"Vendor Invoice #\".",
-   "Click the save button."
+   "Click the save button.",
+   "Type \"PR-S6-35 Hose\" in the search box at the top of the page.",
+   "Click the purchase order in the search results."
   ],
   "expected": [
    {
@@ -3079,11 +3244,23 @@
    {
     "step": 8,
     "results": [
+     "The receipt is saved."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The search results list a purchase order holding \"PR-S6-35 Hose\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
      "PO detail shows \"PR-S6-35 Hose\" received from \"PR-S6-35 Napa\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R2)",
   "pictures": [],
   "held": false,
@@ -3288,7 +3465,7 @@
  {
   "key": "PR-S6-39",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006955,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receiving puts inventory parts in the default bin once",
   "preconditions": [
@@ -3302,6 +3479,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-39 Radiator\".",
    "Tick \"PR-S6-39 Filter\".",
    "Tick \"PR-S6-39 New Gasket\".",
@@ -3321,54 +3499,60 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-39 Radiator\", \"PR-S6-39 Filter\" and \"PR-S6-39 New Gasket\" are listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-39 Radiator\" is ticked."
+     "\"PR-S6-39 Radiator\", \"PR-S6-39 Filter\" and \"PR-S6-39 New Gasket\" are listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-39 Filter\" is ticked."
+     "\"PR-S6-39 Radiator\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S6-39 New Gasket\" is ticked."
+     "\"PR-S6-39 Filter\" is ticked."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"PR-S6-39 New Gasket\" is ticked."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "Each line shows its destination and PO under its description and the quantity being received (1, 5 and 3).",
      "\"PR-S6-39 Filter\" has a bin choice reading \"PR-S6-39 Bin A\"; \"PR-S6-39 Radiator\" has no bin choice."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "\"Vendor Invoice #\" reads \"PR-S6-39-04\"."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The receipt is saved."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The Inventory page opens."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "\"PR-S6-39 Filter\" shows 7 units (2 + 5), all added to \"PR-S6-39 Bin A\", and \"PR-S6-39 Bin B\" still has 0.",
      "\"PR-S6-39 New Gasket\" shows 3 units in the location's default storage bin.",
@@ -3376,7 +3560,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R4 S6-E1 S6-R3)",
   "pictures": [],
   "held": false,
@@ -3640,7 +3824,7 @@
  {
   "key": "PR-S6-43",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006959,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A retired part on an order line can still be received",
   "preconditions": [
@@ -3656,6 +3840,8 @@
    "Click \"Receive\".",
    "Type \"PR-S6-43-07\" in \"Vendor Invoice #\".",
    "Click the save button.",
+   "Type \"PR-S6-43 Old Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
    "Open \"Inventory\".",
    "Type \"PR-S6-43 Old Filter\" in \"Search\"."
   ],
@@ -3693,23 +3879,35 @@
    {
     "step": 6,
     "results": [
-     "PO detail shows \"PR-S6-43 Old Filter\" received."
+     "The receipt is saved."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Inventory page opens."
+     "The search results list a purchase order holding \"PR-S6-43 Old Filter\"."
     ]
    },
    {
     "step": 8,
     "results": [
+     "PO detail shows \"PR-S6-43 Old Filter\" received."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
      "There is one \"PR-S6-43 Old Filter\" and it is still retired; no second copy of the part was created."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R7)",
   "pictures": [],
   "held": false,
@@ -3722,7 +3920,7 @@
  {
   "key": "PR-S6-44",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006960,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "When the vendor bills fewer than arrived the rest stays to receive",
   "preconditions": [
@@ -3734,6 +3932,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-44 Filter\".",
    "Click \"Receive\".",
    "Change \"Qty Received\" to 3.",
@@ -3754,66 +3953,72 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-44 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-44 Filter\" is ticked."
+     "\"PR-S6-44 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Qty Received\" reads 4."
+     "\"PR-S6-44 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Total\" reads $30.00 (3 × $10.00)."
+     "\"Qty Received\" reads 4."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-44-88300\"."
+     "\"Total\" reads $30.00 (3 × $10.00)."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Tasks shows \"PR-S6-44 Filter\" still listed with \"1 remaining\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-44-88300\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"PR-S6-44 Filter\" is ticked."
+     "Tasks shows \"PR-S6-44 Filter\" still listed with \"1 remaining\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Qty Received\" reads 1."
+     "\"PR-S6-44 Filter\" is ticked."
     ]
    },
    {
     "step": 10,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-44-88301\"."
+     "\"Qty Received\" reads 1."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-44-88301\"."
+    ]
+   },
+   {
+    "step": 12,
     "results": [
      "\"PR-S6-44 Filter\" is no longer listed on the \"Receive\" tab.",
      "The work order shows \"PR-S6-44 Filter\" with 4 received."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R9 S6-R40)",
   "pictures": [],
   "held": false,
@@ -3827,7 +4032,7 @@
  {
   "key": "PR-S6-45",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006961,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receiving more than is on the order asks first and keeps the original quantity",
   "preconditions": [
@@ -3844,6 +4049,8 @@
    "Type \"PR-S6-45-91\" in \"Vendor Invoice #\".",
    "Click the save button.",
    "Confirm the quantity in the confirmation.",
+   "Type \"PR-S6-45 Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
    "Open the PO's History."
   ],
   "expected": [
@@ -3892,17 +4099,29 @@
    {
     "step": 8,
     "results": [
-     "The receipt is saved and PO detail shows \"PR-S6-45 Filter\" with 4 received (1 + 3)."
+     "The receipt is saved."
     ]
    },
    {
     "step": 9,
     "results": [
+     "The search results list a purchase order holding \"PR-S6-45 Filter\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "PO detail shows \"PR-S6-45 Filter\" with 4 received (1 + 3)."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
      "The History still shows \"PR-S6-45 Filter\" ordered at quantity 3."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R9)",
   "pictures": [],
   "held": false,
@@ -4623,15 +4842,16 @@
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Receivers without See Financial Data save quantities with no amounts shown",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'Part Library and Inventory → View', and no 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'Work orders → View', and no 'See Financial Data' or 'Work orders → Order parts'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S6-53 Napa\".",
    "Have a work order created for this test, by a user with full rights, with part \"PR-S6-53 Filter\" (quantity 2, cost $10.00, sell price $15.00, vendor \"PR-S6-53 Napa\"), ordered and not received.",
-   "Have a second user, \"PR-S6-53 Buyer\", whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'."
+   "Have a second user, \"PR-S6-53 Buyer\", whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data'."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Click the arrow on the group row of the work order.",
    "Tick \"PR-S6-53 Filter\".",
    "Click \"Receive\".",
    "Type \"PR-S6-53-20\" in \"Vendor Invoice #\".",
@@ -4645,72 +4865,79 @@
    {
     "step": 1,
     "results": [
-     "Tasks opens and no part cost shows on the \"Receive\" tab rows."
+     "Tasks opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "\"PR-S6-53 Filter\" is listed with its quantity and no cost."
+     "The Receive tab lists the work order as a closed group."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-53 Filter\" is ticked."
+     "\"PR-S6-53 Filter\" shows with its quantity.",
+     "No cost or sell price shows on any row."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "\"PR-S6-53 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
     "results": [
      "\"Qty Received\" shows 2.",
      "No Cost, Sell, Subtotal, Tax, vendor charge or Total shows, while \"Qty Received\" and \"Vendor Invoice #\" show."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "\"Vendor Invoice #\" reads \"PR-S6-53-20\"."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "Tasks shows \"Receipt saved\" and \"PR-S6-53 Filter\" is no longer listed."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "You are signed in as \"PR-S6-53 Buyer\"."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "\"PR-S6-53 Filter\" shows cost $10.00, the PO's cost, and total $20.00 (2 × $10.00)."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "\"PR-S6-53 Filter\" still shows sell price $15.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R20 S6-R13) SV-13721 (S8-R7)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S6-R20",
    "S8-R7",
@@ -4733,6 +4960,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-54 Filter\".",
    "Click \"Receive\".",
    "Click \"Tax\".",
@@ -4749,41 +4977,47 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-54 Filter\" is listed with cost $10.00."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-54 Filter\" is ticked."
+     "\"PR-S6-54 Filter\" is listed with cost $10.00."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Subtotal\" reads $20.00 (2 × $10.00), \"Tax\" $1.00 and \"Total\" $21.00."
+     "\"PR-S6-54 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Tax amount cannot be typed in."
+     "\"Subtotal\" reads $20.00 (2 × $10.00), \"Tax\" $1.00 and \"Total\" $21.00."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-54-21\"."
+     "The Tax amount cannot be typed in."
     ]
    },
    {
     "step": 7,
     "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-54-21\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "Tasks shows \"Receipt saved\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R20 S6-R19)",
   "pictures": [],
   "held": false,
@@ -4797,7 +5031,7 @@
  {
   "key": "PR-S6-55",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006971,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Money on Receive Parts shows a dollar sign, commas and two decimals",
   "preconditions": [
@@ -4821,7 +5055,8 @@
    {
     "step": 2,
     "results": [
-     "The Purchase Orders list opens."
+     "The Purchase Orders list opens.",
+     "The Purchase Orders list shows the PO's total as $1,234.50 with no CAD or USD label."
     ]
    },
    {
@@ -4837,7 +5072,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R21)",
   "pictures": [],
   "held": false,
@@ -4850,7 +5085,7 @@
  {
   "key": "PR-S6-56",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006972,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "An inventory PO and a work order PO are received on one vendor invoice",
   "preconditions": [
@@ -4863,6 +5098,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-56 Radiator\".",
    "Tick \"PR-S6-56 Oil Filter\".",
    "Click \"Receive\".",
@@ -4884,71 +5120,77 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-56 Radiator\" and \"PR-S6-56 Oil Filter\" are listed under \"PR-S6-56 Napa\"."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-56 Radiator\" is ticked."
+     "\"PR-S6-56 Radiator\" and \"PR-S6-56 Oil Filter\" are listed under \"PR-S6-56 Napa\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-56 Oil Filter\" is ticked."
+     "\"PR-S6-56 Radiator\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Subtotal\" reads $460.00 ($400.00 + 6 × $10.00)."
+     "\"PR-S6-56 Oil Filter\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-56-460\"."
+     "\"Subtotal\" reads $460.00 ($400.00 + 6 × $10.00)."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Tasks shows \"Receipt saved\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-56-460\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Parts page opens."
+     "Tasks shows \"Receipt saved\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "One vendor invoice of $460.00 is listed and it links both POs."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Inventory page opens."
+     "One vendor invoice of $460.00 is listed and it links both POs."
     ]
    },
    {
     "step": 12,
     "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
      "\"PR-S6-56 Oil Filter\" shows 6 more units; \"PR-S6-56 Radiator\" is not in Inventory, while \"PR-S6-56 Oil Filter\" is."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-E6 S6-E1 S6-R15)",
   "pictures": [],
   "held": false,
@@ -4976,9 +5218,11 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-57 Brake Pad\".",
    "Click \"Order\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-57 Radiator\".",
    "Tick \"PR-S6-57 Brake Pad\".",
    "Click \"Receive\".",
@@ -4997,71 +5241,83 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-57 Brake Pad\" is listed."
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-57 Brake Pad\" is ticked."
+     "\"PR-S6-57 Brake Pad\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-57 Brake Pad\" leaves the \"Auth To Order\" tab."
+     "\"PR-S6-57 Brake Pad\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S6-57 Radiator\" and \"PR-S6-57 Brake Pad\" are listed."
+     "\"PR-S6-57 Brake Pad\" leaves the \"Auth To Order\" tab."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"PR-S6-57 Radiator\" is ticked."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"PR-S6-57 Brake Pad\" is ticked."
+     "\"PR-S6-57 Radiator\" and \"PR-S6-57 Brake Pad\" are listed."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Subtotal\" reads $550.00 ($400.00 + $150.00)."
+     "\"PR-S6-57 Radiator\" is ticked."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-57-550\"."
+     "\"PR-S6-57 Brake Pad\" is ticked."
     ]
    },
    {
     "step": 10,
     "results": [
-     "Tasks shows \"Receipt saved\"."
+     "\"Subtotal\" reads $550.00 ($400.00 + $150.00)."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Vendor Invoices list opens."
+     "\"Vendor Invoice #\" reads \"PR-S6-57-550\"."
     ]
    },
    {
     "step": 12,
     "results": [
+     "Tasks shows \"Receipt saved\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
      "One vendor invoice of $550.00 is listed and it links both POs."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-E7)",
   "pictures": [],
   "held": false,
@@ -5179,7 +5435,7 @@
  {
   "key": "PR-S6-59",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006975,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A receipt that no longer matches its vendor or location asks to resolve",
   "preconditions": [
@@ -5192,6 +5448,7 @@
   "steps": [
    "Open \"Tasks\" at \"PR-S6-59 Location A\" in a browser tab.",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-59 Filter\".",
    "Click \"Receive\".",
    "In a second browser tab, switch the location to \"PR-S6-59 Location B\".",
@@ -5209,42 +5466,48 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-59 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-59 Filter\" is ticked."
+     "\"PR-S6-59 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S6-59 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The second tab works at \"PR-S6-59 Location B\"."
+     "The \"Receive Parts\" window opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-59-02\"."
+     "The second tab works at \"PR-S6-59 Location B\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-59-02\"."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "The window reads \"This receipt no longer matches the vendor or location you started from.\"",
      "Nothing is saved and \"PR-S6-59 Filter\" is not moved to another vendor or location."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The receipt can then be saved at \"PR-S6-59 Location A\" only."
     ]
@@ -5264,7 +5527,7 @@
  {
   "key": "PR-S6-60",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006976,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A failed receipt save keeps the entries and Try Again saves once",
   "preconditions": [
@@ -5276,6 +5539,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-60 Filter\".",
    "Click \"Receive\".",
    "Change \"Qty Received\" to 2.",
@@ -5298,78 +5562,84 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-60 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-60 Filter\" is ticked."
+     "\"PR-S6-60 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S6-60 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Qty Received\" reads 2."
+     "The \"Receive Parts\" window opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-60-11\"."
+     "\"Qty Received\" reads 2."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The computer has no network connection."
+     "\"Vendor Invoice #\" reads \"PR-S6-60-11\"."
     ]
    },
    {
     "step": 8,
+    "results": [
+     "The computer has no network connection."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "A toast reads \"The receipt could not be saved. Your entries are kept.\" with a \"Try Again\" button.",
      "The window stays open with \"Qty Received\" 2 and \"PR-S6-60-11\" still entered."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The computer is connected again."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The receipt is saved and Tasks shows \"PR-S6-60 Filter\" with \"1 remaining\"."
     ]
    },
    {
-    "step": 11,
+    "step": 12,
     "results": [
      "The Parts page opens."
     ]
    },
    {
-    "step": 12,
+    "step": 13,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 13,
+    "step": 14,
     "results": [
      "Exactly one vendor invoice is listed, holding 2 \"PR-S6-60 Filter\", total $20.00 (2 × $10.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R11 S6-R2 S6-N1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-11-receive-parts-the-save-fails-toast-with-try-again-s6-r11-the.png"
@@ -5386,7 +5656,7 @@
  {
   "key": "PR-S6-61",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006977,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "A change by another user offers Refresh, which keeps entries and saves nothing",
   "preconditions": [
@@ -5399,6 +5669,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-61 Filter\".",
    "Tick \"PR-S6-61 Belt\".",
    "Click \"Receive\".",
@@ -5418,60 +5689,66 @@
    {
     "step": 2,
     "results": [
-     "Both parts are listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-61 Filter\" is ticked."
+     "Both parts are listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-61 Belt\" is ticked."
+     "\"PR-S6-61 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S6-61 Belt\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-61-13\"."
+     "The \"Receive Parts\" window opens."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"PR-S6-61 Belt\" is received by the second user."
+     "\"Vendor Invoice #\" reads \"PR-S6-61-13\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The toast reads \"The receipt could not be saved. Your entries are kept.\" and \"Refresh\" is offered."
+     "\"PR-S6-61 Belt\" is received by the second user."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The toast reads \"The receipt could not be saved. Your entries are kept.\" and \"Refresh\" is offered."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The window shows \"PR-S6-61 Belt\" as no longer waiting, with \"PR-S6-61 Filter\" and \"PR-S6-61-13\" still entered.",
      "Nothing was saved by \"Refresh\"; \"PR-S6-61 Filter\" is still not received."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "Only \"PR-S6-61 Filter\" is received on \"PR-S6-61-13\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R11)",
   "pictures": [],
   "held": false,
@@ -5484,7 +5761,7 @@
  {
   "key": "PR-S6-62",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006978,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Closing Receive Parts while it saves does not lose or double the receipt",
   "preconditions": [
@@ -5496,6 +5773,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-62 Filter\".",
    "Click \"Receive\".",
    "Type \"PR-S6-62-16\" in \"Vendor Invoice #\".",
@@ -5512,35 +5790,41 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-62 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-62 Filter\" is ticked."
+     "\"PR-S6-62 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S6-62 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-62-16\"."
+     "The \"Receive Parts\" window opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The save starts."
+     "\"Vendor Invoice #\" reads \"PR-S6-62-16\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "The save starts."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "What happens follows the product owner's answer; the receipt is either saved once or not at all, never twice."
     ]
@@ -5809,7 +6093,7 @@
  {
   "key": "PR-S6-66",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006982,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Sell shows only on job lines and a changed Sell becomes the part's price",
   "preconditions": [
@@ -5822,6 +6106,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open each group that holds this test's parts, with the group's arrow.",
    "Tick \"PR-S6-66 Radiator\".",
    "Tick \"PR-S6-66 Filter\".",
    "Click \"Receive\".",
@@ -5841,59 +6126,65 @@
    {
     "step": 2,
     "results": [
-     "Both parts are listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-66 Radiator\" is ticked."
+     "Both parts are listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-S6-66 Filter\" is ticked."
+     "\"PR-S6-66 Radiator\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"PR-S6-66 Radiator\" shows Sell $90.00; \"PR-S6-66 Filter\" shows no Sell, while its Cost shows."
+     "\"PR-S6-66 Filter\" is ticked."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Its Sell changes to $99.00 ($66.00 × $90.00 ÷ $60.00)."
+     "\"PR-S6-66 Radiator\" shows Sell $90.00; \"PR-S6-66 Filter\" shows no Sell, while its Cost shows."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Sell reads $105.00."
+     "Its Sell changes to $99.00 ($66.00 × $90.00 ÷ $60.00)."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-66-29\"."
+     "Sell reads $105.00."
     ]
    },
    {
     "step": 9,
     "results": [
-     "Tasks shows \"Receipt saved\"."
+     "\"Vendor Invoice #\" reads \"PR-S6-66-29\"."
     ]
    },
    {
     "step": 10,
     "results": [
+     "Tasks shows \"Receipt saved\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
      "\"PR-S6-66 Radiator\" shows cost $66.00 and sell price $105.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R29 S6-R26)",
   "pictures": [],
   "held": false,
@@ -6314,11 +6605,11 @@
  {
   "key": "PR-S6-72",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006988,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive destination lists open jobs and asks which line",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part sales → Create & Edit', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-72 Napa\", with tax rate 0%, and a customer, \"PR-S6-72 Customer\".",
    "Have an open work order created for this test for \"PR-S6-72 Customer\" with two lines, \"PR-S6-72 Line 1 Brakes\" and \"PR-S6-72 Line 2 Oil\".",
    "Have a work order created for this test for \"PR-S6-72 Customer\" whose status is Complete.",
@@ -6455,7 +6746,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R45 S6-R47)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow20-20-12-quick-receive-destination-lists-every-open-work-order-and-pa.png",
@@ -7473,7 +7764,7 @@
  {
   "key": "PR-S6-79",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006995,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Double-clicking Receive Parts in Quick Receive saves one receipt",
   "preconditions": [
@@ -7495,8 +7786,7 @@
    "Click \"Parts\" in the top menu.",
    "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type \"PR-S6-79-52\" in the search box.",
-   "Click \"Parts\" in the top menu.",
-   "Click \"Purchase Orders\" in the Parts left navigation."
+   "Type \"PR-S6-79 Filter\" in the search box at the top of the page."
   ],
   "expected": [
    {
@@ -7586,17 +7876,11 @@
    {
     "step": 15,
     "results": [
-     "The Parts page opens."
-    ]
-   },
-   {
-    "step": 16,
-    "results": [
-     "The Purchase Orders list opens."
+     "The search results list exactly one purchase order holding \"PR-S6-79 Filter\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R47 S6-R48 S6-N1)",
   "pictures": [],
   "held": false,
@@ -7887,7 +8171,7 @@
  {
   "key": "PR-S6-82",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006998,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "One supplier line for a work order and stock opens with the split prefilled",
   "preconditions": [
@@ -7898,6 +8182,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S6-82 Filter\".",
    "Click \"Receive\".",
    "Change the split to 5 and 5.",
@@ -7914,35 +8199,41 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S6-82 Filter\" is listed."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S6-82 Filter\" is ticked."
+     "\"PR-S6-82 Filter\" is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The split is prefilled: 6 to the work order and 4 to Inventory."
+     "\"PR-S6-82 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The split reads 5 and 5."
+     "The split is prefilled: 6 to the work order and 4 to Inventory."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-82-03\"."
+     "The split reads 5 and 5."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-82-03\"."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "One supplier line and one vendor invoice are saved: 5 to the work order and 5 to Inventory."
     ]
@@ -8313,7 +8604,7 @@
  {
   "key": "PR-S7-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007004,
   "folder_path": "PO and Receiving > Track delivery problems and corrections",
   "title": "Without access to Create Return the vendor invoice has no return buttons",
   "preconditions": [
@@ -8337,7 +8628,8 @@
    {
     "step": 2,
     "results": [
-     "The Returns page opens."
+     "The Returns page opens.",
+     "There is no \"Create Return\" button on the Returns page."
     ]
    },
    {
@@ -8360,7 +8652,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13720 (S7-R19)",
   "pictures": [],
   "held": false,
@@ -8373,7 +8665,7 @@
  {
   "key": "PR-S7-06",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007005,
   "folder_path": "PO and Receiving > Track delivery problems and corrections",
   "title": "A return from a vendor invoice leaves that vendor invoice unchanged",
   "preconditions": [
@@ -8479,11 +8771,12 @@
    {
     "step": 14,
     "results": [
-     "The Returns page opens."
+     "The Returns page opens.",
+     "The return of 1 \"PR-S7-6 Filter\" is listed as its own record, separate from the receipt on \"PR-S7-6-320\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13720 (S7-R9 S7-R12 S7-E1 S7-E3)",
   "pictures": [],
   "held": false,
@@ -8891,7 +9184,7 @@
  {
   "key": "PR-S7-11",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007010,
   "folder_path": "PO and Receiving > Track delivery problems and corrections",
   "title": "A credit on a paid vendor invoice stays unapplied on Returns Credits",
   "preconditions": [
@@ -8984,11 +9277,13 @@
    {
     "step": 12,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "Vendor invoice \"PR-S7-11-330\" still shows paid, total $20.00.",
+     "Vendor invoice \"PR-S7-11-331\" still shows $25.00 owing; the credit was not applied to it and no refund was recorded."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13720 (S7-R14 S7-N4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png"
@@ -9123,7 +9418,7 @@
  {
   "key": "PR-S7-13",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007012,
   "folder_path": "PO and Receiving > Track delivery problems and corrections",
   "title": "A failed return save shows the Returns page's usual message",
   "preconditions": [
@@ -9208,11 +9503,12 @@
    {
     "step": 11,
     "results": [
-     "The Returns page opens."
+     "The Returns page opens.",
+     "No return of \"PR-S7-13 Filter\" was recorded."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13720 (S7-R8)",
   "pictures": [],
   "held": false,
@@ -9225,7 +9521,7 @@
  {
   "key": "PR-S8-01",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007013,
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "With only a packing slip the job line completes but the work order waits",
   "preconditions": [
@@ -9239,6 +9535,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Sign in as \"PR-S8-1 Tech\" in a private browser window.",
    "As \"PR-S8-1 Tech\", complete the job line on the work order.",
    "Back as \"PR-S8-1 Writer\", open the work order.",
@@ -9256,47 +9553,54 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S8-1 Filter\" is still listed, waiting for its vendor invoice."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "You are signed in as \"PR-S8-1 Tech\"."
+     "\"PR-S8-1 Filter\" is still listed, waiting for its vendor invoice."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The job line shows as completed although \"PR-S8-1 Filter\" is still waiting to be received."
+     "You are signed in as \"PR-S8-1 Tech\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The job line shows completed and \"PR-S8-1 Filter\" is still waiting."
+     "The job line shows as completed although \"PR-S8-1 Filter\" is still waiting to be received."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The work order cannot be completed while \"PR-S8-1 Filter\" is waiting to be received."
+     "The job line shows completed and \"PR-S8-1 Filter\" is still waiting."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Parts page opens."
+     "The work order cannot be completed while \"PR-S8-1 Filter\" is waiting to be received."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Vendor Invoices list opens.",
+     "No vendor invoice from \"PR-S8-1 Napa\" is listed: the packing slip added nothing."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13721 (S8-R1 S8-R2 S8-R4 S8-N1 S8-E1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow10-10-7-require-receiving-parts-before-completion-a-line-can-be-comp.png",
@@ -9316,7 +9620,7 @@
  {
   "key": "PR-S8-02",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007014,
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "Receive Later shows Awaiting Vendor Invoice and lets the work order go on",
   "preconditions": [
@@ -9332,6 +9636,7 @@
    "Click \"Receive Later\".",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Open the work order.",
    "Click \"Complete\" for the work order.",
    "Click \"Parts\" in the top menu.",
@@ -9365,35 +9670,42 @@
    {
     "step": 5,
     "results": [
-     "\"PR-S8-2 Filter\" is still listed and shows \"Awaiting Vendor Invoice\"."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The work order opens."
+     "\"PR-S8-2 Filter\" is still listed and shows \"Awaiting Vendor Invoice\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The work order can be completed although \"PR-S8-2 Filter\" is not received."
+     "The work order opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Parts page opens."
+     "The work order can be completed although \"PR-S8-2 Filter\" is not received."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Vendor Invoices list opens.",
+     "No vendor invoice from \"PR-S8-2 Napa\" is listed."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13721 (S8-R4 S8-E1 S8-N1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow6-6-1-receive-later-on-the-receive-arrow-as-today-with-the-receive.png"
@@ -9422,6 +9734,7 @@
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S8-3 Filter\".",
    "Click \"Receive\".",
    "Type \"PR-S8-3-60\" in \"Vendor Invoice #\".",
@@ -9440,54 +9753,60 @@
    {
     "step": 2,
     "results": [
-     "\"PR-S8-3 Filter\" shows \"Awaiting Vendor Invoice\"."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-S8-3 Filter\" is ticked."
+     "\"PR-S8-3 Filter\" shows \"Awaiting Vendor Invoice\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Qty Received\" reads 2."
+     "\"PR-S8-3 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S8-3-60\"."
+     "\"Qty Received\" reads 2."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S8-3-60\"."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "\"PR-S8-3 Filter\" is no longer listed on the \"Receive\" tab.",
      "The window closes and Tasks shows \"Receipt saved\"."
     ]
    },
    {
-    "step": 7,
+    "step": 8,
     "results": [
      "The Purchase Orders list opens."
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "The same PO shows \"PR-S8-3 Filter\" with 2 received and 0 remaining."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "The History shows the order and one receipt of 2 on \"PR-S8-3-60\"; \"Awaiting Vendor Invoice\" no longer shows on the part."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13721 (S8-R3 S8-E2 S8-R1)",
   "pictures": [],
   "held": false,
@@ -9502,7 +9821,7 @@
  {
   "key": "PR-S8-04",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007016,
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "Receive Later is not offered without the Receive later right",
   "preconditions": [
@@ -9515,7 +9834,8 @@
    "Open the work order.",
    "Look at the \"Receive\" button of \"PR-S8-4 Filter\".",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -9539,11 +9859,17 @@
    {
     "step": 4,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "\"PR-S8-4 Filter\" is listed with no \"Receive Later\" choice."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13721 (S8-N2 S8-R4)",
   "pictures": [],
   "held": false,
@@ -9557,7 +9883,7 @@
  {
   "key": "PR-S8-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007017,
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "With receiving not required a waiting part does not stop completion",
   "preconditions": [
@@ -9572,7 +9898,8 @@
    "Click \"Complete\" for the work order.",
    "Create the customer invoice for the work order with \"Create invoice\".",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -9602,11 +9929,17 @@
    {
     "step": 5,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
      "\"PR-S8-5 Filter\" is still listed, waiting to be received."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13721 (S8-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-6-settings-require-receiving-parts-before-completion-is-on.png"
@@ -9621,7 +9954,7 @@
  {
   "key": "PR-S8-06",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007018,
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "A Complete part sale is invoiced while a vendor part is still on order",
   "preconditions": [
@@ -9638,6 +9971,7 @@
    "Click \"Create Invoice\" in \"Finance\".",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick \"PR-S8-6 Brake Pad\".",
    "Click \"Receive\".",
    "Change the cost of \"PR-S8-6 Brake Pad\" to 160.00.",
@@ -9682,59 +10016,66 @@
    {
     "step": 6,
     "results": [
-     "\"PR-S8-6 Brake Pad\" is still listed, waiting to be received."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"PR-S8-6 Brake Pad\" is ticked."
+     "\"PR-S8-6 Brake Pad\" is still listed, waiting to be received."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The \"Receive Parts\" window opens."
+     "\"PR-S8-6 Brake Pad\" is ticked."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The cost reads $160.00."
+     "The \"Receive Parts\" window opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S8-6-70\"."
+     "The cost reads $160.00."
     ]
    },
    {
     "step": 11,
     "results": [
-     "Tasks shows \"Receipt saved\"."
+     "\"Vendor Invoice #\" reads \"PR-S8-6-70\"."
     ]
    },
    {
     "step": 12,
     "results": [
-     "\"PR-S8-6 Brake Pad\" shows received and its sell price still reads $200.00; the customer invoice total is still $200.00."
+     "Tasks shows \"Receipt saved\"."
     ]
    },
    {
     "step": 13,
     "results": [
-     "The Parts page opens."
+     "\"PR-S8-6 Brake Pad\" shows received and its sell price still reads $200.00; the customer invoice total is still $200.00."
     ]
    },
    {
     "step": 14,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The Vendor Invoices list opens.",
+     "Vendor invoice \"PR-S8-6-70\" is listed with total $160.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13721 (S8-R17 S8-E4 S8-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow6-6-2-part-sale-create-invoice-still-works-while-a-vendor-receipt-.png"
@@ -9751,7 +10092,7 @@
  {
   "key": "PR-S8-07",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007019,
   "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
   "title": "With ordering off a part sale's vendor part skips Order",
   "preconditions": [
@@ -9764,7 +10105,8 @@
    "Open the part sale.",
    "Approve the part sale.",
    "Open \"Tasks\".",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -9788,12 +10130,18 @@
    {
     "step": 4,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "\"PR-S8-7 Brake Pad\" is listed, waiting to be received, without having been ordered.",
      "There is no \"Auth To Order\" tab, while the \"Receive\" tab shows."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13721 (S8-R17)",
   "pictures": [],
   "held": false,

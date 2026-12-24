@@ -64,7 +64,7 @@
  {
   "key": "PR-S16-02",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007433,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Create & Edit user receives a placed inventory PO line",
   "preconditions": [
@@ -80,7 +80,11 @@
    "Choose \"Receive\".",
    "Type \"PR-S16-2-INV\" in \"Vendor Invoice #\".",
    "Type 2 in \"Qty Received\" on the line \"PR-S16-2 Oil Filter\".",
-   "Choose \"Save\"."
+   "Click \"Receive Parts (1)\".",
+   "Type \"PR-S16-2 Oil Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation."
   ],
   "expected": [
    {
@@ -122,12 +126,35 @@
    {
     "step": 7,
     "results": [
-     "The screen closes and the PO page shows the line \"PR-S16-2 Oil Filter\" with 2 received.",
-     "Supply Chain › Vendor Invoices lists vendor invoice \"PR-S16-2-INV\" for \"PR-S16-2 Vendor\" with Total Cost $20.00."
+     "The receipt is saved."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The search results list a purchase order holding \"PR-S16-2 Oil Filter\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The PO page shows the line \"PR-S16-2 Oil Filter\" with 2 received."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The list shows vendor invoice \"PR-S16-2-INV\" for \"PR-S16-2 Vendor\" with Total Cost $20.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R1 S16-R20)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png"
@@ -531,7 +558,7 @@
  {
   "key": "PR-S16-09",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007440,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Order parts user cancels the unreceived rest of a work-order part",
   "preconditions": [
@@ -543,6 +570,7 @@
   "steps": [
    "Open Tasks under Supply Chain.",
    "Open the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Choose \"Cancel\" under \"2 remaining\" on the \"PR-S16-9 Radiator\" row.",
    "Choose \"Keep on Order\".",
    "Choose \"Cancel\" under \"2 remaining\" again.",
@@ -559,41 +587,47 @@
    {
     "step": 2,
     "results": [
-     "The \"PR-S16-9 Radiator\" row shows \"2 remaining\" with \"Cancel\" under it in the Status column."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "A confirmation titled \"Cancel the 2 PR-S16-9 Radiator not yet received?\" says \"The unreceived 2 of PR-S16-9 Radiator will be cancelled on the order. What was received stays. It is recorded in the PO history.\", with \"Keep on Order\" and \"Cancel\"."
+     "The \"PR-S16-9 Radiator\" row shows \"2 remaining\" with \"Cancel\" under it in the Status column."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The confirmation closes and the row still shows \"2 remaining\"."
+     "A confirmation titled \"Cancel the 2 PR-S16-9 Radiator not yet received?\" says \"The unreceived 2 of PR-S16-9 Radiator will be cancelled on the order. What was received stays. It is recorded in the PO history.\", with \"Keep on Order\" and \"Cancel\"."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The same confirmation opens."
+     "The confirmation closes and the row still shows \"2 remaining\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The \"PR-S16-9 Radiator\" row leaves the Receive tab."
+     "The same confirmation opens."
     ]
    },
    {
     "step": 7,
     "results": [
+     "The \"PR-S16-9 Radiator\" row leaves the Receive tab."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "The part \"PR-S16-9 Radiator\" shows the status \"Received and Cancelled\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R2 S16-N2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
@@ -609,7 +643,7 @@
  {
   "key": "PR-S16-10",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007441,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "No Cancel on an inventory line the user cannot receive",
   "preconditions": [
@@ -621,6 +655,7 @@
   "steps": [
    "Open Tasks under Supply Chain.",
    "Open the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Click \"Parts\" in the top menu.",
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation.",
    "Open the PO for \"PR-S16-10 Vendor\" from the list."
@@ -635,31 +670,37 @@
    {
     "step": 2,
     "results": [
-     "The \"PR-S16-10 Oil Filter\" row shows \"3 remaining\" in the Status column.",
-     "\"Cancel\" does not appear under \"3 remaining\"."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Parts page opens."
+     "The \"PR-S16-10 Oil Filter\" row shows \"3 remaining\" in the Status column.",
+     "\"Cancel\" does not appear under \"3 remaining\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Purchase Orders list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 5,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The PO page shows the line \"PR-S16-10 Oil Filter\" with 1 received.",
      "\"Cancel\" is not offered for the line."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R2 S16-N2 S16-R20)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
@@ -676,7 +717,7 @@
  {
   "key": "PR-S16-11",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007442,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Order parts user receives the radiator but sees inventory filters read-only",
   "preconditions": [
@@ -691,12 +732,13 @@
    "Open the \"Receive\" tab.",
    "Choose \"Group By\".",
    "Choose \"Vendor\".",
+   "Click the arrow on the group row \"PR-S16-11 Vendor\".",
    "Tick the \"PR-S16-11 Radiator\" row.",
    "Tick the \"PR-S16-11 Cabin Filter\" row.",
    "Choose \"Receive\" in the bar.",
    "Type \"PR-S16-11-INV\" in \"Vendor Invoice #\".",
    "Type 1 in \"Qty Received\" on the \"PR-S16-11 Radiator\" line.",
-   "Choose \"Save\"."
+   "Click the \"Receive Parts\" button."
   ],
   "expected": [
    {
@@ -708,7 +750,7 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists \"PR-S16-11 Radiator\" and \"PR-S16-11 Cabin Filter\"."
+     "The Receive tab opens."
     ]
    },
    {
@@ -720,23 +762,29 @@
    {
     "step": 4,
     "results": [
-     "Both rows show under \"PR-S16-11 Vendor\"."
+     "The parts are grouped by vendor."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The row is ticked and the bar shows \"Receive\"."
+     "Both rows show under \"PR-S16-11 Vendor\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Both rows are ticked."
+     "The row is ticked and the bar shows \"Receive\"."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "Both rows are ticked."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "Receive Parts opens with both lines.",
      "The \"PR-S16-11 Radiator\" line has a \"Qty Received\" box that can be typed in.",
@@ -744,19 +792,19 @@
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "\"Vendor Invoice #\" shows \"PR-S16-11-INV\"."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "\"Qty Received\" on the radiator line shows 1."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The receipt saves and Tasks shows the Receive tab again.",
      "\"PR-S16-11 Radiator\" no longer shows on the Receive tab.",
@@ -764,7 +812,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R20 S16-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png"
@@ -780,7 +828,7 @@
  {
   "key": "PR-S16-12",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007443,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Part sales user receives a part-sale line but not an inventory line",
   "preconditions": [
@@ -795,12 +843,13 @@
    "Open the \"Receive\" tab.",
    "Choose \"Group By\".",
    "Choose \"Vendor\".",
+   "Click the arrow on the group row \"PR-S16-12 Vendor\".",
    "Tick the \"PR-S16-12 Battery\" row.",
    "Tick the \"PR-S16-12 Battery Terminal\" row.",
    "Choose \"Receive\" in the bar.",
    "Type \"PR-S16-12-INV\" in \"Vendor Invoice #\".",
    "Type 1 in \"Qty Received\" on the \"PR-S16-12 Battery\" line.",
-   "Choose \"Save\"."
+   "Click the \"Receive Parts\" button."
   ],
   "expected": [
    {
@@ -812,7 +861,7 @@
    {
     "step": 2,
     "results": [
-     "The Receive tab lists both parts."
+     "The Receive tab opens."
     ]
    },
    {
@@ -824,23 +873,29 @@
    {
     "step": 4,
     "results": [
-     "Both rows show under \"PR-S16-12 Vendor\"."
+     "The parts are grouped by vendor."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The row is ticked."
+     "Both rows show under \"PR-S16-12 Vendor\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Both rows are ticked."
+     "The row is ticked."
     ]
    },
    {
     "step": 7,
+    "results": [
+     "Both rows are ticked."
+    ]
+   },
+   {
+    "step": 8,
     "results": [
      "Receive Parts opens with both lines.",
      "The \"PR-S16-12 Battery\" line has a \"Qty Received\" box that can be typed in.",
@@ -848,19 +903,19 @@
     ]
    },
    {
-    "step": 8,
+    "step": 9,
     "results": [
      "\"Vendor Invoice #\" shows \"PR-S16-12-INV\"."
     ]
    },
    {
-    "step": 9,
+    "step": 10,
     "results": [
      "\"Qty Received\" on the battery line shows 1."
     ]
    },
    {
-    "step": 10,
+    "step": 11,
     "results": [
      "The receipt saves and the Receive tab shows again.",
      "\"PR-S16-12 Battery\" no longer shows.",
@@ -868,7 +923,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R20 S16-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-1-receive-from-tasks-no-purchase-order-details-card-each-line-.png"
@@ -925,7 +980,7 @@
  {
   "key": "PR-S16-14",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007445,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Order parts user orders a work-order part and undoes the placement",
   "preconditions": [
@@ -938,8 +993,10 @@
   "steps": [
    "Open Tasks under Supply Chain.",
    "Open the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Choose \"Order\" on the \"PR-S16-14 Alternator\" row.",
    "Open the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Tick the \"PR-S16-14 Alternator\" row.",
    "Choose \"Undo Placement\" in the bar.",
    "Type \"PR-S16-14 test\" as the reason.",
@@ -955,48 +1012,60 @@
    {
     "step": 2,
     "results": [
-     "The \"PR-S16-14 Alternator\" row shows an \"Order\" button."
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The \"PR-S16-14 Alternator\" row shows an \"Order\" button."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "A message names the part ordered, the PO number and \"PR-S16-14 Vendor\", with an \"Open PO\" link.",
      "The row leaves the Auth To Order tab."
     ]
    },
    {
-    "step": 4,
-    "results": [
-     "The \"PR-S16-14 Alternator\" row shows on the Receive tab."
-    ]
-   },
-   {
     "step": 5,
     "results": [
-     "The bar shows \"Receive\" and \"Undo Placement\"."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Undo Placement dialog lists \"PR-S16-14 Alternator\" under its PO and \"PR-S16-14 Vendor\", asks for a reason and shows \"No order was given to the vendor for these parts.\""
+     "The \"PR-S16-14 Alternator\" row shows on the Receive tab."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The reason box shows \"PR-S16-14 test\"."
+     "The bar shows \"Receive\" and \"Undo Placement\"."
     ]
    },
    {
     "step": 8,
     "results": [
+     "The Undo Placement dialog lists \"PR-S16-14 Alternator\" under its PO and \"PR-S16-14 Vendor\", asks for a reason and shows \"No order was given to the vendor for these parts.\""
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The reason box shows \"PR-S16-14 test\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
      "The dialog closes and \"PR-S16-14 Alternator\" shows on the Auth To Order tab again."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
@@ -1011,7 +1080,7 @@
  {
   "key": "PR-S16-15",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007446,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Without Order parts a work-order part cannot be ordered on Tasks",
   "preconditions": [
@@ -1024,6 +1093,7 @@
   "steps": [
    "Open Tasks under Supply Chain.",
    "Open the \"Auth To Order\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Open the work order for \"PR-S16-15 Customer\"."
   ],
   "expected": [
@@ -1036,18 +1106,24 @@
    {
     "step": 2,
     "results": [
-     "The \"PR-S16-15 Alternator\" row shows on the tab.",
-     "Its \"Order\" button cannot be used: it is either not shown or shown greyed out and does nothing when clicked."
+     "The Auth To Order tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
+     "The \"PR-S16-15 Alternator\" row shows on the tab.",
+     "Its \"Order\" button cannot be used: it is either not shown or shown greyed out and does nothing when clicked."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
      "\"PR-S16-15 Alternator\" still shows \"Auth To Order\", not \"Awaiting\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R4 S16-R8)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
@@ -1063,11 +1139,11 @@
  {
   "key": "PR-S16-16",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007447,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
-  "title": "Add Part on a placed work-order PO needs the ordering permission",
+  "title": "Without Order parts, Add Part cannot put a part on the work order",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit' and does not have 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data', and does not have 'Work orders → Order parts'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-16 Vendor\".",
    "Have a work order for customer \"PR-S16-16 Customer\" with 1 \"PR-S16-16 Alternator\" from \"PR-S16-16 Vendor\" placed on its PO, nothing received."
@@ -1076,7 +1152,12 @@
    "Click \"Parts\" in the top menu.",
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation.",
    "Open the work order PO for \"PR-S16-16 Customer\" from the list.",
-   "Choose \"Add Part\"."
+   "Choose \"Add Part\".",
+   "Type \"PR-S16-16 Customer\" in \"Destination\".",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S16-16\" in Search.",
+   "Open the group of the work order for \"PR-S16-16 Customer\"."
   ],
   "expected": [
    {
@@ -1100,15 +1181,45 @@
    {
     "step": 4,
     "results": [
-     "The outcome will be written in once the PO answers the open point on this (\"Add Part\" either works or cannot be used)."
+     "The add-part row opens with \"Destination\" reading \"Inventory\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The work order for \"PR-S16-16 Customer\" is not offered as a destination."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The work order for \"PR-S16-16 Customer\" is listed."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "It still holds only 1 \"PR-S16-16 Alternator\": nothing was added."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 78)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R4)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "The PRD gives two permissions for this action (normal PO actions use Vendor and order management › Create & Edit; adding to a placed work-order PO uses the work order ordering permission). Waiting on question 78.",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S16-R4"
   ],
@@ -1121,7 +1232,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Tasks hides every money amount without See Financial Data",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and does not have 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and does not have 'See Financial Data' or 'Work orders → Order parts'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-17 Vendor\".",
    "Have a work order for customer \"PR-S16-17 Customer\" with an approved line holding 2 \"PR-S16-17 Brake Rotor\" from \"PR-S16-17 Vendor\" at cost $55.00 and sell price $90.00, placed on its PO, nothing received.",
@@ -1130,8 +1241,10 @@
   "steps": [
    "Open Tasks under Supply Chain.",
    "Open the \"Receive\" tab.",
+   "Open every group on the tab with its arrow.",
    "Choose \"Group By\".",
-   "Choose \"Vendor\"."
+   "Choose \"Vendor\".",
+   "Click the arrow on the group row \"PR-S16-17 Vendor\"."
   ],
   "expected": [
    {
@@ -1143,31 +1256,43 @@
    {
     "step": 2,
     "results": [
-     "Grouped by work order, the rows \"PR-S16-17 Brake Rotor\" and \"PR-S16-17 Brake Cleaner\" show part number, description and quantities.",
-     "No cost, sell price, margin, tax or total shows: $55.00, $90.00, $110.00, $6.00 and $18.00 appear nowhere on the tab."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Group By choices open."
+     "Grouped by work order, the rows \"PR-S16-17 Brake Rotor\" and \"PR-S16-17 Brake Cleaner\" show part number, description and quantities.",
+     "No cost, sell price, margin, tax or total shows: $55.00, $90.00, $110.00, $6.00 and $18.00 appear nowhere on the tab."
     ]
    },
    {
     "step": 4,
     "results": [
-     "Grouped by vendor, both rows show under \"PR-S16-17 Vendor\" with their quantities.",
+     "The Group By choices open."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The parts are grouped by vendor."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Both rows show under \"PR-S16-17 Vendor\" with their quantities.",
      "No dollar amount shows anywhere on the tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R5 S16-R8)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S16-R5",
    "S16-R8"
@@ -1181,7 +1306,7 @@
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Receive Parts without See Financial Data records quantities only",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and does not have 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and does not have 'See Financial Data' or 'Work orders → Order parts'.",
    "Work at the location where the records below were created.",
    "Have a vendor created for this test, \"PR-S16-18 Vendor\".",
    "Have a work order for customer \"PR-S16-18 Customer\" with an approved line holding 2 \"PR-S16-18 Water Pump\" from \"PR-S16-18 Vendor\" at cost $70.00, placed on its PO, nothing received."
@@ -1189,10 +1314,11 @@
   "steps": [
    "Open Tasks under Supply Chain.",
    "Open the \"Receive\" tab.",
+   "Click the arrow on the group row of the work order for \"PR-S16-18 Customer\".",
    "Choose \"Receive\" on the \"PR-S16-18 Water Pump\" row.",
    "Type \"PR-S16-18-INV\" in \"Vendor Invoice #\".",
    "Type 2 in \"Qty Received\".",
-   "Choose \"Save\"."
+   "Click \"Receive Parts (1)\"."
   ],
   "expected": [
    {
@@ -1204,11 +1330,17 @@
    {
     "step": 2,
     "results": [
-     "The row \"PR-S16-18 Water Pump\" shows."
+     "The Receive tab lists the work order as a closed group."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The row \"PR-S16-18 Water Pump\" shows."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "Receive Parts opens with the line \"PR-S16-18 Water Pump\" showing Part Number, Description, Qty Ordered 2 and a \"Qty Received\" box.",
      "No Cost, Sell or Total column shows, and no Subtotal, Tax, Freight or Total amount shows below the lines.",
@@ -1216,31 +1348,31 @@
     ]
    },
    {
-    "step": 4,
+    "step": 5,
     "results": [
      "\"Vendor Invoice #\" shows \"PR-S16-18-INV\"."
     ]
    },
    {
-    "step": 5,
+    "step": 6,
     "results": [
      "\"Qty Received\" shows 2."
     ]
    },
    {
-    "step": 6,
+    "step": 7,
     "results": [
      "The receipt saves: a \"Receipt saved\" message shows and the row leaves the Receive tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R5 S16-R6 S16-R9)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
+  "held": false,
+  "hold_reason": "",
   "basis": [
    "S16-R5",
    "S16-R6",
@@ -1263,6 +1395,7 @@
   "steps": [
    "Open Tasks under Supply Chain.",
    "Open the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Choose \"Receive\" on the \"PR-S16-19 Starter\" row."
   ],
   "expected": [
@@ -1275,11 +1408,17 @@
    {
     "step": 2,
     "results": [
-     "The row \"PR-S16-19 Starter\" shows its cost $210.00."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
+    "results": [
+     "The row \"PR-S16-19 Starter\" shows its cost $210.00."
+    ]
+   },
+   {
+    "step": 4,
     "results": [
      "Receive Parts opens with the line \"PR-S16-19 Starter\" and its Cost $210.00.",
      "\"+ Add Freight\" and \"+ Record Carrier Invoice\" do not appear under the parts list.",
@@ -1288,7 +1427,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R9 S16-R6)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png",
@@ -1405,7 +1544,7 @@
  {
   "key": "PR-S16-22",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007453,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Opening the Edit Vendor Invoice address without permission shows it read-only",
   "preconditions": [
@@ -1418,7 +1557,8 @@
    "Paste the copied address into the browser address bar.",
    "Press Enter.",
    "Click \"Parts\" in the top menu.",
-   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation."
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation.",
+   "Open vendor invoice \"PR-S16-22-INV\"."
   ],
   "expected": [
    {
@@ -1445,9 +1585,15 @@
     "results": [
      "The Vendor Invoices list opens."
     ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "It still shows 1 \"PR-S16-22 Horn\" (nothing changed)."
+    ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R7)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-21-edit-vendor-invoice-without-see-financial-data-no-costs-or-t.png"
@@ -1716,7 +1862,7 @@
  {
   "key": "PR-S16-29",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007460,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
   "title": "Permission removed while Receive is open: nothing is saved",
   "preconditions": [
@@ -1737,7 +1883,7 @@
    "Choose the pencil on \"PR-S16-29 Role\".",
    "Untick \"Create & Edit\" under \"Vendor and order management\".",
    "Save the role.",
-   "As the test user, choose \"Save\" on the receive screen.",
+   "As the test user, click \"Receive Parts (1)\" on the receive screen.",
    "Choose \"Purchase Orders\" in the breadcrumbs."
   ],
   "expected": [
@@ -1816,7 +1962,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13729 (S16-R10 S16-R7)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow13-13-2-edit-role-parts-manager-as-today-no-reassign-parts-tasks-per.png"
@@ -2122,7 +2268,8 @@
    "Open the arrow on the \"Receive\" button of \"PR-S16-34 Fan Belt\".",
    "Choose \"Receive Later\".",
    "Open Tasks under Supply Chain.",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
   ],
   "expected": [
    {
@@ -2151,6 +2298,12 @@
    },
    {
     "step": 5,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 6,
     "results": [
      "The \"PR-S16-34 Fan Belt\" row shows \"Awaiting Vendor Invoice\" and no dollar amount."
     ]
@@ -2559,7 +2712,7 @@
  {
   "key": "PR-S17-04",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007472,
   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
   "title": "A shortened reference already used shows in QB Unexported with its reason",
   "preconditions": [
@@ -2571,11 +2724,11 @@
    "Have a placed inventory PO for \"PR-S17-4 Vendor\" with 1 \"PR-S17-4 Cap\" at $5.00, nothing received."
   ],
   "steps": [
-   "Choose \"Receive\" on the PO for \"PR-S17-4 Vendor\".",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"Receive\" on the row of the PO for \"PR-S17-4 Vendor\".",
    "Type \"BBBBPRS17-4-REF-000000001\" in \"Vendor Invoice #\".",
    "Type 1 in \"Qty Received\".",
-   "Choose \"Save\".",
-   "Click \"Parts\" in the top menu.",
+   "Click \"Receive Parts (1)\".",
    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation.",
    "Choose \"QB Unexported\" in the Export filter."
   ],
@@ -2583,31 +2736,31 @@
    {
     "step": 1,
     "results": [
-     "The receive screen opens."
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "\"Vendor Invoice #\" shows \"BBBBPRS17-4-REF-000000001\"."
+     "Receive Parts opens with \"PR-S17-4 Cap\"."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Total reads $5.00."
+     "\"Vendor Invoice #\" shows \"BBBBPRS17-4-REF-000000001\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The receipt saves."
+     "Total reads $5.00 (1 × $5.00)."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Parts page opens."
+     "The receipt saves."
     ]
    },
    {
@@ -2619,17 +2772,19 @@
    {
     "step": 7,
     "results": [
-     "The list shows only QB Unexported vendor invoices, including \"BBBBPRS17-4-REF-000000001\"."
+     "\"BBBBPRS17-4-REF-000000001\" is listed with the \"QB Unexported\" badge.",
+     "Under the badge the reason reads \"QuickBooks reference already used by another vendor invoice\", with a \"Retry\" button.",
+     "\"AAAAPRS17-4-REF-000000001\" is not listed: it is already in QuickBooks."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13730 (S17-R1 S17-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S17-R1",
    "S17-R4"
@@ -2639,48 +2794,67 @@
  {
   "key": "PR-S17-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007473,
   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
   "title": "Retry on a reused reference sends the bill with a new shortened reference",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location.",
    "Work at a location whose books are in a QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
    "Make sure every account in the Accounts section of Administration › Integrations › QuickBooks is mapped, including the Freight account and Other Vendor Charges.",
-   "Have vendor invoice \"BBBBPRS17-5-REF-000000001\" for vendor \"PR-S17-5 Vendor\" in QB Unexported with the reason \"QuickBooks reference already used by another vendor invoice\".",
+   "Have a vendor created for this test, \"PR-S17-5 Vendor\", that also exists in the QuickBooks test company.",
+   "Have vendor invoice \"AAAAPRS17-5-REF-000000001\" (25 characters) for \"PR-S17-5 Vendor\", $5.00, already sent to QuickBooks with the QuickBooks reference \"PRS17-5-REF-000000001\".",
+   "Have vendor invoice \"BBBBPRS17-5-REF-000000001\" (25 characters) for \"PR-S17-5 Vendor\", $7.00, saved after it. It shows \"QB Unexported\" with the reason \"QuickBooks reference already used by another vendor invoice\".",
    "Have the QuickBooks test company open in a second browser tab."
   ],
   "steps": [
-   "Click \"Parts\" in the top menu.",
-   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation.",
-   "Choose \"Retry\" under the reason on the row."
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"BBBBPRS17-5-REF-000000001\" in the search box.",
+   "Click \"Retry\" under the reason on the row.",
+   "Open vendor invoice \"BBBBPRS17-5-REF-000000001\".",
+   "In QuickBooks, open the bills of \"PR-S17-5 Vendor\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Parts page opens."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Vendor Invoices list opens."
+     "One row shows \"BBBBPRS17-5-REF-000000001\" with the \"QB Unexported\" badge and \"Retry\"."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The new QuickBooks reference and where it shows will be written in once the PO answers the open point on this."
+     "\"Vendor invoice BBBBPRS17-5-REF-000000001 was sent to QuickBooks.\" shows.",
+     "The \"QB Unexported\" badge, the reason and \"Retry\" are gone from the row."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The vendor invoice still shows its full number \"BBBBPRS17-5-REF-000000001\".",
+     "\"QuickBooks reference\" shows a reference of no more than 21 characters that is not \"PRS17-5-REF-000000001\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Two bills are listed: $5.00 with the number \"PRS17-5-REF-000000001\" and $7.00 with the new reference shown on the vendor invoice.",
+     "There is no second $7.00 bill."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 81)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13730 (S17-R1 S17-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png"
   ],
-  "held": true,
-  "hold_reason": "S17-R1 says a distinct shortened reference is generated on retry but not how, so a tester cannot judge the result. Waiting on question 81.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S17-R1",
    "S17-R4"
@@ -2703,6 +2877,7 @@
   "steps": [
    "Open Tasks under Supply Chain.",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Choose \"Receive\" on the \"PR-S17-6 Brake Pad\" row.",
    "Type \"PRS17-6-88506\" in \"Vendor Invoice #\".",
    "Type 2 in \"Qty Received\".",
@@ -2721,47 +2896,53 @@
    {
     "step": 2,
     "results": [
-     "The row \"PR-S17-6 Brake Pad\" shows."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The row \"PR-S17-6 Brake Pad\" shows."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows \"PRS17-6-88506\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Subtotal reads $80.00 (2 × $40.00)."
+     "\"Vendor Invoice #\" shows \"PRS17-6-88506\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The freight box opens."
+     "Subtotal reads $80.00 (2 × $40.00)."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Add Freight\" can now be clicked."
+     "The freight box opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "A Freight row of $15.00 shows; Total reads $95.00 ($80.00 + $15.00)."
+     "\"Add Freight\" can now be clicked."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "A Freight row of $15.00 shows; Total reads $95.00 ($80.00 + $15.00)."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The message \"Receipt saved. The vendor invoice could not be sent to QuickBooks. See QB Unexported.\" shows.",
      "The part leaves the Receive tab (it is received).",
@@ -2769,7 +2950,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13730 SV-13731 (S17-R7 S17-R4 S18-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png",
@@ -2787,7 +2968,7 @@
  {
   "key": "PR-S17-07",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007475,
   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
   "title": "QB Unexported vendor invoice is not a hold and shows on every list view",
   "preconditions": [
@@ -2813,7 +2994,8 @@
    {
     "step": 2,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "The row \"PRS17-7-88507\" shows \"QB Unexported\", the reason \"Freight Account Needed\" and a \"Retry\" button in its Status cell."
     ]
    },
    {
@@ -2841,7 +3023,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13730 (S17-R4 S17-N2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png"
@@ -3396,6 +3578,7 @@
    "Click the \"Receive\" tab.",
    "Choose \"Group By\".",
    "Choose \"Vendor\".",
+   "Open the vendor's group with its arrow.",
    "Tick the \"PR-S17-16 Radiator\" row.",
    "Tick the \"PR-S17-16 Coolant\" row.",
    "Choose \"Receive\" in the bar.",
@@ -3416,7 +3599,7 @@
    {
     "step": 2,
     "results": [
-     "Both rows show."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
@@ -3428,66 +3611,72 @@
    {
     "step": 4,
     "results": [
-     "Both rows show under \"PR-S17-16 Vendor\"."
+     "The group \"PR-S17-16 Vendor\" shows."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The row is ticked."
+     "Both parts show."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Both rows are ticked."
+     "The row is ticked."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Receive Parts opens with both lines."
+     "Both rows are ticked."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Vendor Invoice #\" shows \"PRS17-16-88516\"."
+     "Receive Parts opens with both lines."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The radiator line Total reads $250.00."
+     "\"Vendor Invoice #\" shows \"PRS17-16-88516\"."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The coolant line Total reads $24.00 (2 × $12.00); Total reads $274.00."
+     "The radiator line Total reads $250.00."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The receipt saves as one vendor invoice \"PRS17-16-88516\", Total Cost $274.00."
+     "The coolant line Total reads $24.00 (2 × $12.00); Total reads $274.00."
     ]
    },
    {
     "step": 12,
     "results": [
-     "There is one bill \"PRS17-16-88516\"."
+     "The receipt saves as one vendor invoice \"PRS17-16-88516\", Total Cost $274.00."
     ]
    },
    {
     "step": 13,
+    "results": [
+     "There is one bill \"PRS17-16-88516\"."
+    ]
+   },
+   {
+    "step": 14,
     "results": [
      "The bill's total is $274.00.",
      "Its note lists both PO numbers: the work order PO and the inventory PO."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13730 (S17-R11 S17-R2)",
   "pictures": [],
   "held": false,
@@ -3763,7 +3952,7 @@
  {
   "key": "PR-S17-21",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007489,
   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
   "title": "A shop not connected to QuickBooks never shows a QuickBooks failure",
   "preconditions": [
@@ -3814,7 +4003,8 @@
    {
     "step": 6,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "\"PRS17-21-88521\" shows with no \"QB Unexported\" badge and no \"Retry\"."
     ]
    },
    {
@@ -3824,7 +4014,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13730 (S17-N1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png"
@@ -4152,6 +4342,7 @@
    "Click the \"Receive\" tab.",
    "Choose \"Group By\".",
    "Choose \"Vendor\".",
+   "Open the vendor's group with its arrow.",
    "Tick the \"PR-S18-2 Radiator\" row.",
    "Tick the \"PR-S18-2 Coolant\" row.",
    "Choose \"Receive\" in the bar.",
@@ -4179,7 +4370,7 @@
    {
     "step": 2,
     "results": [
-     "Both rows show."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
@@ -4191,108 +4382,114 @@
    {
     "step": 4,
     "results": [
-     "Both rows show under \"PR-S18-2 Vendor\"."
+     "The group \"PR-S18-2 Vendor\" shows."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The row is ticked."
+     "Both parts show."
     ]
    },
    {
     "step": 6,
     "results": [
-     "Both rows are ticked."
+     "The row is ticked."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Receive Parts opens with both lines."
+     "Both rows are ticked."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"Vendor Invoice #\" shows \"PRS18-2-88602\"."
+     "Receive Parts opens with both lines."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The radiator line Total reads $250.00."
+     "\"Vendor Invoice #\" shows \"PRS18-2-88602\"."
     ]
    },
    {
     "step": 10,
     "results": [
-     "Subtotal reads $274.00 ($250.00 + 2 × $12.00)."
+     "The radiator line Total reads $250.00."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The freight box opens."
+     "Subtotal reads $274.00 ($250.00 + 2 × $12.00)."
     ]
    },
    {
     "step": 12,
     "results": [
-     "The amount shows $20.00."
+     "The freight box opens."
     ]
    },
    {
     "step": 13,
     "results": [
-     "\"Don’t split\" is chosen."
+     "The amount shows $20.00."
     ]
    },
    {
     "step": 14,
     "results": [
-     "A Freight row of $20.00 shows."
+     "\"Don’t split\" is chosen."
     ]
    },
    {
     "step": 15,
     "results": [
-     "A new vendor charge row shows."
+     "A Freight row of $20.00 shows."
     ]
    },
    {
     "step": 16,
     "results": [
-     "A \"Shop fee\" row of $5.00 shows."
+     "A new vendor charge row shows."
     ]
    },
    {
     "step": 17,
     "results": [
-     "Another vendor charge row shows."
+     "A \"Shop fee\" row of $5.00 shows."
     ]
    },
    {
     "step": 18,
     "results": [
-     "A \"Discount\" row of −$4.00 shows; Total reads $295.00 ($274.00 + $20.00 + $5.00 − $4.00)."
+     "Another vendor charge row shows."
     ]
    },
    {
     "step": 19,
     "results": [
-     "One vendor invoice \"PRS18-2-88602\" saves with Total Cost $295.00 (it is not split in two)."
+     "A \"Discount\" row of −$4.00 shows; Total reads $295.00 ($274.00 + $20.00 + $5.00 − $4.00)."
     ]
    },
    {
     "step": 20,
+    "results": [
+     "One vendor invoice \"PRS18-2-88602\" saves with Total Cost $295.00 (it is not split in two)."
+    ]
+   },
+   {
+    "step": 21,
     "results": [
      "One bill exists: $250.00 on the job cost account, $24.00 on the stock account, $20.00 on the Freight account, and $5.00 and −$4.00 on the Other Vendor Charges account; total $295.00.",
      "The bill cannot be edited in Accounting Hub."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13731 (S18-R2 S18-N1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png",
@@ -4444,6 +4641,7 @@
   "steps": [
    "Open Tasks under Supply Chain.",
    "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
    "Choose \"Receive\" on the \"PR-S18-5 Brake Pad\" row.",
    "Type \"PRS18-5-88605\" in \"Vendor Invoice #\".",
    "Type 2 in \"Qty Received\".",
@@ -4468,90 +4666,97 @@
    {
     "step": 2,
     "results": [
-     "The row \"PR-S18-5 Brake Pad\" shows."
+     "The Receive tab opens with its groups closed."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens."
+     "The row \"PR-S18-5 Brake Pad\" shows."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows \"PRS18-5-88605\"."
+     "Receive Parts opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Subtotal reads $80.00 (2 × $40.00)."
+     "\"Vendor Invoice #\" shows \"PRS18-5-88605\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The freight box opens."
+     "Subtotal reads $80.00 (2 × $40.00)."
     ]
    },
    {
     "step": 7,
     "results": [
-     "\"Add Freight\" can now be clicked."
+     "The freight box opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "A Freight row of $15.00 shows; Total reads $95.00 ($80.00 + $15.00)."
+     "\"Add Freight\" can now be clicked."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The receipt saves and the part leaves the Receive tab."
+     "A Freight row of $15.00 shows; Total reads $95.00 ($80.00 + $15.00)."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Parts page opens."
+     "The receipt saves and the part leaves the Receive tab."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 12,
     "results": [
-     "The tooltip lists \"Freight account needed\"."
+     "The Vendor Invoices list opens.",
+     "\"PRS18-5-88605\" shows Total Cost $95.00, Status \"Pending/Held\" and a \"Needs Export Review\" badge."
     ]
    },
    {
     "step": 13,
+    "results": [
+     "The tooltip lists \"Freight account needed\"."
+    ]
+   },
+   {
+    "step": 14,
     "results": [
      "The page lists \"Freight account needed\" under the badge.",
      "Nothing on the page says the vendor invoice was posted."
     ]
    },
    {
-    "step": 14,
+    "step": 15,
     "results": [
      "Tasks opens."
     ]
    },
    {
-    "step": 15,
+    "step": 16,
     "results": [
      "The Drafts window lists the work order PO with \"Freight Hold\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13731 (S18-R5 S13-R53)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-4-vendor-invoice-88433-held-for-freight-account-needed-account.png",
@@ -5160,7 +5365,7 @@
  {
   "key": "PR-S18-16",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007508,
   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
   "title": "QuickBooks shop: unmapped vendor charge goes to QB Unexported, Retry once mapped",
   "preconditions": [
@@ -5235,7 +5440,8 @@
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "The row \"PRS18-16-88616\" shows \"QB Unexported\" with \"Vendor Charges Account Needed\" and \"Retry\"; Status \"Unpaid\", no \"Needs Export Review\"."
     ]
    },
    {
@@ -5293,7 +5499,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13730 SV-13731 (S18-R15 S17-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png",
@@ -5979,7 +6185,7 @@
  {
   "key": "PR-S18-29",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007521,
   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
   "title": "An Accounting Hub problem never shows as QB Unexported or a new receipt",
   "preconditions": [
@@ -6005,7 +6211,8 @@
    {
     "step": 2,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Vendor Invoices list opens.",
+     "\"PRS18-29-88629\" shows \"Needs Export Review\" and no \"QB Unexported\" badge."
     ]
    },
    {
@@ -6033,7 +6240,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13731 (S18-N2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png"
@@ -6080,29 +6287,40 @@
  {
   "key": "PR-S19-01",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007523,
   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
   "title": "API: each vendor invoice line returns its own destination",
   "preconditions": [
-   "Have Open API access for the test company.",
-   "Have vendor invoice \"PRS19-1-88701\" with lines for work orders of \"PR-S19-1 Customer A\" and \"PR-S19-1 Customer B\" and an Inventory line \"PR-S19-1 Filter\"."
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Have work order \"PR-S19-1 A\" and part sale \"PR-S19-1 B\", each with 1 \"PR-S19-1 Hose\" at $20.00 ordered from \"PR-S19-1 Vendor\", and an inventory PO for that vendor with 1 \"PR-S19-1 Filter\" at $10.00.",
+   "Have the three lines received on one vendor invoice, \"PRS19-1-88701\", total $50.00."
   ],
   "steps": [
-   "Read the vendor invoice through the Open API."
+   "Read the vendor invoice list with GET /api/v1/vendor-invoices.",
+   "Read vendor invoice \"PRS19-1-88701\" with GET /api/v1/vendor-invoices/[id]."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "Each line returns its own destination (work order with its number, part sale with its number, or Inventory), even when the invoice-level type says Work order, and the invoice is returned once, not as copies."
+     "\"PRS19-1-88701\" is returned once, not three times."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The hose of the work order has one entry in \"destinations\": type \"work_order\", quantity 1, with that work order's id and number.",
+     "The hose of the part sale has type \"part_sale\", quantity 1.",
+     "The filter has type \"inventory\", quantity 1, and no work order.",
+     "The total is $50.00 ($20.00 + $20.00 + $10.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen",
   "refs": "SV-13732 (S19-R1 S19-N1 S19-R3 S19-E1)",
   "pictures": [],
   "held": false,
-  "hold_reason": "API-only behaviour; a manual tester has no API tool, and the vendor invoice API fields are not defined yet (SV-14670).",
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
   "basis": [
    "S19-R1",
    "S19-N1",
@@ -6114,29 +6332,47 @@
  {
   "key": "PR-S19-02",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007524,
   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
   "title": "API: PO fields return the lowest PO and a new field lists every PO",
   "preconditions": [
-   "Have Open API access for the test company.",
-   "Have vendor invoices \"PRS19-2-A\" covering PO I2-998 and S2-1050, and \"PRS19-2-B\" covering I2-3001 and A2-3001."
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Have vendor invoice \"PRS19-2-A\" from \"PR-S19-2 Vendor\" covering two POs whose numbers after the dash differ in length, the inventory PO being the lower one (for example I2-998 and S2-1050).",
+   "Have vendor invoice \"PRS19-2-B\" from \"PR-S19-2 Vendor\" covering two POs with the same number after the dash (for example A2-3001 and I2-3001).",
+   "Have vendor invoice \"PRS19-2-C\" from \"PR-S19-2 Vendor\" covering one PO."
   ],
   "steps": [
-   "Read the vendor invoice through the Open API."
+   "Read \"PRS19-2-A\" with GET /api/v1/vendor-invoices/[id].",
+   "Read \"PRS19-2-B\" with GET /api/v1/vendor-invoices/[id].",
+   "Read \"PRS19-2-C\" with GET /api/v1/vendor-invoices/[id]."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "purchase_order_id and purchase_order_number return the lowest PO (I2-998 before S2-1050; A2-3001 before I2-3001), and the new field lists every PO number; each line keeps its destination."
+     "\"purchase_order_number\" is the PO with the lower number after the dash (I2-998, because 998 is below 1050) and \"purchase_order_id\" belongs to it.",
+     "\"purchase_orders\" lists both POs, each with its id and number, the lower one first."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"purchase_order_number\" is the one that comes first in the alphabet (A2-3001 before I2-3001).",
+     "\"purchase_orders\" lists both."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"purchase_orders\" has one entry, the same PO as \"purchase_order_number\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen",
   "refs": "SV-13732 (S19-R2 S19-R10 S19-R6)",
   "pictures": [],
   "held": false,
-  "hold_reason": "API-only behaviour; a manual tester has no API tool, and the vendor invoice API fields are not defined yet (SV-14670).",
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
   "basis": [
    "S19-R2",
    "S19-R10",
@@ -6147,28 +6383,58 @@
  {
   "key": "PR-S19-03",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007525,
   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
-  "title": "API: Purchase Orders endpoints still create placed POs",
+  "title": "API: a created PO is placed, and receiving a Draft line places it",
   "preconditions": [
-   "Have Open API access for the test company."
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Have a vendor \"PR-S19-3 Vendor\" and an inventory part \"PR-S19-3 Gasket\", cost $4.00.",
+   "Have a draft PO for \"PR-S19-3 Vendor\" made in ShopView with 1 \"PR-S19-3 Gasket\", not placed."
   ],
   "steps": [
-   "Read the vendor invoice through the Open API."
+   "Create a PO for \"PR-S19-3 Vendor\" with 1 \"PR-S19-3 Gasket\" through the Open API.",
+   "Read the PO list through the Open API.",
+   "Read the draft PO through the Open API.",
+   "Receive the draft PO's gasket with POST /api/v1/purchase-orders/[id]/receive, vendor invoice number \"PRS19-3-88703\".",
+   "Read the draft PO again."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "A PO created through the Open API is placed; list and view show each line’s placed state; receiving a Draft line places it."
+     "The PO is created."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The new PO's line reads as placed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The gasket line reads as not placed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The receipt is accepted."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The gasket line now reads as placed and received."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen; the placed state of a PO line is not in SV-14670 and needs its own ticket",
   "refs": "SV-13732 (S19-R2)",
   "pictures": [],
   "held": false,
-  "hold_reason": "API-only behaviour; a manual tester has no API tool, and the vendor invoice API fields are not defined yet (SV-14670).",
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
   "basis": [
    "S19-R2"
   ],
@@ -6177,28 +6443,51 @@
  {
   "key": "PR-S19-04",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007526,
   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
   "title": "API: a second receive call with the same invoice number is refused",
   "preconditions": [
-   "Have Open API access for the test company."
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Have two placed inventory POs for \"PR-S19-4 Vendor\": the first with 1 \"PR-S19-4 Belt\" at $15.00, the second with 1 \"PR-S19-4 Hose\" at $20.00, nothing received.",
+   "Note In Stock of \"PR-S19-4 Hose\"."
   ],
   "steps": [
-   "Read the vendor invoice through the Open API."
+   "Receive the belt on the first PO with POST /api/v1/purchase-orders/[id]/receive, vendor invoice number \"PRS19-4-88704\".",
+   "Receive the hose on the second PO with POST /api/v1/purchase-orders/[id]/receive and the same number \"PRS19-4-88704\".",
+   "In ShopView, open \"Vendor Invoices\" and search \"PRS19-4-88704\".",
+   "In ShopView, open the inventory part \"PR-S19-4 Hose\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The second call for vendor \"PR-S19-4 Vendor\" and number \"PRS19-4-88704\" is refused with a message naming that vendor invoice and Continue Receiving in ShopView."
+     "The receipt is accepted."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The call is refused with status 409 and \"Vendor invoice PRS19-4-88704 already exists. Use Continue Receiving in ShopView.\""
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "One vendor invoice is listed, $15.00, with the belt only."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "In Stock is the number noted before: nothing was added."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen",
   "refs": "SV-13732 (S19-R2)",
   "pictures": [],
   "held": false,
-  "hold_reason": "API-only behaviour; a manual tester has no API tool, and the vendor invoice API fields are not defined yet (SV-14670).",
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
   "basis": [
    "S19-R2"
   ],
@@ -6207,28 +6496,32 @@
  {
   "key": "PR-S19-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007527,
   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
   "title": "API: an original source that is not recorded is reported as unavailable",
   "preconditions": [
-   "Have Open API access for the test company."
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Have an old vendor invoice whose line no longer has a recorded PO or job behind it (a developer can name one). Note its number, line amount and total in ShopView."
   ],
   "steps": [
-   "Read the vendor invoice through the Open API."
+   "Read that vendor invoice with GET /api/v1/vendor-invoices/[id]."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The line shows its original source as unavailable rather than a guessed job; the vendor invoice number and amount are intact."
+     "The vendor invoice is returned with status 200, not an error.",
+     "On that line \"original_source\" is null; no work order is guessed.",
+     "\"destinations\" is an empty list when no destination is known.",
+     "The number, line amount and total match what ShopView shows."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen",
   "refs": "SV-13732 (S19-R4)",
   "pictures": [],
   "held": false,
-  "hold_reason": "API-only behaviour; a manual tester has no API tool, and the vendor invoice API fields are not defined yet (SV-14670).",
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
   "basis": [
    "S19-R4"
   ],
@@ -6237,28 +6530,33 @@
  {
   "key": "PR-S19-06",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007528,
   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
   "title": "API: a reassigned part reads its current job and keeps its original",
   "preconditions": [
-   "Have Open API access for the test company."
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Have work orders for \"PR-S19-6 Customer A\" and \"PR-S19-6 Customer B\".",
+   "Have 1 \"PR-S19-6 Radiator\" at $200.00 received for the Customer A work order on vendor invoice \"PRS19-6-88706\" from \"PR-S19-6 Vendor\".",
+   "Have that part moved to the Customer B work order afterwards in ShopView."
   ],
   "steps": [
-   "Read the vendor invoice through the Open API."
+   "Read \"PRS19-6-88706\" with GET /api/v1/vendor-invoices/[id]."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "After the part is reassigned from work order \"PR-S19-6 Customer A\" to \"PR-S19-6 Customer B\", the line reads B as current destination and A as original purchasing attribution; vendor invoice total unchanged."
+     "\"destinations\" on the radiator line shows the Customer B work order, quantity 1.",
+     "\"original_source\" still shows the Customer A work order and the original PO.",
+     "The vendor invoice number is unchanged and the total is $200.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen",
   "refs": "SV-13732 (S19-R5 S19-E2)",
   "pictures": [],
   "held": false,
-  "hold_reason": "API-only behaviour; a manual tester has no API tool, and the vendor invoice API fields are not defined yet (SV-14670).",
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
   "basis": [
    "S19-R5",
    "S19-E2"
@@ -6268,28 +6566,31 @@
  {
   "key": "PR-S19-07",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007529,
   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
   "title": "API: a split line reads each destination and its quantity",
   "preconditions": [
-   "Have Open API access for the test company."
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Have one supplier line of 10 \"PR-S19-7 Filter\" at $5.00 from \"PR-S19-7 Vendor\" received on vendor invoice \"PRS19-7-88707\", 6 for a work order of \"PR-S19-7 Customer\" and 4 for Inventory."
   ],
   "steps": [
-   "Read the vendor invoice through the Open API."
+   "Read \"PRS19-7-88707\" with GET /api/v1/vendor-invoices/[id]."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "A line of 10 \"PR-S19-7 Filter\" split 6 to a work order and 4 to Inventory reads 6 and 4 tied to the same original line; purchased quantity stays 10 and the total is counted once."
+     "The vendor invoice has one filter line with quantity 10 and amount $50.00 (10 × $5.00).",
+     "\"destinations\" on that line has two entries: \"work_order\" quantity 6 and \"inventory\" quantity 4 (6 + 4 = 10).",
+     "The total is $50.00, counted once."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen",
   "refs": "SV-13732 (S19-R8 S19-E3)",
   "pictures": [],
   "held": false,
-  "hold_reason": "API-only behaviour; a manual tester has no API tool, and the vendor invoice API fields are not defined yet (SV-14670).",
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
   "basis": [
    "S19-R8",
    "S19-E3"
@@ -6299,28 +6600,52 @@
  {
   "key": "PR-S19-08",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007530,
   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
-  "title": "API: held vendor invoices are listed with hold status, deleted ones are not",
+  "title": "API: a held vendor invoice is returned with its hold status",
   "preconditions": [
-   "Have Open API access for the test company."
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Work at a location whose books are in Accounting Hub (not QuickBooks).",
+   "Have vendor invoice \"PRS19-8-88708\" from \"PR-S19-8 Vendor\" with 1 \"PR-S19-8 Gasket\" and no cost, held as \"Line cost missing\"."
   ],
   "steps": [
-   "Read the vendor invoice through the Open API."
+   "Read the vendor invoice list with GET /api/v1/vendor-invoices.",
+   "Read \"PRS19-8-88708\" with GET /api/v1/vendor-invoices/[id].",
+   "In ShopView, enter cost 6.00 on the gasket with \"Edit Vendor Invoice\" and save.",
+   "Read \"PRS19-8-88708\" again."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "A held vendor invoice is returned with its hold status; after the hold clears the same invoice (same number and PO links) shows the new status; a deleted or Not A Separate Vendor Invoice one is not in list or detail and updates report it deleted."
+     "\"PRS19-8-88708\" is listed with its hold status."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The vendor invoice is returned with its hold status, its number and its PO."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The hold clears in ShopView."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The same vendor invoice is returned with the same number and PO, and its hold status shows it is no longer held.",
+     "The total is $6.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen; the hold status is not in SV-14670 and needs its own ticket",
   "refs": "SV-13732 (S19-R9 S19-E4)",
   "pictures": [],
   "held": false,
-  "hold_reason": "API-only behaviour; a manual tester has no API tool, and the vendor invoice API fields are not defined yet (SV-14670).",
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
   "basis": [
    "S19-R9",
    "S19-E4"
@@ -6330,28 +6655,45 @@
  {
   "key": "PR-S19-09",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007531,
   "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
   "title": "API: vendor invoice data follows the connected app’s access",
   "preconditions": [
-   "Have Open API access for the test company."
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Have a second, limited Open API key without access to financial data and without access to the second location.",
+   "Have vendor invoice \"PRS19-9-A\" at the first location and \"PRS19-9-B\" at the second location, both from \"PR-S19-9 Vendor\" for $30.00."
   ],
   "steps": [
-   "Read the vendor invoice through the Open API."
+   "With the limited key, read the vendor invoice list with GET /api/v1/vendor-invoices.",
+   "With the limited key, read \"PRS19-9-A\" with GET /api/v1/vendor-invoices/[id].",
+   "With the limited key, read \"PRS19-9-B\" with GET /api/v1/vendor-invoices/[id]."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "A connected app without financial or location access does not receive amounts or other locations’ vendor invoices."
+     "\"PRS19-9-A\" is listed.",
+     "\"PRS19-9-B\" is not listed."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The vendor invoice is returned without its $30.00 amounts."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The call answers 404, not found, and shows nothing of \"PRS19-9-B\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - checked only through the Open API vendor invoice endpoints, which need an API tool rather than a ShopView screen; field names not yet published (SV-14670)",
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen",
   "refs": "SV-13732 (S19-N2)",
   "pictures": [],
   "held": false,
-  "hold_reason": "API-only behaviour; a manual tester has no API tool, and the vendor invoice API fields are not defined yet (SV-14670).",
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
   "basis": [
    "S19-N2"
   ],
