@@ -550,3 +550,11 @@
 ## L0959 — 2026-12-24 — Creating a new test in the TMS from a script
 - `POST /sections/<section>/cases` (not `/cases`, that is 404); body without project and section. Worked example with steps and expected results side by side: `ship-to/run70/new_case_rename.py`. The new test is only in the library; ask before it goes into a run (Rule 158).
 #tms #create-case #route #ship-to
+
+## L0960 — 2026-12-24 — Checking all Staging "before" records in ten minutes, and what a QuickBooks export that ends on "Choose your company" means
+- All 16 tests' records are there with the same numbers, states and totals: `ship-to/stg/before-records.json` (the list), `e2e/tests/63-staging-before-records.spec.ts` (ShopView, read only, 25 s per location: ST_WORKPLACE="Heavy Duty" / "Goku"), `64-staging-before-screens.spec.ts` (the estimate's Finance tab, the AccountingHub invoice through the "Invoice #" filter box).
+- **A QuickBooks export without `qbo.currentcompanyid`, taken on Intuit's "Choose your company" page, is still good** (L0934 said it is not): start `testing-tools/qbo/serve.mjs`, then `company.mjs "STAGING Canada"` picks the company, no password. Look records up with `names.mjs "<customer or number>"`; when it answers with the home page text, search the document number instead.
+- A three-line site export from the QA lead = `sv_sso_session` (64 characters) · PHPSESSID (32) · long token; only the first is needed.
+- **Company switches of both sites side by side:** `GET /api/organizations/settings` (test "settings" in spec 63). Staging 24 Dec: requireReview, requireMileage, requireVendorInvoiceNumber all off; the test site has all three on. Internal Work Orders on at Staging.
+- In search words: before records Staging still there, QuickBooks choose your company, compare company settings Staging test site.
+#staging #before-records #quickbooks #sign-in #settings #ship-to → L0934

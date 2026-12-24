@@ -24,7 +24,7 @@ for r in csv.DictReader(open('../run70/PLAN.csv')):
     elif s == 'Blocked': st, w = 'Blocked', 'See the comment in the test run'
     elif title.startswith('Staging - '): st, w = 'Waiting for Staging', 'Ship To to reach Staging (the address suggestions work there, not on the test site)'
     elif r['case'] in HOLD: st, w = 'Waiting for a colleague', HOLD[r['case']]
-    elif r['group'].startswith('F'): st, w = 'Waiting for Staging', 'Ship To to reach Staging'
+    elif r['group'].startswith('F'): st, w = 'Waiting for Staging', 'Ship To to reach Staging (records from before are checked and ready)'
     elif r['group'].startswith(('E', 'G cannot')): st, w = 'Waiting for a colleague', why(r)
     else: st = 'Not run yet'
     rows.append(dict(test=r['run_test'], case=r['case'], area=r['section'].replace(' — how it looks', ''), title=title, site={'staging': 'Staging', 'qb1': 'QuickBooks test site'}.get(r['site'], 'Test site'), state=st, waiting_on=w, ticket=ticket))
