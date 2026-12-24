@@ -20,7 +20,7 @@ import { X, stampText, see, act, pre, custom, box, typeIn, tTitle, clickText, cu
 import { APP } from '../../bill-to/e2e/fixtures/boot.js';
 import * as A from '../../bill-to/e2e/fixtures/api.js';
 const { expect } = H; const Q = '["“]([^"”]+)["”]';
-const listRows = async (x: X) => { if (!(await x.page.locator('.q-menu:visible .ship-to-select__option').count())) await H.openList(x.page); return H.rows(x.page); };
+const listRows = async (x: X) => { if (!(await x.page.locator('.q-menu:visible .ship-to-select__option').count())) await H.openList(x.page); await expect.poll(() => x.page.locator('.q-menu:visible .q-skeleton, .q-menu:visible .q-spinner').count(), { timeout: 12000 }).toBe(0).catch(() => {}); return H.rows(x.page); };
 const has = async (x: X, n: string, yes = true) => { await expect.poll(async () => (await listRows(x)).some((r) => r.name === n), { timeout: 10000 }).toBe(yes); return JSON.stringify((await listRows(x)).map((r) => r.name)); };
 const labelTop = (x: X, t: string | RegExp) => x.page.evaluate((s) => { const d = [...document.querySelectorAll('.q-dialog')].filter((e) => (e as HTMLElement).offsetParent !== null || e.querySelector('.q-dialog__inner')).pop()!; const l = [...d.querySelectorAll('.q-field__label, label > div, label')].filter((e) => (e as HTMLElement).innerText?.trim().replace(/\s*\*$/, '') === s); const r = l.length ? l[l.length - 1].closest('.q-field')?.getBoundingClientRect() ?? l[l.length - 1].getBoundingClientRect() : null; return r ? { x: r.left, y: r.top, w: r.width, h: r.height } : null; }, String(t));
 /** Labels of the front window's fields, top to bottom, left to right. */
