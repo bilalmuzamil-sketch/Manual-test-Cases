@@ -949,3 +949,40 @@ numbers are history and stay as written.
 **Graduated-to:** Rule 114 · `CLAUDE.md` §1 critical core + index paragraph · `HANDOFF-3-VIU.md` reading
 rule · `build/skills/12-VIU.md` §4.
 
+
+---
+
+> **RECOVERED 2026-12-24.** L0046–L0048 were first written on `claude/keen-cerf-2by27q` as L0044–L0047 and
+> never reached this copy, whose own L0044/L0045 are different lessons. Renumbered here; the ids in THIS file
+> are the ones to cite.
+
+**L0046 (2026-09-24 / 09-29, recovered) — NO TICKET WITHOUT AN ANNOTATED INLINE IMAGE, AND THE IMAGE MUST PROVE THE CLAIM.** #jira #evidence #mistake-corrected
+QA lead, verbatim: *"You are always supposed to add the inline images with annotation to explain the problem. never create a ticket without annotated images."* Applies even when he has already seen the problem. Go INSIDE the record to prove presence or absence; the search row is the symptom, the record's own page is the proof. Wrap every line, the title included; open the finished PNG before uploading. Leave out rows that are not the problem (he had one removed). Hand-writing a new image script for each ticket is what let cut-off captions back in.
+**Use:** `build/testing-tools/make_evidence_image.py` (wraps everything, refuses blurry enlargement).
+
+**L0047 (2026-09-29, recovered; route updated 2026-10-14) — INLINE IMAGES MUST RENDER LARGE WITHOUT A CLICK.** #jira #evidence
+QA lead, verbatim: *"I have made the image look readable on it without clicking. see it and learn from it and going forward the inline images should always be like that."* The wiki form `!file!` shows a small thumbnail. **Working route, no Jira password needed (used on SV-11310, SV-11416, SV-11418, SV-11503, SV-11570):** Atlassian_MCP `executeWrite` → `uploadAttachmentToJiraIssue` with `filePath` → run the returned curl → take `data.id` → `editJiraIssue`, `contentFormat: html`, body containing `<figure data-type="media-single" data-layout="align-start" data-width="1000" data-width-type="pixel"><div data-type="media" data-media-type="file" data-id="ID" data-collection="COLLECTION" data-width="W" data-height="H"></div></figure>`. Embedding attaches the file; do not attach it again. One token uploads several files. A `.webm` recording embeds the same way. A real tag is `<span data-type="mention" data-user-id="ACCOUNT_ID">@Name</span>`; copied comments keep names as plain text so nobody is notified twice.
+
+**L0048 (2026-09-30, recovered; sign-in updated 2026-12-09) — CRISP IMAGES COME FROM A RETINA CAPTURE, AND ONE COOKIE SIGNS IN EVERYWHERE.** #evidence #access #cookies
+QA lead, verbatim: *"The screenshots are too blurred, please make them clear."* Enlarging a small screenshot cannot add detail: recapture with `QA_DSF=2`. An image pasted in chat may be low resolution; ask for the file if the state can no longer be reproduced. Sign-in: `build/QUICKBOOKS-AND-SIGN-IN-GUIDE-2026-12-09.md`. Fallback when only the three staging cookies are supplied: `build/testing-tools/staging-cookie-boot.mjs`. `session_expired` (401) usually means he logged out after copying the cookies. On staging, open pages with `waitUntil: 'commit'`; `domcontentloaded` timed out.
+
+**L0049 (2026-10-09 to 10-20) — READ THE LIVE SPEC AND SEARCH JIRA BEFORE FILING; HOW THE TICKETS ACTUALLY ENDED.** #jira #spec #methodology
+Outcomes read from Jira on 2026-12-24:
+- **Not filed, spec says the build is right:** asset shown when the unit number is missing (S5-E1); Board View kept after logging back in (S1-R4).
+- **Not filed, ticket existed:** the Technician filter (SV-11326, now Done).
+- **Filed and closed "duplicate":** SV-10640. The Jira search had not been done first. SV-10684 was also closed obsolete, no reason given.
+- **Spec silent, filed with "PO to confirm": all accepted.** SV-11416 → new rule S3-R20e; SV-11418 → S3-R20d; SV-11503 → design confirmed one line ending in "…"; SV-11310 → matched to Production (113.98 px). SV-10900, same shape, was still Open.
+- **His wording can be shorthand:** Branko's "Assign Tech" meant the spec's "Assign lead technician" (SV-11570, Chris Ward). Quote the spec's label, and ask when the two differ.
+- **His report can bundle a correct behaviour with a real defect** (SV-11418): separate them instead of filing or refusing the whole.
+
+**L0050 (2026-10-14 to 10-15) — CONNECTOR AND TESTRAIL FACTS.** #jira #testrail #access
+Prefer the `Atlassian_MCP` connector: the `Atlassian` and `Atlassian_Rovo` connectors use addresses due to be removed on 2027-03-01. Long results are saved to a file; search that file with a script. The Work Orders board spec is Confluence page 845185030, changed several times a week: never quote it from memory. TestRail accepts the committed web password for API reads and for `add_result`; results cannot be edited, so correct one by adding a new one. Writes still need his go-ahead (Rule 6).
+
+**L0051 (2026-10-14) — WORK ORDERS PAGE, STAGING.** #shopview-app #selectors
+View buttons: test ids `display_option_list`, `display_option_tech_view`, `display_option_board_view`; the active one has `aria-pressed="true"`. The view is saved per user: note it, and restore it. List rows are not in a `tbody`, so a row count through `tbody tr` returns 0 and proves nothing. A count bubble inside a status pill becomes part of its text.
+
+**L0052 (2026-10-14 to 12-24) — THE CONTAINER IS TEMPORARY AND THE DEFAULT BRANCH IS NOT MINE.** #workspace #git #access
+A new container cloned nothing of this repository on 2026-12-09, and the default branch is `claude/slack-session-0sxnd9`. My branch is `claude/keen-cerf-2by27q-tools`. `claude/keen-cerf-2by27q` has a different history: never force-push it. Gone each time: `/tmp`, logins, `imageio-ffmpeg` (recordings), sometimes `pillow` and `openpyxl`; install with `python3 -m pip install`. The committed production password was refused on 2026-10-14: try once, never repeat. `grep "->"` needs `grep -- "->"`. Trust `git ls-remote`, not a push message. QuickBooks facts: the 9 Dec guide.
+
+**L0053 (2026-12-24) — A LESSON THAT IS SAVED BUT NOT REACHED IS LOST; THIS ONE WAS.** #methodology #rule #mistake-corrected
+QA lead, verbatim: *"keep on learning and whatever you learn you keep on saving with yourself and that learning is always used when needed … it becomes not useable for whatever reason costing us to learning the same thing again is not acceptable."* **Four causes found the same day:** lessons stranded on a branch no longer loaded; this log never named in `CLAUDE.md` although it said it was; the same id used for two lessons; a new container opening another branch. **Fix:** `build/BEFORE-YOU-ACT.md` is imported by `CLAUDE.md`, `build/testing-tools/check_learnings.py` fails when any lesson stops being reachable, and the old branch carries a signpost here. **Graduated-to:** Rule 115.

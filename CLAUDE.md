@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109, 110, 111, 112, 113 and 114** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109, 110, 111, 112, 113, 114 and 115** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -32,6 +32,14 @@ old file did; grep it, or read the relevant `RULES-*.md`.
 ## 1 · CRITICAL CORE — obey these even if you read nothing else
 
 These are stated here **in full** because a session that gets only this far must still be safe.
+
+- **🔴 USE WHAT WE ALREADY LEARNED, AND SAVE WHAT YOU LEARN (115).** Ordered by the QA lead 2026-12-24:
+  learning the same thing twice *"is not acceptable"*. Before acting, read the matching row of
+  `build/BEFORE-YOU-ACT.md` (imported below; if it did not load, open it). New lesson ⇒ add it to that card and
+  to `build/LEARNINGS-LOG.md` in the same pass, then run `python3 build/testing-tools/check_learnings.py`.
+
+@build/BEFORE-YOU-ACT.md
+
 
 - **NO TESTRAIL WRITE WITHOUT EXPLICIT PERMISSION (6).** TestRail is the only real production system.
   No `add_case` / `update_case` / `delete_case` / run write / result write without the QA lead's
@@ -344,6 +352,10 @@ QA lead **2026-10-06** and lives at the end of `build/rules/RULES-61-96.md`, aft
 a prior proposal because his message was itself the approval (Rule 72). **It supersedes any line in this
 rule book that told a session to read, follow, or keep in step with another session's rules** — every
 such line was changed the same day to say facts only, and the list of what changed is in Rule 114.
+
+**Rule 115 (a lesson must be saved, reachable and used)** was ordered by the QA lead **2026-12-24** and lives
+at the end of `build/rules/RULES-61-96.md`, after 114. Card: `build/BEFORE-YOU-ACT.md` · detail:
+`build/LEARNINGS-LOG.md` · proof it all still works: `build/testing-tools/check_learnings.py`.
 
 **Rules 89 (access resilience + MCP hygiene) and 90 (shared-quota budget allocation)** were added
 2026-08-21 and live in `build/rules/RULES-61-96.md` with 61–88. Rule 89's operator form is

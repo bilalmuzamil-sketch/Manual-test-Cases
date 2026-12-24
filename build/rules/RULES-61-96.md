@@ -2526,3 +2526,24 @@ QA lead's rulings that shaped it in that session** — so it looks authoritative
 thing in the file. Facts travel safely because they can be checked against the environment; rules do
 not, because there is nothing to check them against except the book they came from.
 
+
+---
+
+## 115 · A LESSON MUST BE SAVED, REACHABLE AND USED — LEARNING THE SAME THING TWICE IS NOT ACCEPTABLE
+
+**Ordered by the QA lead, 2026-12-24, verbatim:** *"You have to make sure that you keep on learning and
+whatever you learn you keep on saving with yourself and that learning is always used when needed. Note
+anything you learn and save and it becomes not useable for whatever reason costing us to learning the same
+thing again is not acceptable."* Recorded without a prior proposal because his message is itself the order
+(Rule 72: where he has ruled, record it faithfully).
+
+- **Save it in the same pass.** The detail goes in `build/LEARNINGS-LOG.md`; the one-line instruction goes in
+  `build/BEFORE-YOU-ACT.md`, under the action it applies to.
+- **Use it.** Before acting, read the matching row of `build/BEFORE-YOU-ACT.md`. `CLAUDE.md` imports it, so it
+  is loaded with the index.
+- **Prove it is still usable.** Run `python3 build/testing-tools/check_learnings.py` at the start of a session
+  and before pushing a lesson. It fails when the card is not imported, a file or lesson it names is missing, a
+  tool no longer loads, or the lesson is not on GitHub. A failure is fixed before other work.
+- **Go back for the outcome.** Read how earlier tickets ended and record why any were refused.
+- **A lesson is a fact or his instruction.** Another session's rules are still not taken (Rule 114), and a
+  change to a rule or skill is still proposed first (Rule 72).
