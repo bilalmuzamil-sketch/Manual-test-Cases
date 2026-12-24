@@ -9,7 +9,7 @@
 - Retest of the 11 defects DONE: 9 QA Complete, SV-14844 + SV-14845 half fixed, Rejected from Testing (Rule 170) → rerun 10007895|10007914|10007915 (section 04) and 10007897|10007912 (section 19) when they move to Ready for QA.
 - Waiting: Chris q57 (10005833), q58 (10007910, 10007911) · Dipesh: location without a tax (10005708, 10005906) · Snezana/portal (10005777, 10005778). Rows W23–W25 in `build/WAITING-ON-QA-LEAD.md`; a message for Dipesh was drafted for the QA lead 24 Dec 07:33.
 - The four reworded tests (10007889, 10007890, 10005760, 10005915) are corrected and pass twice (W23 closed).
-- Re-check of 32 passed tests on the new build: clean except runs still open: 10007806 (tag ra), 10007819 (rb), 10005718 (rc: slow site), 10007912 (rd).
+- Re-check of 32 passed tests on build v26.52.2: DONE 24 Dec 08:33 UTC, all 32 pass again. Nothing posted.
 - 16 release-day tests + 3 address-suggestion tests wait for Staging. Sign-ins end 24 Dec 15:27 UTC.
 - A posted TMS result cannot be edited or deleted: post a corrected one.
 
