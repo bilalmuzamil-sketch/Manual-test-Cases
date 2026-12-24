@@ -1112,3 +1112,9 @@ The answer log of the question page (`answers/<his id>/log`, newest `updatedAt`)
 
 ## L0073 — 2026-12-24 — Existing Ship To tests are not changed; a different check is a new test (QA lead)
 The other session is finalizing the Ship To tests. Order word for word: `build/ship-to-bv/README.md` item 21. No edit, move or delete of an existing one, also not its marker or "last checked" line. Needed differently: a new test in run 70. Exception: the test itself is wrong and would fail for that reason; prove it, read it live, name it to him, correct only that. The stop is built into `build/bill-to-bv/tms/tms_client.py`.
+
+## L0074 — 2026-12-24 — The customer portal's lists and a work order's Finance tab need time: a click or a greyed icon before they have loaded proves nothing
+On the Ship To site (24 Dec) a click on an invoice row in the portal did nothing because the list was not ready, and "Send to Portal" read as greyed out while the Finance tab was still loading. Both worked after waiting for the first table row plus 3 seconds, and for the icon to turn active (up to 18 seconds). The portal's printer icon opens the invoice as a page in a new tab with the browser's print window, not a PDF file. The work order's contact must be the portal contact before sending. Scripts: `build/ship-to-bv/probe/w241_portal_login.mjs` (sign-in from /tmp/portal), `build/ship-to-bv/probe/w244_send_estimate.mjs`, `build/ship-to-bv/probe/w246_portal_approvals.mjs`.
+
+## L0075 — 2026-12-24 — Never pipe `source ensure_bridge.sh`: its settings are lost and the browser fails as if the site were down
+`source build/testing-tools/ensure_bridge.sh | tail -1` runs in a side shell, so the bridge settings never reach the next command; the browser then hangs or stops with an error. Send its text to a file instead: `source build/testing-tools/ensure_bridge.sh > /dev/null 2>&1`.
