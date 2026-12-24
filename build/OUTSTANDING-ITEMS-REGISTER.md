@@ -1662,4 +1662,4 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 | SV-12510 | 'only on QA environment' line added (Rule 128) | Milos / Chris wording |
 | SV-12135..12141, SV-11688 | QA assignee Mudassir — left to him (QA lead 10 Nov) | — |
 
-- **SV-12577 (24 Dec 2026, Ready for Production):** passed on staging (84792). Nothing open from QA. Not on Production yet. Follow-up SV-14855 (deactivated/deleted staff keep portal access) is In Progress with Stefan Vukovic.
+- **SV-12577 (24 Dec 2026, Ready for Production):** main fix passed on staging (84792). Three checks left on staging (check 12, ACH, Stripe per location): waiting on Stefan Vukovic for three set-up steps asked in comment 84800 on 24 Dec. Follow-up SV-14855 In Progress with him.

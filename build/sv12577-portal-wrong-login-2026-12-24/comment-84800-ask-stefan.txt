@@ -1,0 +1,15 @@
+[~accountid:712020:b60d0335-ad52-459c-b20c-490448734cda] the fix passed on staging ([results|https://shopview.atlassian.net/browse/SV-12577?focusedCommentId=84792]). Three checks are left, and each needs a small set-up step from you. All the test data is ready.
+
+*1. Email changed before the fix (check 12)*
+In Stripe test mode, open the customer of *Hal NoAccessYet* (company ZZAUTOTEST SV12577 Staging H, shop Foothills Group Inc, invoice S2-48929) and change its email to _old-email@example.com_. Please leave the contact in ShopView as it is. That gives us a contact whose Stripe customer still has an older email.
+
+*2. Bank payments (ACH)*
+The shared staging shop is Canadian, so I made a US test shop: *ZZAUTOTEST SV12577 US Shop*. Please finish its Stripe test account:
+# Open the shop's Customer Portal and choose *ZZ US Texas* at the bottom left.
+# Go to *Settings: Payments* and finish the Stripe form with country United States and Stripe's test data. The form has an "are you human" puzzle, so it can't be scripted.
+
+*3. One Stripe account per location (same US shop only)*
+# In Team Tools for the staging portal, find the shop and choose *⋯ > Per-location payment accounts*. Keep the account at *ZZ US Texas*. I don't have the permission for this.
+# In the portal, choose *ZZ US California* and finish the Stripe form for it too.
+
+Please write here when any of them is done, and I'll run that check. They don't depend on each other, except that 3 comes after 2.
