@@ -6,10 +6,10 @@
 - Order: main → AccountingHub / Public API / browser-only / QuickBooks → customer portal → Design (portal is on loan, so design is being finished now).
 
 ## Left (24 Dec 08:00 UTC, build v26.52.2-901dfd2: 470 Passed, 5 Failed, 7 wait for others, 19 for Staging, 0 not run)
-- Retest of the 11 defects DONE: 9 QA Complete, SV-14844 + SV-14845 half fixed, still Open → rerun 10007895|10007914|10007915 (section 04) and 10007897|10007912 (section 19) when they move to Ready for QA.
+- Retest of the 11 defects DONE: 9 QA Complete, SV-14844 + SV-14845 half fixed, Rejected from Testing (Rule 170) → rerun 10007895|10007914|10007915 (section 04) and 10007897|10007912 (section 19) when they move to Ready for QA.
 - Waiting: Chris q57 (10005833), q58 (10007910, 10007911) · Dipesh: location without a tax (10005708, 10005906) · Snezana/portal (10005777, 10005778). Rows W23–W25 in `build/WAITING-ON-QA-LEAD.md`; a message for Dipesh was drafted for the QA lead 24 Dec 07:33.
-- 10005760, 10005915: Passed 24 Dec with a goodwill credit (L0942); wording of step 2 is in W23.
-- Re-check of 32 passed tests on the new build: `/tmp/claude-0/shipto/q3.sh` (tags ha–hh); post nothing unless something fails.
+- The four reworded tests (10007889, 10007890, 10005760, 10005915) are corrected and pass twice (W23 closed).
+- Re-check of 32 passed tests on the new build: clean except runs still open: 10007806 (tag ra), 10007819 (rb), 10005718 (rc: slow site), 10007912 (rd).
 - 16 release-day tests + 3 address-suggestion tests wait for Staging. Sign-ins end 24 Dec 15:27 UTC.
 - A posted TMS result cannot be edited or deleted: post a corrected one.
 

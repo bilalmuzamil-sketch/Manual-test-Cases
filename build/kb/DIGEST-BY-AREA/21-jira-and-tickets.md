@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/skills/06-DEFECT-PREP.md · playbook "Filing a defect ticket — the organisation's required format" · playbook "§Z — jira.sh OUTPUT CARRIES A STATUS SUFFIX" · build/ATLASSIAN-JIRA-ACCESS-METHOD.md · Rules 62, 112, 113, 120, 140, 143, 152, 154, 155, 162
 
-## Facts (46)
+## Facts (47)
 
+- Rejecting a half-fixed ticket: the Jira steps, and the checks that stopped me from writing something wrong (Ship To, SV-14844 / SV-14845) · Jira route for a Story Defect from Open to Rejected from Testing (no direct move): Ready to Fix (id 4) → In Progress (5) → Code Review (6) → Ready for QA (7) → TESTING QA (target status) → REJECTED FROM TESTING (target status). (L0943 · 2026-12-24)
 - "Not built yet" is tested and filed (Ship To): three tickets, and two rules that turned out to be built already · The QA lead's instruction (Rule 112.10): a PRD or test rule that the build does not have is run, marked Failed and gets a Story Defect. (L0939 · 2026-12-24)
 - SV-14207 on Staging; pictures placed by hand in a Jira comment are NOT attached; (PASSED) is bold green; automatic reader refund sends the shop one email, not two · AC2 (real Stripe failure = 500) and AC3 (terminal_refused/terminal_failed log) are server-only — no screen shows them (portal bundle searched, 160 chunks) → Blocked comment @Dipesh, ticket → Blocked (transition id 7 on this ticket, not 12). (L0902 · 2026-12-17)
 - QA lead: a real verified Staging defect → Story Defect, posted in the Story Defects Slack thread with Dipesh tagged · Script or setup failures (most Staging failures today) are never defects. (L0887 · 2026-12-16)

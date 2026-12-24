@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook INVOICING / PAYMENTS · playbook "Credit memo states — how to CREATE each one" · playbook "INVOICE-DESIGN LANE — ROUTES AND CONTROLS" · build/invoice-ui-refresh/PROJECT-STATE.md
 
-## Facts (12)
+## Facts (13)
 
+- Two script slips that looked like product faults: a toast message shows again but the script missed it; the Issue Credit window opened instead of Reverse · Read .q-notification live every 200 ms from the click on (rules19 again). (L0944 · 2026-12-24)
 - QuickBooks pictures and posting: from the open record to a finished TMS result; how a location's tax is set · From QuickBooks to a posted result: full.mjs <stem> writes the tall picture AND <stem>-boxes.json (every text with its place) → ship-to/run70/qb_fill.py puts pictures, marks and judged lines into the test's newest result → post_run70.py. (L0938 · 2026-12-24)
 - "Invoice never reached Accounting Hub" was the Accounting Hub service being down · Probe this first next time an Accounting Hub check finds nothing. (L0877 · 2026-12-15)
 - Rule 153 sweep, Credit Terms run 66: what a new tester could not pass, and the screens for a credit memo's due date · The other 8 already read right for a new tester. (L0829 · 2026-12-11)

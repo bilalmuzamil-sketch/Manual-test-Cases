@@ -1814,15 +1814,15 @@ Step 11:
  - ZIP/Postal Code shows "V1Y 6N7".
 Step 12:
  - No "Already saved as" message shows.
- - The window closes and the "Ship To" field reads "ST-V37-1 Suite 200".
+ - The window closes and the "Ship To" field still reads "This customer": "A new saved address is never the default until it is picked." (S1-R10)
 Step 13:
  - The Edit Customer window closes.
 Step 14:
  - The Edit Customer window opens.
 Step 15:
  - The list shows both "ST-V37-1 Suite 100" and "ST-V37-1 Suite 200".
-Partly checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026; not on that build yet: Address 2 counting as part of the address, so that two suites in one building are two addresses.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+Last checked against build v26.52.2-901dfd2 (QA site sv13430) on 12/24/2026.
+AUTOMATION: READY
 
 ### item 712490 · case 10007890 · The same suite in the same building is refused, however it is typed
 PRE:
@@ -1872,9 +1872,9 @@ Step 12:
 Step 13:
  - Address 2 is cleared and hidden.
 Step 14:
- - The window closes: with no Address 2 it is another address, and the "Ship To" field reads "ST-V37-2 Copy".
-Partly checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026; not on that build yet: Address 2 counting as part of the address, so that two suites in one building are two addresses.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026
+ - The window closes: with no Address 2 it is another address. The "Ship To" field still reads "This customer": "A new saved address is never the default until it is picked." (S1-R10)
+Last checked against build v26.52.2-901dfd2 (QA site sv13430) on 12/24/2026.
+AUTOMATION: READY
 
 ### item 712491 · case 10007893 · An address can't be edited onto another saved one, but another suite is fine
 PRE:
