@@ -585,7 +585,7 @@ STEPS:
 - Open asset "ST-S7-22 Unit A" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
  - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
  - Change the VIN to "2FMDK3GC4ABA72202".
- - Click "Save".
+ - Click "Save", then "Yes" in the "Warning!" window (it asks to merge with the already existing asset).
  - Open asset "ST-S7-22 Unit B" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
 EXPECTED:
 Step 1:
@@ -599,7 +599,7 @@ Step 4:
 Step 5:
  - The asset page of "ST-S7-22 Unit B", the asset that already had VIN 2FMDK3GC4ABA72202, opens: it is the asset kept.
  - Its details show "Ship To: ST-S7-22 Yard B": the kept asset kept its own Ship To, not "ST-S7-22 Yard A".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
 
 ### item 396624 · case 10005932 · An address added and then edited in Edit Asset is saved once, as edited
@@ -822,7 +822,7 @@ STEPS:
  - Click "Complete".
  - Type "2FMDK3GC4ABA71512" in VIN/Serial # and any number in Mileage if it is asked.
  - Click "Finish Work Order".
- - Click "Yes" in the "Warning!" window.
+ - Click "Yes" in the "Warning!" window. If the app then asks for the mileage, type any number and click "Finish Work Order" again.
  - Open asset "ST-V37-15 Unit B" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).
 EXPECTED:
 Step 1:
@@ -838,7 +838,7 @@ Step 5:
 Step 6:
  - The Assets tab still lists both "ST-V37-15 Unit A" and "ST-V37-15 Unit B": the two assets are not merged.
  - The asset details of "ST-V37-15 Unit B" still show no Ship To.
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
 
 ### item 712512 · case 10007907 · Completing a work order with another customer's VIN merges the two assets
@@ -911,7 +911,7 @@ Step 4:
 Step 5:
  - The button now reads "Are You Sure?".
 Step 6:
- - The change is saved.
+ - The change is saved. Two red messages ("Not found" and "Failed to load vehicle data. Please try again.") may show for a few seconds: the app shows them without Ship To too, so they do not fail this test (QA lead, 24 Dec 2026).
 Step 7:
  - The customer page opens.
 Step 8:
@@ -920,7 +920,7 @@ Step 9:
  - The asset details show "Ship To: ST-V38-4 Yard": the asset had no Ship To for this customer, so it took the edited asset's.
 Step 10:
  - The asset details still show "Ship To: ST-V38-4 Owner Yard": the other customer's own choice did not change.
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
 
 ### item 712514 · case 10007909 · Add To Customer never brings the other customer's Ship To
@@ -951,7 +951,7 @@ Step 4:
 Step 5:
  - The button now reads "Are You Sure?".
 Step 6:
- - The change is saved.
+ - The change is saved. Two red messages ("Not found" and "Failed to load vehicle data. Please try again.") may show for a few seconds: the app shows them without Ship To too, so they do not fail this test (QA lead, 24 Dec 2026).
 Step 7:
  - The customer page opens.
 Step 8:
@@ -960,5 +960,5 @@ Step 9:
  - The asset details show no Ship To: another customer's address is never used for this customer.
 Step 10:
  - The asset details still show "Ship To: ST-V38-5 Owner Yard".
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY

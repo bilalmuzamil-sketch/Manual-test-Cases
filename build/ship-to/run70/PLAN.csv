@@ -85,7 +85,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 396623,10005931,Add Address and Edit Address window,"Add, delete, then rename to the freed Name in Edit Customer all save together",Passed,A main,sv13430,,READY,SV-13629
 712489,10007889,Add Address and Edit Address window,Two suites in the same building can both be saved,Passed,A main,sv13430,,READY,SV-13629
 712490,10007890,Add Address and Edit Address window,"The same suite in the same building is refused, however it is typed",Passed,A main,sv13430,,READY,SV-13629
-712491,10007893,Add Address and Edit Address window,"An address can't be edited onto another saved one, but another suite is fine",Passed,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13629
+712491,10007893,Add Address and Edit Address window,"An address can't be edited onto another saved one, but another suite is fine",Passed,A main,sv13430,,READY,SV-13629
 370983,10005597,Tax on a Ship To address,"Taxes lists Default Tax Settings first, then the shop's taxes with rates",Passed,A main,sv13430,,READY,SV-13630
 370984,10005598,Tax on a Ship To address,An address used before with a tax brings that tax pre-selected,Passed,A main,sv13430,,READY,SV-13630
 370985,10005599,Tax on a Ship To address,A tax already picked is not replaced by the earlier tax,Passed,A main,sv13430,,READY,SV-13630
@@ -99,12 +99,12 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371274,10005881,Tax on a Ship To address,Without Work orders Create & Edit editing a taxed address keeps its tax,Passed,A main,sv13430,,READY,SV-13630
 697858,10007815,Tax on a Ship To address,Edit Address keeps a saved Default Tax Settings and shows only the hint,Passed,A main,sv13430,phone,READY,SV-13630
 712480,10007881,Tax on a Ship To address,No Used before hint when the pre-selected tax was used on two streets,Passed,A main,sv13430,,READY,SV-13630
-712492,10007894,Tax on a Ship To address,Edit Address shows the Used before hint for the same street too,Passed,E waiting,sv13430,phone,Not available on Build to test Yet - Last checked 12/23/2026,SV-13630
-712493,10007895,Tax on a Ship To address,The Used before hint appears once the user picks another tax,Passed,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13630
-712494,10007896,Tax on a Ship To address,"A tax picked before typing the address stays, and the hint shows",Passed,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13630
+712492,10007894,Tax on a Ship To address,Edit Address shows the Used before hint for the same street too,Passed,A main,sv13430,phone,READY,SV-13630
+712493,10007895,Tax on a Ship To address,The Used before hint appears once the user picks another tax,Passed,A main,sv13430,,READY,SV-13630
+712494,10007896,Tax on a Ship To address,"A tax picked before typing the address stays, and the hint shows",Passed,A main,sv13430,,READY,SV-13630
 712507,10007913,Tax on a Ship To address,The Used before line shows when it names another tax than the one filled in,Passed,A main,sv13430,,READY,SV-13630
-712508,10007914,Tax on a Ship To address,The Used before line goes away when you pick the tax it names,Passed,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13630
-712509,10007915,Tax on a Ship To address,Edit Address hides the Used before line while its own tax is the one named,Passed,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13630
+712508,10007914,Tax on a Ship To address,The Used before line goes away when you pick the tax it names,Passed,A main,sv13430,,READY,SV-13630
+712509,10007915,Tax on a Ship To address,Edit Address hides the Used before line while its own tax is the one named,Passed,A main,sv13430,,READY,SV-13630
 370991,10005607,Ship To on the work order and part sale Customer card,The work order Customer card shows Ship To under Bill To reading This customer,Passed,A main,sv13430,,READY,SV-13631
 370992,10005608,Ship To on the work order and part sale Customer card,The part sale Customer card shows Ship To under Bill To,Passed,A main,sv13430,,READY,SV-13631
 370993,10005609,Ship To on the work order and part sale Customer card,A saved Ship To shows its name with street and city under it,Passed,A main,sv13430,,READY,SV-13631
@@ -144,12 +144,12 @@ run_test,case,section,title,status,group,site,needs,marker,story
 697861,10007808,Ship To on the work order and part sale Customer card,Picking a Ship To deleted in another tab is refused and keeps the old one,Passed,A main,sv13430,second tab,READY,SV-13631
 697862,10007817,Ship To on the work order and part sale Customer card,Create Invoice at the top can't be used until a Ship To change has saved,Passed,A main,sv13430,printed document,READY,SV-13631
 697872,10007818,Ship To on the work order and part sale Customer card,Create Invoice on the lines bar uses the Ship To just picked,Passed,A main,sv13430,printed document,READY,SV-13631
-697873,10007827,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice after a Ship To change says why",Passed,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13631
+697873,10007827,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice after a Ship To change says why",Passed,A main,sv13430,,READY,SV-13631
 697874,10007828,Ship To on the work order and part sale Customer card,Create invoice in the work order's menu uses the Ship To just picked,Passed,A main,sv13430,printed document,READY,SV-13631
 697875,10007830,Ship To on the work order and part sale Customer card,In history an older version with no customer address uses the current one,Passed,A main,sv13430,,READY,SV-13631
 712481,10007885,Ship To on the work order and part sale Customer card,"In history an older version shows a Ship To at another place, read-only",Passed,A main,sv13430,,READY,SV-13631
-712495,10007891,Ship To on the work order and part sale Customer card,A one-off address in another suite is accepted on a work order,Passed,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13631
-712496,10007898,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice on a part sale says why",Passed,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13631
+712495,10007891,Ship To on the work order and part sale Customer card,A one-off address in another suite is accepted on a work order,Passed,A main,sv13430,,READY,SV-13631
+712496,10007898,Ship To on the work order and part sale Customer card,"With no internet, Create Invoice on a part sale says why",Passed,A main,sv13430,,READY,SV-13631
 712510,10007910,Ship To on the work order and part sale Customer card,"After the no-connection message, the next Create Invoice click works",Blocked,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13631
 712511,10007911,Ship To on the work order and part sale Customer card,"On a part sale, Create Invoice works after the no-connection message",Blocked,E waiting,sv13430,,Not available on Build to test Yet - Not yet checked against a build,SV-13631
 371019,10005636,The Ship To list and copying another customer's address,The work order Ship To list shows every address with its tax,Passed,A main,sv13430,US address/location,READY,SV-13632
@@ -182,7 +182,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371251,10005888,The Ship To list and copying another customer's address,Left-out addresses do not use up the five suggestions,Passed,A main,sv13430,,READY,SV-13632
 383936,10005921,The Ship To list and copying another customer's address,A copied address whose Name this customer already uses is refused,Passed,A main,sv13430,,READY,SV-13632
 712482,10007882,The Ship To list and copying another customer's address,A tax that comes with a picked suggestion is not replaced by an earlier tax,Passed,A main,sv13430,,READY,SV-13632
-712497,10007892,The Ship To list and copying another customer's address,Another customer's address in a different suite is still suggested,Passed,E waiting,sv13430,,Not available on Build to test Yet - Last checked 12/23/2026,SV-13632
+712497,10007892,The Ship To list and copying another customer's address,Another customer's address in a different suite is still suggested,Passed,A main,sv13430,,READY,SV-13632
 371040,10005661,Ship To on the asset,Edit Asset shows Ship To reading This customer with its help line,Passed,A main,sv13430,,READY,SV-13633
 371041,10005662,Ship To on the asset,New Asset shows Ship To reading This customer with its help line,Passed,A main,sv13430,,READY,SV-13633
 371042,10005663,Ship To on the asset,The asset list names the customer's default beside This customer,Passed,A main,sv13430,,READY,SV-13633
@@ -248,7 +248,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371087,10005712,Ship To and the document's tax,A Ship To tax rounds to the cent the same way as a hand-set tax,Passed,A main,sv13430,,READY,SV-13635
 371255,10005713,Ship To and the document's tax,Switching to a Ship To with no tax brings back the location tax,Passed,A main,sv13430,,READY,SV-13635
 371256,10005892,Ship To and the document's tax,Switching to a Ship To with no tax brings back the customer's own tax,Passed,A main,sv13430,,READY,SV-13635
-371276,10005906,Ship To and the document's tax,With no customer or location tax the organization's default tax applies,Untested,A main,sv13430,,READY,SV-13635
+371276,10005906,Ship To and the document's tax,With no customer or location tax the organization's default tax applies,Passed,A main,sv13430,,READY,SV-13635
 383937,10005907,Ship To and the document's tax,Picking a Ship To with no tax when the tax does not move shows no toast,Passed,A main,sv13430,,READY,SV-13635
 383938,10005916,Ship To and the document's tax,Picking a Ship To with the document's own tax shows no tax toast,Passed,A main,sv13430,,READY,SV-13635
 383939,10005917,Ship To and the document's tax,Going back to This customer from a Ship To with no tax shows no toast,Passed,A main,sv13430,,READY,SV-13635
@@ -368,7 +368,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371144,10005775,AccountingHub,AccountingHub manual invoices have no Ship To,Passed,C2 AccountingHub,sv13430,second tab,READY,SV-13640
 396644,10005776,AccountingHub,A This customer invoice reaches AccountingHub exactly as before Ship To,Untested,F after release,staging,printed document,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13640
 371145,10005777,Customer portal,The portal invoice page shows the printed invoice with its Ship To,Untested,C3 customer portal,sv13430,legacy invoice + printed document,READY,SV-13641
-371146,10005778,Customer portal,Portal users cannot set or change a Ship To,Untested,C3 customer portal,sv13430,,READY,SV-13641
+371146,10005778,Customer portal,Portal users cannot set or change a Ship To,Passed,C3 customer portal,sv13430,,READY,SV-13641
 371147,10005780,Public API,Public API work order and invoice responses carry no Ship To,Passed,C4 Public API,sv13430,,READY,SV-13641
 371148,10005781,Public API,The Public API documentation has no Ship To field,Passed,C4 Public API,sv13430,,READY,SV-13641
 371149,10005782,Public API,Updating an asset through the Public API keeps its Ship To,Passed,C4 Public API,sv13430,,READY,SV-13641
@@ -485,7 +485,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 396657,10005658,Not runnable by a manual tester,"If the suggestions cannot load, Name works as a plain text field",Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13632
 396658,10005676,Not runnable by a manual tester,If the asset's save fails its new addresses are not kept,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13633
 396659,10005677,Not runnable by a manual tester,Pointing an asset at another customer's address is refused,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13633
-396660,10005678,Not runnable by a manual tester,Without Customers Create & Edit the server refuses adding an address,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13633
+396660,10005678,Not runnable by a manual tester,Without Customers Create & Edit the server refuses adding an address,Blocked,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13633
 396661,10005771,Not runnable by a manual tester,A failed QuickBooks sync of a Ship To invoice goes to the Unexported report,Passed,G2 in my test browser (his yes 23 Dec),qb1,second tab,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13639
 396662,10005779,Not runnable by a manual tester,The invoice data the portal reads includes the Ship To,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13641
 712485,10007825,Not runnable by a manual tester,Continue in the discount window waits for a Ship To change still saving,Passed,G2 in my test browser (his yes 23 Dec),sv13430,,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13631

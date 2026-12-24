@@ -587,7 +587,8 @@ PRE:
  - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
  - Have a customer created for this test, "ST-S11-24 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
  - "ST-S11-24 Shop" has a saved Ship To address "ST-S11-24 Yard" at 1124 Water Street, Kelowna, British Columbia V1Y 6Z8.
- - Have a No Charge work order for "ST-S11-24 Shop" created for this test whose Ship To is "ST-S11-24 Yard", completed (work order ST-S11-24).
+ - Make sure "Internal Work Orders" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category.
+ - Have a No Charge work order for "ST-S11-24 Shop" created for this test whose Ship To is "ST-S11-24 Yard", completed (work order ST-S11-24). To make it No Charge, click the three dots of the work order, then "Convert to No Charge", pick a category and click "Convert to No Charge".
 Attached pictures
 st-p08-doc-legacy-invoice-2-after.png
 [img]
@@ -600,7 +601,7 @@ Step 1:
 Step 2:
  - A Ship To block prints "ST-S11-24 Yard", "1124 Water Street" and a city line with "Kelowna", "British Columbia" and "V1Y 6Z8".
  - The blocks that were there before keep their places, headings and wording.
-Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a completed No Charge work order and its PDF (Internal Work Orders is switched off on that site).
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
 
 ### item 371259 · case 10005894 · A credit memo not issued from an invoice prints no Ship To
