@@ -24,6 +24,7 @@ h3. What was checked on staging
 |13|Email changes: capital letters only changes nothing. With a new email, neither the new nor the old login shows the old payments or cards|{color:#14823C}*PASSED*{color}|
 |Extra|Every receipt opened by its direct link from each customer login: only their own open|{color:#14823C}*PASSED*{color}|
 
-h3. Not checked on staging
-* *Check 12 (email changed before the fix):* it needs the old code, which staging no longer has. It passed on the QA site.
-* *Bank payments (ACH) and one Stripe account per location:* bank payments are switched off on staging, and all its locations share one Stripe account.
+h3. Being finished on staging
+_Updated on 24 December 2026, 11:11 CST: this section replaces "Not checked on staging"._
+* *Check 12 (email changed before the fix):* passed on the QA site, with the same payment code that is now on staging. I'm repeating it on staging.
+* *Bank payments (ACH) and one Stripe account per location:* I made a separate US test shop on staging for these, and test them there next.
