@@ -745,6 +745,8 @@ Terse entries; where the full detail already lives elsewhere in this playbook, t
   to assert on, and asserting `<= 250` is NOT safe.**
 
 ## AE. QuickBooks Unexported report + deposits/receives (proven 2026-09-10, SV-9866)
+
+> Two sections used the name §AE. The other one is now **§AE-2** (CORE RETURNS: seed one from scratch, on a part sale or a work order (QA lead's recipe, 202). An older note saying "§AE" may mean either.
 - **Report:** route `/reports/unexported-items`; endpoint `GET /api/bookkeeping/unexported-items?filters[0][field]=groupName&filters[0][value]=customer|vendor|journal_entry`. Row fields `type · typeLabel · group · number · customer · referenceId · errorMessage · date`. Tabs are Customers / Vendors / Journal Entries.
 - **⚠️ The table is a Quasar VIRTUAL-SCROLL container, NOT paginated.** 30 rows render, the window does not scroll, and there is **no pagination control** — it looks like "only 30 of 588 are reachable" and that is FALSE. Scroll the `.q-virtual-scroll` ancestor of the `<table>` (32 → 74 rows and onward). Never report a pagination defect here without doing that first (Rule 75).
 - **`/administration/QuickBooks` renders BLANK unless `localStorage.bookkeeping_enabled === "true"`.** The route guard reads that localStorage key directly (`isQuickBooksEnabled()`); the value ships in the login payload at `data.details.bookkeeping_enabled`. **Seed it in any boot script** next to `user` / `fe_permissions_wrapper` / `token`, or the page is empty and looks like a dead route. (The sidebar item under Administration → INTEGRATIONS is separately absent on both staging and the QA branches — only IBS shows — so the page cannot be reached by clicking either.)
@@ -1685,6 +1687,8 @@ create a PO + delivery via `/parts` (Order Parts/Pick/Receive/Bulk Receive); an 
 (Invoicing reverse). Tag throwaway data ZZAUTOTEST; clean up after.
 
 ## N. REPORT SUITE QA BRANCH sv8582 — reporting API + report-UI recipes (proven 2026-08-03)
+
+> Two sections used the name §N. The other one is now **§N-2** (Report Suite QA branch `sv8582`: the ONE-LOGIN session recipe (proven 2026-08-04)). An older note saying "§N" may mean either.
 First live Report Suite environment. Everything below was observed working; reuse it, do not
 re-discover (Rule 27). Secrets stay in `/tmp` — helpers read them at runtime.
 
@@ -2110,7 +2114,7 @@ unnecessary. Extractor: `build/report-suite/viu-2026-08-03/batch-sbc-sbr/tools/e
 
 ---
 
-## §N — Report Suite QA branch `sv8582`: the ONE-LOGIN session recipe (proven 2026-08-04)
+## §N-2 — Report Suite QA branch `sv8582`: the ONE-LOGIN session recipe (proven 2026-08-04)
 
 **The trap this exists to stop.** `POST /api/quick-login` is **stateful on the shared `PHPSESSID` and
 rotates it on every call.** So calling it a second time **invalidates the session the first call gave
@@ -3270,6 +3274,8 @@ Wire value for the setting is **`total_rounded`** — `invoice_total` and `total
 
 ### T.12 Vendor invoices, receive, split — reproduce a "one invoice across two POs" (proven 2026-08-27, SV-8910)
 
+> Two sections used the name §T.12. The other one is now **§T.12-2** (Sign-in + QuickBooks scripts: where they live and how to fetch them (added 2026-12-09)). An older note saying "§T.12" may mean either.
+
 **Where duplicate/vendor invoices are SEEN:** Parts → Vendors → click the vendor → **Unpaid Invoices** tab = route `/parts/vendor/{vendorId}/unpaid-invoices`. Columns: Date · Type · **No.** (invoice number) · Memo · **Total** · Balance · Status. Tick row checkboxes → a **"Totals selected"** footer sums them (this is how the doubling shows: a $300 invoice's two PO rows each reading $300 → footer $600). The `/parts/deliveries` route is the same data table (label "Vendor Invoices" in the Parts nav points at `/parts/deliveries`); the per-vendor Unpaid Invoices page is the cleaner evidence surface.
 
 **Getting two POs under ONE vendor invoice (the reproduction):** same-vendor parts on the SAME work order **merge into one PO** — so two parts alone will NOT give two POs. You need the first PO **closed to new additions**: order part 1 (qty 2), **partially receive it (1 of 2)**, then **Split work order** the line → new WO; add part 2 (same vendor) on the new WO and order it → now a NEW PO. The new WO's receive screen groups both POs under the vendor into one block → receiving there is one submission spanning two POs. (`receive-view` returns `vendors[].purchaseOrders[].items[]` where each item's own `orderNumber` reveals the real PO.)
@@ -3306,7 +3312,7 @@ When the WO completion settings are permissive (Work Orders settings tab: Requir
 `/tmp` is ephemeral: the MITM bridge, cookies, `state.json`, and every `/tmp/<slug>/` harness script are **gone** after a reprovision, and the local git checkout may be sitting on **another session's commit**. Recover cheaply: (1) `git fetch origin <branch>` then `git reset --hard origin/<branch>` — restores committed evidence + any committed scripts (git is the only durable store; commit evidence as you go so this works). (2) Restart the bridge (`node build/testing-tools/staging-bridge.mjs`), read its `BRIDGE_LISTENING` port into `bridgeport.txt`. (3) Rebuild `api.mjs` / `lib.mjs` from this playbook (they carry no secrets). (4) **Re-request fresh cookies from the user** — secrets are never committed and ~24h-lived. To recover a **deleted/edited Jira comment id**, re-fetch `getJiraIssue fields=["comment"]` before updating — an `addCommentToJiraIssue` update to a stale id returns `Can not find a comment for the id`.
 
 
-### T.12 Sign-in + QuickBooks scripts: where they live and how to fetch them (added 2026-12-09)
+### T.12-2 Sign-in + QuickBooks scripts: where they live and how to fetch them (added 2026-12-09)
 
 These were made by another session on branch **`claude/test-execution-defects-cdrjsq`** and committed on 9 Dec 2026 (commit `7c5df9e4b`). On the QA lead's go-ahead they were **copied onto this branch the same day**:
 
@@ -4117,6 +4123,13 @@ comment; a reader who sees 48≠56 will otherwise assume a miss.
 Worked record: `build/sv9849-9870-9857-invoice-print-2026-09-10/FINDINGS.md` (three tickets, 11-change
 verification, 11-invoice measurement table, credit-memo divider comparison).
 
+### §AC.5 — Invoice display settings: read them on BOTH sites before calling a missing figure a bug (SV-9870, 2026-09-10; section written out 2026-12-24 because Rule 75 pointed here and nothing was there)
+
+- **Read:** `GET /api/invoices/{woId}/settings/view` → `laborRate, laborHours, laborCost, partNumber, partQuantity, partCost, partDescription, summarizePartsTotal, summarizeLaborTotal, disclaimer`.
+- **Write:** `POST /api/invoices/{woId}/settings/change`, field names in snake_case, ALL fields required (an empty POST lists them).
+- **On screen:** work order → Finance tab → the gear icon beside the document ("Summarize parts total", "Summarize labor total" and the rest).
+- **Tell:** a figure missing from EVERY line of EVERY document is a switched-off setting, not broken code. Match the settings on both sites, render again, then compare.
+
 ### §AC.6 — Comparing two rendered documents: run BOTH axes, and get a skeleton (2026-09-12)
 
 A document comparison has **two independent axes**. Running only the first is the mistake that produced
@@ -4206,6 +4219,8 @@ difference between a true finding and a false alarm (Rule 75).
 
 ### §AC.8 — Switching the ShopView invoice design (Legacy ⇄ Modern) — the CORRECTED recipe (2026-09-13)
 
+> Two sections used the name §AC.8. The other one is now **§AC.8-2** (A failed `curl -o` leaves the PREVIOUS file — guard every marker read). An older note saying "§AC.8" may mean either.
+
 **This CORRECTS the 2026-09-12 note that said "the API silently ignores `documentDesign`; the only
 writer is the UI toggle."** The API *does* write it — through a **different endpoint** that the earlier
 pass never found:
@@ -4240,6 +4255,8 @@ loading Settings → Invoice with a `response` listener and filtering `.js` URLs
 the bundle (Rule 63e).
 
 ### §AC.9 — How the Legacy document sizes its text (measured 2026-09-13)
+
+> Two sections used the name §AC.9. The other one is now **§AC.9-2** (Inventory parts arrive ALREADY PICKED when auto-pick is on — check the setting before seed). An older note saying "§AC.9" may mean either.
 
 Six sizes, **five of them `rem`** and one fixed — this split is the diagnostic for any "the text got
 bigger/smaller" report on this template:
@@ -4562,6 +4579,8 @@ The server call behind it is `POST /api/work-orders/part/move-part-to-line
 
 ### §AC.10 — Comparing how a document LOOKS across builds: measure the surface the user looks at
 
+> Two sections used the name §AC.10. The other one is now **§AC.10-2** (Work orders, parts and history — the full route/endpoint map (SV-9304, 2026-09-17)). An older note saying "§AC.10" may mean either.
+
 Earned 2026-09-13 (SV-9979). A full PDF + document-HTML comparison of two builds reported "identical",
 and a PO then reported the on-screen type was ~2px bigger. **He was right.** The size came from the
 **app's preview wrapper**, which is outside both surfaces that were compared.
@@ -4623,7 +4642,7 @@ another cookie set.
 **NEVER committed** — this repository is PUBLIC, which is how the Jira inline screenshots load. `/tmp`
 is wiped on container restart, so on a fresh container ask the QA lead for them again.
 
-### AC.8 A failed `curl -o` leaves the PREVIOUS file — guard every marker read
+### AC.8-2 A failed `curl -o` leaves the PREVIOUS file — guard every marker read
 
 `curl -s -o /tmp/i.html <url>` that fails (dead bridge, timeout, proxy gone) **does not empty
 `/tmp/i.html`** — the bytes from the last successful write are still sitting there. A build-marker
@@ -4647,7 +4666,7 @@ body alongside the etag — two independent markers make a stale read obvious at
 Same family as §AC.6 (read the whole artefact) and Standing Rule 81 (verify the thing the reader gets,
 not a proxy for it): **a failed check must fail loudly, never quietly hand back the last good answer.**
 
-### AC.9 Inventory parts arrive ALREADY PICKED when auto-pick is on — check the setting before seeding
+### AC.9-2 Inventory parts arrive ALREADY PICKED when auto-pick is on — check the setting before seeding
 
 `POST /api/work-orders/part/make-request` with `part_source_type: "inventory"` can come back already
 `received`, with a `work_order_part_id` populated and stock already deducted — no separate pick call.
@@ -4679,7 +4698,7 @@ it dies with `409 {"error":"Session has expired."}`. Interleaving UI and API wor
 between them — keep a `refresh.sh` that POSTs `/api/quick-login` with the SSO cookie and captures the
 new `PHPSESSID` from `Set-Cookie` (an in-page `fetch` cannot read that header).
 
-### AC.10 Work orders, parts and history — the full route/endpoint map (SV-9304, 2026-09-17)
+### AC.10-2 Work orders, parts and history — the full route/endpoint map (SV-9304, 2026-09-17)
 
 Everything below was discovered the hard way once. **Do not re-derive it.**
 
@@ -4903,7 +4922,7 @@ on the Finance tab.
 request. The audit log is a **dialog**, reached through the ⋮ menu. Do not conclude "no history
 rendered" from that URL.
 
-## §AE — CORE RETURNS: seed one from scratch, on a part sale or a work order (QA lead's recipe, 2026-09-18)
+## §AE-2 — CORE RETURNS: seed one from scratch, on a part sale or a work order (QA lead's recipe, 2026-09-18)
 
 **Seeding a core return is the gate on every returns/credits test. Both routes below were driven end
 to end on `sv9610`; do not re-derive either.**
@@ -5193,6 +5212,8 @@ the row's `input_parts_return_quantity_<id>` appear (pre-filled) and the totals 
 
 ### AC.12 ⚠️ RECEIVING PARTS: the screen the product actually uses (staging + branches, proven 2026-09-22)
 
+> Two sections used the name §AC.12. The other one is now **§AC.12-2** (Purchase orders, part pickers and the parts catalogue (proven 2026-09-29, SV-9658)). An older note saying "§AC.12" may mean either.
+
 **There are TWO receive surfaces and only one of them is the product's path for a part sale or a work
 order's requested parts. Getting this wrong cost most of a pass and produced a false "the environment is
 broken" report** (playbook §U.0, question 2).
@@ -5239,6 +5260,8 @@ one location does not appear in the customer's Invoices tab when you are signed 
 will silently drop it out of a payment selection.
 
 ### §AC.13 — INVENTORY AVERAGE COST: the surface, the endpoints, and four traps (proven 2026-09-22, SV-8447/SV-9940)
+
+> Two sections used the name §AC.13. The other one is now **§AC.13-2** (Work-order fees & discounts: controls, endpoints, and the QuickBooks advanced-mode guard (). An older note saying "§AC.13" may mean either.
 
 **The screen.** `/parts/inventory` — the list carries an **Average Cost** column. Search with
 `?search=<part number>`; the URL is honoured on load, which is far cheaper than paging.
@@ -5689,7 +5712,7 @@ lands on `/parts/part-sale/{id}/part-requests`; delete from
 ---
 
 
-### §AC.12 — Purchase orders, part pickers and the parts catalogue (proven 2026-09-29, SV-9658)
+### §AC.12-2 — Purchase orders, part pickers and the parts catalogue (proven 2026-09-29, SV-9658)
 
 **New Purchase Order** — `/parts/orders` → **`button_new_po`**. Dialog fields:
 `select_order_vendor` · **`select_part`** (the part picker) · `input_order_item_description` ·
@@ -5744,7 +5767,7 @@ matches and which has fewer than three children. To prove a create row is **abse
 ---
 
 
-### §AC.13 — Work-order fees & discounts: controls, endpoints, and the QuickBooks advanced-mode guard (proven 2026-09-30, SV-9480)
+### §AC.13-2 — Work-order fees & discounts: controls, endpoints, and the QuickBooks advanced-mode guard (proven 2026-09-30, SV-9480)
 
 **Add one:** the work order's **⋮ nav-bar menu** (`button_work_order_nav_bar_menu`) →
 **`menu_item_add_adjustment`** ("Add Work Order Fee / Discount"). It is **not** on the Finance tab.
@@ -5832,6 +5855,8 @@ price before concluding anything.
 
 ### §AC.14 — Turning an organization feature flag on or off (the master unblock, proven 2026-09-30, SV-9480)
 
+> Two sections used the name §AC.14. The other one is now **§AC.14-2** (Sign into a SECOND ORGANIZATION on an SSO-only QA branch (proven 2026-09-30, SV-9690)). An older note saying "§AC.14" may mean either.
+
 **`POST /api/organization/feature-flags` sets the org's enabled features to EXACTLY the list you
 send**, so it both enables and disables:
 
@@ -5861,7 +5886,7 @@ older work order returns 200. Do not report it, and **clear the toasts before sc
 (`document.querySelectorAll('.q-notification').forEach(n=>n.remove())`) or the exhibit carries a red
 error box that has nothing to do with the ticket.
 
-### §AC.14 — Sign into a SECOND ORGANIZATION on an SSO-only QA branch (proven 2026-09-30, SV-9690)
+### §AC.14-2 — Sign into a SECOND ORGANIZATION on an SSO-only QA branch (proven 2026-09-30, SV-9690)
 
 Needed whenever a check is about tenant isolation. The branch's interactive login is Google SSO only
 (`hd=shopview.com`) and always resolves to the seeded first organization; `quick-login` accepts only
@@ -6110,6 +6135,8 @@ This is the same embed teammates use (SV-10996, SV-9958) — Jira stores it as a
 **§AK addendum — TWO-BROWSER SIDE-BY-SIDE FILM (proven 2026-10-19, SV-11119).** Open two recorded sessions (`record:` dir each, 1440x900 — at 960 wide the Work Orders page switches to the phone layout and Board View is not there). Stamp `Date.now()` right after each `session()` returns (rAw, rBw) and again when both boards are ready (wR). Each video's start time = return stamp − `startSec`, so trim A at `(wR−rAw)/1000+startSecA` and B at `(wR−rBw)/1000+startSecB` (minus ~1 s), scale each to 1200x750, `hstack` with a 6 px grey divider, then `finish_recording.py comp.mp4 0 out.mp4 --width 2406`. Embed at width=1280,height=399. Script: `build/obsolete-recheck-2026-10-19/sv11119/vr19-recording.mjs`.
 
 ## §AL — ACCOUNTINGHUB PLAID BANK CONNECT, end to end (proven 2026-10-08, SV-10878 on sv10360)
+
+> Two sections used the name §AL. The other one is now **§AL-2** (ShopCoach: run every assistant + why the model can't be seen (proven 2026-10-21, SV-10673)). An older note saying "§AL" may mean either.
 - **Reach it:** top-left module switcher (`module_selector_trigger`, reads "ShopHub") → `module_selector_row_accounting` ("AccountingHub") → BANKING > Transactions → `button_connect_accounting_bank_transactions` ("Connect a bank"). API host `sv<ticket>api…`, paths `/api/accounting/...`.
 - **Plaid sandbox sign-in (QA branches only):** "Continue without phone number" → type `Platypus` → "First Platypus Bank" — pick the LAST exact-name match (the non-OAuth sub-bank) → `user_good` / `pass_good` → Submit → Continue → **"Finish without saving"** (an extra screen). 14 accounts come back. **Inside the Plaid iframe, click with a DOM `.click()` via `locator.evaluate`** — Playwright clicks time out at dpr 2. Helper: `build/sv10878-plaid-connect-2026-10-08/scripts/plaid.mjs` (`plaidLogin(s,{shot,bank})`).
 - **Selection screen test-ids:** `checkbox_include_accounting_bank_connect_N` · `select_gl_mode_…_N` ("Create a chart account automatically" / "Use an existing chart account") · `select_existing_…_N` · `button_submit_accounting_bank_connect` (below the fold — scroll it into view first).
@@ -6249,7 +6276,7 @@ This is the same embed teammates use (SV-10996, SV-9958) — Jira stores it as a
 - **Deleting a Jira comment (2026-11-09):** the Atlassian connector can add/edit comments but has NO delete action, and we hold no Jira login. Ask the QA lead to delete it in Jira (comment → Delete), or get his Atlassian password + emailed code for a browser login.
 - `api()` helper in qa-session needs `{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(b)}` — a raw object body gives 400 "Could not decode request body."
 
-### §AL — ShopCoach: run every assistant + why the model can't be seen (proven 2026-10-21, SV-10673)
+### §AL-2 — ShopCoach: run every assistant + why the model can't be seen (proven 2026-10-21, SV-10673)
 - Every ShopCoach feature is `POST /api/shopcoach/run-assistant {"assistant":"<name>","parameters":{...}}` (an empty body
   returns 400 naming `assistant`). Names + parameters: `app/src/api/shopcoach/ShopCoachModel.ts` — estimate / parts /
   analyze-line {workOrderId, lineId}; line-builder-v2 {vehicleId, content}; recommend-work {vehicleId};
@@ -6385,6 +6412,8 @@ Never commit the token.
 - **Imported invoice PDF:** `GET /api/imported-work-orders/{id}/pdf` (the Download button on the invoice). Labor/Sublet quantities are stored in minutes (`timeEstimate`), screen shows hours, PDF prints minutes — SV-12520.
 
 ## AX. PAYMENTS SPLIT OVER SEVERAL INVOICES — what to read, and production session limits (proven 2026-10-29, SV-11744 / SV-11960)
+
+> Two sections used the name §AX. The other one is now **§AX-2** (Locations: what can and cannot cross a location (proven 2 Nov 2026, SV-10579, branch v26.4). An older note saying "§AX" may mean either.
 - **Read each invoice itself:** work order → `/workorders/{woId}/finance` shows the invoice with a **Payments** section
   (`Oct 29, 2026 - Cash $85.95`, `(Credit) … - CM-4405 $29.95`, `(Deposit) … - CASH $182.00`) and **Balance**. Read it while
   the payment stands and after a reversal. **Payment lines + Balance must equal Total** — `scripts/invview.mjs` in
@@ -6400,7 +6429,7 @@ Never commit the token.
   For parallel work use the second admin login `bilal.muzamil+serviceadvisornoreports@shopview.com` (password in
   `/tmp/sv-prod-pw2.txt`, never committed); `qa-session.mjs` `open({user, pw})`.
 
-## §AX Locations: what can and cannot cross a location (proven 2 Nov 2026, SV-10579, branch v26.43.5-e516d33)
+## §AX-2 Locations: what can and cannot cross a location (proven 2 Nov 2026, SV-10579, branch v26.43.5-e516d33)
 - **Screen location vs API location are separate.** Pick it on screen: `profile_menu_button` → `select_location` → option whose
   last text line contains the name (e.g. "Staging Lethbridge - 4310"). `POST /api/iam/change-location` moves only the server session.
 - **Work order view, order detail and the list are location-scoped** (`work-orders/view/{id}` / `inventory/orders/{id}` → 400
@@ -6424,6 +6453,8 @@ Never commit the token.
 - Time entries cannot be deleted; move one with `technician-tasks/move {id, line_id, work_order_id}`.
 
 ## §AY Phone checks: use a named device preset, and say which gesture (2026-11-03, SV-11904)
+
+> Two sections used the name §AY. The other one is now **§AY-2** (AGING REPORTS - as-of date, timezone and day boundary (proven 2026-11-14, SV-12545, stagin). An older note saying "§AY" may mean either.
 - `qa-session.mjs` `open({..., device:'iPhone 12 Pro'})` (or 'Pixel 7', 'iPhone SE', 'iPhone 14 Pro Max') applies Playwright's
   preset = viewport, pixel ratio, touch, isMobile AND the phone userAgent — the same set-up a developer gets from a Chrome DevTools
   device preset. `touch:true` alone keeps the desktop userAgent: say so if it is used.
@@ -6596,7 +6627,7 @@ Hand-added open entry: Reports > Timesheet Activities (/reports/punch-clock-acti
 - **Jira comment tool parameter (10 Nov 2026, SV-12223):** `addOrEditJiraIssueComment` takes the text as **`commentBody`** (not `body`). Sent as `body`, the call still succeeds and saves ONLY the inline pictures from `inlineFileId` — always read the comment back. Preferred: put the `<figure … data-id … data-collection>` nodes in `commentBody` and do not pass `inlineFileId`.
 - **Inventory count sheet (10 Nov 2026, SV-12223):** Parts > Inventory > ⋮ (find the `more_vert` button; prod menu items have no test id, match text "Cycle count") > Cycle count > Print (`button[aria-label="Print"]`) -> `GET /api/inventory/count-sheet-pdf?sortBy=&descending=false&search=&supplyFilter=all[&filters[0][field]=gridLocation&filters[0][value]=…]`. Lines = part x bin rows; search covers part name, part number, bin name, quantity, min, max. Add bin lines fast: `POST /api/inventory/parts/{partId}/bin-locations {binLocationId|binLocationName, quantity:0, isDefault:false}` (a name can be created once; reuse its id). Production has no 30 s PDF cut-off (4,098 lines printed in 46–77 s). Scripts: build/sv12223-count-sheet-too-large-2026-11-09/scripts.
 
-## AY. AGING REPORTS - as-of date, timezone and day boundary (proven 2026-11-14, SV-12545, staging v26.45.4-f3d3d2d)
+## AY-2. AGING REPORTS - as-of date, timezone and day boundary (proven 2026-11-14, SV-12545, staging v26.45.4-f3d3d2d)
 - Data: `GET /api/reporting/reports/{ar-aging-summary|ap-aging-summary|ar-aging-detail|ap-aging-detail|ar-aging-collection|ap-unpaid-invoices}?asOfDate=YYYY-MM-DD&timezone=<IANA>&pagination[...]` (asOfDate is REQUIRED - empty gives 400 "Missing required parameter"); exports add `/export` + `format=pdf|csv`.
 - The screen sends the BROWSER's timezone (`timezone=Asia/Karachi` from a Karachi browser). Compare screen figures with the server only using that same timezone.
 - Today's report is read "as of this moment" (D20); any other day (earlier or later) to the end of that day. A document dated today but timed later shows up on today's report only once that time passes.
@@ -6760,3 +6791,18 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - **Open API (public) reads, proven 22 Dec 2026:** make a key on Settings > Open API (`button_create_api_key` → `input_credential_name` → `checkbox_all_scopes` → `button_confirm_dialog`; key shown once — keep in /tmp). Call `GET /api/v1/part-categories?limit=50&updated_since=<ISO>` with `Authorization: Bearer <key>`. **Paging is by CURSOR** (`pagination.cursor`, `has_more`, `total`); a `page=` parameter is ignored and silently returns page 1 again.
 - **"Old tab after a deploy" can be shown without a deploy (comparison only):** open the old screen on Production and use `page.route` to answer its save request with the new build's real response (captured from Staging); this shows exactly what the old code displays. Label it as a simulation; nothing reaches the server.
 - **Production pricing (pre-Tiered-Pricing) guards:** the default matrix's only rule has `button_delete_rule_0` disabled and `button_delete_matrix_<id>` is disabled ("Default matrix cannot be deleted"); Staging's General Matrix shows `button_remove_range_work_order_<n>` only on middle ranges.
+
+### §BR. Impersonation (switch into another account) and its audit record (SV-11171 / SV-12943, read from code 23 Dec 2026, NOT run live by us)
+
+- **How a switch starts on screen:** Team Tools → Staff → **Impersonate User** opens `https://app.shopview.com/impersonate-user/<user id>` (route name ImpersonateUser). It sends `POST /api/switch-user {user_id}`. The orange bar reads "Account Access Mode: <name> in <organization>." with an **Exit** button (`button_exit_impersonation`).
+- **Who may:** a @shopview.com account holding the built-in Admin role (a custom role named "Admin" doesn't count). Anyone else gets 403.
+- **The audit record is not visible anywhere in ShopView.** It goes to Engineering's separate audit database (`audit_log`, action `impersonation_started`, operator + target user + target organization). Staging and QA sites have no such database, so it can only be checked on Production, with Engineering reading the row. Refused switches write no row.
+- **Ask Engineering first:** the table in `infrastructure/services/audit-worker/worker.py` shows `action VARCHAR(10)`; the text is 21 characters.
+- For checking what a role sees on screen, never use this: use a real login as that role (§T notes and LESSONS 22 Dec 2026).
+
+### §BS. Is what we learned still findable? The two commands (added 24 Dec 2026)
+
+- `build/testing-tools/recall.sh <words>` — best match first, separate lists for lessons, playbook, rules and findings. Run it at the START of every ticket (feature + action + error text) and before any "not found".
+- `python3 build/testing-tools/knowledge_check.py` — run at session start and after saving a lesson. It asks 25+ saved questions and fails if a lesson no longer comes back, if two sections share a name, or if a pointer leads nowhere; it also lists recent findings folders no book mentions.
+- **When saving a lesson, add one line to `build/testing-tools/recall-selftest.tsv`** in the words a person would search with, then run the check.
+- Recent passes worth opening before similar work: `build/billto-regression-watch-2026-12-21/` (Bill To: 12 release checks, what each needed and which can't be built on screen), `build/screenshot-audit-2026-12-18/` (how to re-check pictures already posted on Jira), `build/qa-onboarding-answers-2026-12-09/` (66 "how does ShopView work" questions with answers page).

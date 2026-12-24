@@ -116,6 +116,7 @@
 - **A FAILED ITEM NAMES THE EXACT DEVICE PRESET, BROWSER + VERSION, GESTURE (QUICK TAP / PRESS-AND-HOLD / HOVER + TIME), SPOT, TIMING, N-OF-N AND WHAT WASN'T TRIED — reproduce it on the developer's standard set-up first (Standing Rule 120).**
 > - **TEST THE STATE, NOT ONLY THE SCREEN (Standing Rule 119): OPEN EVERY SURFACE THAT SHOWS WHAT THE TEST CREATED, RUN THE SUMS THAT MUST HOLD, WALK EVERY LIST IN THE HANDOFF, AND TEST THE VARIANTS EARLIER FIXES OF THE SAME BUG FAMILY MISSED — every ticket, every area.**
 > - **A PAYMENT OVER SEVERAL INVOICES: OPEN EACH INVOICE ITSELF (payment lines + Balance must equal Total), COVER EVERY PAYMENT SOURCE incl. leftover deposits, READ THE PRIOR FIXES OF THE SAME BUG FAMILY, AND WALK THE HANDOFF'S "REGRESSION HOTSPOTS" (Standing Rule 118).**
+> - **EVERY TICKET STARTS WITH A RECALL (what do we already know?) AND EVERY SESSION WITH `python3 build/testing-tools/knowledge_check.py`; every new lesson gets a line in `recall-selftest.tsv` so it can never become unfindable (Standing Rule 117(d)).**
 > - **BEFORE SAYING "NOT FOUND", RUN `build/testing-tools/recall.sh <noun>` — it searches the playbook, lessons, rules AND every findings folder; and promote every navigation fact to the playbook the same turn (Standing Rule 117).**
 > - **NOTHING HALTS THE WORK (Standing Rule 116): never idle on a wait — background long runs and start the next independent check; one blocked item never stops the rest; fail small; no rediscovery; ask for access the moment it is needed.**
 > - **NOT A FULL PASS? TWO COMMENTS: PASSED FIRST, then WHAT IS STILL TO BE FIXED as the LAST comment (opening "everything that passed has been posted separately in the previous comment; what is still to be fixed is below"), written for a first-time reader (Standing Rule 115).**
@@ -5689,6 +5690,17 @@ deliver the 7-tab management report.
     turn, not only into the ticket's findings doc. A findings doc is a record of a ticket; the playbook is memory.
     **(c) THE PRE-POST GATE (Rule 72) CHECKS IT:** any "not found / could not be found" sentence in a deliverable must name
     the recall search that was run and that it came back empty.
+    **(d) SAVED IS NOT ENOUGH — IT MUST COME BACK WHEN NEEDED (QA lead, 2026-12-24, verbatim: *"whatever you learn you keep on
+    saving with yourself and that learning is always used when needed. Note anything you learn and save and it becomes not
+    useable for whatever reason costing us to learning the same thing again is not acceptable."*).**
+    **At the START of every ticket or task** run `build/testing-tools/recall.sh <feature> <action> <error text>`, read what comes
+    back, and write one line in the findings doc: *"Recall: <words> → used <lesson/recipe>"* (or "nothing saved"). **When saving
+    a lesson**, add one line to `build/testing-tools/recall-selftest.tsv` in the words a person would search with. **At session
+    start and after every save** run `python3 build/testing-tools/knowledge_check.py`: it fails if a saved lesson can't be found,
+    two playbook sections share a name, or a pointer leads nowhere. Fix a failure before starting work. The pre-post gate (Rule
+    72) checks the Recall line is there. **Why:** on 24 Dec the old search showed only the first 25 hits, all from one big file,
+    so lessons further down never appeared; twelve playbook sections shared a name with another; Rule 75's own recipe (§AC.5)
+    did not exist. Playbook §BS.
     Ties to Standing Rules 12, 27 (reuse recorded recipes), 29, 82 (learning is automatic and retrievable — this rule is its
     retrieval half), 93 (search Jira first — this is the same duty for our own notes), 116 (no rediscovery). Recipe: playbook §AW.
 
