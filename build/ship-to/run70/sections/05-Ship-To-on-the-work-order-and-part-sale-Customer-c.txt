@@ -1543,12 +1543,12 @@ Step 3:
 Step 4:
  - The computer is offline.
 Step 5:
- - The "Ship To" field reads "ST-V38-1 Yard". The change waits for the connection.
+ - The "Ship To" field keeps showing "This customer", in grey with a loading ring: the change waits for the connection.
 Step 6:
  - No invoice is created.
  - The message reads "Invoice not created. The Ship To change is waiting for a connection."
 Step 7:
- - The "Ship To" field still reads "ST-V38-1 Yard".
+ - The loading ring goes away and the "Ship To" field reads "ST-V38-1 Yard": the change is saved.
 Step 8:
  - The message does not show a second time.
  - The invoice is created and the "New Customer Payment" window opens.
@@ -1559,7 +1559,9 @@ Step 10:
 Step 11:
  - The "Ship To" field reads "ST-V38-1 Yard" and is read-only.
  - The invoice has the tax "ST-V38-1 HST" $12.00 and a total of $112.00.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Based on Ship To PRD version 41, S5-E3 (story SV-13631): "While a change waits for a connection, the field keeps showing the earlier Ship To in grey with a loading ring; when the connection is back it switches to the new Ship To and saves."
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
+AUTOMATION: READY
 
 ### item 712511 · case 10007911 · On a part sale, Create Invoice works after the no-connection message
 PRE:
@@ -1590,12 +1592,12 @@ Step 3:
 Step 4:
  - The computer is offline.
 Step 5:
- - The "Ship To" field reads "ST-V38-2 Yard". The change waits for the connection.
+ - The "Ship To" field keeps showing "This customer", in grey with a loading ring: the change waits for the connection.
 Step 6:
  - No invoice is created.
  - The message reads "Invoice not created. The Ship To change is waiting for a connection."
 Step 7:
- - The "Ship To" field still reads "ST-V38-2 Yard".
+ - The loading ring goes away and the "Ship To" field reads "ST-V38-2 Yard": the change is saved.
 Step 8:
  - The message does not show a second time.
  - The invoice is created and the "New Customer Payment" window opens.
@@ -1606,4 +1608,6 @@ Step 10:
 Step 11:
  - The "Ship To" field reads "ST-V38-2 Yard" and is read-only.
  - The invoice has the tax "ST-V38-2 HST" $12.00 and a total of $112.00.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Based on Ship To PRD version 41, S5-E3 (story SV-13631): "While a change waits for a connection, the field keeps showing the earlier Ship To in grey with a loading ring; when the connection is back it switches to the new Ship To and saves."
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
+AUTOMATION: READY

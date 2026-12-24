@@ -1,8 +1,8 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
 ## 24 Dec 14:45 UTC (newest)
-- Chris's answers 53-59 applied. Filed: SV-14859 (10005833 Failed), SV-14861 (new library test 10007917, not in run 70 yet: W33), SV-14862 (10007811 Failed), SV-14863 (10006555 stays Passed).
-- 10007910/10007911: new words run with `edit_v41.py --local`, run 1 fine 14:43 UTC, run 2 = lanes tag v41b. After his yes (W33): `python3 run70/edit_v41.py --apply 10007910 10007911`, `ST_BUILD=v26.52.2-9d4c7d0 python3 run70/post_run70.py 05 --only 10007910,10007911 --force`, remove both from hold.json, status page.
+- Chris's answers 53-59 applied. Filed: SV-14859 (10005833 Failed), SV-14861 (new test 10007917, Failed), SV-14862 (10007811 Failed), SV-14863 (10006555 stays Passed).
+- His yes 14:46 UTC done: 10007910, 10007911 reworded and Passed; 10007917 added to run 70, Failed (SV-14861). 501 counted: 479 Passed, 3 Failed, 19 wait for Staging.
 - When a ticket is Ready for QA: specs 58/60 (long name), 62 (rename), 10007811, 57 (leave while saving).
 - Staging: STAGING-READY.md; waits for his word (W31, W32).
 

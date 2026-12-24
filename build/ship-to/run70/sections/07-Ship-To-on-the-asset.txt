@@ -963,3 +963,96 @@ Step 10:
  - The asset details still show "Ship To: ST-V38-5 Owner Yard".
 Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
+
+### item 727158 · case 10007917 · SV-14861 - After "Name already used", renaming the address in Edit Customer and saving again works
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-TR-1 Shop", in Canada, with no saved Ship To addresses.
+STEPS:
+- Open the customer page of "ST-TR-1 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-TR-1 Yard" in Name.
+ - Type "2309 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1T 3E9" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - In a second browser tab, open the customer page of "ST-TR-1 Shop".
+ - In the second tab, click the edit icon at the top right of the customer card.
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-TR-1 Yard" in Name.
+ - Type "1309 Main Street" in Address 1.
+ - Type "Vernon" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "V1T 3D9" in ZIP/Postal Code.
+ - Click "Save" in the Add Address window.
+ - In the second tab, click "Save" in the Edit Customer window.
+ - Back in the first tab, click "Save" in the Edit Customer window.
+ - In the first tab, click the "Ship To" field, then the edit icon on the "ST-TR-1 Yard" row.
+ - Type "ST-TR-1 Yard Two" in Name, replacing the name there.
+ - Click "Save" in the Edit Address window.
+ - Click "Save" in the Edit Customer window.
+ - Click the edit icon at the top right of the customer card, then click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The list shows the customer row and "Add Address" only.
+Step 4:
+ - The Add Address window opens.
+Step 5:
+ - Name shows "ST-TR-1 Yard".
+Step 6:
+ - Address 1 shows "2309 Main Street".
+Step 7:
+ - City shows "Vernon".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "V1T 3E9".
+Step 10:
+ - The Add Address window closes; "ST-TR-1 Yard" is held in Edit Customer, not saved yet.
+Step 11:
+ - The customer page opens in the second tab.
+Step 12:
+ - The Edit Customer window opens.
+Step 13:
+ - The list shows the customer row and "Add Address" only.
+Step 14:
+ - The Add Address window opens.
+Step 15:
+ - Name shows "ST-TR-1 Yard".
+Step 16:
+ - Address 1 shows "1309 Main Street".
+Step 17:
+ - City shows "Vernon".
+Step 18:
+ - State/Province shows "British Columbia".
+Step 19:
+ - ZIP/Postal Code shows "V1T 3D9".
+Step 20:
+ - The Add Address window closes; "ST-TR-1 Yard" is held in Edit Customer, not saved yet.
+Step 21:
+ - The Edit Customer window closes: "ST-TR-1 Yard" at 1309 Main Street is now a saved address.
+Step 22:
+ - A red message "Name already used" shows at the bottom right for a few seconds.
+ - The Edit Customer window stays open.
+Step 23:
+ - The Edit Address window opens and Address 1 shows "2309 Main Street".
+Step 24:
+ - Name shows "ST-TR-1 Yard Two".
+Step 25:
+ - The Edit Address window closes.
+Step 26:
+ - No "Name already used" message shows.
+ - The Edit Customer window closes.
+Step 27:
+ - The list shows both "ST-TR-1 Yard" and "ST-TR-1 Yard Two".
+Based on Ship To PRD version 41, S3-N6 (story SV-13629): "If another user saves the same Name first, the later save is refused at the window's Save with the app's standard error toast "Name already used" and the window stays open; renaming the address and saving again works."
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
+AUTOMATION: READY

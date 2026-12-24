@@ -26,7 +26,7 @@ Looked at and NOT filed: Edit Asset "no message" (my picture was late: the red m
 
 ## Filed 24 Dec 2026 14:28 UTC (Chris's answer to question 57, PRD v41)
 | [SV-14859](https://shopview.atlassian.net/browse/SV-14859) | SV-13631 | A long Ship To name on the Customer card is cut off without "…" (work order and part sale); Bill To ends in "…" (S5-R2, new on 24 Dec) | 10005833 Failed |
-| [SV-14861](https://shopview.atlassian.net/browse/SV-14861) | SV-13629 | Edit Customer: after "Name already used" (another person saved the Name first) renaming or deleting the new address does not help, every later Save is refused (S3-N6, PRD v41); Edit Asset does it right | new test 10007917 (library only; run 70 to be asked) |
+| [SV-14861](https://shopview.atlassian.net/browse/SV-14861) | SV-13629 | Edit Customer: after "Name already used" (another person saved the Name first) renaming or deleting the new address does not help, every later Save is refused (S3-N6, PRD v41); Edit Asset does it right | 10007917 Failed (new test, added to run 70 on 24 Dec with his yes) |
 
 Looked at and NOT filed 24 Dec: two red messages in Edit Asset ("Name already used" + "Failed to save asset.") — the window shows both for ANY refused save (e2e/tests/61).
 | [SV-14862](https://shopview.atlassian.net/browse/SV-14862) | SV-13633 | Edit Asset shows two red messages for one refused save; Chris (24 Dec): "one error pop-up, not two" (S3-N6) | 10007811 Failed |
