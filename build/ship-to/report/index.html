@@ -44,7 +44,7 @@
 <div class="bt">
   <header id="top">
     <h1>Ship To testing status</h1>
-    <p class="lede"><b data-draw="passed" data-source="counts" data-field="n" data-where="state=Passed">—</b> of the <b data-draw="total" data-source="total">—</b> Ship To tests have passed, and <b data-draw="todo" data-source="counts" data-field="n" data-where="state=Not run yet">—</b> are still to be run. Design tests and customer portal tests come last.</p>
+    <p class="lede"><b data-draw="passed" data-source="counts" data-field="n" data-where="state=Passed">—</b> of the <b data-draw="total" data-source="total">—</b> Ship To tests have passed, and <b data-draw="todo" data-source="counts" data-field="n" data-where="state=Not run yet">—</b> are still to be run. The others wait for a fix, for a colleague or for Staging; the reasons are listed below.</p>
   </header>
 
   <section class="card big" id="overall" data-embeddable>
@@ -55,9 +55,18 @@
       <div class="kpi k-todo"><div class="n" data-draw="kpi-todo" data-source="counts" data-field="n" data-where="state=Not run yet">—</div><div class="l">Not run yet</div><div class="s">Ready to run, in progress now.</div></div>
       <div class="kpi k-fail"><div class="n" data-draw="kpi-fail" data-source="counts" data-field="n" data-where="state=Failed">—</div><div class="l">Failed, waiting on a fix</div><div class="s">Does not work as the test says.</div></div>
       <div class="kpi k-block"><div class="n" data-draw="kpi-block" data-source="counts" data-field="n" data-where="state=Blocked">—</div><div class="l">Blocked</div><div class="s">Could not be judged; the reason is in the test run.</div></div>
-      <div class="kpi k-portal"><div class="n" data-draw="kpi-portal" data-source="counts" data-field="n" data-where="state=Waiting for others">—</div><div class="l">Waiting for others</div><div class="s">Need Dipesh's update, an answer from Chris, or a record only a developer can make.</div></div>
+      <div class="kpi k-portal"><div class="n" data-draw="kpi-portal" data-source="counts" data-field="n" data-where="state=Waiting for a colleague">—</div><div class="l">Waiting for a colleague</div><div class="s">We cannot finish these on our own. Who and what we need is listed just below.</div></div>
       <div class="kpi k-wait"><div class="n" data-draw="kpi-wait" data-source="counts" data-field="n" data-where="state=Waiting for Staging">—</div><div class="l">Waiting for Staging</div><div class="s">Compare before and after the release, so they run once Ship To is on Staging.</div></div>
     </div>
+  </section>
+
+  <section class="card" id="people" data-embeddable>
+    <h2>Which colleague we are waiting for, and why</h2>
+    <p class="sub">Each row is one thing we need from one person before those tests can be finished.</p>
+    <div class="tw"><table data-source="people" data-row-key="need">
+      <thead><tr><th data-field="who">Who</th><th data-field="need">What we need from them</th><th data-field="tests">Tests waiting</th></tr></thead>
+      <tbody data-draw="people"></tbody>
+    </table></div>
   </section>
 
   <section class="card big" id="defects" data-embeddable>
@@ -73,7 +82,7 @@
   <section class="card" id="by-area" data-embeddable>
     <h2>By area of the feature</h2>
     <p class="sub">Each bar is one area, in the order of the test run; its length is the number of tests in it.</p>
-    <div class="legend"><span><i class="s-pass"></i>Passed</span><span><i class="s-todo"></i>Not run yet</span><span><i class="s-fail"></i>Failed</span><span><i class="s-block"></i>Blocked</span><span><i class="s-portal"></i>Waiting for others</span><span><i class="s-wait"></i>Waiting for Staging</span></div>
+    <div class="legend"><span><i class="s-pass"></i>Passed</span><span><i class="s-todo"></i>Not run yet</span><span><i class="s-fail"></i>Failed</span><span><i class="s-block"></i>Blocked</span><span><i class="s-portal"></i>Waiting for a colleague</span><span><i class="s-wait"></i>Waiting for Staging</span></div>
     <div class="areas" data-draw="areas" data-source="byArea" role="img" aria-label="Ship To tests per area, split by state"></div>
   </section>
 
@@ -110,21 +119,23 @@
 </div>
 <script>
 {
-  const ORDER = ['Passed', 'Not run yet', 'Failed', 'Blocked', 'Waiting for others', 'Waiting for Staging'];
-  const CLS = {'Passed': 's-pass', 'Not run yet': 's-todo', 'Failed': 's-fail', 'Waiting for Staging': 's-wait', 'Waiting for others': 's-portal', 'Blocked': 's-block'};
+  const ORDER = ['Passed', 'Not run yet', 'Failed', 'Blocked', 'Waiting for a colleague', 'Waiting for Staging'];
+  const CLS = {'Passed': 's-pass', 'Not run yet': 's-todo', 'Failed': 's-fail', 'Waiting for Staging': 's-wait', 'Waiting for a colleague': 's-portal', 'Blocked': 's-block'};
   const LABEL = {'Passed': 'Passed', 'Failed': 'Failed', 'Waiting for Staging': 'Waiting for Staging', 'Blocked': 'Blocked'};
   window.btOrder = ORDER; window.btCls = CLS; window.btLabel = LABEL;
   dash.calc('counts', {inputs: ['tests'], title: 'Tests per state', description: 'How many tests are in each state (Skipped left out).',
-    fn: (tests) => ['Passed', 'Not run yet', 'Failed', 'Blocked', 'Waiting for others', 'Waiting for Staging'].map((state) => ({state, n: tests.filter((t) => t.state === state).length}))});
+    fn: (tests) => ['Passed', 'Not run yet', 'Failed', 'Blocked', 'Waiting for a colleague', 'Waiting for Staging'].map((state) => ({state, n: tests.filter((t) => t.state === state).length}))});
   dash.calc('total', {inputs: ['tests'], title: 'Tests counted', description: 'All tests in the run except Skipped ones.', fn: (tests) => tests.length});
   dash.calc('byArea', {inputs: ['tests'], title: 'Tests per area and state', description: 'For each area, how many tests are in each state.',
     fn: (tests) => {
       const m = new Map();
-      for (const t of tests) { const a = t.area || 'Other'; if (!m.has(a)) m.set(a, {area: a, Passed: 0, 'Not run yet': 0, Failed: 0, 'Waiting for Staging': 0, 'Waiting for others': 0, Blocked: 0, total: 0}); const r = m.get(a); if (t.state in r) r[t.state]++; r.total++; }
+      for (const t of tests) { const a = t.area || 'Other'; if (!m.has(a)) m.set(a, {area: a, Passed: 0, 'Not run yet': 0, Failed: 0, 'Waiting for Staging': 0, 'Waiting for a colleague': 0, Blocked: 0, total: 0}); const r = m.get(a); if (t.state in r) r[t.state]++; r.total++; }
       return [...m.values()];
     }});
   dash.calc('left', {inputs: ['tests'], title: 'Tests that failed or wait', description: 'Every test that failed, is blocked or waits for something; tests simply not run yet are left out.',
-    fn: (tests) => tests.filter((t) => t.state !== 'Passed' && t.state !== 'Not run yet').sort((a, b) => ['Failed', 'Blocked', 'Waiting for others', 'Waiting for Staging'].indexOf(a.state) - ['Failed', 'Blocked', 'Waiting for others', 'Waiting for Staging'].indexOf(b.state) || a.area.localeCompare(b.area))});
+    fn: (tests) => tests.filter((t) => t.state !== 'Passed' && t.state !== 'Not run yet').sort((a, b) => ['Failed', 'Blocked', 'Waiting for a colleague', 'Waiting for Staging'].indexOf(a.state) - ['Failed', 'Blocked', 'Waiting for a colleague', 'Waiting for Staging'].indexOf(b.state) || a.area.localeCompare(b.area))});
+  dash.calc('people', {inputs: ['tests'], title: 'Who we are waiting for', description: 'Tests in state "Waiting for a colleague", grouped by the person and what is needed from them ("Name: what is needed" in waiting_on).',
+    fn: (tests) => { const m = new Map(); for (const t of tests) { if (t.state !== 'Waiting for a colleague') continue; const w = String(t.waiting_on || ''); const i = w.indexOf(': '); const who = i > 0 ? w.slice(0, i) : 'Not named'; const need = i > 0 ? w.slice(i + 2) : w; const r = m.get(w) || {who, need: need.charAt(0).toUpperCase() + need.slice(1), tests: 0}; r.tests++; m.set(w, r); } return [...m.values()].sort((a, b) => b.tests - a.tests || a.who.localeCompare(b.who)); }});
   dash.calc('defects', {inputs: ['tickets'], title: 'Defects reported, fixed and pending', description: 'Fixed = passed our retest (QA Complete, or already released). Pending = everything else: waiting for our retest (Ready for QA, Testing QA) or with the developer.',
     fn: (all) => { const tickets = all.filter((k) => !/obsolete/i.test(k.status || '')); const s = (k) => String(k.status || '').toLowerCase(); const fixed = tickets.filter((k) => /qa complete|done|closed|released|ready for production/.test(s(k))).length; const retest = tickets.filter((k) => /^(ready for qa|testing qa|in testing)$/.test(s(k).trim())).length; const n = tickets.length; return [{kind: 'Reported', n}, {kind: 'Fixed', n: fixed}, {kind: 'Pending', n: n - fixed}, {kind: 'Waiting for our retest', n: retest}, {kind: 'With the developer', n: n - fixed - retest}]; }});
   dash.calc('ticketTests', {inputs: ['tickets', 'tests'], title: 'Open tickets and their tests', description: 'Each open ticket with the number of failed tests waiting on it.',
@@ -143,7 +154,7 @@
   num('todo', 'counts', (r) => r.find((x) => x.state === 'Not run yet').n);
   num('kpi-todo', 'counts', (r) => r.find((x) => x.state === 'Not run yet').n);
   num('kpi-block', 'counts', (r) => r.find((x) => x.state === 'Blocked').n);
-  num('kpi-portal', 'counts', (r) => r.find((x) => x.state === 'Waiting for others').n);
+  num('kpi-portal', 'counts', (r) => r.find((x) => x.state === 'Waiting for a colleague').n);
 
   const dn = (r, k) => r.find((x) => x.kind === k).n;
   num('def-all', 'defects', (r) => dn(r, 'Reported'));
@@ -199,6 +210,7 @@
     for (const r of d.data) { const tr = document.createElement('tr'); tr.dataset.key = r.test; cell(tr, r.area); cell(tr, r.title + (r.site === 'Staging' ? ' (Staging)' : '')); cell(tr, pill(r.state)); cell(tr, r.waiting_on); cell(tr, tlink(r.ticket)); el.appendChild(tr); }
   });
 
+  dash.draw('people', (el) => { const d = dash.data('people'); if (d.status !== 'ok') return; el.replaceChildren(); if (!d.data.length) { const tr = document.createElement('tr'); cell(tr, 'Nobody: no test is waiting for a colleague.'); tr.firstChild.colSpan = 3; el.appendChild(tr); return; } for (const r of d.data) { const tr = document.createElement('tr'); tr.dataset.key = r.need; cell(tr, r.who); cell(tr, r.need); cell(tr, r.tests); el.appendChild(tr); } });
   dash.draw('tickets', (el) => {
     const d = dash.data('ticketTests'); el.replaceChildren();
     if (d.status === 'error') { const tr = document.createElement('tr'); cell(tr, 'This table could not load.').colSpan = 4; el.appendChild(tr); return; }

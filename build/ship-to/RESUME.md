@@ -5,8 +5,8 @@
 - Status page https://claude.ai/artifact/GcjUncRbdPxER8fc59qT3V refreshed every hour (scheduled task trig_01DCvxPupkNzPaGufmfvjcUy at :58): make_status_csv.py → upload both CSVs as assets → ArtifactData batch on datasets/tests + datasets/tickets. Page HTML = db files/index.html.
 - Order: main → AccountingHub / Public API / browser-only / QuickBooks → customer portal → Design (portal is on loan, so design is being finished now).
 
-## Left (24 Dec 08:00 UTC, build v26.52.2-901dfd2: 470 Passed, 5 Failed, 7 wait for others, 19 for Staging, 0 not run)
-- Retest of the 11 defects DONE: 9 QA Complete, SV-14844 + SV-14845 moved to Ready for QA by the developer 24 Dec 09:54 UTC, but the site was still the 06:46 UTC build: wait for the new build, then `/tmp/claude-0/shipto/q6.sh` = rerun 10007895|10007914|10007915 (section 04) and 10007897|10007912 (section 19) when they move to Ready for QA.
+## Left (24 Dec 10:20 UTC, build v26.52.2-9d4c7d0: 475 Passed, 0 Failed, 7 wait for a colleague, 19 for Staging, 0 not run)
+- All 11 Ship To defects are QA Complete (SV-14844, SV-14845 on 24 Dec 10:16 UTC). Jira comments only through `jira_comment_as_him.py` (L0946, L0947).
 - Waiting: Chris q57 (10005833), q58 (10007910, 10007911) · Dipesh: location without a tax (10005708, 10005906) · Snezana/portal (10005777, 10005778). Rows W23–W25 in `build/WAITING-ON-QA-LEAD.md`; a message for Dipesh was drafted for the QA lead 24 Dec 07:33.
 - The four reworded tests (10007889, 10007890, 10005760, 10005915) are corrected and pass twice (W23 closed).
 - Re-check of 32 passed tests on build v26.52.2: DONE 24 Dec 08:33 UTC, all 32 pass again. Nothing posted.

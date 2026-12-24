@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (37)
+## Facts (38)
 
+- A ticket is Ready for QA but the new build is not on the site yet: wait for the build, then retest · "Ready for QA" can come minutes before the build: read the page's last-modified and app-version and wait until they change (24 Dec: ticket 09:54, build 10:00 UTC, v26.52.2-9d4c7d0), then about 3 minutes for the restart. (L0948 · 2026-12-24)
 - Google address suggestions do not open on a QA site; they do on Staging (L0936 · 2026-12-24)
 - Staging build changed to v26.50.3-d69db05 mid-day; a session restart killed the background design queue · After ANY session restart: tail /tmp/claude-0/stg.status + pgrep -fa "playwright test"; a START line with no done line and no process = restart it (Rule 150). (L0910 · 2026-12-17)
 - A ticket that passes QA on Staging goes to Ready for Production (the QA lead moved SV-14207 himself) · Precedent for Staging-stage tickets (was TESTING STAGE): the next status is Ready for Production, not QA Complete (Rule 155 is written for the QA-branch stage). (L0904 · 2026-12-17)

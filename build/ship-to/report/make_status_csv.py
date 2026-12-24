@@ -7,10 +7,10 @@ os.chdir(os.path.dirname(os.path.abspath(__file__)))
 subprocess.run([sys.executable, '../run70/fetch_run70.py'], check=True, stdout=subprocess.DEVNULL)
 def why(r):   # what a waiting test waits for, from its own marker
     m = r['marker'].lower()
-    if 'question' in m or 'product owner' in m: return "Chris's answer"
-    if 'dipesh' in m or 'old address' in m: return 'A record only a developer can make'
-    if 'developer' in m: return "The developers' own automatic check"
-    return "Dipesh's next update"
+    if 'question' in m or 'product owner' in m: return "Chris: answer a question about how this should work"
+    if 'dipesh' in m or 'old address' in m: return 'Dipesh: set up a record that only a developer can make'
+    if 'developer' in m: return "Dipesh: run the developers' own automatic check"
+    return "Dipesh: put the next update on the test site"
 if not os.path.exists('ship-to-tickets.csv'): open('ship-to-tickets.csv', 'w').write('ticket,summary,status,link\n')
 import json; HOLD = json.load(open('../run70/hold.json'))   # tests held back on purpose, with the plain reason
 rows = []
@@ -20,12 +20,12 @@ for r in csv.DictReader(open('../run70/PLAN.csv')):
     s, w = r['status'], ''
     if s == 'Passed': st = 'Passed'
     elif s == 'Failed': st, w = 'Failed', 'Developer fix' + (f' ({ticket})' if ticket else '')
-    elif s == 'Blocked' and r['case'] in HOLD: st, w = 'Waiting for others', HOLD[r['case']]   # run, and only a person's answer is missing (24 Dec 2026)
+    elif s == 'Blocked' and r['case'] in HOLD: st, w = 'Waiting for a colleague', HOLD[r['case']]   # run, and only a person's answer is missing (24 Dec 2026)
     elif s == 'Blocked': st, w = 'Blocked', 'See the comment in the test run'
     elif title.startswith('Staging - '): st, w = 'Waiting for Staging', 'Ship To to reach Staging (the address suggestions work there, not on the test site)'
-    elif r['case'] in HOLD: st, w = 'Waiting for others', HOLD[r['case']]
+    elif r['case'] in HOLD: st, w = 'Waiting for a colleague', HOLD[r['case']]
     elif r['group'].startswith('F'): st, w = 'Waiting for Staging', 'Ship To to reach Staging'
-    elif r['group'].startswith(('E', 'G cannot')): st, w = 'Waiting for others', why(r)
+    elif r['group'].startswith(('E', 'G cannot')): st, w = 'Waiting for a colleague', why(r)
     else: st = 'Not run yet'
     rows.append(dict(test=r['run_test'], case=r['case'], area=r['section'].replace(' — how it looks', ''), title=title, site={'staging': 'Staging', 'qb1': 'QuickBooks test site'}.get(r['site'], 'Test site'), state=st, waiting_on=w, ticket=ticket))
 with open('ship-to-status.csv', 'w', newline='') as f: w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
