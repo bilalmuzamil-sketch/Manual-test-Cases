@@ -416,3 +416,16 @@
 - **Setting a ShopView location's own tax:** `POST /api/workplaces/change` with the location's fields, `workplace_id`, `sales_tax_rounding_mode` and `tax: {id}`. Sending `tax_id` answers 201 and changes NOTHING, so always read the location back. `e2e/tests/24-location-tax.spec.ts` prints what the app itself sends.
 - **run.sh writes to its log, not to the screen:** read `/tmp/claude-0/st-<name>.log`.
 - #quickbooks #pictures #posting #location-tax #credit-memo #ship-to → L0934
+
+## L0939 — 2026-12-24 — "Not built yet" is tested and filed (Ship To): three tickets, and two rules that turned out to be built already
+- **The QA lead's instruction (Rule 112.10):** a PRD or test rule that the build does not have is run, marked Failed and gets a Story Defect. "Waiting for the new build" had hidden 17 tests; running them took 25 minutes: **2 passed** (10007899 the 500 limit from Edit Customer; 10007912 both messages from Continue), 15 failed on 3 missing rules (SV-14843, SV-14844, SV-14845). Never hold a test because a chat message says a change is still to come: run it.
+- **One ticket per missing rule, not per test,** with "This rule was added to the PRD on <date> and is not in the build yet" in the Description and all its tests at the bottom.
+- **A result.json read while the test is still running shows only the steps done so far:** wait for "done" in shipto.status before calling a test passed.
+- **rerun.sh takes ONE pattern:** `"10007895|10007896"`, not a list of ids.
+- **Jira link through the MCP:** `createJiraIssueLink {inwardIssue, outwardIssue, linkType: "Relates"}`; the picture upload link works once and for 2 minutes.
+- #ship-to #not-built-yet #story-defect #rule-112 #location-tax → L0933, L0938
+
+## L0940 — 2026-12-24 — A location without a tax cannot be created or made in ShopView
+- Changing a location with no tax = 400 "Missing required parameter"; creating a location with no tax = 201, but the server fills in some tax of the organization by itself; deleting a tax that a location uses = 400; a brand-new organization gives its location "Exempt".
+- So only a developer (old data) can make it: Ship To tests 10005708, 10005906 wait for that. Proof scripts: `ship-to/e2e/tests/25-, 26-, 28-, 30-*.spec.ts`.
+- #location #tax #developer-record #ship-to → L0938, L0939

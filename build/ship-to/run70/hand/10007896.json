@@ -1,0 +1,23 @@
+{
+ "case": "10007896",
+ "status": 5,
+ "defects": "SV-14844",
+ "lines": [
+  "**Failed at step 10** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026.",
+  "- **Step 10: no grey \"Used before\" line shows.** The picked tax stays, which is right, but nothing shows under it. (Screenshot 1)",
+  "- How to see it: in Add Address pick a tax first, then type a street and postal code used before with another tax.",
+  "- Fails against: Ship To PRD v40, S4-R3: \"When the same ZIP/Postal was the Ship To ZIP/Postal of a document with a Ship To tax, at the same street or another, a gray hint \"Used before in [ZIP/Postal]: [tax]\" shows under Taxes\".",
+  "- This rule is from 23 Dec 2026 and is not in the build yet. The ticket is there to track the change.",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14844"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s04nb2b-041723/run-10007896-·-A-tax-picke-384dc-ys-and-the-hint-s-c10007896/step-10.png",
+   "title": "Step 10 · The address was typed after the tax was picked",
+   "marks": [
+    "1035,1220,1130,140:bad:Nothing under Taxes. It should read \"Used before in V3S 3B8: … HST (12%)\"."
+   ]
+  }
+ ]
+}

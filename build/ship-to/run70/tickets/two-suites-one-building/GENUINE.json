@@ -1,0 +1,77 @@
+{
+ "claim": "A second suite in the same building cannot be saved as a Ship To address.",
+ "title": "Ship To – A Second Suite in the Same Building Is Refused as \"Already saved as\"",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "Address 2 typed",
+    "value": "Suite 200",
+    "why_it_could_cause_this": "an empty Address 2 would be a real duplicate"
+   }
+  ],
+  "what_would_make_this_my_fault": "a typing slip that makes both addresses equal",
+  "how_ruled_out": "Address 2 reads Suite 200 on the picture and the saved one is Suite 100; the server gives the same refusal",
+  "finding_gate": "n/a: seen on the screen"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-24",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new and not on production or Staging."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Ship To PRD (https://shopview.atlassian.net/wiki/spaces/~712020aa00b8d6a71f4259891982a304227c20/pages/1044676610/Ship+To)",
+   "version": "40",
+   "section": "S3-N3, S5-R10, S6-N1",
+   "read_on": "2026-12-24",
+   "quote": "Two suites in one building (different Address 2) can both be saved."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "\"Ship To\" since 22 Dec: 10 messages read; Chris asked Dipesh for this change in #fs-bill-to-ship-to on 23 Dec 13:31 UTC; nothing withdraws it",
+  "jira_search": "\"Used before\", \"Already saved as\", \"Invoice not created\", \"Ship To\" since 60 days, all types: no ticket about this",
+  "newest_po_statements": "Chris, 23 Dec 2026: PRD v37/v38 change log, \"Build change\"",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Edit Customer > Add Address: refuses the second suite",
+   "Work order Customer card > Add Address (one-off): refuses the second suite too"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 5,
+  "build": "v26.52.0-4188232",
+  "last_reproduced_at": "2026-12-24T04:26:41+00:00",
+  "evidence": "5 tests, 04:15-04:24 UTC: Edit Customer, one-off address on a work order, removing Address 2, suggestions, and records made behind the screen"
+ },
+ "C6_duplicate": {
+  "jql": "project = SV AND text ~ \"Ship To\" AND created >= -60d AND issuetype in (Story Defect, Bug)",
+  "results_read": 36,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13629",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the PRD says both addresses can be saved and the window refuses the second"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "Edit Customer > Ship To > Add Address"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "The Ship To window and card are in v26.52.0-4188232; this newer PRD rule (23 Dec) is not built yet. Filed all the same on the QA lead's order of 24 Dec 2026 (Rule 112.10), so that its fix can be tracked."
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ }
+}

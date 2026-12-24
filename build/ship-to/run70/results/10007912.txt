@@ -1,0 +1,14 @@
+Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026, 04:24 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Continue shows the not-created message once, then creates the invoice. → Passed
+- Step 1: No invoice is created. → Verified (Screenshot 1)
+- Step 1: The message reads "Invoice not created. The Ship To change could not be saved.". → Verified (Screenshot 1)
+- Step 1: The "Ship To" field goes back to "This customer". → Verified (Screenshot 1)
+- Step 2: The message does not show a second time. → Verified (Screenshot 2)
+- Step 2: The invoice is created with "This customer", the Ship To the field shows. → Verified (Screenshot 2)
+- Step 3: No invoice is created. → Verified (Screenshot 3)
+- Step 3: The message reads "Invoice not created. The Ship To change is waiting for a connection.". → Verified (Screenshot 3)
+- Step 4: The "Ship To" field still reads "ST-V38-3 Yard". → Verified (Screenshot 4)
+- Step 5: The message does not show a second time. → Verified (Screenshot 5)
+- Step 5: The invoice is created with "ST-V38-3 Yard", the Ship To the field shows. → Verified (Screenshot 5)
+- Names on the screenshots carry "x8064" after the number, because every run makes its own records.
+- Note: the save was made to fail, and the connection was cut, in the test browser only.

@@ -54,7 +54,7 @@ Order: 00 sign-in check → A by section (seed per test: ~100 taxes, one custome
 
 ## Chris Ward's answers (read 23 Dec 2026, 17:13 UTC, from the two question pages; Slack DM "Answered my man" 16:59 UTC) — PRD now v38
 Pages: https://claude.ai/artifact/6pyrhr97CW7oxBjhifnAiR (questions 1-51, all answered) · https://claude.ai/artifact/LBx2vbYk8jbWT5DFmtd8EK (12, 13, 15, 16, 18, 19, 20, all A).
-**Asked of Dipesh today, NOT on sv13430 v26.52.0-4188232 (Slack #fs-bill-to-ship-to 23 Dec 13:31 UTC, and v38 16:59 UTC) — a mismatch here is a wait, not a fault:**
+**Asked of Dipesh today, NOT on sv13430 v26.52.0-4188232 (Slack #fs-bill-to-ship-to 23 Dec 13:31 UTC, and v38 16:59 UTC) — a mismatch here was a wait until 24 Dec; since then (Rule 112.10) it is a Failed test with a Story Defect: SV-14843, SV-14844, SV-14845:**
 1. S5-E3 both "Invoice not created…" messages also from Create Invoice (Q40); v38 (Q50): "The message shows once. The next Create Invoice click creates the invoice with the Ship To the field shows."
 2. S4-R2/S4-R3 the gray "Used before in [ZIP/Postal]: [tax]" line: also for the same street in Edit Address (Q46); shows once the user picks another tax (Q49); v38 (page 2, Q18): "Hide the gray line only while it names the tax that is picked now, in Add Address and Edit Address."
 3. Same-address check also compares Address 2 (page 2, Q13) — "so both suites can be saved".

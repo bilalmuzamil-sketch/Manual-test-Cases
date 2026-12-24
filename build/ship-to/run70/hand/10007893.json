@@ -1,0 +1,23 @@
+{
+ "case": "10007893",
+ "status": 5,
+ "defects": "SV-14843",
+ "lines": [
+  "**Failed at step 4** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026.",
+  "- **Step 4: there is no \"Suite 200\" to edit.** The customer should have two addresses in one building, but the site refuses to save the second one, so the list shows only \"Suite 100\". (Screenshot 1)",
+  "- How to see it: save a Ship To address for Suite 100, then one for Suite 200 at the same street. The second one is refused.",
+  "- Fails against: Ship To PRD v40, S3-N3: \"Two suites in one building (different Address 2) can both be saved.\"",
+  "- This rule is from 23 Dec 2026 and is not in the build yet. The ticket is there to track the change.",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14843"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s03nb1b-041723/run-10007893-·-An-address--f8cea-ved-one-but-anoth-c10007893/step-3.png",
+   "title": "Step 3 · The Ship To list",
+   "marks": [
+    "1050,1275,1090,115:bad:Only \"Suite 100\" is here. \"Suite 200\" could not be saved."
+   ]
+  }
+ ]
+}

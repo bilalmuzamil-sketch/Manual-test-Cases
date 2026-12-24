@@ -6,14 +6,14 @@ below with its reason — proved by `python3 build/testing-tools/check_digest_co
 `python3 build/testing-tools/build_digest.py` and the coverage check in the SAME pass.** To move an entry to another area, reword a bullet,
 record a supersession or a "no lasting fact", edit the tables at the top of `build_digest.py` — never these generated files.
 
-Learnings: **938 L-numbers** (951 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
+Learnings: **940 L-numbers** (953 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
 are covered). Superseded entries are cited inside the bullet that replaced them ("supersedes L0xyz"). Near-duplicate entries in one area are one bullet citing all.
 
 | # | Area | Part | Bullets | L-entries |
 |---|---|---|---|---|
 | 01 | Sign-in and sessions (QA sites, Staging, production, cookies, quick-login) | `build/kb/DIGEST-BY-AREA/01-sign-in-and-sessions.md` | 95 | 96 |
 | 02 | Sites and environments (which site has what, builds changing) | `build/kb/DIGEST-BY-AREA/02-sites-and-environments.md` | 37 | 37 |
-| 03 | Locations and time zones | `build/kb/DIGEST-BY-AREA/03-locations-and-time-zones.md` | 29 | 30 |
+| 03 | Locations and time zones | `build/kb/DIGEST-BY-AREA/03-locations-and-time-zones.md` | 30 | 31 |
 | 04 | Work orders and lines | `build/kb/DIGEST-BY-AREA/04-work-orders-and-lines.md` | 26 | 26 |
 | 05 | Parts, part sales, inventory, picking | `build/kb/DIGEST-BY-AREA/05-parts-part-sales-inventory-picking.md` | 35 | 35 |
 | 06 | Invoices, credits, reverse | `build/kb/DIGEST-BY-AREA/06-invoices-credits-reverse.md` | 12 | 12 |
@@ -31,7 +31,7 @@ are covered). Superseded entries are cited inside the bullet that replaced them 
 | 18 | Google Analytics events | `build/kb/DIGEST-BY-AREA/18-google-analytics-events.md` | 7 | 7 |
 | 19 | Invoice design / UI layout | `build/kb/DIGEST-BY-AREA/19-invoice-design-ui-layout.md` | 7 | 7 |
 | 20 | TestRail / TMS (results, runs, case editing, prefixes) | `build/kb/DIGEST-BY-AREA/20-testrail-tms.md` | 69 | 69 |
-| 21 | Jira and tickets (filing rules, comment format, statuses) | `build/kb/DIGEST-BY-AREA/21-jira-and-tickets.md` | 45 | 46 |
+| 21 | Jira and tickets (filing rules, comment format, statuses) | `build/kb/DIGEST-BY-AREA/21-jira-and-tickets.md` | 46 | 47 |
 | 22 | Playwright / automation harness and queues | `build/kb/DIGEST-BY-AREA/22-playwright-automation-harness-and-queues.md` | 40 | 40 |
 | 23 | Slack / Gmail / communication rules | `build/kb/DIGEST-BY-AREA/23-slack-gmail-communication-rules.md` | 11 | 11 |
 | 24 | QA lead rulings and working rules (methodology mistakes not to repeat) | `build/kb/DIGEST-BY-AREA/24-qa-lead-rulings-and-working-rules.md` | 79 | 79 |

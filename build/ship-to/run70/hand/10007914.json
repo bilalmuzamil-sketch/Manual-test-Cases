@@ -1,0 +1,23 @@
+{
+ "case": "10007914",
+ "status": 5,
+ "defects": "SV-14844",
+ "lines": [
+  "**Failed at step 10** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026.",
+  "- **Step 10: the grey line stays after the tax it names is picked.** Taxes reads \"… HST (12%)\" and the line under it names the same tax. (Screenshot 1)",
+  "- How to see it: in Add Address type another street with a postal code used before with a 12% tax. The grey line shows. Pick that 12% tax.",
+  "- Fails against: Ship To PRD v40, S4-R3: \"In Add Address and Edit Address, the hint is hidden only while it names the tax that is selected now.\"",
+  "- This rule is from 23 Dec 2026 and is not in the build yet. The ticket is there to track the change.",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14844"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s04nb2b-041723/run-10007914-·-The-Used-be-e4641-k-the-tax-it-name-c10007914/step-10.png",
+   "title": "Step 10 · The tax named in the line is picked",
+   "marks": [
+    "1035,1195,1130,145:bad:The line names the tax that is picked now, so it should be gone."
+   ]
+  }
+ ]
+}

@@ -4153,6 +4153,19 @@ For the **Ship To** stories (epic SV-13430) the status gate of 112 is OFF: whate
 real on the Ship To test site gets its Story Defect. The genuineness gate (140) still applies in full, and a change the
 Product Owner asked for that is not on the site yet is a wait on the build, not a fault. Other features keep 112 as written.
 
+### 112.10 NOT BUILT YET IS A DEFECT TOO, SO ITS FIX CAN BE TRACKED (QA lead, 2026-12-24)
+
+> *"Also something which is not in the build yet or the status of ticket/story for that is not yet in "Ready for QA/Testing" but we have the rules for it in PRD or tests for that, you are supposed to test it and create a defect for that too so that we can track its fixes."*
+
+- When the PRD (or a test of ours) asks for something and the build does not do it, the test is RUN and marked **Failed** with a
+  Story Defect, even when the change is new, not deployed yet, or its story is not ready for QA. "Waiting for the build" is no
+  longer a state for such a test. This replaces the last clause of 112.9 ("a wait on the build, not a fault").
+- One ticket per missing change, not one per test; the tests that show it are named together. The ticket says since which PRD
+  version the rule holds, and that the site's build does not have it yet. Before filing, search Jira for an existing ticket.
+- The other checks of Rule 140 stay: the latest PRD really says it, it is seen on the screen that day, not our own setup, no duplicate.
+- Still NOT a defect: a test that cannot run at all here (Ship To not on Staging, the portal on loan, a record nobody can make).
+- Given for Ship To; for another feature say it applies and use it.
+
 ### 112.8 UNCHANGED
 
 Everything else in 112 stands: the status is read **live** before the ask, never from a handoff or

@@ -1,0 +1,24 @@
+{
+ "case": "10007827",
+ "status": 5,
+ "defects": "SV-14845",
+ "lines": [
+  "**Failed at step 5** - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026.",
+  "- **Step 5: no message shows.** The Create Invoice button only spins. No invoice is created, which is right. (Screenshot 1)",
+  "- How to see it: work on the Finance tab. Turn off the internet, pick the saved address in Ship To, then click Create Invoice.",
+  "- Fails against: Ship To PRD v40, S5-E3: \"If the change is waiting for a connection, clicking Create Invoice or Continue creates no invoice and shows \"Invoice not created. The Ship To change is waiting for a connection.\"\"",
+  "- This rule is from 23 Dec 2026 and is not in the build yet. The ticket is there to track the change.",
+  "- What to do: run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-14845"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-s05nb3b-041723/run-10007827-·-With-no-int-9e449-ip-To-change-says-c10007827/step-5.png",
+   "title": "Step 5 · No internet, after Create Invoice",
+   "marks": [
+    "2900,155,255,110:bad:Create Invoice only spins. No message shows.",
+    "40,1300,520,120:bad:The Ship To change is still waiting."
+   ]
+  }
+ ]
+}

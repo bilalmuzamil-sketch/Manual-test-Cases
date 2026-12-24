@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** Rule 125 (set the location zone to the browser zone and prove it) · playbook §B. Environment / location · build/testing-tools/tz-match-check.mjs (if present: recall.py "tz-match-check")
 
-## Facts (29)
+## Facts (30)
 
+- A location without a tax cannot be created or made in ShopView (L0940 · 2026-12-24)
 - Staging, Credit Terms run 66: AccountingHub lists need a company id, an invoice cannot be re-dated, a location's time zone CAN be cleared, Public API spec · AccountingHub list pages ("Something went wrong loading this section") with a borrowed session = instrument fault: useAccountingListState reads user.data.details.intercom_data.company.id; stglib had intercom_data: {}. (L0749 · 2026-12-07)
 - Credit Terms QA site: a clean organization on demand, location-scoped search, required time zones, print capture · A/R Aging Collection lists only overdue money — a customer whose only invoice is not yet due shows "No record matches these filters"; give it a past-dated invoice (Finance > Invoice Date) first. (L0736 · 2026-12-04)
 - America/Edmonton is UTC−6 in winter 2026 (current tzdata); New Vendor needs a Tax; the Public API ignores ?search=; QuickBooks connect = Intuit sign-in · Pick the first Taxes option (.q-field with "Taxes" → .q-menu .q-item first). (L0724 · 2026-12-04)

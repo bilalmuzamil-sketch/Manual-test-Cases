@@ -10,5 +10,8 @@ Each passed genuine_gate.py first (tickets/<folder>/GENUINE.json).
 | [SV-14838](https://shopview.atlassian.net/browse/SV-14838) | SV-13632 | Name suggestions: heading not in capitals, copied customer not bold | 10005810, 10005811, 10005835, 10005872, 10005874 Failed |
 | [SV-14839](https://shopview.atlassian.net/browse/SV-14839) | SV-13637 | Legacy credit memo and batch invoice: Ship To at the right edge instead of beside the first address | 10005862, 10005863 Failed |
 | [SV-14840](https://shopview.atlassian.net/browse/SV-14840) | SV-13632 | Dark mode: second lines of the Ship To lists dim grey, pencils blue | 10005871 Failed (with SV-14833) |
+| [SV-14843](https://shopview.atlassian.net/browse/SV-14843) | SV-13629 | A second suite in the same building is refused (PRD v37, S3-N3) — not in the build yet, filed to track it (Rule 112.10) | 10007889, 10007890, 10007891, 10007892, 10007893 Failed |
+| [SV-14844](https://shopview.atlassian.net/browse/SV-14844) | SV-13630 | Grey "Used before" line follows the street, not the picked tax (PRD v37/v38, S4-R3) — not in the build yet, filed to track it (Rule 112.10) | 10007894, 10007895, 10007896, 10007914, 10007915 Failed |
+| [SV-14845](https://shopview.atlassian.net/browse/SV-14845) | SV-13631 | Create Invoice: neither "Invoice not created" message (PRD v37/v38, S5-E3); Continue does it right — not in the build yet, filed to track it (Rule 112.10) | 10007827, 10007897, 10007898, 10007910, 10007911 Failed |
 
 Looked at and NOT filed: Edit Asset "no message" (my picture was late: the red message does show) · "Delete Address" window title (the app uses both styles, requirements silent) · batch invoice in the older layout (the design says so).
