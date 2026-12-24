@@ -18,7 +18,7 @@ GN={'B':"B. Ammar's answer changed what the PRD describes",'C':'C. The answers o
 F=[];T=[]
 for n,r in enumerate(R,1):
     g,topic,ex,prd,plan,settled,op,on,keys,prot,risk,kind=r
-    T.append([GN[g],n,topic,ex,prd,plan,settled,op,on]); F.append([n,topic,plan,prd,settled,tests(keys),prot,risk,kind])
+    T.append([GN[g],n,topic,ex,prd,plan,settled,op,on]); F.append([n,topic,plan,prd,settled,tests(keys) if keys or g!='E' else 'None yet. The cases change if Ammar answers differently.',prot,risk,kind])
 by=collections.defaultdict(list)
 for i,r in enumerate(R,1): by[r[0]].append(i)
 rk=collections.defaultdict(list)
