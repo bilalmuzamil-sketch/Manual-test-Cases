@@ -50,3 +50,15 @@ Companies ZZAUTOTEST SV12577 Company A / B / D / E. Logins: Staff (a new shop ad
 1. Wait for Stefan's switch (comment 84763). First proof of the new code: DN no longer shows payments 43 and 47.
 2. Part 2 order: 1, 12 (reads) -> 2, 3, 4, 5, 6, 7 -> 8, 10, 9 -> extras -> 11 -> 13 last.
 3. Don't use invoices ending in .05 with the card reader.
+
+## Part 2 (fix on since 12:14 UTC 24 Dec; portal manifest 82a9786643f9) - running notes
+- 1 PASS: DN shows no Company B payment or card, both receipts 404; A1 same as before.
+- 12 first half: A3N card gone, both payments still listed.
+- 2 PASS: not asked who; no saved card, no save option; paid; only Staff + shop mail. Stripe now asks Staff to TYPE an email (empty required box; old code pre-filled the staff email).
+- Extra: typed A1's email there (19878) - A1 sees nothing, gets no portal mail.
+- 3 PASS (19882 for A1, Mastercard saved): A1 sees payment, card, mail. A2 neither. 4 PASS (19883).
+- 5 PASS: 19884+19885 for A1 ($580.13), 19880+19872 Company B ($812.18): not asked, no save.
+- 6: both reader payments paid. Pay at Terminal NEVER asks who (code: "Skip contact step for terminal", same before the fix), so A1 does NOT see the Company A one (19881). Checklist expects A1 to see it. No leak.
+- 7 PASS: $50 on 19886, no save option, no customer sees it.
+- 8: C has one card per company under its own heading; paying 19856 offers only Visa, 19874 only Mastercard.
+- 10 PASS (19889 Company F, not accepted): pays, sees it, no save option. 9 PASS: Company E access off -> its card, payment, receipt and invoice link gone; A and F stay; access on -> back.
