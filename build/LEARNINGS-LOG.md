@@ -521,4 +521,5 @@
 - **Totals below the window edge:** run with `ST_H=1500` when a step names a tax or a total on the Finance tab.
 - **"Is listed" on the Taxes page was never asserted** (`taxRow` only returns the row, it does not check it), and the picture could show an empty loading table. `rules.ts` now waits for the row. A helper that returns a locator proves nothing: put `expect(...).toBeVisible()` around it.
 - One picture cannot show two pages: join the two pictures side by side (10007903 step 6).
-#picture #evidence #annotate #a4 #pdf #taxes #ship-to #posting
+- In search words: marks / boxes too high on a printed invoice picture, A4 page height, misplaced mark on a PDF.
+#picture #evidence #annotate #marks #boxes #a4 #pdf #taxes #ship-to #posting
