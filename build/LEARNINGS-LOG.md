@@ -449,7 +449,7 @@
 - The Invoices tab stores the type as "credit" and only shows "Credit": match /credit/i. #sales-tax #credit #goodwill #returned-parts #report #payment-date #ship-to → L0937
 
 ## L0943 — 2026-12-24 — Rejecting a half-fixed ticket: the Jira steps, and the checks that stopped me from writing something wrong (Ship To, SV-14844 / SV-14845)
-- **Jira route for a Story Defect from Open to Rejected from Testing** (no direct move): Ready to Fix (id 4) → In Progress (5) → Code Review (6) → Ready for QA (7) → TESTING QA (target status) → REJECTED FROM TESTING (target status). Never id 24 "Close" (= OBSOLETE). `transitionJiraIssue` answers with the status it landed in. The last three can go in one message, in order.
+- ⛔ **DO NOT USE for a ticket the developer has not handed over (L0945).** Jira route from Open to Rejected from Testing, kept as a fact only: Ready to Fix (id 4) → In Progress (5) → Code Review (6) → Ready for QA (7) → TESTING QA (target status) → REJECTED FROM TESTING (target status). Never id 24 "Close" (= OBSOLETE). `transitionJiraIssue` answers with the status it landed in. The last three can go in one message, in order.
 - **Look at the picture before posting it as proof.** The "Discount exceeds subtotal" picture did not show the Ship To message; the full request/answer record (`ship-to/e2e/tests/43-second-continue.spec.ts`, MODE=route|behind|clean) showed the window never opens again, so my written steps were wrong. Fixed before it reached the developer; the run result was corrected with a new one.
 - **Status page count:** a pattern /testing/ also matches "Rejected from Testing". Waiting for our retest = exactly "Ready for QA" or "Testing QA"; Rejected from Testing = with the developer.
 - The test site can show "Environment Sleeping" for a minute; press Wake Up or run again. #jira #rejected-from-testing #transition #toast #status-page #ship-to
@@ -458,3 +458,9 @@
 - **A toast that comes back can be missed by an observer that remembers elements it has seen.** Read `.q-notification` live every 200 ms from the click on (rules19 `again`).
 - **Two script rules that begin with the same words: the later one wins.** "Click the three dots beside New Payment … Reverse" was taken by the Issue Credit rule in rules13, so tests 10007806 and 10007819 looked as if Reverse did not work. Reverse works (5 to 21 s). Exclude the other step's word in the pattern.
 #script #toast #repeated-message #issue-credit #reverse #rule-order #ship-to
+
+## L0945 — 2026-12-24 — My mistake: I tested and rejected two tickets that were still Open, before the developer's fix was on the site (SV-14844, SV-14845)
+- **What happened:** nine defects were moved to Ready for QA; I retested all eleven, called the two still-Open ones "half fixed", posted two QA comments on each, pushed them through Ready to Fix, In Progress, Code Review, Ready for QA and Testing QA myself, and rejected them. The developer asked why: their fixes were not deployed. The QA lead had agreed only because "half fixed" made it sound as if they had been handed over.
+- **Red flags I passed:** the status read "Open" on my own screen just before posting; Jira had no direct move; Rule 155 clause 3 already said never to force a ticket from another status.
+- **Now:** read the live status first; only Ready for QA or Testing QA is retested, commented or moved (Rule 170 clauses 8 to 12; `qa_comment_gate.py --ticket-status`). For any other status say "still Open, the fix is not on the site yet".
+- **Put right the same day:** both back to Open, by Rejected from Testing → In Progress (id 13) → Ready to Fix (18) → Open (19), read back. #jira #open-ticket #retest #ready-for-qa #rejected #mistake

@@ -18,6 +18,6 @@ Looked at and NOT filed: Edit Asset "no message" (my picture was late: the red m
 
 ## Retest 24 Dec 2026, build v26.52.2-901dfd2
 - **QA Complete** (comment with pictures, label QAcomplete): SV-14833, SV-14834, SV-14835, SV-14836, SV-14837, SV-14838, SV-14839, SV-14840, SV-14843.
-- **Half fixed, double-checked on new records, Rejected from Testing 24 Dec 08:22 UTC** (two comments each: what is fixed, then what is not, developer tagged: 84717/84718 and 84719/84720): SV-14844 (the grey line does not hide when its own tax is picked: 10007895, 10007914, 10007915) · SV-14845 (after "could not be saved" the next Create Invoice / Continue makes no invoice: 10007897, 10007912; Continue worked in the build before).
+- **Half fixed, double-checked on new records, rejected 24 Dec 08:22 UTC BY MISTAKE (still Open, fix not deployed), put back to Open 24 Dec, L0945** (two comments each: what is fixed, then what is not, developer tagged: 84717/84718 and 84719/84720): SV-14844 (the grey line does not hide when its own tax is picked: 10007895, 10007914, 10007915) · SV-14845 (after "could not be saved" the next Create Invoice / Continue makes no invoice: 10007897, 10007912; Continue worked in the build before).
 - 10007910, 10007911 Blocked on Chris's question 58 only.
 

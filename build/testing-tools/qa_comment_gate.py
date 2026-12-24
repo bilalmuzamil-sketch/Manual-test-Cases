@@ -13,11 +13,18 @@ Exit 0 = may post, 1 = refused (reasons printed).
 and counts --inline-files N as the pictures that will be appended.
 After posting, read the issue's attachment list back: it must hold every picture.
 Rule 170 (24 Dec 2026): a Failed comment must @mention the developer; --half-fixed also wants the opening sentence that points to the previous comment.
-Usage: python3 build/testing-tools/qa_comment_gate.py <comment.html|.md|.txt> [--inline-files N] [--half-fixed] [--edit-of-posted]   ·   --selftest"""
+Rule 170 amendment (24 Dec 2026): --ticket-status "<Jira status read live now>" is REQUIRED for a new comment, and only "Ready for QA" or "Testing QA" pass:
+a ticket the developer has not handed over is not retested, not commented with a QA verdict and not moved.
+Usage: python3 build/testing-tools/qa_comment_gate.py <comment.html|.md|.txt> --ticket-status "<live status>" [--inline-files N] [--half-fixed] [--edit-of-posted]   ·   --selftest"""
 import re, sys, html, os, tempfile
 
 
 GREEN = re.compile(r'<strong>\s*<span style="color:\s*#36b37e">\s*\(PASSED\b[^)]*\)\s*</span>\s*</strong>|<span style="color:\s*#36b37e">\s*<strong>\s*\(PASSED\b[^)]*\)\s*</strong>\s*</span>', re.I)  # either order: Jira stores span>strong
+
+
+def handed_over(status):
+    """True only when the developer has given the ticket to QA (QA lead, 24 Dec 2026)."""
+    return re.sub(r'\s+', ' ', (status or '').strip().lower()) in ('ready for qa', 'testing qa')
 
 
 def judge(raw, inline_files=0, edit_of_posted=False, half_fixed=False):
@@ -73,7 +80,9 @@ def selftest():
     for name, body, want in cases:
         bad, _ = judge(body, edit_of_posted=True); got = not bad
         print(('PASS ' if got == want else 'FAIL ') + name + ('' if got == want else f'  — {bad}')); ok &= got == want
-    return 0 if (ok and ok0 and ok1) else 1
+    ok2 = all(handed_over(x) for x in ('Ready for QA', 'TESTING QA')) and not any(handed_over(x) for x in ('Open', 'Ready to Fix', 'In Progress', 'Code Review', 'Rejected from Testing', 'QA Complete', '', None))
+    print(('PASS ' if ok2 else 'FAIL ') + 'only Ready for QA / Testing QA count as handed over to QA')
+    return 0 if (ok and ok0 and ok1 and ok2) else 1
 
 
 if __name__ == '__main__':
@@ -81,5 +90,9 @@ if __name__ == '__main__':
     a = sys.argv[1:]; raw = open(a[0], encoding='utf-8').read()
     nf = int(a[a.index('--inline-files') + 1]) if '--inline-files' in a else 0
     bad, pics = judge(raw, nf, '--edit-of-posted' in a, '--half-fixed' in a)
+    if '--edit-of-posted' not in a:
+        ts = a[a.index('--ticket-status') + 1] if '--ticket-status' in a else None
+        if ts is None: bad.append('give --ticket-status "<the ticket\'s Jira status, read live now>" (Rule 170, 24 Dec)')
+        elif not handed_over(ts): bad.append(f'the ticket is "{ts}": the developer has not handed it to QA. Do not retest, comment a verdict or move it; wait for Ready for QA / Testing QA (Rule 170, 24 Dec)')
     if bad: print('REFUSED (Rules 154/162):\n- ' + '\n- '.join(bad)); sys.exit(1)
     print(f'OK (Rules 154/162): status line, link, date, {pics} picture(s)')
