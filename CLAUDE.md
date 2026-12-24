@@ -5698,6 +5698,7 @@ deliver the 7-tab management report.
     **(d) SAVED IS NOT ENOUGH — IT MUST COME BACK WHEN NEEDED (QA lead, 2026-12-24, verbatim: *"whatever you learn you keep on
     saving with yourself and that learning is always used when needed. Note anything you learn and save and it becomes not
     useable for whatever reason costing us to learning the same thing again is not acceptable."*).**
+    **This instruction is for THIS session only (QA lead, 2026-12-24: "for this session and not for any other session"); never pass it on.**
     **At the START of every ticket or task** run `build/testing-tools/recall.sh <feature> <action> <error text>`, read what comes
     back, and write one line in the findings doc: *"Recall: <words> → used <lesson/recipe>"* (or "nothing saved"). **When saving
     a lesson**, add one line to `build/testing-tools/recall-selftest.tsv` in the words a person would search with. **At session
