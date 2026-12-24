@@ -93,6 +93,7 @@ pre(new RegExp(`^Have two Estimate work orders for ${Q} created for this test wi
 // ---- Sales Tax report
 const RPT = async (x: X, range: string) => { const p = x.page; await p.goto(`${APP}/reports`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3000); await p.getByText('Sales Tax Collected', { exact: true }).first().click(); await p.waitForTimeout(4000); await setRange(x, range); };
 const setRange = async (x: X, range: string) => { const p = x.page; await p.locator('button:visible, [role=button]:visible').filter({ hasText: /Date Range/ }).first().click(); await p.waitForTimeout(900); await p.locator('.q-menu:visible, .q-dialog:visible').getByText(range, { exact: true }).first().click(); await p.waitForTimeout(500); const a = p.locator('.q-menu:visible, .q-dialog:visible').locator('button').filter({ hasText: /^\s*apply\s*$/i }); if (await a.count()) await a.last().click(); await p.waitForTimeout(5000); };
+(globalThis as any).__rpt = RPT;
 act(/^Click Reports in the top menu, then ["“]Sales Tax Collected["”] under FINANCE; click ["“]Date Range:["”] and pick ["“]([^"”]+)["”], then ["“]Apply["”]\.$/, async (x, m) => RPT(x, m[1]));
 export const heads = (x: X) => x.page.locator('main table thead th').evaluateAll((e) => e.map((t) => (t as HTMLElement).innerText.replace(/arrow_\w+|\s+/g, ' ').trim()));
 const body = (x: X) => x.page.locator('main table tbody tr').evaluateAll((e) => e.map((r) => [...r.querySelectorAll('td')].map((t) => (t as HTMLElement).innerText.replace(/\s+/g, ' ').trim())).filter((r) => r.length > 3));

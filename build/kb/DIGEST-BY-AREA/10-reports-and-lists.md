@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/aging-reports/PROJECT-STATE.md · build/report-suite/PROJECT-STATE.md · build/filters/PROJECT-STATE.md · playbook "N. REPORT SUITE QA BRANCH sv8582" · playbook "§O — FILTERS QA BRANCH" · playbook "§S — LIST ENDPOINTS DO NOT ALL TAKE THE SAME PAGING PARAMETERS"
 
-## Facts (111)
+## Facts (112)
 
+- Sales Tax Collected credit row: only a GOODWILL credit (an amount) makes one; a returned-parts credit never does (SV-11116) · What makes the row: a credit with an amount, applied to or refunded on a taxed invoice, dated in the chosen range while the invoice was paid BEFORE the range: a separate row, tax only (−$0.95), Ship To blank. (L0942 · 2026-12-24)
 - Sales Tax Collected report lists only PAID invoices, by the day they were paid · Pay it (Create Invoice → Cash → Make Payment) before looking for its row, and choose the payment day as the period. (L0937 · 2026-12-24)
 - Ship To: 13 tests reworded and passed, three moved to Staging, and "waiting for others" checked person by person · Reword by exact, once-only replacements and read back (ship-to/run70/edit_tests.py); then fetch, make cases, rules (rules22.ts), run, look, post. (L0933 · 2026-12-24)
 - Bill To automation status page (Staging style), refreshed every 3 hours · Every 3 hours (his instruction; it replaces Rule 167's hourly weekday window for this page), until the hand-over proof ends; then delete the task. (L0924 · 2026-12-18)
