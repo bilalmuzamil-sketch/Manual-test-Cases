@@ -1,5 +1,10 @@
 # ShopView Manual Test Cases — CLAUDE.md (INDEX)
 
+> **🔴 THIS SESSION'S CURRENT WORK AND LESSONS ARE ON `claude/keen-cerf-2by27q-tools` (2026-12-24).** This
+> branch is kept for history. Before acting: `git fetch --depth=1 origin claude/keen-cerf-2by27q-tools`, work
+> there, and read `build/BEFORE-YOU-ACT.md`. Lessons L0044-L0047 here are L0046-L0048 there. Do not merge the
+> two branches or force-push either one.
+
 ## 🔴 READ THIS FIRST
 
 **THIS FILE IS AN INDEX, NOT THE RULES.** It exists so that it LOADS COMPLETELY. The rule texts it
