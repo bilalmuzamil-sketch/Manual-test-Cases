@@ -103,7 +103,7 @@ export async function asUser<T>(s: Session, key: RoleKey, fn: (q: Page, info: { 
   let ctx: BrowserContext | undefined;
   try {
     const fe = (await call(s, '/api/auth/me/fe-permissions')).j?.data ?? null; const user = sw.j?.data ?? null; const wp = process.env.BT_WORKPLACE_ID;
-    ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: opt.phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, hasTouch: !!opt.phone, isMobile: !!opt.phone, ignoreHTTPSErrors: true });
+    ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: opt.phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, hasTouch: !!opt.phone, isMobile: !!opt.phone, ...(process.env.BT_PHONE_DPR ? { deviceScaleFactor: +process.env.BT_PHONE_DPR } : {}), ignoreHTTPSErrors: true });
     await ctx.route(/\/api\/(auth\/)?(login|logout|quick-login|iam\/logout)\b/i, (rt) => rt.abort());   // the restricted page must never sign the shared session out
     await ctx.addInitScript(([u, f, loc]: [any, any, any]) => { try { localStorage.setItem('user', JSON.stringify({ data: u })); if (f) localStorage.setItem('fe_permissions_wrapper', JSON.stringify(f)); localStorage.setItem('location', JSON.stringify(loc)); if (u?.token) localStorage.setItem('token', u.token); } catch { /* */ } }, [user, fe, wp] as any);
     const q = await ctx.newPage(); q.setDefaultTimeout(20_000);

@@ -16,7 +16,7 @@ for f in sorted(glob.glob(f'{H}/../run70/sections/*.txt')):
         for l in bullets(exp):
             m=re.match(r'^Steps? (\d+)(?: (?:and|to|-) (\d+))?:?$',l)
             if m: cur=m.group(1); e[cur]=[]; continue
-            if re.match(r'^(Decision \d|Last checked|Partly checked|Not yet checked|AUTOMATION|Source|Not checked)',l): cur=None
+            if re.match(r'^(Decision \d|Last checked|Partly checked|Not yet checked|AUTOMATION|Source|Based on|Not checked)',l): cur=None
             if cur: e[cur].append(l)
         cs.append(dict(id=case,item=item,title=title,pre=bullets(pre.replace('PRE:','',1)),steps=bullets(steps),exp=e))
     n=os.path.basename(f)[:2]; json.dump(cs,open(f'{H}/cases/{n}.json','w'),indent=1,ensure_ascii=False); tot+=len(cs); print(n,len(cs))

@@ -911,7 +911,7 @@
  {
   "id": "10007811",
   "item": "697863",
-  "title": "Edit Asset is refused when Edit Customer saved the same new Name first",
+  "title": "SV-14862 - Edit Asset is refused when Edit Customer saved the same new Name first",
   "pre": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.",
    "Have a customer created for this test, \"ST-TP-9 Shop\", in Canada, with an asset \"ST-TP-9 Unit\" and no saved Ship To addresses."
@@ -1104,10 +1104,10 @@
     "The customer page opens."
    ],
    "9": [
-    "\"ST-V38-6 Unit B\" is listed and \"ST-V38-6 Unit A\" is not: \"When the VIN belongs to another customer's asset and the user picks \"Add To Customer\" while completing a work order, the two assets merge, the same as in Edit Asset.\" (S7-R10, version 40)"
+    "\"ST-V38-6 Unit B\" is listed and \"ST-V38-6 Unit A\" is not: \"When the VIN belongs to another customer's asset and the user picks \"Add To Customer\" while completing a work order, the two assets merge, the same as in Edit Asset.\""
    ],
    "10": [
-    "The asset details show \"Ship To: ST-V38-6 Yard\": \"The kept asset keeps its Ship To; it takes the merged asset's only when it has none.\" (S7-R10)"
+    "The asset details show \"Ship To: ST-V38-6 Yard\": \"The kept asset keeps its Ship To; it takes the merged asset's only when it has none.\""
    ]
   }
  },
@@ -1216,6 +1216,252 @@
    ],
    "10": [
     "The asset details still show \"Ship To: ST-V38-5 Owner Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10007917",
+  "item": "727158",
+  "title": "SV-14861 - After \"Name already used\", renaming the address in Edit Customer and saving again works",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TR-1 Shop\", in Canada, with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-TR-1 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-TR-1 Yard\" in Name.",
+   "Type \"2309 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 3E9\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "In a second browser tab, open the customer page of \"ST-TR-1 Shop\".",
+   "In the second tab, click the edit icon at the top right of the customer card.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-TR-1 Yard\" in Name.",
+   "Type \"1309 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 3D9\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "In the second tab, click \"Save\" in the Edit Customer window.",
+   "Back in the first tab, click \"Save\" in the Edit Customer window.",
+   "In the first tab, click the \"Ship To\" field, then the edit icon on the \"ST-TR-1 Yard\" row.",
+   "Type \"ST-TR-1 Yard Two\" in Name, replacing the name there.",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card, then click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The list shows the customer row and \"Add Address\" only."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "Name shows \"ST-TR-1 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"2309 Main Street\"."
+   ],
+   "7": [
+    "City shows \"Vernon\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1T 3E9\"."
+   ],
+   "10": [
+    "The Add Address window closes; \"ST-TR-1 Yard\" is held in Edit Customer, not saved yet."
+   ],
+   "11": [
+    "The customer page opens in the second tab."
+   ],
+   "12": [
+    "The Edit Customer window opens."
+   ],
+   "13": [
+    "The list shows the customer row and \"Add Address\" only."
+   ],
+   "14": [
+    "The Add Address window opens."
+   ],
+   "15": [
+    "Name shows \"ST-TR-1 Yard\"."
+   ],
+   "16": [
+    "Address 1 shows \"1309 Main Street\"."
+   ],
+   "17": [
+    "City shows \"Vernon\"."
+   ],
+   "18": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "19": [
+    "ZIP/Postal Code shows \"V1T 3D9\"."
+   ],
+   "20": [
+    "The Add Address window closes; \"ST-TR-1 Yard\" is held in Edit Customer, not saved yet."
+   ],
+   "21": [
+    "The Edit Customer window closes: \"ST-TR-1 Yard\" at 1309 Main Street is now a saved address."
+   ],
+   "22": [
+    "A red message \"Name already used\" shows at the bottom right for a few seconds.",
+    "The Edit Customer window stays open."
+   ],
+   "23": [
+    "The Edit Address window opens and Address 1 shows \"2309 Main Street\"."
+   ],
+   "24": [
+    "Name shows \"ST-TR-1 Yard Two\"."
+   ],
+   "25": [
+    "The Edit Address window closes."
+   ],
+   "26": [
+    "No \"Name already used\" message shows.",
+    "The Edit Customer window closes."
+   ],
+   "27": [
+    "The list shows both \"ST-TR-1 Yard\" and \"ST-TR-1 Yard Two\"."
+   ]
+  }
+ },
+ {
+  "id": "10007918",
+  "item": "727159",
+  "title": "SV-14861 - After \"Already saved as\", correcting the street in Edit Customer and saving again works",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TS-1 Shop\", in Canada, with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-TS-1 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-TS-1 Mine\" in Name.",
+   "Type \"2309 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 3E9\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "In a second browser tab, open the customer page of \"ST-TS-1 Shop\".",
+   "In the second tab, click the edit icon at the top right of the customer card.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-TS-1 Theirs\" in Name.",
+   "Type \"2309 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 3E9\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "In the second tab, click \"Save\" in the Edit Customer window.",
+   "Back in the first tab, click \"Save\" in the Edit Customer window.",
+   "In the first tab, click the \"Ship To\" field, then the edit icon on the \"ST-TS-1 Mine\" row.",
+   "Type \"4409 Water Street\" in Address 1, replacing the street there.",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card, then click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The list shows the customer row and \"Add Address\" only."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "Name shows \"ST-TS-1 Mine\"."
+   ],
+   "6": [
+    "Address 1 shows \"2309 Main Street\"."
+   ],
+   "7": [
+    "City shows \"Vernon\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1T 3E9\"."
+   ],
+   "10": [
+    "The Add Address window closes; \"ST-TS-1 Mine\" is held in Edit Customer, not saved yet."
+   ],
+   "11": [
+    "The customer page opens in the second tab."
+   ],
+   "12": [
+    "The Edit Customer window opens."
+   ],
+   "13": [
+    "The list shows the customer row and \"Add Address\" only."
+   ],
+   "14": [
+    "The Add Address window opens."
+   ],
+   "15": [
+    "Name shows \"ST-TS-1 Theirs\"."
+   ],
+   "16": [
+    "Address 1 shows \"2309 Main Street\"."
+   ],
+   "17": [
+    "City shows \"Vernon\"."
+   ],
+   "18": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "19": [
+    "ZIP/Postal Code shows \"V1T 3E9\"."
+   ],
+   "20": [
+    "The Add Address window closes; \"ST-TS-1 Theirs\" is held in Edit Customer, not saved yet."
+   ],
+   "21": [
+    "The Edit Customer window closes: \"ST-TS-1 Theirs\" at 2309 Main Street is now a saved address."
+   ],
+   "22": [
+    "A red message \"Already saved as ST-TS-1 Theirs\" shows at the bottom right for a few seconds.",
+    "The Edit Customer window stays open."
+   ],
+   "23": [
+    "The Edit Address window opens and Address 1 shows \"2309 Main Street\"."
+   ],
+   "24": [
+    "Address 1 shows \"4409 Water Street\"."
+   ],
+   "25": [
+    "The Edit Address window closes."
+   ],
+   "26": [
+    "No \"Already saved as\" message shows.",
+    "The Edit Customer window closes."
+   ],
+   "27": [
+    "The list shows both \"ST-TS-1 Mine\" and \"ST-TS-1 Theirs\"."
    ]
   }
  }

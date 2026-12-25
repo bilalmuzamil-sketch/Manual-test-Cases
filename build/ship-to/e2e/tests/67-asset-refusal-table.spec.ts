@@ -7,7 +7,7 @@ async function rows(p: any, which: string, url: string) {
     await p.unroute(url); let hits = 0; await p.route(url, (r: any) => { if (r.request().method() === 'OPTIONS') return r.continue(); hits++; return status === 0 ? r.abort('failed') : r.fulfill({ status, contentType: 'application/json', headers: { 'access-control-allow-origin': APP, 'access-control-allow-credentials': 'true' }, body: JSON.stringify({ errors: [{ error }] }) }); });
     for (let t = 0; t < 40 && (await p.locator('.q-notification').count()); t++) await p.waitForTimeout(300);
     await H.dlg(p).locator('button').filter({ hasText: /^\s*(Save|Create|Add)\s*$/ }).last().click(); const seen = new Set<string>(); let max = 0;
-    for (let t = 0; t < 4000; t += 200) { const n = (await p.locator('.q-notification').allInnerTexts().catch(() => [])).map(H.norm).filter((x: string) => !/QA env is sleeping/.test(x)); n.forEach((x: string) => seen.add(x)); if (n.length > max) { max = n.length; await p.waitForTimeout(300); await p.screenshot({ path: `${DIR}/${which}-${name}.png` }).catch(() => null); } await p.waitForTimeout(200); }
+    for (let t = 0; t < 4000; t += 200) { const n = (await p.locator('.q-notification').allInnerTexts().catch(() => [])).map(H.norm).filter((x: string) => !/QA env is sleeping/.test(x)); n.forEach((x: string) => seen.add(x)); if (n.length > max) { max = n.length; await p.waitForTimeout(1100); await p.screenshot({ path: `${DIR}/${which}-${name}.png` }).catch(() => null); } await p.waitForTimeout(200); }
     console.log(`ROW ${which} ${name} pop-ups=${max} requests=${hits} ${JSON.stringify([...seen])} window=${await H.title(p).textContent({ timeout: 2000 }).catch(() => 'closed')}`);
   }
 }
