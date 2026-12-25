@@ -863,7 +863,7 @@ Invoice" (PR-S15-28; S13-R44 owner), "+ Add Freight", Freight row ⋮ "Edit Frei
 
 | Flow | Dialog / message / tooltip | Source | Open | Confirm | Cancel / back out |
 |---|---|---|---|---|---|
-| Accounting Hub send failure | Unknown (no source) | — | PR-INV-080 (held, question 119) | — | — |
+| Accounting Hub send failure | Unknown (no source) | — | PR-INV-080 | — | — |
 
 ## Flow 97 — New PO "Save as Draft" confirmation / duplicate vendor invoice number (What must not change, W8)
 
@@ -886,4 +886,4 @@ Invoice" (PR-S15-28; S13-R44 owner), "+ Add Freight", Freight row ⋮ "Edit Frei
 ## Flow 100 — Timing (check 6) and silent failure (check 7) — what must not change (What must not change, W8)
 
 - Act before a save finishes / two tabs: PR-INV-045 (receipt saved after the work order is invoiced in another tab → refused, nothing saved).
-- Silent failure: PR-INV-080 (held, question 119, Accounting Hub), PR-INV-081 (nothing sent with bookkeeping off, control: other bills still listed). QuickBooks failure itself is Story 17 (INV-79, INV-82, COVERED-BY-NEW).
+- Silent failure: PR-INV-080 (Accounting Hub; the test was released 21 Dec), PR-INV-081 (nothing sent with bookkeeping off, control: other bills still listed). QuickBooks failure itself is Story 17 (INV-79, INV-82, COVERED-BY-NEW).

@@ -17,6 +17,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Set-up belongs to the case and to nothing else; no case leans on another (L-11). Nothing is held for what a tester can obtain (L-10).
 - One action per step (L-08); split independent checks (L-09); a changed case is changed top to bottom (L-06).
 - A tester must be able to set it up (L-14); "does not appear" needs a control (L-15); say what is seen, not "as in the design" (L-16).
+- A suite whose feature is not released yet: compare the design's version id too, not only the PRD's; reopen rows after a tab, filter or reload step; measure widths and name lengths on the picture (L-39).
 - His model case is compared part by part before rollout (L-17). Green gates are not proof: read live cases in full (L-13).
 - State check asked first, for example reverse before Change Customer on an invoiced document (L-28).
 - No way back, a new status on every screen, saving with nothing changed (L-25); acting during a save and silent failures (L-29) → `build/testing-tools/timing_coverage_check.py`.

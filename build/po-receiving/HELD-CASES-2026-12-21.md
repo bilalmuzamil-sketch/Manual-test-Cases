@@ -1,92 +1,59 @@
-# PO and Receiving: cases held on PO questions (24 Dec 2026)
+# PO and Receiving: tests held on PO questions (25 Dec 2026, after the second list was written)
 
-106 cases are held in TMS today, on 79 questions. Ammar has answered 46 of the 126 questions on the page (https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7). The second list (second-list-2026-12-24/) releases or removes 41 of them once the QA lead says yes; 65 then stay held on 49 open questions. Held cases are not in run 99; each joins the run the day it is released. Links: https://tms.shopview.com/cases/<number>.
+65 live tests are held, none of them in run 99. Ammar's page (https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7) has 119 questions: 46 answered, 73 open. Questions 39, 89, 119, 120, 121, 123 and 125 were removed on 25 Dec 2026 because the PRD or his answers already settle them (questions-withdrawn-2026-12-25/). The third list (third-list-2026-12-25/) releases PR-S6-65 and PR-S3-30 and removes PR-S6-78 once the QA lead says yes; 62 then stay held.
 
-## Still waiting for an answer
+| Question | Held tests (draft key → TMS case) | Note |
+|---|---|---|
+| 2 | PR-S1-49 → C10006617 |  |
+| 3 | PR-S1-84 → C10006652 |  |
+| 4 | PR-S1-85 → C10006653 |  |
+| 7 | PR-S1-106 → C10006674 |  |
+| 10 | PR-S1-138 → C10006706 |  |
+| 12 | PR-S1-144 → C10006712 |  |
+| 15 | PR-S2-13 → C10006725 |  |
+| 26 | PR-S3-30 → C10006802, PR-S4-27 → C10006851, PR-S4-28 → C10006852 |  |
+| 31 | PR-S6-31 → C10006947 |  |
+| 32 | PR-S6-42 → C10006958 |  |
+| 33 | PR-S6-74 → C10006990, PR-D-67 → C10007738 |  |
+| 35 | PR-S5-65 → C10007799, PR-S5-66 → C10007800, PR-S6-82 → C10006998, PR-S7-09 → C10007008, PR-S15-10 → C10007366, PR-TP-B-18 → C10007964 |  |
+| 36 | PR-S7-07 → C10007006 |  |
+| 39 | PR-S6-65 → C10006981 | settled 25 Dec (question 39 removed): PR-S6-65 is released by the third list |
+| 46 | PR-S11-09 → C10007136 |  |
+| 48 | PR-S10-05 → C10007093, PR-S10-07 → C10007095 |  |
+| 50 | PR-S11-07 → C10007134 |  |
+| 51 | PR-S10-09 → C10007097 |  |
+| 53 | PR-S9-55 → C10007082, PR-S9-56 → C10007083 |  |
+| 55 | PR-S11-08 → C10007135, PR-S11-41 → C10007168, PR-S11-42 → C10007169, PR-D-78 → C10007730, PR-TP-C-20 → C10007983 |  |
+| 58 | PR-S13-06 → C10007179 |  |
+| 61 | PR-S13-78 → C10007251 |  |
+| 63 | PR-S13-58 → C10007231 |  |
+| 65 | PR-S13-50 → C10007223 |  |
+| 77 | PR-S16-21 → C10007452 |  |
+| 79 | PR-S16-24 → C10007455 |  |
+| 80 | PR-S16-36 → C10007467 |  |
+| 83 | PR-S18-07 → C10007499, PR-S18-15 → C10007507 |  |
+| 84 | PR-S18-17 → C10007509 |  |
+| 85 | PR-S19-11 → C10007533 |  |
+| 90 | PR-D-60 → C10007757 |  |
+| 91 | PR-D-61 → C10007732 |  |
+| 92 | PR-D-62 → C10007733 |  |
+| 93 | PR-D-63 → C10007734 |  |
+| 97 | PR-D-69 → C10007740 |  |
+| 98 | PR-D-70 → C10007741 |  |
+| 99 | PR-D-71 → C10007742 |  |
+| 100 | PR-D-72 → C10007743 |  |
+| 101 | PR-D-73 → C10007744 |  |
+| 102 | PR-D-74 → C10007745 |  |
+| 104 | PR-D-77 → C10007748 |  |
+| 106 | PR-D-81 → C10007750 |  |
+| 109 | PR-D-85 → C10007754 |  |
+| 110 | PR-D-86 → C10007755 |  |
+| 111 | PR-D-87 → C10007756 |  |
+| 114 | PR-D-96 → C10007777 |  |
+| 117 | PR-S3-07 → C10006779, PR-S3-08 → C10006780 |  |
+| 122 | PR-TP-A-18 → C10007937 |  |
+| 125 | PR-S6-78 → C10006994 | settled 25 Dec (question 125 removed): PR-S6-78 is removed by the third list |
 
-| Question | Held cases (draft key → TMS case) |
-|---|---|
-| 2 | PR-S1-49 → C10006617 |
-| 3 | PR-S1-84 → C10006652 |
-| 4 | PR-S1-85 → C10006653 |
-| 7 | PR-S1-106 → C10006674 |
-| 10 | PR-S1-138 → C10006706 |
-| 12 | PR-S1-144 → C10006712 |
-| 15 | PR-S2-13 → C10006725 |
-| 26 | PR-S3-30 → C10006802, PR-S4-27 → C10006851, PR-S4-28 → C10006852 |
-| 31 | PR-S6-31 → C10006947 |
-| 32 | PR-S6-42 → C10006958 |
-| 33 | PR-S6-74 → C10006990, PR-D-67 → C10007738 |
-| 35 | PR-S5-65 → C10007799, PR-S5-66 → C10007800, PR-S6-82 → C10006998, PR-S7-09 → C10007008, PR-S15-10 → C10007366, PR-TP-B-18 → C10007964 |
-| 36 | PR-S7-07 → C10007006 |
-| 39 | PR-S6-65 → C10006981 |
-| 46 | PR-S11-09 → C10007136 |
-| 48 | PR-S10-05 → C10007093, PR-S10-07 → C10007095 |
-| 50 | PR-S11-07 → C10007134 |
-| 51 | PR-S10-09 → C10007097 |
-| 53 | PR-S9-55 → C10007082, PR-S9-56 → C10007083 |
-| 55 | PR-S11-08 → C10007135, PR-S11-41 → C10007168, PR-S11-42 → C10007169, PR-D-78 → C10007730, PR-TP-C-20 → C10007983 |
-| 58 | PR-S13-06 → C10007179 |
-| 61 | PR-S13-78 → C10007251 |
-| 63 | PR-S13-58 → C10007231 |
-| 65 | PR-S13-50 → C10007223 |
-| 77 | PR-S16-21 → C10007452 |
-| 79 | PR-S16-24 → C10007455 |
-| 80 | PR-S16-36 → C10007467 |
-| 83 | PR-S18-07 → C10007499, PR-S18-15 → C10007507 |
-| 84 | PR-S18-17 → C10007509 |
-| 85 | PR-S19-11 → C10007533 |
-| 90 | PR-D-60 → C10007757 |
-| 91 | PR-D-61 → C10007732 |
-| 92 | PR-D-62 → C10007733 |
-| 93 | PR-D-63 → C10007734 |
-| 97 | PR-D-69 → C10007740 |
-| 98 | PR-D-70 → C10007741 |
-| 99 | PR-D-71 → C10007742 |
-| 100 | PR-D-72 → C10007743 |
-| 101 | PR-D-73 → C10007744 |
-| 102 | PR-D-74 → C10007745 |
-| 104 | PR-D-77 → C10007748 |
-| 106 | PR-D-81 → C10007750 |
-| 109 | PR-D-85 → C10007754 |
-| 110 | PR-D-86 → C10007755 |
-| 111 | PR-D-87 → C10007756 |
-| 114 | PR-D-96 → C10007777 |
-| 117 | PR-S3-07 → C10006779, PR-S3-08 → C10006780 |
-| 122 | PR-TP-A-18 → C10007937 |
-| 125 | PR-S6-78 → C10006994 |
+## Released or removed
 
-## Answered: released or removed by the second list (needs the QA lead's yes)
-
-| Question | Cases |
-|---|---|
-| 1 | PR-S1-16 → C10006584 |
-| 5 | PR-S1-95 → C10006663, PR-S2-11 → C10006723 |
-| 6 | PR-S1-105 → C10006673 |
-| 9 | PR-S1-131 → C10006699 |
-| 17 | PR-S2-57 → C10006769 |
-| 18 | PR-S2-59 → C10006771 |
-| 20 | PR-S3-45 → C10006817 |
-| 21 | PR-S3-20 → C10006792, PR-S3-22 → C10006794 |
-| 22 | PR-S5-63 → C10006916 |
-| 23 | PR-S5-62 → C10006915 |
-| 24 | PR-S4-11 → C10006835 |
-| 29 | PR-S3-52 → C10006824, PR-S4-29 → C10006853 |
-| 34 | PR-S6-49 → C10006965 |
-| 37 | PR-S6-59 → C10006975 |
-| 38 | PR-S6-62 → C10006978 |
-| 44 | PR-S9-02 → C10007029, PR-S9-10 → C10007037, PR-INV-043 → C10007656, PR-INV-043-2 → C10007657 |
-| 68 | PR-S14-03 → C10007312, PR-S14-12 → C10007321, PR-S15-08 → C10007364 |
-| 69 | PR-S14-31 → C10007340 |
-| 71 | PR-S14-44 → C10007353 |
-| 72 | PR-S15-06 → C10007362 |
-| 76 | PR-S15-30 → C10007386 |
-| 82 | PR-S18-03 → C10007495 |
-| 87 | PR-INV-080 → C10007660 |
-| 88 | PR-INV-018 → C10007662 |
-| 94 | PR-D-64 → C10007735 |
-| 96 | PR-D-68 → C10007739 |
-| 103 | PR-D-75 → C10007746 |
-| 108 | PR-D-84 → C10007753 |
-| 116 | PR-S9-58 → C10007085, PR-S16-34 → C10007465, PR-INV-051 → C10007602, PR-INV-051-2 → C10007603 |
-| 118 | PR-S15-S20 → C10007791 |
+The second list (24 Dec) was written to TMS on 25 Dec 2026: see tms-2026-12-25/. The list of what each answer released is in second-list-2026-12-24/SECOND-LIST.md.

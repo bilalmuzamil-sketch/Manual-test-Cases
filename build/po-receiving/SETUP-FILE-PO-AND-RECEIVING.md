@@ -368,7 +368,7 @@ deployment (location time zone).
 - Story 19 Open API reads (PR-S19-01 to PR-S19-09): need an API tool and the SV-14670 field names. Open API saves (S13-R3, S13-R28, S13-R72) and
   the vendor invoice API (S19-R9). PR-INV-084, -084-2: an API key for the location; Open API Purchase Orders and Vendor Invoices endpoints.
 - A lost QuickBooks reply (PR-S17-13, PR-S17-23), QuickBooks unreachable for ShopView alone (Story 13), Accounting Hub onboarding/replay
-  (PR-S18-30) and an Accounting Hub send failure (held PR-INV-080, question 119): need a developer.
+  (PR-S18-30) and an Accounting Hub send failure (PR-INV-080): need a developer.
 
 ## 19. Routes to confirm on the first build
 
@@ -860,7 +860,7 @@ Part sales → Create & Edit; Invoicing and payments → Create & Edit; Settings
 - **Internal work order, closed:** new work order with type Internal → order the part → complete and close it.
 - **QuickBooks / Accounting Hub:** use the staging test company connections already set up for the location; bookkeeping on unless the case says off. The vendor must be matched to a QuickBooks vendor before receiving (PR-INV-078).
 - **Open API (PR-INV-084, -084-2):** an API key for the location; create a purchase order and read a vendor invoice through the Open API Purchase Orders and Vendor Invoices endpoints.
-- **Accounting Hub failure (held PR-INV-080):** needs a developer to make the staging connection refuse sends; revisit after question question 119.
+- **Accounting Hub failure (PR-INV-080):** needs a developer to make the staging connection refuse sends.
 
 #### Staging cases (folder "To be Run On Staging", Rules 149 and 151) — 46 drafts
 Every case below is a before-and-after comparison or needs a record made before the release. **The coordinator (or a Claude session) must, on
@@ -924,7 +924,7 @@ requirements only. Expected results come from the PRD "as today" sentences (extr
 
 
 #### Held cases and their questions (`PO-QUESTIONS-ALL-2026-12-21.md`)
-PR-INV-043, PR-INV-043-2 → question 64 · PR-INV-080 → question 119 · PR-INV-018 → question 120 · PR-INV-073 → question 121 · PR-INV-091 → question 122. Released after the re-check (the sources answer them): PR-INV-032, PR-INV-048, PR-INV-077.
+PR-INV-043, PR-INV-043-2 → question 64 (PR-INV-080, -018, -073 and -091 are settled and no longer held). Released after the re-check (the sources answer them): PR-INV-032, PR-INV-048, PR-INV-077.
 
 #### Reading coverage (Rule 119)
 | Source | Size | Read |
