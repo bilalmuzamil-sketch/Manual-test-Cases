@@ -46,6 +46,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - PO and Receiving: a draft made this month has no TMS number inside it; take it from `build/po-receiving/TMS-ID-MAP.json`, or lists print "CNone".
 - Calls, codes, run entries, endpoint list → `build/tms/TMS-FACTS.md`. Newest write pattern: `build/founder-mode/ship-to/tms-2026-12-23-v38/write.py`.
 - Photograph before and after in under a minute: `build/testing-tools/tms_snapshot_fast.py`.
+- A check says a test is missing: search the PRD and the tests for the behaviour in other words first (L-41).
 - New tests: compare every new key with the keys already in TMS, and check merged count = old + new - removed (L-40).
 - The full results snapshot (`tms_results_snapshot.py`) reads run pages 4 at a time since 25 Dec (about 4 minutes, was 12); start it in the background. Its comparison exits 1 for our own edits and removals too: read the list, not the code.
 - Read the other session's newest notes again right before writing (L-33).

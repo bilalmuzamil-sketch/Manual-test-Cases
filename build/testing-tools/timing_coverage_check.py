@@ -19,7 +19,7 @@ SAVE = r"saves? (at once|immediately|right away|on pick)|is saved (at once|immed
 RISK = r"no catch|\brace\b|\braces\b|row[- ]lock|\block(s|ed)? (the|its|on)\b|serializ|\bretr(y|ies)\b|\b409\b|\bstale\b|refetch"
 TIMING = (r"before [^.]{0,40}(save|saving|change)[^.]{0,40}(finish|end|is done|complete)|"
           r"while (the |it is |it's )?[^.]{0,40}(still )?saving|before [^.]{0,60} finishes saving|during (the |a )?save")
-DOUBLE = r"double[- ]click|click[^.]{0,40}\btwice\b|clicks? [^.]{0,40} again (straight away|quickly|at once)"
+DOUBLE = r"double[- ]click|click[^.]{0,40}\btwice\b|clicks? [^.]{0,40} again (straight away|quickly|at once|while)"
 FAIL = r"error toast|error message|standard error|is refused|refusal|shows [^.]{0,40}(error|cannot|could not)"
 
 

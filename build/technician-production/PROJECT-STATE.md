@@ -8,8 +8,8 @@ creating them, give me the link."
 - **Written:** 53 tests changed words, 109 changed pictures, 13 new (C10008052-C10008064), none removed. Suite: 296 tests. Run 90: 278 -> 287 tests (the 9 new ones not on hold, assigned to Mudassir), no result in it. Folder note 12/25/2026. Files: `tms-2026-12-26/`.
 - **On hold:** C10008062 (question 16), C10008063 (17), C10008064 (19); C10008058, C10006237 and C10006263 are covered by automated tests (answer 14).
 - Questions 15-20 added to Chris's page on 25 Dec 2026.
-- `PATH-MAP.md` added; three quick-click checks proposed there, not written.
-- `authoring/FINAL-DRAFTS.json` is now the library itself (296 tests); `build.py` refuses to run because it would bring back the 14 Dec wording.
+- Two quick-click tests added the same day (QA lead: "Yes"): C10008065 and C10008066, both in run 90 (289 tests; suite 298). No question 21: PRD S8-R20 settles the double-clicked download and C10006375 tests it.
+- `authoring/FINAL-DRAFTS.json` is now the library itself (298 tests); `build.py` refuses to run because it would bring back the 14 Dec wording.
 - Sources read again in full: PRD **v29** (was v23), design version of 14 Dec 21:37 UTC (38 boards, `sources/design-7XW1BTKe-2026-12-14b/`), epic and 11 stories, Chris Ward's answers 1-14 (4 corrected, 14 answered 24 Dec).
 - Live check: 283 tests in TMS, all as we wrote them, 278 in run 90, no result yet.
 - Change list `source-check-2026-12-25/CHANGE-LIST.json` (built by `changes.py`, checked by `gate.py`: readiness 0 hard problems): **53 tests change words, 109 change pictures only, 13 new (4 on hold), none removed**. Every PRD v29 requirement is covered or listed as not testable by hand.

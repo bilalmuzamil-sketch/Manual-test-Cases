@@ -18423,5 +18423,162 @@
    "S4-E11"
   ],
   "held": true
+ },
+ {
+  "key": "S9-10",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 9: Edge and permission states",
+  "title": "Clicking Invoiced then Completed quickly ends on the Completed rows",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Use a location with about a year of work, so the report takes a moment to load.",
+   "Have a technician \"TP-S9-10 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S9-10 Customer\".",
+   "Have work order 1 for \"TP-S9-10 Customer\" at this location with one approved line, \"TP-S9-10 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+   "TP-S9-10 Ana clocked into \"TP-S9-10 Line 1\" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-S9-10 Line 1\" is marked Complete today.",
+   "Work order 1 is not invoiced."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click \"This year\".",
+   "Click the Invoiced tab.",
+   "Click the Completed tab straight away, before the Invoiced rows arrive.",
+   "Wait 10 seconds without clicking anything."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The report shows this year, with a TP-S9-10 Ana row whose Labor Earned reads $200.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Invoiced tab starts to load."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Completed tab is the active one, with its label in blue."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The TP-S9-10 Ana row still shows, with Labor Earned $200.00. That work order is not invoiced, so the row would be missing if the Invoiced rows had arrived last.",
+     "The money headers still read \"Labor Earned\" and \"Parts Earned\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13762, SV-13756, S9-R7, S3-R4, S3-R3",
+  "pictures": [],
+  "basis": [
+   "S9-R7",
+   "S3-R4",
+   "S3-R3"
+  ],
+  "held": false
+ },
+ {
+  "key": "S11-20",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 11: My Timesheets summary",
+  "title": "Picking two date ranges quickly shows the figures of the second one",
+  "preconditions": [
+   "Sign in as \"TP-S11-20 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work Orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a customer named \"TP-S11-20 Customer\".",
+   "Have work order 1 for \"TP-S11-20 Customer\" at this location with one approved line, \"TP-S11-20 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+   "TP-S11-20 Ana clocked into \"TP-S11-20 Line 1\" for exactly 2.25 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-S11-20 Line 1\" is marked Complete today.",
+   "TP-S11-20 Ana has no clocked, completed or invoiced work last month."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets.",
+   "Click the Date Range chip.",
+   "Click \"This year\".",
+   "Click the Date Range chip straight away.",
+   "Click \"Last month\" at once.",
+   "Wait 10 seconds without clicking anything."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "My Timesheets opens. On the card WO Hours reads 2.25, and under Completed Hours \"Tech Time\" reads 1.50 and \"Estimated Time\" reads 2.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date Range panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The figures start to load."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Date Range panel opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The figures show a loading placeholder, or already read \"0.00\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Every figure on the card reads \"0.00\", the figures of last month. The 2.25, 1.50 and 2.00 of this year do not come back."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-14146, S11-R13, S11-R11, S11-R10",
+  "pictures": [],
+  "basis": [
+   "S11-R13",
+   "S11-R11",
+   "S11-R10"
+  ],
+  "held": false
  }
 ]
