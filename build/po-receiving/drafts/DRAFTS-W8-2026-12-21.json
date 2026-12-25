@@ -6488,6 +6488,7 @@
   "title": "On a closed Internal work order the part number is read-only",
   "preconditions": [
    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
    "Have an Internal work order created for this test, closed, with the vendor part \"PR-INV-66b Seal\" (part number PRINV66B-SL, vendor \"PR-INV-66b Vendor\", quantity 1) ordered on its PO and not received."
   ],
   "steps": [
@@ -6523,13 +6524,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13727 (S14-R1), INV-66",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S14-R1",
    "INV-66"

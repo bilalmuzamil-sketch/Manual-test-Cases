@@ -15,7 +15,8 @@ def snap(run, cases, out):
         return loc.t
     def one(r):
         res = {}
-        items = T().get_all('/runs/%d/items' % r['id']) if r['id'] == run else [x for c in cases for x in T().get_all('/runs/%d/items' % r['id'], {'q': 'C%d' % c})]
+        full = r['id'] == run or (r['counts'].get('total') or 0) <= 250 * len(cases)  # whichever needs fewer calls: every page of the run, or one search per case
+        items = T().get_all('/runs/%d/items' % r['id']) if full else [x for c in cases for x in T().get_all('/runs/%d/items' % r['id'], {'q': 'C%d' % c})]
         for it in {x['id']: x for x in items}.values():
             if it['case_id'] not in cases and r['id'] != run: continue
             rec = {'run': r['id'], 'case': it['case_id'], 'status': it['current_status'], 'latest': it['latest_result'], 'assigned_to': it['assigned_to'], 'case_version_id': it['case_version_id'], 'results': []}

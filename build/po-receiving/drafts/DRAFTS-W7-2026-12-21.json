@@ -1500,16 +1500,17 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
-  "title": "Freight permission is checked again when a held vendor invoice is released",
+  "title": "Without See Financial Data a held freight correction cannot be confirmed",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit' and does not have 'See Financial Data'.",
-   "Work at the location where the records below were created.",
-   "Have a vendor invoice \"PR-S16-21-INV\" with freight $20.00, held from export."
+   "Work at a location that uses Accounting Hub with Fiscal Period Closure live, where November 2026 is closed and December 2026 is the first open period.",
+   "Have vendor invoice \"PR-S16-21-INV\", created for this test, with one part at $50.00 and freight of $20.00, dated November 10, 2026. Another user, whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data', corrected its freight to $30.00, and that correction shows \"Closed period correction waiting for confirmation\"."
   ],
   "steps": [
    "Click \"Parts\" in the top menu.",
    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation.",
-   "Open vendor invoice \"PR-S16-21-INV\" from the list."
+   "Open the ⋮ menu on the row of the waiting correction of \"PR-S16-21-INV\".",
+   "Open the waiting correction."
   ],
   "expected": [
    {
@@ -1527,15 +1528,22 @@
    {
     "step": 3,
     "results": [
-     "The outcome will be written in once the PO answers the open point on this (what \"release\" means and where it is done)."
+     "\"Confirm Correction\" and \"Discard Correction\" are not offered."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Confirm Correction\" and \"Discard Correction\" are not offered on the page.",
+     "No freight, cost or total amount shows."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 77)",
-  "refs": "SV-13729 (S16-R9)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13729 (S16-R9), SV-13722 (S9-R12 S9-R13)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "S16-R9 says the checks are enforced \"on save, release and retry\"; no screen or action called release is defined. Waiting on question 77.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S16-R9"
   ],
@@ -1659,7 +1667,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
-  "title": "Part Library viewer sees inventory context but not full PO details",
+  "title": "Part Library viewer sees the PO number on Tasks but cannot open the PO",
   "preconditions": [
    "Sign in as a user whose role has 'Part Library and Inventory → View' and does not have 'Vendor and order management → View' or 'See Financial Data'.",
    "Work at the location where the records below were created.",
@@ -1667,7 +1675,9 @@
   ],
   "steps": [
    "Open Tasks under Supply Chain.",
-   "Open the \"Receive\" tab."
+   "Open the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Click the PO number on the row."
   ],
   "expected": [
    {
@@ -1679,17 +1689,30 @@
    {
     "step": 2,
     "results": [
-     "What the row for \"PR-S16-24 Hose Clamp\" shows, and whether its PO can be opened, will be written in once the PO answers the open point on this."
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The row shows \"PR-S16-24 Hose Clamp\", quantity 2 and its PO number.",
+     "No cost or total shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Nothing opens: the PO number is plain text, not a link."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 79)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13729 (S16-E2 S16-R11)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-7-tasks-for-a-part-library-and-inventory-create-edit-only-the-.png"
   ],
-  "held": true,
-  "hold_reason": "S16-E2 says the user gets \"permitted inventory context without gaining full PO details\" but does not say which PO details show. Waiting on question 79.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S16-E2",
    "S16-R11"
@@ -2359,15 +2382,20 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
-  "title": "Receive Later is not offered on Tasks without the Receive later permission",
+  "title": "Receive Later is on the work order, not on Tasks",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Work orders → Receive later'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View' and 'See Financial Data'.",
    "Work at the location where the records below were created.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
    "Have a work order for customer \"PR-S16-36 Customer\" with 1 \"PR-S16-36 Fan Belt\" placed on its PO, nothing received."
   ],
   "steps": [
    "Open Tasks under Supply Chain.",
-   "Click the \"Receive\" tab."
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick \"PR-S16-36 Fan Belt\".",
+   "Open the work order for \"PR-S16-36 Customer\".",
+   "Click the arrow beside \"Receive\" on \"PR-S16-36 Fan Belt\"."
   ],
   "expected": [
    {
@@ -2379,17 +2407,41 @@
    {
     "step": 2,
     "results": [
-     "Where Receive Later sits on Tasks, and what this user sees there, will be written in once the PO answers the open point on this."
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S16-36 Fan Belt\" is listed. Its row has \"Receive\" and no \"Receive Later\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The bar shows \"Receive\" and no \"Receive Later\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PR-S16-36 Fan Belt\" shows waiting to be received."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The menu shows \"Receive Later\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 80)",
-  "refs": "SV-13729 (S16-R14)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13729 (S16-R14), SV-13721 (S8-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
   ],
-  "held": true,
-  "hold_reason": "S16-R14 says the exception cannot be used \"through Tasks\"; the PRD does not place Receive Later on any Tasks screen. Waiting on question 80.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S16-R14"
   ],
@@ -2837,7 +2889,7 @@
     "step": 4,
     "results": [
      "The vendor invoice still shows its full number \"BBBBPRS17-5-REF-000000001\".",
-     "\"QuickBooks reference\" shows a reference of no more than 21 characters that is not \"PRS17-5-REF-000000001\"."
+     "\"QuickBooks reference\" shows a reference of no more than 21 characters that ends in a suffix such as \"-2\", in place of the last characters of \"PRS17-5-REF-000000001\"."
     ]
    },
    {
@@ -2848,7 +2900,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13730 (S17-R1 S17-R4)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png"
@@ -4854,30 +4906,81 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
-  "title": "After the Freight account is set the held vendor invoice posts once",
+  "title": "After the Freight account is set, Retry posts the held vendor invoice once",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Accounting › Accounting settings' at this location.",
    "Work at a location whose books are in Accounting Hub (not QuickBooks).",
-   "Have vendor invoice \"PRS18-7-88607\" for vendor \"PR-S18-7 Vendor\", total $95.00 with freight $15.00, held with \"Freight account needed\"."
+   "Have vendor invoice \"PRS18-7-88607\" for vendor \"PR-S18-7 Vendor\", total $95.00 with freight $15.00, held with \"Freight account needed\".",
+   "Make sure Accounting settings has no Freight account set."
   ],
   "steps": [
-   "Set the Freight account in Accounting settings."
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PRS18-7-88607\".",
+   "Click \"Open Accounting Hub settings\".",
+   "Choose an account in \"Freight account\".",
+   "Save the Accounting settings.",
+   "Choose \"Vendor Invoice PRS18-7-88607\" in the breadcrumbs.",
+   "Click \"Retry\".",
+   "In Accounting Hub, search for \"PRS18-7-88607\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "Whether the vendor invoice posts by itself or needs Retry, and where Retry is, will be written in once the PO answers the open point on this; it posts once, total $95.00, with no second receipt."
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The page shows \"Freight account needed\" with \"Open Accounting Hub settings\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Accounting settings opens with the Freight account not set."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Freight account\" shows the chosen account."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The settings save with no error message."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Vendor invoice \"PRS18-7-88607\" opens again, with \"Retry\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Freight account needed\" and \"Needs Export Review\" go away.",
+     "\"Retry\" no longer shows."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "There is one bill \"PRS18-7-88607\", total $95.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 83)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13731 (S18-R5)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-5-accounting-settings-accounting-hub-prototype-simulation-six-.png"
   ],
-  "held": true,
-  "hold_reason": "S18-R5 says staff \"may retry after other checks clear\" but no Retry is placed for Accounting Hub and it does not say whether the hold clears by itself. Waiting on question 83.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S18-R5"
   ],
@@ -5347,30 +5450,81 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
-  "title": "After Other Vendor Charges is set the held vendor invoice posts once",
+  "title": "After the charges account is set, Retry posts the held vendor invoice once",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Accounting › Accounting settings' at this location.",
    "Work at a location whose books are in Accounting Hub (not QuickBooks).",
-   "Have vendor invoice \"PRS18-15-88615\" for vendor \"PR-S18-15 Vendor\", total $12.00, held with \"Vendor charges account needed\"."
+   "Have vendor invoice \"PRS18-15-88615\" for vendor \"PR-S18-15 Vendor\", total $12.00, held with \"Vendor charges account needed\".",
+   "Make sure Accounting settings has the Freight account set and no Other Vendor Charges account set."
   ],
   "steps": [
-   "Choose \"Choose Vendor Charges Account\" on the vendor invoice."
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PRS18-15-88615\".",
+   "Click \"Choose Vendor Charges Account\".",
+   "Choose an account in \"Other Vendor Charges\".",
+   "Save the Accounting settings.",
+   "Choose \"Vendor Invoice PRS18-15-88615\" in the breadcrumbs.",
+   "Click \"Retry\".",
+   "In Accounting Hub, search for \"PRS18-15-88615\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "Where the button goes, and whether the vendor invoice then posts by itself or needs Retry, will be written in once the PO answers the open point on this."
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The page shows \"Vendor charges account needed\" with \"Choose Vendor Charges Account\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Accounting settings opens with the Other Vendor Charges account not set."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The setting shows the chosen account."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The settings save with no error message."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Vendor invoice \"PRS18-15-88615\" opens again, with \"Retry\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Vendor charges account needed\" and \"Needs Export Review\" go away.",
+     "\"Retry\" no longer shows."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "There is one bill \"PRS18-15-88615\", total $12.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 83)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13731 (S18-R14)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-5-accounting-settings-accounting-hub-prototype-simulation-six-.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD does not say where \"Choose Vendor Charges Account\" goes or how the vendor invoice posts once the account is set. Waiting on question 83.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S18-R14"
   ],
@@ -5532,30 +5686,47 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
-  "title": "QuickBooks shop: Retry before Other Vendor Charges is mapped",
+  "title": "QuickBooks shop: Retry before Other Vendor Charges is mapped sends nothing",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location.",
    "Work at a location whose books are in a QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
-   "Have vendor invoice \"PRS18-17-88617\" for vendor \"PR-S18-17 Vendor\" in QB Unexported with \"Vendor Charges Account Needed\"."
+   "Have vendor invoice \"PRS18-17-88617\" for vendor \"PR-S18-17 Vendor\" in QB Unexported with \"Vendor Charges Account Needed\".",
+   "Make sure the Other Vendor Charges row in Administration › Integrations › QuickBooks is not mapped.",
+   "Have the QuickBooks test company open in a second browser tab."
   ],
   "steps": [
-   "Choose \"Retry\" on the row \"PRS18-17-88617\"."
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Choose \"Retry\" on the row \"PRS18-17-88617\".",
+   "In QuickBooks, search for \"PRS18-17-88617\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The message shown will be written in once the PO answers the open point on this; nothing is sent to QuickBooks."
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Vendor Charges Account Needed. Set the Other Vendor Charges account in Administration › Integrations › QuickBooks, then Retry.\" shows.",
+     "The row still shows \"QB Unexported\" with \"Vendor Charges Account Needed\" and \"Retry\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "No bill \"PRS18-17-88617\" exists."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 84)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13731 (S18-R15)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png"
   ],
-  "held": true,
-  "hold_reason": "S18-R12 gives a message for Retry before the freight account is mapped; S18-R15 gives none for Other Vendor Charges. Waiting on question 84.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S18-R15"
   ],

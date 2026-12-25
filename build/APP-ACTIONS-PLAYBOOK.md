@@ -3412,3 +3412,9 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 - Receiving a WORK ORDER part through `POST /api/inventory/orders/accept` with bin locations answers 500 (inventory POs are fine): use the Receive screen (`recv.mjs`).
 - Return from a work order: `POST /api/work-orders/part/make-return-request {partId, quantity, returnReason}`; partId is the id in the line's `parts` list, which appears only after the part is received. The return is then on Parts → Returns with its vendor invoice number.
 - Pictures: set `localStorage.location` with `addInitScript` BEFORE the first page opens, and stop if the header does not read the right location; at most three scripted sign-ins at once (four made two fail).
+
+### Two or more vendor invoices with the same number (proven on staging 25 Dec 2026, v26.52.3-1bd91f7)
+- Today's app refuses a second vendor invoice with a number the vendor already has, on receive and on edit ("There is already invoice with number"). The only way to get several: ONE receipt over several work-order POs of the same vendor with one number; it saves one vendor invoice per PO. Tool: `build/po-receiving/staging-seed-2026-12-25c/tools/s62b.mjs` (`receiveMulti`).
+- Then set each one's date with `POST /api/inventory/deliveries/change {delivery_id, invoice_number, vendor_id, tax, invoice_date, note}` (snake_case names). Saving again also decides which one is "saved last". Find them with `GET /api/inventory/deliveries?search=`.
+- The date sent shows one day earlier on screen in America/Edmonton (sent 12/25, the list shows Dec 24): write the date the screen shows into the test.
+- `net::ERR_PROXY_CONNECTION_FAILED` in the browser while API calls work: the local bridge has stopped. Run `bash build/testing-tools/ensure_bridge.sh` from the repository's main folder.

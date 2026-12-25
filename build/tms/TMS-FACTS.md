@@ -81,3 +81,5 @@ Client: `build/testing-tools/tms_client.py`, with `export TMS_API_KEY=dummy` (th
 | GET | `/users` | List users, ordered by name (every signed-in user; each item carries its `role`) |
 | PATCH | `/users/{id}` | Edit a user (name, is_active, role); admins only |
 | POST | `/users/{id}/merge` | Merge a placeholder (imported) user's history into a real user; admins only |
+
+**Listing cases (25 Dec 2026):** `GET /projects/1/cases?section_id=X` returns only the cases directly in folder X, never those in its subfolders. For a whole feature, read `/projects/1/sections/tree`, then list each subfolder. A title check on the top folder alone always "passes" (it did on 25 Dec).

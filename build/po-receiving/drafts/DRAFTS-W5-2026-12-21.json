@@ -4228,7 +4228,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
-  "title": "Correct Number to a number used at the other location",
+  "title": "Correct Number refuses a number used at the other location",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at both locations.",
    "Use two locations that share the same company books, called the first location and the second location below.",
@@ -4265,17 +4265,18 @@
    {
     "step": 4,
     "results": [
-     "The number is refused with a message, and the invoice still reads \"PR-S13-50-88\" and stays held."
+     "\"Invoice number PR-S13-50-90 is already recorded for PR-S13-50 Vendor. Enter a different number.\" shows. It says nothing else about the other invoice, such as its location or total.",
+     "Nothing saves: the invoice still reads \"PR-S13-50-88\" and stays held."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 65)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13726 (S13-R19)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-7-held-duplicate-napa-invoice-88-is-already-recorded-at-calgar.png"
   ],
-  "held": true,
-  "hold_reason": "question 65: S13-R19 says the corrected number must match no other location's invoice, but no message or outcome is given for a number that does.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S13-R19"
   ],
@@ -4836,20 +4837,20 @@
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "An unconfirmed $0.00 cost holds the vendor invoice",
   "preconditions": [
-   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Part Library and Inventory → View\" and \"See Financial Data\" at the location.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S13-58 Vendor\".",
-   "Have a part line whose cost became $0.00 without anyone entering or confirming it, ordered from \"PR-S13-58 Vendor\" on a placed purchase order."
+   "Have an inventory part with no cost created for this test, \"PR-S13-58 Filter\", tracked at this location, vendor \"PR-S13-58 Vendor\", Min 1, Max 2, Total Qty 0. Order it (quantity 2) with \"Order\" on the Tasks \"Inventory\" tab without typing a cost, so its PO line reads $0.00."
   ],
   "steps": [
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
    "Open the group that holds this test's part, with the group's arrow.",
-   "Tick the row for the line.",
+   "Tick \"PR-S13-58 Filter\".",
    "Click \"Receive\".",
    "Type \"PR-S13-58-INV\" in \"Vendor Invoice #\".",
-   "Click \"Receive Parts\".",
-   "Open vendor invoice \"PR-S13-58-INV\"."
+   "Click \"Receive Parts (1)\".",
+   "Open vendor invoice \"PR-S13-58-INV\" from \"Vendor Invoices\"."
   ],
   "expected": [
    {
@@ -4867,19 +4868,19 @@
    {
     "step": 3,
     "results": [
-     "This test's parts show."
+     "\"PR-S13-58 Filter\" shows."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The row for the line is ticked."
+     "\"PR-S13-58 Filter\" is ticked."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Receive Parts opens with the line at $0.00."
+     "Receive Parts opens. The Cost box of \"PR-S13-58 Filter\" reads $0.00 with an amber outline and \"Cost missing\"."
     ]
    },
    {
@@ -4901,13 +4902,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 63)",
-  "refs": "SV-13726 (S13-R28)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13726 (S13-R28 S13-R70), SV-13716 (S2-R23)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-13-receive-the-empty-cost-box-is-outlined-in-amber-with-cost-mi.png"
   ],
-  "held": true,
-  "hold_reason": "question 63: S13-R28 holds a $0.00 cost staff have not entered or confirmed, but the PRD does not say how a tester makes or tells an unconfirmed $0.00 from a confirmed one.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S13-R28"
   ],
@@ -6240,44 +6241,6 @@
   "no_manual": false
  },
  {
-  "key": "PR-S13-78",
-  "action": "create",
-  "tms_id": null,
-  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
-  "title": "The QuickBooks bill shows both PO numbers",
-  "preconditions": [
-   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
-   "Work at one location for the whole test.",
-   "Make sure the location is connected to QuickBooks (Administration → Integrations → QuickBooks) and you can sign in to that QuickBooks company.",
-   "Have a vendor created for this test, \"PR-S13-78 Vendor\".",
-   "Have a work order for a customer created for this test, \"PR-S13-78 Customer\", with an approved part line \"PR-S13-78 Radiator\", cost $300.00, quantity 1, ordered from \"PR-S13-78 Vendor\" so that it sits on a placed purchase order.",
-   "Have an inventory part created for this test, \"PR-S13-78 Filter\", on a placed inventory purchase order to \"PR-S13-78 Vendor\" for quantity 2 at cost $20.00.",
-   "Have vendor invoice \"PR-S13-78-INV\" from \"PR-S13-78 Vendor\" covering both purchase orders, sent to QuickBooks."
-  ],
-  "steps": [
-   "In QuickBooks, open bill \"PR-S13-78-INV\"."
-  ],
-  "expected": [
-   {
-    "step": 1,
-    "results": [
-     "The bill shows both purchase order numbers."
-    ]
-   }
-  ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 61)",
-  "refs": "SV-13726 (S13-R1)",
-  "pictures": [
-   "build/po-receiving/design-2026-12-21/shots/flow3-3-5-vendor-invoices-one-vendor-invoice-every-po-linked-continue-.png"
-  ],
-  "held": true,
-  "hold_reason": "question 61: The review decisions expect both PO numbers on the QuickBooks bill; PRD v146 only says PO links stay traceable in ShopView.",
-  "basis": [
-   "S13-R1"
-  ],
-  "no_manual": false
- },
- {
   "key": "PR-S13-79",
   "action": "create",
   "tms_id": 10007252,
@@ -7320,6 +7283,7 @@
    "Click \"Edit Vendor Invoice\".",
    "Change the line part number to \"PR-S13-95 Filter B\".",
    "Click \"Save Vendor Invoice\".",
+   "Click \"History\".",
    "Open the \"PR-S13-95 Filter\" part.",
    "Open the \"PR-S13-95 Filter B\" part."
   ],
@@ -7353,23 +7317,29 @@
    {
     "step": 5,
     "results": [
-     "In Stock reads 0 (2 − 2)."
+     "The history shows the old part number \"PR-S13-95 Filter\" and the new one \"PR-S13-95 Filter B\"."
     ]
    },
    {
     "step": 6,
     "results": [
+     "In Stock reads 0 (2 − 2)."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "In Stock reads 2 (0 + 2)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13726 (S13-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-3-edit-vendor-invoice-on-napa-88290-what-each-change-does.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S13-R16"
   ],
@@ -9173,6 +9143,7 @@
    "Click \"Delete Vendor Invoice\".",
    "Click \"Delete Vendor Invoice\" in the dialog.",
    "Open the work order.",
+   "Open the work order's Audit Log.",
    "Open \"Tasks\".",
    "Click the \"Receive\" tab.",
    "Open the group that holds this test's part, with the group's arrow."
@@ -9200,35 +9171,41 @@
     "step": 4,
     "results": [
      "The radiator shows Awaiting with cost $300.00 and sell $420.00 unchanged.",
-     "The Freight line $40.00 stays, flagged Needs Freight Review."
+     "The Freight line of $40.00 stays. \"Needs Freight Review\" does not show on the work order page."
     ]
    },
    {
     "step": 5,
     "results": [
-     "Tasks opens."
+     "An entry shows \"Needs Freight Review\" with $40.00, $0.00 and $40.00."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The Receive tab opens with its groups closed."
+     "Tasks opens."
     ]
    },
    {
     "step": 7,
     "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
      "The radiator is back on the Receive tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13726 (S13-R57 S13-R59)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-16-delete-vendor-invoice-on-an-invoiced-job-needs-freight-revie.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S13-R57",
    "S13-R59"
@@ -9933,12 +9910,12 @@
   "action": "create",
   "tms_id": 10007307,
   "folder_path": "PO and Receiving > To be Run On Staging",
-  "title": "Pre-release vendor invoice takes a new receipt on the latest one",
+  "title": "Pre-release vendor invoice takes a new receipt on the one saved last",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
    "Work on staging at one location.",
    "Have a vendor created for this test, \"PR-S13-134 Vendor\".",
-   "Have two vendor invoices numbered \"PR-S13-134-OLD\" from \"PR-S13-134 Vendor\", saved on staging before the new receiving release was deployed there, on two purchase orders, both unpaid.",
+   "Have the two vendor invoices numbered \"PR-S13-134-OLD\" from \"PR-S13-134 Vendor\" that were saved on staging before the new receiving release was deployed there: one for PO S2-48325 and one for PO S2-48326, both unpaid. The one for PO S2-48326 was saved last.",
    "Have a work order for a customer created for this test, \"PR-S13-134 Customer\", with an approved part line \"PR-S13-134 Pads\", cost $150.00, quantity 1, ordered from \"PR-S13-134 Vendor\" so that it sits on a placed purchase order.",
    "Make sure the new receiving release has now been deployed to staging."
   ],
@@ -9994,7 +9971,7 @@
    {
     "step": 7,
     "results": [
-     "The \"Add to vendor invoice PR-S13-134-OLD?\" dialog names the most recent purchase order, in the form \"Vendor invoice PR-S13-134-OLD from PR-S13-134 Vendor (PO ...) already exists. These parts will be added to it.\""
+     "The \"Add to vendor invoice PR-S13-134-OLD?\" dialog names PO S2-48326, the one of the vendor invoice saved last, in the form \"Vendor invoice PR-S13-134-OLD from PR-S13-134 Vendor (PO ...) already exists. These parts will be added to it.\""
     ]
    },
    {
@@ -10012,17 +9989,17 @@
    {
     "step": 10,
     "results": [
-     "Two rows for \"PR-S13-134-OLD\" still show; the pads are on the most recent one only."
+     "Two rows for \"PR-S13-134-OLD\" still show; the pads are only on the one for PO S2-48326, saved last."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13726 (S13-R4 S13-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S13-R4",
    "S13-R10"

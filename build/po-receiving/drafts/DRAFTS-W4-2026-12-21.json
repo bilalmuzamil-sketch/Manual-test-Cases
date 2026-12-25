@@ -2648,6 +2648,7 @@
   "title": "A no-charge line's freight share is not charged to the customer",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-36 Vendor\", with no default tax.",
    "Have a work order created for this test for customer \"PR-S9-36 Customer\", with part lines \"PR-S9-36 Lamp\" (quantity 1, cost $40.00, price $60.00) and \"PR-S9-36 Bulb\" (quantity 1, cost $10.00, price $20.00), where the line holding \"PR-S9-36 Bulb\" is marked \"Mark as No Charge\".",
@@ -2707,13 +2708,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13722 (S9-R21 S11-R20)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S9-R21",
    "S11-R20"
@@ -5291,7 +5292,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
-  "title": "Charge freight to customers when Don't split is chosen",
+  "title": "Charge freight to customers shows only for freight that is split evenly",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -5303,7 +5304,9 @@
   "steps": [
    "Click \"+ Add Freight\".",
    "In \"Vendor Freight Amount\", type 10.00.",
-   "Choose \"Don't split\"."
+   "Choose \"Don't split\".",
+   "Choose \"Split evenly\".",
+   "Replace the amount with 0.00."
   ],
   "expected": [
    {
@@ -5321,17 +5324,29 @@
    {
     "step": 3,
     "results": [
-     "\"Charge freight to customers\" shows as the PO's answer to the question on this case says."
+     "\"Charge freight to customers\" is not shown."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Charge freight to customers\" shows again."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Charge freight to customers\" is not shown."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 51)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13723 (S11-R1 S10-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-1-add-freight-vendor-freight-split-evenly-default-or-don-t-spl.png"
   ],
-  "held": true,
-  "hold_reason": "S10-R1 lists the checkbox in the box, while S11-R1 shows it only for Split evenly (question 51).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S11-R1",
    "S10-R1"
@@ -8499,7 +8514,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
-  "title": "A Complete work order that is not invoiced and Charge freight",
+  "title": "A Complete work order that is not invoiced gets the Freight line",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -8558,17 +8573,17 @@
    {
     "step": 7,
     "results": [
-     "The Freight line is added or not as the PO's answer to the question on this case says."
+     "The work order has a Freight line of $10.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 50)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13724 (S11-R20)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-3-work-order-s2-1042-after-the-receipt-the-parts-are-received-.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD names only invoiced jobs as not editable for freight (question 50).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S11-R20"
   ],
@@ -8589,31 +8604,66 @@
    "Have its parts received from \"PR-S11-8 Vendor\" on vendor invoice 110801 with $15.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $15.00 Freight line."
   ],
   "steps": [
-   "Record a $15.00 freight credit from the vendor against vendor invoice 110801 in the way the PO's answer describes.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 110801.",
+   "Click \"Create Credit\".",
+   "Enter a freight amount of 15.00.",
+   "Save the credit.",
    "Open the work order for \"PR-S11-8 Customer\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The credit saves."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The vendor invoice page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Create Credit page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The freight amount reads $15.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The credit is recorded."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "The Freight line is gone, because nothing is left of it.",
      "The part lines \"PR-S11-8 Bolt\" ($90.00) and \"PR-S11-8 Nut\" ($60.00) are still listed."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 55)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13724 (S11-R20)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD does not say how a vendor credit for freight is recorded (question 55).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S11-R20"
   ],
@@ -8624,7 +8674,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
-  "title": "A job whose freight share rounds to $0.00 and Charge freight",
+  "title": "A job whose freight share is $0.00 gets no Freight line",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
@@ -8632,7 +8682,7 @@
    "Have a work order created for this test for customer \"PR-S11-9 Customer A\", with a part line \"PR-S11-9 Part 1\" (quantity 1, cost $5.00, price $8.00).",
    "Have a work order created for this test for customer \"PR-S11-9 Customer B\", with a part line \"PR-S11-9 Part 2\" (quantity 1, cost $5.00, price $8.00).",
    "Have a work order created for this test for customer \"PR-S11-9 Customer C\", with a part line \"PR-S11-9 Part 3\" (quantity 1, cost $5.00, price $8.00).",
-   "Order the three parts from \"PR-S11-9 Vendor\" so each work order has a placed PO that is not yet received.",
+   "Order \"PR-S11-9 Part 1\" first, then \"PR-S11-9 Part 2\", then \"PR-S11-9 Part 3\" from \"PR-S11-9 Vendor\", so each work order has a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Supply Chain → Tasks → Receive tab, with all three parts ticked."
   ],
   "steps": [
@@ -8642,7 +8692,8 @@
    "Tick \"Charge freight to customers\".",
    "Click \"Add Freight\".",
    "Click \"Receive Parts (3)\".",
-   "Open the work order for \"PR-S11-9 Customer B\"."
+   "Open the work order for \"PR-S11-9 Customer B\".",
+   "Open the work order for \"PR-S11-9 Customer A\"."
   ],
   "expected": [
    {
@@ -8684,17 +8735,23 @@
    {
     "step": 7,
     "results": [
-     "A Freight line is added or not as the PO's answer to the question on this case says."
+     "There is no Freight line on this work order: its share is $0.00."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "It has a Freight line of $0.01."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 46)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13724 (S11-R20 S10-R6)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-2-freight-added-with-split-evenly-the-freight-column-and-freig.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD does not say whether a job with a $0.00 share gets a $0.00 Freight line (question 46).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S11-R20",
    "S10-R6"
@@ -9950,7 +10007,7 @@
   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
   "title": "Edit Freight on a part sale changes the Freight row",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Part sales → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S11-31 Vendor\", with no default tax.",
    "Have a part sale created for this test for customer \"PR-S11-31 Customer\", with \"PR-S11-31 Wiper\" (quantity 2, cost $20.00, price $25.00), ordered from \"PR-S11-31 Vendor\", received on vendor invoice 113101 with $10.00 freight split evenly and \"Charge freight to customers\" ticked."
@@ -9995,13 +10052,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13724 (S11-R25 S11-R24)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow4-4-5-edit-freight-dialog-on-the-work-order-freight-line.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S11-R25",
    "S11-R24"
@@ -10563,46 +10620,92 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
-  "title": "Mark Reviewed clears Needs Freight Review and is logged",
+  "title": "Mark Reviewed on the credit clears Needs Freight Review",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work orders → Create & Edit', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
    "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Work at one location where your role has these permissions.",
-   "Have a work order created for this test for customer \"PR-S11-41 Customer\" showing Needs Freight Review after its vendor invoice was deleted ($30.00 customer Freight, $0.00 vendor freight left)."
+   "Have a vendor created for this test, \"PR-S11-41 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-S11-41 Customer\", with part lines \"PR-S11-41 Bolt\" (quantity 1, cost $60.00, price $90.00) and \"PR-S11-41 Nut\" (quantity 1, cost $40.00, price $60.00).",
+   "Order those parts from \"PR-S11-41 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Have its parts received from \"PR-S11-41 Vendor\" on vendor invoice 114101 with $30.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $30.00 Freight line, and then invoiced.",
+   "Have a freight credit of $10.00 recorded on vendor invoice 114101 with \"Create Credit\", so the credit shows \"Needs Freight Review\"."
   ],
   "steps": [
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
+   "Click \"Credits\".",
+   "Click \"Mark Reviewed\" on the credit.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 114101.",
    "Open the work order for \"PR-S11-41 Customer\".",
-   "Click \"Mark Reviewed\".",
    "Open the work order's Audit Log."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "Needs Freight Review shows where the PO's answer to the question on this case says."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Needs Freight Review goes away."
+     "The Returns page opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "An entry records the freight review with your name and today's date and time."
+     "The credit shows \"Needs Freight Review\" with \"Mark Reviewed\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Needs Freight Review\" and \"Mark Reviewed\" go away from the credit.",
+     "A message reads \"Freight reviewed.\""
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Needs Freight Review\" no longer shows on the page."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "An entry \"Freight reviewed\" shows your name and today's date and time."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 55)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13724 (S11-R17)",
   "pictures": [
-   "build/po-receiving/design-2026-12-21/shots/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png",
    "build/po-receiving/design-2026-12-21/shots/flow17-17-18-work-order-audit-log-after-mark-reviewed-freight-reviewed-wi.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD does not say where on the job the flag and Mark Reviewed show (question 55).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S11-R17"
   ],
@@ -10623,7 +10726,12 @@
    "Have its parts received from \"PR-S11-42 Vendor\" on vendor invoice 114201 with $30.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $30.00 Freight line, and then invoiced."
   ],
   "steps": [
-   "Record a $10.00 freight credit from the vendor against vendor invoice 114201 in the way the PO's answer describes.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 114201.",
+   "Click \"Create Credit\".",
+   "Enter a freight amount of 10.00.",
+   "Save the credit.",
    "Click \"Parts\" in the top menu.",
    "Click \"Returns\" in the Parts left navigation.",
    "Open \"Credits\".",
@@ -10636,62 +10744,92 @@
    {
     "step": 1,
     "results": [
-     "The credit saves."
+     "The Parts page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Parts page opens."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Returns page opens."
+     "The vendor invoice page opens."
     ]
    },
    {
     "step": 4,
+    "results": [
+     "The Create Credit page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The freight amount reads $10.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The credit is recorded."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Returns page opens."
+    ]
+   },
+   {
+    "step": 9,
     "results": [
      "The credit shows Needs Freight Review with a link to the work order.",
      "It shows the vendor freight $30.00, the credit $10.00, the customer charge $30.00 and the difference $10.00."
     ]
    },
    {
-    "step": 5,
+    "step": 10,
     "results": [
      "The Parts page opens."
     ]
    },
    {
-    "step": 6,
+    "step": 11,
     "results": [
      "The Vendor Invoices list opens."
     ]
    },
    {
-    "step": 7,
+    "step": 12,
     "results": [
      "The vendor invoice page shows Needs Freight Review with the same amounts."
     ]
    },
    {
-    "step": 8,
+    "step": 13,
     "results": [
      "The invoice still totals what it did and its payments are unchanged.",
-     "No customer credit was created."
+     "No customer credit was created.",
+     "\"Needs Freight Review\" does not show on the work order."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 55)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13724 (S11-R17 S11-E2)",
   "pictures": [
-   "build/po-receiving/design-2026-12-21/shots/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png",
-   "build/po-receiving/design-2026-12-21/shots/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png"
+   "build/po-receiving/design-2026-12-21/shots/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png"
   ],
-  "held": true,
-  "hold_reason": "The PRD does not say how a vendor credit for freight is recorded (question 55).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S11-R17",
    "S11-E2"

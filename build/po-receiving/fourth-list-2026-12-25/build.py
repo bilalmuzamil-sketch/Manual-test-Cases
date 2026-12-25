@@ -275,6 +275,23 @@ for k in ('PR-TP-A-11','PR-TP-A-20','PR-TP-A-21','PR-A2-12'):
     x=list(D[k]['preconditions']); assert OP in x[0] and 'See Financial Data' not in x[0]
     a=x[0].index(OP); assert x[0][a-4:a]=='and ' and x[0][a-5]==' '
     x[0]=x[0][:a-5]+', '+OP+" and 'See Financial Data'"+x[0][a+len(OP):]; upd(k,[116],"Setup corrected: the role editor turns See Financial Data on with Order parts.",preconditions=x)
+# ---- staging records made 25 Dec 2026 (staging-seed-2026-12-25/, records PR-S9-62) ----
+C={c['key']:c for c in out}
+STG=' at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).'
+x=C['PR-S9-62']; role=x['preconditions'][0]
+x['preconditions']=['Use the staging environment. Do the steps after the feature is deployed to staging.',role,'Work'+STG,
+ 'On staging, before the feature was deployed there, three vendor invoices numbered 96201 from "PR-S9-62 Vendor" were saved. Each one is for one purchase order (PO): S2-49080 for "PR-S9-62 Customer B", S2-49081 for "PR-S9-62 Customer C" and S2-49082 for "PR-S9-62 Customer D". They were last saved in that order, S2-49082 last.',
+ 'Vendor invoice 96201 of PO S2-49080 has the latest invoice date (December 24, 2026) and is unpaid. The one of PO S2-49081 is dated December 23, 2026 and is unpaid. The one of PO S2-49082 is dated December 22, 2026 and is paid in full.',
+ 'Do not change or receive on these three records before the test: vendor invoices like these cannot be made again after the deployment.',
+ 'After the deployment, have a work order created for "PR-S9-62 Customer E" with "PR-S9-62 Hose" (quantity 1, cost $15.00) ordered from "PR-S9-62 Vendor", on a placed PO.',
+ 'Open Receive Parts from Parts → Purchase Orders → "Receive" on the row of the PO that holds "PR-S9-62 Hose".']
+r=got('PR-S9-62'); r[1]=(r[1][0],['The confirmation "Add to vendor invoice 96201?" opens.','It names PO S2-49081: of the two vendor invoices that can still take parts, it was saved last. It does not name S2-49080 (later invoice date) or S2-49082 (paid).'])
+r[3]=('Open the vendor invoice 96201 that shows PO S2-49081.',r[3][1]); setr('PR-S9-62',r)
+x=C['PR-S13-134']['preconditions']; i=[n for n,p in enumerate(x) if 'PR-S13-134-OLD' in p][0]
+x[i]='Have the two vendor invoices numbered "PR-S13-134-OLD" from "PR-S13-134 Vendor" that were saved on staging before the new receiving release was deployed there: one for PO S2-48325 and one for PO S2-48326, both unpaid. The one for PO S2-48326 was saved last.'
+r=got('PR-S13-134'); r[6]=(r[6][0],[r[6][1][0].replace('names the noted PO, the one of the vendor invoice saved last','names PO S2-48326, the one of the vendor invoice saved last')]); r[9]=(r[9][0],['Two rows for "PR-S13-134-OLD" still show; the pads are only on the one for PO S2-48326, saved last.']); setr('PR-S13-134',r)
+# the design board 4.6 shows Needs Freight Review on the work order; answer 55 says it is on the credit and the vendor invoice
+for k in ('PR-S11-41','PR-S11-42','PR-TP-C-20'): C[k]['pictures']=[p for p in C[k]['pictures'] if '4-4-6' not in p]
 rem=[('PR-D-67',[33],'The design version of question 33. Ammar chose the PRD way (only the first missing thing). Its checks are in PR-S6-74 (released here) and PR-S6-28.'),
  ('PR-D-78',[55],'The design version of question 55. Ammar put the review on the credit and the vendor invoice, not the work order. Its checks are in PR-S11-41, PR-S11-42 and the new PR-S11-48.'),
  ('PR-S13-78',[61],'Same check as PR-S17-16, which is live: one vendor invoice over a work order PO and an inventory PO, and the bill note lists both PO numbers.')]

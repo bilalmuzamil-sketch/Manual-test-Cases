@@ -2918,11 +2918,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 31)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13719 (S6-R10 S6-R25)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 31: S6-R25 says saving returns to the starting page; S6-R10 sends a PO's final receipt to Vendor Invoices.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S6-R10",
    "S6-R25"
@@ -4526,8 +4526,11 @@
    "Type 6 as the quantity.",
    "Click \"Save\" on the row.",
    "Click \"Receive\".",
+   "Tick \"PR-S6-50 Filter\".",
    "Type \"PR-S6-50-15\" in \"Vendor Invoice #\".",
    "Click the save button.",
+   "Type \"PR-S6-50 Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
    "Open the PO's History.",
    "Open \"Inventory\".",
    "Type \"PR-S6-50 Filter\" in \"Search\".",
@@ -4609,55 +4612,72 @@
    {
     "step": 13,
     "results": [
-     "The receive window shows \"PR-S6-50 Filter\" ticked, total $60.00 (6 × $10.00)."
+     "The receive window shows \"PR-S6-50 Filter\", not ticked."
     ]
    },
    {
     "step": 14,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-50-15\"."
+     "It is ticked, and the total reads $60.00 (6 × $10.00)."
     ]
    },
    {
     "step": 15,
     "results": [
-     "The PO shows as placed and received."
+     "\"Vendor Invoice #\" reads \"PR-S6-50-15\"."
     ]
    },
    {
     "step": 16,
     "results": [
-     "The History records \"Added to PO\" and \"Ordered\"."
+     "The Vendor Invoices list opens, searched by the PO's number, and lists \"PR-S6-50-15\" at $60.00."
     ]
    },
    {
     "step": 17,
     "results": [
-     "The Inventory page opens."
+     "The search results list one purchase order holding \"PR-S6-50 Filter\": no other PO was created."
     ]
    },
    {
     "step": 18,
     "results": [
-     "\"PR-S6-50 Filter\" is listed with 6 more units."
+     "PO detail shows \"PR-S6-50 Filter\" with 6 received."
     ]
    },
    {
     "step": 19,
     "results": [
-     "Part History records \"Received\" for 6.",
-     "No other PO was created; the Purchase Orders list shows one PO holding \"PR-S6-50 Filter\"."
+     "The History records \"Added to PO\" and \"Ordered\"."
+    ]
+   },
+   {
+    "step": 20,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 21,
+    "results": [
+     "\"PR-S6-50 Filter\" is listed with 6 more units."
+    ]
+   },
+   {
+    "step": 22,
+    "results": [
+     "Part History records \"Received\" for 6."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13719 (S6-R15 S6-E6)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-2-save-close-with-no-vendor-or-no-parts-confirm-save-as-draft.png",
    "build/po-receiving/design-2026-12-21/shots/flow2-2-3-saved-as-a-draft-details-added-later.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S6-R15",
    "S6-E6"
@@ -5372,12 +5392,16 @@
    "Click \"Purchase Orders\" in the Parts left navigation.",
    "Open the work order's PO.",
    "Click \"Add Part\".",
+   "Choose the work order in \"Destination\".",
    "Type \"PR-S6-58 Hose\" as the part number.",
    "Choose the work order's \"PR-S6-58 Hose\".",
    "Click \"Save\" on the row.",
    "Click \"Receive\".",
+   "Tick \"PR-S6-58 Hose\".",
    "Type \"PR-S6-58-450\" in \"Vendor Invoice #\".",
    "Click the save button.",
+   "Type \"PR-S6-58 Radiator\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
    "Open the PO's History."
   ],
   "expected": [
@@ -5408,52 +5432,76 @@
    {
     "step": 5,
     "results": [
-     "The work order's \"PR-S6-58 Hose\" is offered in the suggestions."
+     "\"Destination\" shows the work order."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The row shows \"PR-S6-58 Hose\" for the work order."
+     "The work order's \"PR-S6-58 Hose\" is offered in the suggestions."
     ]
    },
    {
     "step": 7,
     "results": [
-     "PO detail lists \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\"."
+     "The row shows \"PR-S6-58 Hose\" for the work order."
     ]
    },
    {
     "step": 8,
     "results": [
-     "Both parts are ticked and \"Subtotal\" reads $450.00 ($400.00 + $50.00)."
+     "PO detail lists \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\". The hose shows \"Draft\"."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-58-450\"."
+     "\"PR-S6-58 Radiator\" is ticked and \"PR-S6-58 Hose\" is not."
     ]
    },
    {
     "step": 10,
     "results": [
-     "Both parts show received on one vendor invoice \"PR-S6-58-450\"."
+     "\"Subtotal\" reads $450.00 ($400.00 + $50.00)."
     ]
    },
    {
     "step": 11,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-58-450\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Vendor Invoices list opens, searched by the PO's number, and lists one vendor invoice, \"PR-S6-58-450\", at $450.00."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The search results list a purchase order holding \"PR-S6-58 Radiator\"."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "PO detail shows \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\" as received."
+    ]
+   },
+   {
+    "step": 15,
     "results": [
      "The History shows who added \"PR-S6-58 Hose\" and when.",
      "The original entry for placing the order is still there, unchanged."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13719 (S6-E5 S6-R37)",
   "pictures": [],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S6-E5",
    "S6-R37"
@@ -7054,7 +7102,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
-  "title": "Quick Receive tooltips name the missing vendor and line details",
+  "title": "Quick Receive's greyed-out button names the first thing missing",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-74 Napa\"."
@@ -7062,11 +7110,23 @@
   "steps": [
    "Open \"Tasks\".",
    "Click \"Quick Receive\".",
-   "Hover over \"Receive Parts\".",
+   "Point at \"Receive Parts\".",
    "Choose \"PR-S6-74 Napa\" in \"Vendor\".",
+   "Point at \"Receive Parts\".",
    "Type \"PR-S6-74-46\" in \"Vendor Invoice #\".",
+   "Point at \"Receive Parts\".",
    "Click \"+ Add Part\".",
-   "Hover over \"Receive Parts\"."
+   "Point at \"Receive Parts\".",
+   "Type \"PR-S6-74 Filter\" in \"Part Number\".",
+   "Point at \"Receive Parts\".",
+   "Type \"Oil filter\" in \"Description\".",
+   "Point at \"Receive Parts\".",
+   "Type 1 in \"Qty\".",
+   "Clear \"Destination\".",
+   "Point at \"Receive Parts\".",
+   "Choose \"Inventory\" in \"Destination\".",
+   "Type -1 in \"Cost\".",
+   "Point at \"Receive Parts\"."
   ],
   "expected": [
    {
@@ -7078,13 +7138,13 @@
    {
     "step": 2,
     "results": [
-     "\"Receive Parts\" is disabled."
+     "\"Receive Parts\" is greyed out."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The tooltip names the missing vendor in the words the product owner confirms."
+     "The tooltip reads \"Choose a vendor from the list.\""
     ]
    },
    {
@@ -7096,27 +7156,99 @@
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-74-46\"."
+     "The tooltip reads \"Enter the vendor invoice number.\""
     ]
    },
    {
     "step": 6,
     "results": [
-     "A part line shows."
+     "\"Vendor Invoice #\" reads \"PR-S6-74-46\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The tooltip names the first missing line detail (part number) in the words the product owner confirms."
+     "The tooltip reads \"Add at least one part.\""
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A part line shows with \"Destination\" reading \"Inventory\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The tooltip reads \"Part number is required.\""
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The part number shows."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The tooltip reads \"Description is required.\""
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The description shows."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The tooltip reads \"Quantity must be above 0.\""
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "\"Receive Parts\" can be clicked."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"Destination\" is empty."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "The tooltip reads \"Choose a destination from the list.\""
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "\"Receive Parts\" can be clicked."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "\"Receive Parts\" is greyed out."
+    ]
+   },
+   {
+    "step": 19,
+    "results": [
+     "The tooltip reads \"Cost and sell price must be numbers of 0 or more.\""
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 33)",
-  "refs": "SV-13719 (S6-R46)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13719 (S6-R46 S6-R38)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 33: S6-R46 gives no tooltip words for a missing vendor or line details in Quick Receive.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S6-R46"
   ],
@@ -8921,7 +9053,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Track delivery problems and corrections",
-  "title": "A vendor credit names the vendor invoice and line it came from",
+  "title": "A vendor credit and its vendor invoice each show the other",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S7-7 Napa\".",
@@ -8935,11 +9067,12 @@
    "Choose \"PR-S7-7 Filter\".",
    "Type 5.00 as its credit amount.",
    "Save the credit.",
-   "Open the credit where the product owner says its source is shown.",
    "Click \"Parts\" in the top menu.",
    "Click \"Returns\" in the Parts left navigation.",
-   "Click \"Create Credit\".",
-   "Save a $5.00 credit for \"PR-S7-7 Napa\" with no vendor invoice."
+   "Click \"Credits\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice \"PR-S7-7-321\"."
   ],
   "expected": [
    {
@@ -8987,39 +9120,46 @@
    {
     "step": 8,
     "results": [
-     "The credit names vendor invoice \"PR-S7-7-321\" and the \"PR-S7-7 Filter\" line."
+     "The Parts page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Parts page opens."
+     "The Returns page opens."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Returns page opens."
+     "The credit for \"PR-S7-7 Napa\" is listed. It names vendor invoice \"PR-S7-7-321\" and the part \"PR-S7-7 Filter\"."
     ]
    },
    {
     "step": 11,
     "results": [
-     "The Create Credit page opens with \"Returns › Create Credit\" at the top."
+     "The Parts page opens."
     ]
    },
    {
     "step": 12,
     "results": [
-     "This credit names no vendor invoice, while the first credit names \"PR-S7-7-321\"."
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The page shows its linked credit of $5.00.",
+     "The vendor invoice still totals $20.00 (2 × $10.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 36)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13720 (S7-R9 S7-R17)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 36: S7-R9 does not say where a credit shows the vendor invoice and line it came from.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S7-R9",
    "S7-R17"

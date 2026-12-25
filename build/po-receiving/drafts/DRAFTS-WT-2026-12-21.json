@@ -799,7 +799,7 @@
  {
   "title": "Ticks stay when moving between pages of the same Tasks tab",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'Work orders → Order parts'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Every record below is at your active location.",
    "Have a vendor named \"PR-TP-A-11 Vendor\".",
@@ -894,11 +894,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13715, SV-13716 (S1-R9 S2-R13 S2-R25)",
   "pictures": [],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "no_manual": false,
   "folder_path": "PO and Receiving > Order work-order parts and inventory",
   "key": "PR-TP-A-11",
@@ -1654,7 +1654,7 @@
  {
   "title": "New PO does not offer part sales to staff who cannot edit part sales",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'Work orders → Order parts', and does not have 'Part sales → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data', and does not have 'Part sales → Create & Edit'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-TP-A-20 Vendor\".",
    "Have an open work order created for this test for customer \"PR-TP-A-20 Customer\" with one approved line. Note its number.",
@@ -1699,11 +1699,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-6941, SV-13729 (S3-R21 S16-R4 S16-R8)",
   "pictures": [],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "no_manual": false,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "key": "PR-TP-A-20",
@@ -1718,7 +1718,7 @@
  {
   "title": "Staff who only order for jobs can receive but not add a part on the job's PO",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'Work orders → Order parts', and does not have 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-TP-A-21 Vendor\".",
@@ -1743,11 +1743,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13716, SV-13729 (S2-R29 S16-R20 S16-R7)",
   "pictures": [],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "no_manual": false,
   "folder_path": "PO and Receiving > Order work-order parts and inventory",
   "key": "PR-TP-A-21",
@@ -4336,6 +4336,7 @@
   "title": "A no-charge line keeps its price while the billable line reprices",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-TP-C-07 Vendor\", with no default tax.",
    "The customer created below stays on the Default tier (a new customer starts there).",
@@ -4383,13 +4384,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13722 (S9-R21 S9-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "no_manual": false,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "key": "PR-TP-C-07",
@@ -5344,28 +5345,66 @@
  {
   "title": "Mark Reviewed is not offered to staff who cannot edit the work order",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → View' and 'See Financial Data'. Their role does not have 'Work orders → Create & Edit' or 'Work order lines → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'. Their role does not have 'Work orders → Create & Edit' or 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Have a work order created for this test for customer \"PR-TP-C-20 Customer\", invoiced with a $30.00 Freight line, showing Needs Freight Review after its vendor invoice was deleted ($0.00 vendor freight left)."
+   "Do the setup below as another user with full rights.",
+   "Have a vendor created for this test, \"PR-TP-C-20 Vendor\", with no default tax.",
+   "Have a work order created for this test for customer \"PR-TP-C-20 Customer\", with part lines \"PR-TP-C-20 Bolt\" (quantity 1, cost $60.00, price $90.00) and \"PR-TP-C-20 Nut\" (quantity 1, cost $40.00, price $60.00).",
+   "Order those parts from \"PR-TP-C-20 Vendor\" so they sit on one placed PO that is not yet received.",
+   "Have its parts received from \"PR-TP-C-20 Vendor\" on vendor invoice 112001 with $30.00 vendor freight split evenly and \"Charge freight to customers\" ticked, so the work order has a $30.00 Freight line, and then invoiced.",
+   "Have a freight credit of $10.00 recorded on vendor invoice 112001 with \"Create Credit\", so the credit shows \"Needs Freight Review\"."
   ],
   "steps": [
-   "Open the work order for \"PR-TP-C-20 Customer\"."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Returns\" in the Parts left navigation.",
+   "Click \"Credits\".",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice 112001."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "Needs Freight Review shows on the work order. \"Mark Reviewed\" does not show."
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Returns page opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The credit shows \"Needs Freight Review\" and no \"Mark Reviewed\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The page shows \"Needs Freight Review\" and no \"Mark Reviewed\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 55)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13724 (S11-R17)",
-  "pictures": [
-   "build/po-receiving/design-2026-12-21/shots/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png"
-  ],
-  "held": true,
-  "hold_reason": "The place of Needs Freight Review and Mark Reviewed on the work order is not stated (question 55).",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
   "no_manual": false,
   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
   "key": "PR-TP-C-20",

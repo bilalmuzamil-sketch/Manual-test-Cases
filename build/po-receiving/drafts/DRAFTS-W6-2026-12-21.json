@@ -1367,6 +1367,7 @@
   "title": "Part number locks on a closed Internal work order, filled or empty",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
@@ -1463,13 +1464,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13727 (S14-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S14-R1"
   ],
@@ -1483,6 +1484,7 @@
   "title": "Reopening a closed Internal work order unlocks the part number",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Work orders → Delete' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
    "Work at a location you can access.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
@@ -1571,13 +1573,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13727 (S14-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S14-R1"
   ],
@@ -1764,13 +1766,15 @@
     "step": 4,
     "results": [
      "The \"Part Numbers\" dialog opens.",
-     "It shows \"Current: PR-S14-21-OF51\" and the number \"PR-S14-21-OF51\" with a \"Current\" pill."
+     "It shows \"Current: PR-S14-21-OF51\" and the number \"PR-S14-21-OF51\" with a \"Current\" pill.",
+     "\"Add Number\" is greyed out while \"Alternate or superseded part number\" is empty."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The field shows \"PR-S14-21-OF50\"."
+     "The field shows \"PR-S14-21-OF50\".",
+     "\"Add Number\" can be clicked."
     ]
    },
    {
@@ -1807,7 +1811,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13727 (S14-R6 S14-R2 S14-N2 S14-R3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow12-12-2-part-numbers-dialog-current-and-last-received-alternates-add.png",
@@ -1815,7 +1819,7 @@
    "build/po-receiving/design-2026-12-21/shots/flow12-12-4-saved-both-numbers-find-the-part-current-is-unchanged-until-.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S14-R6",
    "S14-R2",
@@ -8327,6 +8331,7 @@
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on the PO's row.",
    "Click \"Receive\" on the PO's row.",
+   "Point at the greyed-out \"Receive Parts\" button.",
    "Click \"Cancel\"."
   ],
   "expected": [
@@ -8351,20 +8356,27 @@
    {
     "step": 4,
     "results": [
+     "The tooltip reads \"Tick the parts you received.\""
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
      "The window closes and the PO is still listed."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13728 (S15-R29) SV-13719 (S6-R15)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13728 (S15-R29) SV-13719 (S6-R15 S6-R38)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S15-R29",
-   "S6-R15"
+   "S6-R15",
+   "S6-R38"
   ],
   "no_manual": false
  },

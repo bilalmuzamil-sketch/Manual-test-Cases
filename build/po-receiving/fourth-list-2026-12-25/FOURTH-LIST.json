@@ -2386,18 +2386,20 @@
    "folder_path": "PO and Receiving > To be Run On Staging",
    "title": "A matching receipt goes to the last saved invoice that can take parts",
    "preconditions": [
+    "Use the staging environment. Do the steps after the feature is deployed to staging.",
     "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
-    "Work on staging, at one location where your role has these permissions.",
-    "Have a vendor created for this test, \"PR-S9-62 Vendor\", with no default tax.",
-    "Before the feature was deployed to staging, have three work orders for customers \"PR-S9-62 Customer A\", \"PR-S9-62 Customer B\" and \"PR-S9-62 Customer C\", each with a part ordered from \"PR-S9-62 Vendor\" on its own PO, received in that order (A first, C last) under the same vendor invoice number 96201, so there are three vendor invoices 96201. The invoice date of A is the latest, and B is a day earlier. C is paid in full; A and B are unpaid.",
-    "After the deployment, have a work order for \"PR-S9-62 Customer D\" with \"PR-S9-62 Hose\" (quantity 1, cost $15.00) ordered from \"PR-S9-62 Vendor\", on a placed PO.",
+    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
+    "On staging, before the feature was deployed there, three vendor invoices numbered 96201 from \"PR-S9-62 Vendor\" were saved. Each one is for one purchase order (PO): S2-49080 for \"PR-S9-62 Customer B\", S2-49081 for \"PR-S9-62 Customer C\" and S2-49082 for \"PR-S9-62 Customer D\". They were last saved in that order, S2-49082 last.",
+    "Vendor invoice 96201 of PO S2-49080 has the latest invoice date (December 24, 2026) and is unpaid. The one of PO S2-49081 is dated December 23, 2026 and is unpaid. The one of PO S2-49082 is dated December 22, 2026 and is paid in full.",
+    "Do not change or receive on these three records before the test: vendor invoices like these cannot be made again after the deployment.",
+    "After the deployment, have a work order created for \"PR-S9-62 Customer E\" with \"PR-S9-62 Hose\" (quantity 1, cost $15.00) ordered from \"PR-S9-62 Vendor\", on a placed PO.",
     "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-62 Hose\"."
    ],
    "steps": [
     "In \"Vendor Invoice #\", type 96201.",
     "Click \"Receive Parts (1)\".",
     "Click \"Add to Vendor Invoice\".",
-    "Open the vendor invoice 96201 that shows the PO of \"PR-S9-62 Customer B\"."
+    "Open the vendor invoice 96201 that shows PO S2-49081."
    ],
    "expected": [
     {
@@ -2410,7 +2412,7 @@
      "step": 2,
      "results": [
       "The confirmation \"Add to vendor invoice 96201?\" opens.",
-      "It names the PO of \"PR-S9-62 Customer B\": saved last of the two that can still take parts. It does not name the PO of A (later invoice date) or of C (paid)."
+      "It names PO S2-49081: of the two vendor invoices that can still take parts, it was saved last. It does not name S2-49080 (later invoice date) or S2-49082 (paid)."
      ]
     },
     {
@@ -2982,7 +2984,6 @@
    "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
    "refs": "SV-13724 (S11-R17)",
    "pictures": [
-    "build/po-receiving/design-2026-12-21/shots/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png",
     "build/po-receiving/design-2026-12-21/shots/flow17-17-18-work-order-audit-log-after-mark-reviewed-freight-reviewed-wi.png"
    ],
    "held": false,
@@ -3113,8 +3114,7 @@
    "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
    "refs": "SV-13724 (S11-R17 S11-E2)",
    "pictures": [
-    "build/po-receiving/design-2026-12-21/shots/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png",
-    "build/po-receiving/design-2026-12-21/shots/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png"
+    "build/po-receiving/design-2026-12-21/shots/flow14-14-3-credits-tab-as-today-credit-memo-number-to-notes-date-60-day.png"
    ],
    "held": false,
    "hold_reason": null,
@@ -3439,9 +3439,7 @@
    ],
    "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
    "refs": "SV-13724 (S11-R17)",
-   "pictures": [
-    "build/po-receiving/design-2026-12-21/shots/flow4-4-6-needs-freight-review-on-work-order-s2-1051-after-a-freight-c.png"
-   ],
+   "pictures": [],
    "held": false,
    "hold_reason": null,
    "no_manual": false,
@@ -5226,7 +5224,7 @@
     "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
     "Work on staging at one location.",
     "Have a vendor created for this test, \"PR-S13-134 Vendor\".",
-    "Have two vendor invoices numbered \"PR-S13-134-OLD\" from \"PR-S13-134 Vendor\", saved on staging one after the other before the new receiving release was deployed there, on two purchase orders, both unpaid. Note the PO number of the one saved last.",
+    "Have the two vendor invoices numbered \"PR-S13-134-OLD\" from \"PR-S13-134 Vendor\" that were saved on staging before the new receiving release was deployed there: one for PO S2-48325 and one for PO S2-48326, both unpaid. The one for PO S2-48326 was saved last.",
     "Have a work order for a customer created for this test, \"PR-S13-134 Customer\", with an approved part line \"PR-S13-134 Pads\", cost $150.00, quantity 1, ordered from \"PR-S13-134 Vendor\" so that it sits on a placed purchase order.",
     "Make sure the new receiving release has now been deployed to staging."
    ],
@@ -5282,7 +5280,7 @@
     {
      "step": 7,
      "results": [
-      "The \"Add to vendor invoice PR-S13-134-OLD?\" dialog names the noted PO, the one of the vendor invoice saved last, in the form \"Vendor invoice PR-S13-134-OLD from PR-S13-134 Vendor (PO ...) already exists. These parts will be added to it.\""
+      "The \"Add to vendor invoice PR-S13-134-OLD?\" dialog names PO S2-48326, the one of the vendor invoice saved last, in the form \"Vendor invoice PR-S13-134-OLD from PR-S13-134 Vendor (PO ...) already exists. These parts will be added to it.\""
      ]
     },
     {
@@ -5300,7 +5298,7 @@
     {
      "step": 10,
      "results": [
-      "Two rows for \"PR-S13-134-OLD\" still show; the pads are on the one saved last only."
+      "Two rows for \"PR-S13-134-OLD\" still show; the pads are only on the one for PO S2-48326, saved last."
      ]
     }
    ],

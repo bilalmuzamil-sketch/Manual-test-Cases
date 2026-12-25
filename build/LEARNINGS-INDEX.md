@@ -47,11 +47,12 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - PO and Receiving: a draft made this month has no TMS number inside it; take it from `build/po-receiving/TMS-ID-MAP.json`, or lists print "CNone".
 - Calls, codes, run entries, endpoint list → `build/tms/TMS-FACTS.md`. Newest write pattern: `build/founder-mode/ship-to/tms-2026-12-23-v38/write.py`.
 - Photograph before and after in under a minute: `build/testing-tools/tms_snapshot_fast.py`.
-- A check says a test is missing: search the PRD and the tests for the behaviour in other words first (L-41).
+- A check says a test is missing: search the PRD and the tests for the behaviour in other words first (L-41; repeated 25 Dec: I told the QA lead nothing tested the Billed Labor Rate column staying unpinned, but C10006338 does. Search BEFORE the sentence goes to him).
 - Slack without the connector: the environment holds the QA lead's Slack key for slack.com; `curl -H 'Authorization: Bearer dummy' https://slack.com/api/chat.postMessage` with the person's user id as `channel` opens the direct message. It cannot list or read direct messages (`im:read` missing). Use it only when the QA lead asks for that one message.
 - The section tree does not return a folder's description; read the currency note with `GET /sections/{id}` (`build/tms/TMS-FACTS.md`).
 - Closing a TMS milestone does not close its runs; close = PATCH `is_completed` (`build/tms/TMS-FACTS.md`).
 - New tests: compare every new key with the keys already in TMS, and check merged count = old + new - removed (L-40).
+- Listing a TMS folder does not include its subfolders: list each subfolder, or a "title already exists" check checks nothing (`build/tms/TMS-FACTS.md` "Listing cases").
 - The full results snapshot (`tms_results_snapshot.py`) reads run pages 4 at a time since 25 Dec (about 4 minutes, was 12); start it in the background. Its comparison exits 1 for our own edits and removals too: read the list, not the code.
 - Read the other session's newest notes again right before writing (L-33).
 - Deleting a case empties it from closed runs too (L-24). Run the suite's own check again after writing (L-18).
@@ -65,6 +66,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - A long clock entry that must NOT carry "Forgotten": type it with New on Reports → Timesheet Activities, or correct a forgotten one with Edit timesheet; a test that edits a record to 23.5 hours can never fail, use a real clock-in and out → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
 - Old clock entries without the "Forgotten" mark (two on staging, never edited), and how to list clock entries by script → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
 - Making work orders, POs, receipts, returns, roles and test users on staging by script, and taking the pictures → `build/APP-ACTIONS-PLAYBOOK.md` "Making PO and Receiving records on staging by script".
+- Several vendor invoices with the same number, and the browser error ERR_PROXY_CONNECTION_FAILED → `build/APP-ACTIONS-PLAYBOOK.md` "Two or more vendor invoices with the same number".
 - A work order or invoice number without a location prefix ("S-48008"): use a location with an empty "Shop Id" → `build/APP-ACTIONS-PLAYBOOK.md` "Numbers without a location prefix".
 - Assets, VIN merges, completing a work order, Create Invoice, going offline → `build/APP-ACTIONS-PLAYBOOK.md` "§V — Assets, VINs and creating invoices".
 - Invoiced work orders are locked; putting one back → `build/APP-ACTIONS-PLAYBOOK.md` "Putting an invoiced work order back to Approved on staging".

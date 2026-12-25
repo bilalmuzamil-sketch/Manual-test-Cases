@@ -3360,20 +3360,21 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Gather and follow parts needs",
-  "title": "The sort when the sorted column is not on the next tab",
+  "title": "A tab without the sorted column shows oldest first",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Every record below is at your active location.",
    "Have a vendor named \"PR-S1-49 Vendor\".",
-   "Have two work orders for customers \"PR-S1-49 Alpha\" and \"PR-S1-49 Beta\", each with one approved line holding a part (vendor \"PR-S1-49 Vendor\", quantity 1, cost $5.00, sell price $10.00), not ordered.",
+   "Have two work orders for customers \"PR-S1-49 Alpha\" and \"PR-S1-49 Beta\", each with one approved line holding a part (vendor \"PR-S1-49 Vendor\", quantity 1, cost $5.00, sell price $10.00), not ordered; the Alpha part went to Auth To Order first.",
    "Start on the Parts page (top menu \"Parts\")."
   ],
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
    "Click the \"Margin\" column header.",
    "Click the \"Auth To Order\" tab.",
-   "Type \"PR-S1-49\" in Search."
+   "Type \"PR-S1-49\" in Search.",
+   "Click the \"Requested\" tab."
   ],
   "expected": [
    {
@@ -3397,15 +3398,21 @@
    {
     "step": 4,
     "results": [
-     "The groups are in the order the PO sets for a sort column that is not on this tab."
+     "The \"PR-S1-49 Alpha\" group is above the \"PR-S1-49 Beta\" group: this tab has no Margin column, so it shows oldest first."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Requested tab is sorted by Margin again."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 2)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13715 (S1-R10)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 2",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S1-R10"
   ],
@@ -5913,7 +5920,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Gather and follow parts needs",
-  "title": "A work order edit shows on an already open Tasks page",
+  "title": "A work order edit shows on an open Tasks page after a refresh",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -5927,7 +5934,10 @@
    "Expand the work order group.",
    "In the work order tab, change the rotor's quantity to 4.",
    "Save the work order line.",
-   "Switch to the Tasks tab without refreshing."
+   "Switch to the Tasks tab without refreshing it.",
+   "Refresh the browser page.",
+   "Type \"PR-S1-84\" in Search.",
+   "Expand the work order group."
   ],
   "expected": [
    {
@@ -5957,15 +5967,33 @@
    {
     "step": 5,
     "results": [
-     "The rotor shows Qty 4 without a refresh."
+     "The rotor still shows Qty 1: an open list does not change by itself."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Tasks loads again."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The group is listed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The rotor shows Qty 4."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 3)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13715 (S1-R19)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 3",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S1-R19"
   ],
@@ -6013,15 +6041,15 @@
    {
     "step": 4,
     "results": [
-     "The Cost cell shows the PO line's cost as the PO decides between $1.23456 (five decimals) and two decimals."
+     "The Cost cell of \"PR-S1-85-BOLT\" shows $1.23456, the cost on its PO line with all five decimals."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 4)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13715 (S1-R19)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 4",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S1-R19"
   ],
@@ -7722,7 +7750,8 @@
    "Type \"PR-S1-106\" in Search.",
    "Expand the work order group.",
    "Type 26.00 in the Cost cell of \"PR-S1-106-HOSE\".",
-   "Type 25.00 in the same cell."
+   "Type 25.00 in the same cell.",
+   "Point at \"Save\" on the row."
   ],
   "expected": [
    {
@@ -7758,15 +7787,21 @@
    {
     "step": 6,
     "results": [
-     "\"Unsaved\" goes away and Save shows \"No changes to save.\""
+     "\"Unsaved\" goes away."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Save\" is greyed out with the tooltip \"No changes to save.\""
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 7)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13715 (S1-R51)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 7",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S1-R51"
   ],
@@ -9154,9 +9189,9 @@
   "action": "create",
   "tms_id": 10006690,
   "folder_path": "PO and Receiving > Gather and follow parts needs",
-  "title": "Add Part does not offer Inventory to staff who cannot add stock orders",
+  "title": "Without purchasing rights, Add Part works for a job but not for Inventory",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'Part Library and Inventory → View', and does not have 'Vendor and order management → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Every record below is at your active location.",
    "Have a work order for customer \"PR-S1-122 Customer\" with one approved line. Note its number.",
@@ -9165,7 +9200,15 @@
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
    "Click the blue \"Add Part\" button in the toolbar.",
-   "Type the noted work order number in Destination."
+   "Type the noted work order number in Destination.",
+   "Choose the noted work order.",
+   "Type \"PR-S1-122-CLAMP\" as the part number.",
+   "Type \"PR-S1-122 Clamp\" as the description.",
+   "Type 1 as the quantity.",
+   "Click \"Add Part\" on the row.",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-S1-122\" in Search.",
+   "Expand the work order group."
   ],
   "expected": [
    {
@@ -9186,13 +9229,61 @@
      "The noted work order is listed.",
      "\"Inventory\" is not in the list."
     ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Destination shows the work order."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The number shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The description shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The quantity shows."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The part is added with no error message."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The work order group is listed."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"PR-S1-122-CLAMP\" is listed."
+    ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13715, SV-13729 (S1-R48 S16-R8)",
   "pictures": [],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S1-R48"
   ],
@@ -9298,17 +9389,18 @@
     "results": [
      "Tasks opens on the \"Requested\" tab.",
      "The toolbar sits below the tabs, with Search at the left.",
-     "At the right, in this order: Group By, Assignee, \"Drafts (N)\", \"Quick Receive\", the blue \"Add Part\" and the ⋮ menu."
+     "At the right, in this order: Group By, Assignee, \"Drafts (N)\", \"Quick Receive\", the blue \"Add Part\" and the ⋮ menu.",
+     "There is no \"New PO\" button in the toolbar."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13715, SV-6941 (S1-R36 S3-R15)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S1-R36",
    "S3-R15"
@@ -10352,17 +10444,21 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Gather and follow parts needs",
-  "title": "A new PO or draft saved from Tasks is highlighted",
+  "title": "A draft saved from Tasks is highlighted when Drafts is opened again",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
    "Have a vendor named \"PR-S1-138 Vendor\".",
+   "Have a Draft PO saved for this test with no vendor and no parts. Note its number.",
    "Start on the Parts page (top menu \"Parts\")."
   ],
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
-   "Open the New PO modal from Tasks.",
-   "Choose \"PR-S1-138 Vendor\" as the vendor.",
-   "Click \"Save as Draft\"."
+   "Click the \"Drafts\" button.",
+   "Click \"Open PO\" on the row of that Draft PO.",
+   "Choose \"PR-S1-138 Vendor\" in the Vendor box.",
+   "Click \"Save & Close\".",
+   "Click \"Save as Draft\".",
+   "Click the \"Drafts\" button."
   ],
   "expected": [
    {
@@ -10374,27 +10470,45 @@
    {
     "step": 2,
     "results": [
-     "The New PO modal opens."
+     "The Drafts window lists the Draft PO."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The vendor shows."
+     "The Drafts window closes and the \"New Purchase Order\" window opens over Tasks."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The new draft's row is highlighted in amber, fading out over about two seconds, where the PO says the row shows."
+     "The Vendor box shows \"PR-S1-138 Vendor\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "A confirmation asks to save the PO as a Draft, because it has no parts."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The window closes and Tasks shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Drafts window opens. The row of that Draft PO is highlighted in amber, fading out over about two seconds."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 10)",
-  "refs": "SV-13715 (S1-R56)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13715 (S1-R56 S1-R36), SV-6941 (S3-R20)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 10",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S1-R56"
   ],
@@ -10690,7 +10804,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Gather and follow parts needs",
-  "title": "A part with a $0.00 cost on Auth To Order",
+  "title": "A part with a $0.00 cost shows $0.00 on Auth To Order",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -10727,15 +10841,15 @@
    {
     "step": 4,
     "results": [
-     "The Cost cell shows \"$0.00\" or \"No cost yet\", as the PO decides."
+     "The Cost cell shows $0.00, not \"No cost yet\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 12)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13715 (S1-R20)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 12",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S1-R20"
   ],
@@ -11871,7 +11985,7 @@
     "step": 7,
     "results": [
      "The row is not saved: 26.00 and \"Unsaved\" still show.",
-     "\"Refresh\" is offered."
+     "A message with \"Refresh\" shows beside \"Save\"."
     ]
    },
    {
@@ -11887,11 +12001,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13716 (S2-R10)",
   "pictures": [],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S2-R10"
   ],
@@ -11902,7 +12016,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Order work-order parts and inventory",
-  "title": "Typing a quantity above what the line still needs on Auth To Order",
+  "title": "Order is greyed out for more than the line still needs",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -11917,7 +12031,9 @@
    "Type \"PR-S2-13\" in Search.",
    "Expand the work order group.",
    "Type 5 in the Qty cell of \"PR-S2-13-HOSE\".",
-   "Click \"Order\" on the row."
+   "Point at \"Order\" on the row.",
+   "Type 2 in the Qty cell of \"PR-S2-13-HOSE\".",
+   "Point at \"Order\" on the row."
   ],
   "expected": [
    {
@@ -11953,15 +12069,27 @@
    {
     "step": 6,
     "results": [
-     "Tasks refuses to order more than the 2 still needed, with the message the PO decides; nothing is ordered."
+     "\"Order\" is greyed out. The tooltip reads \"Only 2 still needed.\""
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The cell shows 2."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Order\" can be clicked and the \"Only 2 still needed.\" tooltip no longer shows."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 15)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13716 (S2-R18)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 15",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S2-R18"
   ],

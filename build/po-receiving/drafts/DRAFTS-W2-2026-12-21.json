@@ -9826,7 +9826,7 @@
   "action": "create",
   "tms_id": 10006905,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
-  "title": "Without Delete permission the blocked tooltip shows its first sentence only",
+  "title": "Without Delete permission the blocked Undo tooltip still says to cancel",
   "preconditions": [
    "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → View' and 'See Financial Data'.",
    "Make sure the role does not have 'Vendor and order management → Delete'.",
@@ -9849,20 +9849,22 @@
    {
     "step": 2,
     "results": [
-     "The tooltip reads \"Some ticked parts can’t go back: their vendor order has received parts.\"",
-     "It has no second sentence"
+     "\"Undo Placement\" is greyed out",
+     "The tooltip reads \"Some ticked parts can’t go back: their vendor order has received parts. Cancel them on the PO instead.\""
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
-  "refs": "SV-13718 (S5-N5)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13718 (S5-N5 S5-R5), SV-13729 (S16-R2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-4-receive-the-undo-placement-dialog-reason-required-ticked-par.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
-   "S5-N5"
+   "S5-N5",
+   "S5-R5",
+   "S16-R2"
   ],
   "no_manual": false
  },
