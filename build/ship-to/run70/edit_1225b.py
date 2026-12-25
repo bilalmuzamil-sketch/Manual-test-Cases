@@ -25,7 +25,7 @@ for i, L in CH.items():
     if i == '10005829' and 'each time it opens' not in d['steps']: print(i, 'waits for correction 3 to be written first'); continue
     assert d['created_by'] != 2 and d['automation_status'] != 3, i; ch = {}
     for k, a, b in L:
-        if k.endswith('+'): ch[k[:-1]] = d[k[:-1]].replace('</li>', '</li><li>' + E.q(b) + '</li>', 1); continue   # a new line after the sign-in line
+        if k.endswith('+'): ch[k[:-1]] = d[k[:-1]].replace('</li>', ' ' + E.q(b) + '</li>', 1); continue   # at the end of the sign-in line (the location matters before any invoice is made, and the script counts lines)
         t = ch.get(k, d[k]); n = [v for v in (E.q(a), a, html.escape(a)) if t.count(v) == 1]; assert n, (i, k, a, re.sub('<[^>]+>', ' ', t)[-900:]); ch[k] = t.replace(n[0], E.q(b))
     P[i] = {k: ch.get(k, d[k]) for k in ('preconditions', 'steps', 'expected')}; print(i, d['title'][:70])
     for k, a, b in L: print('   was:', a or '(nothing)', '\n   now:', b)

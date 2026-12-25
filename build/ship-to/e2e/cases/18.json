@@ -1059,8 +1059,8 @@
    "Open the attached picture st-p03-address-phone-1-new.png at 100% zoom beside the screen."
   ],
   "steps": [
-   "Open work order \"ST-D-29-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
-   "Tap the pencil at the top right of the box with the work order's number, then tap the \"Ship To\" field on the Customer card.",
+   "Open work order \"ST-D-29-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens. Then tap the pencil at the top right of the box with the work order's number; the Customer card opens below it.",
+   "Tap the \"Ship To\" field on the Customer card.",
    "Tap \"Add Address\"."
   ],
   "exp": {
@@ -1946,7 +1946,7 @@
    "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
    "Have a customer created for this test, \"ST-D-58 Marine\", with a full Canadian address on file.",
    "Give \"ST-D-58 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-58 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
-   "Make sure the test location has a Remit To address set.",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
    "Have a work order created for this test for \"ST-D-58 Marine\", \"ST-D-58-1\", with \"ST-D-58 Kelowna Yard\" picked in its Customer card \"Ship To\" field and then invoiced.",
    "Open the attached pictures st-p08-doc-modern-invoice-1-before.png, st-p08-doc-modern-invoice-2-after.png, st-p08-doc-legacy-invoice-1-before.png, st-p08-doc-legacy-invoice-2-after.png at 100% zoom beside the screen."
   ],
@@ -1991,7 +1991,7 @@
    "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
    "Have a customer created for this test, \"ST-D-59 Marine\", with a full Canadian address on file.",
    "Give \"ST-D-59 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-59 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
-   "Make sure the test location has a Remit To address set.",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
    "Have a second customer created for this test, \"ST-D-59 Payer\", with a full address on file.",
    "Have a work order created for this test for \"ST-D-59 Marine\", \"ST-D-59-1\", with \"ST-D-59 Payer\" picked as its Bill To and \"ST-D-59 Kelowna Yard\" picked in its Customer card \"Ship To\" field, then invoiced.",
    "Open the attached pictures st-p08-doc-modern-four-1-before.png, st-p08-doc-modern-four-2-billto-only.png, st-p08-doc-modern-four-3-billto-shipto.png, st-p08-doc-legacy-four-1-before.png, st-p08-doc-legacy-four-2-billto-only.png, st-p08-doc-legacy-four-3-billto-shipto.png at 100% zoom beside the screen."
@@ -2033,7 +2033,7 @@
    "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
    "Have a customer created for this test, \"ST-D-60 Marine\", with a full Canadian address on file.",
    "Give \"ST-D-60 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-60 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
-   "Make sure the test location has a Remit To address set.",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
    "Have an open work order created for this test for \"ST-D-60 Marine\", \"ST-D-60-1\" with \"ST-D-60 Kelowna Yard\" picked in its Customer card \"Ship To\" field (status Estimate or Approved, not invoiced).",
    "Open the attached pictures st-p08-doc-modern-estimate-1-before.png, st-p08-doc-modern-estimate-2-after.png, st-p08-doc-legacy-estimate-1-before.png, st-p08-doc-legacy-estimate-2-after.png at 100% zoom beside the screen."
   ],
@@ -2073,7 +2073,7 @@
    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
    "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
    "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
-   "Make sure the test location has a Remit To address set.",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
    "Have a customer created for this test, \"ST-D-61 Marine\", with a full Canadian address on file.",
    "Give \"ST-D-61 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-61 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
    "Have a part sale created for this test for \"ST-D-61 Marine\", \"ST-D-61-1\", with one part at $40.00 and \"ST-D-61 Drop Ship Location\" picked in its Customer card \"Ship To\" field, then invoiced.",
@@ -2227,7 +2227,7 @@
    "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
    "Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.",
    "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
-   "Make sure the test location has a Remit To address set.",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
    "Have a customer created for this test, \"ST-D-66 Marine\", with a full Canadian address on file.",
    "Give \"ST-D-66 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-66 NorthernPlainsHeavyTruckAndTrailerServiceYardNumberThree\" (200 Industrial Way Building 7 Rear Gate, Fort Saskatchewan, Alberta T8L 1A2, Taxes \"GST (5%)\"); \"ST-D-66 A&B O'Neil [less-than sign]1[greater-than sign] & Sons Yard\" with one double-quote character typed at the end (300 Main Street, Fort Saskatchewan, Alberta T8L 1A3, Taxes \"GST (5%)\").",
    "If the Name field stops before the end of a name, use the longest name it takes.",
@@ -2264,7 +2264,7 @@
   "item": "371229",
   "title": "Design: Finance tab estimate shows Ship To in the middle block",
   "pre": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location. Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
    "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
    "Have a customer created for this test, \"ST-D-67 Marine\", with a full Canadian address on file.",
@@ -2346,7 +2346,7 @@
    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
    "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
    "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
-   "Make sure the test location has a Remit To address set.",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
    "Have a customer created for this test, \"ST-D-70 Marine\", with a full Canadian address on file.",
    "Have a work order created for this test for \"ST-D-70 Marine\", \"ST-D-70-1\", left on Ship To \"This customer\", then invoiced.",
    "Open the attached pictures st-p10-rd-docs-1-before.png, st-p10-rd-docs-2-after.png, st-p10-rd-docs-3-before.png, st-p10-rd-docs-4-after.png at 100% zoom beside the screen."

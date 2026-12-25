@@ -621,3 +621,11 @@
 - A fresh reader given only the texts found real gaps no run shows: the phone card opened by the script's own tap, a location switched silently at "Sign in as a user who can reach the other location", a set-up script "named in the setup notes" that a tester cannot find.
 #ship-to #new-line #literal #rule-173 #reworded
 
+## L0970 — 2026-12-25 — Prepare a Staging run before the feature is there: rehearse the set-ups, save "before" as text, and one location can stand for several
+- **Rehearsal without the feature:** `ST_NOSHIP=1 ST_PREONLY=1 SITE=staging ./lanes_new_tester.sh pre "<ids>"` (Ship To) answers every Ship To call with a stub and stops after the preconditions; a set of ~135 tests covers every kind of set-up sentence, 20 minutes. It found: no location without a tax, a test that needs a location without QuickBooks, nothing else.
+- **"Before" as TEXT, not only pictures:** `tests/82-release-day.spec.ts` MODE=save reads the release-day screens and PDFs into `stg/release-day-before.json`; MODE=check compares after the deploy (SAME / DIFF lines). Making it run before the deploy found that 10005790 could not be followed (its role never sees the Invoices tab; no word how to open the PDF).
+- **"Remit Payment To" prints only where the location pays to ANOTHER location** (or a custom address): 7 printed-document tests did not say so and fail for a tester at a location that pays to itself.
+- What was judged on one site never counts for the other: `judged-staging.json`, `posted-staging.json`, result folders `st-g…`.
+- A wait loop `pgrep -f "x r9a"` inside a command whose own text holds "x r9a" waits for itself for ever: wait on the status file's DONE line instead. `find /` hangs here: never search the whole disk.
+#staging #ship-to #rehearsal #before-data #remit-to #apar
+
