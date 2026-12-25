@@ -5,7 +5,7 @@ H=os.path.dirname(os.path.abspath(__file__)); P=os.path.dirname(H); sys.path.ins
 import tp_lib as L
 L.load_design_text()
 CL=json.load(open(H+'/CHANGE-LIST.json')); B=json.load(open(P+'/authoring/FINAL-DRAFTS.json'))
-M={d['key']:d for d in B}; M.update({d['key']:d for d in CL['update']+CL['create']})
+M={d['key']:d for d in B}; clash=[d['key'] for d in CL['create'] if d['key'] in M]; assert not clash or '--after-write' in sys.argv,('new key already used',clash); M.update({d['key']:d for d in CL['update']+CL['create']})
 os.makedirs(H+'/merged/authoring',exist_ok=True); bad=[]; props={}
 for d in M.values():
     c=dict(key=d['key'],title=d['title'],design=d['key'].startswith('D-'),steps=d['steps'],res=[b['results'] for b in d['expected']],pre=d['preconditions'],codes=d['basis'],marker=d['automation'],pics=d['pictures'],held=d['held'],sec='',notes=[])

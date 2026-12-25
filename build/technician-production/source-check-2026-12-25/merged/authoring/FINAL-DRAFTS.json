@@ -1347,26 +1347,19 @@
   "key": "S2-19",
   "action": "create",
   "folder_path": "Sales By Technician (12/14/2026) > Story 2: Report at a glance",
-  "title": "A credited part is taken off the Totals row",
+  "title": "A technician with only unclocked lines shows a dash in ELR",
   "preconditions": [
    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
-   "Have technicians \"TP-S2-19 Ana\", \"TP-S2-19 Ben\": active staff members at this location with Time Clock on.",
+   "Have a technician \"TP-S2-19 Ana\": active staff member at this location with Time Clock on.",
    "Have a customer named \"TP-S2-19 Customer\".",
-   "Have work order 1 for \"TP-S2-19 Customer\" at this location with one approved line, \"TP-S2-19 Line 1\": Estimated time 1.00 hours, no labor and parts $100.00.",
-   "TP-S2-19 Ana clocked into \"TP-S2-19 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
-   "Have work order 2 for \"TP-S2-19 Customer\" at this location with one approved line, \"TP-S2-19 Line 2\": Estimated time 1.00 hours, no labor, and one part credited back (quantity -1 at $17.61), so the work order's parts net -$17.61.",
-   "TP-S2-19 Ben clocked into \"TP-S2-19 Line 2\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
-   "\"TP-S2-19 Line 1\" and \"TP-S2-19 Line 2\" are marked Complete today."
+   "Have work order 1 for \"TP-S2-19 Customer\" at this location with one approved line, \"TP-S2-19 Line 1\": Estimated time 3.00 hours, labor $300.00 and no parts.",
+   "\"TP-S2-19 Line 1\" is assigned to TP-S2-19 Ana and nobody clocked it.",
+   "\"TP-S2-19 Line 1\" is marked Complete today."
   ],
   "steps": [
    "Click Reports in the top menu.",
-   "Click Technician Production in the Performance group.",
-   "Click the Technician chip.",
-   "Click \"Select all\" to untick every technician.",
-   "Tick TP-S2-19 Ana.",
-   "Tick TP-S2-19 Ben.",
-   "Press Escape to close the panel."
+   "Click Technician Production in the Performance group."
   ],
   "expected": [
    {
@@ -1378,50 +1371,17 @@
    {
     "step": 2,
     "results": [
-     "The \"Technician Production\" report opens on the Completed tab."
-    ]
-   },
-   {
-    "step": 3,
-    "results": [
-     "The Technician panel opens."
-    ]
-   },
-   {
-    "step": 4,
-    "results": [
-     "No technician is selected."
-    ]
-   },
-   {
-    "step": 5,
-    "results": [
-     "TP-S2-19 Ana is selected."
-    ]
-   },
-   {
-    "step": 6,
-    "results": [
-     "Only TP-S2-19 Ana and TP-S2-19 Ben are selected."
-    ]
-   },
-   {
-    "step": 7,
-    "results": [
-     "TP-S2-19 Ana's Parts Earned reads $100.00.",
-     "TP-S2-19 Ben's Parts Earned reads (-$17.61).",
-     "Totals Parts Earned reads $82.39 ($100.00 less $17.61)."
+     "TP-S2-19 Ana's row reads Estimated Hrs 3.00, Clocked Hrs 0.00 and Labor Delta +3.00 in green.",
+     "ELR shows the long dash (—)."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
-  "refs": "SV-13755, SV-13757, S4-R18, S2-R10",
-  "pictures": [
-   "build/technician-production/sources/design-7XW1BTKe-2026-12-14b/img/e_negative.png"
-  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "refs": "SV-13755, S2-E1, T-DASH",
+  "pictures": [],
   "basis": [
-   "S4-R18",
-   "S2-R10"
+   "S2-E1",
+   "T-DASH"
   ],
   "held": false
  },
@@ -18173,6 +18133,88 @@
   "basis": [
    "S6-R3",
    "S10-R4"
+  ],
+  "held": false
+ },
+ {
+  "key": "S2-20",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 2: Report at a glance",
+  "title": "A credited part is taken off the Totals row",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have technicians \"TP-S2-20 Ana\", \"TP-S2-20 Ben\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-S2-20 Customer\".",
+   "Have work order 1 for \"TP-S2-20 Customer\" at this location with one approved line, \"TP-S2-20 Line 1\": Estimated time 1.00 hours, no labor and parts $100.00.",
+   "TP-S2-20 Ana clocked into \"TP-S2-20 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "Have work order 2 for \"TP-S2-20 Customer\" at this location with one approved line, \"TP-S2-20 Line 2\": Estimated time 1.00 hours, no labor, and one part credited back (quantity -1 at $17.61), so the work order's parts net -$17.61.",
+   "TP-S2-20 Ben clocked into \"TP-S2-20 Line 2\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-S2-20 Line 1\" and \"TP-S2-20 Line 2\" are marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Technician chip.",
+   "Click \"Select all\" to untick every technician.",
+   "Tick TP-S2-20 Ana.",
+   "Tick TP-S2-20 Ben.",
+   "Press Escape to close the panel."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Technician panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "No technician is selected."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "TP-S2-20 Ana is selected."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Only TP-S2-20 Ana and TP-S2-20 Ben are selected."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "TP-S2-20 Ana's Parts Earned reads $100.00.",
+     "TP-S2-20 Ben's Parts Earned reads (-$17.61).",
+     "Totals Parts Earned reads $82.39 ($100.00 less $17.61)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13755, SV-13757, S4-R18, S2-R10",
+  "pictures": [
+   "build/technician-production/sources/design-7XW1BTKe-2026-12-14b/img/e_negative.png"
+  ],
+  "basis": [
+   "S4-R18",
+   "S2-R10"
   ],
   "held": false
  },

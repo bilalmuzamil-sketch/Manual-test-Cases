@@ -4,11 +4,15 @@ FM feature squad "FM - Sales by tech" (Release Calendar). Epic **SV-12778** "Tec
 SV-14146. PO: **Chris Ward**. Built 14 Dec 2026 on the QA lead's order: "Create test cases for the following in TMS now and once you are done
 creating them, give me the link."
 
-## 25 Dec 2026: source check (QA lead's order), nothing written to TMS yet
+## 25 Dec 2026: source check and update WRITTEN TO TMS (QA lead: "Yes, do all three for PO and Receiving and Sales by Technician")
+- **Written:** 53 tests changed words, 109 changed pictures, 13 new (C10008052-C10008064), none removed. Suite: 296 tests. Run 90: 278 -> 287 tests (the 9 new ones not on hold, assigned to Mudassir), no result in it. Folder note 12/25/2026. Files: `tms-2026-12-26/`.
+- **On hold:** C10008062 (question 16), C10008063 (17), C10008064 (19); C10008058, C10006237 and C10006263 are covered by automated tests (answer 14).
+- Questions 15-20 added to Chris's page on 25 Dec 2026.
+- `PATH-MAP.md` added; three quick-click checks proposed there, not written.
+- `authoring/FINAL-DRAFTS.json` is now the library itself (296 tests); `build.py` refuses to run because it would bring back the 14 Dec wording.
 - Sources read again in full: PRD **v29** (was v23), design version of 14 Dec 21:37 UTC (38 boards, `sources/design-7XW1BTKe-2026-12-14b/`), epic and 11 stories, Chris Ward's answers 1-14 (4 corrected, 14 answered 24 Dec).
 - Live check: 283 tests in TMS, all as we wrote them, 278 in run 90, no result yet.
 - Change list `source-check-2026-12-25/CHANGE-LIST.json` (built by `changes.py`, checked by `gate.py`: readiness 0 hard problems): **53 tests change words, 109 change pictures only, 13 new (4 on hold), none removed**. Every PRD v29 requirement is covered or listed as not testable by hand.
-- Six new questions for Chris (15-20) drafted in `questions-2026-12-25/`, not on his page yet.
 - No tech plan received.
 
 ## Sources (Rule 31)

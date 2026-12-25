@@ -12,7 +12,7 @@ of those test runs in TMS". Take a snapshot BEFORE the sync and one AFTER, then 
 run. Per run item it records status, latest result, assignee and pinned case version; per result: status,
 comment, defects and timestamp. Run totals are recorded for every run that holds one of the cases.
 """
-import argparse
+import argparse, time
 import json
 import os
 import sys
@@ -51,6 +51,18 @@ def tracked_cases(tms, section):
     return ids
 
 
+def all_items(tms, rid):
+    """Every item of a run, 4 pages at a time (25 Dec 2026: one page at a time took ~12 minutes with four 14,000-item nightly runs).
+    The number read must equal the total TMS reports, or it raises: nothing is left out silently."""
+    get = lambda p: tms.ok("GET", "/runs/%d/items" % rid, params={"page": p, "per_page": 250})
+    d = get(1); total, out = d["meta"]["total"], list(d["data"])
+    pages = range(2, (total + 249) // 250 + 1)
+    with ThreadPoolExecutor(4) as ex:
+        for x in ex.map(get, pages): out += x["data"]
+    if len({i["id"] for i in out}) != total: raise RuntimeError("run %d: read %d of %d items" % (rid, len({i["id"] for i in out}), total))
+    return out
+
+
 def snap(section, out, tms_folder=None):
     tms = TMS()
     cases = tms_folder_cases(tms, tms_folder) if tms_folder else tracked_cases(tms, section)
@@ -62,8 +74,8 @@ def snap(section, out, tms_folder=None):
     with ThreadPoolExecutor(8) as ex:
         s["case_state"].update(ex.map(state, sorted(cases)))   # a failed read raises, so nothing is left out silently
     for r in tms.get_all("/projects/1/runs"):
-        hit = False
-        for it in tms.get_all("/runs/%d/items" % r["id"]):
+        hit = False; t0 = time.time()
+        for it in all_items(tms, r["id"]):
             if it["case_id"] not in cases:
                 continue
             hit = True
@@ -74,6 +86,7 @@ def snap(section, out, tms_folder=None):
                 rec["results"] = [{k: x.get(k) for k in ("id", "status", "comment", "defects", "created_at", "created_by")}
                                   for x in tms.get_all("/run-items/%d/results" % it["id"])]
             s["items"][str(it["id"])] = rec
+        print("  run %d read in %.0fs" % (r["id"], time.time() - t0), flush=True)
         if hit:
             s["runs"][str(r["id"])] = {"name": r["name"], "counts": r["counts"], "is_closed": r["is_closed"]}
     json.dump(s, open(out, "w"))

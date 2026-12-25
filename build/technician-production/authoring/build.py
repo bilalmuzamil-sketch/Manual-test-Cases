@@ -3,6 +3,9 @@
 Loads every authoring/cases_*.py, runs wsr_lib.check on each case, checks that every PRD requirement code, named item and §8 message is
 covered by a case or listed in NOT_TESTABLE with its reason, that every §8 message is used word for word ([bracketed] words free) in a
 step or result, and that every case's tester text passes the readiness and Rule 141 gates. Writes FINAL-DRAFTS.json and proposals.json."""
+import sys as _s
+if "--old" not in _s.argv: _s.exit("REFUSED: since 25 Dec 2026 authoring/FINAL-DRAFTS.json is the library itself (it follows TMS; changes go through source-check-*/changes.py). "
+                                   "This script would overwrite it with the 14 Dec wording from cases_*.py.")
 import sys, os, json, re, glob, importlib, subprocess
 from collections import Counter
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)

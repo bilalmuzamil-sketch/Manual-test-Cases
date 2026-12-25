@@ -10936,28 +10936,28 @@
    "held": false
   },
   {
-   "key": "S2-19",
+   "key": "S2-20",
    "action": "create",
    "folder_path": "Sales By Technician (12/14/2026) > Story 2: Report at a glance",
    "title": "A credited part is taken off the Totals row",
    "preconditions": [
     "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
     "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
-    "Have technicians \"TP-S2-19 Ana\", \"TP-S2-19 Ben\": active staff members at this location with Time Clock on.",
-    "Have a customer named \"TP-S2-19 Customer\".",
-    "Have work order 1 for \"TP-S2-19 Customer\" at this location with one approved line, \"TP-S2-19 Line 1\": Estimated time 1.00 hours, no labor and parts $100.00.",
-    "TP-S2-19 Ana clocked into \"TP-S2-19 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
-    "Have work order 2 for \"TP-S2-19 Customer\" at this location with one approved line, \"TP-S2-19 Line 2\": Estimated time 1.00 hours, no labor, and one part credited back (quantity -1 at $17.61), so the work order's parts net -$17.61.",
-    "TP-S2-19 Ben clocked into \"TP-S2-19 Line 2\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
-    "\"TP-S2-19 Line 1\" and \"TP-S2-19 Line 2\" are marked Complete today."
+    "Have technicians \"TP-S2-20 Ana\", \"TP-S2-20 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S2-20 Customer\".",
+    "Have work order 1 for \"TP-S2-20 Customer\" at this location with one approved line, \"TP-S2-20 Line 1\": Estimated time 1.00 hours, no labor and parts $100.00.",
+    "TP-S2-20 Ana clocked into \"TP-S2-20 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+    "Have work order 2 for \"TP-S2-20 Customer\" at this location with one approved line, \"TP-S2-20 Line 2\": Estimated time 1.00 hours, no labor, and one part credited back (quantity -1 at $17.61), so the work order's parts net -$17.61.",
+    "TP-S2-20 Ben clocked into \"TP-S2-20 Line 2\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+    "\"TP-S2-20 Line 1\" and \"TP-S2-20 Line 2\" are marked Complete today."
    ],
    "steps": [
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
     "Click the Technician chip.",
     "Click \"Select all\" to untick every technician.",
-    "Tick TP-S2-19 Ana.",
-    "Tick TP-S2-19 Ben.",
+    "Tick TP-S2-20 Ana.",
+    "Tick TP-S2-20 Ben.",
     "Press Escape to close the panel."
    ],
    "expected": [
@@ -10988,20 +10988,20 @@
     {
      "step": 5,
      "results": [
-      "TP-S2-19 Ana is selected."
+      "TP-S2-20 Ana is selected."
      ]
     },
     {
      "step": 6,
      "results": [
-      "Only TP-S2-19 Ana and TP-S2-19 Ben are selected."
+      "Only TP-S2-20 Ana and TP-S2-20 Ben are selected."
      ]
     },
     {
      "step": 7,
      "results": [
-      "TP-S2-19 Ana's Parts Earned reads $100.00.",
-      "TP-S2-19 Ben's Parts Earned reads (-$17.61).",
+      "TP-S2-20 Ana's Parts Earned reads $100.00.",
+      "TP-S2-20 Ben's Parts Earned reads (-$17.61).",
       "Totals Parts Earned reads $82.39 ($100.00 less $17.61)."
      ]
     }
@@ -11398,7 +11398,7 @@
   "S11-16": "Design of 14 Dec: the Date panel is a calendar with ready ranges and Apply; there is no \"Custom\" button to click. The result stays the PRD's; question 15 also asks whether My Timesheets has this panel.",
   "D-98": "New: design of 14 Dec. No test checked that the count changes.",
   "D-99": "New: design of 14 Dec. The pinned row was checked in light mode only.",
-  "S2-19": "New: design of 14 Dec. The board says the credit comes off the totals; only the technician's own row was checked.",
+  "S2-20": "New: design of 14 Dec. The board says the credit comes off the totals; only the technician's own row was checked.",
   "D-100": "New: design of 14 Dec. On hold for new question 16.",
   "D-101": "New: design of 14 Dec. The design draws the comma, the PRD does not name it. On hold for new question 17.",
   "S4-32": "New: PRD v29 added S4-E11. The app does not let a tester make this record on screen, so I propose the same handling as answer 14. On hold for new question 19.",
