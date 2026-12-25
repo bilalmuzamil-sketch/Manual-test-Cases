@@ -5,7 +5,7 @@
   "title": "Saving a Ship To address on Counter Sale is refused",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "Know which customer is the organization's Counter Sale customer.",
    "This check needs a save request that the screens never send (Counter Sale's Edit Customer has no Ship To field)."
   ],
@@ -25,7 +25,7 @@
   "title": "If saving a customer fails its new addresses are not kept",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "This check needs the customer's save to fail, which a tester cannot cause from the screen."
   ],
   "steps": [
@@ -44,7 +44,7 @@
   "title": "If saving the Ship To window fails an error toast shows",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "This check needs the save to fail, which a tester cannot cause from the screen."
   ],
   "steps": [
@@ -61,7 +61,7 @@
   "item": "396652",
   "title": "An address saved before the checks opens with State/Province empty",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "On the QA site sv13430, customer \"Test-SV-13430 Shop A\" has the saved Ship To address \"Old Canada Texas\": 1375 Border Road, Ottawa, K1A 0B1, stored with Country Canada and State/Province Texas. A developer put it there, because only older data can hold such an address.",
    "Do not save this address with a new State/Province: it cannot be made again on the screen."
   ],
@@ -91,7 +91,7 @@
   "item": "396653",
   "title": "An address saved without a country opens in Canada or United States",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\".",
    "Have a customer created for this test, \"ST-S3-31 Shop\", with Country \"United States\".",
    "Have a second customer created for this test, \"ST-S3-31 Blank\", that has no country. New Customer always fills one in, so create it in API Documentation: open Customers → \"Create customer\", replace the text in the Body box with { \"name\": \"ST-S3-31 Blank\", \"address_1\": \"4595 Water Street\", \"city\": \"Kelowna\", \"postal_code\": \"V1Y 9T6\" } and click \"Send API Request\"."
@@ -131,7 +131,7 @@
   "title": "The server refuses an incomplete address with its own messages",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "This check needs save requests that the window never sends, because the window checks the same rules first."
   ],
   "steps": [
@@ -173,7 +173,7 @@
   "title": "Setting a Ship To tax without the permission is refused",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
    "This check needs a save request with a tax, which the window never sends for this user (Taxes is disabled)."
   ],
   "steps": [
@@ -191,7 +191,7 @@
   "title": "If the Ship To save fails the field keeps its previous value",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
    "This check needs the save to fail, which a tester cannot cause from the screen."
   ],
   "steps": [
@@ -210,7 +210,7 @@
   "title": "If the suggestions cannot load, Name works as a plain text field",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
    "This check needs the suggestions to fail to load, which a tester cannot cause from the screen."
   ],
   "steps": [
@@ -229,7 +229,7 @@
   "title": "If the asset's save fails its new addresses are not kept",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
    "This check needs the asset's save to fail, which a tester cannot cause from the screen."
   ],
   "steps": [
@@ -247,7 +247,7 @@
   "title": "Pointing an asset at another customer's address is refused",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
    "This check needs a save request naming another customer's address, which the asset window never offers."
   ],
   "steps": [
@@ -264,7 +264,7 @@
   "item": "396660",
   "title": "Without Customers Create & Edit no address can be added from an asset",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', can open Edit Asset and does not have 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', can open Edit Asset and does not have 'Customers → Create & Edit'.",
    "Have a customer created for this test, \"ST-S7-18 Shop\", with an asset \"ST-S7-18 Unit\" and a saved Ship To address \"ST-S7-18 Yard\" (718 Main Street, Vernon, British Columbia V1T 3B9)."
   ],
   "steps": [
@@ -301,11 +301,11 @@
   "item": "396661",
   "title": "A failed QuickBooks sync of a Ship To invoice goes to the Unexported report",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.",
    "Have a tax created for this test, \"ST-S13-11 Unmatched\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on. Do not match it to anything under \"ShopView Taxes\" on Settings → QuickBooks: an invoice with a tax that is matched to nothing cannot be sent.",
    "Have a customer created for this test, \"ST-S13-11 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S13-11 Yard\" (1311 Ellis Street, Kelowna, British Columbia V1Y 8F2) with Taxes \"ST-S13-11 Unmatched\".",
-   "Have a work order for \"ST-S13-11 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S13-11 Yard\", Complete and ready to invoice (work order ST-S13-11). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)"
+   "Have a work order for \"ST-S13-11 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S13-11 Yard\", Complete and ready to invoice (work order ST-S13-11)."
   ],
   "steps": [
    "Open work order ST-S13-11's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
@@ -348,10 +348,10 @@
   "title": "Continue in the discount window waits for a Ship To change still saving",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a tax created for this test, \"ST-V35-9 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V35-9 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-9 Yard\" (3509 Water Street, Kelowna, British Columbia V1Y 9S9) with Taxes \"ST-V35-9 HST\".",
-   "Have a work order for \"ST-V35-9 Shop\" created for this test with one line carrying one part sold at $100.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-V35-9). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
+   "Have a work order for \"ST-V35-9 Shop\" created for this test with one line carrying one part sold at $100.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-V35-9).",
    "Work order ST-V35-9 has a work order discount of $150.00, larger than its $100.00 subtotal: from the work order's menu, \"Add Work Order Fee / Discount\", Type \"Discount\", Calculation type \"Flat Amount\", Amount 150.00, then \"Add Discount\".",
    "This check needs a Ship To change that is still saving when \"Continue\" is clicked, which a tester cannot time by hand."
   ],
@@ -371,10 +371,10 @@
   "title": "Continue shows why no invoice was made when the Ship To change did not save",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a tax created for this test, \"ST-V35-10 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V35-10 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-10 Yard\" (3510 Water Street, Kelowna, British Columbia V1Y 9S8) with Taxes \"ST-V35-10 HST\".",
-   "Have two work orders for \"ST-V35-10 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V35-10-1 and ST-V35-10-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
+   "Have two work orders for \"ST-V35-10 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V35-10-1 and ST-V35-10-2).",
    "This check needs a Ship To change that is still saving when \"Continue\" is clicked and then fails, or loses its connection, which a tester cannot cause by hand."
   ],
   "steps": [
@@ -398,10 +398,10 @@
   "title": "In Canada QuickBooks stores the invoice's Ship To on its credit memos",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V35-16 Shop\", with a saved Ship To address \"ST-V35-16 Yard\" at 1316 Ellis Street, Address 2 \"Unit 5\", Kelowna, British Columbia V1Y 8F6, Canada.",
-   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-16 Shop\", created for this test with Ship To \"ST-V35-16 Yard\", invoiced and sent to QuickBooks (work order ST-V35-16-1, part sale ST-V35-16-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
+   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-16 Shop\", created for this test with Ship To \"ST-V35-16 Yard\", invoiced and sent to QuickBooks (work order ST-V35-16-1, part sale ST-V35-16-2).",
    "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the credit memo's own data."
   ],
   "steps": [
@@ -427,10 +427,10 @@
   "title": "In the US QuickBooks stores the invoice's Ship To on its credit memos",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V35-17 Shop\", with a saved Ship To address \"ST-V35-17 Yard\" at 9 Frank H Ogawa Plaza, Address 2 \"Unit 5\", Oakland, California 94612, United States.",
-   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-17 Shop\", created for this test with Ship To \"ST-V35-17 Yard\", invoiced and sent to QuickBooks (work order ST-V35-17-1, part sale ST-V35-17-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
+   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-17 Shop\", created for this test with Ship To \"ST-V35-17 Yard\", invoiced and sent to QuickBooks (work order ST-V35-17-1, part sale ST-V35-17-2).",
    "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the credit memo's own data."
   ],
   "steps": [
@@ -456,9 +456,9 @@
   "title": "Create Invoice shows once why the Ship To did not save, then creates it",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a customer created for this test, \"ST-V37-9 Shop\", with a saved Ship To address \"ST-V37-9 Yard\" (3709 Water Street, Kelowna, British Columbia V1Z 3B9).",
-   "Have a work order and a part sale for \"ST-V37-9 Shop\" created for this test, each with one part sold at $100.00 and no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (work order ST-V37-9-1, part sale ST-V37-9-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. Click \"Authorize\", then \"Pick\" on the part, or \"Create Invoice\" stays grey.)",
+   "Have a work order and a part sale for \"ST-V37-9 Shop\" created for this test, each with one part sold at $100.00 and no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (work order ST-V37-9-1, part sale ST-V37-9-2).",
    "This check needs a Ship To change that fails to save, which a tester cannot cause by hand."
   ],
   "steps": [
@@ -500,10 +500,10 @@
   "title": "In Canada a refunded credit's credit memo keeps the invoice's Ship To",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V37-17 Shop\", with a saved Ship To address \"ST-V37-17 Yard\" at 3717 Ellis Street, Address 2 \"Unit 7\", Kelowna, British Columbia V1Z 3C7, Canada.",
-   "Have a work order for \"ST-V37-17 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-17 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-17). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
+   "Have a work order for \"ST-V37-17 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-17 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-17).",
    "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the record's own data."
   ],
   "steps": [
@@ -545,10 +545,10 @@
   "title": "In the US a refunded credit's credit memo keeps the invoice's Ship To",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V37-18 Shop\", with a saved Ship To address \"ST-V37-18 Yard\" at 10 Frank H Ogawa Plaza, Address 2 \"Unit 7\", Oakland, California 94612, United States.",
-   "Have a work order for \"ST-V37-18 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-18 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-18). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
+   "Have a work order for \"ST-V37-18 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-18 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-18).",
    "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the record's own data."
   ],
   "steps": [
@@ -590,10 +590,10 @@
   "title": "Continue shows the not-created message once, then creates the invoice",
   "pre": [
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Have a tax created for this test, \"ST-V38-3 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V38-3 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V38-3 Yard\" (3803 Water Street, Kelowna, British Columbia V1Z 4A3) with Taxes \"ST-V38-3 HST\".",
-   "Have two work orders for \"ST-V38-3 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V38-3-1 and ST-V38-3-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
+   "Have two work orders for \"ST-V38-3 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V38-3-1 and ST-V38-3-2).",
    "This check needs a Ship To change that is still saving when \"Continue\" is clicked and then fails, or loses its connection, which a tester cannot cause by hand."
   ],
   "steps": [

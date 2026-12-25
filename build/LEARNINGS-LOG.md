@@ -629,6 +629,12 @@
 - A wait loop `pgrep -f "x r9a"` inside a command whose own text holds "x r9a" waits for itself for ever: wait on the status file's DONE line instead. `find /` hangs here: never search the whole disk.
 #staging #ship-to #rehearsal #before-data #remit-to #apar
 
+## L0975 — 2026-12-25 — The test library keeps every version: put any number of tests back to any moment; and do not reword hundreds of passed tests in one go
+- `GET /cases/<id>/versions` lists number and time, `/cases/<id>/versions/<n>` gives the full text. `ship-to/run70/versions_all.py`, then `revert_to.py <UTC time> [--apply]`: saves the present text, puts back title, set-up, steps and expected, reads back; run results stay. 486 tests in about 4 minutes.
+- The library limits the number of requests: 8 at a time gave cut-off answers and 189 unread; 4 at a time with a retry worked. Never treat an empty answer as "no text".
+- Why it was needed: I reworded 481 tests that had already passed, in one go, before carrying the words out by hand. Next time: one test per kind of gap by hand first, show him that, then the others, and only where a tester is really stopped.
+#tms #versions #revert #wording #rate-limit #ship-to
+
 ## L0974 — 2026-12-25 — Words added for a person are only proved by a person's clicks; "X removes the invoice" was read as the instruction
 - My runner makes records behind the screen and skips the added set-up sentences. Its green result said nothing about them. Two kinds were bad: the unpaid-invoice sentence (true, but a description where an order was needed) and "One part sold at $100.00 on it is enough" (the default part source is Vendor and must be received; a stock part must be picked; the line needs a tech story).
 - Simplest way to an invoice by hand: work order: New Line, Title, Estimated Time 1, Line Approved, Save & Close, Complete, Tech Story, Complete All Lines, Finance, Mark Reviewed (if shown), Create Invoice. Part sale: Add Part, a part whose Inventory Qty is not 0, Authorize, Pick, Finance, Create Invoice. New Customer Payment: X deletes the invoice, refreshing the page keeps it unpaid (work order and part sale, QA site and Staging).

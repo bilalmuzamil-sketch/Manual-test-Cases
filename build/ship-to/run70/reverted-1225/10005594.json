@@ -1,0 +1,8 @@
+{
+ "id": 10005594,
+ "version_no": 4,
+ "title": "An address saved before the checks opens with State/Province empty",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Customers \u2192 Create &amp; Edit&#039;. An administrator makes the records and settings listed below.</li><li>On the QA site sv13430, customer &#34;Test-SV-13430 Shop A&#34; has the saved Ship To address &#34;Old Canada Texas&#34;: 1375 Border Road, Ottawa, K1A 0B1, stored with Country Canada and State/Province Texas. A developer put it there, because only older data can hold such an address.</li><li>Do not save this address with a new State/Province: it cannot be made again on the screen.</li></ul>",
+ "steps": "<ol><li>Open the customer page of &#34;Test-SV-13430 Shop A&#34; (Customers in the top menu, then click the name; type it in Search if it is not listed).</li><li>Click the edit icon at the top right of the customer card (the &#34;Edit Customer&#34; window opens).</li><li>Click the &#34;Ship To&#34; field.</li><li>Click the edit icon of &#34;Old Canada Texas&#34;, then click &#34;Save&#34; in the Edit Address window without picking a State/Province.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The customer page opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Edit Customer window opens.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Ship To list opens with &#34;Old Canada Texas&#34; listed.</li></ul><p><strong>Step 4:</strong></p><ul><li>State/Province is empty and must be picked again before Save.</li></ul><p></p><p>Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: READY</p>"
+}

@@ -1,0 +1,8 @@
+{
+ "id": 10005680,
+ "version_no": 5,
+ "title": "A new work order takes the asset's Ship To over the customer's default",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039;, &#039;Work orders \u2192 Create &amp; Edit&#039;, &#039;Invoicing &amp; payments \u2192 View&#039;, &#039;Invoicing &amp; payments \u2192 Create &amp; Edit&#039; and &#039;See Financial Data&#039;. An administrator makes the records and settings listed below.</li><li>Have a customer created for this test, &#34;ST-S8-1 Shop&#34;, with two saved Ship To addresses: &#34;ST-S8-1 Default Yard&#34; (801 Harvey Avenue, Kelowna, British Columbia V1Y 6C1), its default Ship To, and &#34;ST-S8-1 Asset Yard&#34; (901 Harvey Avenue, Kelowna, British Columbia V1Y 6D1).</li><li>&#34;ST-S8-1 Shop&#34; has an asset &#34;ST-S8-1 Unit&#34; whose Ship To is &#34;ST-S8-1 Asset Yard&#34;.</li></ul>",
+ "steps": "<ol><li>Create a new work order for &#34;ST-S8-1 Shop&#34; on asset &#34;ST-S8-1 Unit&#34; (work order ST-S8-1): click Work Orders in the top menu, then &#34;Create Work Order&#34;, pick the customer and the asset, then &#34;Save&#34;.</li><li>Look at the Customer card at the left of the page (on a computer it is already open).</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-S8-1 opens in Estimate.</li></ul><p><strong>Step 2:</strong></p><ul><li>The &#34;Ship To&#34; field reads &#34;ST-S8-1 Asset Yard&#34; with &#34;901 Harvey Avenue, Kelowna&#34; under it.</li></ul><p></p><p>Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.</p><p>AUTOMATION: READY</p>"
+}

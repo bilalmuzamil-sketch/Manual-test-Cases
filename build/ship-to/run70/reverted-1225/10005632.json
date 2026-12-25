@@ -1,0 +1,8 @@
+{
+ "id": 10005632,
+ "version_no": 5,
+ "title": "Part sales Create & Edit alone is enough to change a part sale's Ship To",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Part sales \u2192 Create &amp; Edit&#039; but not &#039;Work orders \u2192 Create &amp; Edit&#039;. An administrator makes the records and settings listed below.</li><li>Have a customer created for this test, &#34;ST-S5-26 Shop&#34;, with a saved Ship To address &#34;ST-S5-26 Yard&#34; at 526 Ellis Street, Kelowna, British Columbia V1Y 8E3.</li><li>Have an open part sale for &#34;ST-S5-26 Shop&#34; created for this test whose Ship To reads &#34;This customer&#34; (part sale ST-S5-26).</li></ul>",
+ "steps": "<ol><li>Open part sale ST-S5-26 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).</li><li>Look at the Customer card at the left of the page (on a computer it is already open).</li><li>Pick &#34;ST-S5-26 Yard&#34; in the &#34;Ship To&#34; field.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Part sale ST-S5-26 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Customer card&#039;s expanded section shows.</li></ul><p><strong>Step 3:</strong></p><ul><li>The field reads &#34;ST-S5-26 Yard&#34;.</li></ul><p></p><p>Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.</p><p>AUTOMATION: READY</p>"
+}

@@ -4,12 +4,12 @@
   "item": "371142",
   "title": "An invoice whose tax came from the Ship To reaches AccountingHub with it",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "The organization sends its invoices to AccountingHub, and you can sign in to its AccountingHub company in a second tab.",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
-   "Have a tax created for this test, \"ST-S14-1 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a tax created for this test, \"ST-S14-1 HST\" at 12%.",
    "Have a customer created for this test, \"ST-S14-1 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S14-1 Yard\" at 1401 Ellis Street, Kelowna, British Columbia V1Y 9H1 with Taxes \"ST-S14-1 HST\".",
-   "Have a work order for \"ST-S14-1 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, Ship To \"ST-S14-1 Yard\" (tax $12.00), Complete and ready to invoice (work order ST-S14-1). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)"
+   "Have a work order for \"ST-S14-1 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, Ship To \"ST-S14-1 Yard\" (tax $12.00), Complete and ready to invoice (work order ST-S14-1)."
   ],
   "steps": [
    "Open work order ST-S14-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
@@ -33,7 +33,7 @@
   "item": "371143",
   "title": "AccountingHub receives no Ship To address",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "The organization sends its invoices to AccountingHub, and you can sign in to its AccountingHub company in a second tab.",
    "Have a customer created for this test, \"ST-S14-2 Shop\", with a saved Ship To address \"ST-S14-2 Yard\" at 1402 Quellmar Street, Kelowna, British Columbia V1Y 9H2.",
    "Have a work order for \"ST-S14-2 Shop\" created for this test with Ship To \"ST-S14-2 Yard\", Complete and ready to invoice (work order ST-S14-2)."
@@ -83,10 +83,7 @@
    "Use the same user and the same location as the attached \"before\" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.",
    "Have the customer \"ST-S-10005776 Customer\", set up on staging before Ship To reached it.",
    "Have a work order for \"ST-S-10005776 Customer\" created for this test, left on Ship To \"This customer\", with one line from the canned job \"Wheels off Driving Force\" (it prints as \"Service - Wheels off single axle medium duty\", Line total $100.00), Complete and ready to invoice.",
-   "The attached picture st-10005776-02-accountinghub-invoice.png shows, in AccountingHub, invoice S-48476 (from work order S2-48476) for \"ST-S-10005776 Customer\" with the same single line, made on staging before Ship To reached it.",
-   "\"Before\" pictures (staging, taken before Ship To reached it)",
-   "pictures: staging-before-2026-12-22",
-   "AccountingHub → Sales → Invoices: invoice S-48476 (from work order S2-48476) for ST-S-10005776 Customer, Posted, lines Labor $100.00 and Shop Supplies $10.50, GST $5.53, total $116.03, before Ship To - taken 2026-12-22 12:12:26 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005776 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton."
+   "The attached picture st-10005776-02-accountinghub-invoice.png shows, in AccountingHub, invoice S-48476 (from work order S2-48476) for \"ST-S-10005776 Customer\" with the same single line, made on staging before Ship To reached it."
   ],
   "steps": [
    "Invoice the work order.",

@@ -1,0 +1,8 @@
+{
+ "id": 10005679,
+ "version_no": 6,
+ "title": "Changing an asset's VIN keeps its Ship To",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Customers \u2192 Create &amp; Edit&#039;, and can open Edit Asset. An administrator makes the records and settings listed below.</li><li>Have a customer created for this test, &#34;ST-S7-19 Shop&#34;, with a saved Ship To address &#34;ST-S7-19 Yard&#34; (719 Main Street, Vernon, British Columbia V1T 4A9) and an asset &#34;ST-S7-19 Unit&#34; with Ship To &#34;ST-S7-19 Yard&#34;.</li><li>Make sure no other asset in the organization has the VIN 1HGBH41JXMN109186, so the change does not merge assets.</li></ul>",
+ "steps": "<ol><li>Open asset &#34;ST-S7-19 Unit&#34; (Customers in the top menu, open its owner&#039;s customer page, click the Assets tab, then click the asset&#039;s row).</li><li>Click the edit icon beside the asset&#039;s name (the &#34;Edit Asset&#34; window opens).</li><li>Change the VIN to &#34;1HGBH41JXMN109186&#34;.</li><li>Click &#34;Save&#34;.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The asset details show &#34;Ship To: ST-S7-19 Yard&#34;.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Edit Asset window opens.</li></ul><p><strong>Step 3:</strong></p><ul><li>The VIN reads &#34;1HGBH41JXMN109186&#34;.</li></ul><p><strong>Step 4:</strong></p><ul><li>The asset details still show &#34;Ship To: ST-S7-19 Yard&#34;.</li></ul><p></p><p>Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.</p><p>AUTOMATION: READY</p>"
+}

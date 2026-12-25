@@ -1,0 +1,8 @@
+{
+ "id": 10005677,
+ "version_no": 5,
+ "title": "Pointing an asset at another customer's address is refused",
+ "preconditions": "<ul><li>Automated check only, not for a manual tester: a person cannot do these steps by hand.</li><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Customers \u2192 Create &amp; Edit&#039;, and can open New Asset and Edit Asset. An administrator makes the records and settings listed below.</li><li>This check needs a save request naming another customer&#039;s address, which the asset window never offers.</li></ul>",
+ "steps": "<ol><li>Send an asset save whose Ship To is a saved address of a different customer.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Refused with &#34;Choose one of this customer&#039;s saved Ship To addresses, or This customer.&#34;</li></ul><p></p><p>Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.</p><p>AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026</p>"
+}
