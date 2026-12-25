@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §E. Parts · playbook "§X — ORDERING AND RECEIVING A SPECIAL-ORDER PART" · playbook "§Z — PART SALES, PART SALE CREDITS, CREDIT MEMOS" · build/inline-add-edit-parts/PROJECT-STATE.md
 
-## Facts (35)
+## Facts (36)
 
+- Words added for a person are only proved by a person's clicks; "X removes the invoice" was read as the instruction · When he says "on Staging you must …", it waits for Staging; do now only what he asked to recheck. (L0974 · 2026-12-25)
 - Part sale parts: Authorize → pick (which completes the sale); returned-part credits need Net 30 + Charge Account; recall the playbook BEFORE probing · Tick → Authorize → "In stock" → pick-inventory-parts 201 → the part sale is Complete by itself. (L0882 · 2026-12-16)
 - Part requests on a PART SALE stay "Quoted"; on a work order they go "In stock" and pick · So L0880's "picking refused for every part" was only part sales — not stock, not Accounting Hub. (L0881 · 2026-12-16)
 - Picking refused for every part on the QA site; sign-in file mix-up; Status chip text · So it is not stock — re-try picking once Accounting Hub answers again before calling it anything. (L0880 · 2026-12-16)

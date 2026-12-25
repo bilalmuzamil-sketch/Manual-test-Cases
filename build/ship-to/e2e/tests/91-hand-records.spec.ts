@@ -1,0 +1,3 @@
+// 91-hand-records.spec.ts — 25 Dec 2026: makes ONLY the bare records (customer with contact and asset, empty work order, empty part sale) for walking a route by hand in the newcomer browser. Run: ./run.sh <site> hand tests/91-hand-records.spec.ts
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import * as H from '../st.js'; import * as A from '../../../bill-to/e2e/fixtures/api.js';
+test('records', async ({ s }) => { const T = String(Date.now()).slice(-5); const c = await H.shop(s, 'ST-HAND-' + T); const w = await A.workOrder(s, c.id, 'H' + T); const p = await A.partSale(s, c.id); console.log('CUSTOMER', c.name, c.id); console.log('WO', w.number, `${H.APP}/workorders/${w.id}/lines`); console.log('PS', p.number, `${H.APP}/parts/part-sale/${p.id}`); });

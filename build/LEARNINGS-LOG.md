@@ -629,6 +629,14 @@
 - A wait loop `pgrep -f "x r9a"` inside a command whose own text holds "x r9a" waits for itself for ever: wait on the status file's DONE line instead. `find /` hangs here: never search the whole disk.
 #staging #ship-to #rehearsal #before-data #remit-to #apar
 
+## L0974 — 2026-12-25 — Words added for a person are only proved by a person's clicks; "X removes the invoice" was read as the instruction
+- My runner makes records behind the screen and skips the added set-up sentences. Its green result said nothing about them. Two kinds were bad: the unpaid-invoice sentence (true, but a description where an order was needed) and "One part sold at $100.00 on it is enough" (the default part source is Vendor and must be received; a stock part must be picked; the line needs a tech story).
+- Simplest way to an invoice by hand: work order: New Line, Title, Estimated Time 1, Line Approved, Save & Close, Complete, Tech Story, Complete All Lines, Finance, Mark Reviewed (if shown), Create Invoice. Part sale: Add Part, a part whose Inventory Qty is not 0, Authorize, Pick, Finance, Create Invoice. New Customer Payment: X deletes the invoice, refreshing the page keeps it unpaid (work order and part sale, QA site and Staging).
+- A new customer without a contact is not found in New Work Order. Create Invoice on a part sale is grey until the part is picked.
+- When he says "on Staging you must …", it waits for Staging; do now only what he asked to recheck.
+- Hands in a browser: `testing-tools/newcomer/serve.mjs` + `b.mjs`, bare records with `ship-to/e2e/tests/91-hand-records.spec.ts`.
+#wording #newcomer #invoice #part-sale #payment #rule-175 #ship-to
+
 ## L0973 — 2026-12-25 — 481 tests got words for a new tester; the report shows other sessions what to add and where; Staging's default tax is HST 13%
 - The findings of the readers became 17 kinds of gap; the same words for the same gap, written by script in 45 seconds (six writers side by side), read back, all run results unchanged. `new_tester_report.py` compares before and now and names the kind of gap; use its KINDS list on any suite.
 - What Dipesh did on sv13430 (Slack, #fs-bill-to-ship-to 23 Dec and his chat 24 Dec): paid work orders S13430-20918, -20950, -21557 set back to Complete with invoice and payment kept; "Old Canada Texas" address added to Test-SV-13430 Shop A; the tax of "ZZAUTOTEST Spare Location" emptied. Staging needs the same (draft in his chat). The location is made: `ship-to/e2e/tests/87-spare-location.spec.ts`.
