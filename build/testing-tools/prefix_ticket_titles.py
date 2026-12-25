@@ -52,7 +52,7 @@ def unprefix_case(t, case_id, include_automated=False, dry=False):
         return {**row, 'held': 'Automated — needs the QA lead\'s go-ahead, then tell Vlad (Rules 71/65)'}
     if dry:
         return {**row, 'would': new}
-    if not guard.approved(case_id): return {**row, 'held': 'title not changed: the QA lead has not approved this edit (Rule 176)', 'would': new}
+    if not guard.ticket_number_only(old, new) and not guard.approved(case_id): return {**row, 'held': 'title not changed: the QA lead has not approved this edit (Rule 176)', 'would': new}
     s2, _ = t.post('update_case/%d' % case_id, {'title': new})
     s3, b = t.get('get_case/%d' % case_id)
     return {**row, 'new': new, 'http': s2, 'readBack': b.get('title'), 'verified': b.get('title') == new,
@@ -88,7 +88,7 @@ def prefix_case(t, case_id, keys, include_automated=False, dry=False):
         return {**row, 'held': 'Automated — needs the QA lead\'s go-ahead, then tell Vlad (Rules 71/65)'}
     if dry:
         return {**row, 'would': new}
-    if not guard.approved(case_id): return {**row, 'held': 'title not changed: the QA lead has not approved this edit (Rule 176)', 'would': new}
+    if not guard.ticket_number_only(old, new) and not guard.approved(case_id): return {**row, 'held': 'title not changed: the QA lead has not approved this edit (Rule 176)', 'would': new}
     s2, _ = t.post('update_case/%d' % case_id, {'title': new})
     s3, b = t.get('get_case/%d' % case_id)
     return {**row, 'new': new, 'http': s2, 'readBack': b.get('title'), 'verified': b.get('title') == new,

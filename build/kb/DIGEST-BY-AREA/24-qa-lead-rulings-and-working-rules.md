@@ -9,7 +9,7 @@ tables in that script, never this file.
 
 ## Facts (81)
 
-- No test case is edited without the QA lead's yes; two rules of the same day removed again · Rule 176: every edit of a test, also the ticket number in a title and the "Last checked" line, is proposed first. case_edit_guard.py approve --ids … --what … --words "<his answer>" records his yes; all edit tools stop without it. (L0976 · 2026-12-25)
+- No test case is edited without the QA lead's yes; two rules of the same day removed again · Rule 176: every edit of a test, also the "Last checked" line, is proposed first, per change: section, words now, words proposed, why. (L0976 · 2026-12-25)
 - Read the requirements page again whenever tickets come back: version 42 had arrived a day earlier unseen · Found only when all tests were checked for old wording. https://shopview.atlassian.net/wiki/api/v2/pages/1044676610?body-format=storage&version=N gives any version: compare the texts, then find the tests by the words of the changed rule. (L0966 · 2026-12-25)
 - Rule 166: one register of everything I wait on the QA lead (or others) for, repeated at the end of every message · Chris's sheet: 45 of 46 answered; only question 46 open. (L0905 · 2026-12-17)
 - Rules 164 + 165: use my own precedents before asking; never state a cause without a fresh check. 309188 rewritten like the 10 Dec tests · Self-test trap: a local import tempfile inside the self-test function shadows the module import and breaks every later check that uses it (UnboundLocalError) — never re-import inside main(). (L0890 · 2026-12-16)

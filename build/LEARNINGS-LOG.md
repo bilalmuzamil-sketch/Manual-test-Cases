@@ -631,7 +631,7 @@
 
 ## L0976 — 2026-12-25 — No test case is edited without the QA lead's yes; two rules of the same day removed again
 - Rules 174 (every Passed proved by a newcomer) and 175 (words for a new tester, with a report) are gone, tools and guards too. L0971 to L0974 stay as facts about the site, not as orders.
-- Rule 176: every edit of a test, also the ticket number in a title and the "Last checked" line, is proposed first. `case_edit_guard.py approve --ids … --what … --words "<his answer>"` records his yes; all edit tools stop without it.
+- Rule 176: every edit of a test, also the "Last checked" line, is proposed first, per change: section, words now, words proposed, why. Only the ticket number in front of a title goes on and off without asking (his answer A). `case_edit_guard.py approve --ids … --what … --words "<his answer>"` records his yes; all edit tools stop without it.
 - A rule taken from his words is written as small as his words. I turned one sentence into nine clauses and then rewrote 481 tests on the strength of it.
 #rules #approval #test-case-edit #guard #rule-176
 
