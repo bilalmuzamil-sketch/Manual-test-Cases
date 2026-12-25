@@ -1,0 +1,4 @@
+// Base records: rates 100 and 50, technicians Cara, Dee, Eli; work order 2 with an unclocked line (Cara) and a line for nobody, both Complete.
+import { open } from './common.mjs'; import { S, save, wo, line, doneLine, tech, rate } from './fin.mjs'; const k = await open('p28', '/workorders'), { step, done, api, log } = k;
+await step('base', async () => { const r = await rate(api, 'Rate 100', 100); await rate(api, 'Rate 50', 50); for (const n of ['Cara', 'Dee', 'Eli']) await tech(api, n); log(Object.keys(S.staff), S.rates);
+  S.l2a = await line(api, S.wo2, { name: 'Test-SV-13755 Unclocked line', h: '2', tech: [S.staff.Cara.staff_id], rate: r }); S.l2b = await line(api, S.wo2, { name: 'Test-SV-13755 Nobody line', rate: r }); await doneLine(api, S.wo2, S.l2a); await doneLine(api, S.wo2, S.l2b); save(); }); await done();

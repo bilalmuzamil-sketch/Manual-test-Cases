@@ -1,0 +1,5 @@
+// Work order 2: line A assigned to Ben (nobody clocks), line B assigned to nobody. Both Complete. Work order 1's line Complete too. Then read the report for our rows.
+import { open, T } from './common.mjs'; import { S, save, wo, line, doneLine, m } from './fin.mjs'; const k = await open('p25', '/workorders'), { page, step, log, done, api } = k;
+await step('seed', async () => { const L = (await api('GET', `work-orders/${S.wo}`)); log('wo get', L.s); await doneLine(api, S.wo, '26be032b-ff30-4c85-a98f-be751e45ee40'); S.wo2 = await wo(api); S.l2a = await line(api, S.wo2, { name: 'Test-SV-13755 Unclocked line', tech: [S.staff.Ben.staff_id] }); S.l2b = await line(api, S.wo2, { name: 'Test-SV-13755 Nobody line' }); await doneLine(api, S.wo2, S.l2a); await doneLine(api, S.wo2, S.l2b); save(); });
+await step('report', async () => { await k.report('Technician Production'); await page.waitForTimeout(3000); log('REPORT', (await page.locator('tr:visible, [role=row]:visible').allInnerTexts()).map(T).filter(s => /Test-SV|Unassigned|Deleted|Total/.test(s))); await k.shot('report'); });
+await done();

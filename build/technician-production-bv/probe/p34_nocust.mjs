@@ -1,0 +1,5 @@
+// Create Work Order with no customer: press Save with nothing chosen and read what happens; on success keep the work order as OURS (seed.json wo_nocust) and read its page.
+import { open, T } from './common.mjs'; import { S, save } from './fin.mjs'; const k = await open('p34', '/workorders'), { page, step, log, done } = k;
+page.on('response', async r => { if (/work-orders\/create/.test(r.url())) log('CREATE', r.status(), r.request().postData(), (await r.text().catch(() => '')).slice(0, 200)); });
+await step('save', async () => { await page.locator('[data-test-id=button_new_work_order]').click(); await page.waitForTimeout(1500); await page.locator('.q-dialog:visible').last().locator('button').filter({ hasText: 'Save' }).click(); await page.waitForTimeout(4000); log('AFTER', page.url().slice(28), await k.popt(500)); await k.shot('after'); const id = page.url().match(/workorders\/([0-9a-f-]{36})/)?.[1]; if (id) { S.wo_nocust = id; save(); log('PAGE', T(await page.locator('.q-page-container').first().innerText()).slice(0, 700)); } });
+await done();

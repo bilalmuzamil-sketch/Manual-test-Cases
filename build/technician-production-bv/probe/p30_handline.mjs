@@ -1,0 +1,10 @@
+// By hand on our work order 2: New Line with technician <name>, rate "Test-SV-13755 Rate 100", Estimated Time 2, approved; read it back from the page.
+import { open, T } from './common.mjs'; import { S, save } from './fin.mjs'; const k = await open('p30', '/workorders'), { page, step, log, done } = k; const who = process.argv[2], title = 'Test-SV-13755 Hand line ' + who;
+const dlg = () => page.locator('.q-dialog:visible').last(), f = l => dlg().locator('.q-field').filter({ hasText: l }).first();
+page.on('request', r => { if (r.method() === 'POST' && /lines\/create/.test(r.url())) log('SENT', r.postData().slice(0, 700)); });
+await step('page', async () => { await page.goto(`https://${process.env.BR}.qa.shopview.com/workorders/${S.wo2}/lines`); await page.waitForTimeout(5000); log('LINES BEFORE', T(await page.locator('.q-page-container').first().innerText()).slice(560, 1300)); });
+await step('add', async () => { await page.locator('[data-test-id=button_new_line]').first().click(); await page.waitForTimeout(1500); await f('Title').locator('input,textarea').first().fill(title); await page.keyboard.press('Tab');
+  await f('Add Technician').locator('input').first().click(); await page.keyboard.type('Test-SV'); await page.waitForTimeout(1200); await page.locator('.q-menu:visible .q-item').filter({ hasText: who }).first().click(); await page.waitForTimeout(400); await dlg().getByText('New Line').first().click();
+  await f('Labor Rate').locator('input').first().click(); await page.keyboard.type('Test-SV'); await page.waitForTimeout(1000); await page.locator('.q-menu:visible .q-item').filter({ hasText: 'Rate 100' }).first().click(); await page.waitForTimeout(400);
+  await f('Estimated Time').locator('input').fill('2'); await page.keyboard.press('Tab'); await dlg().locator('.q-checkbox').filter({ hasText: 'Line Approved' }).click(); await k.shot('filled'); await dlg().locator('button').filter({ hasText: 'Save & Close' }).click(); await page.waitForTimeout(5000); log('LEFT', (await k.popt(200))); log('LINES', T(await page.locator('.q-page-container').first().innerText()).slice(560, 1700)); });
+await done();

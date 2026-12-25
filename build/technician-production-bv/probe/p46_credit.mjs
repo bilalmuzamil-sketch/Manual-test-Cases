@@ -1,0 +1,8 @@
+// Work order 3's invoice: Issue Credit window (looked at, a $20 credit tried), then Reverse and what the work order says after. arg: credit | reverse
+import { open, T } from './common.mjs'; import { S } from './fin.mjs'; const k = await open('p46-' + process.argv[2], '/workorders'), { page, step, log, done } = k; const st = async () => T(await page.locator('.q-page-container').first().innerText()).slice(0, 40), W = S[process.argv[3] || 'wo3'];
+page.on('response', async r => { if (r.request().method() === 'POST' && /invoice|payment|credit/.test(r.url()) && !/sentry/.test(r.url())) log('POST', r.url().split('/api/')[1], r.status(), r.status() > 299 ? (await r.text().catch(() => '')).slice(0, 250) : ''); });
+const menu = async t => { await page.locator('.q-page-container button:visible').filter({ hasText: 'more_vert' }).last().click(); await page.waitForTimeout(700); await page.locator('.q-menu:visible').getByText(t, { exact: true }).click(); await page.waitForTimeout(2500); };
+await step('fin', async () => { await page.goto(`https://${process.env.BR}.qa.shopview.com/workorders/${W}/finance`); await page.waitForTimeout(6000); log(await st()); });
+if (process.argv[2] === 'credit') await step('credit', async () => { await menu('Issue Credit'); log('CREDIT', page.url().slice(28), await k.popt(1500), await k.fields()); await k.shot('credit'); });
+if (process.argv[2] === 'reverse') await step('reverse', async () => { await menu('Reverse'); log('ASKS', await k.popt(600)); await k.shot('rev'); await page.locator('.q-dialog:visible button').filter({ hasText: /reverse|yes|confirm|ok/i }).last().click(); await page.waitForTimeout(6000); log('AFTER', await st(), await k.popt(300)); });
+await done();

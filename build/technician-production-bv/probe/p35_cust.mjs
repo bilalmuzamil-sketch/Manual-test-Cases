@@ -1,0 +1,4 @@
+// New customer window: the Internal customer switch and its category; Settings > Internal Work Orders > New Internal Category window. Nothing saved.
+import { open, T } from './common.mjs'; const k = await open('p35', '/workorders'), { page, step, log, done } = k;
+await step('cust', async () => { await k.hdr.getByText('Customers', { exact: true }).first().click(); await page.waitForTimeout(4000); log('B', (await page.locator('button:visible').allInnerTexts()).map(T).filter(Boolean).slice(0, 25)); await page.locator('button:visible').filter({ hasText: /new customer|add customer/i }).first().click(); await page.waitForTimeout(1500); log('WIN', await k.popt(1500)); const t = page.locator('.q-dialog:visible').getByText('Internal customer'); if (await t.count()) { await t.first().click(); await page.waitForTimeout(900); log('INTERNAL ON', (await k.fields()).filter(s => /nternal|ategory/.test(s))); } await k.shot('cust'); });
+await done();
