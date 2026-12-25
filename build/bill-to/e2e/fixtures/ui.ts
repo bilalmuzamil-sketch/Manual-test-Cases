@@ -77,6 +77,14 @@ export async function openJob(page: Page, id: string, partSale = false) {
   // handler closes it whenever it shows up before this test's next action or assertion. A test that opens "New Line" on purpose calls
   // stopAutoNewLine(page) first.
   await stopAutoNewLine(page); const nl = page.locator('.q-dialog').filter({ hasText: 'New Line' }).filter({ has: page.locator('[data-test-id=button_close_dialog]') });
+  // 25 Dec 2026 (QA lead: a new tester must be able to run a test from its text alone): the Ship To runner can ask for "do only what the step says".
+  // 'x' = the step says to close the New Line window with its X; 'leave' = it does not, so the window stays and the next click shows the gap. Unset = as before.
+  const literal = (globalThis as any).__newLine as 'x' | 'leave' | undefined;
+  if (literal) {
+    const seen = await nl.first().waitFor({ state: 'visible', timeout: 9000 }).then(() => true, () => false); (globalThis as any).__newLineSeen = seen;
+    if (literal === 'x' && seen) { await page.waitForTimeout(900); await closeNewLine(nl.first()); }
+    return;
+  }
   // 18 Dec 2026 (hand-over Run 4, 10000694 on a phone): the window popped AGAIN after the details toggle, and a once-only handler was already used,
   // so it covered the Authorizer field for 60 s. The handler now closes it every time until stopAutoNewLine(page).
   // 18 Dec 2026 (hand-over Run 4, 10005940): the close click landed ~0.1 s after the window appeared, while it was still sliding in; the app
