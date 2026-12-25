@@ -6,7 +6,7 @@
 ## BEFORE the deploy (cannot be done afterwards)
 1. **No setting to switch off for Ship To.** QA lead, 24 Dec: the one he remembered was "Require Review Before Completion", and it was for another feature. It is off on Staging already.
 2. **DONE 24 Dec 15:03-15:13 UTC:** every "before" record of the 16 tests re-read, all there, same numbers, states and totals (Staging v26.52.3-236367c): ShopView 16 customers, 14 work orders, 1 part sale · AccountingHub S-48476 $116.03 Posted · QuickBooks STAGING Canada and QA 2 US: 8 invoices, 4 credit memos, cheque and check. Repeat right before the deploy if days pass: specs 63 and 64, `testing-tools/qbo/names.mjs`.
-3. QuickBooks sign-in (STAGING Canada, and the US company for 10007842, 10007844-10007846); Las Goku needs four matches (Labor, Shop Supplies, Part, Tax GST) before the US tests, emptied after.
+3. **25 Dec 14:52 UTC: both sign-ins ended (Staging 24 h, QuickBooks by a machine restart); asked, W46 + W47. `stg/shipto_on_staging.sh` shows both.** QuickBooks sign-in (STAGING Canada, and the US company for 10007842, 10007844-10007846); Las Goku needs four matches (Labor, Shop Supplies, Part, Tax GST) before the US tests, emptied after.
 
 ## RUN PLAN (25 Dec 2026): quick, without losing quality
 All commands from `build/ship-to/e2e` unless said. Result folders on Staging start with `st-g…`, on the test site with `st-s…`; they never mix. Location: Staging Heavy Duty - 9919 (GST 5%, America/Edmonton, supplies 10.5%, pays to Lethbridge, so Remit Payment To prints) stands for BOTH test-site locations "South Dallas" and "ZZAUTOTEST Remit Elsewhere".

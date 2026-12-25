@@ -629,6 +629,11 @@
 - A wait loop `pgrep -f "x r9a"` inside a command whose own text holds "x r9a" waits for itself for ever: wait on the status file's DONE line instead. `find /` hangs here: never search the whole disk.
 #staging #ship-to #rehearsal #before-data #remit-to #apar
 
+## L0977 — 2026-12-25 — "Start unattended" needs live sign-ins: check BOTH before saying ready; a machine restart kills the kept QuickBooks browser
+- The Staging sign-in ends about 24 h after it was MADE (24 Dec ~14:52 → 25 Dec ~14:52 UTC), not after it was sent; the hourly check said "alive" two minutes before the end. Asked to run by myself later ⇒ work out the end and ask for a fresh one from a private window at once (`sso_required` = ended, `not_authenticated` = alive).
+- The kept QuickBooks browser (port 9333) was gone after the machine restarted ~13:00 (`uptime`); the saved session was refused 2.5 h later. `testing-tools/qbo/alive.sh` starts it again from the last saved session and says alive|ended; the hourly `ship-to/stg/shipto_on_staging.sh` prints it.
+- #sign-in #staging #quickbooks #unattended #restart → L0934, L0925, L0926
+
 ## L0976 — 2026-12-25 — No test case is edited without the QA lead's yes; two rules of the same day removed again
 - Rules 174 (every Passed proved by a newcomer) and 175 (words for a new tester, with a report) are gone, tools and guards too. L0971 to L0974 stay as facts about the site, not as orders.
 - Rule 176: every edit of a test, also the "Last checked" line, is proposed first, per change: section, words now, words proposed, why. Only the ticket number in front of a title goes on and off without asking (his answer A). `case_edit_guard.py approve --ids … --what … --words "<his answer>"` records his yes; all edit tools stop without it.
