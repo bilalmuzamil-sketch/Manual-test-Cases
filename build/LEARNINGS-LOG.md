@@ -640,6 +640,7 @@
 - The Staging sign-in ends about 24 h after it was MADE (24 Dec ~14:52 → 25 Dec ~14:52 UTC), not after it was sent; the hourly check said "alive" two minutes before the end. Asked to run by myself later ⇒ work out the end and ask for a fresh one from a private window at once (`sso_required` = ended, `not_authenticated` = alive).
 - The kept QuickBooks browser (port 9333) was gone after the machine restarted ~13:00 (`uptime`); the saved session was refused 2.5 h later. `testing-tools/qbo/alive.sh` starts it again from the last saved session and says alive|ended; the hourly `ship-to/stg/shipto_on_staging.sh` prints it.
 - **A QuickBooks export taken on Intuit's sign-in page (no `qbo.tkt`, no `qbo.currentcompanyid`) is NOT bad:** it stops at "Choose your company"; pick the company there (`qbo/check.mjs`, used by `alive.sh`) and it is signed in. Corrects L0934 step (2). Do not ask him again before trying this.
+- A script that starts a kept program in the background must close that program's output (`(…) > /dev/null 2>&1 &`): otherwise a caller that reads the script through a pipe waits for ever (the hourly check hung after the 16:21 restart; proved fixed by killing the browser and running it again, 32 s).
 - QuickBooks signs an idle browser out after about an hour: `serve.mjs` now opens the home page again every 15 minutes. After a restart kill the old `node serve.mjs` too (it survives its own browser).
 - #sign-in #staging #quickbooks #unattended #restart → L0934, L0925, L0926
 
