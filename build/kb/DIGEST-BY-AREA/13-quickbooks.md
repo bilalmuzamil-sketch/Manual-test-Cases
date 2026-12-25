@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook "QUICKBOOKS — the QA lead's sandbox companies" · build/SITE-FACTS.md
 
-## Facts (6)
+## Facts (7)
 
+- QuickBooks "before" values as text for every document and customer, compared by one command after a release · Before saying "ready", look also for the users, roles and parts a test names, not only its records (spec 92-before-users). (L0978 · 2026-12-25)
 - Checking all Staging "before" records in ten minutes, and what a QuickBooks export that ends on "Choose your company" means · A three-line site export from the QA lead = sv_sso_session (64 characters) · PHPSESSID (32) · long token; only the first is needed. (L0960 · 2026-12-24)
 - Ship To run 70, night: QuickBooks records made without a QuickBooks sign-in, and more ways not to file a false fault · "Straight away" steps must really fall inside the save: slow the save (ST_SLOW) and read the spinner at the click; my check first clicked after the save had ended. (L0932 · 2026-12-23)
 - QuickBooks (STAGING Canada) session lasts under a day; the password route ends at "Need help signing in?" — ask the QA lead, never retry · Stopped there; never retry the password (lock-out risk on the QA lead's account). (L0758 · 2026-12-08)

@@ -629,6 +629,13 @@
 - A wait loop `pgrep -f "x r9a"` inside a command whose own text holds "x r9a" waits for itself for ever: wait on the status file's DONE line instead. `find /` hangs here: never search the whole disk.
 #staging #ship-to #rehearsal #before-data #remit-to #apar
 
+## L0978 — 2026-12-25 — QuickBooks "before" values as text for every document and customer, compared by one command after a release
+- `testing-tools/qbo/before.mjs save|check "<company>"` opens each document by its own number (`/app/invoice|creditmemo|check?txnId=`; a Canadian cheque is `check` too) and each customer (`/app/customerdetail?nameId=`); list `ship-to/stg/qb-before-list.json`, values `qb-before.json`. A later release: another list with `DOCS=`.
+- A customer's number (`nameId`) is in the data an invoice page loads ("nameId" in Canada, the "id" beside the customer's name in the US); the Customers page and the top search box do not give it in this browser. The customer page reopens on the tab used last: click Transaction List first.
+- One tab at a time: four at once all time out. The cheque shows the bank balance: leave it out of the comparison.
+- Before saying "ready", look also for the users, roles and parts a test names, not only its records (spec `92-before-users`).
+- #quickbooks #before-after #release-day #staging #ship-to → L0934, L0977, L0970
+
 ## L0977 — 2026-12-25 — "Start unattended" needs live sign-ins: check BOTH before saying ready; a machine restart kills the kept QuickBooks browser
 - The Staging sign-in ends about 24 h after it was MADE (24 Dec ~14:52 → 25 Dec ~14:52 UTC), not after it was sent; the hourly check said "alive" two minutes before the end. Asked to run by myself later ⇒ work out the end and ask for a fresh one from a private window at once (`sso_required` = ended, `not_authenticated` = alive).
 - The kept QuickBooks browser (port 9333) was gone after the machine restarted ~13:00 (`uptime`); the saved session was refused 2.5 h later. `testing-tools/qbo/alive.sh` starts it again from the last saved session and says alive|ended; the hourly `ship-to/stg/shipto_on_staging.sh` prints it.
