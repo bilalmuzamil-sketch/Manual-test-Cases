@@ -4,6 +4,13 @@ FM feature squad "FM - Sales by tech" (Release Calendar). Epic **SV-12778** "Tec
 SV-14146. PO: **Chris Ward**. Built 14 Dec 2026 on the QA lead's order: "Create test cases for the following in TMS now and once you are done
 creating them, give me the link."
 
+## 25 Dec 2026: source check (QA lead's order), nothing written to TMS yet
+- Sources read again in full: PRD **v29** (was v23), design version of 14 Dec 21:37 UTC (38 boards, `sources/design-7XW1BTKe-2026-12-14b/`), epic and 11 stories, Chris Ward's answers 1-14 (4 corrected, 14 answered 24 Dec).
+- Live check: 283 tests in TMS, all as we wrote them, 278 in run 90, no result yet.
+- Change list `source-check-2026-12-25/CHANGE-LIST.json` (built by `changes.py`, checked by `gate.py`: readiness 0 hard problems): **53 tests change words, 109 change pictures only, 13 new (4 on hold), none removed**. Every PRD v29 requirement is covered or listed as not testable by hand.
+- Six new questions for Chris (15-20) drafted in `questions-2026-12-25/`, not on his page yet.
+- No tech plan received.
+
 ## Sources (Rule 31)
 - **Runs and milestone, 14 Dec 2026** (QA lead: update the runs, a NEW milestone named after the features, FM suites to Mudassir): milestone 10000001 "WO/Schedule Update | FM - Sales by Technician | FM - Price/Category (Dec 2026)" holds runs 89 (WO/Schedule, Bilal, 230 tests), 90 (Sales By Technician, Mudassir, 267 tests) and 91 (Price/Category Fixed Rules, new, Mudassir, 28 tests; the 6 held and the HOLD case left out). Every test at its latest case version, 0 results, tests in 90 and 91 assigned to Mudassir (TMS cases have no assignee field). Script `founder-mode/price-category/tms-2026-12-14/runs_and_milestone.py`, result `runs-result-2026-12-14.json`. Assign body is {"case_ids": [...], "assigned_to": n}; a section moves with POST /sections/{id}/move {"parent_id": n}.
 | Source | Version / date | Where |

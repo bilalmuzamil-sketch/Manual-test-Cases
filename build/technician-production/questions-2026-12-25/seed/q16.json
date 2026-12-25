@@ -1,0 +1,41 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 5 (Technician, Labor Rate and Location filters)",
+ "title": "What does \"Clear selection\" do?",
+ "stem": "The PRD and the design both put a \"Clear selection\" link at the bottom of the Technician, Labor Rate and Location panels, but neither says what happens when it is clicked.",
+ "options": [
+  {
+   "k": "a",
+   "t": "It unticks everything in that panel, so the report shows \"No record matches these filters\" until something is ticked.",
+   "rec": true,
+   "why": "that is what the words say, and the PRD already describes the result of deselecting everything (S5-N5). \"Clear all filters\" is already the way back to the defaults."
+  },
+  {
+   "k": "b",
+   "t": "It puts that panel back to its default: all technicians, all labor rates, or the active location.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S5-R8: \"the top row reads \"Select all\" with a grey count of the selected values on the right (for example \"13 selected\"), and a \"Clear selection\" link sits at the bottom of the panel; Labor Rate and Location work the same way.\" PRD S5-N5: \"Deselecting every technician, every labor rate or every location shows the empty state (S9-R1). With every location deselected, the Location chip reads \"No locations\".\" Neither the PRD nor the design shows the panel after the click. One test waits on this answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v29) S5-R8, S5-N5; design canvas \"Technician Production\", version of 14 Dec 2026, board filters-technician",
+ "waiting": 1,
+ "n": 16,
+ "pictures": [
+  {
+   "src": "img/fl_tech.png",
+   "board": "filters-technician",
+   "label": "The Technician filter, open"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "D-100"
+ ]
+}

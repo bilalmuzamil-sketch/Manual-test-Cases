@@ -1,0 +1,33 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 4 (Parts Earned)",
+ "title": "Does a part fee count before the work order is invoiced?",
+ "stem": "One rule in the PRD says that parts on a line not yet invoiced are lowered by part discounts, and does not mention part fees. The next rule says a fee or a discount stays on its line and the amount does not change when the work order is invoiced. Do part fees count from the start?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes, part fees count before invoicing too, and S4-R16 will say \"fees and discounts\".",
+   "rec": true,
+   "why": "otherwise Parts Earned would jump by the fee on the day of invoicing, which S4-R17 rules out."
+  },
+  {
+   "k": "b",
+   "t": "No, part fees count only once the work order is invoiced, and S4-R17 is corrected.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S4-R16: \"Parts on a line not yet invoiced are its parts' current sell price times quantity, less the part discounts already on the work order.\" PRD S4-R17: \"Each part-line fee or discount stays on the line its part is on, as on an invoiced work order (S4-R15), so a line's Parts Earned does not change when it is invoiced.\" The design does not show a part fee. No test waits: our new test follows S4-R17 (a $25.00 fee on a $300.00 part reads $325.00 on both tabs) and will be changed if you answer otherwise.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v29) S4-R15, S4-R16, S4-R17",
+ "waiting": 0,
+ "n": 20,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

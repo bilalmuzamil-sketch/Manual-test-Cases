@@ -13,7 +13,7 @@ per-case record names ("TP-S4-1 Ana": write "§" in the source, C() puts the cas
 permissions in the PRD's words; numbered steps, one UI action each (Rule 135); one "Step N:" result block per step."""
 import os, re, html, json
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(D)
-PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v23-read-2026-12-14.md"   # v23 (14 Dec 2026, Chris Ward: QA rulings); v21 copy kept beside it
+PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v29-read-2026-12-25.md"   # v29 (read 25 Dec 2026); v21 and v23 copies kept beside it
 PRD_MD = open(PRD_FILE).read().split("## 9. Change Log")[0]
 EPIC = "SV-12778"
 TODAY = "12/14/2026"
@@ -46,7 +46,7 @@ CODE = {}
 for line in PRD_TXT.split("\n"):
     m = re.match(r"^\s*-\s*(S\d+-[RNE]\d+[a-z]?):\s*(.*)$", line)
     if m and m.group(1) not in CODE: CODE[m.group(1)] = m.group(2).strip()
-if len(CODE) != 221: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 221 (PRD v23, 14 Dec 2026)")
+if len(CODE) != 223: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 223 (PRD v29, read 25 Dec 2026)")
 
 # ---- §8 messages (the table has no codes: MSG-1 .. MSG-10 in table order) ------------------------------------------------------
 MSGS = {}
@@ -124,8 +124,8 @@ DESIGN_TEXT = ""
 def load_design_text():
     global DESIGN_TEXT
     parts = []
-    proj = f"{P}/sources/design-7XW1BTKe/project"
-    if os.path.isdir(proj):
+    for proj in (f"{P}/sources/design-7XW1BTKe/project", f"{P}/sources/design-7XW1BTKe-2026-12-14b/project"):
+        if not os.path.isdir(proj): continue
         for fn in sorted(os.listdir(proj)):
             if fn.endswith(".dc.html") or fn == "canvas.json":
                 s = open(os.path.join(proj, fn), encoding="utf-8", errors="ignore").read()

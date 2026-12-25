@@ -1,0 +1,33 @@
+--- v23
++++ v29
+@@ -133,0 +134 @@
++- **Each line counts on its own location’s day.** A line is dated in the time zone of its work order’s location, whatever location the reader is signed into. **Rationale:** the same line lands on the same day and month for every reader, the rule every report follows once a shop runs several locations. **Rejected:** the signed-in location’s time zone, which put a late-evening job at one location on a different day for a reader signed into a location in another time zone. *Basis:* owning PM, 2026-12-14.
+@@ -306 +307 @@
+-- **S4-R15:** Parts on an invoiced line are its share of the invoice's parts before part-line discounts, by its share of the work order's parts price, less the part-line discounts on that line's own parts.
++- **S4-R15:** Parts on an invoiced line are its share of the invoice's parts before part-line fees and discounts, by its share of the work order's parts price, plus the part-line fees and discounts on that line's own parts.
+@@ -308 +309 @@
+-- **S4-R17:** Each of those discounts stays on the line its part is on, as on an invoiced work order (S4-R15), so a line's Parts Earned does not change when it is invoiced.
++- **S4-R17:** Each part-line fee or discount stays on the line its part is on, as on an invoiced work order (S4-R15), so a line's Parts Earned does not change when it is invoiced.
+@@ -336 +337,3 @@
+-- **S4-E9:** A part-line discount comes off its own line only: with $300.00 of parts on Line A, $100.00 on Line B and a $40.00 discount on Line A's part, Line A gets $260.00 and Line B $100.00 (S4-R15).
++- **S4-E9:** A part-line fee or discount stays on its own line only: with $300.00 of parts on Line A, $100.00 on Line B and a $40.00 discount on Line A's part, Line A gets $260.00 and Line B $100.00 (S4-R15).
++- **S4-E10:** On the Completed tab, a work order whose lines were completed on different days and share a fee or discount is split within each date range on its own, so separate daily reports can add up to one cent more or less than one report over the whole period (S4-R19 holds within each report).
++- **S4-E11:** An invoice that names none of its work order’s current billable lines (for example, its only line was later deleted) is shared among the billable lines that existed when it was created, so Invoiced still equals Sales By Customer (S4-R20); a line added afterward gets $0.00 from it (S4-E8).
+@@ -356 +359 @@
+-- **S5-R3:** The Date range uses the time zone of the location the user is signed into, also when several locations are selected.
++- **S5-R3:** Each line is dated in the time zone of its work order’s location, so it counts on the same day whoever runs the report and whatever location they are signed into. The Date range’s start and end are read in each location’s own time zone. Presets such as "Today" and "This month" take their dates from the location the user is signed into, and every location reads those same dates on its own clock.
+@@ -361 +364 @@
+-- **S5-R8:** Technician lists "Unassigned" first, then "Deleted technician", then the technicians A to Z. All are selected by default; "All technicians" selects them all. As on every report's filter panels, the top row also shows a grey count of the selected values (for example "9 selected") and there is no "Clear selection" link; Labor Rate and Location work the same way.
++- **S5-R8:** Technician lists "Unassigned" first, then "Deleted technician", then the technicians A to Z. All are selected by default. As on every report's filter panels, the top row reads "Select all" with a grey count of the selected values on the right (for example "13 selected"), and a "Clear selection" link sits at the bottom of the panel; Labor Rate and Location work the same way.
+@@ -365 +368 @@
+-- **S5-R12:** Labor Rate lists "No labor rate" first, then, A to Z, the organization-wide labor rates and the labor rates of locations the user can access. All are selected by default; "All labor rates" selects them all.
++- **S5-R12:** Labor Rate lists "No labor rate" first, then, A to Z, the organization-wide labor rates and the labor rates of locations the user can access. All are selected by default; "Select all" selects them all.
+@@ -371 +374 @@
+-- **S5-R18:** Location lists only the locations the user can access; "All locations" selects them all. Default: the active location.
++- **S5-R18:** Location lists only the locations the user can access; "Select all" selects them all. Default: the active location.
+@@ -382 +385 @@
+-- **S5-N5:** Deselecting every technician or every labor rate shows the empty state (S9-R1).
++- **S5-N5:** Deselecting every technician, every labor rate or every location shows the empty state (S9-R1). With every location deselected, the Location chip reads "No locations".
+@@ -415 +418 @@
+-- **S6-R8:** Date is the date the line counts on (S3-R3 to S3-R5), as "Oct 27 2025", in the time zone of the location the user is signed into.
++- **S6-R8:** Date is the date the line counts on (S3-R3 to S3-R5), as "Oct 27 2025", in the time zone of the line’s location (S5-R3).

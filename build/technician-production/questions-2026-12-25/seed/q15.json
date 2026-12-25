@@ -1,0 +1,45 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 5 (Date filter) and Story 11 (My Timesheets)",
+ "title": "Is \"Custom\" an entry in the Date list?",
+ "stem": "The PRD lists \"Custom\" as the last entry of the Date filter. The new design shows a calendar beside ten ready ranges and an Apply button, and no \"Custom\" entry. Which one is right?",
+ "options": [
+  {
+   "k": "a",
+   "t": "No \"Custom\" entry: a custom range is made by clicking two dates in the calendar and then Apply, and My Timesheets uses the same panel. The PRD wording is adjusted.",
+   "rec": true,
+   "why": "the calendar is always open, so a \"Custom\" entry would do nothing, and one panel everywhere means people learn it once."
+  },
+  {
+   "k": "b",
+   "t": "The list must also have a \"Custom\" entry, and the design picture is corrected.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "No \"Custom\" entry on this report, but My Timesheets keeps its own panel with \"Custom\".",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S5-R2: \"Date offers Today, Yesterday, This week, Last week, This month, Last month, This quarter, Last quarter, This year, Last year and Custom. Default: This month.\" PRD S11-N3: \"A Custom date range without both dates shows no card, as the table shows no rows.\" The design's Date board shows the ten ready ranges from Today to Last year, a calendar under \"Select a date range\", \"Range: 0 days\", \"Today\" and \"Apply\". Its caption still says \"plus Custom\". If My Timesheets has the same panel, please also say what its card shows when only one date has been clicked and Apply cannot be pressed yet. Our tests pick the dates in the calendar and click Apply; the ten ready ranges are tested now.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v29) S5-R2, S5-R4, S11-N3; design canvas \"Technician Production\", version of 14 Dec 2026, board filters-date",
+ "waiting": 0,
+ "n": 15,
+ "pictures": [
+  {
+   "src": "img/fl_date.png",
+   "board": "filters-date",
+   "label": "The Date filter, open"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": []
+}

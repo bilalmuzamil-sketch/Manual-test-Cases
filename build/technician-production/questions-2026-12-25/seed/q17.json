@@ -1,0 +1,41 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 11 (My Timesheets card)",
+ "title": "Should hours of 1,000 or more show a comma on My Timesheets?",
+ "stem": "The design writes long hours on the My Timesheets card with a comma, for example 1,668.56. The PRD only says every figure has two decimals.",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes, show the comma on the card and in the table's Totals row, as the design draws it.",
+   "rec": true,
+   "why": "the design shows it in both places, and a long figure is easier to read with it."
+  },
+  {
+   "k": "b",
+   "t": "No comma on My Timesheets, the same as on the Technician Production report.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S11-R10: \"Every figure has two decimals; zero shows as \"0.00\", never blank.\" The design shows 1,668.56 on the card and 2,611.36 in the table's Totals row. The Technician Production report itself shows hours without a comma (20002.57). One test waits on this answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v29) S11-R10; design canvas \"Technician Production\", version of 14 Dec 2026, board ts-full-light",
+ "waiting": 1,
+ "n": 17,
+ "pictures": [
+  {
+   "src": "img/my-timesheets-card.png",
+   "board": "ts-full-light",
+   "label": "My Timesheets with the new card"
+  }
+ ],
+ "held_cases": [],
+ "held_keys": [
+  "D-101"
+ ]
+}

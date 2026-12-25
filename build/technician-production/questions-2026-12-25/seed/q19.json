@@ -1,0 +1,35 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 4 (Invoiced tab)",
+ "title": "Should the new rule S4-E11 be covered by automated tests only?",
+ "stem": "PRD v29 added a rule for an invoice that names none of its work order's current lines, for example because its only line was later deleted. As far as we know, today's ShopView does not let anyone change or delete a line on an invoiced work order. Do you want the same handling as in your answer 14?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes: the test stays written, is marked \"Covered by automated tests\", and is skipped on QA and staging.",
+   "rec": true,
+   "why": "nobody can make such a work order on screen, so a hand test could never be run, while automated tests can set it up."
+  },
+  {
+   "k": "b",
+   "t": "No: there is a way to make such a work order on screen (please say how), and it is tested by hand.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S4-E11: \"An invoice that names none of its work order's current billable lines (for example, its only line was later deleted) is shared among the billable lines that existed when it was created, so Invoiced still equals Sales By Customer (S4-R20); a line added afterward gets $0.00 from it (S4-E8).\" On staging on 14 Dec 2026 the app refused changing and adding lines on an invoiced work order; deleting a line was not tried. The design does not draw this state. One test waits on this answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v29) S4-E11; your answer to question 14 (24 Dec 2026)",
+ "waiting": 1,
+ "n": 19,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": [
+  "S4-32"
+ ]
+}
