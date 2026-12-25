@@ -6,16 +6,10 @@
   "covered_by": "PR-S6-65 (C10006981), to be released with Tax staying $10.00; cores: the test for PRD Validation answer 52"
  },
  {
-  "question": 47,
-  "title": "Story 10 — \"The receiving table's order\" when Receive opens from Tasks (not blocking)",
-  "settled_by": "Answer 45 (24 Dec): \"The first line in the receiving table takes whatever is left over or short\". The receiving table is what staff see on screen.",
-  "covered_by": "PR-S10-12 (C10007100), PR-S10-13 (C10007101), PR-S10-15 (C10007103)"
- },
- {
   "question": 89,
   "title": "Who sees Receive on the Purchase Orders list and on PO detail",
   "settled_by": "PRD v146 S16-R20: \"whichever page Receive was opened from\", and its own example of a role with Order parts and without Create & Edit that receives the job part and sees the stock part read-only.",
-  "covered_by": "PR-INV-073 (C10007663), released in the 25 Dec write"
+  "covered_by": "PR-INV-073 (C10007663), released in the 24 Dec write"
  },
  {
   "question": 119,
@@ -38,13 +32,13 @@
  {
   "question": 123,
   "title": "Open API: are freight and vendor charges part of this release?",
-  "settled_by": "PRD Validation answer 10 (21 Dec): \"Freight and each vendor charge are returned too\", recorded by him against Story 19 (SV-14670). Only the ticket's own text does not list them yet.",
+  "settled_by": "PRD Validation answer 10 (21 Dec): \"Freight and each vendor charge are returned too\", recorded by him against Story 19 (SV-14670). Neither the ticket's own text nor the tech plan lists them yet.",
   "covered_by": "PR-S19-12 (C10007796)"
  },
  {
   "question": 125,
   "title": "Quick Receive for a job, for staff without See Financial Data: can it happen at all?",
   "settled_by": "Answer 116 (24 Dec): \"The role editor stays as today.\" With his comment of 22 Dec (Quick Receive on a job needs the job's ordering permission) nobody without See Financial Data can add a job line.",
-  "covered_by": "PR-S6-77 (C10006993) stock line, PR-TP-B-04 (C10007951) and PR-TP-B-05 (C10007952) jobs not offered. PR-S6-78 (C10006994) has nothing left to test."
+  "covered_by": "PR-S6-77 (C10006993) stock line, PR-TP-B-04 (C10007951) and PR-TP-B-05 (C10007952) jobs not offered. PR-S6-78 (C10006994) is removed once PR-S9-60 (C10007087) tests that a Quick Receive job line saved with no cost takes the matrix price even when it already has a sell price."
  }
 ]

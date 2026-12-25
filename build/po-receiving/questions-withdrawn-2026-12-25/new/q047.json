@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "PRD S10-R6",
+ "title": "Splitting freight: which line is first when parts of several POs are received together?",
+ "stem": "When Receive opens from Tasks with parts of several POs, which line is \"the first line in the receiving table\" for the leftover freight cent?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The top line as shown in Receive Parts.",
+   "rec": true,
+   "why": "The tester can see it on the screen they are checking."
+  },
+  {
+   "k": "b",
+   "t": "The part added first to its PO; across several POs, the lowest PO number comes first.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Your answer 45: \"The first line in the receiving table takes whatever is left over or short\". S10-R6 adds \"(the order parts were added)\". With one PO that is clear. From Tasks › Receive, parts of several POs show in one list, and \"added\" could mean added to the PO, to the job, or ticked. Why it matters: the tester must know which line takes the cent. No test waits on this; the tests now receive one PO, or a freight amount that splits evenly.",
+ "where": "PRD v146 S10-R6",
+ "waiting": 0,
+ "n": 47,
+ "pictures": [],
+ "held_cases": []
+}

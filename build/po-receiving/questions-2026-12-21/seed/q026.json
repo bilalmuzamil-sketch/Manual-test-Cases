@@ -1,18 +1,18 @@
 {
  "area": "PO and Receiving",
  "story": "Hold estimates and confirm actual placement, Obtain and share the PO reference",
- "title": "Stories 3 and 4: failure messages for three saving actions",
- "stem": "Stories 3 and 4: failure messages for three saving actions",
+ "title": "Stories 3 and 4: failure messages for two saving actions",
+ "stem": "Which message shows when Order Details Complete fails, and when Save & Close fails while placing a PO?",
  "options": [
   {
    "k": "a",
-   "t": "(i) and (ii) use \"Placement could not be confirmed. Check the PO and try again.\"; (iii) uses today's Settings save error.",
+   "t": "Order Details Complete shows \"Placement could not be confirmed. Check the PO and try again.\" Save & Close shows \"The purchase order could not be saved. Your entries are kept.\" with Try Again.",
    "rec": true,
-   "why": "for (i) and (ii), and today's Settings behaviour for (iii). Reason: (i) and (ii) confirm placement, which S4-R10 already words; the switch is on today's Settings page."
+   "why": "Each is the PRD's existing message for the closest action (S4-R10 and S2-R10)."
   },
   {
    "k": "b",
-   "t": "All three use \"The change could not be saved. Your entries are kept.\" with Try Again.",
+   "t": "Both show \"Placement could not be confirmed. Check the PO and try again.\"",
    "rec": false,
    "why": ""
   },
@@ -23,22 +23,17 @@
    "why": ""
   }
  ],
- "context": "The PRD gives a failure message for reserving (S3-R8), emailing (S3-R9), Order (S4-R10) and the Story 5 changes (S5-R10), but none for: (i) Order Details Complete (S4-R14), (ii) Save & Close that saves a placed PO (S3-R14), (iii) saving the Alternate purchase order numbering switch (S3-R12). Why it matters: Every saving action needs a failure case that the tester can compare with exact words.",
- "where": "PRD v146 S3-R12, S3-R14, S3-R8, S3-R9, S4-R10, S4-R14, S5-R10",
- "waiting": 3,
+ "context": "The PRD gives a failure message for reserving (S3-R8), emailing (S3-R9), Order (S4-R10) and the Story 5 changes (S5-R10). It doesn't say which message shows for: (i) Order Details Complete (S4-R14), or (ii) Save & Close when it also places the PO (S3-R14; your answer 18 confirms it can). For saving a PO in New PO it has \"The purchase order could not be saved. Your entries are kept.\" with Try Again (S2-R10), but not for the case where the save also places the PO. The Settings switch that was the third point here is settled by your answer 103: the Settings page saves as today. Why it matters: every saving action needs a failure case that the tester can compare with exact words.",
+ "where": "PRD v146 S2-R10, S3-R14, S4-R10, S4-R14, S5-R10",
+ "waiting": 2,
  "n": 26,
  "pictures": [
-  {
-   "src": "img/flow19-19-11-settings-alternate-purchase-order-numbering.png",
-   "board": "19.11"
-  },
   {
    "src": "img/flow9-9-10-add-part-on-an-empty-placed-po-destination-is-chosen-first-n.png",
    "board": "9.10"
   }
  ],
  "held_cases": [
-  "PR-S3-30",
   "PR-S4-27",
   "PR-S4-28"
  ]

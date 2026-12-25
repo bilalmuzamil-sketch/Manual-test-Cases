@@ -2,7 +2,7 @@
  "area": "PO and Receiving",
  "story": "Obtain and share the PO reference",
  "title": "On New PO, does \"Which line is this part for?\" open on \"Add\" or on \"Save & Close\"?",
- "stem": "On New PO, when the chosen work order has more than one line, does \"Which line is this part for?\" open when staff click \"Add\" for the part, or when they click \"Save & Close\"?",
+ "stem": "On New PO, when the chosen work order has more than one approved line, does \"Which line is this part for?\" open when staff click \"Add\" for the part, or when they click \"Save & Close\"?",
  "options": [
   {
    "k": "a",
@@ -12,12 +12,12 @@
   },
   {
    "k": "b",
-   "t": "On \"Save & Close\", once for each part whose work order has more than one line.",
+   "t": "On \"Save & Close\", once for each part whose work order has more than one approved line.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "The PRD says: S3-R27: \"When a chosen work order has more than one line, saving the part opens “Which line is this part for?” (S1-R48), and the part goes on the line staff choose. A work order with one line uses that line.\" On New PO a part goes into the parts table with \"Add\", and the PO is saved with \"Save & Close\", so \"saving the part\" could mean either click. The design opens the window after \"Save & Close\". Why it matters: two tests click \"Add\" and then \"Save & Close\" and expect the window at one of those clicks (and Cancel in it to keep the New PO window open). They are on hold until you answer. The test for a work order with one line is not held: no window opens on either click.",
+ "context": "The PRD says: S3-R27: \"When a chosen work order has more than one line, saving the part opens “Which line is this part for?” (S1-R48), and the part goes on the line staff choose. A work order with one line uses that line.\" You have since answered that New PO offers only approved lines (PRD Validation question 60). On New PO a part goes into the parts table with \"Add\", and the PO is saved with \"Save & Close\", so \"saving the part\" could mean either click. The design opens the window after \"Save & Close\". Why it matters: two tests click \"Add\" and then \"Save & Close\" and expect the window at one of those clicks (and Cancel in it to keep the New PO window open). They are on hold until you answer. The test for a work order with one line is not held: no window opens on either click.",
  "where": "PRD v146 S3-R27, S1-R48, S3-R13; design master (New PO)",
  "waiting": 2,
  "n": 117,

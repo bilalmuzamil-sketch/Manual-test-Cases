@@ -5,7 +5,7 @@
    "action": "update",
    "tms_id": 10006981,
    "folder_path": "PO and Receiving > Receive actual quantities in one flow",
-   "title": "Adding freight does not change the vendor tax on Receive Parts",
+   "title": "Freight and a vendor charge do not change the vendor tax on Receive Parts",
    "preconditions": [
     "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
     "Have a vendor created for this test, \"PR-S6-65 Napa\", with tax rate 5%.",
@@ -18,7 +18,10 @@
     "Click \"Receive\".",
     "Click \"+ Add Freight\".",
     "Type 40.00 in \"Vendor Freight Amount\".",
-    "Click \"Add Freight\"."
+    "Click \"Add Freight\".",
+    "Click \"+ Add Vendor Charge\".",
+    "Type \"PR-S6-65 Handling\" as the charge name.",
+    "Type 10.00 as the charge amount."
    ],
    "expected": [
     {
@@ -60,13 +63,31 @@
     {
      "step": 7,
      "results": [
-      "\"Tax\" still reads $10.00 (5% of the $200.00 of parts), not $12.00, because the freight is not taxed.",
-      "\"Total\" reads $250.00 ($200.00 + $10.00 + $40.00)."
+      "\"Tax\" still reads $10.00 (5% of the $200.00 of parts), because the freight is not taxed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A vendor charge row opens with a name box and an amount box."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The name reads \"PR-S6-65 Handling\"."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"Tax\" still reads $10.00, because the vendor charge is not taxed.",
+      "\"Total\" reads $260.00 ($200.00 parts + $10.00 tax + $40.00 freight + $10.00 charge)."
      ]
     }
    ],
    "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
-   "refs": "SV-13719 (S6-R28 S6-R13), SV-13726 (S13-R37), PRD Validation Q52",
+   "refs": "SV-13719 (S6-R28 S6-R13), SV-13726 (S13-R37)",
    "pictures": [],
    "held": false,
    "hold_reason": null,
@@ -75,7 +96,7 @@
    ],
    "no_manual": false,
    "_worker": "W3",
-   "why": "Released: vendor tax is worked out on the parts (and cores), not on freight (PRD S13-R37, PRD Validation answer 52)."
+   "why": "Released: vendor tax is worked out on the parts and cores, not on freight or vendor charges (PRD S13-R37, PRD Validation answer 52)."
   },
   {
    "key": "PR-S3-30",
@@ -162,13 +183,13 @@
    "action": "update",
    "tms_id": 10007087,
    "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
-   "title": "A Quick Receive line saved with no cost is priced by its first cost",
+   "title": "A Quick Receive job line saved with no cost takes the matrix price",
    "preconditions": [
     "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'See Financial Data' and 'Work order lines → Create & Edit'.",
     "Work at one location where your role has these permissions.",
     "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
     "The customer created below stays on the Default tier (a new customer starts there).",
-    "Have a work order created for this test for customer \"PR-S9-60 Customer\", with one approved line. Use \"Quick Receive\" on Tasks to receive the part \"PR-S9-60 Gauge\" (quantity 1) onto it, on vendor invoice 96001 from any vendor, with Cost left blank and Sell Price $0.00."
+    "Have a work order created for this test for customer \"PR-S9-60 Customer\", with one approved line. Use \"Quick Receive\" on Tasks to receive the part \"PR-S9-60 Gauge\" (quantity 1) onto it, on vendor invoice 96001 from any vendor, with Cost left blank and Sell Price $18.00."
    ],
    "steps": [
     "Click \"Parts\" in the top menu.",
@@ -219,7 +240,7 @@
     {
      "step": 7,
      "results": [
-      "\"PR-S9-60 Gauge\" shows cost $20.00 and price $30.00 ($20.00 + 50%), not $0.00."
+      "\"PR-S9-60 Gauge\" shows cost $20.00 and price $30.00 ($20.00 + 50%), not the $18.00 it had before."
      ]
     }
    ],
@@ -237,6 +258,265 @@
    "no_manual": false,
    "_worker": "W4",
    "why": "Setup corrected: a user without See Financial Data cannot add a job part in Quick Receive (answer 116 and the 22 Dec comment), so the cost is left blank by a user who can."
+  },
+  {
+   "key": "PR-S9-13",
+   "action": "update",
+   "tms_id": 10007040,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "Without See Financial Data a receipt keeps the PO cost and price",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work order lines → Create & Edit'. Their role does not have 'See Financial Data'.",
+    "Have a second user for checking, \"PR-S9-13 Checker\", whose role has 'See Financial Data' and 'Work order lines → Create & Edit'.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-S9-13 Vendor\", with no default tax.",
+    "Have a work order created for this test for customer \"PR-S9-13 Customer\", with a part line \"PR-S9-13 Brake Pad\" (quantity 1, cost $60.00, price $90.00).",
+    "Have another user, whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data', order \"PR-S9-13 Brake Pad\" from \"PR-S9-13 Vendor\", so it sits on a placed PO that is not yet received.",
+    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-13 Brake Pad\"."
+   ],
+   "steps": [
+    "In \"Vendor Invoice #\", type 91301.",
+    "Click \"Receive Parts (1)\".",
+    "Sign out.",
+    "Sign in as \"PR-S9-13 Checker\".",
+    "Open the work order for \"PR-S9-13 Customer\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"Vendor Invoice #\" shows 91301.",
+      "The receiving table shows Part Number, Description, Qty Ordered and Qty Received.",
+      "It has no Cost or Sell column."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The sign-in page shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The home page opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-S9-13 Brake Pad\" shows as received with cost $60.00 and price $90.00, the cost and price it had on the PO."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13722 (S9-R1 S9-R32)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S9-R1",
+    "S9-R32"
+   ],
+   "no_manual": false,
+   "_worker": "W4",
+   "why": "Setup corrected: a user without See Financial Data cannot order the part, so another user orders it first."
+  },
+  {
+   "key": "PR-S10-10",
+   "action": "update",
+   "tms_id": 10007098,
+   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
+   "title": "Freight links are hidden without See Financial Data",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'Work order lines → Create & Edit'. Their role does not have 'See Financial Data'.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-S10-10 Vendor\", with no default tax.",
+    "Have a work order created for this test for customer \"PR-S10-10 Customer\", with a part line \"PR-S10-10 Bolt\" (quantity 1, cost $20.00, price $30.00).",
+    "Have another user, whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data', order \"PR-S10-10 Bolt\" from \"PR-S10-10 Vendor\", so it sits on a placed PO that is not yet received.",
+    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S10-10 Bolt\"."
+   ],
+   "steps": [
+    "In \"Vendor Invoice #\", type 101001."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"Vendor Invoice #\" shows 101001.",
+      "\"+ Add Freight\" and \"+ Record Carrier Invoice\" do not show under the parts list.",
+      "The parts list shows \"PR-S10-10 Bolt\" and the \"Receive Parts (1)\" button shows."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13723 (S10-R17)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S10-R17"
+   ],
+   "no_manual": false,
+   "_worker": "W4",
+   "why": "Setup corrected: a user without See Financial Data cannot order the part, so another user orders it first."
+  },
+  {
+   "key": "PR-S6-77",
+   "action": "update",
+   "tms_id": 10006993,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Quick Receive without See Financial Data saves the cost missing",
+   "preconditions": [
+    "Sign in as \"PR-S6-77 Receiver\", a user whose role has 'Vendor and order management → Create & Edit' and 'Part Library and Inventory → Create & Edit', and no 'See Financial Data'.",
+    "Have a second user, \"PR-S6-77 Buyer\", whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+    "Have a vendor created for this test, \"PR-S6-77 Napa\".",
+    "Have an inventory part \"PR-S6-77 Filter\" with a saved cost of $12.00."
+   ],
+   "steps": [
+    "Open \"Inventory\".",
+    "Click \"Quick Receive\".",
+    "Choose \"PR-S6-77 Napa\" in \"Vendor\".",
+    "Type \"PR-S6-77-50\" in \"Vendor Invoice #\".",
+    "Click \"+ Add Part\".",
+    "Type \"PR-S6-77 Filter\" in \"Part Number\".",
+    "Choose \"PR-S6-77 Filter\" from the suggestions.",
+    "Type 2 in \"Qty\".",
+    "Click \"Receive Parts\".",
+    "Sign in as \"PR-S6-77 Buyer\" in a private browser window.",
+    "Click \"Parts\" in the top menu.",
+    "Click \"Vendor Invoices\" in the Parts left navigation.",
+    "Open vendor invoice \"PR-S6-77-50\".",
+    "Click \"Edit Vendor Invoice\".",
+    "Type 10.00 as the cost of \"PR-S6-77 Filter\".",
+    "Click \"Save Vendor Invoice\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Inventory page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Quick Receive window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Vendor\" reads \"PR-S6-77 Napa\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Vendor Invoice #\" reads \"PR-S6-77-50\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The line shows no \"Cost\", \"Sell Price\" or \"Total\", while \"Part Number\", \"Description\", \"Destination\" and \"Qty\" show."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-S6-77 Filter\" is offered in the suggestions."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The line shows \"PR-S6-77 Filter\" and its description."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"Receive Parts\" is enabled."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The receipt is saved."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "You are signed in as \"PR-S6-77 Buyer\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The vendor invoice is held with the reason \"Line cost missing\".",
+      "The \"PR-S6-77 Filter\" line has no cost, although the part's saved cost is $12.00."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The \"PR-S6-77 Filter\" cost box is outlined in amber with \"Cost missing\"."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The cost box shows $10.00 with no amber outline."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The hold \"Line cost missing\" is gone and the vendor invoice total is $20.00 (2 × $10.00)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13719 (S6-R42 S6-R50) SV-13721 (S8-N3 S8-R7)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow20-20-14-quick-receive-without-see-financial-data-no-cost-sell-price-.png",
+    "build/po-receiving/design-2026-12-21/shots/flow17-17-20-edit-vendor-invoice-the-line-with-no-cost-shows-the-amber-co.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S6-R42",
+    "S6-R50",
+    "S8-N3",
+    "S8-R7"
+   ],
+   "no_manual": false,
+   "_worker": "W3",
+   "why": "Setup shortened: the pricing matrix line is not used by any step (Rule 137)."
   }
  ],
  "remove": [

@@ -1,29 +1,29 @@
 {
  "area": "PO and Receiving",
  "story": "Find POs and trace purchasing history, Receive actual quantities in one flow, Track delivery problems and corrections",
- "title": "Moving a part to another job, and splitting one supplier line between a job and stock: which screens?",
- "stem": "Which action moves a part line to another job, and where do staff split one supplier line between a job and stock?",
+ "title": "Moving a part to a job that already exists, and splitting one supplier line between a job and stock",
+ "stem": "Which action moves a part to a job that already exists, and how is one supplier line made for both a job and stock?",
  "options": [
   {
    "k": "a",
-   "t": "A part is moved with today's \"Split work order\". The job and stock split is changed on the part's line in Receive Parts (please say how such a line is made).",
+   "t": "A part moves to another job only with today's \"Split work order\", into a new work order; there is no move to a job that already exists. One supplier line for both a job and stock stays as S7-R10 says (please say how staff make such a line).",
    "rec": true,
-   "why": "Staff already know \"Split work order\", and S7-R10 puts the split in Receive."
+   "why": "Staff already know \"Split work order\", and it is the move your PRD Validation answer 24 was about."
   },
   {
    "k": "b",
-   "t": "A part is moved with \"Split work order\". One supplier line shared by a job and stock is not in this release, so its two tests are removed.",
+   "t": "A part can also move to a job that already exists (please name the action, and how the line shared by a job and stock is made).",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Other actions (please name them).",
+   "t": "A part moves only with \"Split work order\", and one line shared by a job and stock is not in this release, so its two tests are removed.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "Your PRD Validation answers 4 and 24 confirm what happens after a move: the part stays on its original PO. The PRD does not name the action. In question 24 there, the move was made by splitting a line off a work order into a new one, which today is the \"Split work order\" action. For the second point, S6-R3 says: \"If a single supplier line serves a work order and stock, prefill the matched split and let staff adjust the destinations\", and S7-R10 gives ten filters matched six to a job and four to stock, changed to five and five. No screen or step shows how such a line is made or changed. Why it matters: six tests can't be set up until both are named.",
+ "context": "Your PRD Validation answers 4 and 24 confirm what happens after a move: the part stays on its original PO. The example there split a line off a work order into a new one, which today is the \"Split work order\" action. S7-R18 and S7-R10 also cover moving a part to a job that already exists, and the PRD names no action for that. For the second point, S7-R10 says Receive prefills each matched quantity and staff adjust the split before saving (six to a job and four to stock, changed to five and five). It doesn't say how one supplier line comes to cover both a job and stock. Why it matters: six tests can't be set up until both are named.",
  "where": "PRD v146 S6-R3, S7-R10, S7-R18, S15-R3",
  "waiting": 6,
  "n": 35,

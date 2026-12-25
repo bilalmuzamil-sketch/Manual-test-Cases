@@ -1,29 +1,29 @@
 {
  "area": "PO and Receiving",
  "story": "Find POs and trace purchasing history, Receive actual quantities in one flow, Track delivery problems and corrections",
- "title": "Which screen moves, splits or reassigns a part line to another job",
- "stem": "Which screen moves, splits or reassigns a part line to another job",
+ "title": "Moving a part to a job that already exists, and splitting one supplier line between a job and stock",
+ "stem": "Which action moves a part to a job that already exists, and how is one supplier line made for both a job and stock?",
  "options": [
   {
    "k": "a",
-   "t": "Name the screen and steps, for example a Destination split on the Receive Parts line, and today's \"Split work order\" bulk action on the work order's lines for a move.",
+   "t": "A part moves to another job only with today's \"Split work order\", into a new work order; there is no move to a job that already exists. One supplier line for both a job and stock stays as S7-R10 says (please say how staff make such a line).",
    "rec": true,
-   "why": "if it is in scope, using today's \"Split work order\" action for moves, which staff already know; otherwise (b), so the cases can be removed."
+   "why": "Staff already know \"Split work order\", and it is the move your PRD Validation answer 24 was about."
   },
   {
    "k": "b",
-   "t": "This is not in the first release; these rules describe later behaviour and the cases are removed.",
+   "t": "A part can also move to a job that already exists (please name the action, and how the line shared by a job and stock is made).",
    "rec": false,
    "why": ""
   },
   {
    "k": "c",
-   "t": "Another action (please name it).",
+   "t": "A part moves only with \"Split work order\", and one line shared by a job and stock is not in this release, so its two tests are removed.",
    "rec": false,
    "why": ""
   }
  ],
- "context": "S6-R3: \"If a single supplier line serves a work order and stock, prefill the matched split …\". S7-R10: \"A job-assignment correction requires the new destination’s ordering permission … Ten filters matched six to a job and four to stock may be changed to five and five.\" S7-R18: \"Moving, splitting or reassigning a line to another job keeps it on its original vendor order and PO.\" S15-R3: \"Moves retain both destinations and appear in affected work-order history.\" No screen, button or steps are named for making such a line, splitting it, or moving it to another job. Why it matters: Without the screen and the action, the tester cannot set up or perform these cases.",
+ "context": "Your PRD Validation answers 4 and 24 confirm what happens after a move: the part stays on its original PO. The example there split a line off a work order into a new one, which today is the \"Split work order\" action. S7-R18 and S7-R10 also cover moving a part to a job that already exists, and the PRD names no action for that. For the second point, S7-R10 says Receive prefills each matched quantity and staff adjust the split before saving (six to a job and four to stock, changed to five and five). It doesn't say how one supplier line comes to cover both a job and stock. Why it matters: six tests can't be set up until both are named.",
  "where": "PRD v146 S6-R3, S7-R10, S7-R18, S15-R3",
  "waiting": 6,
  "n": 35,

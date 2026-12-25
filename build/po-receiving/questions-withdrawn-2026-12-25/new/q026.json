@@ -6,13 +6,13 @@
  "options": [
   {
    "k": "a",
-   "t": "Both use \"Placement could not be confirmed. Check the PO and try again.\"",
+   "t": "Order Details Complete shows \"Placement could not be confirmed. Check the PO and try again.\" Save & Close shows \"The purchase order could not be saved. Your entries are kept.\" with Try Again.",
    "rec": true,
-   "why": "Both confirm placement, which S4-R10 already words."
+   "why": "Each is the PRD's existing message for the closest action (S4-R10 and S2-R10)."
   },
   {
    "k": "b",
-   "t": "Both use \"The change could not be saved. Your entries are kept.\" with Try Again.",
+   "t": "Both show \"Placement could not be confirmed. Check the PO and try again.\"",
    "rec": false,
    "why": ""
   },
@@ -23,15 +23,11 @@
    "why": ""
   }
  ],
- "context": "The PRD gives a failure message for reserving (S3-R8), emailing (S3-R9), Order (S4-R10) and the Story 5 changes (S5-R10), but none for: (i) Order Details Complete (S4-R14), (ii) Save & Close that places a PO (S3-R14; your answer 18 confirms it can place one). The Settings switch that was the third point here is settled by your answer 103: the Settings page saves as today. Why it matters: every saving action needs a failure case that the tester can compare with exact words.",
- "where": "PRD v146 S3-R14, S4-R10, S4-R14, S5-R10",
+ "context": "The PRD gives a failure message for reserving (S3-R8), emailing (S3-R9), Order (S4-R10) and the Story 5 changes (S5-R10). It doesn't say which message shows for: (i) Order Details Complete (S4-R14), or (ii) Save & Close when it also places the PO (S3-R14; your answer 18 confirms it can). For saving a PO in New PO it has \"The purchase order could not be saved. Your entries are kept.\" with Try Again (S2-R10), but not for the case where the save also places the PO. The Settings switch that was the third point here is settled by your answer 103: the Settings page saves as today. Why it matters: every saving action needs a failure case that the tester can compare with exact words.",
+ "where": "PRD v146 S2-R10, S3-R14, S4-R10, S4-R14, S5-R10",
  "waiting": 2,
  "n": 26,
  "pictures": [
-  {
-   "src": "img/flow19-19-11-settings-alternate-purchase-order-numbering.png",
-   "board": "19.11"
-  },
   {
    "src": "img/flow9-9-10-add-part-on-an-empty-placed-po-destination-is-chosen-first-n.png",
    "board": "9.10"
