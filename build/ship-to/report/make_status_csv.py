@@ -1,6 +1,6 @@
 """make_status_csv.py — Ship To run 70: snapshot for the status page "Ship To testing status (test site)" https://claude.ai/artifact/GcjUncRbdPxER8fc59qT3V
 Reads run70 live through ../run70/fetch_run70.py (PLAN.csv), leaves Skipped out, writes ship-to-status.csv (one row per test) and keeps ship-to-tickets.csv
-(ticket,summary,status,link — edited by hand when a ticket is filed). Refresh: python3 make_status_csv.py → upload both as assets → ArtifactData update datasets/tests
+(ticket,summary,status,link — a NEW ticket's row is added by hand; status and summary are read live from Jira on every run). Refresh: python3 make_status_csv.py → upload both as assets → ArtifactData update datasets/tests
 + datasets/tickets source.url and updated.at → delete the old blobs. ~20 s."""
 import csv, collections, os, re, subprocess, sys
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
@@ -30,3 +30,20 @@ for r in csv.DictReader(open('../run70/PLAN.csv')):
     rows.append(dict(test=r['run_test'], case=r['case'], area=r['section'].replace(' — how it looks', ''), title=title, site={'staging': 'Staging', 'qb1': 'QuickBooks test site'}.get(r['site'], 'Test site'), state=st, waiting_on=w, ticket=ticket))
 with open('ship-to-status.csv', 'w', newline='') as f: w = csv.DictWriter(f, rows[0].keys()); w.writeheader(); w.writerows(rows)
 print(len(rows), dict(collections.Counter(r['state'] for r in rows))); print(dict(collections.Counter(r['waiting_on'] for r in rows if r['waiting_on'])))
+# live Jira status and title of every ticket on the list (a hand-kept status went stale on 25 Dec 2026)
+import subprocess, json, sys
+from concurrent.futures import ThreadPoolExecutor
+def live(k):
+    for _ in range(3):
+        try: f = json.loads(subprocess.run(['curl', '-s', '-m', '20', f'https://shopview.atlassian.net/rest/api/3/issue/{k}?fields=status,summary'], capture_output=True, text=True).stdout)['fields']; return f['status']['name'], f['summary']
+        except Exception: pass
+    return None
+T = list(csv.DictReader(open('ship-to-tickets.csv')))
+with ThreadPoolExecutor(5) as ex: L = list(ex.map(live, [t['ticket'] for t in T]))
+bad = [t['ticket'] for t, l in zip(T, L) if not l]
+if bad: sys.exit('Jira could not be read for ' + ', '.join(bad) + ' - ship-to-tickets.csv left as it was; do NOT stamp the page as checked now')
+for t, (st, su) in zip(T, L):
+    if t['status'] != st: print('CHANGED', t['ticket'], t['status'], '->', st)
+    t['status'], t['summary'] = st, su
+with open('ship-to-tickets.csv', 'w', newline='') as f: w = csv.DictWriter(f, T[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(T)
+print('tickets', dict(collections.Counter(t['status'] for t in T)) if 'collections' in globals() else len(T))

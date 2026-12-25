@@ -574,3 +574,10 @@
 - **Moving a test to another folder:** `POST /cases/{id}/move` with `{"section_id": N}`; a PATCH with section_id answers 200 and moves nothing. The run keeps the test's own folder name, so `run70/items.json` tells where it belongs. The version number does not change.
 - In search words: move a test case to another folder in the TMS, corrections from the review not in TMS, old question notes in tests, 28 listed tests.
 #product-owner #old-notes #review #other-session #tms #ship-to
+
+## L0963 — 2026-12-25 — The status page's defect list was a hand-kept file: a refresh could show an old ticket status
+- `build/ship-to/report/make_status_csv.py` read the tests live but never Jira; `ship-to-tickets.csv` was edited by hand. On 25 Dec SV-14862 was In Progress in Jira while the file still said Open. The script now reads status and title of every listed ticket live, prints `CHANGED`, and stops (file left as it was) when Jira cannot be read. Only a NEW ticket's row is still added by hand.
+- The Bill To script (`build/bill-to/report/make_status_csv.py`, dictionary TK) is still hand-kept: read Jira live before using it again, or copy the block from the Ship To script.
+- For every refresh: run the script, upload whichever CSV `git diff` shows changed, then stamp the time. Never stamp "checked now" on data that was not read now.
+- In search words: status page shows old ticket status, defect list not live, hourly refresh Jira status.
+#status-page #jira #hourly-refresh #ship-to
