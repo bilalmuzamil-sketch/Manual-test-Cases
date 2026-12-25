@@ -1,6 +1,11 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-## 25 Dec 07:15 UTC (newest)
+## 25 Dec 09:05 UTC (newest)
+- New version on sv13430: v26.52.3-b97a067 (head of ShopView/shopview branch SV-13430-ship-to-feature, PR 5170). It holds the fixes of all four open defects (75d94d566, 42b99c6cf, c53169da3), but the tickets are still in Code Review: NOT retested, commented or moved until Ready for QA (Rule 170). Asked the QA lead (W37).
+- Running since 09:01 UTC: 336 Passed tests of the areas this version changed (customer card, New/Edit Customer, asset, default Ship To, address window, list, taxes, saved-address edit/delete, new document, print, log/report). `e2e/lanes_new_tester.sh rgA|rgB "$(cat /tmp/claude-0/shipto/reg-A.txt|reg-B.txt)"`, LANES=4; end line "REGRESSION b97a067 ALL DONE" in /tmp/claude-0/shipto.status. Results: /tmp/claude-0/out/st-s*rg*/**/result.json. Nothing is posted unless a result differs.
+- Not included: QuickBooks tests (sign-in ended), design (82), portal, public API, browser-only.
+
+## 25 Dec 07:15 UTC
 - All four open defects are in Code Review (06:21 UTC); no new build on sv13430 yet (still v26.52.2-9d4c7d0). SV-14862 is held by Nikola Milosevic since 02:10 UTC (he took it himself), the other three by Dipesh.
 - SV-14862 retest = 10007811 + `e2e/tests/67-asset-refusal-table.spec.ts` (run both tests in parallel with -g "edit asset" / -g "new asset", ~95 s): BEFORE on v26.52.2-9d4c7d0 = 2 pop-ups in Edit Asset AND New Asset for name clash, other 400, 409, 429, 500 and no connection; 1 for 422. AFTER must be 1 everywhere, 422 still 1 (the window's own message must not be lost). 401 not simulated (it signs the tester out).
 - His comment also says Edit Customer still shows two messages on a 429 (existing behaviour, outside this ticket): not ours to file for Ship To; mention only if asked.

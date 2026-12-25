@@ -5,3 +5,4 @@ A new message adds a row before the work starts. A row leaves only when its resu
 | # | Asked (UTC) | What | State | Next step |
 |---|---|---|---|---|
 | 4 | 24 Dec 14:19 | Be ready for Staging | everything ready; no setting needed for Ship To (his answer 24 Dec) | wait for his word on the deploy; then STAGING-READY.md |
+| 6 | 25 Dec 09:01 | 336 Passed Ship To tests re-run on the new test-site version v26.52.3-b97a067 | running (4 lanes) | read results, look at every difference, report; post only what changed |
