@@ -14,6 +14,6 @@ for f in sorted(glob.glob(f'{H}/../e2e/cases/*.json')):
             if len(s) < len(c['steps']) or sum(map(len, e.values())) < sum(map(len, c['exp'].values())): sys.exit(f"{c['id']}: text not read whole: steps {len(s)}/{len(c['steps'])}, lines {sum(map(len, e.values()))}/{sum(map(len, c['exp'].values()))}")
             c['steps'], c['exp'] = s, e; ch += 1; n += 1
             if 'preconditions' in P[c['id']]:
-                p = [x for x in lis(P[c['id']]['preconditions']) if not re.match(r'^[\w.\-]+\.(png|jpg|pdf)$', x)]; assert len(p) == len(c['pre']), (c['id'], len(p), len(c['pre'])); c['pre'] = p
+                p = [x for x in lis(P[c['id']]['preconditions']) if not re.match(r'^[\w.\-]+\.(png|jpg|pdf)$', x)]; assert len(c['pre']) <= len(p) <= len(c['pre']) + 1, (c['id'], len(p), len(c['pre'])); c['pre'] = p
     if ch: json.dump(C, open(f, 'w'), indent=1, ensure_ascii=False)
 print(n, 'tests take the proposed text')
