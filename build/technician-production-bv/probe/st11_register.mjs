@@ -1,0 +1,4 @@
+// STAGING, look only, NOT signed in: does the app still have a sign-up page for a new organization? Nothing is typed or sent.
+import { start } from '../../bill-to-bv/staging-before/lib.mjs'; const T = s => (s || '').replace(/\s+/g, ' ').trim(); const r = await start('st11', '/workorders');
+const c = await r.r.ctx.browser().newContext({ ignoreHTTPSErrors: true }); await c.addCookies((await r.r.ctx.cookies()).filter(x => x.name === 'sv_sso_session')); const p = await c.newPage(); await p.goto('https://app.staging.shopview.com/login', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(5000); console.log('LOGIN', p.url(), T(await p.locator('body').innerText()).slice(0, 500));
+console.log('LINKS', JSON.stringify(await p.locator('a').evaluateAll(a => a.map(x => [x.innerText, x.getAttribute('href')])))); process.exit(0);

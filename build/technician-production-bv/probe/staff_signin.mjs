@@ -1,7 +1,7 @@
 // A technician WE invited: accept the invitation (first run) and sign in with address + password. Link, password and address are read from /tmp/techprod and the environment, never printed.
 import { createRequire } from 'module'; const { chromium } = createRequire('/home/user/Manual-test-Cases/')('playwright'); import fs from 'fs';
 const BR = process.env.BR, A = `https://${BR}.qa.shopview.com`, rd = f => fs.readFileSync('/tmp/techprod/' + f, 'utf8').trim(), PW = rd('pw.txt');
-export const mailOf = n => process.env.ALIAS.replace('%s', 'tp' + n.toLowerCase());
+export const mailOf = n => process.env.ALIAS.replace('%s', (/^org/.test(n.toLowerCase()) ? '' : 'tp') + n.toLowerCase());
 export async function ctxGate(opt = {}) { const PORT = fs.readFileSync('/tmp/atlassian/bridge-port.txt', 'utf8').trim(), sso = { name: 'sv_sso_session', value: fs.readFileSync(`/tmp/qa-cookies/${BR}-sso.txt`, 'utf8').trim().replace(/^sv_sso_session=/, ''), path: '/', secure: true, httpOnly: true, sameSite: 'Lax' };
   const browser = await chromium.launch({ proxy: { server: `http://127.0.0.1:${PORT}` }, args: ['--ignore-certificate-errors'] }), ctx = await browser.newContext({ viewport: { width: 1700, height: 1000 }, ignoreHTTPSErrors: true, ...opt });
   await ctx.addCookies([`${BR}api.qa.shopview.com`, `${BR}.qa.shopview.com`, '.qa.shopview.com'].map(domain => ({ ...sso, domain }))); return { browser, ctx }; }

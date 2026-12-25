@@ -85,3 +85,21 @@ By accident (25 Dec): "Save Details" was pressed on Settings → Settings, Organ
 | C10008100 | S2-33016, line "1", 94.79 h, Sep 10 5:17 AM to Sep 14 4:04 AM, the only entry Sep 8 to 15 | exact; My Timesheets, Date Range and Apply exist; the calendar opens on December, so the tester must go back to September with the arrow |
 
 QuickBooks sign-in received the same day: saved, **not used** (his order: ask before signing in).
+
+## Second round, 25 Dec 2026 (approved: "Yes, and also make staging tests ready too")
+
+Suite read back: 333 tests = 321 READY + 12 HOLD, none "Not available". Run 90: 327 tests (C10006222 added), all on their latest version, no result lost (guard: 0 problems). Writes: `tms/plan2.py`, `tms/apply2.py`, `tms/write-log-2.jsonl`.
+
+| What | Tests |
+|---|---|
+| Set-up corrected, READY | C10006211, C10006212, C10006242, C10006243, C10006251, C10006260, C10006282, C10006283, C10006287, C10006345, C10006363, C10006379, C10006388, C10006440, C10006458, C10008061 |
+| Made runnable with a second organization (better than the proposal: not moved to staging, not on hold) | C10006198, C10006205, C10006351 |
+| Staging tests, READY (run them once the feature is on staging) | C10006416 to C10006420, C10008099, C10008100; C10006420 has the pictures of 25 Dec |
+| New holds, each names its release | C10006217, C10006255, C10006269, C10006303, C10006326, C10008098 |
+| Holds from before | C10006237, C10006263, C10008058, C10008064 (automated only, Chris Ward), C10006320 (one-second timing), C10006378 (needs over 50,000 rows) |
+
+**A second organization on the QA site:** signed in as Admin, the site's address + `/register`; Administrator Email, First Name, Last Name, Company Name, Work Order Start Number; an invitation email arrives within a minute; Accept Invitation, password twice, Login. Then a location (Country before State/Province). Work orders start at the start number + 1 (9998 gives 9999 and 10000). A new organization has no department (staff cannot be saved without one), its Reports menu has no Internal Work Orders, and clock times are typed like "Dec 25, 2026 07:00 AM". Ours: "Test-SV-13755 Org B" (start 9999, two work orders) and "Test-SV-13755 Org C" (start 9998, STC-9999 and STC-10000 with a finished, clocked line each).
+
+**C10006378, tried for real:** the report takes at most one year ("Date range cannot be over one year."); every location together has 21,050 rows last year and 20,377 this year, so 50,000 cannot be reached with the data there is.
+
+State check on all 333: 9 flags, all read by hand, none real ("nobody clocks into it" is not a clocking; internal shop time in C10006265 and C10006397).

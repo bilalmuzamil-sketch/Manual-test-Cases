@@ -1,0 +1,8 @@
+// Our own second organization on the QA site ("Test-SV-13755 Org B", made on the Register page), signed in as its own administrator.
+import { ctxGate, signIn, clean } from './staff_signin.mjs'; import fs from 'fs';
+export const A = `https://${process.env.BR}.qa.shopview.com`, T = clean;
+export async function openB(name) { const { browser, ctx } = await ctxGate(), page = await ctx.newPage(); page.setDefaultTimeout(9000); const O = `${process.env.OUT}/${process.env.WHO || 'orgb'}-${name}`; fs.mkdirSync(O, { recursive: true }); await signIn(page, process.env.WHO || 'OrgB'); await page.waitForTimeout(1500);
+  const shot = n => page.screenshot({ path: `${O}/${n}.png` }), log = (...a) => console.log(...a.map(x => typeof x === 'string' ? T(x) : T(JSON.stringify(x)))), step = async (n, f) => { try { await f(); } catch (e) { log('FAIL', n, e.message.split('\n')[0].slice(0, 220)); await shot('FAIL-' + n); } }, dlg = () => page.locator('.q-dialog:visible').last(), F = l => dlg().locator('.q-field').filter({ hasText: l }).first();
+  const pick = async (l, q) => { await F(l).locator('input').first().click(); if (q) await page.keyboard.type(q); await page.waitForTimeout(1500); await page.locator('.q-menu:visible .q-item').first().click(); await page.waitForTimeout(500); };
+  const text = async s => T(await page.locator(s || 'body').first().innerText()); page.on('response', async r => { if (/^(POST|PUT|PATCH)$/.test(r.request().method()) && /\/api\//.test(r.url()) && r.status() > 299 && !/sentry|log/i.test(r.url())) log('REFUSED', r.url().split('/api/')[1], String(r.status()), (await r.text().catch(() => '')).slice(0, 250)); });
+  return { page, shot, log, step, dlg, F, pick, text, done: async () => { await browser.close(); process.exit(0); } }; }

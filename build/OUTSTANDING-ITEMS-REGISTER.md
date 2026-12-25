@@ -7,6 +7,17 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-25 — Technician Production: six tests on hold need a decision
+- **What a user would see:** nothing wrong. These six tests need records that no screen can make: a line billed at a negative labor
+  price, a labor fee on a $0.00 job, a removed technician who had clocked time, a line on another location's rate, a work order without
+  a customer, and labor rates for the whole company.
+- **Decision (his):** (a) ask Chris Ward to agree that the developers' automated tests cover them, as he did for four others, then
+  close them as hand tests (recommended); (b) ask the developers to put such records on the test site; (c) leave them on hold.
+- **If nothing is said:** they stay on hold; the other 321 tests are not affected.
+- Waiting for others: the feature on staging (7 tests are ready for that day; compare the November figures again just before).
+- Reference: C10006217, C10006255, C10006269, C10006303, C10006326, C10008098; staging C10006416 to C10006420, C10008099, C10008100;
+  `build/technician-production-bv/PROJECT-STATE.md`.
+
 ## 2026-12-16 — Bill To: state-vs-step check recorded as Rule 126; two items held for the NEXT Bill To feature check
 - **QA lead, 16 Dec:** "Dont change any test case now, this instruction is for the feature build verification" — no test was changed
   (live versions of all 396 Bill To tests equal the 16 Dec fetch). Answer "1. a": recorded as Rule 126 + skill 03 §8.5 checklist step

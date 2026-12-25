@@ -1,5 +1,7 @@
 # Technician Production: 25 tests that cannot be made as written (25 Dec 2026, v26.50.1-9c5014a, QA site sv13755)
 
+**DONE on 25 Dec 2026 after the QA lead's yes; see "Second round" in `build/technician-production-bv/PROJECT-STATE.md`. The rest of this file is the proposal as he read it.**
+
 Nothing in these tests was changed. Each line: what the screen refuses, and the proposed set-up. The expected result stays unless said.
 
 | Tests | What cannot be done | Proposal |

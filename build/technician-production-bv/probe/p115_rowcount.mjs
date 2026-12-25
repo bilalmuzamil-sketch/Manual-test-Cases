@@ -1,0 +1,5 @@
+// C10006378, look only: rows for every location, year by year (technician rows + their lines). Nothing exported.
+import { open, T } from './common.mjs'; const k = await open('p115', '/workorders'), { step, log, done, api } = k;
+await step('count', async () => { const w = await api('GET', 'workplaces?limit=100'); const W = (w.d.collection || w.d || []).map(x => x.id).filter(Boolean); log('locations', String(W.length), String(w.s)); const base = `&hoursBasis=estimated&dateBasis=completed&lines=all&sortBy=technician&descending=false`;
+  const cnt = d => { const c = d?.collection || []; return c.length + c.reduce((a, x) => a + (x.lines || []).length, 0); }; await Promise.all([['last_year', 'range=last_year'], ['custom', 'range=custom&start_date=2020-01-01&end_date=2026-12-31'], ['custom', 'range=custom&startDate=2020-01-01&endDate=2026-12-31'], ['this_year', 'range=this_year']].map(async ([p, q]) => { const r = await api('GET', `reporting/technician-pay-grouped/${p}?${q}&locations=${W.join(',')}${base}`); log(q, String(r.s), 'rows', String(cnt(r.d)), JSON.stringify(r.d?.window || r.d).slice(0, 250)); })); });
+await done();

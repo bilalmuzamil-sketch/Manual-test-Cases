@@ -1,0 +1,4 @@
+// Our own organization, look only: which rates does the report's Labor Rate filter offer, and does a customer's Default Labor Rate list hold one that belongs to no location?
+import { openB, A, T } from './orgb.mjs'; const k = await openB('ratefilter'), { page, log, step, text, shot, dlg } = k;
+await step('filter', async () => { await page.goto(A + '/workorders'); await page.waitForTimeout(3000); await page.locator('header, .q-header').getByText('Reports', { exact: true }).first().click(); await page.waitForTimeout(2500); await page.getByText('Technician Production', { exact: true }).filter({ visible: true }).first().click(); await page.waitForTimeout(3500); await page.getByText(/^Labor Rate:/).filter({ visible: true }).first().click(); await page.waitForTimeout(1500); log('RATES', (await page.locator('.q-menu:visible .q-item').allInnerTexts()).map(T)); await shot('filter'); });
+await k.done();
