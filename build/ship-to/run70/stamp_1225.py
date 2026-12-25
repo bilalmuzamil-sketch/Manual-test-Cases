@@ -3,6 +3,7 @@
 A test qualifies when its newest full script result since --since is a full pass (or its id is in --also: passed by hand, or a picture had to be looked at and was). Only that one line may change: checked before the write and on the read-back.
 Usage: python3 stamp_1225.py [--apply] [--also id,id] [--only id,id]   Before-texts: edits-1225/stamp-before.json"""
 import concurrent.futures as cf, glob, json, os, re, subprocess, sys
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 H = os.path.dirname(os.path.abspath(__file__)); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; NEW = 'Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.'
 RX = re.compile(r'Last checked against build v[\w.\-]+ \(QA site sv13430\) on \d+/\d+/2026\.'); SINCE = 1798189200   # 25 Dec 2026 09:00 UTC: v26.52.3-b97a067 has been on the site since about 08:40
 def c(m, u, b=None):
@@ -24,7 +25,7 @@ def do(i):
     if d['created_by'] == 2 or n != 1: return i, f'skipped: {n} lines'
     v = RX.sub(NEW, e); assert RX.sub('', v) == RX.sub('', e)
     if '--apply' not in sys.argv: return i, 'would stamp'
-    c('PATCH', f'/cases/{i}', {'expected': v}); z = case(i); same = z['expected'] == v and all(z[k] == d[k] for k in ('title', 'preconditions', 'steps')); return i, ('stamped' if same else 'READ BACK DIFFERS'), e
+    case_edit_guard.require(i, 'case text'); c('PATCH', f'/cases/{i}', {'expected': v}); z = case(i); same = z['expected'] == v and all(z[k] == d[k] for k in ('title', 'preconditions', 'steps')); return i, ('stamped' if same else 'READ BACK DIFFERS'), e
 with cf.ThreadPoolExecutor(6) as ex: R = list(ex.map(do, sorted(ok)))
 import collections; print(collections.Counter(r[1] for r in R)); [print(r[:2]) for r in R if 'skipped' in r[1] or 'DIFFERS' in r[1]]
 done = [int(r[0]) for r in R if r[1] == 'stamped']

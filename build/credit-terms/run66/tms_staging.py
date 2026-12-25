@@ -4,6 +4,7 @@ its run item is moved to the new case version, and it is marked Retest (status 4
 The Expected field is never sent (Rule 114). Usage: python3 tms_staging.py plan.json [--dry]
 plan.json: {"<run_item_id>": {"case_id": N, "feature": "QuickBooks", "comment_lines": [...], "pictures": [...], "line": optional precondition sentence, "head": optional first comment line}}"""
 import json, sys, subprocess, html
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 import os
 T = open('/tmp/tms/token').read().strip(); BASE = 'https://tms.shopview.com/api/v1'
 RUN = os.environ.get('RUN', '66'); BUILD = os.environ.get('BUILD', 'v26.48.1-ab5ea0b')  # 10 Dec 2026: settable for other runs (Bill To run 62); defaults keep run 66 as before
@@ -23,7 +24,7 @@ for iid, p in plan.items():
     title = c['title'] if c['title'].startswith('Staging - ') else 'Staging - ' + c['title']
     o = {'title': title, 'pre_head': pre[:160]}
     if not dry:
-        r = call('PATCH', f"/cases/{p['case_id']}", {'title': title, 'preconditions': pre}); o['patch'] = {k: (r.get('data', r) or {}).get(k) for k in ('title', 'version_no')} if isinstance(r.get('data', r), dict) else r
+        case_edit_guard.require(p['case_id'], 'title and set-up'); r = call('PATCH', f"/cases/{p['case_id']}", {'title': title, 'preconditions': pre}); o['patch'] = {k: (r.get('data', r) or {}).get(k) for k in ('title', 'version_no')} if isinstance(r.get('data', r), dict) else r
         after = call('GET', f"/cases/{p['case_id']}"); after = after.get('data', after); o['expected_unchanged'] = after.get('expected') == c.get('expected'); o['version'] = after.get('version_no')
         o['update_version'] = call('POST', f'/runs/{RUN}/items/update-version', {'case_ids': [int(p['case_id'])]})
         head = p.get('head') or ('Retest on Staging: ' + p['feature'] + ' is not enabled on this QA branch, so this test moves to the Staging environment')

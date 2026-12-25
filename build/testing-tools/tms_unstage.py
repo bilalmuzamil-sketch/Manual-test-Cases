@@ -6,6 +6,7 @@ new case version. Nothing else is sent — the Expected field is never touched (
 The result itself (Passed/Failed …) is posted separately (tms_plain_result.py), so the run shows why the test is back on the QA branch.
 Usage: RUN=62 python3 build/testing-tools/tms_unstage.py <case_id> [<case_id> …] [--dry]"""
 import json, os, re, subprocess, sys
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; RUN = os.environ.get('RUN', '62')
 def call(m, url, body=None):
     a = ['curl', '-s', '--max-time', '90', '-X', m, '-H', 'Authorization: Bearer ' + T, '-H', 'Accept: application/json']
@@ -22,7 +23,7 @@ for cid in [a for a in sys.argv[1:] if a.isdigit()]:
     pre = LINE.sub('', c.get('preconditions') or '', count=1); o.update(title_from=c['title'], title_to=title, pre_line_removed=pre != (c.get('preconditions') or ''))
     if title == c['title'] and not o['pre_line_removed']: print(json.dumps({**o, 'note': 'nothing to undo'})); continue
     if not dry:
-        r = call('PATCH', f'/cases/{cid}', {'title': title, 'preconditions': pre}); after = call('GET', f'/cases/{cid}'); after = after.get('data', after)
+        case_edit_guard.require(cid, 'title and set-up'); r = call('PATCH', f'/cases/{cid}', {'title': title, 'preconditions': pre}); after = call('GET', f'/cases/{cid}'); after = after.get('data', after)
         o.update(read_back=after.get('title'), ok=after.get('title') == title and not LINE.match(after.get('preconditions') or ''), expected_unchanged=after.get('expected') == c.get('expected'),
                  update_version=call('POST', f'/runs/{RUN}/items/update-version', {'case_ids': [int(cid)]}))
     print(json.dumps(o, ensure_ascii=False)[:500])

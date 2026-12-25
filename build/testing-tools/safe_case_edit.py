@@ -4,6 +4,7 @@ Guards: our case only (created_by 3), never Vladimir's (1); snapshot + history s
 read-back must equal what was sent; untouched fields must be byte-identical; automation flags unchanged.
 The served-page container scan (fr-view) is run separately before and after (served_page_scan.mjs)."""
 import sys, json, os
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 sys.path.insert(0, os.path.dirname(__file__)); import tr_client
 cid = int(sys.argv[1]); new = json.load(open(sys.argv[2]))
 OUT = os.path.join(os.path.dirname(sys.argv[2]))
@@ -26,6 +27,7 @@ def _clean(o):
     if isinstance(o, dict): return {k: _clean(v) for k, v in o.items()}
     return o
 json.dump(_clean({'case': before, 'history': hist}), open(os.path.join(OUT, f'C{cid}-before.json'), 'w'), indent=1)
+case_edit_guard.require(cid, 'case text')
 ust, ub = tr_client.post(f'update_case/{cid}', new)
 st3, after = tr_client.get(f'get_case/{cid}')
 res = {'case': cid, 'update_http': ust, 'sent': sorted(new)}

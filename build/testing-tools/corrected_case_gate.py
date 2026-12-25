@@ -6,7 +6,7 @@ The ledger build/corrected-cases.json keeps, per test, a fingerprint of the word
   before saying "corrected":   corrected_case_gate.py --check <id> [<id> …]        exit 0 = every test's present text was run and passed; 1 = names those that were not
   self-check, no network:      corrected_case_gate.py --selftest"""
 import concurrent.futures as cf, datetime, glob, hashlib, html, json, os, re, subprocess, sys
-WPR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'words-proved.json'); LED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'corrected-cases.json'); B = 'https://tms.shopview.com/api/v1'
+LED = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'corrected-cases.json'); B = 'https://tms.shopview.com/api/v1'
 SKIP = re.compile(r'^(Decision \d|Last checked|Partly checked|Not yet checked|AUTOMATION|Source|Based on|Not checked|Steps? \d+(?: (?:and|to|-) \d+)?:?$|\[img\]|Attached pictures|[\w.\-]+\.(?:png|jpg|pdf)$)')
 def words(lines): return [re.sub(r'\s+', ' ', l).strip() for l in lines if l.strip() and not SKIP.match(l.strip())]
 def plain(h): return [html.unescape(re.sub(r'<[^>]+>', '', p)) for p in re.split(r'</li>|</p>|</h\d>|<br\s*/?>|<ul>|<ol>|<li>|<p>', h or '')]
@@ -20,8 +20,6 @@ def why_not(j, looked=()):
     if j.get('stopped'): return 'stopped: ' + j['stopped'][:80]
     if 'text' not in j: return 'the result does not carry the text that was run'
     if not j.get('literal'): return 'not run literally (the script may have helped)'
-    pr = json.load(open(WPR)) if os.path.exists(WPR) else {}; sk = [k for k in j.get('skipped') or [] if not any(e['site'] == j.get('site') for e in pr.get(k, []))]
-    if sk: return 'the script made the records itself; these added words were never carried out by hand on ' + str(j.get('site')) + ': ' + ', '.join(sk)
     n = [x for x in j.get('notes') or [] if 'does NOT mention' in str(x) or 'no step so far mentions' in str(x)]
     if n: return str(n[0])[:140]
     if len(j['lines']) < sum(len(v) for v in j['text']['exp'].values()): return 'not every expected line was reached'
@@ -34,7 +32,7 @@ def main(a):
     if a[0] == '--selftest':
         ok = finger(['A'], ['B "x".'], ['C']) == finger(plain('<ul><li>A</li></ul>'), plain('<ol><li>B &#34;x&#34;.</li></ol>'), plain('<p><strong>Step 1:</strong></p><ul><li>C</li></ul><p>Last checked against build v1.</p>'))
         ok &= finger(['A'], ['B'], ['C']) != finger(['A'], ['B, then D'], ['C']); r = dict(text=dict(pre=['A'], steps=['B'], exp={'1': ['C']}), literal=True, notes=[], lines=[dict(step=1, st='ok', exp='C')])
-        ok &= why_not(r) == '' and bool(why_not({**r, 'literal': False})) and bool(why_not({**r, 'notes': ['step 1: the step does NOT mention it']})) and bool(why_not({**r, 'lines': [dict(step=1, st='fail', exp='C')]})) and bool(why_not({**r, 'lines': []})) and bool(why_not({**r, 'skipped': ['no such words'], 'site': 'x'})) and bool(why_not({**r, 'id': '7', 'lines': [dict(step=1, st='doubt', exp='C')]})) and why_not({**r, 'id': '7', 'lines': [dict(step=1, st='doubt', exp='C')]}, ['7']) == ''
+        ok &= why_not(r) == '' and bool(why_not({**r, 'literal': False})) and bool(why_not({**r, 'notes': ['step 1: the step does NOT mention it']})) and bool(why_not({**r, 'lines': [dict(step=1, st='fail', exp='C')]})) and bool(why_not({**r, 'lines': []})) and bool(why_not({**r, 'id': '7', 'lines': [dict(step=1, st='doubt', exp='C')]})) and why_not({**r, 'id': '7', 'lines': [dict(step=1, st='doubt', exp='C')]}, ['7']) == ''
         print('corrected_case_gate self-check', 'ok' if ok else 'FAILED'); return 0 if ok else 1
     if a[0] == 'record':
         arg = lambda n: a[a.index(n) + 1] if n in a else None; b = arg('--build'); assert b, '--build is needed'; n = 0

@@ -497,3 +497,5 @@ the Rule 27 tie), skills `00-COMMON-CORE.md` (×2) and `13-CROSS-SESSION-SAFETY.
 - 2026-12-25: **Rule 173** amended (clauses 10-11) and **Rule 174** added at the end of `RULES-61-ONWARD.md` (QA lead: "Make it a permanet rule to ensure that the tests you mark as pass, if a NEW tester runs them manually …"); index rows 173, 174; KNOWLEDGE-MAP row.
 
 - 2026-12-25: **Rule 175** added at the end of `RULES-61-ONWARD.md` (QA lead: "make it a rule for future that whenever a test requires these words to successfully run by a NEW tester these words should be added") — report tool `build/testing-tools/new_tester_report.py`; index row 175; KNOWLEDGE-MAP row; skill 18 pointer.
+
+- 2026-12-25: **Rules 174 and 175 REMOVED** on the QA lead's word ("remove the rules which you had created following my these prompts"), with their tools (`new_tester_report.py`, `words-proved.json`), guards and pointers. **Rule 176** added ("never edit any test case without my approval"): `case_edit_guard.py`, `case-edit-approvals.json`, index row and §1 bullet. The removed texts are only in git history (commit 146f54921 and earlier).

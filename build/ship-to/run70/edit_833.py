@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """edit_833.py — 24 Dec 2026, QA lead "yes, correct the long name test": 10005833 to PRD v41 S5-R2 (step 1 ends in "…", new step 2 full name on hover, old steps 2-3 become 3-4, waiting line gone). Before-text in edits-1224b/. Usage: python3 edit_833.py [--local] [--apply]"""
 import glob, html, json, os, re, subprocess, sys
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 H = os.path.dirname(os.path.abspath(__file__)); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
 def c(m, u, b=None):
     r = subprocess.run(['curl', '-s', '-m', '60', '-X', m, '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + (['-H', 'Content-Type: application/json', '--data', json.dumps(b)] if b is not None else []) + [B + u], capture_output=True, text=True); return json.loads(r.stdout)
@@ -16,7 +17,7 @@ x = x[:m.start()] + f'<p>{q(src)}</p><p>Last checked against build v26.52.2-9d4c
 body = {'steps': '<ol>' + ''.join(new) + '</ol>', 'expected': x}
 if '--apply' in sys.argv:
     json.dump({k: d.get(k) for k in ('id', 'title', 'preconditions', 'steps', 'expected', 'version_no')}, open(f'{H}/edits-1224b/{i}-before-v41.json', 'w'), indent=1)
-    c('PATCH', f'/cases/{i}', body); u = c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z); print(i, 'v', d['version_no'], '→', z['version_no'], 'read back', all(html.unescape(z[k]) == html.unescape(body[k]) for k in body), u)
+    case_edit_guard.require(i, 'case text'); c('PATCH', f'/cases/{i}', body); u = c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z); print(i, 'v', d['version_no'], '→', z['version_no'], 'read back', all(html.unescape(z[k]) == html.unescape(body[k]) for k in body), u)
 if '--local' in sys.argv:
     L = lambda h: [html.unescape(re.sub(r'<[^>]+>', '', y)).strip() for y in re.findall(r'<li>(.*?)</li>', h, re.S)]
     for f in glob.glob(f'{H}/../e2e/cases/*.json'):

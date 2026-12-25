@@ -160,7 +160,7 @@ def main(quick=False):
         check('results: Rule 135 failed-only comment', False, repr(e)[:160])
     # 7c3 · Rule 133 (2026-10-20): Failed/Retest/Blocked cases with a ticket carry "SV-n - " in their title; one prefix, kept current
     try:
-        sp3 = importlib.util.spec_from_file_location('ptt', f'{T}/prefix_ticket_titles.py'); ptt = importlib.util.module_from_spec(sp3); sp3.loader.exec_module(ptt)
+        sp3 = importlib.util.spec_from_file_location('ptt', f'{T}/prefix_ticket_titles.py'); ptt = importlib.util.module_from_spec(sp3); sp3.loader.exec_module(ptt); ptt.guard = type('G', (), {'approved': staticmethod(lambda c: True)})
         c3 = [ptt.titled('Lock note shows', ['SV-11545']) == 'SV-11545 - Lock note shows',
               ptt.titled('SV-11326 - Lock note shows', ['SV-11545']) == 'SV-11545 - Lock note shows',
               ptt.titled('Lock note shows', []) == 'Lock note shows',
@@ -199,7 +199,9 @@ def main(quick=False):
     rc, out = run(['python3', f'{T}/waiting_on_you.py', '--selftest']); check('gates: waiting_on_you refuses a message to the QA lead without the "Still waiting on you" list of every open item (Rule 166)', rc == 0, out[-200:])
     rc, out = run(['python3', f'{T}/qa_comment_gate.py', '--selftest']); check('gates: qa_comment_gate refuses a mixed-status, untagged or ask-less Blocked comment and accepts the SV-14105 shape (Rules 154/162)', rc == 0, out[-200:])
     rc, out = run(['python3', f'{T}/new_qa_gate.py', '--selftest']); check('gates: new_qa_gate refuses a Passed that leans on something the test does not say, or whose set-up was refused (Rule 171)', rc == 0, out[-200:])
-    rc, out = run(['python3', f'{T}/new_tester_report.py', '--selftest']); check('tools: new_tester_report names the gap each added line closes and leaves unchanged lines out (Rule 175)', rc == 0, out[-200:])
+    rc, out = run(['python3', f'{T}/case_edit_guard.py', '--selftest']); check('gates: case_edit_guard lets no test case be edited without his recorded yes (Rule 176)', rc == 0, out[-200:])
+    _w = re.compile(r"'PATCH'.{0,60}/cases/|post\(f?'update_case|/cases/\{c?id?\}', 'PATCH'"); _miss = [f for f in glob.glob(f'{T}/*.py') + glob.glob(f'{T}/../ship-to/run70/*.py') if _w.search(open(f, errors='replace').read()) and 'case_edit_guard' not in open(f).read() and 'edit_1225.py' not in open(f).read() and 'selftest' not in f]
+    check('gates: every tool that writes a test case asks case_edit_guard first (Rule 176)', not _miss, str(_miss))
     rc, out = run(['python3', f'{T}/corrected_case_gate.py', '--selftest']); check('gates: corrected_case_gate counts a corrected test only when its present words were run again and passed (Rule 173)', rc == 0, out[-200:])
     rc, out = run(['python3', f'{T}/genuine_gate.py', '--selftest']); check('gates: genuine_gate refuses each Obsolete cause C1-C11 and accepts a complete form (QA lead 10 Dec 2026)', rc == 0, out[-200:])
     with tempfile.NamedTemporaryFile('w', suffix='.md', delete=False) as fb: fb.write('Why: the earlier search found none. Most likely the deploy finished after it looked.\n'); bad = fb.name

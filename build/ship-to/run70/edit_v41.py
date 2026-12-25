@@ -2,6 +2,7 @@
 """edit_v41.py — 24 Dec 2026, Chris's answers 58 and 59 (PRD v41): 10007811 step 22 (one red message at the bottom right, window stays open; QA lead's yes "1. A"), 10007910/10007911 steps 5 and 7 (grey earlier Ship To with a loading ring while offline; needs the QA lead's yes first). Before-texts in edits-1224b/.
 Usage: python3 edit_v41.py [--local | --apply] <ids…>   --local = only e2e/cases/*.json"""
 import glob, html, json, os, re, subprocess, sys
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 H = os.path.dirname(os.path.abspath(__file__)); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
 def c(m, u, b=None):
     r = subprocess.run(['curl', '-s', '-m', '60', '-X', m, '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + (['-H', 'Content-Type: application/json', '--data', json.dumps(b)] if b is not None else []) + [B + u], capture_output=True, text=True); return json.loads(r.stdout)
@@ -30,5 +31,5 @@ for i in [a for a in sys.argv[1:] if a.isdigit()]:
             if hit: hit[0]['exp'] = {n: L(z) for n, z in re.findall(r'Step (\d+):</strong></p>(.*?)(?=<p><strong>Step|\Z)', b['expected'], re.S)}; json.dump(J, open(f, 'w'), indent=1, ensure_ascii=False); print(i, 'local', os.path.basename(f))
     elif '--apply' in sys.argv:
         json.dump({k: d.get(k) for k in ('id', 'title', 'preconditions', 'steps', 'expected', 'version_no')}, open(f'{H}/edits-1224b/{i}-before-v41.json', 'w'), indent=1)
-        c('PATCH', f'/cases/{i}', b); u = c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z); print(i, 'v', d['version_no'], '→', z['version_no'], 'read back', html.unescape(z['expected']) == html.unescape(b['expected']), u)
+        case_edit_guard.require(i, 'case text'); c('PATCH', f'/cases/{i}', b); u = c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z); print(i, 'v', d['version_no'], '→', z['version_no'], 'read back', html.unescape(z['expected']) == html.unescape(b['expected']), u)
     else: print(i, b['expected'][-900:])

@@ -2,6 +2,7 @@
 """edit_w30.py — 24 Dec 2026, QA lead "1. a 2. a 3. A 4. A" (W30): 10005678 becomes a screen test, "PDF" → "printed invoice" in 10005777, the red "Not found" in 10006555. Before-texts in edits-1224b/, read back, run version updated.
 Usage: python3 edit_w30.py [--apply | --local]   --local = only e2e/cases/*.json"""
 import glob, html, json, os, re, subprocess, sys
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 H = os.path.dirname(os.path.abspath(__file__)); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
 def c(m, u, b=None):
     r = subprocess.run(['curl', '-s', '-m', '60', '-X', m, '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + (['-H', 'Content-Type: application/json', '--data', json.dumps(b)] if b is not None else []) + [B + u], capture_output=True, text=True); return json.loads(r.stdout)
@@ -30,5 +31,5 @@ for i in ('10005678', '10005777', '10006555'):
             if hit: hit[0].update(title=g('title'), pre=L(g(P)), steps=L(g(S)), exp={n: L(z) for n, z in re.findall(r'Step (\d+):</strong></p>(.*?)(?=<p><strong>Step|\Z)', g(X), re.S)}); json.dump(J, open(f, 'w'), indent=1, ensure_ascii=False); print(i, 'local', os.path.basename(f))
     elif '--apply' in sys.argv:
         json.dump({k: d.get(k) for k in ('id', 'title', P, S, X, 'version_no')}, open(f'{H}/edits-1224b/{i}-before-w30.json', 'w'), indent=1)
-        c('PATCH', f'/cases/{i}', b); u = c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z); print(i, 'v', d['version_no'], '→', z['version_no'], 'read back', all(html.unescape(z[k]) == html.unescape(v) for k, v in b.items()), u)
+        case_edit_guard.require(i, 'case text'); c('PATCH', f'/cases/{i}', b); u = c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z); print(i, 'v', d['version_no'], '→', z['version_no'], 'read back', all(html.unescape(z[k]) == html.unescape(v) for k, v in b.items()), u)
     else: print(i, json.dumps(b, ensure_ascii=False)[:1500])

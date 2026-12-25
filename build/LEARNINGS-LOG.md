@@ -629,6 +629,12 @@
 - A wait loop `pgrep -f "x r9a"` inside a command whose own text holds "x r9a" waits for itself for ever: wait on the status file's DONE line instead. `find /` hangs here: never search the whole disk.
 #staging #ship-to #rehearsal #before-data #remit-to #apar
 
+## L0976 — 2026-12-25 — No test case is edited without the QA lead's yes; two rules of the same day removed again
+- Rules 174 (every Passed proved by a newcomer) and 175 (words for a new tester, with a report) are gone, tools and guards too. L0971 to L0974 stay as facts about the site, not as orders.
+- Rule 176: every edit of a test, also the ticket number in a title and the "Last checked" line, is proposed first. `case_edit_guard.py approve --ids … --what … --words "<his answer>"` records his yes; all edit tools stop without it.
+- A rule taken from his words is written as small as his words. I turned one sentence into nine clauses and then rewrote 481 tests on the strength of it.
+#rules #approval #test-case-edit #guard #rule-176
+
 ## L0975 — 2026-12-25 — The test library keeps every version: put any number of tests back to any moment; and do not reword hundreds of passed tests in one go
 - `GET /cases/<id>/versions` lists number and time, `/cases/<id>/versions/<n>` gives the full text. `ship-to/run70/versions_all.py`, then `revert_to.py <UTC time> [--apply]`: saves the present text, puts back title, set-up, steps and expected, reads back; run results stay. 486 tests in about 4 minutes.
 - The library limits the number of requests: 8 at a time gave cut-off answers and 189 unread; 4 at a time with a retry worked. Never treat an empty answer as "no text".
@@ -641,24 +647,24 @@
 - A new customer without a contact is not found in New Work Order. Create Invoice on a part sale is grey until the part is picked.
 - When he says "on Staging you must …", it waits for Staging; do now only what he asked to recheck.
 - Hands in a browser: `testing-tools/newcomer/serve.mjs` + `b.mjs`, bare records with `ship-to/e2e/tests/91-hand-records.spec.ts`.
-#wording #newcomer #invoice #part-sale #payment #rule-175 #ship-to
+#wording #newcomer #invoice #part-sale #payment #ship-to
 
 ## L0973 — 2026-12-25 — 481 tests got words for a new tester; the report shows other sessions what to add and where; Staging's default tax is HST 13%
 - The findings of the readers became 17 kinds of gap; the same words for the same gap, written by script in 45 seconds (six writers side by side), read back, all run results unchanged. `new_tester_report.py` compares before and now and names the kind of gap; use its KINDS list on any suite.
 - What Dipesh did on sv13430 (Slack, #fs-bill-to-ship-to 23 Dec and his chat 24 Dec): paid work orders S13430-20918, -20950, -21557 set back to Complete with invoice and payment kept; "Old Canada Texas" address added to Test-SV-13430 Shop A; the tax of "ZZAUTOTEST Spare Location" emptied. Staging needs the same (draft in his chat). The location is made: `ship-to/e2e/tests/87-spare-location.spec.ts`.
 - On Staging the company default tax is HST 13% (not GST); `rules09.ts` now puts back whichever tax was the default before. We can change the default ourselves (`orgDefault`), so no developer is needed for that. `tests/88-tax-state.spec.ts` prints the state.
 - An approval question to the QA lead that says "once each passes" and his answer "do not run them on the QA branch this time, we do that part on staging" = write now, prove on Staging.
-#wording #newcomer #report #rule-175 #ship-to #staging #tax
+#wording #newcomer #report #ship-to #staging #tax
 
 ## L0972 — 2026-12-25 — Wording from newcomers: one proposal script per round on a frozen base; Staging has no old "Complete with a Paid invoice" work order
 - `ship-to/run70/edit_1225c.py` reads the texts from `edits-1225/base-c` (a frozen copy), never from `e2e/cases`: once the proposed text is loaded there, a second run no longer finds the old words. It is laid on top of approved wording not written yet (proposed-b). `wording_sheet.py` makes the before/after sheet for the QA lead.
 - Sentences that only help a person prepare the records (who makes them, how to make a one-off address, how to leave an invoice unpaid) are taken out before the script rules read the text (`HELP` / `plain()` in `ship-to/e2e/engine.ts`); the saved result keeps the full text, so the corrected-case gate still compares it. `gaps.sh` before and after: no new unread step.
 - Searched on Staging (read only, `tests/86-old-complete-paid.spec.ts`): all 318 Complete work orders at Lethbridge and the 200 oldest at Heavy Duty (March 2025 to 22 Sept 2026) have no invoice. So 10005698 and 10006539 need a developer there; 10005594 and 10005906 too. The work order list follows the location in `x-location-id`; the list row's `invoicedDate` is empty for Complete, `/api/work-orders/view/<id>` shows `invoice_id`.
-#wording #newcomer #staging #ship-to #rule-174 #rule-157
+#wording #newcomer #staging #ship-to #rule-157
 
 ## L0971 — 2026-12-25 — Before a big run: does a run that is already planned prove the same thing? (the QA lead had to tell me)
-- I was re-running hundreds of tests on the test site and had newcomers working by hand there, one hour before the same tests run on Staging anyway. The plan already said "literal mode". Fold a new need into the planned run; now do only what must be ready before it. Rule 174 clauses 6-9; `lanes_new_tester.sh` asks WHY_NOW above 20 tests.
+- I was re-running hundreds of tests on the test site and had newcomers working by hand there, one hour before the same tests run on Staging anyway. The plan already said "literal mode". Fold a new need into the planned run; now do only what must be ready before it.
 - Do not edit a shell script while it runs: bash reads it on the go, and the last part (the tests that switch a setting) was silently lost.
 - "--looked" is only for lines I have seen fulfilled on the picture; 10005829 step 2 was covered by the New Line window and was taken back.
-#planning #piggyback #staging #rule-174 #rule-79
+#planning #piggyback #staging #rule-79
 

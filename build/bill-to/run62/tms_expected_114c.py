@@ -3,6 +3,7 @@ for that named case (first use: 10006520 step 6 → PRD v35 S16-E1, QA lead "A",
 keeps title/preconditions/steps byte-identical, refreshes the run item to the new case version and proves the item's results survived.
 Usage: /usr/bin/python3 tms_expected_114c.py <case_id> <run_id> <new_expected.html> [run_item_id]"""
 import json, subprocess, sys
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
 def c(a):
     r = subprocess.run(['curl', '-s', '--max-time', '60', '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + a, capture_output=True, text=True)
@@ -13,7 +14,7 @@ cs = c([f'{B}/cases/{cid}']); cs = cs.get('data', cs); assert cs.get('created_by
 items = c([f'{B}/runs/{run}/items?case_id={cid}']); items = items.get('data', items)
 item = [i for i in (items if isinstance(items, list) else []) if i.get('case_id') == int(cid)] or ([{'id': int(sys.argv[4])}] if len(sys.argv) > 4 else [])
 before = {i['id']: len((c([f'{B}/run-items/{i["id"]}/results']).get('data') or [])) for i in item}
-p = c(['-X', 'PATCH', '-H', 'Content-Type: application/json', '--data', json.dumps({'expected': newexp}), f'{B}/cases/{cid}'])
+case_edit_guard.require(cid, 'expected result'); p = c(['-X', 'PATCH', '-H', 'Content-Type: application/json', '--data', json.dumps({'expected': newexp}), f'{B}/cases/{cid}'])
 uv = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'case_ids': [int(cid)]}), f'{B}/runs/{run}/items/update-version'])
 cs2 = c([f'{B}/cases/{cid}']); cs2 = cs2.get('data', cs2)
 after = {i: len((c([f'{B}/run-items/{i}/results']).get('data') or [])) for i in before}

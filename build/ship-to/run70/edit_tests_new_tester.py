@@ -3,6 +3,7 @@
 Ship To (run 70), Bill To (run 62), Credit Terms (run 66). Each change is an exact replacement that must match once; Vladimir's (2) and Automated (3) cases are refused; before-texts saved in edits-1224b/; read back.
 Usage: python3 edit_tests_new_tester.py [--apply | --local] [--old = Bill To + Credit Terms] [ids…]   --local = change only e2e/cases/*.json, to try the script on the new words before the test is touched"""
 import glob, html, json, os, re, subprocess, sys
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 H = os.path.dirname(os.path.abspath(__file__)); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; AP = '--apply' in sys.argv; LOC = '--local' in sys.argv; ONLY = [a for a in sys.argv[1:] if a.isdigit()]
 def c(m, u, b=None):
     r = subprocess.run(['curl', '-s', '-m', '60', '-X', m, '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + (['-H', 'Content-Type: application/json', '--data', json.dumps(b)] if b is not None else []) + [B + u], capture_output=True, text=True)
@@ -109,6 +110,6 @@ def main():
         if LOC: local(d, body); continue
         if not AP: print(i, 'ok', list(body)); continue
         os.makedirs(f'{H}/edits-1224b', exist_ok=True); json.dump({k: d.get(k) for k in ('id', 'title', P, S, X, 'version_no')}, open(f'{H}/edits-1224b/{i}-before.json', 'w'), indent=1)
-        c('PATCH', f'/cases/{i}', body); u = c('POST', f'/runs/{run(i) if old else 70}/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z)
+        case_edit_guard.require(i, 'case text'); c('PATCH', f'/cases/{i}', body); u = c('POST', f'/runs/{run(i) if old else 70}/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z)
         print(i, 'v', d['version_no'], '→', z.get('version_no'), 'read back', all(html.unescape(z.get(k) or '') == html.unescape(v) for k, v in body.items()), '| run', str(u)[:80])
 if __name__ == '__main__': main()

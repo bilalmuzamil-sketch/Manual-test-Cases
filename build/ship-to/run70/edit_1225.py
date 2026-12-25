@@ -4,7 +4,9 @@
 stamp_1225.py, only for tests that passed again. Before-texts in edits-1225/, read back, run 70 version updated. Usage: python3 edit_1225.py [--apply] [--only id,id]"""
 import html, json, os, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; O = f'{H}/edits-1225'; os.makedirs(O, exist_ok=True)
+sys.path.insert(0, f'{H}/../../testing-tools'); import case_edit_guard   # Rule 176: every edit script of this folder writes through c() below
 def c(m, u, b=None):
+    if m == 'PATCH' and u.startswith('/cases/'): case_edit_guard.require(u.split('/')[2], 'case text')
     r = subprocess.run(['curl', '-s', '-m', '60', '-X', m, '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + (['-H', 'Content-Type: application/json', '--data', json.dumps(b)] if b is not None else []) + [B + u], capture_output=True, text=True).stdout
     return json.loads(r) if r.strip() else {}
 def case(i): d = c('GET', f'/cases/{i}'); return d.get('data', d)

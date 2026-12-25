@@ -20,6 +20,7 @@ Only the title is sent (update_case {title}), so the escaping-container trap of 
 read back and logged. push_results_to_run.py calls prefix_case() for every non-Passed result it posts with a ticket link.
 """
 import argparse, datetime, json, os, re, sys
+import os as _o, sys as _s; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import case_edit_guard as guard
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 KEY = re.compile(r'\bSV-\d{3,6}\b')
@@ -51,6 +52,7 @@ def unprefix_case(t, case_id, include_automated=False, dry=False):
         return {**row, 'held': 'Automated — needs the QA lead\'s go-ahead, then tell Vlad (Rules 71/65)'}
     if dry:
         return {**row, 'would': new}
+    if not guard.approved(case_id): return {**row, 'held': 'title not changed: the QA lead has not approved this edit (Rule 176)', 'would': new}
     s2, _ = t.post('update_case/%d' % case_id, {'title': new})
     s3, b = t.get('get_case/%d' % case_id)
     return {**row, 'new': new, 'http': s2, 'readBack': b.get('title'), 'verified': b.get('title') == new,
@@ -86,6 +88,7 @@ def prefix_case(t, case_id, keys, include_automated=False, dry=False):
         return {**row, 'held': 'Automated — needs the QA lead\'s go-ahead, then tell Vlad (Rules 71/65)'}
     if dry:
         return {**row, 'would': new}
+    if not guard.approved(case_id): return {**row, 'held': 'title not changed: the QA lead has not approved this edit (Rule 176)', 'would': new}
     s2, _ = t.post('update_case/%d' % case_id, {'title': new})
     s3, b = t.get('get_case/%d' % case_id)
     return {**row, 'new': new, 'http': s2, 'readBack': b.get('title'), 'verified': b.get('title') == new,

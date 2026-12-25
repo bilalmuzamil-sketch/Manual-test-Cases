@@ -3,6 +3,7 @@
 and the two that follow Chris Ward's answer to question 52 (requirements v40 S7-R10; Rule 153). Each change is an exact replacement that must match once; Vladimir's (1) and Automated (3) cases
 are refused; the run item moves to the new version and the case is read back. Usage: python3 edit_tests.py [--apply] [ids…] (without --apply: shows what would change)"""
 import json, subprocess, sys, html
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; AP = '--apply' in sys.argv; ONLY = [a for a in sys.argv[1:] if a.isdigit()]
 def c(m, u, b=None):
     r = subprocess.run(['curl', '-s', '-m', '60', '-X', m, '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + (['-H', 'Content-Type: application/json', '--data', json.dumps(b)] if b is not None else []) + [B + u], capture_output=True, text=True)
@@ -46,5 +47,5 @@ for i, ch in E.items():
     if bad: print(i, 'NOT CHANGED — text not found once:', bad); continue
     if not AP: print(i, 'ok', list(body)); continue
     json.dump({k: d.get(k) for k in ('id', 'title', 'steps', 'expected', 'version_no')}, open(f'/home/user/Manual-test-Cases/build/ship-to/run70/edits-1224/{i}-before.json', 'w'), indent=1)
-    p = c('PATCH', f'/cases/{i}', body); u = c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z)
+    case_edit_guard.require(i, 'case text'); p = c('PATCH', f'/cases/{i}', body); u = c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = c('GET', f'/cases/{i}'); z = z.get('data', z)
     print(i, 'v', d['version_no'], '→', z.get('version_no'), 'read back', all(html.unescape(z.get(k) or '') == html.unescape(v) for k, v in body.items()), '| run', str(u)[:100])

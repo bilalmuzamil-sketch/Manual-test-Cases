@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""edit_1225c.py — 25 Dec 2026, Rule 174: wording from the newcomer readings of ALL Ship To tests (ship-to/newcomer/reading-part1..5.md). PROPOSAL until the QA lead says yes; then run literally in the Staging run
+"""edit_1225c.py — 25 Dec 2026: wording from the newcomer readings of ALL Ship To tests (ship-to/newcomer/reading-part1..5.md). PROPOSAL until the QA lead says yes; then run literally in the Staging run
 (proposed_cases.py edits-1225/proposed-c.json) and written by apply_passed.py main --script edit_1225c.py --apply. Usage: python3 edit_1225c.py [-v] [--only id,id] [--apply]"""
 import collections, glob, html, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); A = '--apply' in sys.argv; V = '-v' in sys.argv; ONLY = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None

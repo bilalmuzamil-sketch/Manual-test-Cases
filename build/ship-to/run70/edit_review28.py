@@ -2,6 +2,7 @@
 """edit_review28.py — 24 Dec 2026, QA lead "yes, make all the corrections and mark C10006555 Failed": the build verification session's 28-test check. Wording (12 tests) + folder moves (16 tests); before-texts in edits-review28/, read back, run 70 version updated.
 Usage: python3 edit_review28.py [--apply] [--moves]"""
 import html, json, os, re, subprocess, sys
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 H = os.path.dirname(os.path.abspath(__file__)); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; O = f'{H}/edits-review28'; os.makedirs(O, exist_ok=True)
 def c(m, u, b=None):
     r = subprocess.run(['curl', '-s', '-m', '60', '-X', m, '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json'] + (['-H', 'Content-Type: application/json', '--data', json.dumps(b)] if b is not None else []) + [B + u], capture_output=True, text=True).stdout
@@ -21,7 +22,7 @@ for i, f in ({} if '--moves' in sys.argv else W).items():
     d = case(i); assert d['created_by'] != 2 and d['automation_status'] != 3; n = f(d['expected'])
     if not A: print(i, 'v', d['version_no'], 'ready'); continue
     json.dump({k: d.get(k) for k in ('id', 'title', 'section_id', 'preconditions', 'steps', 'expected', 'version_no')}, open(f'{O}/{i}-before.json', 'w'), indent=1)
-    c('PATCH', f'/cases/{i}', {'expected': n}); c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = case(i); print(i, 'v', d['version_no'], '→', z['version_no'], 'read back', html.unescape(z['expected']) == html.unescape(n))
+    case_edit_guard.require(i, 'case text'); c('PATCH', f'/cases/{i}', {'expected': n}); c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = case(i); print(i, 'v', d['version_no'], '→', z['version_no'], 'read back', html.unescape(z['expected']) == html.unescape(n))
 if '--moves' in sys.argv:
     for i, s in M.items():
         d = case(i); r = c('POST', f'/cases/{i}/move', {'section_id': s}) if A else {}; z = case(i); print(i, d['section_id'], '→', z['section_id'], 'want', s, z['section_id'] == s, 'v', z['version_no'], '' if z['section_id'] == s else json.dumps(r)[:200])

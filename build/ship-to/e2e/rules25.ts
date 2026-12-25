@@ -1,4 +1,4 @@
-// rules25.ts — 25 Dec 2026, Rule 174: rules for the wording proposed after newcomers read every Ship To test (run70/edit_1225c.py): opening the Ship To list again after a save, opening the Finance tab before printing.
+// rules25.ts — 25 Dec 2026: rules for the wording proposed after newcomers read every Ship To test (run70/edit_1225c.py): opening the Ship To list again after a save, opening the Finance tab before printing.
 import * as H from './st.js'; import { S, X, find, first } from './engine.js'; import { tabTo } from './rules05.js';
 const top = (r: RegExp, f: (x: X, m: RegExpMatchArray, n: number) => Promise<unknown>) => first.S.unshift([r, f]);
 const base = async (x: X, t: string, n: number) => { const g = find(S, t); if (!g) throw new Error('no rule for: ' + t); await g.f(x, g.m, n); };

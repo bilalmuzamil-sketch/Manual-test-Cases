@@ -17,6 +17,7 @@ Never touched: Vladimir Tomovic's cases (TMS user 2; TestRail user 1 — Rule 38
 Token: /tmp/tms/token (never committed). Log: build/testing-tools/logs/tms_prefix_sweep-<run>-<utc>.json
 """
 import argparse, datetime, json, os, re, subprocess, sys, time
+import os as _o, sys as _s; _s.path.insert(0, _o.path.join(_o.popen('git rev-parse --show-toplevel').read().strip(), 'build/testing-tools')); import case_edit_guard
 B = 'https://tms.shopview.com/api/v1'; KEY = re.compile(r'\bSV-\d{3,6}\b'); PFX = re.compile(r'^\s*SV-\d{3,6}(?:\s*,\s*SV-\d{3,6})*\s*-\s+')
 NONPASS = {2: 'blocked', 4: 'retest', 5: 'failed'}; VLADIMIR = {2}
 FOLLOW = re.compile(r'Follow the status here\W+(?:https?://\S*?/browse/)?(SV-\d{3,6})'); MENTIONED = {}
@@ -59,7 +60,7 @@ def main():
         elif cs.get('automation_status') == 3 and not a.include_automated: row['skip'] = 'automated - needs the QA lead (Rule 71)'
         elif cs.get('title') != title and PFX.sub('', cs.get('title', '')) != base: row['skip'] = 'case title changed since the run pinned it - check by hand'
         elif not a.dry_run:
-            exp = cs.get('expected'); p = c(f'/cases/{cid}', 'PATCH', {'title': want}); p = p.get('data', p)
+            case_edit_guard.require(cid, 'ticket number in the title'); exp = cs.get('expected'); p = c(f'/cases/{cid}', 'PATCH', {'title': want}); p = p.get('data', p)
             uv = c(f'/runs/{a.run}/items/update-version', 'POST', {'case_ids': [cid]}); cs2 = c(f'/cases/{cid}'); cs2 = cs2.get('data', cs2)
             row.update(read_back=cs2.get('title'), ok=cs2.get('title') == want, expected_unchanged=cs2.get('expected') == exp, update_version=str(uv)[:80]); changed += row['ok']; time.sleep(0.5)
         log.append(row); print(json.dumps(row, ensure_ascii=False)[:400])
