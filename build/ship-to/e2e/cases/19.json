@@ -305,7 +305,7 @@
    "The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.",
    "Have a tax created for this test, \"ST-S13-11 Unmatched\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on. Do not match it to anything under \"ShopView Taxes\" on Settings → QuickBooks: an invoice with a tax that is matched to nothing cannot be sent.",
    "Have a customer created for this test, \"ST-S13-11 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S13-11 Yard\" (1311 Ellis Street, Kelowna, British Columbia V1Y 8F2) with Taxes \"ST-S13-11 Unmatched\".",
-   "Have a work order for \"ST-S13-11 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S13-11 Yard\", Complete and ready to invoice (work order ST-S13-11)."
+   "Have a work order for \"ST-S13-11 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S13-11 Yard\", Complete and ready to invoice (work order ST-S13-11). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)"
   ],
   "steps": [
    "Open work order ST-S13-11's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
@@ -351,7 +351,7 @@
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a tax created for this test, \"ST-V35-9 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V35-9 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-9 Yard\" (3509 Water Street, Kelowna, British Columbia V1Y 9S9) with Taxes \"ST-V35-9 HST\".",
-   "Have a work order for \"ST-V35-9 Shop\" created for this test with one line carrying one part sold at $100.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-V35-9).",
+   "Have a work order for \"ST-V35-9 Shop\" created for this test with one line carrying one part sold at $100.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-V35-9). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
    "Work order ST-V35-9 has a work order discount of $150.00, larger than its $100.00 subtotal: from the work order's menu, \"Add Work Order Fee / Discount\", Type \"Discount\", Calculation type \"Flat Amount\", Amount 150.00, then \"Add Discount\".",
    "This check needs a Ship To change that is still saving when \"Continue\" is clicked, which a tester cannot time by hand."
   ],
@@ -374,7 +374,7 @@
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a tax created for this test, \"ST-V35-10 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V35-10 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-10 Yard\" (3510 Water Street, Kelowna, British Columbia V1Y 9S8) with Taxes \"ST-V35-10 HST\".",
-   "Have two work orders for \"ST-V35-10 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V35-10-1 and ST-V35-10-2).",
+   "Have two work orders for \"ST-V35-10 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V35-10-1 and ST-V35-10-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
    "This check needs a Ship To change that is still saving when \"Continue\" is clicked and then fails, or loses its connection, which a tester cannot cause by hand."
   ],
   "steps": [
@@ -401,7 +401,7 @@
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V35-16 Shop\", with a saved Ship To address \"ST-V35-16 Yard\" at 1316 Ellis Street, Address 2 \"Unit 5\", Kelowna, British Columbia V1Y 8F6, Canada.",
-   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-16 Shop\", created for this test with Ship To \"ST-V35-16 Yard\", invoiced and sent to QuickBooks (work order ST-V35-16-1, part sale ST-V35-16-2).",
+   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-16 Shop\", created for this test with Ship To \"ST-V35-16 Yard\", invoiced and sent to QuickBooks (work order ST-V35-16-1, part sale ST-V35-16-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
    "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the credit memo's own data."
   ],
   "steps": [
@@ -430,7 +430,7 @@
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V35-17 Shop\", with a saved Ship To address \"ST-V35-17 Yard\" at 9 Frank H Ogawa Plaza, Address 2 \"Unit 5\", Oakland, California 94612, United States.",
-   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-17 Shop\", created for this test with Ship To \"ST-V35-17 Yard\", invoiced and sent to QuickBooks (work order ST-V35-17-1, part sale ST-V35-17-2).",
+   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-17 Shop\", created for this test with Ship To \"ST-V35-17 Yard\", invoiced and sent to QuickBooks (work order ST-V35-17-1, part sale ST-V35-17-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
    "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the credit memo's own data."
   ],
   "steps": [
@@ -458,7 +458,7 @@
    "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-V37-9 Shop\", with a saved Ship To address \"ST-V37-9 Yard\" (3709 Water Street, Kelowna, British Columbia V1Z 3B9).",
-   "Have a work order and a part sale for \"ST-V37-9 Shop\" created for this test, each with one part sold at $100.00 and no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (work order ST-V37-9-1, part sale ST-V37-9-2).",
+   "Have a work order and a part sale for \"ST-V37-9 Shop\" created for this test, each with one part sold at $100.00 and no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (work order ST-V37-9-1, part sale ST-V37-9-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. Click \"Authorize\", then \"Pick\" on the part, or \"Create Invoice\" stays grey.)",
    "This check needs a Ship To change that fails to save, which a tester cannot cause by hand."
   ],
   "steps": [
@@ -503,7 +503,7 @@
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V37-17 Shop\", with a saved Ship To address \"ST-V37-17 Yard\" at 3717 Ellis Street, Address 2 \"Unit 7\", Kelowna, British Columbia V1Z 3C7, Canada.",
-   "Have a work order for \"ST-V37-17 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-17 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-17).",
+   "Have a work order for \"ST-V37-17 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-17 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-17). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
    "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the record's own data."
   ],
   "steps": [
@@ -548,7 +548,7 @@
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
    "Have a customer created for this test, \"ST-V37-18 Shop\", with a saved Ship To address \"ST-V37-18 Yard\" at 10 Frank H Ogawa Plaza, Address 2 \"Unit 7\", Oakland, California 94612, United States.",
-   "Have a work order for \"ST-V37-18 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-18 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-18).",
+   "Have a work order for \"ST-V37-18 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-18 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-18). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
    "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the record's own data."
   ],
   "steps": [
@@ -593,7 +593,7 @@
    "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a tax created for this test, \"ST-V38-3 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V38-3 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V38-3 Yard\" (3803 Water Street, Kelowna, British Columbia V1Z 4A3) with Taxes \"ST-V38-3 HST\".",
-   "Have two work orders for \"ST-V38-3 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V38-3-1 and ST-V38-3-2).",
+   "Have two work orders for \"ST-V38-3 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V38-3-1 and ST-V38-3-2). (Take a part that is in stock: type \"filter\" in Part Number and pick one whose Inventory Qty is not 0. A part from a vendor would have to be received first.)",
    "This check needs a Ship To change that is still saving when \"Continue\" is clicked and then fails, or loses its connection, which a tester cannot cause by hand."
   ],
   "steps": [
