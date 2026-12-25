@@ -1,5 +1,6 @@
 # Ship To on Staging — ready list (24 Dec 2026)
 **25 Dec 2026, QA lead: check every hour, start by itself and unattended when Ship To is there, stop the hourly check then.** (scheduled task "Is Ship To on Staging yet? (hourly)", trig_01PBi2dwoCKqLwCeuXUCFWEX)
+**26 Dec 00:31 his time: hourly check OFF until the morning on his word ("Stop tye hourly check until morning"); a one-time task turns it on again at 07:00 his time.**
 
 **Is it there yet?** `bash build/ship-to/stg/shipto_on_staging.sh` (20 s, last line SHIP TO: YES|NO). 24 Dec 14:42 UTC, v26.52.3-236367c: **0 of 1,117 files, not there**.
 
