@@ -1,0 +1,10 @@
+// Settings > Settings > Work Orders: Internal Work Orders off, Save Settings; Reports menu read; on again at once, saved, menu read again.
+import { open, T } from './common.mjs'; const k = await open('p97', '/workorders'), { page, step, log, done } = k; const H = `https://${process.env.BR}.qa.shopview.com`;
+page.on('response', async r => { if (r.request().method() !== 'GET' && /setting|internal/.test(r.url()) && r.status() !== 204) log('CALL', r.request().method(), r.url().split('/api/')[1]?.slice(0, 80), r.status()); });
+const go = async () => { await page.goto(H + '/workorders'); await page.waitForTimeout(3500); await k.settings('Settings'); await page.waitForTimeout(1500); await page.getByText('Settings', { exact: true }).filter({ visible: true }).last().click(); await page.waitForTimeout(3500); await page.locator('.q-page-container .q-tab').filter({ hasText: /^\s*Work Orders\s*$/ }).first().click(); await page.waitForTimeout(5000); };
+const sw = () => page.locator('[data-test-id=input_internal_work_orders]').first(); const st = async () => (await sw().getAttribute('aria-checked')) ?? (await sw().locator('[aria-checked]').first().getAttribute('aria-checked'));
+const menu = async () => { await page.goto(H + '/workorders'); await page.waitForTimeout(3500); await k.hdr.getByText('Reports', { exact: true }).first().click(); await page.waitForTimeout(1500); const t = T(await page.locator('body').innerText()); return (t.match(/PERFORMANCE.*?PARTS/i) || [''])[0]; };
+const set = async v => { await go(); log('IS', await st()); if (await st() !== v) { await sw().click(); await page.waitForTimeout(1200); log('ASKS', await k.popt(300)); await page.locator('button:visible').filter({ hasText: 'Save Settings' }).click(); await page.waitForTimeout(3500); log('SAID', await k.popt(200)); } };
+await step('off', async () => { await set('false'); log('MENU', await menu()); });
+await step('on', async () => { await set('true'); await go(); log('NOW', await st()); log('MENU', await menu()); });
+await done();

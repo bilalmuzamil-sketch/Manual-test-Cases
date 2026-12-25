@@ -1,0 +1,4 @@
+// Work order 2: Mark Reviewed > Receive Parts: what the window asks for a part typed by hand (vendor, part number, invoice number).
+import { open, T } from './common.mjs'; import { S } from './fin.mjs'; const k = await open('p49', '/workorders'), { page, step, log, done } = k;
+await step('recv', async () => { await page.goto(`https://${process.env.BR}.qa.shopview.com/workorders/${S.wo2}/finance`); await page.waitForTimeout(5500); await page.locator('button:visible').filter({ hasText: 'Mark Reviewed' }).first().click(); await page.waitForTimeout(3000); await page.locator('.q-dialog:visible button').filter({ hasText: 'Receive Parts' }).last().click(); await page.waitForTimeout(3000); log('WIN', page.url().slice(28), await k.popt(1500), await k.fields()); await k.shot('recv'); });
+await done();

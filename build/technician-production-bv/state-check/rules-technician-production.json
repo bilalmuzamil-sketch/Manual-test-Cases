@@ -1,0 +1,21 @@
+{
+ "feature": "Technician Production",
+ "source": "What the screens of sv13755 (v26.50.1-9c5014a) refused on 25 Dec 2026 with our own records; PRD v35 for the report itself",
+ "negative_expected": "refus|locked|not offered|not listed|cannot|can.t|greyed|grayed|disabled|no such",
+ "flags": {
+  "inv": {"set": "(is|was) invoiced (today|yesterday)|status invoiced|status paid", "unless": "is not invoiced|not invoiced"},
+  "done": {"set": "marked complete", "unless": "not marked complete|never marked complete"},
+  "gone": {"set": "deleted", "unless": "not deleted"}
+ },
+ "actions": [
+  {"id": "SCREEN new line", "why": "No New Line on an invoiced work order", "quote": "Seen: the Lines page of an invoiced work order has no New Line button.", "match": "new line|add (a |another )?line", "unless": "reads", "when_all": ["inv"]},
+  {"id": "SCREEN edit line", "why": "A line of an invoiced work order is not editable", "quote": "Seen: an invoiced work order's lines are read-only; Reverse comes first.", "match": "set status|change (tech time|labor|the estimated|estimated)|assign", "unless": "report", "when_all": ["inv"]},
+  {"id": "SCREEN clock on finished line", "why": "New Timesheet does not offer a work order whose lines are all Complete", "quote": "Seen: S13755-19862 (Complete) is not offered in New Timesheet.", "match": "click new\\b|clock(s)? in", "unless": "clock in and out|clocked in", "when_all": ["done"]},
+  {"id": "SCREEN delete staff", "why": "Delete is grey for a technician who has a clock record", "quote": "Seen: Settings > Staff > Delete is grey once the person has clocked.", "match": "delete (the )?(technician|staff)|click delete", "unless": null, "when_all": ["done"]}
+ ],
+ "transitions": [
+  {"match": "set status to \"?authorized", "set": {"done": false}},
+  {"match": "set status to \"?complete", "set": {"done": true}},
+  {"match": "\\breverse\\b", "set": {"inv": false}}
+ ]
+}

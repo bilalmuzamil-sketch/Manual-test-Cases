@@ -1,0 +1,5 @@
+{"cases": {
+ "1": {"id": 1, "created_by": 4, "title": "control", "preconditions": "<ul><li>\"Line 1\" is marked Complete today.</li><li>Work order 1 is invoiced today (status Invoiced).</li></ul>", "steps": "<ol><li>Open work order 1.</li><li>Click \"New Line\".</li></ol>", "expected": "<p>Step 1: It opens.</p><p>Step 2: The window opens.</p>"},
+ "2": {"id": 2, "created_by": 4, "title": "control", "preconditions": "<ul><li>\"Line 1\" is marked Complete today.</li></ul>", "steps": "<ol><li>Set Status to \"Authorized\".</li><li>Click Clock In.</li></ol>", "expected": "<p>Step 1: It reads Authorized.</p><p>Step 2: The clock runs.</p>"},
+ "3": {"id": 3, "created_by": 4, "title": "control", "preconditions": "<ul><li>\"Line 1\" is marked Complete today.</li></ul>", "steps": "<ol><li>Click Clock In.</li></ol>", "expected": "<p>Step 1: The clock runs.</p>"}},
+ "expect": {"1": [["step 2", "SCREEN new line", "CONFLICT?"]], "2": [], "3": [["step 1", "SCREEN clock on finished line", "CONFLICT?"]]}}

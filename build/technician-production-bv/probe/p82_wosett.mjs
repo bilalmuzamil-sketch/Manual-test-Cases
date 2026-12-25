@@ -1,0 +1,4 @@
+// Settings > Settings > Work Orders (pencil): the switches there (look only). Then Dee's long record read back on Timesheet Activities for January 2025.
+import { open, T } from './common.mjs'; const k = await open('p82', '/workorders'), { page, step, log, done } = k;
+await step('gen', async () => { await k.settings('Settings'); await page.waitForTimeout(1500); await page.locator('.q-page-container, .q-drawer').getByText('Settings', { exact: true }).filter({ visible: true }).last().click(); await page.waitForTimeout(3500); await page.locator('.q-page-container .q-tab').filter({ hasText: /^\s*Work Orders\s*$/ }).first().click(); await page.waitForTimeout(4000); log(T(await page.locator('.q-page-container').first().innerText()).slice(620, 3000)); log(await k.fields('.q-page-container')); await k.shot('gen'); });
+await done();

@@ -1,8 +1,11 @@
 # Technician Production (old name "Sales By Technician") - build verification state
 
 - Asked for by the QA lead on 25 Dec 2026. QA site: sv13755. Build when started: **v26.50.1-9c5014a**.
-- Tests: test tool folder 10000216, 318 tests, all ours, none automated. Run 90 holds 311, no results yet (25 Dec 2026, 15:18 UTC). First build verification ever.
-- 7 not in the run: C10006222, C10008058, C10008064, C10006320, C10006378, C10006237, C10006263 (all on hold).
+- **RESULT 25 Dec 2026 (17:50 UTC): 295 of 333 tests READY on v26.50.1-9c5014a (build read again at the end, same).** 25 cannot be made as written (`NEEDS-DECISION-2026-12-25.md`), 7 wait for staging, 6 stay on hold. Run 90: 326 tests, all at the latest version, no result existed and none was lost.
+- Tests: test tool folder 10000216 (price tests in 10000230 and 10000231 are another feature). The test-writing session added 15 tests during this pass (C10008090-C10008104); they are included.
+- Written by `tms/plan.py` + `tms/apply.py` (rules in `tms/rules.py`, log `tms/write-log.jsonl`): labels in preconditions and steps only, the 'Last checked' line and the marker. Expected results untouched. C10006388 was written in the pilot and put back.
+- State check: `state-check/` (2 flags read by hand, both internal shop time, fine).
+- 7 not in run 90: C10006222, C10008058, C10008064, C10006320, C10006378, C10006237, C10006263 (all on hold).
 - Requirements copy read: `build/technician-production-bv/PRD-v35.md` (version 35). Tests were written from v21/v23 on 14 Dec and partly updated on 25 Dec against v33.
 - Tests were being edited by the test-writing session on 25 Dec up to 14:38 UTC: read live again before any change (Rule 129).
 - Lane limits: confirm labels, routes, settings, set-up; never run a test or judge a result.
@@ -13,7 +16,7 @@
 |---|---|---|
 | A technician | Yes | Settings → Staff → New Staff Member; first name, last name, email, Role Technician, a department, Location, Time Clock on (Technician turns on by itself) |
 | Sign in as that technician | Yes | the invitation mail → Accept Invitation → "Set credentials to start using ShopView" → Login; after that email + password on the sign-in page |
-| A clock record of an exact length, for anybody | Yes | Reports → Timesheet Activities → New: Select Staff, Work Order, Line, Start, End typed like "Dec 24, 2026 11:00 PM". No sign-in as the technician needed. Across midnight it makes two records |
+| A clock record of an exact length, for anybody | Yes | Reports → Timesheet Activities → New: Select Staff, Work Order, Line, Start, End typed like "Dec 24, 2026 11:00 PM". No sign-in as the technician needed. A record over midnight is one record that the list shows as two rows, one per day |
 | A line marked Complete | Yes | needs a Tech story; the last line also needs the Mileage |
 | Technician deactivated | Yes | staff window → Deactivate Account, no question asked |
 | Technician deleted after CLOCKED work | **No, the site refuses** | Delete is grey: "This staff can't be deleted, they have tasks records history."; from a window opened before the clocking: "Staff is being used elsewhere. Please try to resolve this." |
@@ -21,3 +24,49 @@
 | A labor rate of a chosen price | Yes | Settings → Labor Rates → New Labor Rate: Name, Rate; belongs to the active location |
 
 Tests that delete a clocked technician (state the site does not allow, Rule 126): C10006211, C10006212, C10006269, C10006282, C10006283, C10006345, C10006363, C10006379, C10006458. C10006270 and C10006271 use an assigned, never-clocked technician and are fine.
+
+### More set-ups proven (25 Dec 2026, second stretch)
+| What the tests need | Proven? | How, in the site's own labels |
+|---|---|---|
+| A running clock (not clocked out) for anybody | Yes | Timesheet Activities → New with End left empty; the row shows "Active" in Clock Out |
+| Internal shop time | Yes | Timesheet Activities → New: Select Department instead of a work order (only the departments of that technician are listed); counts under Internal Hours |
+| A part on a line | Yes | Add Part on the line: Description, Qty, Cost, Sell price, Save. Before the work order can be completed the part must be received: Mark Reviewed → Receive Parts → vendor, vendor invoice number, part number → Receive Parts (1) |
+| Part with quantity -1, or a negative sell price | **No, the site refuses** | "Qty must be greater than 0." / "Quantity must be greater than 0" / "Sell price cannot be negative.". Work-around: a part discount larger than the part's price ($117.61 off a $100.00 part): the work order then shows Parts $100.00 and Fees & Discounts -$117.61 |
+| Part / labor / work order fee or discount | Yes | part menu → Add Part Fee / Discount; labor menu → Add Labor Fee / Discount; work order menu → Add Work Order Fee / Discount |
+| A line with no labor rate | Yes | New Line → Labor Rate → Fixed Labor Total, then type the Fixed Labor amount (the rate itself cannot be cleared) |
+| Invoiced today | Yes | Finance → Mark Reviewed → Create Invoice (the payment window opens; Invoice Date can be changed before) |
+| Voided invoice | Yes, called Reverse | Finance → menu of the invoice → Reverse (the menu has Reverse and Issue Credit) |
+| No-charge work order | Yes | work order menu → Convert to No Charge → Category; it ends with Close Work Order, status Closed, never "Invoiced" |
+| Internal work order | Yes | customer Edit window → Internal customer (only in Edit, not in New) + Default Internal Category; its New Line window has no Labor Rate, so labor dollars cannot be typed; the customer needs an asset first |
+| Declined line | Yes | line menu → Decline |
+| Work order without a customer | **No** | "Customer is a required field" |
+| Two labor rates with one name at one location | **No** | "Labor rate already exists" |
+| Labor rate with brackets and asterisks | Yes | saved as typed |
+| Deleting a labor rate that is on a line | Yes | pencil → Delete; it goes at once, no question |
+| Organization-wide labor rate | **No** | the New Labor Rate window has no such choice; a rate belongs to the active location |
+| A line carrying another location's labor rate | **No** | the Labor Rate list has only the active location's rates |
+| Third location, time zones UTC+14 / UTC-11 | Yes | Settings → Locations → New Location (Pacific/Kiritimati and Pacific/Pago_Pago are in the list) |
+| Work order numbers | - | "S" + Shop Id + "-" + one running number for the whole organization, now above 19,860, so a new four-digit number cannot be made |
+| Location with nothing completed this month | Yes | our own new location |
+| Credit memo of a chosen amount | Yes | the invoice's menu → Issue Credit → untick "Parts are being returned" → Amount → Issue Credit |
+| Part sale | Yes | Parts → Part Sales → New Part Sale → customer → Save → Add Part → Authorize → Finance → Create Invoice |
+| A clock-in of more than 24 hours with the Forgotten tag, without waiting a day | Yes | Timesheet Activities → New, Start more than 24 hours ago, End empty; then the technician presses the running time in the top bar (it opens the work order), presses it again and presses Clock Out. The list shows it as two rows (one per day), each with the tag and "Not counted" |
+| Role names on the site | - | Settings → Roles & Permissions → Create Custom Role: "Work orders", "Work order lines", "Invoicing & payments", "View mode → Full View / Tech view", "Page Access → Reports", "See Financial Data" |
+
+### Third stretch (25 Dec 2026)
+| What the tests need | Proven? | How, in the site's own labels |
+|---|---|---|
+| Location without a Shop Id | Yes | Settings → Locations → New Location, Shop Id left empty; its first work order got number S-19869 |
+| Second location for a technician | Yes | Settings → Staff → "1 Department" → "Manage staff enrollments": Select Workplace, Select Department, Enroll |
+| Change the location | Yes | name at the top right → the button under "Change Location:" → the location |
+| Labor fee on the whole work order | Percent only | three-dot menu → Add Work Order Fee / Discount → "% of Labor Total"; 12.505 is kept. Nothing possible with $0.00 labor |
+| Shop supplies amount | Yes | pencil on Financial Info (shows while pointing at the card) |
+| Part sale invoice | Yes | Order → Receive → vendor + invoice number → Receive Parts (1) → Finance → Create Invoice |
+| Own role | Yes | Settings → roles; names on screen: "Work orders", "Invoicing & payments", "Work order lines" |
+| Clock record on a finished line | Only while its work order has another open line | New Timesheet does not offer a work order whose lines are all Complete; editing an existing record works |
+| Overlapping records of one person | Get split | "Confirm Overwrite" |
+| Reports menu without Internal Work Orders | **No** | switched the setting off (and on again at once): the entry stays after the first closed internal work order |
+| Clock in at A, stop at B | Yes, one way | top bar at B: "WorkOrder not found."; profile menu → Clock Out & Logout → Clock Out works |
+| A year of work | Yes | South Dallas: 12,326 lines last year |
+
+By accident (25 Dec): "Save Details" was pressed on Settings → Settings, Organization; the values sent were the ones already there, nothing changed.

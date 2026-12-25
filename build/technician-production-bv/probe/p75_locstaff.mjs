@@ -1,0 +1,4 @@
+// Settings > Locations > our Location C: what its row opens (staff list?), all controls. Looks only.
+import { open, T } from './common.mjs'; const k = await open('p75', '/workorders'), { page, step, log, done } = k;
+await step('loc', async () => { await k.settings('Locations'); await page.waitForTimeout(3500); const r = page.locator('tbody tr:visible').filter({ hasText: 'Location C' }).first(); log('ROW B', await r.locator('button, a, .q-btn').evaluateAll(a => a.map(x => (x.innerText || '') + '|' + (x.getAttribute('data-test-id') || x.getAttribute('aria-label') || '')))); for (const b of await r.locator('button').all()) { await b.click(); await page.waitForTimeout(2500); log('OPENS', page.url().slice(28), (await k.popt(1200)).map(s => s.replace(/\S+@\S+/g, ''))); await k.shot('o'); await page.keyboard.press('Escape'); await page.waitForTimeout(700); } });
+await done();

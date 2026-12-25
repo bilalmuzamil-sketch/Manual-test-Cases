@@ -1127,3 +1127,18 @@ On the Ship To site (24 Dec) a click on an invoice row in the portal did nothing
 
 ## L0078 — 2026-12-25 — A QA site's sign-in service can sleep: the first call takes over 12 s, and then the quick sign-in buttons never load
 sv13755, 25 Dec 2026: 'no DEV MODE Admin button after 30s' three times while the site was fine. The first call to quick-login/users took more than 12 s, the page gave up and never asked again. Fix: call that address once with curl (up to 25 s, 3 tries) before opening the browser; build/technician-production-bv/probe/run.sh does it. A technician we invite in Settings > Staff can sign in for real: invitation mail, 'Set credentials to start using ShopView', button 'Login' (staff_signin.mjs).
+
+## L0079 — 2026-12-25 — A clock record over midnight is ONE record shown as two rows; a running clock can be made and back-dated by hand
+sv13755, 25 Dec 2026. Reports > Timesheet Activities shows a record that crosses midnight as two rows (11:00-11:59 PM and 12:00-1:00 AM), but it is one record: the Confirm Overwrite window lists it as one, Dec 24 11:00 PM - Dec 25 1:00 AM. Do not report it as 'the site splits the record'. New with End left empty makes a running clock for anybody, and Start may be more than 24 hours ago: the Forgotten tag is there at once, so no test has to wait a day. The technician ends it with the running time in the top bar (tooltip Stop/Change Work): the first press opens the work order, the second opens the window with Clock Out. Admin can also end it: point at the row, red Clock Out button, End is typed.
+
+## L0080 — 2026-12-25 — Walks that run in parallel overwrite each other's saved ids
+25 Dec 2026: three walks ran at once and each wrote the whole seed.json, so the id of our internal customer was lost and the page opened as customers/undefined: an empty edit window that looked like a product fault. fin.mjs save() now merges with the file on disk. Read the address bar before calling a window empty.
+
+## L0081 — 2026-12-25 — New Timesheet does not offer a work order whose lines are all Complete; its Line list still offers a finished line while another line is open
+sv13755, 25 Dec 2026. A set-up 'clocked today on a line marked Complete yesterday' cannot be made when it is the only line (C10006388): the clock record must be made before the Complete mark. Editing an existing record of a finished line works. Two records of one person that overlap are not refused: 'Confirm Overwrite' splits the older one, so hours change; tests now say no two records of one person overlapping.
+
+## L0082 — 2026-12-25 — Changing location: the button under 'Change Location:' in the profile menu; a running clock cannot be stopped from the top bar at another location
+sv13755, 25 Dec 2026. Name at the top right, then the orange button under 'Change Location:' opens the list of locations (clicking the words does nothing). While a clock runs on a work order of location A, the running time pressed at location B answers 'WorkOrder not found.' and 'Request failed with status code 400'; profile menu > Clock Out & Logout does stop it there. Proven with our own technician Ana.
+
+## L0083 — 2026-12-25 — A labor fee on a whole work order can only be a percentage of the labor
+sv13755, 25 Dec 2026. Add Work Order Fee / Discount offers Flat Amount (whole work order) and percentages; '% of Labor Total' is the only labor one. 12.505 percent is kept (three decimals): $25.01 on $200.00. With $0.00 labor no labor fee can be made (C10006255). Internal Work Orders stays in the Reports menu for good after the first internal work order was closed, also with the setting off (C10006198), so 'an organization without it' cannot be made here.

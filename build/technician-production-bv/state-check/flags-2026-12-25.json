@@ -1,0 +1,44 @@
+{
+ "rules": "rules-technician-production.json",
+ "source": "What the screens of sv13755 (v26.50.1-9c5014a) refused on 25 Dec 2026 with our own records; PRD v35 for the report itself",
+ "scanned": 295,
+ "no_step_text": [],
+ "results": [
+  {
+   "case": "10006265",
+   "title": "Internal shop time is not counted",
+   "flags": [
+    {
+     "loc": "precondition",
+     "rule": "SCREEN clock on finished line",
+     "why": "New Timesheet does not offer a work order whose lines are all Complete",
+     "quote": "Seen: S13755-19862 (Complete) is not offered in New Timesheet.",
+     "state": {
+      "done": true
+     },
+     "text": "TP-S4-22 Ana also clocked 2.00 hours of internal shop time today (Clock In in the top bar on an internal activity, not on a work order line).",
+     "expected": "",
+     "kind": "CONFLICT?"
+    }
+   ]
+  },
+  {
+   "case": "10006397",
+   "title": "WO Hours counts only time clocked on work orders",
+   "flags": [
+    {
+     "loc": "precondition",
+     "rule": "SCREEN clock on finished line",
+     "why": "New Timesheet does not offer a work order whose lines are all Complete",
+     "quote": "Seen: S13755-19862 (Complete) is not offered in New Timesheet.",
+     "state": {
+      "done": true
+     },
+     "text": "TP-S11-2 Ana also clocked 1.00 hour of internal shop time today (Clock In on an internal activity).",
+     "expected": "",
+     "kind": "CONFLICT?"
+    }
+   ]
+  }
+ ]
+}

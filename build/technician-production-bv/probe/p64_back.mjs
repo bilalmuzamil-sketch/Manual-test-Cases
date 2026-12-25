@@ -1,0 +1,5 @@
+// Put the Admin sign-in back on South Dallas Service Center and read it back; look for open work orders with four-digit numbers (counts only).
+import { open, T } from './common.mjs'; const k = await open('p64', '/workorders'), { page, step, log, done, api } = k;
+await step('back', async () => { if (/South Dallas/.test(await k.hdr.innerText())) return log('already back'); await k.profile(); await page.waitForTimeout(700); await page.locator('.q-menu:visible').getByText(/Location C|Fort Worth/).first().click(); await page.waitForTimeout(1500); await page.locator('.q-menu:visible .q-item').filter({ hasText: 'South Dallas' }).last().click(); await page.waitForTimeout(6000); log('HDR', T(await k.hdr.innerText()).slice(-90)); });
+await step('digits', async () => { await page.goto(`https://${process.env.BR}.qa.shopview.com/workorders`); const rs = []; page.on('request', r => { if (/api\/work-orders\?|api\/work-orders\/list/.test(r.url())) rs.push(r.method() + ' ' + r.url().split('/api/')[1].slice(0, 300)); }); await page.waitForTimeout(5000); log('REQ', rs.slice(0, 3)); });
+await done();

@@ -1,0 +1,4 @@
+// Create Custom Role window: every group and permission name on it (nothing saved).
+import { open, T } from './common.mjs'; const k = await open('p68', '/workorders'), { page, step, log, done } = k; import fs from 'fs';
+await step('role', async () => { await k.settings('Roles & Permissions'); await page.waitForTimeout(3000); await page.waitForTimeout(2500); await page.locator('.q-btn:visible').filter({ hasText: 'Create Custom Role' }).first().click(); await page.waitForTimeout(2500); await page.locator('.q-dialog:visible .q-btn').filter({ hasText: 'Skip' }).click(); await page.waitForTimeout(3500); log('AT', page.url().slice(28)); const t = T(await page.locator('.q-dialog:visible, .q-page-container').last().innerText()); fs.writeFileSync(process.env.OUT + '/../role-page.txt', t); log(t.length, t.slice(0, 4200)); await k.shot('role'); });
+await done();
