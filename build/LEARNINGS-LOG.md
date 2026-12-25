@@ -642,6 +642,7 @@
 - **A QuickBooks export taken on Intuit's sign-in page (no `qbo.tkt`, no `qbo.currentcompanyid`) is NOT bad:** it stops at "Choose your company"; pick the company there (`qbo/check.mjs`, used by `alive.sh`) and it is signed in. Corrects L0934 step (2). Do not ask him again before trying this.
 - A script that starts a kept program in the background must close that program's output (`(…) > /dev/null 2>&1 &`): otherwise a caller that reads the script through a pipe waits for ever (the hourly check hung after the 16:21 restart; proved fixed by killing the browser and running it again, 32 s).
 - QuickBooks signs an idle browser out after about an hour: `serve.mjs` now opens the home page again every 15 minutes. After a restart kill the old `node serve.mjs` too (it survives its own browser).
+- **A QuickBooks sign-in cannot be kept over an idle wait:** the machine sleeps between scheduled checks (uptime 0 at each one), so the 15-minute refresh does not run and the session ended after 4 hourly checks (15:07 → ~19:20 UTC). Ask for it when the testing starts, not hours before; save every "before" value while it is alive.
 - #sign-in #staging #quickbooks #unattended #restart → L0934, L0925, L0926
 
 ## L0976 — 2026-12-25 — No test case is edited without the QA lead's yes; two rules of the same day removed again
