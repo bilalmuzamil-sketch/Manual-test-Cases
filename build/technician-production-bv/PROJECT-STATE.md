@@ -115,3 +115,12 @@ Nothing changed in TMS, on staging, in Slack or on Chris's page.
 | C10008098 | No screen makes a company-wide rate, but a deleted rate is stored as one; C10006290 checks the same | retire (his yes) |
 
 Walks: `probe/p116_scan.mjs` to `probe/p130_delline.mjs`. The site was put back to South Dallas Service Center.
+
+**Done after the QA lead's "Yes to all three, go with your recommendations" (25 Dec 2026, 23:00 UTC):**
+- Question 27 is on Chris's page (exactly the sealed text of `questions/q27-page.json`); no answer yet.
+- C10006217, C10006260, C10006440, C10008061: second line for another technician added to the set-up, expected unchanged; C10006217 READY.
+  Proved with the exact figures first: S13755-19881 ($50.00 less $95.00, second line $100.00): (-$45.00) and (-$45.00)/hr; S13755-19880
+  ($100.00 part less $117.61, second line $100.00): (-$17.61) on Completed and on Invoiced (`probe/p131_negexact.mjs`, `probe/p132_partexact.mjs`).
+- C10008098 retired: folder "Skipped - retired, covered by another test" (10000263), marked Skipped in run 90.
+- Suite read back: 333 tests = 322 READY + 10 HOLD + 1 retired. Run 90: 327 tests, all on their latest version, no result lost. Writes:
+  `tms/apply3.py`, `tms/write-log-3.jsonl`.
