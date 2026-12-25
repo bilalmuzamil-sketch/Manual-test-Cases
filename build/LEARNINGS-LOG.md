@@ -629,6 +629,12 @@
 - A wait loop `pgrep -f "x r9a"` inside a command whose own text holds "x r9a" waits for itself for ever: wait on the status file's DONE line instead. `find /` hangs here: never search the whole disk.
 #staging #ship-to #rehearsal #before-data #remit-to #apar
 
+## L0972 — 2026-12-25 — Wording from newcomers: one proposal script per round on a frozen base; Staging has no old "Complete with a Paid invoice" work order
+- `ship-to/run70/edit_1225c.py` reads the texts from `edits-1225/base-c` (a frozen copy), never from `e2e/cases`: once the proposed text is loaded there, a second run no longer finds the old words. It is laid on top of approved wording not written yet (proposed-b). `wording_sheet.py` makes the before/after sheet for the QA lead.
+- Sentences that only help a person prepare the records (who makes them, how to make a one-off address, how to leave an invoice unpaid) are taken out before the script rules read the text (`HELP` / `plain()` in `ship-to/e2e/engine.ts`); the saved result keeps the full text, so the corrected-case gate still compares it. `gaps.sh` before and after: no new unread step.
+- Searched on Staging (read only, `tests/86-old-complete-paid.spec.ts`): all 318 Complete work orders at Lethbridge and the 200 oldest at Heavy Duty (March 2025 to 22 Sept 2026) have no invoice. So 10005698 and 10006539 need a developer there; 10005594 and 10005906 too. The work order list follows the location in `x-location-id`; the list row's `invoicedDate` is empty for Complete, `/api/work-orders/view/<id>` shows `invoice_id`.
+#wording #newcomer #staging #ship-to #rule-174 #rule-157
+
 ## L0971 — 2026-12-25 — Before a big run: does a run that is already planned prove the same thing? (the QA lead had to tell me)
 - I was re-running hundreds of tests on the test site and had newcomers working by hand there, one hour before the same tests run on Staging anyway. The plan already said "literal mode". Fold a new need into the planned run; now do only what must be ready before it. Rule 174 clauses 6-9; `lanes_new_tester.sh` asks WHY_NOW above 20 tests.
 - Do not edit a shell script while it runs: bash reads it on the go, and the last part (the tests that switch a setting) was silently lost.
