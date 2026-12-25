@@ -4,6 +4,9 @@ FM feature squad "FM - Sales by tech" (Release Calendar). Epic **SV-12778** "Tec
 SV-14146. PO: **Chris Ward**. Built 14 Dec 2026 on the QA lead's order: "Create test cases for the following in TMS now and once you are done
 creating them, give me the link."
 
+## 25 Dec 2026, 14:30 UTC: tests are BEHIND the sources again
+PRD v33, technical plan and all PO answers arrived after our update; first look in source-check-2026-12-25b/FIRST-LOOK.md. Waiting for the QA lead's go-ahead for the pass. New build on sv13755.
+
 ## 25 Dec 2026: source check and update WRITTEN TO TMS (QA lead: "Yes, do all three for PO and Receiving and Sales by Technician")
 - **Written:** 53 tests changed words, 109 changed pictures, 13 new (C10008052-C10008064), none removed. Suite: 296 tests. Run 90: 278 -> 287 tests (the 9 new ones not on hold, assigned to Mudassir), no result in it. Folder note 12/25/2026. Files: `tms-2026-12-26/`.
 - **On hold:** C10008062 (question 16), C10008063 (17), C10008064 (19); C10008058, C10006237 and C10006263 are covered by automated tests (answer 14).

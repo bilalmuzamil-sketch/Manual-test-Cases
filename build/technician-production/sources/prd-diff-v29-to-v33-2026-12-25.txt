@@ -1,0 +1,118 @@
+--- CONFLUENCE-1042710552-v29-read-2026-12-25.md	2026-12-25 04:17:55.481039311 +0000
++++ CONFLUENCE-1042710552-v33-read-2026-12-25.md	2026-12-25 14:21:14.416927420 +0000
+@@ -1 +1 @@
+-<!-- Confluence page 1042710552 "Technician Production Report" | version 29 | read 2026-12-25 (markdown, full) | body below is verbatim -->
++<!-- Confluence page 1042710552 "Technician Production Report" | version 33 | read 2026-12-25 (markdown, full) | body below is verbatim -->
+@@ -6 +6 @@
+-| **Status** | Draft - 2026-12-14 |
++| **Status** | Draft - 2026-12-25 |
+@@ -7,0 +8 @@
++| **Technical plan** | [Technician Production (technical implementation plan)](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1102970919) |
+@@ -107 +108 @@
+-- **Labor Delta counts every line, including lines nobody clocked.** A line's Labor Delta is its billed hours minus its clocked hours, so a 1.00-hour line nobody clocked shows +1.00. **Rationale:** it matches Sales By Customer's Labor Delta, and lines roll up exactly to technician rows and Totals. **Rejected:** counting clocked lines only, which hides billed time nobody clocked. *Basis:* owning PM, 2026-12-02.
++- **Labor Delta counts every line, including lines nobody clocked.** A line's Labor Delta is its billed hours minus its clocked hours, so a 1.00-hour line nobody clocked shows +1.00. **Rationale:** it matches Sales By Customer's Labor Delta, except for time clocked on no-charge lines (S4-R21), and lines roll up exactly to technician rows and Totals. **Rejected:** counting clocked lines only, which hides billed time nobody clocked. *Basis:* owning PM, 2026-12-02.
+@@ -113 +114 @@
+-- **A no-charge line on a billable work order counts 0 billed hours.** Its clocked time still counts, so its Labor Delta is negative by the clocked time. **Rationale:** Technician Efficiency counts it the same way; the shop billed nothing for it. **Rejected:** counting its estimated hours as billed. *Basis:* owning PM, 2026-12-09.
++- **A no-charge line on a billable work order counts 0 billed hours.** Its clocked time still counts, so its Labor Delta is negative by the clocked time. **Rationale:** Technician Efficiency counts it the same way on its Invoiced tab; the shop billed nothing for it. **Rejected:** counting its estimated hours as billed. *Basis:* owning PM, 2026-12-09.
+@@ -130,0 +132,2 @@
++- **My Timesheets Totals count what Timesheet Activities counts.** Totals hold only the hours inside the date range and leave out forgotten clock-outs, which changes the totals the page shows today; the rows are marked so the technician sees why (S11-R5, S11-E1). **Rationale:** both pages then give the same hours. **Rejected:** adding up every row in full. *Basis:* owning PM, 2026-12-25.
++- **A forgotten clock-out counts in full on this report and is marked.** The line shows the "Forgotten" tag (S4-E2, S6-R14a). **Rationale:** the hours keep matching Technician Efficiency, and a manager sees which clock entry to correct before using the figures. **Rejected:** counting it as zero. *Basis:* owning PM, 2026-12-25.
+@@ -138 +141 @@
+-- **Sorting follows the reports' default sorting standard** (the A/R and A/P reports' name order: capitals and accents ignored, names starting with punctuation before digits and letters, so "(2025) rate" lists before "\*\*\*old rate"; dates by the day shown). *Basis:* `d-follow-incumbent-convention`.
++- **Sorting follows the reports' default sorting standard** (the A/R and A/P reports' name order: capitals and accents ignored, names in character order, so "(" and "\*" come before digits and letters and "(2025) rate" lists before "\*\*\*old rate"; dates by the day shown). *Basis:* `d-follow-incumbent-convention`.
+@@ -140 +143 @@
+-- **Permissions.** Viewing and exporting the report is governed by 'Page Access → Reports'. The "Tech time" hours option is governed by 'Work Orders → View mode → Full View'. Labor, parts, rates and Subtotal show to every user who can open the report, as on Sales By Customer; 'See Financial Data' governs only the invoice link (S6-R15); 'Work Orders → View' governs only the work order link (S6-R15a). My Timesheets needs no role permission: it opens for every user whose staff record has the "Time Clock" toggle on, as today. Its Completed and Invoiced rows follow 'Work Orders → View mode' ("Full View" or "Tech view"). No new permission is introduced.
++- **Permissions.** Viewing and exporting the report is governed by 'Page Access → Reports'. The "Tech time" hours option is governed by 'Work Orders → View mode → Full View'. Labor, parts, rates and Subtotal show to every user who can open the report, as on Sales By Customer; 'See Financial Data' and 'Invoicing & Payments → View' govern only the invoice link (S6-R15); 'Work Orders → View' governs only the invoice and work order links (S6-R15, S6-R15a). My Timesheets needs no role permission: it opens for every user whose staff record has the "Time Clock" toggle on, as today. Its Completed and Invoiced rows follow 'Work Orders → View mode' ("Full View" or "Tech view"). No new permission is introduced. Once multi-location is switched on, labor, parts, rates, ELR and Subtotal need 'See Financial Data' (Multi-location, 7-R23).
+@@ -178 +181 @@
+-- **S1-R4:** The browser tab reads "Technician Production - Report".
++- **S1-R4:** The browser tab reads "Technician Production - Report | ShopView".
+@@ -203 +206 @@
+-- **S2-R3:** An "Unassigned" row holds counted lines nobody clocked and nobody is assigned to. It always sits first, whatever the sort.
++- **S2-R3:** An "Unassigned" row holds counted lines nobody clocked and nobody is assigned to. It always sits first, whatever the sort. It also holds the share worked by another organization's staff (S4-E7).
+@@ -294 +297 @@
+-- **S4-R1:** A clocked line splits its hours, labor and parts between the technicians who clocked it, by each one's share of its clocked time.
++- **S4-R1:** A clocked line splits its hours, labor and parts between the technicians who clocked it, by each one's share of its clocked time. Once Technician Time Allocation ships, a split saved by hand replaces this automatic split (its S7-R1 and S7-R2).
+@@ -309 +312 @@
+-- **S4-R16:** Parts on a line not yet invoiced are its parts' current sell price times quantity, less the part discounts already on the work order.
++- **S4-R16:** Parts on a line not yet invoiced are its parts' current sell price times quantity, plus the part fees and less the part discounts already on the work order.
+@@ -313 +316 @@
+-- **S4-R20:** On the Invoiced tab, Labor Invoiced and Parts Invoiced totals equal Sales By Customer's Labor and Parts for the same dates and locations, to the cent, once its part sales are left out. There are two known differences. A work order with more than one non-void invoice counts only its latest invoice here (S3-R11). A work order reopened while it still has a non-void invoice (today's app does not reopen an invoiced work order; this covers records already in that state) is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced; Sales By Customer keeps counting that invoice.
++- **S4-R20:** On the Invoiced tab, Labor Invoiced and Parts Invoiced totals equal Sales By Customer's Labor and Parts for the same dates and locations, to the cent, once its part sales are left out. There are three known differences. A work order with more than one non-void invoice counts only its latest invoice here (S3-R11). A work order reopened while it still has a non-void invoice (today's app does not reopen an invoiced work order; this covers records already in that state) is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced; Sales By Customer keeps counting that invoice. When the locations shown are in different time zones, this report counts each line on its own location's day (S5-R3), while Sales By Customer uses the signed-in location's day until Multi-location ships (its 7-R32).
+@@ -331 +334 @@
+-- **S4-E2:** A clock-in flagged as a forgotten clock-out counts in full, from clock-in to the recorded clock-out.
++- **S4-E2:** A clock-in flagged as a forgotten clock-out counts in full, from clock-in to the recorded clock-out. Timesheet Activities leaves these entries out; this report counts them and marks the line (S6-R14a).
+@@ -336 +339 @@
+-- **S4-E7:** Work on a line whose clock record or assignment names a staff member of another organization goes to Unassigned: its hours and dollars still count, and that person's name and id never show, on screen or in exports.
++- **S4-E7:** Work whose clock record or assignment names a staff member of another organization goes to Unassigned; on a shared line, only that person's share does. Its hours and dollars still count, and that person's name and id never show, on screen or in exports.
+@@ -339,2 +342,2 @@
+-- **S4-E10:** On the Completed tab, a work order whose lines were completed on different days and share a fee or discount is split within each date range on its own, so separate daily reports can add up to one cent more or less than one report over the whole period (S4-R19 holds within each report).
+-- **S4-E11:** An invoice that names none of its work order’s current billable lines (for example, its only line was later deleted) is shared among the billable lines that existed when it was created, so Invoiced still equals Sales By Customer (S4-R20); a line added afterward gets $0.00 from it (S4-E8).
++- **S4-E10:** On the Completed tab, a work order whose lines were completed on different days and share a fee or discount is split within each date range on its own, so separate daily reports can add up to a few cents more or less than one report over the whole period (S4-R19 holds within each report).
++- **S4-E11:** An invoice that names none of its work order’s current billable lines (for example, its only line was later deleted) is shared among the billable lines that existed when it was created, so Invoiced still equals Sales By Customer (S4-R20); a line added afterward gets $0.00 from it (S4-E8). If no billable line existed at that time either, it is shared among the current billable lines.
+@@ -359 +362,2 @@
+-- **S5-R2:** Date offers Today, Yesterday, This week, Last week, This month, Last month, This quarter, Last quarter, This year, Last year and Custom. Default: This month.
++- **S5-R2:** Date offers Today, Yesterday, This week, Last week, This month, Last month, This quarter, Last quarter, This year and Last year. Default: This month.
++- **S5-R2a:** Picking two dates on the calendar in the same panel and clicking "Apply" makes a Custom range; there is no "Custom" entry in the list.
+@@ -365 +369,2 @@
+-- **S5-R8:** Technician lists "Unassigned" first, then "Deleted technician", then the technicians A to Z. All are selected by default. As on every report's filter panels, the top row reads "Select all" with a grey count of the selected values on the right (for example "13 selected"), and a "Clear selection" link sits at the bottom of the panel; Labor Rate and Location work the same way.
++- **S5-R8:** Technician lists "Unassigned" first, then "Deleted technician", then the technicians A to Z. All are selected by default. As on every report's filter panels, the top row reads "Select all" with a grey count of the selected values on the right (for example "13 selected"), and a "Clear selection" link sits at the bottom of the panel; Labor Rate and Location work the same way. When a panel with only some values selected is opened again, the selected values list first.
++- **S5-R8a:** "Clear selection" deselects every option in that panel, so the report shows the empty state until one is selected (S5-N5). "Clear all filters" restores the defaults.
+@@ -371 +376,2 @@
+-- **S5-R14:** A deleted labor rate that a counted line still carries is an option named "Deleted labor rate".
++- **S5-R14:** A deleted labor rate is listed under its old name, and only while a counted line uses it. Every labor rate with no location follows the same rule.
++- **S5-R14a:** A labor rate that a counted line uses but whose record no longer exists is listed as "Deleted labor rate".
+@@ -374 +380 @@
+-- **S5-R17:** Each labor rate alone adds back to the all-rates report, to the cent.
++- **S5-R17:** Each labor rate alone adds back to the all-rates report, to the cent, except lines covered by S5-E5.
+@@ -378 +384 @@
+-- **S5-R21:** Every filter value is part of the page link, so a shared link opens the same view.
++- **S5-R21:** Every filter value is part of the page link, so a shared link opens the same view. The link always names the locations, also when the Location filter is at its default.
+@@ -386,0 +393 @@
++- **S5-N6:** A link that names a location the user cannot access opens the report on the default location (S5-R18), with the line "A location in this link is not available to you."
+@@ -390 +397 @@
+-- **S5-E1:** When a technician filter is narrowed, technicians who appear after a date or Location filter change come in deselected.
++- **S5-E1:** When a technician filter is narrowed, technicians who appear after a date, Location, tab, Hours or Lines change come in deselected.
+@@ -427 +434,2 @@
+-- **S6-R15:** On Invoiced, Invoice links to the work order's Finance page when the user has 'See Financial Data' and the line is at the signed-in location.
++- **S6-R14a:** A line where the technician clocked out 24 hours or more after clocking in shows the "Forgotten" tag in its Technician cell, styled as on Timesheet Activities. Its tooltip reads "Forgotten clock-out: open more than 24 hours, counted in full. Edit the timesheet to fix it."
++- **S6-R15:** On Invoiced, Invoice links to the work order's Finance page when the user has 'See Financial Data', 'Invoicing & Payments → View' and 'Work Orders → View', and the line is at the signed-in location.
+@@ -436 +444 @@
+-- **S6-N2:** Without 'See Financial Data', the invoice number is plain text.
++- **S6-N2:** Without any one of 'See Financial Data', 'Invoicing & Payments → View' or 'Work Orders → View', the invoice number is plain text.
+@@ -512,0 +521 @@
++- **S8-R4a:** In the Expanded CSV, every line row carries the technician's name in Technician. A "Clock Status" column follows it, holding "Not clocked", "Forgotten" or an empty cell.
+@@ -514 +523 @@
+-- **S8-R6:** Location is included when the export covers more than one location.
++- **S8-R6:** Location is included in the Expanded export when the export covers more than one location.
+@@ -520 +529 @@
+-- **S8-R12:** The last header line is "Locations: All locations" or "Locations:" with the covered location names.
++- **S8-R12:** The last header line is "Locations: All locations" or "Locations:" with the covered location names. "All locations" means every location the user can access.
+@@ -522 +531 @@
+-- **S8-R14:** The PDF reads like the screen: landscape, the pinned column bold, technician rows bold, Labor Delta green (#21ba45) or red (#c10015), ELR as "$123.45/hr".
++- **S8-R14:** The PDF reads like the screen: landscape (portrait when it has seven columns or fewer), the pinned column bold, technician rows bold, Labor Delta green (#21ba45) or red (#c10015), ELR as "$123.45/hr". The "Not clocked" and "Forgotten" tags print as plain text.
+@@ -566 +575 @@
+-- **S9-N1:** A request for "Tech time" from a user without 'Work Orders → View mode → Full View' is refused with "Tech time is not available to your role.", on screen data and exports alike.
++- **S9-N1:** A request for "Tech time" from a user without 'Work Orders → View mode → Full View' is refused with "Access denied.", on screen data and exports alike.
+@@ -625 +634 @@
+-- **S11-R5:** The table's Totals row shows the whole date range's WO Hours, Internal Hours and Total Hours (WO Hours plus Internal Hours), whatever rows have loaded so far.
++- **S11-R5:** The table's Totals row shows the whole date range's WO Hours, Internal Hours and Total Hours (WO Hours plus Internal Hours), whatever rows have loaded so far. Only hours inside the date range count, while a row shows its whole clock-in.
+@@ -630 +639 @@
+-- **S11-R10:** Every figure has two decimals; zero shows as "0.00", never blank.
++- **S11-R10:** Every figure has two decimals; zero shows as "0.00", never blank. Hours of 1,000 or more show a comma (1,668.56), on the card and in the table.
+@@ -633 +642 @@
+-- **S11-R13:** While figures load, each shows a loading placeholder; the card never shows a figure from a previous date range, location or role.
++- **S11-R13:** When the page first opens, the card appears once the Clocked Hours have loaded. After that, each figure shows a loading placeholder while it loads; the card never shows a figure from a previous date range, location or role.
+@@ -640,2 +649 @@
+-- **S11-N2:** A user with no staff record at this organization sees every figure as "0.00".
+-- **S11-N3:** A Custom date range without both dates shows no card, as the table shows no rows.
++- **S11-N3:** With only one date picked on the calendar, nothing is applied: the card and the table keep showing the last applied range.
+@@ -646 +654,3 @@
+-- **S11-E1:** A clock-in that was never clocked out is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
++- **S11-E1:** A clock-in still open after 24 hours, or clocked out after 24 hours or more, is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
++- **S11-E1a:** That row shows the "Forgotten" tag, with the tooltip "Forgotten clock-out: open more than 24 hours, not counted.", and its hours are struck through with "Not counted" under them, styled as on Timesheet Activities.
++- **S11-E1b:** A clock running for less than 24 hours counts up to now.
+@@ -664 +674 @@
+-| Tech time requested without 'Work Orders → View mode → Full View' | "Tech time is not available to your role." | Request refused; on screen the option is not offered (S5-N1) |
++| Tech time requested without 'Work Orders → View mode → Full View' | "Access denied." | Request refused; on screen the option is not offered (S5-N1) |
+@@ -665,0 +676 @@
++| Link names a location the user cannot access | "A location in this link is not available to you." | The report opens on the default location (S5-N6) |
