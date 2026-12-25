@@ -1,0 +1,78 @@
+1c1
+< <!-- Technician Production - Technical Implementation Plan | v:1 | verbatim -->
+---
+> <!-- Technician Production - Technical Implementation Plan | v:2 | verbatim -->
+3c3
+< **PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 32  
+---
+> **PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 35  
+12c12
+< - **Branch:** `SV-13755-technician-production`, head `29497348b737`. One branch for the API and the app.
+---
+> - **Branch:** `SV-13755-technician-production`, head `9c5014ab0ca6`. One branch for the API and the app.
+14c14
+< - **Not done yet:** no pull request is open, so CI has not run on the branch. Develop must be merged in first; `app/src/boot/axios.ts` conflicts.
+---
+> - **Not done yet:** no pull request is open, so CI has not run on the branch. Develop must be merged in first; six files conflict (Phase 6, step 1).
+21,23c21,23
+< | **PRD version this plan is built on** | Confluence page version **32**, published 2026-12-25 |
+< | **Exact baseline text** | [Page version 32](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=32) |
+< | **Last audited against** | Page version 32, 2026-12-25. Every numbered rule is listed in Section 1 and mapped in Section 10. |
+---
+> | **PRD version this plan is built on** | Confluence page version **35**, published 2026-12-25 |
+> | **Exact baseline text** | [Page version 35](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=35) |
+> | **Last audited against** | Page version 35, 2026-12-25. Every numbered rule is listed in Section 1 and mapped in Section 10. |
+34a35
+> | 5 | 2026-12-25 | Brought to PRD version 35. The report now decides "Forgotten" by the stored flag, not by length (D23), so hand-entered and corrected times carry no tag. The PRD now also states what the plan listed as known limits: clock records with no location or another organization's, the 30-second response, numbers saved without a prefix, and names that differ only in an accent. |
+42c43
+< The 230 numbered rules of PRD version 32 and its 3 unnumbered error-handling rules are listed below as FR-001 to FR-233; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
+---
+> The 230 numbered rules of PRD version 35 and its 3 unnumbered error-handling rules are listed below as FR-001 to FR-233; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
+104c105
+< - **FR-050 (SV-13757; S4-R8):** A line belongs to its work order's location. Every clock record on it counts for the technician who clocked it, whatever location they clocked in at.
+---
+> - **FR-050 (SV-13757; S4-R8):** A line belongs to its work order's location. Every clock record on it counts for the technician who clocked it, whatever location of the organization they clocked in at. A clock record with no location, or with another organization's location, is not counted.
+120c121
+< - **FR-066 (SV-13757; S4-E2):** A clock-in flagged as a forgotten clock-out counts in full, from clock-in to the recorded clock-out. Timesheet Activities leaves these entries out; this report counts them and marks the line (S6-R14a).
+---
+> - **FR-066 (SV-13757; S4-E2):** A clock-in flagged as a forgotten clock-out counts in full, from clock-in to the recorded clock-out. Timesheet Activities leaves these entries out; this report counts them and marks the line (S6-R14a). ShopView flags a clock-in that is clocked out 24 hours or more after it started. Times typed in or corrected by hand are never flagged, and neither are entries closed before ShopView kept the flag.
+146c147
+< - **FR-089 (SV-13758; S5-R12):** Labor Rate lists "No labor rate" first, then, A to Z, the organization-wide labor rates and the labor rates of locations the user can access. All are selected by default; "Select all" selects them all.
+---
+> - **FR-089 (SV-13758; S5-R12):** Labor Rate lists "No labor rate" first, then, A to Z, the labor rates of locations the user can access and the labor rates S5-R14 and S5-R14a add. All are selected by default; "Select all" selects them all.
+180c181
+< - **FR-120 (SV-13759; S6-R9a):** On Completed, Work Order shows the work order number with its location prefix, as the work order shows it, e.g. "S2-12305", on every line, invoiced or not.
+---
+> - **FR-120 (SV-13759; S6-R9a):** On Completed, Work Order shows the work order number with its location prefix, as the work order shows it, e.g. "S2-12305", on every line, invoiced or not. A work order or invoice saved without a prefixed number shows the number as it was saved, on either tab and in the exports.
+186c187
+< - **FR-126 (SV-13759; S6-R14a):** A line where the technician clocked out 24 hours or more after clocking in shows the "Forgotten" tag in its Technician cell, styled as on Timesheet Activities. Its tooltip reads "Forgotten clock-out: open more than 24 hours, counted in full. Edit the timesheet to fix it."
+---
+> - **FR-126 (SV-13759; S6-R14a):** A line with a clock-in flagged as a forgotten clock-out (S4-E2) shows the "Forgotten" tag in its Technician cell, styled as on Timesheet Activities. Its tooltip reads "Forgotten clock-out: open more than 24 hours, counted in full. Edit the timesheet to fix it."
+221c222
+< - **FR-158 (SV-13760; S7-R19):** Names ignore capitals and accents. Dates sort by the day shown.
+---
+> - **FR-158 (SV-13760; S7-R19):** Names ignore capitals and accents; two names that differ only in an accent sort by spelling, the plain letter first from A to Z. Dates sort by the day shown.
+269c270
+< - **FR-200 (SV-13762; S9-E1):** The report always shows current data: a line reopened and completed again moves to its new completion date.
+---
+> - **FR-200 (SV-13762; S9-E1):** The report shows current data; opened again within 30 seconds, it may still show the figures it had before. A line reopened and completed again moves to its new completion date.
+303c304
+< - **FR-228 (SV-14146; S11-E1):** A clock-in still open after 24 hours, or clocked out after 24 hours or more, is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
+---
+> - **FR-228 (SV-14146; S11-E1):** A clock-in still open after 24 hours, or flagged as a forgotten clock-out (S4-E2), is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
+377c378
+< | D23 | The report decides "Forgotten" by length: a clock-in closed 24 hours or more after it started. It counts the hours in full and tags the line. My Timesheets follows the stored flag, as Timesheet Activities does, leaves the hours out and tags the row. | Product, S4-E2, S6-R14a, S11-E1. Length also covers entries closed before the stored flag existed. |
+---
+> | D23 | The report and My Timesheets both decide "Forgotten" by the stored flag (`technician_task_record.forgotten_clock_out`), as Timesheet Activities does. The report counts the hours in full and tags the line. My Timesheets leaves the hours out and tags the row; it also leaves out a clock-in still open after 24 hours. | Product, S4-E2, S6-R14a, S11-E1. One rule on all three pages. Times entered or corrected by hand are confirmed times, so they are never tagged. |
+519c520
+< 1. Merge develop and resolve `app/src/boot/axios.ts`.
+---
+> 1. Merge develop and resolve its six conflicts, keeping both sides: `app/src/boot/axios.ts`, `AdjustmentRepository.php` (use develop's `PRICING_ORDER`), `DoctrinePartSaleListPricingPreloader.php`, `PartSaleListPricingPreload.php`, and the tests `DoctrinePartSaleListPricingPreloaderTest.php` and `MakeInternalDataAccessTenantIsolationTest.php`.
+539c540
+< 8. A clock-in closed after 24 hours: the report line shows "Forgotten" and counts it in full; My Timesheets shows it as "Not counted" and leaves it out of Totals; the Expanded CSV says "Forgotten" in Clock Status.
+---
+> 8. A technician clocks out 24 hours or more after clocking in: the report line shows "Forgotten" and counts it in full; My Timesheets shows it as "Not counted" and leaves it out of Totals; the Expanded CSV says "Forgotten" in Clock Status. After a manager corrects the times, or for a long entry typed in by hand, no page shows the tag and the hours count.
+574c575
+< - My Timesheets uses the stored forgotten flag, as Timesheet Activities does. A long entry closed before that flag existed is counted there, while the report still tags its line.
+---
+> - The report and My Timesheets use the stored forgotten flag, as Timesheet Activities does. A long entry closed before that flag existed counts there and carries no tag on either page.

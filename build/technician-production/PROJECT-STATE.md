@@ -118,3 +118,10 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - `PRD-VALIDATION-ANSWER-LEDGER.md` (Rule 156). `source-check-2026-12-25b/QUESTIONS-21-25-DRAFT.md`: PRD vs plan differences for Chris, not on his page yet.
 - `authoring/tp_lib.py` now reads PRD v33 (230 rules, 11 messages; the link-location message is MSG-9). Live tests matched FINAL-DRAFTS.json before the list was made; last editor of all 298 is us.
 - After the write: add the C-ids, the "PRD and tech plan differences" Google Sheet (Skill 23), currency note, picture upload.
+
+## 25 Dec 2026 (third pass): Chris answered 21-26; PRD v35, technical plan v2 - DRAFTED, WAITING FOR THE QA LEAD'S YES
+- Answers `po-answers-2026-12-25/`. Diffs `sources/prd-diff-v33-to-v35-2026-12-25.txt`, `sources/tech-plan-diff-v1-to-v2-2026-12-25.txt`. Design unchanged.
+- `source-check-2026-12-25c/changes.py` -> `CHANGE-LIST.json`: 8 changed (S4-07, S4-16, S4-20, S4-23, S4-29, S5-30, S9-09 get a 30-second wait; S6-32 rewritten), 9 new (S4-33, S5-47, S6-35, S6-36, S7-28, S7-29, S8-28, S11-24, S11-25), none removed. `gate.py`: readiness exit 0; timing check PASS. No TMS write yet. Run 90 would go 311 -> 320 (S4-20 stays out: automated tests only), suite 318 -> 327.
+- Not testable on new data, need an old staging record (Rule 151): a clock entry of 24 hours or more closed before the mark existed (S4-E2), and a work order or invoice saved without a prefix (S6-R9a). The saved staging sign-in has expired (25 Dec).
+- Not makeable on screen: a clock record with no location or another organization's (S4-R8).
+- After the write: C-ids, FINAL-DRAFTS, TICKET-LEDGER, differences sheet columns "What we changed" and Summary B7/B14.

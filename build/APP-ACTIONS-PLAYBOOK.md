@@ -3396,3 +3396,6 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 ### Forgotten clock-outs: how to make one that keeps its mark (25 Dec 2026, from the ShopView repository, SV-11688)
 - An entry is marked "Forgotten" when it is clocked out 24 hours or more after its start (exactly 24 hours counts). The later of "now" and the end time entered is used.
 - Editing the start or end in Reports → Timesheet Activities **clears** the mark, so a record made by editing its times never shows "Forgotten" there or on My Timesheets. To set one up: clock in with Clock In, leave it open at least 24 hours, clock out with Clock Out, and do not edit it.
+- Entries typed in by hand (Timesheet Activities → New: staff, Work Order, Line, Start, End, Create) and entries whose times a manager corrects (Edit timesheet) never carry the mark, however long they are (Chris Ward, 25 Dec 2026; PRD "Technician Production Report" v35 S4-E2). Saving with the same times keeps the mark. New and Edit need the role permission 'Timesheets → Create & Edit'; Timesheet Activities opens on This month.
+- So never set up a "just under 24 hours" record by editing: an edited record has no mark anyway and the test cannot fail. Clock in and out for real.
+- Entries closed before the mark existed (SV-11688, November 2026) were not marked; they can only be found, not made.

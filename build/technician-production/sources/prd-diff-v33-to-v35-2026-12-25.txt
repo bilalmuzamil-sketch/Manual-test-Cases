@@ -1,0 +1,40 @@
+1c1
+< <!-- Confluence page 1042710552 "Technician Production Report" | version 33 | read 2026-12-25 (markdown, full) | body below is verbatim -->
+---
+> <!-- Confluence page 1042710552 "Technician Production Report" | version 35 | read 2026-12-25 (markdown, full) | body below is verbatim -->
+137c137
+< - **Clock time counts on the work order's location.** A line belongs to its work order's location, and every clock record on it counts for the technician who clocked it, whatever location they clocked in at. **Rationale:** every other report places a line by its work order's location, and no line drops out of the report. **Rejected:** counting a clock record only at the location it was clocked in at. *Basis:* owning PM, 2026-12-02.
+---
+> - **Clock time counts on the work order's location.** A line belongs to its work order's location, and every clock record on it counts for the technician who clocked it, whatever location of the organization they clocked in at. A clock record with no location, or with another organization's location, is not counted. **Rationale:** every other report places a line by its work order's location, and no line drops out of the report. **Rejected:** counting a clock record only at the location it was clocked in at. *Basis:* owning PM, 2026-12-02.
+304c304
+< - **S4-R8:** A line belongs to its work order's location. Every clock record on it counts for the technician who clocked it, whatever location they clocked in at.
+---
+> - **S4-R8:** A line belongs to its work order's location. Every clock record on it counts for the technician who clocked it, whatever location of the organization they clocked in at. A clock record with no location, or with another organization's location, is not counted.
+334c334
+< - **S4-E2:** A clock-in flagged as a forgotten clock-out counts in full, from clock-in to the recorded clock-out. Timesheet Activities leaves these entries out; this report counts them and marks the line (S6-R14a).
+---
+> - **S4-E2:** A clock-in flagged as a forgotten clock-out counts in full, from clock-in to the recorded clock-out. Timesheet Activities leaves these entries out; this report counts them and marks the line (S6-R14a). ShopView flags a clock-in that is clocked out 24 hours or more after it started. Times typed in or corrected by hand are never flagged, and neither are entries closed before ShopView kept the flag.
+374c374
+< - **S5-R12:** Labor Rate lists "No labor rate" first, then, A to Z, the organization-wide labor rates and the labor rates of locations the user can access. All are selected by default; "Select all" selects them all.
+---
+> - **S5-R12:** Labor Rate lists "No labor rate" first, then, A to Z, the labor rates of locations the user can access and the labor rates S5-R14 and S5-R14a add. All are selected by default; "Select all" selects them all.
+428c428
+< - **S6-R9a:** On Completed, Work Order shows the work order number with its location prefix, as the work order shows it, e.g. "S2-12305", on every line, invoiced or not.
+---
+> - **S6-R9a:** On Completed, Work Order shows the work order number with its location prefix, as the work order shows it, e.g. "S2-12305", on every line, invoiced or not. A work order or invoice saved without a prefixed number shows the number as it was saved, on either tab and in the exports.
+434c434
+< - **S6-R14a:** A line where the technician clocked out 24 hours or more after clocking in shows the "Forgotten" tag in its Technician cell, styled as on Timesheet Activities. Its tooltip reads "Forgotten clock-out: open more than 24 hours, counted in full. Edit the timesheet to fix it."
+---
+> - **S6-R14a:** A line with a clock-in flagged as a forgotten clock-out (S4-E2) shows the "Forgotten" tag in its Technician cell, styled as on Timesheet Activities. Its tooltip reads "Forgotten clock-out: open more than 24 hours, counted in full. Edit the timesheet to fix it."
+489c489
+< - **S7-R19:** Names ignore capitals and accents. Dates sort by the day shown.
+---
+> - **S7-R19:** Names ignore capitals and accents; two names that differ only in an accent sort by spelling, the plain letter first from A to Z. Dates sort by the day shown.
+580c580
+< - **S9-E1:** The report always shows current data: a line reopened and completed again moves to its new completion date.
+---
+> - **S9-E1:** The report shows current data; opened again within 30 seconds, it may still show the figures it had before. A line reopened and completed again moves to its new completion date.
+654c654
+< - **S11-E1:** A clock-in still open after 24 hours, or clocked out after 24 hours or more, is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
+---
+> - **S11-E1:** A clock-in still open after 24 hours, or flagged as a forgotten clock-out (S4-E2), is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
