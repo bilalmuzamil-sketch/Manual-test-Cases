@@ -95,7 +95,7 @@ tables in that script, never this file.
 These entries carry a QA-lead ruling or a method lesson but were filed with the feature they came from. Read them there:
 
 - **Sign-in and sessions:** L0035, L0307, L0586, L0592, L0696, L0702, L0770, L0935
-- **Sites and environments:** L0310, L0573, L0614, L0703, L0726, L0761, L0904
+- **Sites and environments:** L0310, L0573, L0614, L0703, L0726, L0761, L0904, L0971
 - **Locations and time zones:** L0718
 - **Work orders and lines:** L0042
 - **Parts, part sales, inventory, picking:** L0019, L0210

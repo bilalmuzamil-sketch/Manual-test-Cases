@@ -629,3 +629,9 @@
 - A wait loop `pgrep -f "x r9a"` inside a command whose own text holds "x r9a" waits for itself for ever: wait on the status file's DONE line instead. `find /` hangs here: never search the whole disk.
 #staging #ship-to #rehearsal #before-data #remit-to #apar
 
+## L0971 — 2026-12-25 — Before a big run: does a run that is already planned prove the same thing? (the QA lead had to tell me)
+- I was re-running hundreds of tests on the test site and had newcomers working by hand there, one hour before the same tests run on Staging anyway. The plan already said "literal mode". Fold a new need into the planned run; now do only what must be ready before it. Rule 174 clauses 6-9; `lanes_new_tester.sh` asks WHY_NOW above 20 tests.
+- Do not edit a shell script while it runs: bash reads it on the go, and the last part (the tests that switch a setting) was silently lost.
+- "--looked" is only for lines I have seen fulfilled on the picture; 10005829 step 2 was covered by the New Line window and was taken back.
+#planning #piggyback #staging #rule-174 #rule-79
+

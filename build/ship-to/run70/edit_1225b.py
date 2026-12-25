@@ -19,8 +19,10 @@ CH = {**{i: [('preconditions+', '', REMIT)] for i in ('10005727', '10005729', '1
       '10005637': [('preconditions', 'MARSHALLINGYARD&\'"# at 702', 'MARSHALLINGYARD&\'"#" (its last four characters are &, \', " and #) at 702')]}
 CH['10006542'] = [('expected', 'The long customer name and the long address wrap beside their label, under themselves, with nothing cut off.', 'The long customer name wraps beside its label, under itself, with nothing cut off.')]   # without a Ship To the printout shows no address
 CH['10005790'] = CH['10005790'] + [('steps', 'Open the PDF of invoice INV-S2-48475.', 'Click "S2-48475" on that row (its Finance tab opens), then the print icon ("Print"); the PDF of invoice INV-S2-48475 opens in a new tab.')]
+ONLY = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
 P = {}
 for i, L in CH.items():
+    if ONLY and i not in ONLY: continue
     d = E.case(i)
     if i == '10005829' and 'each time it opens' not in d['steps']: print(i, 'waits for correction 3 to be written first'); continue
     assert d['created_by'] != 2 and d['automation_status'] != 3, i; ch = {}

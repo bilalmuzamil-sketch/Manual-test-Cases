@@ -1,6 +1,7 @@
 #!/bin/bash
 # lanes_new_tester.sh — run the tests reworded for a new tester (Rule 171) on the Ship To test site, grouped by section, 4 lanes. Usage: [SITE=staging] [LANES=4] ./lanes_new_tester.sh <tag> "<ids>"  (Staging: location Heavy Duty, results in /tmp/claude-0/out/st-g…)
 H=$(cd "$(dirname "$0")" && pwd); TAG=$1; IDS=$2
+[ $(echo $IDS | wc -w) -gt 20 ] && [ -z "$WHY_NOW" ] && { echo 'More than 20 tests: read build/IN-FLIGHT.md and the run plans first. If a planned run will prove the same thing, fold it in there (Rule 174 clause 6). Otherwise: WHY_NOW="…" ./lanes_new_tester.sh …'; exit 1; }
 python3 - "$H" "$IDS" > /tmp/claude-0/shipto/lanes-$TAG.txt <<'P'
 import json,glob,os,sys,collections
 h,ids=sys.argv[1],sys.argv[2].split(); g=collections.defaultdict(list)

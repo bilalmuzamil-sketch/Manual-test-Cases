@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (39)
+## Facts (40)
 
+- Before a big run: does a run that is already planned prove the same thing? (the QA lead had to tell me) · Fold a new need into the planned run; now do only what must be ready before it. (L0971 · 2026-12-25)
 - Prepare a Staging run before the feature is there: rehearse the set-ups, save "before" as text, and one location can stand for several · "Before" as TEXT, not only pictures: tests/82-release-day.spec.ts MODE=save reads the release-day screens and PDFs into stg/release-day-before.json; MODE=check compares after the deploy (SAME / DIFF lines). (L0970 · 2026-12-25)
 - A ticket is Ready for QA but the new build is not on the site yet: wait for the build, then retest · "Ready for QA" can come minutes before the build: read the page's last-modified and app-version and wait until they change (24 Dec: ticket 09:54, build 10:00 UTC, v26.52.2-9d4c7d0), then about 3 minutes for the restart. (L0948 · 2026-12-24)
 - Google address suggestions do not open on a QA site; they do on Staging (L0936 · 2026-12-24)
