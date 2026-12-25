@@ -1,0 +1,33 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 9 (current data)",
+ "title": "May a reopened report show figures up to 30 seconds old?",
+ "stem": "The PRD says the report always shows current data. In the technical plan, a report opened again within 30 seconds can show the figures it had the first time. Example: someone marks a line Complete, goes back to the report within 30 seconds, and the line is not there yet. Is that all right?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes, up to 30 seconds is fine, and the PRD says so.",
+   "rec": true,
+   "why": "the figures correct themselves within half a minute, and the report opens faster."
+  },
+  {
+   "k": "b",
+   "t": "No, opening the report must always load fresh figures.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S9-E1: \"The report always shows current data: a line reopened and completed again moves to its new completion date.\" Plan, D1: \"The app keeps a response for 30 seconds\". Plan, Known limits: \"A screen opened again within 30 seconds can show the previous response.\" No test waits: our tests follow the PRD and will be changed if you answer otherwise.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v33) S9-E1; technical implementation plan (Confluence 1102970919, v1) D1 and Known limits",
+ "waiting": 0,
+ "n": 24,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

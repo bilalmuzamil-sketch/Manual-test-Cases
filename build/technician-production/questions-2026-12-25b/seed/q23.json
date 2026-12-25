@@ -1,0 +1,33 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 4 (clocked time)",
+ "title": "Can the report ignore a clock record with a missing or foreign location?",
+ "stem": "The PRD counts every clock record on a line, whatever location it was made at. The technical plan ignores a clock record whose location is missing or belongs to another organization. Such records are faults in the data and cannot be made on screen. May the report leave them out?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes, leave them out, and the PRD names this as an exception.",
+   "rec": true,
+   "why": "it only touches faulty records, and nobody can make one on screen."
+  },
+  {
+   "k": "b",
+   "t": "No, count them like any other clock record.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S4-R8: \"Every clock record on it counts for the technician who clocked it, whatever location they clocked in at.\" PRD S4-E7: \"Work whose clock record or assignment names a staff member of another organization goes to Unassigned\". Plan, Known limits: \"A clock record whose location is missing or belongs to another organization is ignored.\" No test waits: our tests follow the PRD and will be changed if you answer otherwise.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v33) S4-R8, S4-E7; technical implementation plan (Confluence 1102970919, v1) Known limits",
+ "waiting": 0,
+ "n": 23,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

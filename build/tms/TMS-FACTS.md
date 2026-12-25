@@ -56,7 +56,7 @@ Client: `build/testing-tools/tms_client.py`, with `export TMS_API_KEY=dummy` (th
 | POST | `/projects/{id}/runs` | Create a run (idempotent with external_key) |
 | GET | `/projects/{id}/runs` | List runs, newest first |
 | POST | `/projects/{id}/sections` | Create a root or child section |
-| GET | `/projects/{id}/sections/tree` | Get the project's whole section tree (the one unpaginated list) |
+| GET | `/projects/{id}/sections/tree` | Get the project's whole section tree (the one unpaginated list); it has no `description`, so read a folder's note with `GET /sections/{id}` (seen 25 Dec 2026) |
 | POST | `/results/{id}/attachments` | Attach a file (PNG, JPEG, GIF, WebP or plain text, ≤ 10 MiB) to a result |
 | GET | `/run-items/{id}` | Get a run item with its pinned case content |
 | POST | `/run-items/{id}/results` | Record a single result for a run item |

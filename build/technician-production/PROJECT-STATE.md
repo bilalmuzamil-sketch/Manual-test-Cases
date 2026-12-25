@@ -4,8 +4,12 @@ FM feature squad "FM - Sales by tech" (Release Calendar). Epic **SV-12778** "Tec
 SV-14146. PO: **Chris Ward**. Built 14 Dec 2026 on the QA lead's order: "Create test cases for the following in TMS now and once you are done
 creating them, give me the link."
 
-## 25 Dec 2026, 14:30 UTC: tests are BEHIND the sources again
-PRD v33, technical plan and all PO answers arrived after our update; first look in source-check-2026-12-25b/FIRST-LOOK.md. Waiting for the QA lead's go-ahead for the pass. New build on sv13755.
+## 25 Dec 2026, third update: PRD v33 + technical plan v1 WRITTEN TO TMS (QA lead: "Yes, do all of it for Sales by Technician")
+- **Written:** 22 tests changed, 21 new (C10008069-C10008089), C10006410 removed (copy: `tms-2026-12-25b/removed-C10006410.json`; restorable). Suite **318** tests, all read back equal to `authoring/FINAL-DRAFTS.json`. Run 90: 289 -> **311** tests (new ones and C10008062, C10008063 assigned to Mudassir), all at the latest version, no result anywhere, nothing lost (`tms-2026-12-25b/`). Folder note 12/25/2026.
+- **Not in run 90 (7), as before:** C10006237, C10006263, C10008058, C10008064 (covered by automated tests, Chris Ward answers 14 and 19) and C10006222, C10006320, C10006378 (large amounts of data, kept out earlier). No test is held on a PO question.
+- **Questions 21-25** on Chris's page since 25 Dec (`questions-2026-12-25b/`), read back equal. A sixth difference (order of two names that differ only in an accent, PRD S7-R19/S7-R21 vs plan Known limits) is found but NOT asked yet: proposed as question 26.
+- **PRD and tech plan differences sheet:** `TECH-PLAN-IMPACT-SHEET-2026-12-25.md`.
+- Lifted: the "please don't run yet" list of nine tests given earlier the same day.
 
 ## 25 Dec 2026: source check and update WRITTEN TO TMS (QA lead: "Yes, do all three for PO and Receiving and Sales by Technician")
 - **Written:** 53 tests changed words, 109 changed pictures, 13 new (C10008052-C10008064), none removed. Suite: 296 tests. Run 90: 278 -> 287 tests (the 9 new ones not on hold, assigned to Mudassir), no result in it. Folder note 12/25/2026. Files: `tms-2026-12-26/`.
@@ -27,7 +31,7 @@ PRD v33, technical plan and all PO answers arrived after our update; first look 
 | Epic, stories and 7 related tickets | read 14 Dec 2026 | `sources/jira-*.md`, `sources/JIRA-SWEEP-2026-12-14.json`, `TICKET-LEDGER.json` (sweep exit 0, 19/19) |
 | Production (Rule 146, look only) | 14 Dec 2026: Reports menu, Technician Efficiency Completed tab, A/R Aging Detail Customer panel; work order list | pictures in the session scratchpad only (names on screen), published to the question page |
 | ShopView repository (labels only, Rule 147) | HEAD 9bacf397 | LineDialog.vue, LabourTypes.vue, useWorkOrderFinishAction.ts, PermissionGrid.vue |
-| Tech plan | **not received** (Release Calendar column D empty) | — |
+| Tech plan | Confluence 1102970919 v1, 25 Dec 2026, read in full | `sources/TECH-PLAN-1102970919-read-2026-12-25.md` |
 
 ## Intake answers (QA lead, 14 Dec 2026)
 - Exact quotes and References from Design: **No** — Expected Result ends with a blank line and the AUTOMATION line; pictures attached; refs hold ticket and PRD codes.
@@ -109,7 +113,7 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
   Their AUTOMATION line still says "waiting on the PO (question 13)": to be corrected to question 14 when the answer is acted on (TMS write
   needs the QA lead's go-ahead).
 
-## 25 Dec 2026 (second pass): change list for PRD v33 + technical plan v1, NOT YET WRITTEN TO TMS (waiting for the QA lead's yes)
+## 25 Dec 2026 (second pass): change list for PRD v33 + technical plan v1, written the same day, see the top
 - `source-check-2026-12-25b/changes.py` -> `CHANGE-LIST.json`: 22 changed, 21 new (S4 to S11, D-102..D-104), 1 removed (S11-15, C10006410). `gate.py` merges and checks (readiness exit 0; 5 known word-match notices on example values). After the write: 318 tests.
 - `PRD-VALIDATION-ANSWER-LEDGER.md` (Rule 156). `source-check-2026-12-25b/QUESTIONS-21-25-DRAFT.md`: PRD vs plan differences for Chris, not on his page yet.
 - `authoring/tp_lib.py` now reads PRD v33 (230 rules, 11 messages; the link-location message is MSG-9). Live tests matched FINAL-DRAFTS.json before the list was made; last editor of all 298 is us.

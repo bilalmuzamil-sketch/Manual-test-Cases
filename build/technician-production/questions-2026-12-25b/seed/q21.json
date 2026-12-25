@@ -1,0 +1,33 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 11 (My Timesheets)",
+ "title": "Do old forgotten clock-outs still count on My Timesheets?",
+ "stem": "The PRD leaves out every clock-in that was clocked out after 24 hours or more. The technical plan follows the saved \"Forgotten\" mark, so an entry closed before ShopView began saving that mark still counts. Example: a technician looks at an old month with a 30-hour clock-in from before the mark existed; WO Hours includes the 30.00 hours. Is that all right?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes, for those old entries only. The PRD gets one line that says so.",
+   "rec": true,
+   "why": "My Timesheets then matches Timesheet Activities, which reads the same saved mark, and only old months are affected."
+  },
+  {
+   "k": "b",
+   "t": "No, leave them out as well, whether or not the mark was saved.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S11-E1: \"A clock-in still open after 24 hours, or clocked out after 24 hours or more, is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.\" Plan, D23: \"My Timesheets follows the stored flag, as Timesheet Activities does, leaves the hours out and tags the row.\" Its reason column adds: \"Length also covers entries closed before the stored flag existed.\" Length is how the report decides, not My Timesheets. No test waits: our tests follow the PRD and will be changed if you answer otherwise.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v33) S11-E1; technical implementation plan (Confluence 1102970919, v1) D23 and Known limits",
+ "waiting": 0,
+ "n": 21,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

@@ -1,0 +1,33 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 6 (Forgotten tag) and Story 4",
+ "title": "Does a clock-in of 24 hours or more keep the \"Forgotten\" tag after a manager corrected it?",
+ "stem": "On Timesheet Activities, correcting the times of a forgotten clock-out removes its \"Forgotten\" tag. In the technical plan, the Technician Production report goes by length alone, so it still shows the tag when the corrected times are 24 hours or more apart. Example: a manager corrects an entry to 26 hours; Timesheet Activities shows no tag, the report does. Is that intended?",
+ "options": [
+  {
+   "k": "a",
+   "t": "No: once a manager has corrected the times, the report shows no \"Forgotten\" tag either.",
+   "rec": true,
+   "why": "the tag's tooltip says \"Edit the timesheet to fix it.\", so the tag should go once that is done."
+  },
+  {
+   "k": "b",
+   "t": "Yes: every clock-in of 24 hours or more keeps the tag on the report.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S4-E2: \"A clock-in flagged as a forgotten clock-out counts in full, from clock-in to the recorded clock-out.\" PRD S6-R14a: \"A line where the technician clocked out 24 hours or more after clocking in shows the \"Forgotten\" tag in its Technician cell, styled as on Timesheet Activities.\" Plan, D23: \"The report decides \"Forgotten\" by length: a clock-in closed 24 hours or more after it started.\" No test waits: our tests follow the PRD and will be changed if you answer otherwise.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v33) S4-E2, S6-R14a; technical implementation plan (Confluence 1102970919, v1) D23",
+ "waiting": 0,
+ "n": 22,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

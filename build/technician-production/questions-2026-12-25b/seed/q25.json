@@ -1,0 +1,33 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 6 and Story 8 (work order and invoice numbers)",
+ "title": "May an old number show without its location prefix?",
+ "stem": "The PRD shows work order and invoice numbers with their location prefix, for example \"S2-12305\". In the technical plan, a work order or invoice that was saved without a prefixed number shows the number alone, for example \"12305\". Is that all right?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes, for those records only, and the PRD says so.",
+   "rec": true,
+   "why": "it shows the number that was saved with the record."
+  },
+  {
+   "k": "b",
+   "t": "No, the report must add the prefix.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S6-R9: \"On Invoiced, Invoice shows the invoice number with its location prefix, e.g. \"S2-12305\".\" PRD S8-R4: \"Expanded's number column is \"Work Order\" with the location-prefixed work order number on Completed, and \"Invoice\" with the location-prefixed invoice number on Invoiced.\" Plan, Known limits: \"A document without a stored prefixed number shows its bare number.\" No test waits: our tests follow the PRD and will be changed if you answer otherwise.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v33) S6-R9, S8-R4; technical implementation plan (Confluence 1102970919, v1) Known limits",
+ "waiting": 0,
+ "n": 25,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

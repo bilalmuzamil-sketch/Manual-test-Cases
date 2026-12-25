@@ -1,0 +1,3 @@
+# FM - Sales by Technician: PRD and tech plan differences sheet (Skill 23), 25 Dec 2026
+https://docs.google.com/spreadsheets/d/1wtmSi-boJ6b0u7ONmMnxm121C4ksfiAhJ2YDndDPm2s/edit (QA lead's Drive, not shared)
+Sources: PRD Confluence 1042710552 v33; technical plan Confluence 1102970919 v1. 7 differences: rows 1-5 = questions 21-25 (waiting for Chris Ward), row 6 = CSV formula protection (no question), row 7 = order of names that differ only in an accent (proposed as question 26, not asked yet). When Chris answers: fill "How it was settled" / "How Chris settled it", change the tests named in the row, and update the Summary.
