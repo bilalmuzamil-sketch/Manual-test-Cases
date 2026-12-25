@@ -9,7 +9,7 @@ tables in that script, never this file.
 
 ## Facts (73)
 
-- Prepare the retest while the fix is in Code Review: read the developer's note, measure every case it names on the OLD build first · Running all of them on the old build first (spec 67, refusal made in the test browser with page.route) gave the "before" and proved the check can see two messages; after the fix the same table must read 1 everywhere. (L0964 · 2026-12-25)
+- Prepare the retest while the fix is in Code Review; and the "QA env is sleeping" message when the connection is cut · Running all of them on the old build first (spec 67, refusal made in the test browser with page.route) gave the "before" and proved the check can see two messages; after the fix the same table must read 1 everywhere. (L0964 · 2026-12-25)
 - After an answer from the product owner or a new ticket: sweep ALL tests for old notes, and look for another session's check · Sweep the run's tests for question \d+ is, released when, does not fail this test; every ticket needs a test that FAILS until it is fixed. (L0962 · 2026-12-24)
 - Creating a new test in the TMS from a script · The new test is only in the library; ask before it goes into a run (Rule 158). (L0959 · 2026-12-24)
 - A new build arrives with "Ready for QA" defects: how to retest fast without a false verdict (Ship To, 11 defects in one morning) · Read Jira AND the build number first; a new build restarts the site: the first 5 minutes give "quick-login answered HTTP 503" and pages that load for 60 s. (L0941 · 2026-12-24)

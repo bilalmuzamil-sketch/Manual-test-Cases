@@ -582,10 +582,10 @@
 - In search words: status page shows old ticket status, defect list not live, hourly refresh Jira status.
 #status-page #jira #hourly-refresh #ship-to
 
-## L0964 — 2026-12-25 — Prepare the retest while the fix is in Code Review: read the developer's note, measure every case it names on the OLD build first
+## L0964 — 2026-12-25 — Prepare the retest while the fix is in Code Review; and the "QA env is sleeping" message when the connection is cut
 - Nikola's note on SV-14862 listed what each kind of refused save shows before and after his fix. Running all of them on the old build first (spec 67, refusal made in the test browser with page.route) gave the "before" and proved the check can see two messages; after the fix the same table must read 1 everywhere. The row that was already 1 (422) must stay 1: a fix that removes a message can remove the only one.
 - New Asset sends no save without Contact and Make: count the requests; 0 requests = the row proves nothing.
-- With the connection cut (route abort) a QA branch shows its own "QA env is sleeping" message and leaves the page: test-site only, never a product finding; run that row last and leave the message out.
+- With the connection cut (route abort) a QA branch shows its own "QA env is sleeping" message and leaves the page: test-site only, never a product finding (known since L0646, L0690); run that row last and leave the message out.
 - Read the assignee live too: a ticket assigned to one developer can be taken by another (SV-14862 moved from Dipesh to Nikola), so "waiting for Dipesh" was wrong for a few hours.
 - In search words: two error messages asset save refused, retest while in code review, QA env is sleeping message, who holds the ticket.
 #retest #code-review #refused-save #qa-env #assignee #ship-to
