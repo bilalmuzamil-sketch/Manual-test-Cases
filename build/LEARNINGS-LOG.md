@@ -610,3 +610,7 @@
 - `testing-tools/qa_pass_ticket.py <spec.json>` posts the Passed comment with pictures, moves the ticket to QA Complete, sets the label and reads back; it refuses a ticket that is not Ready for QA or Testing QA.
 - The spec names key, site, build, date, intro, checks (each ends with "(Picture N)") and pictures; `--dry` shows the text and runs the comment gate. Every check needs its own picture: a claim shown by another check's picture was split off and photographed first.
 #qa-complete #ticket #comment #jira
+
+## L0968 — 2026-12-25 — After rewording tests run `gaps.sh`: it lists every step the scripts can no longer follow
+- Nine Ship To tests reworded on 24 Dec had a step or a line without a script rule ("STEP 5 no rule"); it came out only when all passed tests were run again. `build/ship-to/e2e/gaps.sh 01,02,…` (30 s for all sections, after `make_cases.py` from fresh texts) prints them; Rule 169 is met only when it shows no new gap.
+#playwright #reworded #rule-169 #gaps #ship-to

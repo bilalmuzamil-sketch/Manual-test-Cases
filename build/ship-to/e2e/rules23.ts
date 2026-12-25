@@ -1,5 +1,5 @@
 // rules23.ts — tests 10007917 (same name) and 10007918 (same street): two tabs with Edit Customer open, the later save is refused, the address is corrected and saved again (SV-14861, PRD v41 S3-N6). Added 25 Dec 2026
-import * as H from './st.js'; import { X, first, toasts, tTitle, watchToasts } from './engine.js';
+import * as H from './st.js'; import { X, first, toasts, tTitle, watchToasts, clickText } from './engine.js';
 const { expect } = H; const Q = '["“]([^"”]+)["”]'; type F = (x: X, m: RegExpMatchArray, n: number) => Promise<unknown>;
 const S = (r: RegExp, f: F) => first.S.unshift([r, f]); const E = (r: RegExp, f: F) => first.E.unshift([r, f]);
 const front = async (x: X, p: any) => { x.page = p; await p.bringToFront(); await p.waitForTimeout(400); };
@@ -20,3 +20,5 @@ E(/^No ["“](Name already used|Already saved as)["”] message shows\.$/, async
 E(/^The Edit Customer window closes\.$/, async (x) => { await expect.poll(() => tTitle(x), { timeout: 15000 }).toBe(''); return 'Edit Customer is closed'; });
 E(new RegExp(`^The list shows both ${Q} and ${Q}\\.$`), async (x, m) => { const t = (await x.page.locator('.q-menu:visible .q-item').allInnerTexts()).map(H.norm); for (const n of [m[1], m[2]]) expect(t.some((r) => new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ' Vernon').test(r)), n + ' in ' + t.join(' | ')).toBe(true); return `the list: ${t.join(' | ')}`; });
 S(/^Open (?:work order|part sale) (\S+) \([^)]*\), then click its Finance tab\.$/, async (x, m) => { const j = Object.values(x.jobs).find((y: any) => y.number === m[1]) as any; await H.openJob(x.page, j.id, j.ps); await H.noAddPart(x.page).catch(() => {}); await x.page.locator('.q-tab').filter({ hasText: /^\s*Finance/ }).first().click(); await x.page.waitForTimeout(3000); });
+// 25 Dec: steps reworded on 24 Dec (Rule 171) whose script rule was missing
+S(/^Click ["“]Delete["”], then ["“]Delete["”] again in the window that asks ["“]Are you sure you want to delete this tax\?["”]\.$/, async (x) => { await clickText(x, 'Delete'); const cf = x.page.locator('.q-dialog:visible').filter({ hasText: /Are you sure you want to delete this tax/ }); await cf.waitFor({ timeout: 20000 }); await H.stepShot(x.page, x.vars.step); await cf.locator('button').filter({ hasText: /^\s*Delete\s*$/ }).last().click(); await expect(cf).toHaveCount(0, { timeout: 60000 }); await x.page.waitForTimeout(3000); });

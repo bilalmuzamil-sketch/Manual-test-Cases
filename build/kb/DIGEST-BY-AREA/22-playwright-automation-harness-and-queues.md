@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §I. UI automation (Quasar) · playbook HEADLESS-AUTOMATION TECHNIQUES · playbook §L. Git practice with parallel workers · build/testing-tools/probe_lib.mjs, probe_guard.mjs, run_queue.sh · Rules 104, 105, 115
 
-## Facts (40)
+## Facts (41)
 
+- After rewording tests run gaps.sh: it lists every step the scripts can no longer follow (L0968 · 2026-12-25)
 - Ship To run 70, evening: eight ways my own script nearly made a false fault, and how each was caught · A check that opens something must never run on a line that says the thing is closed. (L0931 · 2026-12-23)
 - Ship To run 70 on sv13430: routes, traps and the harness mistakes of the first evening · Never name a test location with the words a test looks for the absence of ("ZZAUTOTEST Ship To No Tax" made every "no Ship To is shown" check read the location's name) → renamed "ZZAUTOTEST Remit Elsewhere". (L0930 · 2026-12-23)
 - One Playwright playbook for every feature; the hand-over starts with the exclusion question · Rule 168 amended (read the playbook first; ask §A before a hand-over set); KNOWLEDGE-MAP row; pointers in TESTING-MODES, skills 01/09/16 and the Bill To e2e README; self-test checks the nine kinds are in §A (proved by a deliberate break). (L0927 · 2026-12-20)
