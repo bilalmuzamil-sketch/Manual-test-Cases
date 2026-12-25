@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# shipto_on_staging.sh — is Ship To on Staging yet? Reads the site's public front-end files (no sign-in, ~20 s) and counts those with Ship To; also says whether the sign-in is alive. Last line: "SHIP TO: YES|NO  build=…  files=…  sign-in=alive|expired". Exit 0 = there, 1 = not there. Usage: bash build/ship-to/stg/shipto_on_staging.sh [host]
+h=${1:-app.staging.shopview.com}; T=$(cd "$(dirname "$0")/../tools" && pwd); d=$(mktemp -d); cd "$d" || exit 2; o=$(timeout 90 python3 "$T/chunks.py" "$h" 2>&1); n=$(echo "$o" | grep -oiE 'with Ship To: *[0-9]+' | head -1 | grep -oE '[0-9]+'); b=$(curl -s "https://$h/" | grep -oE 'v[0-9]+\.[0-9.]+-[0-9a-f]+' | head -1)
+a=api.staging.shopview.com; [ "$h" = app.staging.shopview.com ] || a=$(echo "$h" | sed 's/\.qa\./api.qa./'); s=$(curl -s -m 30 -H "Cookie: $(cat /tmp/qa-cookies/staging-sso.txt 2>/dev/null)" "https://$a/api/auth/me/fe-permissions" | grep -q not_authenticated && echo alive || echo expired); rm -rf "$d"
+[ -z "$n" ] && { echo "$o" | head -5; echo "SHIP TO: NOT READ build=$b sign-in=$s"; exit 2; }; [ "$n" -gt 0 ] && y=YES || y=NO; echo "SHIP TO: $y build=$b files=$n sign-in=$s"; [ $y = YES ]

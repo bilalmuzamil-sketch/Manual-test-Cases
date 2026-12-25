@@ -1,0 +1,233 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.bt{font-family:var(--font-anthropic-sans);color:var(--color-fg);display:grid;gap:var(--cds-gap-xl)}
+.bt h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.08;letter-spacing:-.01em;margin:0}
+.bt h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.bt .lede{font-size:17px;line-height:1.5;margin:10px 0 0;max-width:68ch}
+.bt .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md)}
+.bt .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.bt .big{display:grid;gap:var(--cds-gap-md)}
+.bt .bar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--color-border-line);min-height:34px}
+.bt .bar span{height:100%;min-width:3px}
+.bt .ov{position:relative;min-height:34px}
+.bt .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:var(--cds-gap-md)}
+.bt .kpi{border-top:4px solid var(--k);padding-top:10px}
+.bt .kpi .n{font-family:var(--font-anthropic-serif);font-size:46px;line-height:1;font-variant-numeric:tabular-nums}
+.bt .kpi .l{font-weight:600;margin-top:6px}
+.bt .kpi .s{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.4;margin-top:2px}
+.bt .k-todo{--k:#3b82c4}.bt .s-todo{background:#3b82c4}
+.bt .k-portal{--k:#7c5cff}.bt .s-portal{background:#7c5cff}.bt .pill.s-portal{color:#fff}
+.bt .k-pass{--k:var(--color-ok)}.bt .k-fail{--k:var(--color-bad)}.bt .k-wait{--k:var(--color-warn)}.bt .k-block{--k:var(--color-fg-muted)}
+.bt .s-pass{background:var(--color-ok)}.bt .s-fail{background:var(--color-bad)}.bt .s-wait{background:var(--color-warn)}.bt .s-block{background:var(--color-fg-muted)}
+.bt .areas{position:relative;display:grid;gap:8px;min-height:200px}
+.bt .arow{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.5em;gap:12px;align-items:center}
+.bt .arow .nm{font-size:14px;line-height:1.25}
+.bt .arow .ct{font-size:13px;color:var(--color-fg-muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bt .arow .bar{height:16px;min-height:16px;border-radius:4px;background:transparent}
+.bt .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--color-fg-muted);margin-bottom:var(--cds-gap-md)}
+.bt .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.bt .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 9px;font-size:13px;white-space:nowrap;z-index:2}
+.bt .tw{overflow-x:auto}
+.bt table{width:100%;border-collapse:collapse;font-size:14px}
+.bt th{text-align:left;font-weight:600;color:var(--color-fg-muted);font-size:13px;padding:8px 10px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.bt td{padding:9px 10px;border-bottom:1px solid var(--color-border-line);vertical-align:top}
+.bt .pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;color:#fff}
+.bt .pill.s-block{color:var(--color-bg)}
+.bt .pill.s-wait{color:#1b1400}
+.bt a{color:inherit}
+.bt .search{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--color-border-line);border-radius:6px;background:var(--color-bg);color:var(--color-fg);width:min(100%,24em);margin:10px 0}
+.bt details summary{cursor:pointer;font-weight:600;font-size:var(--cds-font-size-heading)}
+.bt .note{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.5}
+@media(max-width:620px){.bt .arow{grid-template-columns:minmax(0,1fr) 4em}.bt .arow .nm{grid-column:1/-1}.bt .kpi .n{font-size:38px}}
+.bt .now{font-size:16px;line-height:1.5;margin:14px 0 0;padding:12px 14px;border-radius:8px;border-left:4px solid var(--color-ok);background:var(--color-panel);max-width:75ch}
+</style>
+<div class="bt">
+  <header id="top">
+    <h1>Ship To testing on Staging</h1>
+    <p class="lede"><b data-draw="passed" data-source="counts" data-field="n" data-where="state=Passed">—</b> of the <b data-draw="total" data-source="total">—</b> Ship To tests have passed on Staging, and <b data-draw="todo" data-source="counts" data-field="n" data-where="state=Not run yet">—</b> are still to be run.</p>
+    <p class="now" data-draw="now" data-source="tests">Reading the test run…</p>
+  </header>
+
+  <section class="card big" id="overall" data-embeddable>
+    <h2>Where every test stands</h2>
+    <div class="ov" data-draw="overall" data-source="counts" role="img" aria-label="Share of Ship To tests by state"></div>
+    <div class="kpis">
+      <div class="kpi k-pass"><div class="n" data-draw="kpi-pass" data-source="counts" data-field="n" data-where="state=Passed">—</div><div class="l">Passed</div><div class="s">Checked on the screen and working as the test says.</div></div>
+      <div class="kpi k-todo"><div class="n" data-draw="kpi-todo" data-source="counts" data-field="n" data-where="state=Not run yet">—</div><div class="l">Not run yet</div><div class="s">Ready to run, in progress now.</div></div>
+      <div class="kpi k-fail"><div class="n" data-draw="kpi-fail" data-source="counts" data-field="n" data-where="state=Failed">—</div><div class="l">Failed, waiting on a fix</div><div class="s">Does not work as the test says.</div></div>
+      <div class="kpi k-block"><div class="n" data-draw="kpi-block" data-source="counts" data-field="n" data-where="state=Blocked">—</div><div class="l">Blocked</div><div class="s">Could not be judged; the reason is in the test run.</div></div>
+      <div class="kpi k-portal"><div class="n" data-draw="kpi-portal" data-source="counts" data-field="n" data-where="state=Waiting for a colleague">—</div><div class="l">Waiting for a colleague</div><div class="s">We cannot finish these on our own. Who and what we need is listed just below.</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="people" data-embeddable>
+    <h2>Which colleague we are waiting for, and why</h2>
+    <p class="sub">Each row is one thing we need from one person before those tests can be finished.</p>
+    <div class="tw"><table data-source="people" data-row-key="need">
+      <thead><tr><th data-field="who">Who</th><th data-field="need">What we need from them</th><th data-field="tests">Tests waiting</th></tr></thead>
+      <tbody data-draw="people"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card big" id="defects" data-embeddable>
+    <h2>Defects: reported, fixed, still to be fixed</h2>
+    <div class="ov" data-draw="defbar" data-source="defects" role="img" aria-label="Share of Ship To defects that are fixed, waiting for our retest, or with the developer"></div>
+    <div class="kpis">
+      <div class="kpi k-todo"><div class="n" data-draw="def-all" data-source="defects" data-field="n" data-where="kind=Reported">—</div><div class="l">Reported</div><div class="s">Ship To defects found while testing on Staging.</div></div>
+      <div class="kpi k-pass"><div class="n" data-draw="def-fixed" data-source="defects" data-field="n" data-where="kind=Fixed">—</div><div class="l">Fixed</div><div class="s">The fix was retested on Staging and works.</div></div>
+      <div class="kpi k-fail"><div class="n" data-draw="def-left" data-source="defects" data-field="n" data-where="kind=Pending">—</div><div class="l">Still to be fixed</div><div class="s" data-draw="def-split" data-source="defects">Not confirmed as fixed yet.</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="by-area" data-embeddable>
+    <h2>By area of the feature</h2>
+    <p class="sub">Each bar is one area, in the order of the test run; its length is the number of tests in it.</p>
+    <div class="legend"><span><i class="s-pass"></i>Passed</span><span><i class="s-todo"></i>Not run yet</span><span><i class="s-fail"></i>Failed</span><span><i class="s-block"></i>Blocked</span><span><i class="s-portal"></i>Waiting for a colleague</span></div>
+    <div class="areas" data-draw="areas" data-source="byArea" role="img" aria-label="Ship To tests per area, split by state"></div>
+  </section>
+
+  <section class="card" id="left" data-embeddable>
+    <h2>What failed or is waiting</h2>
+    <p class="sub">Every test that failed, is blocked, or cannot run yet, and what it waits for.</p>
+    <div class="tw"><table data-source="left" data-row-key="test">
+      <thead><tr><th data-field="area">Area</th><th data-field="title">Test</th><th data-field="state">State</th><th data-field="waiting_on">Waiting on</th><th data-field="ticket">Ticket</th></tr></thead>
+      <tbody data-draw="left"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="tickets" data-embeddable>
+    <h2>Defects raised</h2>
+    <p class="sub">Every Ship To defect found on Staging, with its status. The defects found earlier on the test site are on the test-site page.</p>
+    <div class="tw"><table data-source="ticketTests" data-row-key="ticket">
+      <thead><tr><th data-field="ticket">Ticket</th><th data-field="summary">What is wrong</th><th data-field="status">Status</th><th data-field="tests">Tests waiting</th></tr></thead>
+      <tbody data-draw="tickets"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card" id="all">
+    <details>
+      <summary>All tests (search by area, name or ticket)</summary>
+      <input class="search" id="q" type="search" placeholder="Search tests" aria-label="Search tests">
+      <div class="tw"><table data-source="tests" data-row-key="test">
+        <thead><tr><th data-field="test">Test</th><th data-field="area">Area</th><th data-field="title">Name</th><th data-field="tested_at">Tested (UTC)</th><th data-field="state">State</th></tr></thead>
+        <tbody data-draw="all"></tbody>
+      </table></div>
+    </details>
+  </section>
+
+  <p class="note" id="about">Read from the Ship To test run in the test system, refreshed every hour while testing is on. Only results from Staging count here; the results from the test site are on their own page. Retired tests are left out.</p>
+</div>
+<script>
+{
+  const ORDER = ['Passed', 'Not run yet', 'Failed', 'Blocked', 'Waiting for a colleague'];
+  const CLS = {'Passed': 's-pass', 'Not run yet': 's-todo', 'Failed': 's-fail', 'Waiting for a colleague': 's-portal', 'Blocked': 's-block'};
+  const LABEL = {'Passed': 'Passed', 'Failed': 'Failed', 'Blocked': 'Blocked'};
+  window.btOrder = ORDER; window.btCls = CLS; window.btLabel = LABEL;
+  dash.calc('counts', {inputs: ['tests'], title: 'Tests per state', description: 'How many tests are in each state (Skipped left out).',
+    fn: (tests) => ['Passed', 'Not run yet', 'Failed', 'Blocked', 'Waiting for a colleague'].map((state) => ({state, n: tests.filter((t) => t.state === state).length}))});
+  dash.calc('total', {inputs: ['tests'], title: 'Tests counted', description: 'All tests in the run except Skipped ones.', fn: (tests) => tests.length});
+  dash.calc('byArea', {inputs: ['tests'], title: 'Tests per area and state', description: 'For each area, how many tests are in each state.',
+    fn: (tests) => {
+      const m = new Map();
+      for (const t of tests) { const a = t.area || 'Other'; if (!m.has(a)) m.set(a, {area: a, Passed: 0, 'Not run yet': 0, Failed: 0, 'Waiting for a colleague': 0, Blocked: 0, total: 0}); const r = m.get(a); if (t.state in r) r[t.state]++; r.total++; }
+      return [...m.values()];
+    }});
+  dash.calc('left', {inputs: ['tests'], title: 'Tests that failed or wait', description: 'Every test that failed, is blocked or waits for something; tests simply not run yet are left out.',
+    fn: (tests) => tests.filter((t) => t.state !== 'Passed' && t.state !== 'Not run yet').sort((a, b) => ['Failed', 'Blocked', 'Waiting for a colleague'].indexOf(a.state) - ['Failed', 'Blocked', 'Waiting for a colleague'].indexOf(b.state) || a.area.localeCompare(b.area))});
+  dash.calc('people', {inputs: ['tests'], title: 'Who we are waiting for', description: 'Tests in state "Waiting for a colleague", grouped by the person and what is needed from them ("Name: what is needed" in waiting_on).',
+    fn: (tests) => { const m = new Map(); for (const t of tests) { if (t.state !== 'Waiting for a colleague') continue; const w = String(t.waiting_on || ''); const i = w.indexOf(': '); const who = i > 0 ? w.slice(0, i) : 'Not named'; const need = i > 0 ? w.slice(i + 2) : w; const r = m.get(w) || {who, need: need.charAt(0).toUpperCase() + need.slice(1), tests: 0}; r.tests++; m.set(w, r); } return [...m.values()].sort((a, b) => b.tests - a.tests || a.who.localeCompare(b.who)); }});
+  dash.calc('defects', {inputs: ['tickets'], title: 'Defects reported, fixed and pending', description: 'Fixed = passed our retest (QA Complete, or already released). Pending = everything else: waiting for our retest (Ready for QA, Testing QA) or with the developer.',
+    fn: (all) => { const tickets = all.filter((k) => !/obsolete/i.test(k.status || '')); const s = (k) => String(k.status || '').toLowerCase(); const fixed = tickets.filter((k) => /qa complete|done|closed|released|ready for production/.test(s(k))).length; const retest = tickets.filter((k) => /^(ready for qa|testing qa|in testing)$/.test(s(k).trim())).length; const n = tickets.length; return [{kind: 'Reported', n}, {kind: 'Fixed', n: fixed}, {kind: 'Pending', n: n - fixed}, {kind: 'Waiting for our retest', n: retest}, {kind: 'With the developer', n: n - fixed - retest}]; }});
+  dash.calc('ticketTests', {inputs: ['tickets', 'tests'], title: 'Open tickets and their tests', description: 'Each open ticket with the number of failed tests waiting on it.',
+    fn: (tickets, tests) => tickets.map((k) => ({ticket: k.ticket, summary: k.summary, status: k.status, link: k.link, tests: tests.filter((t) => (t.ticket || '').split(/[,\s]+/).includes(k.ticket) && t.state !== 'Passed').length})).sort((a, b) => b.tests - a.tests)});
+}
+</script>
+<script>
+{
+  const skel = (el, d) => { if (d.status !== 'loading') el.classList.remove('dash-skeleton'); };
+  const num = (name, src, pick) => dash.draw(name, (el) => { const d = dash.data(src); if (d.status !== 'ok') { el.textContent = '—'; return; } el.textContent = String(pick(d.data)); });
+  dash.draw('now', (el) => { const d = dash.data('tests'); if (d.status !== 'ok') return; const done = d.data.filter((x) => x.tested_at); const left = d.data.filter((x) => x.state === 'Not run yet').length; const last = done.map((x) => x.tested_at).sort().pop(); el.textContent = !done.length ? 'Not started: Ship To is not on Staging yet. It is checked every hour, and testing starts by itself when it arrives.' : left ? 'Testing is running. Newest result: ' + last + ' UTC.' : 'Every test has been run. Newest result: ' + last + ' UTC.'; });
+  num('passed', 'counts', (r) => r.find((x) => x.state === 'Passed').n);
+  num('total', 'total', (v) => v);
+  num('kpi-pass', 'counts', (r) => r.find((x) => x.state === 'Passed').n);
+  num('kpi-fail', 'counts', (r) => r.find((x) => x.state === 'Failed').n);
+  num('todo', 'counts', (r) => r.find((x) => x.state === 'Not run yet').n);
+  num('kpi-todo', 'counts', (r) => r.find((x) => x.state === 'Not run yet').n);
+  num('kpi-block', 'counts', (r) => r.find((x) => x.state === 'Blocked').n);
+  num('kpi-portal', 'counts', (r) => r.find((x) => x.state === 'Waiting for a colleague').n);
+
+  const dn = (r, k) => r.find((x) => x.kind === k).n;
+  num('def-all', 'defects', (r) => dn(r, 'Reported'));
+  num('def-fixed', 'defects', (r) => dn(r, 'Fixed'));
+  num('def-left', 'defects', (r) => dn(r, 'Pending'));
+  dash.draw('def-split', (el) => { const d = dash.data('defects'); if (d.status !== 'ok') return; const a = dn(d.data, 'With the developer'), b = dn(d.data, 'Waiting for our retest'); el.textContent = a + b === 0 ? 'Nothing is left to fix.' : a + ' with the developer, ' + b + ' waiting for our retest.'; });
+
+  const tipFor = (box) => { let t = box.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; t.hidden = true; box.appendChild(t); } return t; };
+  const hover = (box, seg, text) => {
+    seg.addEventListener('pointerenter', () => { const t = tipFor(box); t.textContent = text; t.hidden = false; });
+    seg.addEventListener('pointermove', (e) => { const t = tipFor(box); const r = box.getBoundingClientRect(); let x = e.clientX - r.left + 12; const w = t.offsetWidth; if (x + w > r.width) x = Math.max(0, e.clientX - r.left - w - 12); t.style.left = x + 'px'; t.style.top = (e.clientY - r.top + 14) + 'px'; });
+    seg.addEventListener('pointerleave', () => { tipFor(box).hidden = true; });
+  };
+
+  dash.draw('overall', (el) => {
+    const d = dash.data('counts'); el.replaceChildren();
+    if (d.status !== 'ok') return;
+    const bar = document.createElement('div'); bar.className = 'bar'; el.appendChild(bar);
+    const tot = d.data.reduce((s, r) => s + r.n, 0) || 1;
+    for (const r of d.data) { if (!r.n) continue; const s = document.createElement('span'); s.className = window.btCls[r.state]; s.style.width = (100 * r.n / tot) + '%'; hover(el, s, r.state + ': ' + r.n + ' of ' + tot + ' (' + Math.round(100 * r.n / tot) + '%)'); bar.appendChild(s); }
+  });
+
+  dash.draw('defbar', (el) => {
+    const d = dash.data('defects'); el.replaceChildren();
+    if (d.status !== 'ok') return;
+    const tot = dn(d.data, 'Reported') || 1; const bar = document.createElement('div'); bar.className = 'bar'; el.appendChild(bar);
+    for (const [k, c] of [['Fixed', 's-pass'], ['Waiting for our retest', 's-wait'], ['With the developer', 's-fail']]) { const n = dn(d.data, k); if (!n) continue; const s = document.createElement('span'); s.className = c; s.style.width = (100 * n / tot) + '%'; hover(el, s, k + ': ' + n + ' of ' + tot); bar.appendChild(s); }
+  });
+
+  dash.draw('areas', (el) => {
+    const d = dash.data('byArea'); el.replaceChildren();
+    if (d.status === 'error') { const p = document.createElement('p'); p.className = 'note'; p.textContent = 'This chart could not load.'; el.appendChild(p); return; }
+    if (d.status !== 'ok') return;
+    const max = Math.max(1, ...d.data.map((r) => r.total));
+    for (const r of d.data) {
+      const row = document.createElement('div'); row.className = 'arow';
+      const nm = document.createElement('div'); nm.className = 'nm'; nm.textContent = r.area;
+      const bar = document.createElement('div'); bar.className = 'bar'; bar.style.width = (100 * r.total / max) + '%';
+      for (const st of window.btOrder) { if (!r[st]) continue; const s = document.createElement('span'); s.className = window.btCls[st]; s.style.width = (100 * r[st] / r.total) + '%'; hover(el, s, r.area + ' — ' + st + ': ' + r[st]); bar.appendChild(s); }
+      const ct = document.createElement('div'); ct.className = 'ct'; ct.textContent = r.Passed + ' / ' + r.total;
+      row.append(nm, bar, ct); el.appendChild(row);
+    }
+  });
+
+  const pill = (state) => { const p = document.createElement('span'); p.className = 'pill ' + (window.btCls[state] || ''); p.textContent = state; return p; };
+  const tlink = (key) => { const ks = String(key || '').split(/[,\s]+/).filter(Boolean); if (ks.length > 1) { const w = document.createElement('span'); ks.forEach((k, i) => { if (i) w.append(', '); w.append(tlink(k)); }); return w; } if (!/^SV-\d+$/.test(key || '')) return document.createTextNode(key || ''); const a = document.createElement('a'); a.href = 'https://shopview.atlassian.net/browse/' + key; a.textContent = key; a.target = '_blank'; a.rel = 'noopener'; return a; };
+  const cell = (tr, v) => { const td = document.createElement('td'); if (v instanceof Node) td.appendChild(v); else td.textContent = v == null ? '' : String(v); tr.appendChild(td); return td; };
+
+  dash.draw('left', (el) => {
+    const d = dash.data('left'); el.replaceChildren();
+    if (d.status === 'error') { const tr = document.createElement('tr'); cell(tr, 'This table could not load.').colSpan = 5; el.appendChild(tr); return; }
+    if (d.status !== 'ok') return;
+    for (const r of d.data) { const tr = document.createElement('tr'); tr.dataset.key = r.test; cell(tr, r.area); cell(tr, r.title); cell(tr, pill(r.state)); cell(tr, r.waiting_on); cell(tr, tlink(r.ticket)); el.appendChild(tr); }
+  });
+
+  dash.draw('people', (el) => { const d = dash.data('people'); if (d.status !== 'ok') return; el.replaceChildren(); if (!d.data.length) { const tr = document.createElement('tr'); cell(tr, 'Nobody: no test is waiting for a colleague.'); tr.firstChild.colSpan = 3; el.appendChild(tr); return; } for (const r of d.data) { const tr = document.createElement('tr'); tr.dataset.key = r.need; cell(tr, r.who); cell(tr, r.need); cell(tr, r.tests); el.appendChild(tr); } });
+  dash.draw('tickets', (el) => {
+    const d = dash.data('ticketTests'); el.replaceChildren();
+    if (d.status === 'error') { const tr = document.createElement('tr'); cell(tr, 'This table could not load.').colSpan = 4; el.appendChild(tr); return; }
+    if (d.status !== 'ok') return;
+    if (!d.data.length) { const tr = document.createElement('tr'); cell(tr, 'None so far.').colSpan = 4; el.appendChild(tr); return; }
+    for (const r of d.data) { const tr = document.createElement('tr'); tr.dataset.key = r.ticket; cell(tr, tlink(r.ticket)); cell(tr, r.summary); cell(tr, r.status); cell(tr, r.tests); el.appendChild(tr); }
+  });
+
+  dash.draw('all', (el) => {
+    const d = dash.data('tests'); el.replaceChildren();
+    if (d.status !== 'ok') return;
+    const qi = document.getElementById('q'); const q = (qi && qi.value || '').trim().toLowerCase();
+    const rows = d.data.filter((r) => !q || [r.area, r.title, r.state, r.ticket, r.test].join(' ').toLowerCase().includes(q));
+    for (const r of rows) { const tr = document.createElement('tr'); tr.dataset.key = r.test; cell(tr, r.test); cell(tr, r.area); cell(tr, r.title); cell(tr, r.tested_at || '—'); cell(tr, pill(r.state)); el.appendChild(tr); }
+  });
+  for (const qi of document.querySelectorAll('#q')) qi.addEventListener('input', () => dash.draw('all'));
+}
+</script>
+

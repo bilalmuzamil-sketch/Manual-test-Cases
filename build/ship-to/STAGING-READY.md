@@ -1,12 +1,26 @@
 # Ship To on Staging — ready list (24 Dec 2026)
-The QA lead says when Ship To is about to be deployed to Staging. Before that word, nothing here starts.
+**25 Dec 2026, QA lead: check every hour, start by itself and unattended when Ship To is there, stop the hourly check then.** (scheduled task "Is Ship To on Staging yet? (hourly)", trig_01PBi2dwoCKqLwCeuXUCFWEX)
 
-**Is it there yet?** `cd /tmp/claude-0/shipto/stg-now && python3 build/ship-to/tools/chunks.py app.staging.shopview.com` → "files with Ship To: 0" = not there. 24 Dec 14:42 UTC, v26.52.3-236367c: **0 of 1,117 files, not there**.
+**Is it there yet?** `bash build/ship-to/stg/shipto_on_staging.sh` (20 s, last line SHIP TO: YES|NO). 24 Dec 14:42 UTC, v26.52.3-236367c: **0 of 1,117 files, not there**.
 
 ## BEFORE the deploy (cannot be done afterwards)
 1. **No setting to switch off for Ship To.** QA lead, 24 Dec: the one he remembered was "Require Review Before Completion", and it was for another feature. It is off on Staging already.
 2. **DONE 24 Dec 15:03-15:13 UTC:** every "before" record of the 16 tests re-read, all there, same numbers, states and totals (Staging v26.52.3-236367c): ShopView 16 customers, 14 work orders, 1 part sale · AccountingHub S-48476 $116.03 Posted · QuickBooks STAGING Canada and QA 2 US: 8 invoices, 4 credit memos, cheque and check. Repeat right before the deploy if days pass: specs 63 and 64, `testing-tools/qbo/names.mjs`.
 3. QuickBooks sign-in (STAGING Canada, and the US company for 10007842, 10007844-10007846); Las Goku needs four matches (Labor, Shop Supplies, Part, Tax GST) before the US tests, emptied after.
+
+## RUN PLAN (25 Dec 2026): quick, without losing quality
+All commands from `build/ship-to/e2e` unless said. Result folders on Staging start with `st-g…`, on the test site with `st-s…`; they never mix. Location: Staging Heavy Duty - 9919 (GST 5%, America/Edmonton, supplies 10.5%, pays to Lethbridge, so Remit Payment To prints) stands for BOTH test-site locations "South Dallas" and "ZZAUTOTEST Remit Elsewhere".
+0. **Minute 0:** delete the hourly check task · `./run.sh staging signin tests/00-signin.spec.ts`, read the build · `run70/run70_snapshot.py` before · tell him it has started · hourly refresh task for the Staging page https://claude.ai/artifact/1uXpkum6MbzW27kXfEXkQJ (`report/make_staging_csv.py`, both CSVs as assets, datasets/tests + datasets/tickets) · delete the test-site page's refresh task trig_01DCvxPupkNzPaGufmfvjcUy (its testing is finished).
+1. **Release day first (~5 min), before anything touches old records:** `MODE=check ST_WORKPLACE="Heavy Duty" ./run.sh staging rd<n> tests/82-release-day.spec.ts -g <case>` (8 checks; one lane per case, 10005785 alone because it switches the invoice layout). It compares with `stg/release-day-before.json` (saved 25 Dec 11:20-11:35 UTC with the same reader); pictures in /tmp/claude-0/shipto/rd/after, the 22 Dec pictures with `python3 ../tools/fetch_design_pics.py <ids>`. DIFF lines are looked at one by one: a Ship To field or column the test names is expected, anything else is a finding.
+2. **Main tests (365), 6 lanes:** `SITE=staging LANES=6 ./lanes_new_tester.sh main "$(python3 -c "import json;print(' '.join(json.load(open('../stg/run-lists.json'))['main']))")"`. Watch the answer time in the logs ("pace: Staging answers in"); above ~4 s take a lane away (kill -USR2 on xargs). A miss is repeated alone once; twice the same = look at the picture, then the genuineness gate.
+3. **At the same time, one person-like lane:** address suggestions 10005589-10005591 (work only on Staging), AccountingHub, portal, public API, browser-only.
+4. **Tests that switch a company setting (10, run-lists "solo"), alone,** when the main lanes are done; the setting is put back and read back.
+5. **Design (75):** same lanes; every "look" line is judged from the Staging picture beside the design picture. `run70/judged-staging.json` starts empty: nothing seen on the test site counts.
+6. **QuickBooks (19 + 8):** needs the QuickBooks sign-in. Canada = Heavy Duty (STAGING Canada), US = Las Goku (QA 2 US; four matches first: Labor, Shop Supplies, Part, Tax GST, emptied after).
+7. **Posting, section by section as they finish:** `ST_SITE=staging ST_BUILD=<build> python3 ../run70/post_run70.py <section>` (own ledger results/posted-staging.json; first line "Passed - Staging (app.staging.shopview.com), build …"). Misses: Story Defect after the genuineness gate, row in `report/staging-tickets.csv`, Slack thread, test Failed, prefix sweep.
+8. **End:** snapshot compare, `failed_have_tickets.py 70` = 0, pages, report.
+
+**Rehearsed on Staging 25 Dec (without Ship To):** 135 tests that between them use every kind of set-up sentence were run up to their first step (`ST_NOSHIP=1 ST_PREONLY=1`); see the result at the end of this file. **Known to need a person or another way on Staging:** 10005906 (a location without a tax: a developer made one on the test site) · 10005698 and 10006539 (work orders a developer prepared) · 10005659 (second organization; the test-site one is not on Staging).
 
 ## The 19 tests that only run on Staging
 - 3 address suggestions while typing a street: 10005589, 10005590, 10005591.

@@ -9,12 +9,16 @@ OTHER = ('Sign in as a user who can reach the other location.', 'Sign in as a us
 BULK = ('The work orders are made in bulk with the script named in this feature\'s setup notes, not by hand.', 'Making this many by hand is not practical: ask the QA lead for the work orders of this test, made in bulk with a script.')
 REMIT = 'Make sure the test location\'s "Remit To" (Settings → Locations, edit icon at the right of the location\'s row) is another location or a custom address, not "To this address"; with "To this address" the app prints no "Remit Payment To".'
 CH = {**{i: [('preconditions+', '', REMIT)] for i in ('10005727', '10005729', '10005731', '10005733', '10005735', '10005746', '10005936', '10005867')}, **{i: [('preconditions', 'Make sure the test location has a Remit To address set.', REMIT)] for i in ('10005858', '10005859', '10005860', '10005861', '10005866', '10005870')},
+      **{i: [('preconditions', "and 'See Financial Data'.", "and 'See Financial Data'. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).")] for i in ('10005763', '10005764', '10005765', '10007832', '10007833', '10007834', '10005790')},
+      # 10005790 also needs a way to the printout: the number on the Invoices tab opens the work order's Finance tab, the print icon there opens the PDF (seen on Staging 25 Dec)
       '10005593': [('steps', 'Look at the Customer card at the left of the page (on a computer it is already open).', "Tap the pencil at the top right of the box with the work order's number; the Customer card opens below it.")],
       '10005829': [('steps', 'close it with its X, each time it opens.', "close it with its X, each time it opens. Then tap the pencil at the top right of the box with the work order's number; the Customer card opens below it."), ('steps', "Tap the pencil at the top right of the box with the work order's number, then tap the ", 'Tap the ')],
       '10005538': [('steps', 'In the Ship To list, click the edit icon of "ST-S1-13 Yard".', 'Click the "Ship To" field, then click the edit icon of "ST-S1-13 Yard" in its list.')],
       '10005539': [('steps', 'In the Ship To list, click the edit icon of "ST-S1-14 Yard".', 'Click the "Ship To" field, then click the edit icon of "ST-S1-14 Yard" in its list.')],
       '10005723': [('steps', *OTHER)], '10007900': [('steps', *OTHER), ('preconditions', *BULK)], **{i: [('preconditions', *BULK)] for i in ('10007850', '10007851', '10007899', '10007901')},
       '10005637': [('preconditions', 'MARSHALLINGYARD&\'"# at 702', 'MARSHALLINGYARD&\'"#" (its last four characters are &, \', " and #) at 702')]}
+CH['10006542'] = [('expected', 'The long customer name and the long address wrap beside their label, under themselves, with nothing cut off.', 'The long customer name wraps beside its label, under itself, with nothing cut off.')]   # without a Ship To the printout shows no address
+CH['10005790'] = CH['10005790'] + [('steps', 'Open the PDF of invoice INV-S2-48475.', 'Click "S2-48475" on that row (its Finance tab opens), then the print icon ("Print"); the PDF of invoice INV-S2-48475 opens in a new tab.')]
 P = {}
 for i, L in CH.items():
     d = E.case(i)

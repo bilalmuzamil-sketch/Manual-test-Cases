@@ -10,6 +10,7 @@ export const nm = (base: string) => `${base} ${STAMP}`;
 
 export async function call(s: Session, path: string, body?: unknown, method?: string, loc?: string): Promise<{ status: number; j: any }> {
   const m = method || (body === undefined ? 'GET' : 'POST');
+  if (process.env.ST_NOSHIP && /ship-to/.test(path)) return { status: 200, j: { data: { id: '00000000-0000-4000-8000-000000000001', collection: [] } } };   // rehearsal on a site without Ship To (25 Dec 2026)
   const headers: Record<string, string> = { Accept: 'application/json', 'x-location-id': loc || process.env.BT_WORKPLACE_ID || '' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   // 17 Dec 2026 (hand-over proof h2, 10000728): one Staging read never answered (work-orders/view, 60 s). A READ (GET) that times out or gets a
