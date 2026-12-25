@@ -4,7 +4,7 @@
   "item": "370918",
   "title": "New Customer shows Ship To after Bill Invoices To with no help line",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'."
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'. An administrator makes the records and settings listed below."
   ],
   "steps": [
    "Click Customers in the top menu.",
@@ -27,7 +27,7 @@
   "item": "370919",
   "title": "Edit Customer shows the Ship To field with its help line",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-2 Shop\", with no saved Ship To addresses."
   ],
   "steps": [
@@ -50,9 +50,9 @@
   "item": "370920",
   "title": "The Ship To list in Edit Customer shows saved addresses and Add Address",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-3 Shop\", in Canada.",
-   "Have a tax created for this test in Settings → Taxes, \"ST-S1-3 HST\" at 12%.",
+   "Have a tax created for this test in Settings → Taxes, \"ST-S1-3 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "\"ST-S1-3 Shop\" has two saved Ship To addresses: \"ST-S1-3 Lake Yard\" at 103 Orchard Road, Kelowna, British Columbia V1Y 1A3 with Taxes \"ST-S1-3 HST (12%)\", and \"ST-S1-3 River Yard\" at 203 Orchard Road, Vernon, British Columbia V1T 1A3 with Taxes \"ST-S1-3 HST (12%)\".",
    "\"ST-S1-3 River Yard\" is the customer's default Ship To."
   ],
@@ -82,7 +82,7 @@
   "item": "370921",
   "title": "Picking a saved address in Edit Customer and saving makes it the default",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-4 Shop\", with one saved Ship To address, \"ST-S1-4 Yard\" at 104 Orchard Road, Kelowna, British Columbia V1Y 1A4, and no default Ship To."
   ],
   "steps": [
@@ -116,7 +116,7 @@
   "item": "370922",
   "title": "Picking This customer in Edit Customer and saving clears the default",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-5 Shop\", with a saved Ship To address \"ST-S1-5 Yard\" at 105 Orchard Road, Kelowna, British Columbia V1Y 1A5, set as its default Ship To."
   ],
   "steps": [
@@ -155,7 +155,7 @@
   "item": "370923",
   "title": "A new default changes only work orders created afterwards",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-S1-6 Shop\", with a saved Ship To address \"ST-S1-6 Yard\" at 106 Orchard Road, Kelowna, British Columbia V1Y 1A6, and no default Ship To.",
    "Have an Estimate work order for \"ST-S1-6 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S1-6-1)."
   ],
@@ -166,7 +166,7 @@
    "Click \"Save\".",
    "Open work order ST-S1-6-1 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
    "Look at the Customer card at the left of the page (on a computer it is already open).",
-   "Create a new work order for \"ST-S1-6 Shop\" (work order ST-S1-6-2): click Work Orders in the top menu, then \"Create Work Order\", pick the customer and its asset, then \"Save\".",
+   "Create a new work order for \"ST-S1-6 Shop\" (work order ST-S1-6-2): click Work Orders in the top menu, then \"Create Work Order\", pick the customer and its asset (make one for this customer first if it has none), then \"Save\".",
    "Look at its Customer card at the left of the page (on a computer it is already open)."
   ],
   "exp": {
@@ -201,7 +201,7 @@
   "item": "370924",
   "title": "An address added in Edit Customer is lost when the window is closed unsaved",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-7 Shop\", in Canada, with no saved Ship To addresses."
   ],
   "steps": [
@@ -214,7 +214,7 @@
    "Type \"Kelowna\" in City.",
    "Type \"V1Y 1A7\" in ZIP/Postal Code.",
    "Pick \"British Columbia\" in State/Province.",
-   "Click \"Save\" in the Add Address window.",
+   "Click \"Save\" in the Add Address window, then click the \"Ship To\" field to see its list.",
    "Click the close X in the Edit Customer window's header.",
    "Click \"Close\" in the \"Confirmation\" window.",
    "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
@@ -271,7 +271,7 @@
   "item": "370925",
   "title": "An address added in Edit Customer is saved with Save, not as the default",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-8 Shop\", in Canada, with no saved Ship To addresses."
   ],
   "steps": [
@@ -338,7 +338,7 @@
   "item": "370926",
   "title": "An address edited in Edit Customer keeps its old details when cancelled",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-S1-9 Shop\", with a saved Ship To address \"ST-S1-9 Yard\" at 109 Orchard Road, Kelowna, British Columbia V1Y 1A9, used by no work order or part sale."
   ],
   "steps": [
@@ -347,7 +347,7 @@
    "Click the \"Ship To\" field.",
    "Click the edit icon of \"ST-S1-9 Yard\".",
    "Change Name to \"ST-S1-9 Yard Renamed\".",
-   "Click \"Save\" in the Edit Address window.",
+   "Click \"Save\" in the Edit Address window, then click the \"Ship To\" field to see its list.",
    "Click the close X of the Edit Customer window.",
    "Click \"Close\" in the \"Confirmation\" window.",
    "Click the edit icon at the top right of the customer card again (the \"Edit Customer\" window opens).",
@@ -391,7 +391,7 @@
   "item": "370927",
   "title": "Deleting an address in Edit Customer and closing unsaved keeps the address",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-S1-10 Shop\", with a saved Ship To address \"ST-S1-10 Yard\" at 110 Orchard Road, Kelowna, British Columbia V1Y 2A1, used by no work order or part sale."
   ],
   "steps": [
@@ -400,7 +400,7 @@
    "Click the \"Ship To\" field.",
    "Click the edit icon of \"ST-S1-10 Yard\".",
    "Click \"Delete\".",
-   "Click \"Delete\" in the Delete Address window.",
+   "Click \"Delete\" in the Delete Address window, then click the \"Ship To\" field to see its list.",
    "Click the close X in the Edit Customer window's header.",
    "Click \"Close\" in the \"Confirmation\" window.",
    "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
@@ -444,7 +444,7 @@
   "item": "370928",
   "title": "Deleting an address in Edit Customer and saving removes it",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-S1-11 Shop\", with two saved Ship To addresses used by no work order or part sale: \"ST-S1-11 Yard\" at 111 Orchard Road, Kelowna, British Columbia V1Y 2A2, and \"ST-S1-11 Depot\" at 211 Orchard Road, Kelowna, British Columbia V1Y 2B2."
   ],
   "steps": [
@@ -453,7 +453,7 @@
    "Click the \"Ship To\" field.",
    "Click the edit icon of \"ST-S1-11 Yard\".",
    "Click \"Delete\".",
-   "Click \"Delete\" in the Confirmation window.",
+   "Click \"Delete\" in the Confirmation window, then click the \"Ship To\" field to see its list.",
    "Click \"Save\" in the Edit Customer window.",
    "Click the edit icon at the top right of the customer card again (the \"Edit Customer\" window opens).",
    "Click the \"Ship To\" field."
@@ -493,7 +493,7 @@
   "item": "370929",
   "title": "New Customer saves a new address and its default with the customer",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'."
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below."
   ],
   "steps": [
    "Click Customers in the top menu.",
@@ -569,7 +569,7 @@
   "item": "370930",
   "title": "Update All in Edit Customer reaches open work orders only after Save",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-S1-13 Shop\", with a saved Ship To address \"ST-S1-13 Yard\" at 113 Orchard Road, Kelowna, British Columbia V1Y 2A4.",
    "Have an Estimate work order for \"ST-S1-13 Shop\" created for this test whose Ship To is \"ST-S1-13 Yard\" (work order ST-S1-13)."
   ],
@@ -627,7 +627,7 @@
   "item": "370931",
   "title": "Update All in Edit Customer is dropped when the window is closed unsaved",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-S1-14 Shop\", with a saved Ship To address \"ST-S1-14 Yard\" at 114 Orchard Road, Kelowna, British Columbia V1Y 2A5.",
    "Have an Estimate work order for \"ST-S1-14 Shop\" created for this test whose Ship To is \"ST-S1-14 Yard\" (work order ST-S1-14)."
   ],
@@ -697,7 +697,7 @@
   "item": "370932",
   "title": "New Customer closes at once when nothing changed",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'."
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below."
   ],
   "steps": [
    "Click Customers in the top menu.",
@@ -729,7 +729,7 @@
   "item": "370933",
   "title": "New Customer asks before closing after a change",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'."
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below."
   ],
   "steps": [
    "Click Customers in the top menu.",
@@ -757,7 +757,7 @@
   "item": "370934",
   "title": "Edit Customer closes at once when nothing changed",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-17 Shop\", in Canada, with Phone \"(250) 555-0117\" and Notes \"Gate code 1717\", so the window opens with a formatted phone and notes."
   ],
   "steps": [
@@ -790,7 +790,7 @@
   "item": "370935",
   "title": "Edit Customer asks before closing after a change",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-18 Shop\", in Canada."
   ],
   "steps": [
@@ -803,7 +803,7 @@
    "Type \"Kelowna\" in City.",
    "Type \"V1Y 2A8\" in ZIP/Postal Code.",
    "Pick \"British Columbia\" in State/Province.",
-   "Click \"Save\" in the Add Address window.",
+   "Click \"Save\" in the Add Address window, then click the \"Ship To\" field to see its list.",
    "Click the close X of the Edit Customer window."
   ],
   "exp": {
@@ -847,7 +847,7 @@
   "item": "370936",
   "title": "New Work Order closes at once when nothing changed",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'."
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below."
   ],
   "steps": [
    "Click Work Orders in the top menu.",
@@ -879,7 +879,7 @@
   "item": "370937",
   "title": "New Work Order asks before closing after a change",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-20 Shop\"."
   ],
   "steps": [
@@ -908,7 +908,7 @@
   "item": "370940",
   "title": "Without Customers Create & Edit, New and Edit Customer do not open",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' but not 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' but not 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-23 Shop\"."
   ],
   "steps": [
@@ -931,8 +931,8 @@
   "item": "370941",
   "title": "Counter Sale's Edit Customer shows no Ship To field",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
-   "Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as \"Bowline Energy Services\")."
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Know which customer is the organization's Counter Sale customer. Every company has one customer for walk-in sales, called its Counter Sale customer; no screen marks it. On the QA site it is \"Bowline Energy Services\", on Staging \"Gennadiy's Mobile Truck Repair\"."
   ],
   "steps": [
    "Open the customer page of the Counter Sale customer (Customers in the top menu; on the QA site sv13430 it is listed as \"Bowline Energy Services\").",
@@ -956,7 +956,7 @@
   "item": "371239",
   "title": "Without AP/AR access Ship To sits right before Sales Representative",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'View and Manage AP/AR Data'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'View and Manage AP/AR Data'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S1-27 Shop\", with no saved Ship To addresses."
   ],
   "steps": [
@@ -979,7 +979,7 @@
   "item": "371270",
   "title": "New Customer from New Work Order hides Ship To without Customers access",
   "pre": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'Customers → Create & Edit'."
+   "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'Customers → Create & Edit'. An administrator makes the records and settings listed below."
   ],
   "steps": [
    "Click Work Orders in the top menu.",
@@ -1004,7 +1004,7 @@
   "item": "371271",
   "title": "New Customer from a new part sale hides Ship To without Customers access",
   "pre": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Part sales → Create & Edit' and 'Customers → View' but not 'Customers → Create & Edit'."
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Part sales → Create & Edit' and 'Customers → View' but not 'Customers → Create & Edit'. An administrator makes the records and settings listed below."
   ],
   "steps": [
    "Click Parts in the top menu, then Part Sales in the left menu.",
@@ -1029,7 +1029,7 @@
   "item": "697855",
   "title": "The browser's Back button closes Edit Customer, as in every window today",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-TP-7 Shop\"."
   ],
   "steps": [
@@ -1054,7 +1054,7 @@
   "item": "697856",
   "title": "The browser's Back button closes New Work Order, as in every window today",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'."
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below."
   ],
   "steps": [
    "Click Work Orders in the top menu.",
@@ -1078,7 +1078,7 @@
   "item": "697857",
   "title": "Edit Customer asks before closing after a change made right as it opens",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-TP-10 Shop\".",
    "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
   ],

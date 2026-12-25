@@ -4,9 +4,9 @@
   "item": "370983",
   "title": "Taxes lists Default Tax Settings first, then the shop's taxes with rates",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S4-1 Shop\", in Canada.",
-   "Have two taxes created for this test in Settings → Taxes: \"ST-S4-1 GST\" at 5%, and \"ST-S4-1 HST\" made of two rates, 5% and 7%, so its total is 12%."
+   "Have two taxes created for this test in Settings → Taxes: \"ST-S4-1 GST\" at 5%, and \"ST-S4-1 HST\" made of two rates, 5% and 7%, so its total is 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on."
   ],
   "steps": [
    "Open the customer page of \"ST-S4-1 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
@@ -39,9 +39,9 @@
   "item": "370984",
   "title": "An address used before with a tax brings that tax pre-selected",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have two taxes created for this test: \"ST-S4-2 Old\" at 5% and \"ST-S4-2 New\" at 12%.",
-   "Have a customer created for this test, \"ST-S4-2 Owner\", with two Estimate work orders whose one-off Ship To is 402 Quarry Lane, Kelowna, British Columbia V1Y 7A2: work order ST-S4-2-1 with Taxes \"ST-S4-2 Old\", set first, and work order ST-S4-2-2 with Taxes \"ST-S4-2 New\", set after it (so it is the most recently updated).",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have two taxes created for this test: \"ST-S4-2 Old\" at 5% and \"ST-S4-2 New\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S4-2 Owner\", with two Estimate work orders whose one-off Ship To is 402 Quarry Lane, Kelowna, British Columbia V1Y 7A2: work order ST-S4-2-1 with Taxes \"ST-S4-2 Old\", set first, and work order ST-S4-2-2 with Taxes \"ST-S4-2 New\", set after it (so it is the most recently updated). (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-S4-2 Shop\", in Canada."
   ],
   "steps": [
@@ -91,9 +91,9 @@
   "item": "370985",
   "title": "A tax already picked is not replaced by the earlier tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have two taxes created for this test: \"ST-S4-3 Picked\" at 5% and \"ST-S4-3 Earlier\" at 12%.",
-   "Have a customer created for this test, \"ST-S4-3 Owner\", with an Estimate work order whose one-off Ship To is 403 Quarry Lane, Kelowna, British Columbia V1Y 7A3 with Taxes \"ST-S4-3 Earlier\".",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have two taxes created for this test: \"ST-S4-3 Picked\" at 5% and \"ST-S4-3 Earlier\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S4-3 Owner\", with an Estimate work order whose one-off Ship To is 403 Quarry Lane, Kelowna, British Columbia V1Y 7A3 with Taxes \"ST-S4-3 Earlier\". (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-S4-3 Shop\", in Canada."
   ],
   "steps": [
@@ -147,9 +147,9 @@
   "item": "370986",
   "title": "The same postal code on another street shows a gray Used before hint",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-S4-4 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-S4-4 Owner\", with an Estimate work order whose one-off Ship To is 404 Quarry Lane, Kelowna, British Columbia V1Y 7A4 with Taxes \"ST-S4-4 HST\".",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-S4-4 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S4-4 Owner\", with an Estimate work order whose one-off Ship To is 404 Quarry Lane, Kelowna, British Columbia V1Y 7A4 with Taxes \"ST-S4-4 HST\". (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-S4-4 Shop\", in Canada."
   ],
   "steps": [
@@ -200,9 +200,9 @@
   "item": "370987",
   "title": "No Used before hint shows for the tax that was pre-selected",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-S4-5 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-S4-5 Owner\", with an Estimate work order whose one-off Ship To is 405 Quarry Lane, Kelowna, British Columbia V1Y 7A5 with Taxes \"ST-S4-5 HST\".",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-S4-5 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S4-5 Owner\", with an Estimate work order whose one-off Ship To is 405 Quarry Lane, Kelowna, British Columbia V1Y 7A5 with Taxes \"ST-S4-5 HST\". (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-S4-5 Shop\", in Canada."
   ],
   "steps": [
@@ -253,7 +253,7 @@
   "item": "370988",
   "title": "Without Work orders Create & Edit the Taxes field is disabled",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S4-6 Shop\", in Canada."
   ],
   "steps": [
@@ -286,8 +286,8 @@
   "item": "370989",
   "title": "A deleted tax is not listed and its address shows Default Tax Settings",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Taxes).",
-   "Have a tax created for this test, \"ST-S4-7 Gone\" at 9%, used by no document.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Taxes). An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-S4-7 Gone\" at 9%, used by no document, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S4-7 Shop\", with a saved Ship To address \"ST-S4-7 Yard\" at 407 Quarry Lane, Kelowna, British Columbia V1Y 7A7 with Taxes \"ST-S4-7 Gone\", used by no work order or part sale."
   ],
   "steps": [
@@ -328,8 +328,8 @@
   "item": "370990",
   "title": "Saving a tax deleted in another tab is refused",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Taxes).",
-   "Have a tax created for this test, \"ST-S4-8 Gone\" at 9%, used by no document.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings' (to reach Settings → Taxes). An administrator makes the records and settings listed below.",
+   "Have a tax created for this test, \"ST-S4-8 Gone\" at 9%, used by no document, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S4-8 Shop\", in Canada."
   ],
   "steps": [
@@ -399,9 +399,9 @@
   "item": "371243",
   "title": "Without Work orders Create & Edit a used address gets no tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-S4-10 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-S4-10 Owner\", with an Estimate work order whose one-off Ship To is 410 Quarry Lane, Kelowna, British Columbia V1Y 8A1 with Taxes \"ST-S4-10 HST\", so this address has been used with a tax before.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-S4-10 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S4-10 Owner\", with an Estimate work order whose one-off Ship To is 410 Quarry Lane, Kelowna, British Columbia V1Y 8A1 with Taxes \"ST-S4-10 HST\", so this address has been used with a tax before. (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-S4-10 Shop\", in Canada, with no saved Ship To addresses."
   ],
   "steps": [
@@ -467,9 +467,9 @@
   "item": "371244",
   "title": "Without Work orders Create & Edit no Used before hint shows under Taxes",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-S4-11 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-S4-11 Owner\", with an Estimate work order whose one-off Ship To is 411 Quarry Lane, Kelowna, British Columbia V1Y 8A2 with Taxes \"ST-S4-11 HST\", so the postal code V1Y 8A2 has been used with a tax before.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-S4-11 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S4-11 Owner\", with an Estimate work order whose one-off Ship To is 411 Quarry Lane, Kelowna, British Columbia V1Y 8A2 with Taxes \"ST-S4-11 HST\", so the postal code V1Y 8A2 has been used with a tax before. (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-S4-11 Shop\", in Canada."
   ],
   "steps": [
@@ -520,8 +520,8 @@
   "item": "371274",
   "title": "Without Work orders Create & Edit editing a taxed address keeps its tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-S4-12 HST\" at 12%.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-S4-12 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S4-12 Shop\", with a saved Ship To address \"ST-S4-12 Yard\" at 412 Quarry Lane, Kelowna, British Columbia V1Y 8A3 with Taxes \"ST-S4-12 HST\", used by no open work order, estimate or part sale."
   ],
   "steps": [
@@ -571,10 +571,10 @@
   "item": "697858",
   "title": "Edit Address keeps a saved Default Tax Settings and shows only the hint",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-TP-13 HST\" at 12%.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-TP-13 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-TP-13 Shop\", with a saved Ship To address \"ST-TP-13 Yard\" at 1313 Water Street, Kelowna, British Columbia V1Y 9S1, with Taxes on \"Default Tax Settings\".",
-   "Have another customer created for this test, \"ST-TP-13 Other\", with an Estimate work order whose Ship To is a one-off address at 2313 Water Street, Kelowna, British Columbia V1Y 9S2 with Taxes \"ST-TP-13 HST\".",
+   "Have another customer created for this test, \"ST-TP-13 Other\", with an Estimate work order whose Ship To is a one-off address at 2313 Water Street, Kelowna, British Columbia V1Y 9S2 with Taxes \"ST-TP-13 HST\". (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "For the same customer \"ST-TP-13 Other\", have a second Estimate work order created for this test whose Ship To is a one-off address on another street with the same postal code: 2413 Water Street, Kelowna, British Columbia V1Y 9S2, with Taxes \"ST-TP-13 HST\"."
   ],
   "steps": [
@@ -616,9 +616,9 @@
   "item": "712480",
   "title": "No Used before hint when the pre-selected tax was used on two streets",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-TP11-1 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-TP11-1 Owner\", with two Estimate work orders created for this test, both with Taxes \"ST-TP11-1 HST\" on their Ship To: one with the one-off address 611 Quarry Lane, and one with the one-off address 621 Quarry Lane, both in Kelowna, British Columbia V1Y 7B1.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-TP11-1 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-TP11-1 Owner\", with two Estimate work orders created for this test, both with Taxes \"ST-TP11-1 HST\" on their Ship To: one with the one-off address 611 Quarry Lane, and one with the one-off address 621 Quarry Lane, both in Kelowna, British Columbia V1Y 7B1. (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-TP11-1 Shop\", in Canada."
   ],
   "steps": [
@@ -668,9 +668,9 @@
   "item": "712492",
   "title": "Edit Address shows the Used before hint for the same street too",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-V37-6 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-V37-6 Owner\", with an Estimate work order whose one-off Ship To is 3706 Water Street, Kelowna, British Columbia V1Z 3B6 with Taxes \"ST-V37-6 HST\"; it is the only document with a Ship To in V1Z 3B6.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-V37-6 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V37-6 Owner\", with an Estimate work order whose one-off Ship To is 3706 Water Street, Kelowna, British Columbia V1Z 3B6 with Taxes \"ST-V37-6 HST\"; it is the only document with a Ship To in V1Z 3B6. (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-V37-6 Shop\", with a saved Ship To address \"ST-V37-6 Yard\" at 4706 Water Street, Kelowna, British Columbia V1Y 9R9, with Taxes on \"Default Tax Settings\"."
   ],
   "steps": [
@@ -712,9 +712,9 @@
   "item": "712493",
   "title": "The Used before hint appears once the user picks another tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-V37-7 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-V37-7 Owner\", with an Estimate work order whose one-off Ship To is 3707 Quarry Lane, Kelowna, British Columbia V1Z 3B7 with Taxes \"ST-V37-7 HST\"; it is the only document with a Ship To in V1Z 3B7.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-V37-7 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V37-7 Owner\", with an Estimate work order whose one-off Ship To is 3707 Quarry Lane, Kelowna, British Columbia V1Z 3B7 with Taxes \"ST-V37-7 HST\"; it is the only document with a Ship To in V1Z 3B7. (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have a second tax created for this test, \"ST-V37-7 Other\" at 7%.",
    "Have another customer created for this test, \"ST-V37-7 Shop\", in Canada."
   ],
@@ -775,9 +775,9 @@
   "item": "712494",
   "title": "A tax picked before typing the address stays, and the hint shows",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have a tax created for this test, \"ST-V37-8 HST\" at 12%.",
-   "Have a customer created for this test, \"ST-V37-8 Owner\", with an Estimate work order whose one-off Ship To is 3708 Quarry Lane, Kelowna, British Columbia V1Z 3B8 with Taxes \"ST-V37-8 HST\"; it is the only document with a Ship To in V1Z 3B8.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have a tax created for this test, \"ST-V37-8 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V37-8 Owner\", with an Estimate work order whose one-off Ship To is 3708 Quarry Lane, Kelowna, British Columbia V1Z 3B8 with Taxes \"ST-V37-8 HST\"; it is the only document with a Ship To in V1Z 3B8. (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have a second tax created for this test, \"ST-V37-8 Other\" at 7%.",
    "Have another customer created for this test, \"ST-V37-8 Shop\", in Canada."
   ],
@@ -832,9 +832,9 @@
   "item": "712507",
   "title": "The Used before line shows when it names another tax than the one filled in",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have two taxes created for this test: \"ST-V38-7 HST\" at 12% and \"ST-V38-7 Other\" at 7%.",
-   "Have a customer created for this test, \"ST-V38-7 Owner\", with two Estimate work orders created for this test, the only documents with a Ship To in V1Z 4A7: first one whose one-off Ship To is 3807 Quarry Lane, Kelowna, British Columbia V1Z 4A7 with Taxes \"ST-V38-7 HST\", then, after it, one whose one-off Ship To is 4807 Quarry Lane, Kelowna, British Columbia V1Z 4A7 with Taxes \"ST-V38-7 Other\" (so it is the most recently updated).",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have two taxes created for this test: \"ST-V38-7 HST\" at 12% and \"ST-V38-7 Other\" at 7%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V38-7 Owner\", with two Estimate work orders created for this test, the only documents with a Ship To in V1Z 4A7: first one whose one-off Ship To is 3807 Quarry Lane, Kelowna, British Columbia V1Z 4A7 with Taxes \"ST-V38-7 HST\", then, after it, one whose one-off Ship To is 4807 Quarry Lane, Kelowna, British Columbia V1Z 4A7 with Taxes \"ST-V38-7 Other\" (so it is the most recently updated). (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-V38-7 Shop\", in Canada."
   ],
   "steps": [
@@ -884,9 +884,9 @@
   "item": "712508",
   "title": "The Used before line goes away when you pick the tax it names",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have two taxes created for this test: \"ST-V38-8 HST\" at 12% and \"ST-V38-8 Other\" at 7%.",
-   "Have a customer created for this test, \"ST-V38-8 Owner\", with an Estimate work order whose one-off Ship To is 3808 Quarry Lane, Kelowna, British Columbia V1Z 4A8 with Taxes \"ST-V38-8 HST\"; it is the only document with a Ship To in V1Z 4A8.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have two taxes created for this test: \"ST-V38-8 HST\" at 12% and \"ST-V38-8 Other\" at 7%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V38-8 Owner\", with an Estimate work order whose one-off Ship To is 3808 Quarry Lane, Kelowna, British Columbia V1Z 4A8 with Taxes \"ST-V38-8 HST\"; it is the only document with a Ship To in V1Z 4A8. (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-V38-8 Shop\", in Canada."
   ],
   "steps": [
@@ -946,9 +946,9 @@
   "item": "712509",
   "title": "Edit Address hides the Used before line while its own tax is the one named",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
-   "Have two taxes created for this test: \"ST-V38-9 HST\" at 12% and \"ST-V38-9 Other\" at 7%.",
-   "Have a customer created for this test, \"ST-V38-9 Owner\", with an Estimate work order whose one-off Ship To is 3809 Quarry Lane, Kelowna, British Columbia V1Z 4A9 with Taxes \"ST-V38-9 HST\"; it is the only document with a Ship To in V1Z 4A9.",
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
+   "Have two taxes created for this test: \"ST-V38-9 HST\" at 12% and \"ST-V38-9 Other\" at 7%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V38-9 Owner\", with an Estimate work order whose one-off Ship To is 3809 Quarry Lane, Kelowna, British Columbia V1Z 4A9 with Taxes \"ST-V38-9 HST\"; it is the only document with a Ship To in V1Z 4A9. (To make a one-off Ship To: on the Customer card click \"Ship To\", then \"Add Address\", fill it in, untick \"Save to this customer's Ship To addresses\" and click \"Save\".)",
    "Have another customer created for this test, \"ST-V38-9 Shop\", with a saved Ship To address \"ST-V38-9 Yard\" at 4809 Water Street, Kelowna, British Columbia V1Z 4A9, with Taxes \"ST-V38-9 HST\"."
   ],
   "steps": [

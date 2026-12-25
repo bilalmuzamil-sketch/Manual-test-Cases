@@ -4,7 +4,7 @@
   "item": "371055",
   "title": "A new work order takes the asset's Ship To over the customer's default",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-1 Shop\", with two saved Ship To addresses: \"ST-S8-1 Default Yard\" (801 Harvey Avenue, Kelowna, British Columbia V1Y 6C1), its default Ship To, and \"ST-S8-1 Asset Yard\" (901 Harvey Avenue, Kelowna, British Columbia V1Y 6D1).",
    "\"ST-S8-1 Shop\" has an asset \"ST-S8-1 Unit\" whose Ship To is \"ST-S8-1 Asset Yard\"."
   ],
@@ -26,7 +26,7 @@
   "item": "371056",
   "title": "A new work order on an asset with no Ship To takes the customer's default",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-2 Shop\", with a saved Ship To address \"ST-S8-2 Default Yard\" (802 Harvey Avenue, Kelowna, British Columbia V1Y 6C2), its default Ship To, and an asset \"ST-S8-2 Unit\" with no Ship To."
   ],
   "steps": [
@@ -47,7 +47,7 @@
   "item": "371057",
   "title": "A new work order without an asset takes the customer's default",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-3 Shop\", with a saved Ship To address \"ST-S8-3 Default Yard\" (803 Harvey Avenue, Kelowna, British Columbia V1Y 6C3), its default Ship To."
   ],
   "steps": [
@@ -68,7 +68,7 @@
   "item": "371058",
   "title": "With no asset Ship To and no default a new work order is This customer",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-4 Shop\", with a saved Ship To address \"ST-S8-4 Yard\" (804 Harvey Avenue, Kelowna, British Columbia V1Y 6C4), no default Ship To, and an asset \"ST-S8-4 Unit\" with no Ship To."
   ],
   "steps": [
@@ -89,13 +89,13 @@
   "item": "371059",
   "title": "A default Ship To filled in on a new work order brings its tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below.",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
-   "Have a tax created for this test, \"ST-S8-5 HST\" at 12%.",
+   "Have a tax created for this test, \"ST-S8-5 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S8-5 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S8-5 Penticton Site\" (805 Harvey Avenue, Penticton, British Columbia V2A 6C5) with Taxes \"ST-S8-5 HST\", set as its default Ship To."
   ],
   "steps": [
-   "Create a new work order for \"ST-S8-5 Shop\" (work order ST-S8-5): click Work Orders in the top menu, then \"Create Work Order\", pick the customer and its asset, then \"Save\".",
+   "Create a new work order for \"ST-S8-5 Shop\" (work order ST-S8-5): click Work Orders in the top menu, then \"Create Work Order\", pick the customer and its asset (make one for this customer first if it has none), then \"Save\".",
    "Add a line with one part sold at $100.00 and no labor: click \"New Line\", type a Title, click \"Save & Add Part\", fill in the part with Sell Price 100.00 and click \"Save & Close\".",
    "Click the Finance tab."
   ],
@@ -117,9 +117,9 @@
   "item": "371060",
   "title": "An asset's Ship To filled in on a new work order brings its tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below.",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
-   "Have a tax created for this test, \"ST-S8-6 HST\" at 12%.",
+   "Have a tax created for this test, \"ST-S8-6 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S8-6 Shop\", with Taxes on \"Default Tax Settings\", no default Ship To, a saved Ship To address \"ST-S8-6 Yard\" (806 Harvey Avenue, Kelowna, British Columbia V1Y 6C6) with Taxes \"ST-S8-6 HST\", and an asset \"ST-S8-6 Unit\" whose Ship To is \"ST-S8-6 Yard\"."
   ],
   "steps": [
@@ -144,9 +144,9 @@
   "item": "371061",
   "title": "A new part sale takes the customer's default and its tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below.",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
-   "Have a tax created for this test, \"ST-S8-7 HST\" at 12%.",
+   "Have a tax created for this test, \"ST-S8-7 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S8-7 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S8-7 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V5K 6C7) with Taxes \"ST-S8-7 HST\", set as its default Ship To."
   ],
   "steps": [
@@ -175,7 +175,7 @@
   "item": "371062",
   "title": "New Work Order shows no Ship To field",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-8 Shop\", with a saved Ship To address \"ST-S8-8 Yard\" (808 Harvey Avenue, Kelowna, British Columbia V1Y 6C8), its default Ship To."
   ],
   "steps": [
@@ -200,7 +200,7 @@
   "item": "371063",
   "title": "New Part Sale shows no Ship To field",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-9 Shop\", with a saved Ship To address \"ST-S8-9 Yard\" (809 Harvey Avenue, Kelowna, British Columbia V1Y 6C9), its default Ship To."
   ],
   "steps": [
@@ -225,7 +225,7 @@
   "item": "371064",
   "title": "A work order made from an appointment starts on the default",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Schedule → View' and 'Schedule → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Schedule → View' and 'Schedule → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-10 Shop\", with a saved Ship To address \"ST-S8-10 Yard\" (810 Harvey Avenue, Kelowna, British Columbia V1Y 7C1), its default Ship To, and an asset \"ST-S8-10 Unit\" with no Ship To.",
    "Have a technician on the Schedule with an empty time today."
   ],
@@ -247,7 +247,7 @@
   "item": "371065",
   "title": "A work order made from a due maintenance service starts on the asset's Ship To",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', and can create work orders from Maintenance.",
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', and can create work orders from Maintenance. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-11 Shop\", with two saved Ship To addresses, \"ST-S8-11 Default Yard\" (811 Harvey Avenue, Kelowna, British Columbia V1Y 7C2), its default Ship To, and \"ST-S8-11 Asset Yard\" (911 Harvey Avenue, Kelowna, British Columbia V1Y 7D2).",
    "\"ST-S8-11 Shop\" has an asset \"ST-S8-11 Unit\" whose Ship To is \"ST-S8-11 Asset Yard\", with a maintenance service that is due."
   ],
@@ -269,7 +269,7 @@
   "item": "371066",
   "title": "A work order made from an inspection starts on the default",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-12 Shop\", with a saved Ship To address \"ST-S8-12 Yard\" (812 Harvey Avenue, Kelowna, British Columbia V1Y 7C3), its default Ship To, and an asset \"ST-S8-12 Unit\" with no Ship To and a completed inspection with one item marked \"Not OK\"."
   ],
   "steps": [
@@ -290,10 +290,10 @@
   "item": "371067",
   "title": "Change Customer resets the Ship To to the new customer's default and tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
-   "Have two taxes created for this test: \"ST-S8-13 HST\" at 12% and \"ST-S8-13 PST\" at 7%.",
-   "Have two customers created for this test, both with Taxes on \"Default Tax Settings\": \"ST-S8-13 Old\", with a saved Ship To address \"ST-S8-13 Old Yard\" (813 Harvey Avenue, Kelowna, British Columbia V1Y 7C4) with Taxes \"ST-S8-13 HST\", and \"ST-S8-13 New\", with a saved Ship To address \"ST-S8-13 New Yard\" (913 Harvey Avenue, Kelowna, British Columbia V1Y 7D4) with Taxes \"ST-S8-13 PST\", set as its default Ship To.",
+   "Have two taxes created for this test: \"ST-S8-13 HST\" at 12% and \"ST-S8-13 PST\" at 7%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have two customers created for this test, both with a contact (Change Customer lists only customers that have one) and with Taxes on \"Default Tax Settings\": \"ST-S8-13 Old\", with a saved Ship To address \"ST-S8-13 Old Yard\" (813 Harvey Avenue, Kelowna, British Columbia V1Y 7C4) with Taxes \"ST-S8-13 HST\", and \"ST-S8-13 New\", with a saved Ship To address \"ST-S8-13 New Yard\" (913 Harvey Avenue, Kelowna, British Columbia V1Y 7D4) with Taxes \"ST-S8-13 PST\", set as its default Ship To.",
    "Have an Estimate work order for \"ST-S8-13 Old\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S8-13 Old Yard\" (tax $12.00) (work order ST-S8-13)."
   ],
   "steps": [
@@ -330,7 +330,7 @@
   "item": "371068",
   "title": "Change Customer to a customer with no default resets to This customer",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have two customers created for this test: \"ST-S8-14 Old\", with a saved Ship To address \"ST-S8-14 Old Yard\" (814 Harvey Avenue, Kelowna, British Columbia V1Y 7C5), and \"ST-S8-14 New\", with no default Ship To.",
    "Have an asset \"ST-S8-14 Unit\" of \"ST-S8-14 Old\" whose Ship To is \"ST-S8-14 Old Yard\".",
    "Have an Estimate work order for \"ST-S8-14 Old\" on \"ST-S8-14 Unit\" created for this test whose Ship To is \"ST-S8-14 Old Yard\" (work order ST-S8-14)."
@@ -365,9 +365,9 @@
   "item": "371069",
   "title": "Changing only the contact keeps the Ship To and its tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
-   "Have a tax created for this test, \"ST-S8-15 HST\" at 12%.",
+   "Have a tax created for this test, \"ST-S8-15 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S8-15 Shop\", with Taxes on \"Default Tax Settings\", two contacts \"ST-S8-15 Contact A\" and \"ST-S8-15 Contact B\", and a saved Ship To address \"ST-S8-15 Yard\" (815 Harvey Avenue, Kelowna, British Columbia V1Y 7C6) with Taxes \"ST-S8-15 HST\".",
    "Have an Estimate work order for \"ST-S8-15 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, contact \"ST-S8-15 Contact A\", whose Ship To is \"ST-S8-15 Yard\" (work order ST-S8-15)."
   ],
@@ -398,8 +398,8 @@
   "item": "371070",
   "title": "Change Customer on a part sale moved to Counter Sale resets to This customer",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'.",
-   "Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as \"Bowline Energy Services\").",
+   "Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'. An administrator makes the records and settings listed below.",
+   "Know which customer is the organization's Counter Sale customer. Every company has one customer for walk-in sales, called its Counter Sale customer; no screen marks it. On the QA site it is \"Bowline Energy Services\", on Staging \"Gennadiy's Mobile Truck Repair\".",
    "Have a customer created for this test, \"ST-S8-16 Shop\", with a saved Ship To address \"ST-S8-16 Yard\" (816 Harvey Avenue, Kelowna, British Columbia V1Y 7C7).",
    "Have an open part sale for \"ST-S8-16 Shop\" created for this test whose Ship To is \"ST-S8-16 Yard\" (part sale ST-S8-16)."
   ],
@@ -433,9 +433,9 @@
   "item": "371071",
   "title": "Splitting a work order copies its Ship To and tax to the new one",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
-   "Have a tax created for this test, \"ST-S8-17 HST\" at 12%.",
+   "Have a tax created for this test, \"ST-S8-17 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S8-17 Shop\", with Taxes on \"Default Tax Settings\" and two saved Ship To addresses: \"ST-S8-17 Default Yard\" (817 Harvey Avenue, Kelowna, British Columbia V1Y 7C8), its default Ship To, and \"ST-S8-17 Job Site\" (917 Harvey Avenue, Kelowna, British Columbia V1Y 7D8) with Taxes \"ST-S8-17 HST\".",
    "Have an Estimate work order for \"ST-S8-17 Shop\" created for this test with two lines, \"ST-S8-17 Line One\" and \"ST-S8-17 Line Two\" (each one part at $100.00, no labor, fees or shop supplies), whose Ship To is \"ST-S8-17 Job Site\" (work order ST-S8-17)."
   ],
@@ -469,7 +469,7 @@
   "item": "371072",
   "title": "Splitting a part sale copies its Ship To to the new part sale",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'.",
+   "Sign in as a user whose role has 'Customers → View' and 'Part sales → Create & Edit'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-S8-18 Shop\", with two saved Ship To addresses: \"ST-S8-18 Default Yard\" (818 Harvey Avenue, Kelowna, British Columbia V1Y 7C9), its default Ship To, and \"ST-S8-18 Drop Site\" (918 Harvey Avenue, Kelowna, British Columbia V1Y 7D9).",
    "Have an open part sale for \"ST-S8-18 Shop\" created for this test with two parts, \"ST-S8-18 Part One\" and \"ST-S8-18 Part Two\", whose Ship To is \"ST-S8-18 Drop Site\" (part sale ST-S8-18)."
   ],
@@ -499,7 +499,7 @@
   "item": "371073",
   "title": "Reopening a paid work order copies its Ship To to the new work order",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-S8-19 Shop\", with two saved Ship To addresses: \"ST-S8-19 Default Yard\" (819 Harvey Avenue, Kelowna, British Columbia V1Y 8C1), its default Ship To, and \"ST-S8-19 Job Site\" (919 Harvey Avenue, Kelowna, British Columbia V1Y 8D1).",
    "Have a work order for \"ST-S8-19 Shop\" created for this test whose Ship To is \"ST-S8-19 Job Site\", whose status is Complete while its invoice is Paid in full (work order ST-S8-19). Only work orders from before Create Invoice marked work orders Invoiced are like this (Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: \"The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it.\"). New work orders can never reach this state; on a QA site ask a developer to set a paid work order back to Complete keeping its invoice and payment.",
    "Only a developer can prepare such a work order, and each one can be used once: ask for a new one before you start (the one on the QA site sv13430, S13430-20950, was used on 23 Dec 2026) and use its number in place of the one named here."
@@ -526,9 +526,9 @@
   "item": "371074",
   "title": "An invoiced work order has no Change Customer until its invoice is reversed",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have two customers created for this test: \"ST-S8-20 Old\", with a saved Ship To address \"ST-S8-20 Old Yard\" (820 Harvey Avenue, Kelowna, British Columbia V1Y 8C2), and \"ST-S8-20 New\", with a saved Ship To address \"ST-S8-20 New Yard\" (920 Harvey Avenue, Kelowna, British Columbia V1Y 8D2), its default Ship To, and with a contact (the \"Change Customer\" window lists only customers that have a contact).",
-   "Have a work order for \"ST-S8-20 Old\" created for this test whose Ship To is \"ST-S8-20 Old Yard\", invoiced, with no payment, deposit or credit applied (so Reverse is allowed) (work order ST-S8-20)."
+   "Have a work order for \"ST-S8-20 Old\" created for this test whose Ship To is \"ST-S8-20 Old Yard\", invoiced, with no payment, deposit or credit applied (so Reverse is allowed) (work order ST-S8-20). One part sold at $100.00 on it is enough. (To leave an invoice unpaid: when the \"New Customer Payment\" window opens after \"Create Invoice\", reload the page; closing that window with its X removes the invoice.)"
   ],
   "steps": [
    "Open work order ST-S8-20 (type its number in the search box at the top of the page and click its row in the results).",
@@ -570,15 +570,15 @@
   "item": "371075",
   "title": "A default whose tax was deleted brings no tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'App Settings' (to reach Settings → Taxes).",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'App Settings' (to reach Settings → Taxes). An administrator makes the records and settings listed below.",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
-   "Have a tax created for this test, \"ST-S8-21 Gone\" at 9%, used by no document.",
+   "Have a tax created for this test, \"ST-S8-21 Gone\" at 9%, used by no document, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S8-21 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S8-21 Yard\" (821 Harvey Avenue, Kelowna, British Columbia V1Y 8C3) with Taxes \"ST-S8-21 Gone\", set as its default Ship To."
   ],
   "steps": [
    "Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).",
    "Click the bin icon on the row of \"ST-S8-21 Gone\", then \"Delete\" in the Confirmation window.",
-   "Create a new work order for \"ST-S8-21 Shop\" (work order ST-S8-21): click Work Orders in the top menu, then \"Create Work Order\", pick the customer and its asset, then \"Save\".",
+   "Create a new work order for \"ST-S8-21 Shop\" (work order ST-S8-21): click Work Orders in the top menu, then \"Create Work Order\", pick the customer and its asset (make one for this customer first if it has none), then \"Save\".",
    "Add a line with one part sold at $100.00 and no labor: click \"New Line\", type a Title, click \"Save & Add Part\", fill in the part with Sell Price 100.00 and click \"Save & Close\".",
    "Click the Finance tab."
   ],
@@ -605,7 +605,7 @@
   "item": "667266",
   "title": "Reopening a paid work order whose Ship To tax was deleted falls back quietly",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data', 'View History Logs' and 'App Settings' (to reach Settings → Taxes).",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data', 'View History Logs' and 'App Settings' (to reach Settings → Taxes). An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
    "Have a tax created for this test, \"ST-S8-27 Gone\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-S8-27 Shop\", with Taxes on \"Default Tax Settings\", no default Ship To, and a saved Ship To address \"ST-S8-27 Job Site\" (927 Harvey Avenue, Kelowna, British Columbia V1Y 7E8) with Taxes \"ST-S8-27 Gone\".",
@@ -649,7 +649,7 @@
   "item": "667288",
   "title": "Change Customer right after a Ship To change resets the Ship To",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and access to the Work Order Log (the Roles screen shows no separate switch for it). An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
    "Have two taxes created for this test: \"ST-T5 HST\" at 12% and \"ST-T5 PST\" at 7%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-T5 Old\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-T5 Old Yard\" (1805 Water Street, Kelowna, British Columbia V1Y 9P6) with Taxes \"ST-T5 HST\".",
@@ -700,7 +700,7 @@
   "item": "667291",
   "title": "Splitting a work order with a hand-picked tax gives the new one the Ship To tax",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
    "Have two taxes created for this test: \"ST-V30-1 PST\" at 7% and \"ST-V30-1 HST\" at 12%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V30-1 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V30-1 Job Site\" (3001 Harvey Avenue, Kelowna, British Columbia V1Y 7E1) with Taxes \"ST-V30-1 HST\".",
@@ -744,9 +744,9 @@
   "item": "712499",
   "title": "An invoiced part sale has no Change Customer",
   "pre": [
-   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. An administrator makes the records and settings listed below.",
    "Have a customer created for this test, \"ST-V37-16 Shop\", with a saved Ship To address \"ST-V37-16 Yard\" (3716 Harvey Avenue, Kelowna, British Columbia V1Y 8D6).",
-   "Have two part sales for \"ST-V37-16 Shop\" created for this test, each with one part sold at $100.00 and Ship To \"ST-V37-16 Yard\": part sale ST-V37-16-1, not invoiced, and part sale ST-V37-16-2, invoiced and not paid."
+   "Have two part sales for \"ST-V37-16 Shop\" created for this test, each with one part sold at $100.00 and Ship To \"ST-V37-16 Yard\": part sale ST-V37-16-1, not invoiced, and part sale ST-V37-16-2, invoiced and not paid. (To leave an invoice unpaid: when the \"New Customer Payment\" window opens after \"Create Invoice\", reload the page; closing that window with its X removes the invoice.)"
   ],
   "steps": [
    "Open part sale ST-V37-16-1 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",

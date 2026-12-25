@@ -1,0 +1,8 @@
+{
+ "id": 10005748,
+ "title": "A purchase order never prints a Ship To",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Work orders \u2192 Create &amp; Edit&#039;, and can create purchase orders.</li><li>Have a customer created for this test, &#34;ST-S11-22 Shop&#34;, whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.</li><li>&#34;ST-S11-22 Shop&#34; has a saved Ship To address &#34;ST-S11-22 Yard&#34; at 1122 Water Street, Kelowna, British Columbia V1Y 6Z6.</li><li>Have a work order for &#34;ST-S11-22 Shop&#34; created for this test whose Ship To is &#34;ST-S11-22 Yard&#34;, with a part ordered on a purchase order to a vendor (purchase order ST-S11-22).</li></ul>",
+ "steps": "<ol><li>Open purchase order ST-S11-22 (Parts in the top menu, then Purchase Orders in the left menu; click its row).</li><li>Click the print icon (&#34;Print&#34;) at the top right of the purchase order.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The purchase order opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The printout shows no Ship To from the work order: &#34;ST-S11-22 Yard&#34; and &#34;1122 Water Street&#34; do not print.</li><li>The vendor&#039;s name and address print on it.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 3
+}

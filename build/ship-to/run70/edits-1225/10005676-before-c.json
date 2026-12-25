@@ -1,0 +1,8 @@
+{
+ "id": 10005676,
+ "title": "If the asset's save fails its new addresses are not kept",
+ "preconditions": "<ul><li>Automated check only, not for a manual tester: a person cannot do these steps by hand.</li><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Customers \u2192 Create &amp; Edit&#039;, and can open New Asset and Edit Asset.</li><li>This check needs the asset&#039;s save to fail, which a tester cannot cause from the screen.</li></ul>",
+ "steps": "<ol><li>In Edit Asset, add a Ship To address and click &#34;Save&#34; while the asset save fails.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The added address is not saved to the customer.</li></ul><p></p><p>Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.</p><p>AUTOMATION: HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026</p>",
+ "version_no": 4
+}

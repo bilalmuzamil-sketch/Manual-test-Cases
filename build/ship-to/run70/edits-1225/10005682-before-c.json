@@ -1,0 +1,8 @@
+{
+ "id": 10005682,
+ "title": "A new work order without an asset takes the customer's default",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039;, &#039;Work orders \u2192 Create &amp; Edit&#039;, &#039;Invoicing &amp; payments \u2192 View&#039;, &#039;Invoicing &amp; payments \u2192 Create &amp; Edit&#039; and &#039;See Financial Data&#039;.</li><li>Have a customer created for this test, &#34;ST-S8-3 Shop&#34;, with a saved Ship To address &#34;ST-S8-3 Default Yard&#34; (803 Harvey Avenue, Kelowna, British Columbia V1Y 6C3), its default Ship To.</li></ul><p><strong>Attached pictures</strong></p><p>st-p05-tax-on-1-new.png</p><p><img src=\"/api/v1/attachments/6282\" alt=\"st-p05-tax-on-1-new.png\" /></p><p>st-p05-tax-on-2-new.png</p><p><img src=\"/api/v1/attachments/6283\" alt=\"st-p05-tax-on-2-new.png\" /></p><p>st-p05-tax-hand-1-new.png</p><p><img src=\"/api/v1/attachments/6279\" alt=\"st-p05-tax-hand-1-new.png\" /></p>",
+ "steps": "<ol><li>Create a new work order for &#34;ST-S8-3 Shop&#34; with no asset (work order ST-S8-3).</li><li>Expand the Customer card.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-S8-3 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The &#34;Ship To&#34; field reads &#34;ST-S8-3 Default Yard&#34;.</li></ul><p></p><p>Partly checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026; not seen on that build: a new work order without an asset (the window asks for one).</p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/23/2026</p>",
+ "version_no": 3
+}

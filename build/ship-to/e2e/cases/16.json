@@ -6,7 +6,7 @@
   "pre": [
    "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
    "Have a customer created for this test, \"ST-API-1 Shop\", with a saved Ship To address \"ST-API-1 Yard\" at 4410 Quorlan Way, Kelowna, British Columbia V1Y 9K1.",
-   "Have a work order for \"ST-API-1 Shop\" created for this test with Ship To \"ST-API-1 Yard\", invoiced (work order ST-API-1)."
+   "Have a work order for \"ST-API-1 Shop\" created for this test with Ship To \"ST-API-1 Yard\", invoiced (work order ST-API-1). One part sold at $100.00 on it is enough."
   ],
   "steps": [
    "In API Documentation open Work Orders → \"Get work order\", paste the id of work order ST-API-1 in \"id\" and click \"Send API Request\".",
@@ -28,7 +28,7 @@
   "item": "371148",
   "title": "The Public API documentation has no Ship To field",
   "pre": [
-   "Sign in as a user whose role has 'Settings → Integrations' (to reach Settings → Open API)."
+   "Sign in as a user whose role has 'Settings → Integrations' (to reach Settings → Open API). An administrator makes the records and settings listed below."
   ],
   "steps": [
    "Open the API Documentation page (click your location name and initials at the top right, then Settings, then Open API in the left menu, then the \"API Documentation\" button) and look at Work Orders, Invoices, Customers and Assets under ENDPOINTS."
@@ -45,7 +45,7 @@
   "title": "Updating an asset through the Public API keeps its Ship To",
   "pre": [
    "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' (to check the asset in the app).",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' (to check the asset in the app). An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-API-3 Shop\", with a saved Ship To address \"ST-API-3 Yard\" (4430 Quorlan Way, Kelowna, British Columbia V1Y 9K3) and an asset \"ST-API-3 Unit\" whose Ship To is \"ST-API-3 Yard\"; note the asset's id."
   ],
   "steps": [
@@ -68,9 +68,9 @@
   "title": "A work order created through the Public API takes the default and its tax",
   "pre": [
    "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data' (to check the work order in the app).",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data' (to check the work order in the app). An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
-   "Have a tax created for this test, \"ST-API-4 HST\" at 12%.",
+   "Have a tax created for this test, \"ST-API-4 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-API-4 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-API-4 Yard\" (4440 Quorlan Way, Kelowna, British Columbia V1Y 9K4) with Taxes \"ST-API-4 HST\", set as its default Ship To, and an asset \"ST-API-4 Unit\" with no Ship To of its own; and a contact; note the ids of the customer and the asset."
   ],
   "steps": [
@@ -108,7 +108,7 @@
   "title": "A Public API work order on an asset takes the asset's Ship To",
   "pre": [
    "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
-   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit' (to check the work order in the app).",
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit' (to check the work order in the app). An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-API-5 Shop\", with two saved Ship To addresses, \"ST-API-5 Default Yard\" (4450 Quorlan Way, Kelowna, British Columbia V1Y 9K5), its default Ship To, and \"ST-API-5 Asset Yard\" (4550 Quorlan Way, Kelowna, British Columbia V1Y 9L5), and an asset \"ST-API-5 Unit\" whose Ship To is \"ST-API-5 Asset Yard\"; note both ids."
   ],
   "steps": [
@@ -134,9 +134,9 @@
   "title": "Deleting a saved address does not move an invoiced work order's API update time",
   "pre": [
    "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
-   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' (to delete the address in the app).",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' (to delete the address in the app). An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Have a customer created for this test, \"ST-API-6 Shop\", with a saved Ship To address \"ST-API-6 Yard\" at 4460 Quorlan Way, Kelowna, British Columbia V1Y 9K6.",
-   "Have a work order for \"ST-API-6 Shop\" created for this test with Ship To \"ST-API-6 Yard\", invoiced, and not changed since (work order ST-API-6)."
+   "Have a work order for \"ST-API-6 Shop\" created for this test with Ship To \"ST-API-6 Yard\", invoiced, and not changed since (work order ST-API-6). One part sold at $100.00 on it is enough."
   ],
   "steps": [
    "In API Documentation open Work Orders → \"Get work order\", paste the id of work order ST-API-6 in \"id\" and click \"Send API Request\".",
@@ -185,7 +185,7 @@
   "title": "Changing a work order's customer through the Public API resets its Ship To",
   "pre": [
    "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
-   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data' (to check the work order in the app).",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data' (to check the work order in the app). An administrator makes the records and settings listed below. (A new customer needs a contact and an asset before a work order can be made for it.)",
    "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
    "Have two taxes created for this test: \"ST-V35-8 PST\" at 7% and \"ST-V35-8 HST\" at 12%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
    "Have a customer created for this test, \"ST-V35-8 First Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-8 First Yard\" (3508 Quorlan Way, Kelowna, British Columbia V1Y 9K8) with Taxes \"ST-V35-8 PST\".",

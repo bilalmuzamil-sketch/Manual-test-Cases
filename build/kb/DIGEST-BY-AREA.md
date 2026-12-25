@@ -6,13 +6,13 @@ below with its reason — proved by `python3 build/testing-tools/check_digest_co
 `python3 build/testing-tools/build_digest.py` and the coverage check in the SAME pass.** To move an entry to another area, reword a bullet,
 record a supersession or a "no lasting fact", edit the tables at the top of `build_digest.py` — never these generated files.
 
-Learnings: **971 L-numbers** (984 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
+Learnings: **973 L-numbers** (986 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
 are covered). Superseded entries are cited inside the bullet that replaced them ("supersedes L0xyz"). Near-duplicate entries in one area are one bullet citing all.
 
 | # | Area | Part | Bullets | L-entries |
 |---|---|---|---|---|
 | 01 | Sign-in and sessions (QA sites, Staging, production, cookies, quick-login) | `build/kb/DIGEST-BY-AREA/01-sign-in-and-sessions.md` | 96 | 97 |
-| 02 | Sites and environments (which site has what, builds changing) | `build/kb/DIGEST-BY-AREA/02-sites-and-environments.md` | 40 | 40 |
+| 02 | Sites and environments (which site has what, builds changing) | `build/kb/DIGEST-BY-AREA/02-sites-and-environments.md` | 41 | 41 |
 | 03 | Locations and time zones | `build/kb/DIGEST-BY-AREA/03-locations-and-time-zones.md` | 30 | 31 |
 | 04 | Work orders and lines | `build/kb/DIGEST-BY-AREA/04-work-orders-and-lines.md` | 29 | 29 |
 | 05 | Parts, part sales, inventory, picking | `build/kb/DIGEST-BY-AREA/05-parts-part-sales-inventory-picking.md` | 35 | 35 |
@@ -20,7 +20,7 @@ are covered). Superseded entries are cited inside the bullet that replaced them 
 | 07 | Payments, deposits, refunds | `build/kb/DIGEST-BY-AREA/07-payments-deposits-refunds.md` | 10 | 10 |
 | 08 | Customers, contacts, Bill To, credit terms | `build/kb/DIGEST-BY-AREA/08-customers-contacts-bill-to-credit-terms.md` | 129 | 129 |
 | 09 | Roles and permissions | `build/kb/DIGEST-BY-AREA/09-roles-and-permissions.md` | 28 | 28 |
-| 10 | Reports and lists (filters, exports, aging) | `build/kb/DIGEST-BY-AREA/10-reports-and-lists.md` | 111 | 111 |
+| 10 | Reports and lists (filters, exports, aging) | `build/kb/DIGEST-BY-AREA/10-reports-and-lists.md` | 112 | 112 |
 | 11 | Printed documents / PDF | `build/kb/DIGEST-BY-AREA/11-printed-documents-pdf.md` | 14 | 14 |
 | 12 | Customer portal and card reader | `build/kb/DIGEST-BY-AREA/12-customer-portal-and-card-reader.md` | 4 | 4 |
 | 13 | QuickBooks | `build/kb/DIGEST-BY-AREA/13-quickbooks.md` | 6 | 6 |

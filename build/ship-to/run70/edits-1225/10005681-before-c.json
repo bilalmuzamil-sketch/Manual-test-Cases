@@ -1,0 +1,8 @@
+{
+ "id": 10005681,
+ "title": "A new work order on an asset with no Ship To takes the customer's default",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039;, &#039;Work orders \u2192 Create &amp; Edit&#039;, &#039;Invoicing &amp; payments \u2192 View&#039;, &#039;Invoicing &amp; payments \u2192 Create &amp; Edit&#039; and &#039;See Financial Data&#039;.</li><li>Have a customer created for this test, &#34;ST-S8-2 Shop&#34;, with a saved Ship To address &#34;ST-S8-2 Default Yard&#34; (802 Harvey Avenue, Kelowna, British Columbia V1Y 6C2), its default Ship To, and an asset &#34;ST-S8-2 Unit&#34; with no Ship To.</li></ul>",
+ "steps": "<ol><li>Create a new work order for &#34;ST-S8-2 Shop&#34; on asset &#34;ST-S8-2 Unit&#34; (work order ST-S8-2): click Work Orders in the top menu, then &#34;Create Work Order&#34;, pick the customer and the asset, then &#34;Save&#34;.</li><li>Look at the Customer card at the left of the page (on a computer it is already open).</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-S8-2 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The &#34;Ship To&#34; field reads &#34;ST-S8-2 Default Yard&#34;.</li></ul><p></p><p>Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 4
+}

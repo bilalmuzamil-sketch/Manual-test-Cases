@@ -1,0 +1,8 @@
+{
+ "id": 10005553,
+ "title": "The customer page Ship To line leaves out an empty Address 2",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039;.</li><li>Have a customer created for this test, &#34;ST-S2-2 Shop&#34;, with a saved Ship To address &#34;ST-S2-2 Yard&#34; at 202 Lakeshore Road, no Address 2, Kelowna, British Columbia V1Y 3A2, set as its default Ship To.</li></ul><p><strong>Attached pictures</strong></p><p>st-p02-customer-page-2-after-2026-12-17.png</p><p><img src=\"/api/v1/attachments/10983\" alt=\"st-p02-customer-page-2-after-2026-12-17.png\" /></p>",
+ "steps": "<ol><li>Open the customer page of &#34;ST-S2-2 Shop&#34; (Customers in the top menu, then click the name; type it in Search if it is not listed).</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The left card&#039;s &#34;Ship To&#34; line reads &#34;ST-S2-2 Yard&#34; \u00b7 &#34;202 Lakeshore Road&#34; \u00b7 &#34;Kelowna&#34;, the province and &#34;V1Y 3A2&#34; as one joined line, with nothing between the street and the city.</li><li>If the line is longer than the card it wraps inside the card: nothing is cut off.</li></ul><p></p><p>Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 6
+}

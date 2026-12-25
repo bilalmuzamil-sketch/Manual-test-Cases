@@ -1,0 +1,8 @@
+{
+ "id": 10007809,
+ "title": "The browser's Back button closes Edit Customer, as in every window today",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Customers \u2192 Create &amp; Edit&#039;.</li><li>Have a customer created for this test, &#34;ST-TP-7 Shop&#34;.</li></ul>",
+ "steps": "<ol><li>Open the customer page of &#34;ST-TP-7 Shop&#34; (Customers in the top menu, then click the name; type it in Search if it is not listed).</li><li>Click the edit icon at the top right of the customer card (the &#34;Edit Customer&#34; window opens).</li><li>Click the browser&#039;s Back button.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The customer page opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Edit Customer window opens.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Edit Customer window closes and the page you were on before the customer page opens.</li></ul><p></p><p>Decision 24 Dec 2026 (QA lead): Back works as in every window of the app today. Chris Ward, 24 Dec 2026 (requirements version 41): &#34;browser Back and the offline field behavior stay as they are.&#34;</p><p>Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 6
+}

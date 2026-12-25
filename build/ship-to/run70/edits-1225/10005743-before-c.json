@@ -1,0 +1,8 @@
+{
+ "id": 10005743,
+ "title": "Print Work Order has no Ship To row for This customer",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Work orders \u2192 Create &amp; Edit&#039;.</li><li>Have a customer created for this test, &#34;ST-S11-17 Shop&#34;, whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.</li><li>Have an Estimate work order for &#34;ST-S11-17 Shop&#34; created for this test whose Ship To reads &#34;This customer&#34; (work order ST-S11-17).</li></ul><p><strong>Attached pictures</strong></p><p>st-p08-doc-print-wo-2-after.png</p><p><img src=\"/api/v1/attachments/6328\" alt=\"st-p08-doc-print-wo-2-after.png\" /></p><p>st-p10-rd-docs-2-after.png</p><p><img src=\"/api/v1/attachments/6334\" alt=\"st-p10-rd-docs-2-after.png\" /></p><p>st-p10-rd-docs-4-after.png</p><p><img src=\"/api/v1/attachments/6336\" alt=\"st-p10-rd-docs-4-after.png\" /></p>",
+ "steps": "<ol><li>Open work order ST-S11-17 (type its number in the search box at the top of the page and click its row in the results). If a &#34;New Line&#34; window opens by itself, close it with its X, each time it opens.</li><li>Click the three dots at the top right of the work order (on its Lines tab), then &#34;Print Work Order&#34;.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-S11-17 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>Customer and Company print; no &#34;Ship To&#34; row prints after Company.</li></ul><p></p><p>Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 5
+}

@@ -1,0 +1,8 @@
+{
+ "id": 10005555,
+ "title": "Saving a new pick in the Ship To window changes the default with no toast",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Customers \u2192 Create &amp; Edit&#039;.</li><li>Have a customer created for this test, &#34;ST-S2-4 Shop&#34;, with two saved Ship To addresses: &#34;ST-S2-4 Yard&#34; at 204 Lakeshore Road, Kelowna, British Columbia V1Y 3A4 (its default Ship To) and &#34;ST-S2-4 Depot&#34; at 304 Lakeshore Road, Penticton, British Columbia V2A 3A4.</li></ul>",
+ "steps": "<ol><li>Open the customer page of &#34;ST-S2-4 Shop&#34; (Customers in the top menu, then click the name; type it in Search if it is not listed).</li><li>Click &#34;Change&#34;.</li><li>In the &#34;Ship To&#34; field, pick &#34;ST-S2-4 Depot&#34;.</li><li>Click &#34;Save&#34;.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The &#34;Ship To&#34; line shows &#34;ST-S2-4 Yard&#34;.</li></ul><p><strong>Step 2:</strong></p><ul><li>The &#34;Ship To&#34; window opens.</li></ul><p><strong>Step 3:</strong></p><ul><li>The field reads &#34;ST-S2-4 Depot&#34;.</li></ul><p><strong>Step 4:</strong></p><ul><li>The window closes and no toast shows.</li><li>The card reloads and the &#34;Ship To&#34; line reads &#34;ST-S2-4 Depot&#34; \u00b7 &#34;304 Lakeshore Road&#34; \u00b7 &#34;Penticton&#34;, the province and &#34;V2A 3A4&#34;.</li></ul><p></p><p>Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 4
+}

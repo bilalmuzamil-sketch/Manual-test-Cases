@@ -629,6 +629,13 @@
 - A wait loop `pgrep -f "x r9a"` inside a command whose own text holds "x r9a" waits for itself for ever: wait on the status file's DONE line instead. `find /` hangs here: never search the whole disk.
 #staging #ship-to #rehearsal #before-data #remit-to #apar
 
+## L0973 — 2026-12-25 — 481 tests got words for a new tester; the report shows other sessions what to add and where; Staging's default tax is HST 13%
+- The findings of the readers became 17 kinds of gap; the same words for the same gap, written by script in 45 seconds (six writers side by side), read back, all run results unchanged. `new_tester_report.py` compares before and now and names the kind of gap; use its KINDS list on any suite.
+- What Dipesh did on sv13430 (Slack, #fs-bill-to-ship-to 23 Dec and his chat 24 Dec): paid work orders S13430-20918, -20950, -21557 set back to Complete with invoice and payment kept; "Old Canada Texas" address added to Test-SV-13430 Shop A; the tax of "ZZAUTOTEST Spare Location" emptied. Staging needs the same (draft in his chat). The location is made: `ship-to/e2e/tests/87-spare-location.spec.ts`.
+- On Staging the company default tax is HST 13% (not GST); `rules09.ts` now puts back whichever tax was the default before. We can change the default ourselves (`orgDefault`), so no developer is needed for that. `tests/88-tax-state.spec.ts` prints the state.
+- An approval question to the QA lead that says "once each passes" and his answer "do not run them on the QA branch this time, we do that part on staging" = write now, prove on Staging.
+#wording #newcomer #report #rule-175 #ship-to #staging #tax
+
 ## L0972 — 2026-12-25 — Wording from newcomers: one proposal script per round on a frozen base; Staging has no old "Complete with a Paid invoice" work order
 - `ship-to/run70/edit_1225c.py` reads the texts from `edits-1225/base-c` (a frozen copy), never from `e2e/cases`: once the proposed text is loaded there, a second run no longer finds the old words. It is laid on top of approved wording not written yet (proposed-b). `wording_sheet.py` makes the before/after sheet for the QA lead.
 - Sentences that only help a person prepare the records (who makes them, how to make a one-off address, how to leave an invoice unpaid) are taken out before the script rules read the text (`HELP` / `plain()` in `ship-to/e2e/engine.ts`); the saved result keeps the full text, so the corrected-case gate still compares it. `gaps.sh` before and after: no new unread step.

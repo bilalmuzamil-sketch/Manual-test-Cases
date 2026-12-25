@@ -261,3 +261,9 @@ satisfies it. Prefer seeded `ZZAUTOTEST` data for the example; where the record 
 put the fallback in the same step. **Steps and preconditions only — `custom_expected` is never
 edited (Rule 114).** Full text and the worked rewrites: `build/rules/RULES-61-ONWARD.md` rule 117.
 
+
+---
+
+## STANDING RULE 175 — WORDS FOR A NEW TESTER (QA lead, 2026-12-25)
+
+Have every test read by someone who has only its text. Where he would stop, guess or see something else, add the missing words: in the **preconditions** when something must exist, be set or be allowed before step 1; in the **step** when the tester does or meets it at that moment; in the **expected result** only to put a wrong screen name right. Then run the whole test again from the new words and give the QA lead the report (`build/testing-tools/new_tester_report.py`). Its KINDS list is the checklist of gaps found so far. Full text: `build/rules/RULES-61-ONWARD.md` rule 175.

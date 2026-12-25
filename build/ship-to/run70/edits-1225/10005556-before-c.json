@@ -1,0 +1,8 @@
+{
+ "id": 10005556,
+ "title": "Saving This customer in the Ship To window removes the line",
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Customers \u2192 Create &amp; Edit&#039;.</li><li>Have a customer created for this test, &#34;ST-S2-5 Shop&#34;, with a saved Ship To address &#34;ST-S2-5 Yard&#34; at 205 Lakeshore Road, Kelowna, British Columbia V1Y 3A5, set as its default Ship To.</li></ul><p><strong>Attached pictures</strong></p><p>st-p10-rd-customer-2-after.png</p><p><img src=\"/api/v1/attachments/6332\" alt=\"st-p10-rd-customer-2-after.png\" /></p><p>st-p10-rd-customer-1-before.png</p><p><img src=\"/api/v1/attachments/6331\" alt=\"st-p10-rd-customer-1-before.png\" /></p>",
+ "steps": "<ol><li>Open the customer page of &#34;ST-S2-5 Shop&#34; (Customers in the top menu, then click the name; type it in Search if it is not listed).</li><li>Click &#34;Change&#34;.</li><li>In the &#34;Ship To&#34; field, pick the &#34;ST-S2-5 Shop&#34; row (&#34;This customer&#34;).</li><li>Click &#34;Save&#34;.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The &#34;Ship To&#34; line shows &#34;ST-S2-5 Yard&#34;.</li></ul><p><strong>Step 2:</strong></p><ul><li>The &#34;Ship To&#34; window opens.</li></ul><p><strong>Step 3:</strong></p><ul><li>The field reads &#34;This customer&#34;.</li></ul><p><strong>Step 4:</strong></p><ul><li>The window closes with no toast.</li><li>The left card shows no &#34;Ship To&#34; line and no &#34;Change&#34;.</li></ul><p></p><p>Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 4
+}
