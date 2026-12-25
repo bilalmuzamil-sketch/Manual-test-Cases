@@ -1,6 +1,6 @@
-# PO and Receiving: tests held on PO questions (25 Dec 2026, after the second list was written)
+# PO and Receiving: tests held on PO questions (25 Dec 2026, after the third list was written)
 
-65 live tests are held, none of them in run 99. Ammar's page (https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7) has 119 questions: 46 answered, 73 open. Questions 39, 89, 119, 120, 121, 123 and 125 were removed on 25 Dec 2026 because the PRD or his answers already settle them (questions-withdrawn-2026-12-25/). The third list (third-list-2026-12-25/) releases PR-S6-65 and PR-S3-30 and removes PR-S6-78 once the QA lead says yes; 62 then stay held.
+62 live tests are held, none of them in run 99. Ammar's page (https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7) has 119 questions: 46 answered, 73 open. Questions 39, 89, 119, 120, 121, 123 and 125 were removed on 25 Dec 2026 because the PRD or his answers already settle them (questions-withdrawn-2026-12-25/). The third list (third-list-2026-12-25/, written 25 Dec) released C10006981 and C10006802 into run 99 and removed C10006994.
 
 | Question | Held tests (draft key → TMS case) | Note |
 |---|---|---|
@@ -11,13 +11,12 @@
 | 10 | PR-S1-138 → C10006706 |  |
 | 12 | PR-S1-144 → C10006712 |  |
 | 15 | PR-S2-13 → C10006725 |  |
-| 26 | PR-S3-30 → C10006802, PR-S4-27 → C10006851, PR-S4-28 → C10006852 |  |
+| 26 | PR-S4-27 → C10006851, PR-S4-28 → C10006852 |  |
 | 31 | PR-S6-31 → C10006947 |  |
 | 32 | PR-S6-42 → C10006958 |  |
 | 33 | PR-S6-74 → C10006990, PR-D-67 → C10007738 |  |
 | 35 | PR-S5-65 → C10007799, PR-S5-66 → C10007800, PR-S6-82 → C10006998, PR-S7-09 → C10007008, PR-S15-10 → C10007366, PR-TP-B-18 → C10007964 |  |
 | 36 | PR-S7-07 → C10007006 |  |
-| 39 | PR-S6-65 → C10006981 | settled 25 Dec (question 39 removed): PR-S6-65 is released by the third list |
 | 46 | PR-S11-09 → C10007136 |  |
 | 48 | PR-S10-05 → C10007093, PR-S10-07 → C10007095 |  |
 | 50 | PR-S11-07 → C10007134 |  |
@@ -52,7 +51,6 @@
 | 114 | PR-D-96 → C10007777 |  |
 | 117 | PR-S3-07 → C10006779, PR-S3-08 → C10006780 |  |
 | 122 | PR-TP-A-18 → C10007937 |  |
-| 125 | PR-S6-78 → C10006994 | settled 25 Dec (question 125 removed): PR-S6-78 is removed by the third list |
 
 ## Released or removed
 

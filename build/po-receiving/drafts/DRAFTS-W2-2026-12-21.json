@@ -2626,7 +2626,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
-  "title": "Saving the numbering switch fails with a message and keeps the setting",
+  "title": "A failed save of the numbering switch shows an error and changes nothing",
   "preconditions": [
    "Sign in as a user whose role has 'Settings → App Settings'.",
    "Work at one location for the whole test.",
@@ -2638,6 +2638,7 @@
    "Click \"Work Orders\".",
    "Turn off the computer's network connection.",
    "Turn on \"Alternate purchase order numbering\".",
+   "Click \"Save settings\".",
    "Turn the network connection back on.",
    "Refresh the page."
   ],
@@ -2645,47 +2646,54 @@
    {
     "step": 1,
     "results": [
-     "The Settings page opens"
+     "The Settings page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The page shows the switch off"
+     "The Work Orders settings show \"Alternate purchase order numbering\" off."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The computer shows it is offline"
+     "The computer shows it is offline."
     ]
    },
    {
     "step": 4,
     "results": [
-     "A failure message shows and the switch is not shown as saved on"
+     "The switch moves to on, not saved yet."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The computer is back online"
+     "An error message shows.",
+     "The message \"Work order settings saved.\" does not show."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The switch shows off"
+     "The computer is back online."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Alternate purchase order numbering\" is off, so nothing was saved."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 26)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-6941 (S3-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-11-settings-alternate-purchase-order-numbering.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 26.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S3-R12"
   ],

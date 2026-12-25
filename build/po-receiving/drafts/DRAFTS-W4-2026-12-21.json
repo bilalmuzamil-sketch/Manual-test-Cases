@@ -756,7 +756,7 @@
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-13 Vendor\", with no default tax.",
    "Have a work order created for this test for customer \"PR-S9-13 Customer\", with a part line \"PR-S9-13 Brake Pad\" (quantity 1, cost $60.00, price $90.00).",
-   "Order \"PR-S9-13 Brake Pad\" from \"PR-S9-13 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Have another user, whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data', order \"PR-S9-13 Brake Pad\" from \"PR-S9-13 Vendor\", so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-13 Brake Pad\"."
   ],
   "steps": [
@@ -800,13 +800,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13722 (S9-R1 S9-R32)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S9-R1",
    "S9-R32"
@@ -4571,13 +4571,13 @@
   "action": "create",
   "tms_id": 10007087,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
-  "title": "A Quick Receive line saved with no cost is priced by its first cost",
+  "title": "A Quick Receive job line saved with no cost takes the matrix price",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "The customer created below stays on the Default tier (a new customer starts there).",
-   "Have a work order created for this test for customer \"PR-S9-60 Customer\", with a part line \"PR-S9-60 Gauge\" (quantity 1, cost no cost, price $0.00), received with Quick Receive by a user without 'See Financial Data' on vendor invoice 96001, so its cost is missing."
+   "Have a work order created for this test for customer \"PR-S9-60 Customer\", with one approved line. Use \"Quick Receive\" on Tasks to receive the part \"PR-S9-60 Gauge\" (quantity 1) onto it, on vendor invoice 96001 from any vendor, with Cost left blank and Sell Price $18.00."
   ],
   "steps": [
    "Click \"Parts\" in the top menu.",
@@ -4628,17 +4628,17 @@
    {
     "step": 7,
     "results": [
-     "\"PR-S9-60 Gauge\" shows cost $20.00 and price $30.00 ($20.00 + 50%), not $0.00."
+     "\"PR-S9-60 Gauge\" shows cost $20.00 and price $30.00 ($20.00 + 50%), not the $18.00 it had before."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
-  "refs": "SV-13722 (S9-R24 S6-R50)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13722 (S9-R24), SV-13719 (S6-R46)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-20-edit-vendor-invoice-the-line-with-no-cost-shows-the-amber-co.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S9-R24",
    "S6-R50"
@@ -5349,7 +5349,7 @@
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S10-10 Vendor\", with no default tax.",
    "Have a work order created for this test for customer \"PR-S10-10 Customer\", with a part line \"PR-S10-10 Bolt\" (quantity 1, cost $20.00, price $30.00).",
-   "Order \"PR-S10-10 Bolt\" from \"PR-S10-10 Vendor\" so it sits on a placed PO that is not yet received.",
+   "Have another user, whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts' and 'See Financial Data', order \"PR-S10-10 Bolt\" from \"PR-S10-10 Vendor\", so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S10-10 Bolt\"."
   ],
   "steps": [
@@ -5365,13 +5365,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13723 (S10-R17)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S10-R17"
   ],

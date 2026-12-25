@@ -6126,7 +6126,7 @@
   "action": "create",
   "tms_id": null,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
-  "title": "Vendor tax with freight on the receipt",
+  "title": "Freight and a vendor charge do not change the vendor tax on Receive Parts",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-65 Napa\", with tax rate 5%.",
@@ -6139,7 +6139,10 @@
    "Click \"Receive\".",
    "Click \"+ Add Freight\".",
    "Type 40.00 in \"Vendor Freight Amount\".",
-   "Click \"Add Freight\"."
+   "Click \"Add Freight\".",
+   "Click \"+ Add Vendor Charge\".",
+   "Type \"PR-S6-65 Handling\" as the charge name.",
+   "Type 10.00 as the charge amount."
   ],
   "expected": [
    {
@@ -6181,15 +6184,34 @@
    {
     "step": 7,
     "results": [
-     "\"Tax\" reads the amount the product owner confirms: $10.00 on the parts only, or $12.00 on parts and freight."
+     "\"Tax\" still reads $10.00 (5% of the $200.00 of parts), because the freight is not taxed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A vendor charge row opens with a name box and an amount box."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The name reads \"PR-S6-65 Handling\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Tax\" still reads $10.00, because the vendor charge is not taxed.",
+     "\"Total\" reads $260.00 ($200.00 parts + $10.00 tax + $40.00 freight + $10.00 charge)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 39)",
-  "refs": "SV-13719 (S6-R28)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13719 (S6-R28 S6-R13), SV-13726 (S13-R37)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 39: S6-R28 does not say whether vendor tax is worked out on freight and vendor charges too.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S6-R28"
   ],
@@ -7575,8 +7597,7 @@
    "Sign in as \"PR-S6-77 Receiver\", a user whose role has 'Vendor and order management → Create & Edit' and 'Part Library and Inventory → Create & Edit', and no 'See Financial Data'.",
    "Have a second user, \"PR-S6-77 Buyer\", whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-77 Napa\".",
-   "Have an inventory part \"PR-S6-77 Filter\" with a saved cost of $12.00.",
-   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") gives, in its Default column, a sell price of $15.00 for a cost of $10.00."
+   "Have an inventory part \"PR-S6-77 Filter\" with a saved cost of $12.00."
   ],
   "steps": [
    "Open \"Inventory\".",
@@ -7695,14 +7716,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13719 (S6-R42 S6-R50) SV-13721 (S8-N3 S8-R7)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow20-20-14-quick-receive-without-see-financial-data-no-cost-sell-price-.png",
    "build/po-receiving/design-2026-12-21/shots/flow17-17-20-edit-vendor-invoice-the-line-with-no-cost-shows-the-amber-co.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S6-R42",
    "S6-R50",
@@ -7864,7 +7885,8 @@
    "S6-R46",
    "S6-R50"
   ],
-  "no_manual": false
+  "no_manual": false,
+  "remove": true
  },
  {
   "key": "PR-S6-79",

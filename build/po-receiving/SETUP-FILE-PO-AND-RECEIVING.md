@@ -46,7 +46,7 @@ confirmed on the first build (it never changes an expected result — Rule 57).
   PR-INV-003 now say so in their preconditions (decision B3, 22 Dec 2026): sign in with a role that already has View History Logs, for example
   the built-in Admin role (it has every right those two cases list). Never drop the right.
 - **No See Financial Data with "Order parts" or invoicing rights (22 Dec 2026):** the role editor turns See Financial Data on with Order parts
-  (SV-8176) and clears Part sales / Invoicing & payments without it, so PR-INV-051, PR-INV-051-2, PR-S6-53, PR-S6-78, PR-S16-17, PR-S16-18,
+  (SV-8176) and clears Part sales / Invoicing & payments without it, so PR-INV-051, PR-INV-051-2, PR-S6-53, PR-S16-17, PR-S16-18,
   PR-S16-34 and PR-S9-58 are held on PO question 116 until the PO says which role to use. PR-S3-15 no longer has Order parts (decision B2).
 - **Navigation:** Purchase Orders, Vendor Invoices, Returns and Vendors sit under "Supply Chain" in the Parts left navigation (top menu
   "Parts"); there is no "Parts → Vendors → Purchase Orders" path (fixed in 74 cases on 22 Dec 2026).
@@ -90,7 +90,7 @@ confirmed on the first build (it never changes an expected result — Rule 57).
 | Require Ordering Parts on / off | Settings → Work Orders | on: most cases (parts wait on Auth To Order). Off: PR-S1-06, PR-S1-07, PR-S1-37, S15-R32 staging case; off also sends an approved vendor part straight to Receive, and a part with no vendor shows Vendor Missing (S6-E11, S8-R17) |
 | Require Receiving Parts Before Completion on / off | Settings → Work Orders | off where a work order is invoiced with a part still on order (PR-S1-14, PR-S1-15, PR-S2-23, PR-S2-24, PR-S5-14/15/27, PR-S14-06/07/17/18, PR-INV-021, -040-3, -041-3); on for Receive Later (PR-S15-31, PR-S15-S10) and PR-INV-041-4, -093 (S8-R4, S8-R16) |
 | Require Picking Inventory Parts | Settings → Work Orders | on: PR-INV-005, -005-2, -094, -095, PR-D-84 |
-| Alternate purchase order numbering (new, off by default, design 2.4) | Settings → Work Orders | PR-S3-25, PR-S3-28 (on), PR-S3-29 (off), PR-S3-30 (held), PR-S15-S07 |
+| Alternate purchase order numbering (new, off by default, design 2.4) | Settings → Work Orders | PR-S3-25, PR-S3-28 (on), PR-S3-29 (off), PR-S3-30, PR-S15-S07 |
 | Internal Work Orders | Settings → Work Orders | internal work order cases |
 | Default pricing matrix | Settings → PARTS → Pricing → "Pricing Matrices" → "Edit Price Matrix" | one row Min Cost $0.00, Max Cost $1,000.00, Markup % 50 (W4); $120.00 cost → 50% markup (PR-S1-70, PR-S1-71); one range so $10.00 cost gives $15.00 sell price (Quick Receive cases) |
 | Category pricing matrix | the category's pricing matrix choice | PR-S9-17 — route **to confirm** |
