@@ -493,3 +493,5 @@ the Rule 27 tie), skills `00-COMMON-CORE.md` (×2) and `13-CROSS-SESSION-SAFETY.
 - 2026-12-25: Rule 157 amended (clauses 5-6: ask the QA lead at once for a QA environment or anything else that stops the work). His words are in the rule; index row in CLAUDE.md §2.
 
 - 2026-12-25: **Rule 173** added at the end of `RULES-61-ONWARD.md` (QA lead: "make it a permanent rule whenever you correct or edit any test case …") — gate `corrected_case_gate.py`, ledger `build/corrected-cases.json`; index row 173; KNOWLEDGE-MAP row.
+
+- 2026-12-25: **Rule 173** amended (clauses 10-11) and **Rule 174** added at the end of `RULES-61-ONWARD.md` (QA lead: "Make it a permanet rule to ensure that the tests you mark as pass, if a NEW tester runs them manually …"); index rows 173, 174; KNOWLEDGE-MAP row.

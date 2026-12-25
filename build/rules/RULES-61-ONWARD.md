@@ -5908,3 +5908,18 @@ Still unchanged: Rules 103/134/141/151/161 (plain words, full questions, ticket 
 7. **An edit that only refreshes the "Last checked" line** needs a passed run on that build and a before/after comparison showing that nothing else changed; the gate ignores that line.
 8. **Run results are kept:** a snapshot of the test run before and after (Rule 158), the script corrected in the same pass (Rule 169), Failed/Passed posted from the new run.
 9. **Why it is needed, proved the same day:** the approved sentence "close it with its X" was right but not enough: closed quickly, the "New Line" window opens a second time 2 to 7 seconds later and covers the next step. Running the text literally showed it before it reached 80 tests; the sentence now says "each time it opens".
+**AMENDED 2026-12-25 (QA lead, same day, permanent) — A NEWCOMER MUST BE ABLE TO RUN IT ON WHICHEVER SITE HE IS GIVEN.** His words: *"also you have to ensure after correcting the wordings those tests successfully run by a new QA tester who is not aware of this conversation and has not context and who just have those test cases to manually run on the staging or QA or production branch"*
+10. A corrected text fits the QA site, Staging and production alike: no location, user, record or address that exists on one site only, unless the test is by nature for one site (then its first line says which).
+11. The proof includes a HANDS-ON run: someone given only the test text (a fresh agent, no context, no scripts of ours) carries out at least one test of every kind of correction in a browser and reports where they got stuck. A text they could not follow is corrected and tried again by a new person.
+
+## STANDING RULE 174 — EVERY TEST I MARK AS PASSED CAN BE RUN BY HAND BY A NEW TESTER WHO HAS ONLY THE TEST, WITH THE SAME RESULT (QA lead 2026-12-25, permanent)
+**His words (25 Dec 2026):** *"".... To prove a newcomer can run them, someone who has only the test text will actually carry them out on the site, not just read them." Make it a permanet rule to ensure that the tests you mark as pass, if a NEW tester runs them manually without having the context of our conversation in this session should be able to successfuully run the test too."*
+1. **Scope:** every Passed, on every project, run and site; not only corrected tests (Rule 173) and not only passes that lean on somebody's word (Rule 171).
+2. **Three proofs before a Passed counts:**
+   a. **Literal run:** the run did only what the text says (`ST_LITERAL=1` or the like); anything done silently is a gap in the text.
+   b. **Newcomer reading:** someone without any context (a fresh agent given only the texts) has read the full test and is not stuck, guessing or expecting something else.
+   c. **Newcomer hands-on:** someone given only the test text and the site carries tests out in a browser by hand: at least one test of every area and of every kind of correction, and every test that a. or b. put in doubt. What they could not do is a gap, whatever the script says.
+3. **A gap found ⇒ not Passed yet:** exact old and new wording to the QA lead in one question (171), corrected on his yes, run again (173), then Passed. Already-posted passes with a gap are named to him the same day.
+4. **On any site he is given** (QA site, Staging, production): nothing in the text exists on one site only, unless the test is by nature for one site and says so.
+5. **Enforced:** the posting tool refuses a Passed from a run that was not literal (Ship To `post_run70.py`), `new_qa_gate.py` refuses admitted extras, `corrected_case_gate.py` covers edits. The newcomer findings of a suite are kept in `build/<project>/newcomer/`.
+
