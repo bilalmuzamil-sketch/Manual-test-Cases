@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """edit_1225.py — 25 Dec 2026, QA lead "yes, make all four corrections …": (1) Escape + click elsewhere: 10005833, 10005873; (2) second Create Invoice click while offline
-(PRD v42 S5-E3): 10007827, 10007898; (3) the New Line window sentence in every "open work order" step of the 80 tests in new-line-tests.txt. The "Last checked" line (4) is set later by
+(PRD v42 S5-E3): 10007827, 10007898; (3) the New Line window sentence in every "open work order" step of the 80 tests in new-line-tests.txt ("each time it opens": closed quickly, it opens again 2 to 7 s later, tests/78). The "Last checked" line (4) is set later by
 stamp_1225.py, only for tests that passed again. Before-texts in edits-1225/, read back, run 70 version updated. Usage: python3 edit_1225.py [--apply] [--only id,id]"""
 import html, json, os, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; O = f'{H}/edits-1225'; os.makedirs(O, exist_ok=True)
@@ -10,7 +10,7 @@ def c(m, u, b=None):
 def case(i): d = c('GET', f'/cases/{i}'); return d.get('data', d)
 q = lambda s: s.replace('&', '&amp;').replace('"', '&#34;').replace("'", '&#039;')
 def rep(i, t, a, b): a, b = q(a), q(b); assert t.count(a) == 1, (i, a, t.count(a)); return t.replace(a, b)
-NL = 'f a "New Line" window opens by itself, close it with its X'; ROW = 'click its row in the results'
+NL = 'f a "New Line" window opens by itself, close it with its X, each time it opens'; ROW = 'click its row in the results'
 def newline(i, st):
     n = 0; out = []
     for li in re.split(r'(<li>.*?</li>)', st, flags=re.S):

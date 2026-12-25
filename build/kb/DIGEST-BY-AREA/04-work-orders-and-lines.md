@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §C. Work Orders · playbook §D. WO Lines · playbook "§Y — WORK ORDER LINES: EVERY STATUS AND EVERY OPERATION" · playbook "CREATE INVOICE IS GATED ON THE WORK ORDER BEING COMPLETE" · playbook "PROVEN: UI-driven WO seeding"
 
-## Facts (28)
+## Facts (29)
 
+- The New Line window opens AGAIN after it is closed quickly; run a corrected text literally before writing it · ST_LITERAL=1 makes the Ship To runner do only what the steps say; the notes name a window "no step so far mentions". (L0969 · 2026-12-25)
 - Hover box missing because the New Line window opens by itself, and other things that looked like a fault on a new version and were not · Not a fault, but a test step "looks as before" must say "then click an empty place on the page". (L0965 · 2026-12-25)
 - How to make a real No Charge work order, and the first switch-on of Internal Work Orders (L0951 · 2026-12-24)
 - Credit Terms run 66: production invoice routes, a dated credit memo, other-location work orders, and the A/P/A-R report filters · Pick a canned line with total_parts === 0 (GET /api/work-orders/canned-lines?pagination[rowsPerPage]=50, production Truck Hill 1 has "Empty line7"). (L0735 · 2026-12-04)

@@ -614,3 +614,10 @@
 ## L0968 — 2026-12-25 — After rewording tests run `gaps.sh`: it lists every step the scripts can no longer follow
 - Nine Ship To tests reworded on 24 Dec had a step or a line without a script rule ("STEP 5 no rule"); it came out only when all passed tests were run again. `build/ship-to/e2e/gaps.sh 01,02,…` (30 s for all sections, after `make_cases.py` from fresh texts) prints them; Rule 169 is met only when it shows no new gap.
 #playwright #reworded #rule-169 #gaps #ship-to
+
+## L0969 — 2026-12-25 — The New Line window opens AGAIN after it is closed quickly; run a corrected text literally before writing it
+- On a work order without lines the app opens "New Line" by itself 3 to 12 s after opening. Closed with its X within ~2 s it opened a second time 2 to 7 s later (2 of 2 rounds, and in 4 of the first literal runs); closed after 5 s it stayed closed (2 of 2). So a step says "close it with its X, each time it opens". Probe: `build/ship-to/e2e/tests/78-new-line-window.spec.ts` (DELAY, N).
+- A script hides such gaps by closing the window itself. `ST_LITERAL=1` makes the Ship To runner do only what the steps say; the notes name a window "no step so far mentions".
+- A fresh reader given only the texts found real gaps no run shows: the phone card opened by the script's own tap, a location switched silently at "Sign in as a user who can reach the other location", a set-up script "named in the setup notes" that a tester cannot find.
+#ship-to #new-line #literal #rule-173 #reworded
+

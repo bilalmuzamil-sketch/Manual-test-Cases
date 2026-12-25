@@ -1,0 +1,5 @@
+// 79-profile-menu.spec.ts — 25 Dec 2026: what the menu under the location name and initials (top right) offers, to word "switch to the other location" for a new tester. Read only.
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import * as H from '../st.js';
+test('profile menu', async ({ s }) => { const p = s.page; await p.goto(`${H.APP}/customers`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(4000); await p.getByText(/South Dallas/).first().click(); await p.waitForTimeout(1500); await p.screenshot({ path: '/tmp/claude-0/shipto/ret/menu1.png' });
+  console.log('MENU', (await p.locator('.q-menu:visible, .q-dialog:visible').allInnerTexts()).join(' || ').replace(/\n+/g, ' | ').slice(0, 900));
+  const l = p.locator('.q-menu:visible, .q-dialog:visible').getByText(/South Dallas/).first(); if (await l.count()) { await l.click(); await p.waitForTimeout(1500); await p.screenshot({ path: '/tmp/claude-0/shipto/ret/menu2.png' }); console.log('MENU2', (await p.locator('.q-menu:visible, .q-dialog:visible').allInnerTexts()).join(' || ').replace(/\n+/g, ' | ').slice(0, 900)); } });
