@@ -20672,5 +20672,437 @@
    "S5-R14"
   ],
   "held": false
+ },
+ {
+  "key": "S4-34",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "A long entry from before ShopView kept the Forgotten mark shows no tag",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports' and 'Work Orders → Create & Edit', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+   "Use work order S2-15119 (Villa Park Diesel & Fleet Repair) and its line \"Diagnose - Engine\". Admin Shopview clocked into that line on Sep 18, 2026 at 12:40 PM and out on Sep 20, 2026 at 7:06 PM, 54.43 hours, before ShopView started to keep the \"Forgotten\" mark.",
+   "Do not edit that clock entry: it cannot be made again.",
+   "Mark the line \"Diagnose - Engine\" Complete today, if it is not Complete yet.",
+   "Note the day the line was completed; the report must show that day (by default it shows this month)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the Admin Shopview row.",
+   "Find the line with Work Order \"S2-15119\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The lines of Admin Shopview show."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "It reads Clocked Hrs 54.43.",
+     "Its Technician cell shows no tag."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
+  "pictures": [],
+  "basis": [
+   "S4-E2",
+   "S6-R14a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S11-26",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 11: My Timesheets summary",
+  "title": "My Timesheets counts a long entry from before the Forgotten mark existed",
+  "preconditions": [
+   "Sign in as Admin Shopview, whose role has 'Work Orders → View mode → Full View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+   "Admin Shopview clocked into line \"1\" of work order S2-33016 (4 Star Truck Repair) on Sep 10, 2026 at 5:17 AM and out on Sep 14, 2026 at 4:04 AM, 94.79 hours, before ShopView started to keep the \"Forgotten\" mark. It is the only entry of Admin Shopview from Sep 8 to Sep 15, 2026.",
+   "Do not edit that clock entry: it cannot be made again."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets.",
+   "Click the Date Range chip.",
+   "On the calendar, click September 8, 2026.",
+   "Click September 15, 2026.",
+   "Click Apply."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "My Timesheets opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "September 8 is marked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "September 8 to September 15 is marked."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The entry on work order S2-33016 is listed with no \"Forgotten\" tag. Its hours are not struck through and there is no \"Not counted\".",
+     "WO Hours on the card and in the Totals row read 94.79."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13757, SV-14146, S4-E2, S11-E1, S11-R5",
+  "pictures": [],
+  "basis": [
+   "S4-E2",
+   "S11-E1",
+   "S11-R5"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-37",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "Work Order shows the number as saved at a location with no Shop Id",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View' and 'Work Orders → View mode → Full View', at \"TP-S6-37 Location\".",
+   "Have a location \"TP-S6-37 Location\" whose \"Shop Id\" field is empty (Settings → Locations → New location).",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S6-37 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S6-37 Customer\".",
+   "Have work order 1 for \"TP-S6-37 Customer\" at this location with one approved line, \"TP-S6-37 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Note the number work order 1 shows on its own page: it has no location number after the first letter (for example \"S-48008\", not \"S2-48008\").",
+   "TP-S6-37 Ana clocked into \"TP-S6-37 Line 1\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-S6-37 Line 1\" is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S6-37 Ana row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Work Order cell of \"TP-S6-37 Line 1\" shows the number you noted, with nothing added to it (for example \"S-48008\")."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13759, S6-R9a",
+  "pictures": [],
+  "basis": [
+   "S6-R9a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-38",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "Invoice shows the number as saved at a location with no Shop Id",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View' and 'Work Orders → View mode → Full View', 'See Financial Data' and 'Invoicing & Payments → View', at \"TP-S6-38 Location\".",
+   "Have a location \"TP-S6-38 Location\" whose \"Shop Id\" field is empty (Settings → Locations → New location).",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S6-38 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S6-38 Customer\".",
+   "Have work order 1 for \"TP-S6-38 Customer\" at this location with one approved line, \"TP-S6-38 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Note the number work order 1 shows on its own page: it has no location number after the first letter (for example \"S-48008\", not \"S2-48008\").",
+   "TP-S6-38 Ana clocked into \"TP-S6-38 Line 1\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-S6-38 Line 1\" is marked Complete today.",
+   "Work order 1 is invoiced today (status Invoiced)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Invoiced tab.",
+   "Click the chevron on the TP-S6-38 Ana row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Invoiced tab shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Invoice cell of \"TP-S6-38 Line 1\" shows the number the invoice shows on its own page, with nothing added to it (for example \"S-48008\")."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13759, S6-R9, S6-R9a",
+  "pictures": [],
+  "basis": [
+   "S6-R9",
+   "S6-R9a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S8-29",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 8: Exports",
+  "title": "The Expanded CSV shows a number as saved when there is no Shop Id",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View' and 'Work Orders → View mode → Full View', at \"TP-S8-29 Location\".",
+   "Have a location \"TP-S8-29 Location\" whose \"Shop Id\" field is empty (Settings → Locations → New location).",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S8-29 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S8-29 Customer\".",
+   "Have work order 1 for \"TP-S8-29 Customer\" at this location with one approved line, \"TP-S8-29 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Note the number work order 1 shows on its own page: it has no location number after the first letter (for example \"S-48008\", not \"S2-48008\").",
+   "TP-S8-29 Ana clocked into \"TP-S8-29 Line 1\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-S8-29 Line 1\" is marked Complete today.",
+   "Work order 1 is invoiced today (status Invoiced)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (CSV)\".",
+   "Open the downloaded file.",
+   "Go back to the report.",
+   "Click the Invoiced tab.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (CSV)\".",
+   "Open the second file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A CSV downloads."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Under Work Order, \"TP-S8-29 Line 1\" shows the number you noted, with nothing added to it (for example \"S-48008\")."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The report shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Invoiced tab shows."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "A CSV downloads."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Under Invoice, \"TP-S8-29 Line 1\" shows the number the invoice shows on its own page, with nothing added to it (for example \"S-48008\")."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13759, SV-13761, S6-R9a, S8-R4",
+  "pictures": [],
+  "basis": [
+   "S6-R9a",
+   "S8-R4"
+  ],
+  "held": false
+ },
+ {
+  "key": "S8-30",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 8: Exports",
+  "title": "The Expanded PDF shows a number as saved when there is no Shop Id",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View' and 'Work Orders → View mode → Full View', at \"TP-S8-30 Location\".",
+   "Have a location \"TP-S8-30 Location\" whose \"Shop Id\" field is empty (Settings → Locations → New location).",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S8-30 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S8-30 Customer\".",
+   "Have work order 1 for \"TP-S8-30 Customer\" at this location with one approved line, \"TP-S8-30 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Note the number work order 1 shows on its own page: it has no location number after the first letter (for example \"S-48008\", not \"S2-48008\").",
+   "TP-S8-30 Ana clocked into \"TP-S8-30 Line 1\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "\"TP-S8-30 Line 1\" is marked Complete today.",
+   "Work order 1 is invoiced today (status Invoiced)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (PDF)\".",
+   "Open the downloaded file.",
+   "Go back to the report.",
+   "Click the Invoiced tab.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (PDF)\".",
+   "Open the second file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A PDF downloads."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Under Work Order, \"TP-S8-30 Line 1\" shows the number you noted, with nothing added to it (for example \"S-48008\")."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The report shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Invoiced tab shows."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "A PDF downloads."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Under Invoice, \"TP-S8-30 Line 1\" shows the number the invoice shows on its own page, with nothing added to it (for example \"S-48008\")."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13759, SV-13761, S6-R9a, S8-R4",
+  "pictures": [],
+  "basis": [
+   "S6-R9a",
+   "S8-R4"
+  ],
+  "held": false
  }
 ]

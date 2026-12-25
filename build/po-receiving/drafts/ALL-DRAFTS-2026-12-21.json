@@ -99945,7 +99945,7 @@
    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
    "Make sure 'Require Ordering Parts' (Settings → Work Orders) was turned off just before the feature was deployed to staging and has stayed off since. It is one setting for the whole staging company, not per location.",
    "Have a vendor created for this test, \"PR-TP-D-05 Vendor\".",
-   "On staging, before the feature was deployed there and with 'Require Ordering Parts' on, a work order was made for customer \"PR-TP-D-05 Customer\" with one approved line holding vendor part \"PR-TP-D-05-A\" (quantity 3, cost $25.00, vendor \"PR-TP-D-05 Vendor\"), not ordered."
+   "On staging, before the feature was deployed there and with 'Require Ordering Parts' on, work order S2-49074 was made for customer \"PR-TP-D-05 Customer\" with one approved line holding vendor part \"PR-TP-D-05-A\" (quantity 3, cost $25.00, vendor \"PR-TP-D-05 Vendor\"), not ordered."
   ],
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
@@ -100026,7 +100026,7 @@
    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
    "Make sure 'Require Ordering Parts' (Settings → Work Orders) was turned off just before the feature was deployed to staging and has stayed off since. It is one setting for the whole staging company, not per location.",
    "Have a vendor created for this test, \"PR-TP-D-06 Vendor\".",
-   "On staging, before the feature was deployed there, a work order was made for customer \"PR-TP-D-06 Customer\" with one line still awaiting approval. The line holds vendor part \"PR-TP-D-06-REQ\" with no sell price (status \"Requested\") and vendor part \"PR-TP-D-06-QUO\" with cost $25.00 and sell price $40.00 (status \"Quoted\")."
+   "On staging, before the feature was deployed there, work order S2-49075 was made for customer \"PR-TP-D-06 Customer\" with one line still awaiting approval. The line holds vendor part \"PR-TP-D-06-REQ\" with no sell price (status \"Requested\") and vendor part \"PR-TP-D-06-QUO\" with cost $25.00 and sell price $40.00 (status \"Quoted\")."
   ],
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
@@ -100093,7 +100093,7 @@
    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'See Financial Data'.",
    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
    "Make sure 'Require Ordering Parts' (Settings → Work Orders) was turned off just before the feature was deployed to staging and has stayed off since. It is one setting for the whole staging company, not per location.",
-   "On staging, before the feature was deployed there and with 'Require Ordering Parts' on, a work order was made for customer \"PR-TP-D-07 Customer\" with one approved line holding vendor part \"PR-TP-D-07-A\" (quantity 1, cost $15.00, no vendor), not ordered."
+   "On staging, before the feature was deployed there and with 'Require Ordering Parts' on, work order S2-49076 was made for customer \"PR-TP-D-07 Customer\" with one approved line holding vendor part \"PR-TP-D-07-A\" (quantity 1, cost $15.00, no vendor), not ordered."
   ],
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
@@ -100151,7 +100151,7 @@
    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
    "Have a vendor created for this test, \"PR-TP-D-08 Vendor\".",
    "Have two users, \"PR-TP-D-08 Buyer\" and \"PR-TP-D-08 Receiver\", whose roles have 'Vendor and order management → Create & Edit' at this location.",
-   "On staging, before the feature was deployed there, a work order was made for customer \"PR-TP-D-08 Customer\" with one approved line holding vendor part \"PR-TP-D-08-HOSE\" (quantity 4, cost $25.00, vendor \"PR-TP-D-08 Vendor\"). \"PR-TP-D-08 Buyer\" ordered all 4. After that, \"PR-TP-D-08 Receiver\" received 1 on vendor invoice \"PR-TP-D-08-INV\". Nothing else was done to the part."
+   "On staging, before the feature was deployed there, work order S2-49077 was made for customer \"PR-TP-D-08 Customer\" with one approved line holding vendor part \"PR-TP-D-08-HOSE\" (quantity 4, cost $25.00, vendor \"PR-TP-D-08 Vendor\"). \"PR-TP-D-08 Buyer\" ordered all 4. After that, \"PR-TP-D-08 Receiver\" received 1 on vendor invoice \"PR-TP-D-08-INV\". Nothing else was done to the part."
   ],
   "steps": [
    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
@@ -100394,9 +100394,9 @@
   "title": "The preparation release changes nothing staff see on the Parts pages",
   "preconditions": [
    "Use the staging environment after the preparation version (Release A) is deployed and before the feature itself (Release B) is deployed.",
-   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data'.",
+   "Sign in as \"PR-TP-D-11 Tester\", whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data'.",
    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
-   "Have an inventory PO for \"PR-TP-D-11 Vendor\" with 2 \"PR-TP-D-11 Belt\" at $15.00, 1 of them received on vendor invoice \"PR-TP-D-11-INV\" ($15.00).",
+   "Have inventory PO I2-1726 for \"PR-TP-D-11 Vendor\" with 2 \"PR-TP-D-11 Belt\" at $15.00, 1 of them received on vendor invoice \"PR-TP-D-11-INV\" ($15.00).",
    "Have the \"before\" pictures of the four screens in the steps (attached to this test). They were taken on staging before the preparation version was deployed there.",
    "Compare under the same conditions as the pictures: same location, same user, and the same app time zone and browser time zone (America/Edmonton).",
    "Open each \"before\" picture side by side with the live screen, in the same sitting, and take a screenshot of both sides."
@@ -102707,7 +102707,7 @@
    "Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.",
    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data'.",
    "Work at Staging Heavy Duty - 9919 (time zone America/Edmonton, Mountain Time).",
-   "On staging, before the feature was deployed there, vendor invoice \"PR-A2-27-INV\" from \"PR-A2-27 Vendor\" was made for 2 \"PR-A2-27 Filter\" at $20.00, unpaid, and 1 of the 2 was returned to the vendor."
+   "On staging, before the feature was deployed there, vendor invoice \"PR-A2-27-INV\" from \"PR-A2-27 Vendor\" was made for 2 \"PR-A2-27 Filter\" at $20.00 on work order S2-49078, unpaid. After that, 1 of the 2 was returned from the work order. It is listed under Parts → Returns, and no credit was received for it."
   ],
   "steps": [
    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",

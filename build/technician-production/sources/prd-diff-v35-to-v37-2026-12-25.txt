@@ -1,0 +1,120 @@
+--- 
++++ 
+@@ -30,2 +30,2 @@
+-- Shared lines split between technicians by clocked time. Lines nobody clocked go to the line's assigned technicians, split evenly, tagged "Not clocked".
+-- Labor is what each line billed, so the Invoiced tab's labor and parts equal Sales By Customer's to the cent.
++- Shared lines split between technicians by clocked time. Lines nobody clocked go to the line's assigned technicians, split evenly, tagged "Not clocked"; with nobody assigned, they go to Unassigned.
++- Labor is what each line billed, so the Invoiced tab's labor and parts equal Sales By Customer's to the cent, with the known differences in S4-R20.
+@@ -38 +38 @@
+-- Completed and Invoiced Hours are the user's own figures from this report's Completed and Invoiced tabs, so the two always agree.
++- Completed and Invoiced Hours are the user's own figures from this report's Completed and Invoiced tabs, for the same dates at the signed-in location (S11-R6).
+@@ -40 +40 @@
+-- The table's Totals row now shows the whole date range, not only the rows loaded so far, so it always equals the card's WO Hours.
++- The table's Totals row now shows the whole date range, not only the rows loaded so far, so its WO Hours always equals the card's WO Hours.
+@@ -53,2 +53,2 @@
+-- **Sales By Customer:** on the Invoiced tab, labor and parts equal Sales By Customer's for the same dates and locations, to the cent, once its part sales are left out (work orders with more than one non-void invoice excepted, S3-R11). Labor Delta has the same definition (billed hours minus clocked hours).
+-- **Technician Efficiency:** this report defaults to Estimated time, includes lines nobody clocked, and shows no efficiency percentage. Choosing "Hours: Tech time" and "Lines: Clocked lines only" matches Technician Efficiency's hours per technician to within 0.01 h per line, except a clock under 0.01 h (S4-R4), and except that Technician Efficiency's default also counts internal and no-charge work orders, which this report leaves out (S3-N6).
++- **Sales By Customer:** on the Invoiced tab, labor and parts equal Sales By Customer's for the same dates and locations, to the cent, once its part sales are left out, with the known differences in S4-R20. Labor Delta has the same definition (billed hours minus clocked hours).
++- **Technician Efficiency:** this report defaults to Estimated time, includes lines nobody clocked, and shows no efficiency percentage. Choosing "Hours: Tech time" and "Lines: Clocked lines only" matches Technician Efficiency's hours per technician to within 0.01 h per line, except a line with under 0.01 h clocked in total (S4-R4), and except that Technician Efficiency's default also counts internal and no-charge work orders, which this report leaves out (S3-N6).
+@@ -76 +76 @@
+-- Internal shop time (time clocked outside work order lines).
++- Internal shop time (time clocked outside work order lines), on this report and on the My Timesheets card.
+@@ -78 +78 @@
+-- A pay-period lock. The report always shows current data (S9-E1).
++- A pay-period lock. The report shows current data (S9-E1).
+@@ -97,2 +97,2 @@
+-- The Invoiced tab's Labor and Parts totals equal Sales By Customer's for the same dates and locations, to the cent, once its part sales are left out (work orders with more than one non-void invoice excepted).
+-- Every dollar of labor and parts and every hour on a counted line is credited to exactly one row: a technician, Deleted technician or Unassigned.
++- The Invoiced tab's Labor and Parts totals equal Sales By Customer's for the same dates and locations, to the cent, once its part sales are left out, with the known differences in S4-R20.
++- Every dollar of labor and parts and every hour on a counted line is credited exactly once, across the technician, Deleted technician and Unassigned rows.
+@@ -128,2 +128,2 @@
+-- **My Timesheets shows the technician's own production hours.** **Rationale:** a technician should see their own numbers without asking a manager to print this report. The figures are this report's, so the two never disagree. **Rejected:** dollars (Tech view already hides prices), and separate tiles per figure, which left Tech Time and Estimated Time unclear in Full View. *Basis:* owning PM, 2026-12-11.
+-- **The My Timesheets card covers the signed-in location only, like the table under it.** **Rationale:** one card, one scope: its WO Hours must equal the table's Totals, and the table shows the signed-in location. **Rejected:** Completed and Invoiced Hours across every location beside WO Hours at one location. *Basis:* owning PM, 2026-12-13.
++- **My Timesheets shows the technician's own production hours.** **Rationale:** a technician should see their own numbers without asking a manager to print this report. Completed and Invoiced Hours are worked out the same way as this report's (S11-R6). **Rejected:** dollars (Tech view already hides prices), and separate tiles per figure, which left Tech Time and Estimated Time unclear in Full View. *Basis:* owning PM, 2026-12-11.
++- **The My Timesheets card covers the signed-in location only, like the table under it.** **Rationale:** one card, one scope: its WO Hours must equal WO Hours in the table's Totals, and the table shows the signed-in location. **Rejected:** Completed and Invoiced Hours across every location beside WO Hours at one location. *Basis:* owning PM, 2026-12-13.
+@@ -133 +133 @@
+-- **The My Timesheets Totals row shows the whole date range.** It no longer adds up only the rows loaded so far, as on Timesheet Activities. **Rationale:** the card's WO Hours must equal it at every scroll position. *Basis:* owning PM, 2026-12-13.
++- **The My Timesheets Totals row shows the whole date range.** It no longer adds up only the rows loaded so far, as on Timesheet Activities. **Rationale:** the card's WO Hours must equal that row's WO Hours at every scroll position. *Basis:* owning PM, 2026-12-13.
+@@ -140 +140 @@
+-- **Sorting follows the reports' default sorting standard** (the A/R and A/P reports' name order: capitals and accents ignored, names in character order, so "(" and "\*" come before digits and letters and "(2025) rate" lists before "\*\*\*old rate"; dates by the day shown). *Basis:* `d-follow-incumbent-convention`.
++- **Sorting follows the reports' default sorting standard** (the A/R and A/P reports' name order: capitals and accents ignored, except between names that differ only in an accent (S7-R19), names in character order, so "(" and "\*" come before digits and letters and "(2025) rate" lists before "\*\*\*old rate"; dates by the day shown). *Basis:* `d-follow-incumbent-convention`.
+@@ -148 +148 @@
+-- **Clocked.** A technician clocked into a line through the time clock. A line with any clock record, even one still running, counts as clocked; a running clock adds 0.00 hours until it is clocked out. Clocked Hrs is the time between clock-in and clock-out.
++- **Clocked.** A technician clocked into a line through the time clock. A line with any clock record that S4-R8 counts, even one still running, counts as clocked; a running clock adds 0.00 hours until it is clocked out. Clocked Hrs is the time between clock-in and clock-out.
+@@ -150 +150 @@
+-- **Split floor.** 0.01 hours (36 seconds). A line whose total clocked time is below it counts as not measurably clocked.
++- **Split floor.** 0.01 hours (36 seconds). A clocked line whose total clocked time is below it splits evenly (S4-R4).
+@@ -203 +203 @@
+-- **S2-R1:** The report opens on the tab this browser last showed (Completed the first time), Date "This month", Hours "Estimated time", Lines "All lines", every technician and labor rate selected, and the active location.
++- **S2-R1:** Opened from the Reports menu, the report shows the tab this browser last showed (Completed the first time), Date "This month", Hours "Estimated time", Lines "All lines", every technician and labor rate selected, and the active location.
+@@ -262 +262 @@
+-- **S3-R9a:** Switching tabs is remembered in this browser at once; so is the tab a link opens on, including Completed for a link that carries no tab.
++- **S3-R9a:** Switching tabs is remembered in this browser at once; so is the tab a link opens on, including Completed for a link that carries other filters but no tab (S3-R9).
+@@ -264 +264 @@
+-- **S3-R11:** Only a work order's latest non-void invoice by invoice date counts, on either tab: that invoice's date and amounts.
++- **S3-R11:** Only a work order's latest non-void invoice by invoice date counts, on either tab: that invoice's date and amounts. On Completed, a completed line keeps its completion date (S3-R4).
+@@ -278 +278 @@
+-- **S3-E1:** A Complete line on a work order invoiced later counts on its completion date, not its invoice date.
++- **S3-E1:** On Completed, a Complete line with a completion date on a work order invoiced later counts on its completion date, not its invoice date.
+@@ -304 +304 @@
+-- **S4-R9:** A clock record counts for the line it was clocked on, even when it is recorded against a different work order.
++- **S4-R9:** A clock record that S4-R8 counts goes to the line it was clocked on, even when it is recorded against a different work order.
+@@ -315 +315 @@
+-- **S4-R20:** On the Invoiced tab, Labor Invoiced and Parts Invoiced totals equal Sales By Customer's Labor and Parts for the same dates and locations, to the cent, once its part sales are left out. There are three known differences. A work order with more than one non-void invoice counts only its latest invoice here (S3-R11). A work order reopened while it still has a non-void invoice (today's app does not reopen an invoiced work order; this covers records already in that state) is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced; Sales By Customer keeps counting that invoice. When the locations shown are in different time zones, this report counts each line on its own location's day (S5-R3), while Sales By Customer uses the signed-in location's day until Multi-location ships (its 7-R32).
++- **S4-R20:** On the Invoiced tab, with all lines, technicians and labor rates selected, Labor Invoiced and Parts Invoiced totals equal Sales By Customer's Labor and Parts for the same dates and locations, to the cent, once its part sales are left out. There are three known differences. A work order with more than one non-void invoice counts only its latest invoice here (S3-R11). A work order reopened while it still has a non-void invoice (today's app does not reopen an invoiced work order; this covers records already in that state) is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced; Sales By Customer keeps counting that invoice. When a location shown is in a different time zone from the signed-in location, this report counts each line on its own location's day (S5-R3), while Sales By Customer uses the signed-in location's day until Multi-location ships (its 7-R32).
+@@ -339 +339 @@
+-- **S4-E8:** A line added to a work order after it was invoiced, and so not on that invoice, gets $0.00 Labor Invoiced and Parts Invoiced from it; the invoice's parts are shared only among the lines on it (S4-R15).
++- **S4-E8:** A line added to a work order after it was invoiced, and so not on that invoice, gets $0.00 Labor Invoiced and Parts Invoiced from it, except in the last case in S4-E11. The invoice's parts are shared only among the lines on it (S4-R15), or as S4-E11 says.
+@@ -365 +365 @@
+-- **S5-R5:** Hours offers "Estimated time" (default) and "Tech time".
++- **S5-R5:** Hours offers "Estimated time" (default) and, for users with Full View (S5-N1), "Tech time".
+@@ -369 +369 @@
+-- **S5-R8a:** "Clear selection" deselects every option in that panel, so the report shows the empty state until one is selected (S5-N5). "Clear all filters" restores the defaults.
++- **S5-R8a:** "Clear selection" deselects every option in that panel, so the report shows the empty state until one is selected (S5-N5). "Clear all filters" restores Lines, Technician, Labor Rate and Location to their defaults, and keeps Date, the tab and Hours (S9-R3).
+@@ -383 +383 @@
+-- **S5-R21:** Every filter value is part of the page link, so a shared link opens the same view. The link always names the locations, also when the Location filter is at its default.
++- **S5-R21:** Every filter value is part of the page link, so a shared link opens the same view, except as S5-N2, S5-N6 and S5-E2 say. The link always names the locations, also when the Location filter is at its default.
+@@ -398 +398 @@
+-- **S5-E3:** When the chips do not all fit beside the tabs, they move to their own line under the tabs, left-aligned with the title, and wrap onto more lines. No chip is hidden behind a scroll arrow.
++- **S5-E3:** At 1,024px wide or more, when the chips do not all fit beside the tabs, they move to their own line under the tabs, left-aligned with the title, and wrap onto more lines. No chip is hidden behind a scroll arrow.
+@@ -474 +474 @@
+-- **S7-R5:** Billed Labor Rate and Jobs start hidden; every other column starts shown.
++- **S7-R5:** Billed Labor Rate and Jobs start hidden; every other column starts shown, with Location as S7-R3 says.
+@@ -476 +476 @@
+-- **S7-R7:** The last shown money column (Subtotal when shown) is pinned at the right and bold in the header, every row and Totals.
++- **S7-R7:** The last shown labor, parts or Subtotal column (Subtotal when shown) is pinned at the right and bold in the header, every row and Totals.
+@@ -480,2 +480,2 @@
+-- **S7-R11:** Every column has a fixed width; expanding, sorting, filtering or a long value never shifts a column.
+-- **S7-R12:** Column widths are fixed, so every heading and value reads in full. With the sidebar open and one location selected, the default columns need a window about 1,640px wide; on a narrower window the table scrolls sideways, with Subtotal pinned at the right.
++- **S7-R11:** Every column has a fixed width, except that Customer and WO Line use spare width (S7-R23 to S7-R25); expanding, sorting, filtering or a long value never shifts a column.
++- **S7-R12:** Every heading and value reads in full, except that Technician, Customer, WO Line and Location follow S6-R17. With the sidebar open and one location selected, the default columns need a window about 1,640px wide; on a narrower window the table scrolls sideways, with Subtotal pinned at the right.
+@@ -519,2 +519,2 @@
+-- **S8-R4:** Export columns use the screen's order, headers and rules. Expanded's number column is "Work Order" with the location-prefixed work order number on Completed, and "Invoice" with the location-prefixed invoice number on Invoiced.
+-- **S8-R4a:** In the Expanded CSV, every line row carries the technician's name in Technician. A "Clock Status" column follows it, holding "Not clocked", "Forgotten" or an empty cell.
++- **S8-R4:** Export columns use the screen's order, headers and rules, except as S8-R4a to S8-R6 say. Expanded's number column is "Work Order" with the location-prefixed work order number on Completed, and "Invoice" with the location-prefixed invoice number on Invoiced.
++- **S8-R4a:** In the Expanded CSV, every line row repeats the name on its technician row in Technician, "Unassigned" and "Deleted technician" included. A "Clock Status" column follows it, holding "Not clocked", "Forgotten" or an empty cell.
+@@ -522,2 +522,2 @@
+-- **S8-R6:** Location is included in the Expanded export when the export covers more than one location.
+-- **S8-R7:** Unassigned is the first row in every export, then "Deleted technician", with the same labels as the screen.
++- **S8-R6:** Location is included in the Expanded export when more than one location is selected.
++- **S8-R7:** When the screen shows them, Unassigned is the first row in every export, then "Deleted technician", with the same labels as the screen.
+@@ -575 +575 @@
+-- **S9-N2:** A date range over one year is refused with "Date range cannot be over one year."
++- **S9-N2:** A date range over 366 days (S5-R4) is refused with "Date range cannot be over one year."
+@@ -634 +634 @@
+-- **S11-R6:** Completed Hours is the user's own hours on this report's Completed tab for the same dates, with only the signed-in location selected and Lines "All lines" (Stories 3 and 4).
++- **S11-R6:** Completed Hours is the user's own hours on this report's Completed tab for the same dates, with only the signed-in location selected, Lines "All lines" and every labor rate selected (Stories 3 to 5).
+@@ -653 +653 @@
+-- **S11-E1:** A clock-in still open after 24 hours, or flagged as a forgotten clock-out (S4-E2), is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
++- **S11-E1:** A clock-in still open 24 hours or more after it started, or flagged as a forgotten clock-out (S4-E2), is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
+@@ -656 +656 @@
+-- **S11-E2:** A line shared with other technicians counts only this user's share, split as in Story 4.
++- **S11-E2:** In Completed and Invoiced Hours, a line shared with other technicians counts only this user's share, split as in Story 4.
+@@ -667 +667 @@
+-| No rows match the filters | "No record matches these filters" / "Try changing filters to widen your results." | In the table, with "Clear all filters" when a filter is narrowed |
++| No rows match the filters | "No record matches these filters" / "Try changing filters to widen your results." | In the table, with "Clear all filters" when Lines, Technician, Labor Rate or Location is not at its default (S9-R2) |
+@@ -673,2 +673,2 @@
+-| Tech time requested without 'Work Orders → View mode → Full View' | "Access denied." | Request refused; on screen the option is not offered (S5-N1) |
+-| Date range over one year | "Date range cannot be over one year." | Request refused |
++| Tech time requested without 'Work Orders → View mode → Full View' | "Access denied." | Request refused; on screen the option is not offered, and a link with it opens on Estimated time (S5-N1, S5-N2) |
++| Date range over 366 days | "Date range cannot be over one year." | Request refused |

@@ -1,0 +1,95 @@
+--- 
++++ 
+@@ -2 +2 @@
+-**PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 35  
++**PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 37  
+@@ -20,3 +20,3 @@
+-| **PRD version this plan is built on** | Confluence page version **35**, published 2026-12-25 |
+-| **Exact baseline text** | [Page version 35](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=35) |
+-| **Last audited against** | Page version 35, 2026-12-25. Every numbered rule is listed in Section 1 and mapped in Section 10. |
++| **PRD version this plan is built on** | Confluence page version **37**, published 2026-12-25 |
++| **Exact baseline text** | [Page version 37](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=37) |
++| **Last audited against** | Page version 37, 2026-12-25. Every numbered rule is listed in Section 1 and mapped in Section 10. |
+@@ -34,0 +35 @@
++| 6 | 2026-12-25 | Brought to PRD version 37, a wording pass: sentences that restated a rule loosely now match the rule. Same pass here: D9, D23, the export tests, manual check 8 and two known limits. No behavior changes. |
+@@ -42 +43 @@
+-The 230 numbered rules of PRD version 35 and its 3 unnumbered error-handling rules are listed below as FR-001 to FR-233; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
++The 230 numbered rules of PRD version 37 and its 3 unnumbered error-handling rules are listed below as FR-001 to FR-233; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
+@@ -55 +56 @@
+-- **FR-007 (SV-13755; S2-R1):** The report opens on the tab this browser last showed (Completed the first time), Date "This month", Hours "Estimated time", Lines "All lines", every technician and labor rate selected, and the active location.
++- **FR-007 (SV-13755; S2-R1):** Opened from the Reports menu, the report shows the tab this browser last showed (Completed the first time), Date "This month", Hours "Estimated time", Lines "All lines", every technician and labor rate selected, and the active location.
+@@ -83 +84 @@
+-- **FR-032 (SV-13756; S3-R9a):** Switching tabs is remembered in this browser at once; so is the tab a link opens on, including Completed for a link that carries no tab.
++- **FR-032 (SV-13756; S3-R9a):** Switching tabs is remembered in this browser at once; so is the tab a link opens on, including Completed for a link that carries other filters but no tab (S3-R9).
+@@ -85 +86 @@
+-- **FR-034 (SV-13756; S3-R11):** Only a work order's latest non-void invoice by invoice date counts, on either tab: that invoice's date and amounts.
++- **FR-034 (SV-13756; S3-R11):** Only a work order's latest non-void invoice by invoice date counts, on either tab: that invoice's date and amounts. On Completed, a completed line keeps its completion date (S3-R4).
+@@ -93 +94 @@
+-- **FR-042 (SV-13756; S3-E1):** A Complete line on a work order invoiced later counts on its completion date, not its invoice date.
++- **FR-042 (SV-13756; S3-E1):** On Completed, a Complete line with a completion date on a work order invoiced later counts on its completion date, not its invoice date.
+@@ -105 +106 @@
+-- **FR-051 (SV-13757; S4-R9):** A clock record counts for the line it was clocked on, even when it is recorded against a different work order.
++- **FR-051 (SV-13757; S4-R9):** A clock record that S4-R8 counts goes to the line it was clocked on, even when it is recorded against a different work order.
+@@ -116 +117 @@
+-- **FR-062 (SV-13757; S4-R20):** On the Invoiced tab, Labor Invoiced and Parts Invoiced totals equal Sales By Customer's Labor and Parts for the same dates and locations, to the cent, once its part sales are left out. There are three known differences. A work order with more than one non-void invoice counts only its latest invoice here (S3-R11). A work order reopened while it still has a non-void invoice (today's app does not reopen an invoiced work order; this covers records already in that state) is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced; Sales By Customer keeps counting that invoice. When the locations shown are in different time zones, this report counts each line on its own location's day (S5-R3), while Sales By Customer uses the signed-in location's day until Multi-location ships (its 7-R32).
++- **FR-062 (SV-13757; S4-R20):** On the Invoiced tab, with all lines, technicians and labor rates selected, Labor Invoiced and Parts Invoiced totals equal Sales By Customer's Labor and Parts for the same dates and locations, to the cent, once its part sales are left out. There are three known differences. A work order with more than one non-void invoice counts only its latest invoice here (S3-R11). A work order reopened while it still has a non-void invoice (today's app does not reopen an invoiced work order; this covers records already in that state) is left out here while it is reopened, as on Technician Efficiency, and counts again once it is re-invoiced; Sales By Customer keeps counting that invoice. When a location shown is in a different time zone from the signed-in location, this report counts each line on its own location's day (S5-R3), while Sales By Customer uses the signed-in location's day until Multi-location ships (its 7-R32).
+@@ -126 +127 @@
+-- **FR-072 (SV-13757; S4-E8):** A line added to a work order after it was invoiced, and so not on that invoice, gets $0.00 Labor Invoiced and Parts Invoiced from it; the invoice's parts are shared only among the lines on it (S4-R15).
++- **FR-072 (SV-13757; S4-E8):** A line added to a work order after it was invoiced, and so not on that invoice, gets $0.00 Labor Invoiced and Parts Invoiced from it, except in the last case in S4-E11. The invoice's parts are shared only among the lines on it (S4-R15), or as S4-E11 says.
+@@ -138 +139 @@
+-- **FR-081 (SV-13758; S5-R5):** Hours offers "Estimated time" (default) and "Tech time".
++- **FR-081 (SV-13758; S5-R5):** Hours offers "Estimated time" (default) and, for users with Full View (S5-N1), "Tech time".
+@@ -142 +143 @@
+-- **FR-085 (SV-13758; S5-R8a):** "Clear selection" deselects every option in that panel, so the report shows the empty state until one is selected (S5-N5). "Clear all filters" restores the defaults.
++- **FR-085 (SV-13758; S5-R8a):** "Clear selection" deselects every option in that panel, so the report shows the empty state until one is selected (S5-N5). "Clear all filters" restores Lines, Technician, Labor Rate and Location to their defaults, and keeps Date, the tab and Hours (S9-R3).
+@@ -156 +157 @@
+-- **FR-099 (SV-13758; S5-R21):** Every filter value is part of the page link, so a shared link opens the same view. The link always names the locations, also when the Location filter is at its default.
++- **FR-099 (SV-13758; S5-R21):** Every filter value is part of the page link, so a shared link opens the same view, except as S5-N2, S5-N6 and S5-E2 say. The link always names the locations, also when the Location filter is at its default.
+@@ -165 +166 @@
+-- **FR-108 (SV-13758; S5-E3):** When the chips do not all fit beside the tabs, they move to their own line under the tabs, left-aligned with the title, and wrap onto more lines. No chip is hidden behind a scroll arrow.
++- **FR-108 (SV-13758; S5-E3):** At 1,024px wide or more, when the chips do not all fit beside the tabs, they move to their own line under the tabs, left-aligned with the title, and wrap onto more lines. No chip is hidden behind a scroll arrow.
+@@ -207 +208 @@
+-- **FR-144 (SV-13760; S7-R5):** Billed Labor Rate and Jobs start hidden; every other column starts shown.
++- **FR-144 (SV-13760; S7-R5):** Billed Labor Rate and Jobs start hidden; every other column starts shown, with Location as S7-R3 says.
+@@ -209 +210 @@
+-- **FR-146 (SV-13760; S7-R7):** The last shown money column (Subtotal when shown) is pinned at the right and bold in the header, every row and Totals.
++- **FR-146 (SV-13760; S7-R7):** The last shown labor, parts or Subtotal column (Subtotal when shown) is pinned at the right and bold in the header, every row and Totals.
+@@ -213,2 +214,2 @@
+-- **FR-150 (SV-13760; S7-R11):** Every column has a fixed width; expanding, sorting, filtering or a long value never shifts a column.
+-- **FR-151 (SV-13760; S7-R12):** Column widths are fixed, so every heading and value reads in full. With the sidebar open and one location selected, the default columns need a window about 1,640px wide; on a narrower window the table scrolls sideways, with Subtotal pinned at the right.
++- **FR-150 (SV-13760; S7-R11):** Every column has a fixed width, except that Customer and WO Line use spare width (S7-R23 to S7-R25); expanding, sorting, filtering or a long value never shifts a column.
++- **FR-151 (SV-13760; S7-R12):** Every heading and value reads in full, except that Technician, Customer, WO Line and Location follow S6-R17. With the sidebar open and one location selected, the default columns need a window about 1,640px wide; on a narrower window the table scrolls sideways, with Subtotal pinned at the right.
+@@ -235,2 +236,2 @@
+-- **FR-169 (SV-13761; S8-R4):** Export columns use the screen's order, headers and rules. Expanded's number column is "Work Order" with the location-prefixed work order number on Completed, and "Invoice" with the location-prefixed invoice number on Invoiced.
+-- **FR-170 (SV-13761; S8-R4a):** In the Expanded CSV, every line row carries the technician's name in Technician. A "Clock Status" column follows it, holding "Not clocked", "Forgotten" or an empty cell.
++- **FR-169 (SV-13761; S8-R4):** Export columns use the screen's order, headers and rules, except as S8-R4a to S8-R6 say. Expanded's number column is "Work Order" with the location-prefixed work order number on Completed, and "Invoice" with the location-prefixed invoice number on Invoiced.
++- **FR-170 (SV-13761; S8-R4a):** In the Expanded CSV, every line row repeats the name on its technician row in Technician, "Unassigned" and "Deleted technician" included. A "Clock Status" column follows it, holding "Not clocked", "Forgotten" or an empty cell.
+@@ -238,2 +239,2 @@
+-- **FR-172 (SV-13761; S8-R6):** Location is included in the Expanded export when the export covers more than one location.
+-- **FR-173 (SV-13761; S8-R7):** Unassigned is the first row in every export, then "Deleted technician", with the same labels as the screen.
++- **FR-172 (SV-13761; S8-R6):** Location is included in the Expanded export when more than one location is selected.
++- **FR-173 (SV-13761; S8-R7):** When the screen shows them, Unassigned is the first row in every export, then "Deleted technician", with the same labels as the screen.
+@@ -268 +269 @@
+-- **FR-199 (SV-13762; S9-N2):** A date range over one year is refused with "Date range cannot be over one year."
++- **FR-199 (SV-13762; S9-N2):** A date range over 366 days (S5-R4) is refused with "Date range cannot be over one year."
+@@ -290 +291 @@
+-- **FR-215 (SV-14146; S11-R6):** Completed Hours is the user's own hours on this report's Completed tab for the same dates, with only the signed-in location selected and Lines "All lines" (Stories 3 and 4).
++- **FR-215 (SV-14146; S11-R6):** Completed Hours is the user's own hours on this report's Completed tab for the same dates, with only the signed-in location selected, Lines "All lines" and every labor rate selected (Stories 3 to 5).
+@@ -303 +304 @@
+-- **FR-228 (SV-14146; S11-E1):** A clock-in still open after 24 hours, or flagged as a forgotten clock-out (S4-E2), is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
++- **FR-228 (SV-14146; S11-E1):** A clock-in still open 24 hours or more after it started, or flagged as a forgotten clock-out (S4-E2), is listed in the table but not counted in WO Hours or the Totals row, as on Timesheet Activities.
+@@ -306 +307 @@
+-- **FR-231 (SV-14146; S11-E2):** A line shared with other technicians counts only this user's share, split as in Story 4.
++- **FR-231 (SV-14146; S11-E2):** In Completed and Invoiced Hours, a line shared with other technicians counts only this user's share, split as in Story 4.
+@@ -363 +364 @@
+-| D9 | Custom ranges travel as calendar days (`yyyy-MM-dd`) and the server resolves them. An export of a preset sends back the exact window the screen read. | Engineering: the browser's time zone cannot move a day, and an export after midnight still matches the screen. |
++| D9 | Custom ranges travel as calendar days (`yyyy-MM-dd`) and the server resolves them. An export of a preset sends back the exact window the screen read. | Engineering: the browser's time zone cannot move a day, and an export after midnight still uses the date window the screen read. |
+@@ -377 +378 @@
+-| D23 | The report and My Timesheets both decide "Forgotten" by the stored flag (`technician_task_record.forgotten_clock_out`), as Timesheet Activities does. The report counts the hours in full and tags the line. My Timesheets leaves the hours out and tags the row; it also leaves out a clock-in still open after 24 hours. | Product, S4-E2, S6-R14a, S11-E1. One rule on all three pages. Times entered or corrected by hand are confirmed times, so they are never tagged. |
++| D23 | The report and My Timesheets both decide "Forgotten" by the stored flag (`technician_task_record.forgotten_clock_out`), as Timesheet Activities does. The report counts the hours in full and tags the line. My Timesheets leaves the hours out and tags the row; it also leaves out a clock-in still open 24 hours or more after it started. This affects WO Hours and Totals only; Completed and Invoiced Hours follow the report. | Product, S4-E2, S6-R14a, S11-E1. One rule on all three pages for closed entries; My Timesheets also checks the age of open ones. Times entered or corrected by hand are confirmed times, so they are never tagged. |
+@@ -539 +540 @@
+-8. A technician clocks out 24 hours or more after clocking in: the report line shows "Forgotten" and counts it in full; My Timesheets shows it as "Not counted" and leaves it out of Totals; the Expanded CSV says "Forgotten" in Clock Status. After a manager corrects the times, or for a long entry typed in by hand, no page shows the tag and the hours count.
++8. A technician clocks out 24 hours or more after clocking in: the report line shows "Forgotten" and counts it in full; My Timesheets shows it as "Not counted" and leaves it out of Totals; the Expanded CSV says "Forgotten" in Clock Status. After a manager corrects the times, or for a long entry typed in by hand or closed before ShopView kept the flag, no page shows the tag and the hours count.
+@@ -572 +573 @@
+-- On Completed, separate daily reports can differ from one report over the whole period by one cent for each work order whose lines finish on different days (S4-E10).
++- On Completed, separate daily reports can differ from one report over the whole period by a few cents for each work order whose lines finish on different days and share a fee or discount (S4-E10).

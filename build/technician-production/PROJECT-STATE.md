@@ -127,9 +127,10 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - The QA lead asked to "create the test run" on 25 Dec: run 90 is that run (made 14 Dec); no second one was made. Its description still says PRD v21 and 20 held cases: out of date.
 - Differences sheet updated the same day.
 
-## 25 Dec 2026 (fourth pass): the two rules that needed old records - 6 NEW TESTS DRAFTED, WAITING FOR THE QA LEAD'S YES
+## 25 Dec 2026 (fourth pass): the two rules that needed old records - 6 NEW TESTS WRITTEN TO TMS
 - Run 90 description corrected with the QA lead's yes (PRD v35, none on hold, the 7 tests not in it); only the description changed.
 - Staging searched read-only (v26.52.3, 12 locations, clock entries Jan 2025 to Dec 2026, all invoices). Three entries of 24 hours or more without the "Forgotten" mark and never edited, all Admin Shopview at Staging Heavy Duty - 9919: S2-15119 "Diagnose - Engine" 54.43 h (18-20 Sep 2026, line Authorized, only record on the line), S2-33016 line "1" 94.79 h (10-14 Sep 2026), S2-33043 (17-18 Sep; not used, its line has other forgotten entries). Seen on My Timesheets (last quarter).
 - Corrects the third pass: a number without a prefix does NOT need an old record. A location with an empty "Shop Id" gives them (staging: S-48008, S-44466 at BT-S8-22 Coast; do not touch those Bill To records).
 - Drafts `source-check-2026-12-25d/CHANGE-LIST.json`: S4-34, S11-26 (folder To be Run On Staging), S6-37, S6-38, S8-29, S8-30. Readiness and timing checks pass. Run 90 would go 320 -> 326, suite 327 -> 333.
-
+- Written 25 Dec 2026 with the QA lead's yes (`tms-2026-12-25d/`): S4-34 C10008099, S11-26 C10008100 (both in "To be Run On Staging"), S6-37 C10008101, S6-38 C10008102, S8-29 C10008103, S8-30 C10008104. Run 90 is 326 tests, 0 results, assigned to user 6; suite 333; library `authoring/FINAL-DRAFTS.json` = 333.
+- **PRD is at version 37 and the tech plan at version 3 (both 25 Dec 15:50 UTC, saved in `sources/`).** Both say it is a wording pass with no change in behaviour. All differences read (57 PRD sentences) and the 54 tests on the reworded rules compared: no test is wrong. One clearer sentence has no test yet: S7-R7 now says only labor, parts and Subtotal columns are pinned at the right, so Billed Labor Rate never is.
