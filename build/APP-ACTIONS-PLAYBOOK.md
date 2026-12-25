@@ -3405,3 +3405,10 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 ### Numbers without a location prefix (25 Dec 2026)
 - "S2-12305" = S + the location's "Shop Id" (Settings → Locations) + number. A location with an empty Shop Id gives "S-48008" on the work order and the invoice. The number is fixed when the record is created; changing the Shop Id later does not change it. So a number "saved without a prefix" can be made on any site.
 - `build/testing-tools/ensure_bridge.sh` must be run from the repository's main folder; from elsewhere it fails with MODULE_NOT_FOUND.
+
+### Making PO and Receiving records on staging by script (25 Dec 2026)
+- Ready tools: `build/po-receiving/staging-seed-2026-12-25/tools/` (seedlib.mjs: vendor, customer, work order, line, part request, order, inventory PO, role, test user; recv.mjs: receive on the real Receive screen, also as another user; ret.mjs: return from a work order; pics.mjs/caselib.mjs: pictures). They keep their state in the session scratchpad: change that path and the sign-in file name first.
+- Authorize a part sale: `POST /api/work-orders/lines/change-status {line_id, status:'authorized'}` on its Default line.
+- Receiving a WORK ORDER part through `POST /api/inventory/orders/accept` with bin locations answers 500 (inventory POs are fine): use the Receive screen (`recv.mjs`).
+- Return from a work order: `POST /api/work-orders/part/make-return-request {partId, quantity, returnReason}`; partId is the id in the line's `parts` list, which appears only after the part is received. The return is then on Parts → Returns with its vendor invoice number.
+- Pictures: set `localStorage.location` with `addInitScript` BEFORE the first page opens, and stop if the header does not read the right location; at most three scripted sign-ins at once (four made two fail).

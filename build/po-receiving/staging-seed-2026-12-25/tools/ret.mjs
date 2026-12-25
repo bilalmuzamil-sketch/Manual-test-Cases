@@ -1,0 +1,5 @@
+import * as S from './seedlib.mjs'; import fs from 'fs'; await S.sess();
+const L=fs.readFileSync('seedlog.jsonl','utf8').trim().split('\n').map(JSON.parse); const pr=L.find(x=>x.op==='partRequest'&&x.desc==='PR-A2-27 Filter');
+const l=await S.call('GET','/api/work-orders/lines/'+pr.wo); const ln=l.body.data.collection[0]; console.log(JSON.stringify({pr:ln.part_requests,parts:ln.parts,keys:Object.keys(ln).filter(k=>/part/i.test(k))}).slice(0,1500)); const pl=[...(ln.parts||[]),...(ln.part_requests||[])]; const p=pl[0]||{};
+if(process.argv[2]==='make'){ const r=await S.call('POST','/api/work-orders/part/make-return-request',{partId:p.id,quantity:1,returnReason:'ZZAUTOTEST PR-A2-27 return'}); S.log({op:'makeReturn',status:r.status,resp:JSON.stringify(r.body).slice(0,300)}); console.log(r.status,JSON.stringify(r.body).slice(0,500)); }
+const q=await S.call('GET','/api/work-orders/part/return-requests?pagination[page]=1&pagination[rowsPerPage]=20&search=PR-A2-27'); console.log(q.status,JSON.stringify(q.body).slice(0,1800));
