@@ -30,11 +30,13 @@ Answers of Chris Ward, 25 Dec 2026, on the PRD Review page (q1-q11, t1-t9) and o
 | question 18 | | Plain "Not clocked" in the PDF is intended | D-26, S8-25 (C10008081) |
 | question 19 | | Covered by automated tests, no hand test | S4-32 (marker changed) |
 | question 20 | | Part fees count before invoicing | S4-16 (changed), S4-29 |
-| q12 (PRD Review) | A | ShopView's saved mark decides on all three pages; typed or corrected entries count with no tag | S6-32 (changed), S4-33, S6-35, S6-36, S8-28, S11-24, S11-25 (new; drafted, not in TMS yet) |
-| t10 | A | S5-R12: a labor rate with no location only while a counted line uses it | S5-16; S5-47 (new; drafted) |
+| q12 (PRD Review) | A | ShopView's saved mark decides on all three pages; typed or corrected entries count with no tag | S6-32 (changed), S4-33, S6-35, S6-36, S8-28, S11-24, S11-25 (new; in TMS 25 Dec 2026) |
+| t10 | A | S5-R12: a labor rate with no location only while a counted line uses it | S5-16; S5-47 (new; in TMS 25 Dec 2026) |
 | question 21 | (a) | The saved mark decides; older entries count | S11-22, S11-23 confirmed; S11-24, S11-25 new. An entry closed before the mark existed cannot be made on screen: needs an old staging record. |
 | question 22 | (a) | No tag after a correction, however long | S4-33, S6-35, S11-25, S8-28 new; S6-32 rewritten (its edited record could no longer fail). |
 | question 23 | (a) | Records with no or a foreign location are left out | S4-08 confirmed. The exception cannot be made on screen: no manual test. |
 | question 24 | (a) | Up to 30 seconds old is fine | S4-07, S4-16, S4-20, S4-23, S4-29, S5-30, S9-09 get a 30-second wait. |
 | question 25 | (a) | Old numbers show as saved | S6-07, S6-08, S6-09 confirmed. A record without a prefix cannot be made on screen: needs an old staging record. |
 | question 26 | (a) | The spelling decides, so one customer's lines stay together | S7-19 confirmed; S7-28, S7-29 new. |
+
+New test numbers, 25 Dec 2026: S4-33 = C10008090, S6-35 = C10008091, S6-36 = C10008092, S8-28 = C10008093, S11-24 = C10008094, S11-25 = C10008095, S7-28 = C10008096, S7-29 = C10008097, S5-47 = C10008098

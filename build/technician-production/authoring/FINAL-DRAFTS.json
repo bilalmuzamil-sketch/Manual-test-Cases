@@ -2818,7 +2818,7 @@
  },
  {
   "key": "S4-07",
-  "action": "create",
+  "action": "update",
   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
   "title": "Tech Hrs shows the line's current Tech time after it is changed",
   "preconditions": [
@@ -2840,6 +2840,7 @@
    "Click the \"TP-S4-7 Line 1\" row.",
    "Change Tech time to 1.75.",
    "Click \"Save & close\".",
+   "Wait 30 seconds.",
    "Go back to the report tab.",
    "Reload the page."
   ],
@@ -2895,17 +2896,23 @@
    {
     "step": 9,
     "results": [
-     "The report shows."
+     "30 seconds have passed."
     ]
    },
    {
     "step": 10,
     "results": [
+     "The report shows."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
      "TP-S4-7 Ana's Tech Hrs now reads 1.75."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13757, S4-R6",
   "pictures": [],
   "basis": [
@@ -3403,6 +3410,7 @@
    "Switch to the second tab.",
    "Open the Finance tab.",
    "Click \"Create invoice\".",
+   "Wait 30 seconds.",
    "Go back to the report tab.",
    "Reload the page.",
    "Click the chevron on the TP-S4-16 Ana row.",
@@ -3448,23 +3456,29 @@
    {
     "step": 7,
     "results": [
-     "The report shows."
+     "30 seconds have passed."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The report shows on Completed."
+     "The report shows."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"TP-S4-16 Line 1\" still reads Parts Earned $95.00 on Completed."
+     "The report shows on Completed."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "\"TP-S4-16 Line 1\" still reads Parts Earned $95.00 on Completed."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "On Invoiced, TP-S4-16 Ana's Parts Invoiced reads $95.00."
     ]
@@ -3687,9 +3701,11 @@
    "Click Technician Production in the Performance group.",
    "Click the Invoiced tab.",
    "In the second tab, reopen work order 1.",
+   "Wait 30 seconds.",
    "Go back to the report tab.",
    "Reload the page.",
    "In the second tab, invoice work order 1 again.",
+   "Wait 30 seconds.",
    "Go back to the report tab.",
    "Reload the page."
   ],
@@ -3721,29 +3737,41 @@
    {
     "step": 5,
     "results": [
-     "The report shows."
+     "30 seconds have passed."
     ]
    },
    {
     "step": 6,
     "results": [
-     "TP-S4-20 Ana has no row from work order 1 on Invoiced."
+     "The report shows."
     ]
    },
    {
     "step": 7,
     "results": [
-     "Work order 1 is invoiced again."
+     "TP-S4-20 Ana has no row from work order 1 on Invoiced."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The report shows."
+     "Work order 1 is invoiced again."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "30 seconds have passed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The report shows."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "TP-S4-20 Ana reads Labor Invoiced $200.00 again."
     ]
@@ -3869,7 +3897,7 @@
  },
  {
   "key": "S4-23",
-  "action": "create",
+  "action": "update",
   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
   "title": "A clock still running counts 0.00 hours until clock-out",
   "preconditions": [
@@ -3887,6 +3915,7 @@
    "Click Technician Production in the Performance group.",
    "Click the chevron on the TP-S4-23 Ana row.",
    "In the second browser, click Clock Out.",
+   "Wait 30 seconds.",
    "Go back to the report browser.",
    "Reload the page."
   ],
@@ -3918,17 +3947,23 @@
    {
     "step": 5,
     "results": [
-     "The report shows."
+     "30 seconds have passed."
     ]
    },
    {
     "step": 6,
     "results": [
+     "The report shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
      "TP-S4-23 Ana's Clocked Hrs now shows the time from clock-in to clock-out."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13757, S4-E1, T-RUNNING",
   "pictures": [],
   "basis": [
@@ -6169,7 +6204,7 @@
  },
  {
   "key": "S5-30",
-  "action": "create",
+  "action": "update",
   "folder_path": "Sales By Technician (12/14/2026) > Story 5: Filters",
   "title": "A labor rate made after a link was narrowed comes in selected",
   "preconditions": [
@@ -6201,6 +6236,7 @@
    "Click the \"TP-S5-30 Line 3\" row.",
    "Choose \"TP-S5-30 Rate-New\" in Labor rate.",
    "Click \"Save & close\".",
+   "Wait 30 seconds.",
    "Go back to the report tab.",
    "Paste the copied link into the address bar.",
    "Press Enter.",
@@ -6306,29 +6342,35 @@
    {
     "step": 17,
     "results": [
-     "The report shows."
+     "30 seconds have passed."
     ]
    },
    {
     "step": 18,
     "results": [
-     "The link is in the address bar."
+     "The report shows."
     ]
    },
    {
     "step": 19,
     "results": [
-     "The report opens."
+     "The link is in the address bar."
     ]
    },
    {
     "step": 20,
     "results": [
+     "The report opens."
+    ]
+   },
+   {
+    "step": 21,
+    "results": [
      "TP-S5-30 Rate-New is listed and selected. TP-S5-30 Rate-B is still not selected."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13758, S5-E2",
   "pictures": [],
   "basis": [
@@ -12059,7 +12101,7 @@
  },
  {
   "key": "S9-09",
-  "action": "create",
+  "action": "update",
   "folder_path": "Sales By Technician (12/14/2026) > Story 9: Edge and permission states",
   "title": "A line reopened and completed again moves to its new date",
   "preconditions": [
@@ -12086,6 +12128,7 @@
    "Click the \"TP-S9-9 Line 1\" row.",
    "Set Status to \"Complete\".",
    "Click \"Save & close\".",
+   "Wait 30 seconds.",
    "Go back to the report tab.",
    "Reload the page.",
    "Click the chevron on the TP-S9-9 Ana row."
@@ -12154,7 +12197,7 @@
    {
     "step": 11,
     "results": [
-     "The report shows."
+     "30 seconds have passed."
     ]
    },
    {
@@ -12166,11 +12209,17 @@
    {
     "step": 13,
     "results": [
+     "The report shows."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
      "\"TP-S9-9 Line 1\" is now dated today, listed once."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/14/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
   "refs": "SV-13762, S9-E1",
   "pictures": [],
   "basis": [
@@ -17784,7 +17833,7 @@
  },
  {
   "key": "S4-29",
-  "action": "create",
+  "action": "update",
   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
   "title": "A part fee on one line stays on that line once it is invoiced",
   "preconditions": [
@@ -17806,6 +17855,7 @@
    "Switch to the second tab.",
    "Open the Finance tab.",
    "Click \"Create invoice\".",
+   "Wait 30 seconds.",
    "Go back to the report tab.",
    "Click the Invoiced tab.",
    "Reload the page.",
@@ -17851,23 +17901,29 @@
    {
     "step": 7,
     "results": [
-     "The report shows."
+     "30 seconds have passed."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Invoiced tab shows."
+     "The report shows."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Invoiced tab shows again with the new invoice."
+     "The Invoiced tab shows."
     ]
    },
    {
     "step": 10,
+    "results": [
+     "The Invoiced tab shows again with the new invoice."
+    ]
+   },
+   {
+    "step": 11,
     "results": [
      "\"TP-S4-29 Line A\" reads Parts Invoiced $325.00 and \"TP-S4-29 Line B\" reads $100.00."
     ]
@@ -18711,7 +18767,7 @@
  },
  {
   "key": "S6-32",
-  "action": "create",
+  "action": "update",
   "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
   "title": "A clock-in just under 24 hours shows no Forgotten tag",
   "preconditions": [
@@ -18720,7 +18776,9 @@
    "Have a technician \"TP-S6-32 Ana\": active staff member at this location with Time Clock on.",
    "Have a customer named \"TP-S6-32 Customer\".",
    "Have work order 1 for \"TP-S6-32 Customer\" at this location with one approved line, \"TP-S6-32 Line 1\": Estimated time 3.00 hours, labor $300.00 and no parts.",
-   "TP-S6-32 Ana has one clock record on \"TP-S6-32 Line 1\" that starts yesterday at 10:00 AM and ends today at 9:30 AM, 23.50 hours in all (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record to these times).",
+   "Prepare this case over two days of the same month.",
+   "TP-S6-32 Ana clocked into \"TP-S6-32 Line 1\" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, more than 23 hours but less than 24 hours after clocking in (for example in at 10:00 AM, out at 9:30 AM).",
+   "Nobody edited that record. Note its hours in Reports → Timesheet Activities (for example 23.50).",
    "\"TP-S6-32 Line 1\" is marked Complete today."
   ],
   "steps": [
@@ -18744,15 +18802,16 @@
    {
     "step": 3,
     "results": [
-     "\"TP-S6-32 Line 1\" reads Clocked Hrs 23.50.",
+     "\"TP-S6-32 Line 1\" reads the hours you noted under Clocked Hrs.",
      "Its Technician cell shows no tag."
     ]
    }
   ],
   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
-  "refs": "SV-13759, S6-R14a",
+  "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
   "pictures": [],
   "basis": [
+   "S4-E2",
    "S6-R14a"
   ],
   "held": false
@@ -20055,6 +20114,562 @@
   ],
   "basis": [
    "S11-E1a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S4-33",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "Correcting a forgotten clock-out removes its Forgotten tag",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports' and 'Timesheets → Create & Edit', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S4-33 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-33 Customer\".",
+   "Have work order 1 for \"TP-S4-33 Customer\" at this location with one approved line, \"TP-S4-33 Line 1\": Estimated time 3.00 hours, labor $300.00 and no parts.",
+   "Prepare this case over two days of the same month.",
+   "TP-S4-33 Ana clocked into \"TP-S4-33 Line 1\" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.",
+   "Nobody edited that record: in Reports → Timesheet Activities it carries the \"Forgotten\" tag.",
+   "\"TP-S4-33 Line 1\" is marked Complete today.",
+   "Have Reports → Timesheet Activities open in a second browser tab, on the dates yesterday to today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S4-33 Ana row.",
+   "Switch to the second tab.",
+   "Click the Edit timesheet icon on the TP-S4-33 Ana entry.",
+   "Change End to exactly 2 hours after Start.",
+   "Click Save.",
+   "Wait 30 seconds.",
+   "Go back to the report tab.",
+   "Reload the page.",
+   "Click the chevron on the TP-S4-33 Ana row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"TP-S4-33 Line 1\" shows the \"Forgotten\" tag, and its Clocked Hrs are 24 or more."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Timesheet Activities shows."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Edit Timesheet dialog opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "End reads the new time."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The dialog closes and the entry reads 2.00 hours, with no \"Forgotten\" tag."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "30 seconds have passed."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The report shows."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The report shows on Completed."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"TP-S4-33 Line 1\" reads Clocked Hrs 2.00.",
+     "Its Technician cell shows no tag."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
+  "pictures": [],
+  "basis": [
+   "S4-E2",
+   "S6-R14a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-35",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "A corrected entry still over 24 hours long shows no Forgotten tag",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S6-35 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S6-35 Customer\".",
+   "Have work order 1 for \"TP-S6-35 Customer\" at this location with one approved line, \"TP-S6-35 Line 1\": Estimated time 3.00 hours, labor $300.00 and no parts.",
+   "Prepare this case on the 4th of the month or later, so every time below falls in the same month.",
+   "TP-S6-35 Ana clocked into \"TP-S6-35 Line 1\" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.",
+   "After that, in Reports → Timesheet Activities, a manager opened that entry with Edit timesheet and moved its Start one hour earlier, so it is now longer than before. Note its new hours there (for example 26.50).",
+   "\"TP-S6-35 Line 1\" is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S6-35 Ana row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"TP-S6-35 Line 1\" reads the new hours you noted, in full, under Clocked Hrs.",
+     "Its Technician cell shows no tag."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
+  "pictures": [],
+  "basis": [
+   "S4-E2",
+   "S6-R14a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-36",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "A 26-hour entry typed in by hand counts in full with no Forgotten tag",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S6-36 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S6-36 Customer\".",
+   "Have work order 1 for \"TP-S6-36 Customer\" at this location with one approved line, \"TP-S6-36 Line 1\": Estimated time 3.00 hours, labor $300.00 and no parts.",
+   "Prepare this case on the 4th of the month or later, so every time below falls in the same month.",
+   "In Reports → Timesheet Activities, a manager clicked New and typed in one entry for TP-S6-36 Ana on \"TP-S6-36 Line 1\" that starts at 8:00 AM two days ago and ends at 10:00 AM yesterday, 26.00 hours in all.",
+   "\"TP-S6-36 Line 1\" is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S6-36 Ana row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"TP-S6-36 Line 1\" reads Clocked Hrs 26.00.",
+     "Its Technician cell shows no tag."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
+  "pictures": [],
+  "basis": [
+   "S4-E2",
+   "S6-R14a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S8-28",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 8: Exports",
+  "title": "Exports show no Forgotten for a typed entry or a corrected one",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S8-28 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S8-28 Customer\".",
+   "Have work order 1 for \"TP-S8-28 Customer\" at this location with one approved line, \"TP-S8-28 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Have work order 2 for \"TP-S8-28 Customer\" at this location with one approved line, \"TP-S8-28 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Prepare this case on the 4th of the month or later, so every time below falls in the same month.",
+   "In Reports → Timesheet Activities, a manager clicked New and typed in one entry for TP-S8-28 Ana on \"TP-S8-28 Line 1\" that starts at 8:00 AM two days ago and ends at 10:00 AM yesterday, 26.00 hours in all.",
+   "TP-S8-28 Ana clocked into \"TP-S8-28 Line 2\" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.",
+   "After that, in Reports → Timesheet Activities, a manager opened that entry with Edit timesheet and moved its Start one hour earlier, so it is now longer than before. Note its new hours there (for example 26.50).",
+   "Both lines are marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (CSV)\".",
+   "Open the downloaded file.",
+   "Go back to the report.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (PDF)\".",
+   "Open the second file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A CSV downloads."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Clock Status is empty for both \"TP-S8-28 Line 1\" and \"TP-S8-28 Line 2\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The report shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A PDF downloads."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Neither \"TP-S8-28 Line 1\" nor \"TP-S8-28 Line 2\" reads \"Forgotten\" in the Technician column."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13757, SV-13761, S4-E2, S8-R4a, S8-R14",
+  "pictures": [],
+  "basis": [
+   "S4-E2",
+   "S8-R4a",
+   "S8-R14"
+  ],
+  "held": false
+ },
+ {
+  "key": "S11-24",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 11: My Timesheets summary",
+  "title": "My Timesheets counts a 26-hour entry typed in by hand, with no tag",
+  "preconditions": [
+   "Sign in as \"TP-S11-24 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work Orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a customer named \"TP-S11-24 Customer\".",
+   "Have work order 1 for \"TP-S11-24 Customer\" at this location with one approved line, \"TP-S11-24 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Prepare this case on the 4th of the month or later, so every time below falls in the same month.",
+   "In Reports → Timesheet Activities, a manager clicked New and typed in one entry for TP-S11-24 Ana on \"TP-S11-24 Line 1\" that starts at 8:00 AM two days ago and ends at 10:00 AM yesterday, 26.00 hours in all.",
+   "TP-S11-24 Ana has no other clocked work this month."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"TP-S11-24 Line 1\" entry is listed with no \"Forgotten\" tag. Its hours read 26.00, not struck through, with no \"Not counted\".",
+     "WO Hours on the card and in the Totals row read 26.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13757, SV-14146, S4-E2, S11-E1",
+  "pictures": [],
+  "basis": [
+   "S4-E2",
+   "S11-E1"
+  ],
+  "held": false
+ },
+ {
+  "key": "S11-25",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 11: My Timesheets summary",
+  "title": "My Timesheets counts a forgotten clock-out again once it is corrected",
+  "preconditions": [
+   "Sign in as \"TP-S11-25 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work Orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a customer named \"TP-S11-25 Customer\".",
+   "Have work order 1 for \"TP-S11-25 Customer\" at this location with one approved line, \"TP-S11-25 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Prepare this case on the 4th of the month or later, so every time below falls in the same month.",
+   "TP-S11-25 Ana clocked into \"TP-S11-25 Line 1\" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.",
+   "After that, in Reports → Timesheet Activities, a manager opened that entry with Edit timesheet and moved its Start one hour earlier, so it is now longer than before. Note its new hours there (for example 26.50).",
+   "TP-S11-25 Ana has no other clocked work this month."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"TP-S11-25 Line 1\" entry is listed with no \"Forgotten\" tag. Its hours are not struck through and there is no \"Not counted\".",
+     "WO Hours on the card and in the Totals row read the new hours you noted."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13757, SV-14146, S4-E2, S11-E1",
+  "pictures": [],
+  "basis": [
+   "S4-E2",
+   "S11-E1"
+  ],
+  "held": false
+ },
+ {
+  "key": "S7-28",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 7: Columns and sorting",
+  "title": "Customers that differ only in an accent are not mixed when sorted",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S7-28 Ana\": active staff member at this location with Time Clock on.",
+   "Have two customers whose names differ only in the accent: \"TP-S7-28 Jose Trucking\" and \"TP-S7-28 José Trucking\".",
+   "Create the four work orders below in this order, so their numbers go up from 1 to 4.",
+   "Have work order 1 for \"TP-S7-28 José Trucking\" at this location with one approved line, \"TP-S7-28 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S7-28 Ana clocked into \"TP-S7-28 Line 1\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "Have work order 2 for \"TP-S7-28 Jose Trucking\" at this location with one approved line, \"TP-S7-28 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S7-28 Ana clocked into \"TP-S7-28 Line 2\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "Have work order 3 for \"TP-S7-28 José Trucking\" at this location with one approved line, \"TP-S7-28 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S7-28 Ana clocked into \"TP-S7-28 Line 3\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "Have work order 4 for \"TP-S7-28 Jose Trucking\" at this location with one approved line, \"TP-S7-28 Line 4\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S7-28 Ana clocked into \"TP-S7-28 Line 4\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "All four lines are marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S7-28 Ana row.",
+   "Click the Customer column header.",
+   "Click the Customer column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Four lines show under that name."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A to Z: both TP-S7-28 Jose Trucking lines come first, then both TP-S7-28 José Trucking lines."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Z to A: both TP-S7-28 José Trucking lines come first, then both TP-S7-28 Jose Trucking lines."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13760, S7-R19",
+  "pictures": [],
+  "basis": [
+   "S7-R19"
+  ],
+  "held": false
+ },
+ {
+  "key": "S7-29",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 7: Columns and sorting",
+  "title": "Of two technicians that differ only in an accent, the plain name is first",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have technicians \"TP-S7-29 José\", \"TP-S7-29 Jose\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-S7-29 Customer\".",
+   "Have work order 1 for \"TP-S7-29 Customer\" at this location with one approved line, \"TP-S7-29 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Have work order 2 for \"TP-S7-29 Customer\" at this location with one approved line, \"TP-S7-29 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S7-29 José clocked into \"TP-S7-29 Line 1\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "TP-S7-29 Jose clocked into \"TP-S7-29 Line 2\" for exactly 1.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).",
+   "Both lines are marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Technician column header."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab, sorted by Technician A to Z.",
+     "TP-S7-29 Jose is above TP-S7-29 José."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Z to A: TP-S7-29 José is above TP-S7-29 Jose."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13760, S7-R19",
+  "pictures": [],
+  "basis": [
+   "S7-R19"
+  ],
+  "held": false
+ },
+ {
+  "key": "S5-47",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 5: Filters",
+  "title": "An organization-wide labor rate that no counted line uses is not listed",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have two organization-wide labor rates, \"TP-S5-47 Rate-Used\" and \"TP-S5-47 Rate-Unused\".",
+   "Have a technician \"TP-S5-47 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S5-47 Customer\".",
+   "Have work order 1 for \"TP-S5-47 Customer\" at this location with one approved line, \"TP-S5-47 Line 1\", on labor rate TP-S5-47 Rate-Used: Estimated time 1.00 hours, labor $100.00 and no parts, assigned to TP-S5-47 Ana and marked Complete today.",
+   "No line is on TP-S5-47 Rate-Unused."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Labor Rate chip."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "TP-S5-47 Rate-Used is listed.",
+     "TP-S5-47 Rate-Unused is not listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+  "refs": "SV-13758, S5-R12, S5-R14",
+  "pictures": [],
+  "basis": [
+   "S5-R12",
+   "S5-R14"
   ],
   "held": false
  }
