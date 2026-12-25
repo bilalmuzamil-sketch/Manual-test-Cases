@@ -1,0 +1,40 @@
+{
+ "area": "PO and Receiving",
+ "story": "Keep Accounting Hub bills and credits aligned",
+ "title": "Story 18 · how a vendor invoice held for an Accounting Hub account posts once the account is set (S18-R5, S18-R14)",
+ "stem": "A vendor invoice is held because an Accounting Hub account is not set. Once the account is set, does it post by itself, or do staff send it again?",
+ "options": [
+  {
+   "k": "b",
+   "t": "Staff send it again from the vendor invoice, as in your answer 87, and it posts once. Choose Vendor Charges Account opens Accounting settings and returns to the same vendor invoice.",
+   "rec": true,
+   "why": "It is what S18-R5 and the tech plan say, and it uses the same action as answer 87."
+  },
+  {
+   "k": "a",
+   "t": "Setting the account clears the hold on every vendor invoice waiting for it, and they post once with no further step. Choose Vendor Charges Account opens Accounting settings and returns to the same vendor invoice.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Something else (please describe).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The sources differ. S18-R5: \"Only staff with See Financial Data and Vendor and order management › Create & Edit at the vendor invoice location may retry after other checks clear. Post the same vendor invoice once.\" Your answer 87 lets the same staff send a failed vendor invoice again from Vendor Invoices, and the tech plan tests \"map Freight, retry once\". But design board 5.5 says \"88433 exports once it is set.\" The PRD also doesn't say where Choose Vendor Charges Account goes (S18-R14). Why it matters: the tester needs the step that posts the vendor invoice.",
+ "where": "PRD v146 S18-R5, S18-R14; answer 87; design board 5.5; tech plan of 24 Dec 2026",
+ "waiting": 2,
+ "n": 83,
+ "pictures": [
+  {
+   "src": "img/flow5-5-5-accounting-settings-accounting-hub-prototype-simulation-six-.png",
+   "board": "5.5"
+  }
+ ],
+ "held_cases": [
+  "PR-S18-07",
+  "PR-S18-15"
+ ]
+}

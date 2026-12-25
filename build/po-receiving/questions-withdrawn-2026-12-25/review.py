@@ -1,0 +1,50 @@
+"""Question review of 25 Dec 2026 (QA lead: "check the existing questions of some of them needs to be corrected/removed now").
+Removes 8 settled questions, corrects 10. Copies of every touched question are kept in before/ first. Prints db_write ops."""
+import json,glob,os,sys
+H=os.path.dirname(os.path.abspath(__file__)); P=os.path.dirname(H); S=P+'/questions-2026-12-21/seed/'
+def seed(n): return json.load(open(S+'q%03d.json'%n))
+def o(k,t,why='',rec=False): return dict(k=k,t=t,rec=rec,why=why)
+REMOVE={
+ 39:("PRD v146 S13-R37: \"each share works out tax on its own parts, as a vendor invoice does today\"; PRD Validation answer 52 (24 Dec): \"the vendor's rate applies to parts and cores (S6-R19, S6-R28)\". So freight is not taxed.","PR-S6-65 (C10006981), to be released with Tax staying $10.00; cores: the test for PRD Validation answer 52"),
+ 47:("Answer 45 (24 Dec): \"The first line in the receiving table takes whatever is left over or short\". The receiving table is what staff see on screen.","PR-S10-12 (C10007100), PR-S10-13 (C10007101), PR-S10-15 (C10007103)"),
+ 89:("PRD v146 S16-R20: \"whichever page Receive was opened from\", and its own example of a role with Order parts and without Create & Edit that receives the job part and sees the stock part read-only.","PR-INV-073 (C10007663), released in the 25 Dec write"),
+ 119:("PRD Validation answer 3 (21 Dec): \"Deleting one follows S5-R14 like any PO: job parts go to the tab S1-R29 gives them, and inventory lines leave the PO.\" The question only asked to confirm it.","PR-S5-42 (C10006895), PR-S15-S11 to S14 (C10007425 to C10007428)"),
+ 120:("PRD Validation answer 9 (21 Dec): \"For US QuickBooks companies we keep today's behaviour: no tax is sent, since US bills have no tax.\" The question only asked to confirm it.","PR-INV-097 (C10007779) and the Canada tests"),
+ 121:("Answer 19 (24 Dec): \"The work order stays as today: a part with no vendor can be ordered there, and staff choose the vendor in Receive (S4-R15).\"","PR-S4-06 (C10006830), PR-INV-013-2 (C10007554)"),
+ 123:("PRD Validation answer 10 (21 Dec): \"Freight and each vendor charge are returned too\", recorded by him against Story 19 (SV-14670). Only the ticket's own text does not list them yet.","PR-S19-12 (C10007796)"),
+ 125:("Answer 116 (24 Dec): \"The role editor stays as today.\" With his comment of 22 Dec (Quick Receive on a job needs the job's ordering permission) nobody without See Financial Data can add a job line.","PR-S6-77 (C10006993) stock line, PR-TP-B-04 (C10007951) and PR-TP-B-05 (C10007952) jobs not offered. PR-S6-78 (C10006994) has nothing left to test."),
+}
+C={}
+q=seed(8); q['title']='Tasks Add Part: is Inventory left out of Destination for staff who cannot order stock?'
+q['stem']='A user can add job parts but does not have Vendor and order management › Create & Edit. What does Destination in Tasks Add Part offer?'
+q['context']="You answered in question 16 that Destination doesn't offer jobs the user can't order for. S1-R48 says adding an Inventory part needs Vendor and order management › Create & Edit, but not what a user without it sees. Example: a user with Work orders › Order parts only opens Add Part on Tasks. Why it matters: a tester needs to know if Inventory is missing from the list, or if it shows and can't be used."
+q['options']=[o('a','Inventory is not offered, the same as jobs the user can\'t order for. The + Add Part links under the vendor groups on the Inventory tab are hidden.','It is the same rule as your answer to question 16.',True),o('b','Inventory shows but can\'t be chosen (please give the tooltip).'),o('c','Something else.')]; C[8]=q
+q=seed(26); q['title']='Stories 3 and 4: failure messages for two saving actions'; q['stem']='Which message shows when Order Details Complete fails, and when Save & Close fails while placing a PO?'
+q['context']="The PRD gives a failure message for reserving (S3-R8), emailing (S3-R9), Order (S4-R10) and the Story 5 changes (S5-R10), but none for: (i) Order Details Complete (S4-R14), (ii) Save & Close that places a PO (S3-R14; your answer 18 confirms it can place one). The Settings switch that was the third point here is settled by your answer 103: the Settings page saves as today. Why it matters: every saving action needs a failure case that the tester can compare with exact words."
+q['where']='PRD v146 S3-R14, S4-R10, S4-R14, S5-R10'
+q['options']=[o('a','Both use "Placement could not be confirmed. Check the PO and try again."','Both confirm placement, which S4-R10 already words.',True),o('b','Both use "The change could not be saved. Your entries are kept." with Try Again.'),o('c','Other words (please give them).')]
+q['held_cases']=['PR-S4-27','PR-S4-28']; q['waiting']=2; C[26]=q
+q=seed(35); q['title']='Moving a part to another job, and splitting one supplier line between a job and stock: which screens?'
+q['stem']='Which action moves a part line to another job, and where do staff split one supplier line between a job and stock?'
+q['context']="Your PRD Validation answers 4 and 24 confirm what happens after a move: the part stays on its original PO. The PRD does not name the action. In question 24 there, the move was made by splitting a line off a work order into a new one, which today is the \"Split work order\" action. For the second point, S6-R3 says: \"If a single supplier line serves a work order and stock, prefill the matched split and let staff adjust the destinations\", and S7-R10 gives ten filters matched six to a job and four to stock, changed to five and five. No screen or step shows how such a line is made or changed. Why it matters: six tests can't be set up until both are named."
+q['options']=[o('a','A part is moved with today\'s "Split work order". The job and stock split is changed on the part\'s line in Receive Parts (please say how such a line is made).','Staff already know "Split work order", and S7-R10 puts the split in Receive.',True),o('b','A part is moved with "Split work order". One supplier line shared by a job and stock is not in this release, so its two tests are removed.'),o('c','Other actions (please name them).')]; C[35]=q
+q=seed(65); q['context']="S13-R19: \"Staff … correct a mistyped number on the vendor invoice. The corrected number must pass the S13-R4 check and match no other location's invoice.\" Your answer 60 gives the message for a number already recorded at the same location, and says the edit is blocked. It does not mention a number used at another location. Why it matters: a tester needs the message for that case too."; C[65]=q
+q=seed(83); q['stem']='A vendor invoice is held because an Accounting Hub account is not set. Once the account is set, does it post by itself, or do staff send it again?'
+q['context']="The sources differ. S18-R5: \"Only staff with See Financial Data and Vendor and order management › Create & Edit at the vendor invoice location may retry after other checks clear. Post the same vendor invoice once.\" Your answer 87 lets the same staff send a failed vendor invoice again from Vendor Invoices, and the tech plan tests \"map Freight, retry once\". But design board 5.5 says \"88433 exports once it is set.\" The PRD also doesn't say where Choose Vendor Charges Account goes (S18-R14). Why it matters: the tester needs the step that posts the vendor invoice."
+q['where']='PRD v146 S18-R5, S18-R14; answer 87; design board 5.5; tech plan of 24 Dec 2026'
+q['options']=[o('b','Staff send it again from the vendor invoice, as in your answer 87, and it posts once. Choose Vendor Charges Account opens Accounting settings and returns to the same vendor invoice.','It is what S18-R5 and the tech plan say, and it uses the same action as answer 87.',True),o('a','Setting the account clears the hold on every vendor invoice waiting for it, and they post once with no further step. Choose Vendor Charges Account opens Accounting settings and returns to the same vendor invoice.'),o('c','Something else (please describe).')]; C[83]=q
+q=seed(85); q['options']=[x for x in q['options'] if x['k']!='c']+[o('c','Another place (please name it).')]; C[85]=q
+q=seed(90); q['context']=q['context'].replace(' Why it matters:',' Your answers 29 and 38 already use the PRD\'s form for two of these messages (the text without "Try again." and a Try Again button). Why it matters:',1); C[90]=q
+q=seed(95); q['context']=q['context'].replace('"Vendor invoice information could not be loaded."; the tooltip','the tooltip',1).replace('The PRD has each of these texts.','The PRD has each of these texts. ("Vendor invoice information could not be loaded." is asked in question 85.)',1); C[95]=q
+q=seed(117); q['stem']=q['stem'].replace('has more than one line','has more than one approved line'); q['context']=q['context'].replace(' On New PO a part goes into',' You have since answered that New PO offers only approved lines (PRD Validation question 60). On New PO a part goes into',1); C[117]=q
+q=seed(122); q['context']=q['context'].replace('says a part for a different job goes on that job\'s own PO; it does not mention stock.','says "Yes to all of it" to engineering\'s proposal, which included "On Add Part, route a different destination to its own PO too", and then names only a part for a different job. Stock is not named, so we ask.'); C[122]=q
+if __name__=='__main__':
+    os.makedirs(H+'/before',exist_ok=True); os.makedirs(H+'/new',exist_ok=True)
+    for n in sorted(set(REMOVE)|set(C)):
+        f=H+'/before/q%03d.json'%n
+        if not os.path.exists(f): json.dump(seed(n),open(f,'w'),ensure_ascii=False,indent=1)
+    for n,d in C.items():
+        b=json.load(open(H+'/before/q%03d.json'%n)); assert d!=b,n
+        assert d['options'][0]['rec'] and sum(x['rec'] for x in d['options'])==1,n
+        json.dump(d,open(H+'/new/q%03d.json'%n,'w'),ensure_ascii=False,indent=1); print(n,[k for k in d if d[k]!=b.get(k)])
+    json.dump([{'question':n,'title':json.load(open(H+'/before/q%03d.json'%n))['title'],'settled_by':a,'covered_by':t} for n,(a,t) in sorted(REMOVE.items())],open(H+'/REMOVED.json','w'),ensure_ascii=False,indent=1)

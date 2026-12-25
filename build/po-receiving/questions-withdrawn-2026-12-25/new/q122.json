@@ -1,0 +1,28 @@
+{
+ "area": "PO and Receiving",
+ "story": "Order selected parts together",
+ "title": "Stock added with \"Add Part\" on a work order's PO: same PO or an inventory PO?",
+ "stem": "On a work order's PO, staff click Add Part and leave Destination on Inventory. Where does the new line go?",
+ "options": [
+  {
+   "k": "a",
+   "t": "On a separate inventory PO, and its number is shown.",
+   "rec": true,
+   "why": "S2-R11 keeps stock and job parts on different POs, and it matches your answer for a part that belongs to a different job."
+  },
+  {
+   "k": "b",
+   "t": "On the work order's PO that is open.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S2-R29: \"Destination starts as Inventory (S3-R23); staff choose the PO's work order or part sale, or another, and the new line goes on the PO and on the job chosen.\" S2-R11: \"Keep job parts on their work-order PO and inventory parts on a separate inventory PO\". Your comment of 22 Dec 2026 (question 3) says \"Yes to all of it\" to engineering's proposal, which included \"On Add Part, route a different destination to its own PO too\", and then names only a part for a different job. Stock is not named, so we ask. Example: on PO S2-1057, which holds a radiator for work order S2-1057, staff add 4 filters for stock.",
+ "where": "PRD v146 S2-R29, S2-R11, S3-R23; PRD comment, question 3 (22 Dec 2026)",
+ "waiting": 1,
+ "pictures": [],
+ "held_cases": [
+  "PR-TP-A-18"
+ ],
+ "n": 122
+}

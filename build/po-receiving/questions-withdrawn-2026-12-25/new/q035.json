@@ -1,0 +1,44 @@
+{
+ "area": "PO and Receiving",
+ "story": "Find POs and trace purchasing history, Receive actual quantities in one flow, Track delivery problems and corrections",
+ "title": "Moving a part to another job, and splitting one supplier line between a job and stock: which screens?",
+ "stem": "Which action moves a part line to another job, and where do staff split one supplier line between a job and stock?",
+ "options": [
+  {
+   "k": "a",
+   "t": "A part is moved with today's \"Split work order\". The job and stock split is changed on the part's line in Receive Parts (please say how such a line is made).",
+   "rec": true,
+   "why": "Staff already know \"Split work order\", and S7-R10 puts the split in Receive."
+  },
+  {
+   "k": "b",
+   "t": "A part is moved with \"Split work order\". One supplier line shared by a job and stock is not in this release, so its two tests are removed.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Other actions (please name them).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Your PRD Validation answers 4 and 24 confirm what happens after a move: the part stays on its original PO. The PRD does not name the action. In question 24 there, the move was made by splitting a line off a work order into a new one, which today is the \"Split work order\" action. For the second point, S6-R3 says: \"If a single supplier line serves a work order and stock, prefill the matched split and let staff adjust the destinations\", and S7-R10 gives ten filters matched six to a job and four to stock, changed to five and five. No screen or step shows how such a line is made or changed. Why it matters: six tests can't be set up until both are named.",
+ "where": "PRD v146 S6-R3, S7-R10, S7-R18, S15-R3",
+ "waiting": 6,
+ "n": 35,
+ "pictures": [
+  {
+   "src": "img/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png",
+   "board": "9.3"
+  }
+ ],
+ "held_cases": [
+  "PR-S15-10",
+  "PR-S5-65",
+  "PR-S5-66",
+  "PR-S6-82",
+  "PR-S7-09",
+  "PR-TP-B-18"
+ ]
+}

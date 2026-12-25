@@ -1,0 +1,29 @@
+{
+ "PR-S6-65": {
+  "fields": {
+   "title": "Adding freight does not change the vendor tax on Receive Parts",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Vendor and order management → Create &amp; Edit', 'Work orders → Create &amp; Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create &amp; Edit' and 'See Financial Data'.</li><li>Have a vendor created for this test, \"PR-S6-65 Napa\", with tax rate 5%.</li><li>Have an inventory PO for \"PR-S6-65 Napa\" holding \"PR-S6-65 Filter\" (quantity 10, cost $20.00), placed and not received.</li></ul>",
+   "custom_steps": "<ol><li>Click \"Parts\" in the top menu.</li><li>Click \"Purchase Orders\" in the Parts left navigation.</li><li>Open the PO.</li><li>Click \"Receive\".</li><li>Click \"+ Add Freight\".</li><li>Type 40.00 in \"Vendor Freight Amount\".</li><li>Click \"Add Freight\".</li></ol>",
+   "custom_expected": "<p>Step 1:</p><ul><li>The Parts page opens.</li></ul><p>Step 2:</p><ul><li>The Purchase Orders list opens.</li></ul><p>Step 3:</p><ul><li>PO detail opens.</li></ul><p>Step 4:</p><ul><li>\"Subtotal\" reads $200.00 (10 × $20.00) and \"Tax\" reads $10.00 (5% of $200.00).</li></ul><p>Step 5:</p><ul><li>The freight box opens.</li></ul><p>Step 6:</p><ul><li>The amount reads $40.00.</li></ul><p>Step 7:</p><ul><li>\"Tax\" still reads $10.00 (5% of the $200.00 of parts), not $12.00, because the freight is not taxed.</li><li>\"Total\" reads $250.00 ($200.00 + $10.00 + $40.00).</li></ul><p>&nbsp;</p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026</p>",
+   "refs": "SV-13719 (S6-R28 S6-R13), SV-13726 (S13-R37), PRD Validation Q52"
+  }
+ },
+ "PR-S3-30": {
+  "fields": {
+   "title": "A failed save of the numbering switch shows an error and changes nothing",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Settings → App Settings'.</li><li>Work at one location for the whole test.</li><li>Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.</li><li>Use a computer where you can turn the network connection off and on (Wi-Fi switch or network cable).</li></ul>",
+   "custom_steps": "<ol><li>Open \"Settings\".</li><li>Click \"Work Orders\".</li><li>Turn off the computer's network connection.</li><li>Turn on \"Alternate purchase order numbering\".</li><li>Click \"Save settings\".</li><li>Turn the network connection back on.</li><li>Refresh the page.</li></ol>",
+   "custom_expected": "<p>Step 1:</p><ul><li>The Settings page opens.</li></ul><p>Step 2:</p><ul><li>The Work Orders settings show \"Alternate purchase order numbering\" off.</li></ul><p>Step 3:</p><ul><li>The computer shows it is offline.</li></ul><p>Step 4:</p><ul><li>The switch moves to on, not saved yet.</li></ul><p>Step 5:</p><ul><li>An error message shows.</li><li>The message \"Work order settings saved.\" does not show.</li></ul><p>Step 6:</p><ul><li>The computer is back online.</li></ul><p>Step 7:</p><ul><li>\"Alternate purchase order numbering\" is off, so nothing was saved.</li></ul><p>&nbsp;</p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026</p>",
+   "refs": "SV-6941 (S3-R12)"
+  }
+ },
+ "PR-S9-60": {
+  "fields": {
+   "title": "A Quick Receive line saved with no cost is priced by its first cost",
+   "custom_preconds": "<ul><li>Sign in as a user whose role has 'Vendor and order management → Create &amp; Edit', 'Work orders → View', 'Work orders → Order parts', 'See Financial Data' and 'Work order lines → Create &amp; Edit'.</li><li>Work at one location where your role has these permissions.</li><li>Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.</li><li>The customer created below stays on the Default tier (a new customer starts there).</li><li>Have a work order created for this test for customer \"PR-S9-60 Customer\", with one approved line. Use \"Quick Receive\" on Tasks to receive the part \"PR-S9-60 Gauge\" (quantity 1) onto it, on vendor invoice 96001 from any vendor, with Cost left blank and Sell Price $0.00.</li></ul>",
+   "custom_steps": "<ol><li>Click \"Parts\" in the top menu.</li><li>Click \"Vendor Invoices\" in the Parts left navigation.</li><li>Open vendor invoice 96001.</li><li>Click \"Edit Vendor Invoice\".</li><li>In the Cost box of \"PR-S9-60 Gauge\", type 20.00.</li><li>Click \"Save Vendor Invoice\".</li><li>Open the work order for \"PR-S9-60 Customer\".</li></ol>",
+   "custom_expected": "<p>Step 1:</p><ul><li>The Parts page opens.</li></ul><p>Step 2:</p><ul><li>The Vendor Invoices list opens.</li></ul><p>Step 3:</p><ul><li>The vendor invoice shows the line cost missing.</li></ul><p>Step 4:</p><ul><li>Edit Vendor Invoice opens.</li></ul><p>Step 5:</p><ul><li>The Cost box shows $20.00.</li></ul><p>Step 6:</p><ul><li>The vendor invoice saves.</li></ul><p>Step 7:</p><ul><li>\"PR-S9-60 Gauge\" shows cost $20.00 and price $30.00 ($20.00 + 50%), not $0.00.</li></ul><p>&nbsp;</p><p>AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026</p>",
+   "refs": "SV-13722 (S9-R24), SV-13719 (S6-R46)"
+  }
+ }
+}

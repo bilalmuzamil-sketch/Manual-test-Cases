@@ -1,0 +1,34 @@
+{
+ "area": "PO and Receiving",
+ "story": "Receive actual quantities in one flow",
+ "title": "What vendor tax is worked out on (Story 6)",
+ "stem": "What vendor tax is worked out on (Story 6)",
+ "options": [
+  {
+   "k": "a",
+   "t": "parts only (5% of $200.00 parts with $40.00 freight = $10.00)",
+   "rec": true,
+   "why": "as staff then adjust Tax to the vendor's invoice."
+  },
+  {
+   "k": "b",
+   "t": "parts and freight ($12.00)",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "parts, freight and vendor charges.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "S6-R28 \"Vendor tax fills from the vendor’s tax rate and stays editable, as today.\" It does not say whether the rate applies to parts only or also to freight and vendor charges. Why it matters: the tester needs the exact Tax figure.",
+ "where": "PRD v146 S6-R28",
+ "waiting": 1,
+ "n": 39,
+ "pictures": [],
+ "held_cases": [
+  "PR-S6-65"
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "cases": [
+  {
+   "key": "PR-S6-65",
+   "action": "update",
+   "tms_id": 10006981,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Adding freight does not change the vendor tax on Receive Parts",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+    "Have a vendor created for this test, \"PR-S6-65 Napa\", with tax rate 5%.",
+    "Have an inventory PO for \"PR-S6-65 Napa\" holding \"PR-S6-65 Filter\" (quantity 10, cost $20.00), placed and not received."
+   ],
+   "steps": [
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
+    "Open the PO.",
+    "Click \"Receive\".",
+    "Click \"+ Add Freight\".",
+    "Type 40.00 in \"Vendor Freight Amount\".",
+    "Click \"Add Freight\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "PO detail opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Subtotal\" reads $200.00 (10 × $20.00) and \"Tax\" reads $10.00 (5% of $200.00)."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The freight box opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The amount reads $40.00."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Tax\" still reads $10.00 (5% of the $200.00 of parts), not $12.00, because the freight is not taxed.",
+      "\"Total\" reads $250.00 ($200.00 + $10.00 + $40.00)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13719 (S6-R28 S6-R13), SV-13726 (S13-R37), PRD Validation Q52",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S6-R28"
+   ],
+   "no_manual": false,
+   "_worker": "W3",
+   "why": "Released: vendor tax is worked out on the parts (and cores), not on freight (PRD S13-R37, PRD Validation answer 52)."
+  },
+  {
+   "key": "PR-S3-30",
+   "action": "update",
+   "tms_id": 10006802,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "A failed save of the numbering switch shows an error and changes nothing",
+   "preconditions": [
+    "Sign in as a user whose role has 'Settings → App Settings'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Use a computer where you can turn the network connection off and on (Wi-Fi switch or network cable)."
+   ],
+   "steps": [
+    "Open \"Settings\".",
+    "Click \"Work Orders\".",
+    "Turn off the computer's network connection.",
+    "Turn on \"Alternate purchase order numbering\".",
+    "Click \"Save settings\".",
+    "Turn the network connection back on.",
+    "Refresh the page."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Settings page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Work Orders settings show \"Alternate purchase order numbering\" off."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The computer shows it is offline."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The switch moves to on, not saved yet."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "An error message shows.",
+      "The message \"Work order settings saved.\" does not show."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The computer is back online."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Alternate purchase order numbering\" is off, so nothing was saved."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-6941 (S3-R12)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow19-19-11-settings-alternate-purchase-order-numbering.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S3-R12"
+   ],
+   "no_manual": false,
+   "_worker": "W2",
+   "why": "Released: the Settings page keeps today's way of saving, with the \"Save settings\" button (answer 103)."
+  },
+  {
+   "key": "PR-S9-60",
+   "action": "update",
+   "tms_id": 10007087,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A Quick Receive line saved with no cost is priced by its first cost",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+    "Work at one location where your role has these permissions.",
+    "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
+    "The customer created below stays on the Default tier (a new customer starts there).",
+    "Have a work order created for this test for customer \"PR-S9-60 Customer\", with one approved line. Use \"Quick Receive\" on Tasks to receive the part \"PR-S9-60 Gauge\" (quantity 1) onto it, on vendor invoice 96001 from any vendor, with Cost left blank and Sell Price $0.00."
+   ],
+   "steps": [
+    "Click \"Parts\" in the top menu.",
+    "Click \"Vendor Invoices\" in the Parts left navigation.",
+    "Open vendor invoice 96001.",
+    "Click \"Edit Vendor Invoice\".",
+    "In the Cost box of \"PR-S9-60 Gauge\", type 20.00.",
+    "Click \"Save Vendor Invoice\".",
+    "Open the work order for \"PR-S9-60 Customer\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The vendor invoice shows the line cost missing."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Edit Vendor Invoice opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Cost box shows $20.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The vendor invoice saves."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-S9-60 Gauge\" shows cost $20.00 and price $30.00 ($20.00 + 50%), not $0.00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13722 (S9-R24), SV-13719 (S6-R46)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow17-17-20-edit-vendor-invoice-the-line-with-no-cost-shows-the-amber-co.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S9-R24",
+    "S6-R50"
+   ],
+   "no_manual": false,
+   "_worker": "W4",
+   "why": "Setup corrected: a user without See Financial Data cannot add a job part in Quick Receive (answer 116 and the 22 Dec comment), so the cost is left blank by a user who can."
+  }
+ ],
+ "remove": [
+  {
+   "key": "PR-S6-78",
+   "tms_id": 10006994,
+   "title": "A Quick Receive job line without See Financial Data is priced at its first cost",
+   "why": "Cannot happen: nobody without See Financial Data can add a job part in Quick Receive."
+  }
+ ]
+}
