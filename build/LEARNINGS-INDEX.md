@@ -58,6 +58,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Editing a description can drop pictures: list them before, compare after (L-03) → `build/APP-ACTIONS-PLAYBOOK.md` "Jira description edits that keep images".
 
 ## The app, for steps and set-up
+- A forgotten clock-out (open 24 hours or more): how to make one that keeps its "Forgotten" mark; editing its times clears it → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
 - Assets, VIN merges, completing a work order, Create Invoice, going offline → `build/APP-ACTIONS-PLAYBOOK.md` "§V — Assets, VINs and creating invoices".
 - Invoiced work orders are locked; putting one back → `build/APP-ACTIONS-PLAYBOOK.md` "Putting an invoiced work order back to Approved on staging".
 - Changing location in a scripted browser → `build/APP-ACTIONS-PLAYBOOK.md` "Staging location in a scripted browser comes from localStorage".

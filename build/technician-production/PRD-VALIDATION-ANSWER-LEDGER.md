@@ -1,0 +1,32 @@
+# PRD validation answer ledger - FM - Sales by Technician (Rule 156)
+
+Answers of Chris Ward, 25 Dec 2026, on the PRD Review page (q1-q11, t1-t9) and on our question page (15-20). "New" keys get their C-ids at the TMS write.
+
+| Answer | Choice | What was decided | Tests |
+|---|---|---|---|
+| q1 | A | Accept the difference until Multi-location ships. S4-R20 will name it as a third known difference: it only affects shops with locations in different time zones. Sales By Customer stays as it is until its planned change (Multi-location, 7-R32). | S4-19 (changed) |
+| q2 | B | Count it in full, so the hours keep matching Technician Efficiency, and mark it. A line with a clock-in of 24 hours or more gets the same "Forgotten" tag that Timesheet Activities uses. S4-E2 will say so, and the build will be changed to match. | S4-24 (changed), S6-31, S6-32, D-103 |
+| q3 | A | Intended, both for entries still open after 24 hours and for entries clocked out after 24 hours or more. Each of those rows gets the "Forgotten" tag and "Not counted", as on Timesheet Activities. S11-E1 will say so and will say that this changes today's totals. The build will be changed to add the marks. | S11-22, S11-23, D-104 |
+| q4 | A | Intended. Totals and WO Hours count only the hours inside the date range, as on Timesheet Activities. The row still shows the whole clock-in. The PRD will say this changes today's totals. | S11-21 |
+| q5 | A | A running clock counts up to now, until it has been open for 24 hours, as on Timesheet Activities. The build already does this. S11-E1 will be reworded. | S11-18 (changed) |
+| q6 | A | Both rights are needed, as on Sales By Customer, and the line must be at the signed-in location. Otherwise the number is plain text. S6-R15 and S6-N2 will say so, and the build will be changed to match. | S6-13, S6-18, S6-19 (changed), S6-33, S6-34 |
+| q7 | A | The link always carries the location, so both people see the same figures. This is what S5-R21 already promises. The build will be changed to match. | S5-40 |
+| q8 | B | Same as the Multi-location rule (7-R90): the report opens on the reader's default location with the line "A location in this link is not available to you." It will be added to Story 5, and the build will be changed to match. | S5-41, S5-46, D-102 |
+| q9 | A | One rule for every change. The build already does this. S5-E1 will name date, Location, tab, Hours and Lines. | S5-29 (date, already there), S5-43 tab, S5-44 Location, S5-45 Lines; no test for Hours: changing Hours changes figures only and brings no new technician in under the PRD rules, so a tester has nothing to see |
+| q10 | A | Old name, and listed only while a counted line uses it. An unused deleted rate is not listed. ShopView stores a deleted rate as a rate with no location, so any labor rate with no location follows the same rule. S5-R14 will say so, and the build will be changed to match. | S5-19 (changed), S5-16 (changed) |
+| q11 | A | Yes, in the Expanded CSV only. Every line row carries the technician's name, and "Not clocked" moves to its own column. The screen, the PDF and the Summary CSV stay as they are. Story 8 will say so, and the build will be changed to match. | S8-24, S8-23 and D-50 (changed); screen/PDF/Summary CSV unchanged: S6-12, S8-25, S8-26 |
+| t1 | A | S11-N2 will be removed. | S11-15 removed |
+| t2 | A | Wording tidy-up accepted; no change of behavior | none needed: wording only, read against the tests on 25 Dec |
+| t3 | A | Wording tidy-up accepted; no change of behavior | none needed: wording only, read against the tests on 25 Dec |
+| t4 | A | Wording tidy-up accepted; no change of behavior | none needed: wording only, read against the tests on 25 Dec |
+| t5 | A | Wording tidy-up accepted; no change of behavior | none needed: wording only, read against the tests on 25 Dec |
+| t6 | A | Wording tidy-up accepted; no change of behavior | none needed: wording only, read against the tests on 25 Dec |
+| t7 | A | Wording tidy-up accepted; no change of behavior | none needed: wording only, read against the tests on 25 Dec |
+| t8 | A | Wording tidy-up accepted; no change of behavior | none needed: wording only, read against the tests on 25 Dec |
+| t9 | A | Wording tidy-up accepted; no change of behavior | none needed: wording only, read against the tests on 25 Dec |
+| question 15 | | No Custom entry; one date applies nothing | S5-02, S11-16 (changed) |
+| question 16 | | Clear selection unticks everything; Clear all filters restores the defaults | D-100 (changed, off hold), S9-03 |
+| question 17 | | Comma from 1,000 hours, card and table | D-101 (off hold) |
+| question 18 | | Plain "Not clocked" in the PDF is intended | D-26, S8-25 |
+| question 19 | | Covered by automated tests, no hand test | S4-32 (marker changed) |
+| question 20 | | Part fees count before invoicing | S4-16 (changed), S4-29 |

@@ -13,7 +13,7 @@ per-case record names ("TP-S4-1 Ana": write "§" in the source, C() puts the cas
 permissions in the PRD's words; numbered steps, one UI action each (Rule 135); one "Step N:" result block per step."""
 import os, re, html, json
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(D)
-PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v29-read-2026-12-25.md"   # v29 (read 25 Dec 2026); v21 and v23 copies kept beside it
+PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v33-read-2026-12-25.md"   # v33 (read 25 Dec 2026); v21, v23 and v29 copies kept beside it
 PRD_MD = open(PRD_FILE).read().split("## 9. Change Log")[0]
 EPIC = "SV-12778"
 TODAY = "12/14/2026"
@@ -46,14 +46,14 @@ CODE = {}
 for line in PRD_TXT.split("\n"):
     m = re.match(r"^\s*-\s*(S\d+-[RNE]\d+[a-z]?):\s*(.*)$", line)
     if m and m.group(1) not in CODE: CODE[m.group(1)] = m.group(2).strip()
-if len(CODE) != 223: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 223 (PRD v29, read 25 Dec 2026)")
+if len(CODE) != 230: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 230 (PRD v33, read 25 Dec 2026)")
 
-# ---- §8 messages (the table has no codes: MSG-1 .. MSG-10 in table order) ------------------------------------------------------
+# ---- §8 messages (the table has no codes: MSG-1 .. MSG-11 in table order) ------------------------------------------------------
 MSGS = {}
 _rows = [l for l in PRD_MD.split("## 8. User Feedback Summary")[1].split("\n") if l.startswith("|")][2:]
 for i, line in enumerate(_rows, 1):
     MSGS[f"MSG-{i}"] = [ws(_plain(x)) for x in line.strip().strip("|").split("|")]   # trigger, message, behavior
-if len(MSGS) != 10: raise SystemExit(f"§8 has {len(MSGS)} messages; expected 10")
+if len(MSGS) != 11: raise SystemExit(f"§8 has {len(MSGS)} messages; expected 11 (v33 added the link-location message as MSG-9)")
 
 # ---- named PRD items without a code (each covered by a case or listed in NOT_TESTABLE with the reason) --------------------------
 NAMED = {}
@@ -103,15 +103,17 @@ NOT_TESTABLE = {
     "S6-N1a": "needs a work order with no number; every work order made on screen gets a number, so no screen can make one",
     "EH-S8": "needs an export to fail on the server for a reason other than size; a tester cannot make the server fail by hand",
     "EH-S9": "needs the report to fail to load because of a server error; a tester cannot make the server fail by hand",
-    "MSG-9": "the standard error toast of the server-error rule above; it cannot be brought up by hand",
+    "MSG-10": "the standard error toast of the server-error rule above; it cannot be brought up by hand",
     "EH-S11": "needs the Completed or Invoiced Hours of My Timesheets to fail to load; a tester cannot make the server fail by hand",
-    "MSG-10": "the card message of the loading-failure rule above; it cannot be brought up by hand",
+    "MSG-11": "the card message of the loading-failure rule above; it cannot be brought up by hand",
     "S4-R9": "needs a clock record stored against a different work order from the line it was clocked on; clocking in on screen "
              "always records the line's own work order, so no screen can make one",
     "S4-E7": "needs a clock record or line assignment naming a staff member of another organization; the app has no screen that can make one",
     "S9-E2": "needs a work order whose customer belongs to another organization; the app has no screen that can make one",
     "S9-N1": "the refusal answers a Tech time request sent without the screen; on screen the option is not offered (covered by the "
              "Hours chip cases of Story 5)",
+    "S5-R14a": "needs a counted line whose labor rate record no longer exists; deleting a rate on screen keeps its record and name, so no "
+               "screen can make one (the old-name rule it backs up is checked by the Labor Rate cases of Story 5)",
     "MSG-7": "same as the Tech time refusal above: the message answers a request the screen never sends",
     "AH": "the report sends nothing to AccountingHub or QuickBooks; no screen lists sends, so an absence cannot be shown by hand "
           "(the read-only cases of 'What must not change' check that nothing in ShopView changes)",
@@ -124,7 +126,7 @@ DESIGN_TEXT = ""
 def load_design_text():
     global DESIGN_TEXT
     parts = []
-    for proj in (f"{P}/sources/design-7XW1BTKe/project", f"{P}/sources/design-7XW1BTKe-2026-12-14b/project"):
+    for proj in (f"{P}/sources/design-7XW1BTKe/project", f"{P}/sources/design-7XW1BTKe-2026-12-14b/project", f"{P}/sources/design-7XW1BTKe-2026-12-25/project"):
         if not os.path.isdir(proj): continue
         for fn in sorted(os.listdir(proj)):
             if fn.endswith(".dc.html") or fn == "canvas.json":

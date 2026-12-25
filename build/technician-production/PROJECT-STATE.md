@@ -108,3 +108,9 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - Waiting on it: S3-13 C10006237, S4-20 C10006263 (both in 10000232, not in run 90) and the S4-E8 case (not written). No TMS change made.
   Their AUTOMATION line still says "waiting on the PO (question 13)": to be corrected to question 14 when the answer is acted on (TMS write
   needs the QA lead's go-ahead).
+
+## 25 Dec 2026 (second pass): change list for PRD v33 + technical plan v1, NOT YET WRITTEN TO TMS (waiting for the QA lead's yes)
+- `source-check-2026-12-25b/changes.py` -> `CHANGE-LIST.json`: 22 changed, 21 new (S4 to S11, D-102..D-104), 1 removed (S11-15, C10006410). `gate.py` merges and checks (readiness exit 0; 5 known word-match notices on example values). After the write: 318 tests.
+- `PRD-VALIDATION-ANSWER-LEDGER.md` (Rule 156). `source-check-2026-12-25b/QUESTIONS-21-25-DRAFT.md`: PRD vs plan differences for Chris, not on his page yet.
+- `authoring/tp_lib.py` now reads PRD v33 (230 rules, 11 messages; the link-location message is MSG-9). Live tests matched FINAL-DRAFTS.json before the list was made; last editor of all 298 is us.
+- After the write: add the C-ids, the "PRD and tech plan differences" Google Sheet (Skill 23), currency note, picture upload.

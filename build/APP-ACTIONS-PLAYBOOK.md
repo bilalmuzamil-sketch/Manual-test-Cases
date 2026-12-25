@@ -3392,3 +3392,7 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 - Working offline: saved Ship To addresses load only while online: open the "Ship To" list once BEFORE turning the internet off (seen).
 - "Create Invoice" opens "New Customer Payment"; closing that window with its X removes the invoice.
 - "Discount exceeds subtotal" and its "Continue" button appear when the work order discount is larger than the subtotal (for example $150.00 off $100.00).
+
+### Forgotten clock-outs: how to make one that keeps its mark (25 Dec 2026, from the ShopView repository, SV-11688)
+- An entry is marked "Forgotten" when it is clocked out 24 hours or more after its start (exactly 24 hours counts). The later of "now" and the end time entered is used.
+- Editing the start or end in Reports → Timesheet Activities **clears** the mark, so a record made by editing its times never shows "Forgotten" there or on My Timesheets. To set one up: clock in with Clock In, leave it open at least 24 hours, clock out with Clock Out, and do not edit it.
