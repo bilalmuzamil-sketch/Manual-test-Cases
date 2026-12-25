@@ -4,3 +4,5 @@ const c = await chromium.launchPersistentContext('/tmp/claude-0/qbo/profile', { 
 const ck = JSON.parse(fs.readFileSync('/tmp/intuit/qb-shipto-live.json', 'utf8')).cookies; await c.addCookies(Object.entries(ck).map(([name, value]) => ({ name, value, domain: '.intuit.com', path: '/', secure: true, sameSite: 'None' }))); await c.route(/sign-?out|\/logout/i, (r) => r.abort());
 const p = c.pages()[0] || await c.newPage(); await p.goto('https://sandbox.qbo.intuit.com/app/homepage', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {}); console.log('up', p.url());
 setInterval(async () => { const k = await c.cookies(); if (k.some((x) => x.name === 'qbo.tkt')) fs.writeFileSync('/tmp/intuit/qb-shipto-live.json', JSON.stringify({ cookies: Object.fromEntries(k.filter((x) => /intuit/.test(x.domain)).map((x) => [x.name, x.value])) }), { mode: 0o600 }); }, 120000);
+// QuickBooks signs an idle browser out after about an hour: the first tab opens the home page again every 15 minutes (25 Dec 2026)
+setInterval(() => p.goto('https://sandbox.qbo.intuit.com/app/homepage', { waitUntil: 'domcontentloaded', timeout: 60000 }).catch(() => {}), 900000);

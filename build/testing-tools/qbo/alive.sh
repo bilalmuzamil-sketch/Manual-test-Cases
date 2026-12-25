@@ -3,4 +3,4 @@
 D=$(cd "$(dirname "$0")" && pwd); W=/tmp/claude-0/qbo; mkdir -p $W
 u() { curl -s -m 5 --noproxy '*' http://127.0.0.1:9333/json | grep -oE '"url": "https://[^"?]*(intuit)[^"?]*' ; }
 if [ -z "$(u)" ] && [ -s /tmp/intuit/qb-shipto-live.json ] && [ -n "$(find /tmp/intuit/qb-shipto-live.json -mmin -90)" ]; then rm -f $W/profile/Singleton*; (cd "$D" && nohup node serve.mjs > $W/serve.log 2>&1 &); for i in $(seq 12); do sleep 4; u | grep -q intuit && break; done; sleep 5; fi
-if u | grep -q 'qbo.intuit.com/app/' && ! u | grep -q 'accounts.intuit.com'; then echo quickbooks=alive; else echo quickbooks=ended; exit 1; fi
+r=$(cd "$D" && timeout 70 node check.mjs 2>/dev/null | tail -1); case "$r" in alive*) echo "quickbooks=alive (${r#alive })";; *) echo "quickbooks=ended"; exit 1;; esac
