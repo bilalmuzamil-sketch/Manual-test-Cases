@@ -1,0 +1,10 @@
+// STAGING, look only: fresh "before" pictures of Timesheet Activities, November 2026 (C10006420), as on 14 Dec: Admin, Staging Heavy Duty - 9919, 1600 px, Mountain Time.
+import { start } from '../../bill-to-bv/staging-before/lib.mjs'; import fs from 'fs';
+const O = process.env.OUT + '/ts-before'; fs.mkdirSync(O, { recursive: true }); const r = await start('st06', '/reports'), page = r.page; await page.setViewportSize({ width: 1600, height: 1000 });
+const T = s => (s || '').replace(/\s+/g, ' ').trim();
+await page.locator('header, .q-header').getByText('Reports', { exact: true }).first().click(); await page.waitForTimeout(1500); await page.getByText('Timesheet Activities', { exact: true }).filter({ visible: true }).first().click(); await page.waitForTimeout(4000);
+await page.locator('button, .q-chip').filter({ hasText: /Date( Range)?:/ }).first().click(); await page.waitForTimeout(1200); await page.getByText(/^\s*Last month\s*$/i).filter({ visible: true }).first().click(); await page.waitForTimeout(900); const ap = page.getByText('Apply', { exact: true }).filter({ visible: true }); if (await ap.count()) await ap.first().click(); await page.keyboard.press('Escape'); await page.waitForTimeout(4500);
+const h = await page.evaluateHandle(() => { let b = null, m = 0; for (const e of document.querySelectorAll('*')) { const c = getComputedStyle(e); if (/auto|scroll/.test(c.overflowY) && e.scrollHeight > e.clientHeight + 20 && e.clientHeight > 200 && e.scrollHeight > m) { b = e; m = e.scrollHeight; } } return b; });
+const t = T(await page.locator('body').innerText()); console.log('9919', /Staging Heavy Duty - 9919/.test(t), 'Last month', /Date( Range)?: ?Last month/i.test(t), t.slice(-300)); let last = -1;
+for (let n = 1; n <= 12; n++) { await page.screenshot({ path: `${O}/part${String(n).padStart(2, '0')}.png` }); const y = await h.evaluate(e => { e.scrollTop += e.clientHeight - 130; return e.scrollTop; }); await page.waitForTimeout(1600); const g = await h.evaluate(e => [Math.round(e.scrollTop), e.scrollHeight, e.clientHeight]); console.log(n, JSON.stringify(g)); if (y === last) break; last = y; }
+process.exit(0);

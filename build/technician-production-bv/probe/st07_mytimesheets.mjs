@@ -1,0 +1,8 @@
+// STAGING, look only: the route of C10008100 on today's build: profile > My Timesheets > Date Range > Sep 8 to Sep 15, 2026 > Apply.
+import { start } from '../../bill-to-bv/staging-before/lib.mjs';
+const T = s => (s || '').replace(/[\w.+-]+@[\w.-]+/g, '<email>').replace(/\s+/g, ' ').trim(), O = process.env.OUT; const r = await start('st07', '/workorders'), page = r.page; await page.setViewportSize({ width: 1700, height: 1000 });
+const step = async (n, f) => { try { await f(); } catch (e) { console.log('FAIL', n, e.message.split('\n')[0]); } await page.screenshot({ path: `${O}/st07-${n}.png` }); };
+await step('open', async () => { await page.locator('[data-test-id=profile_menu_button]').first().click(); await page.waitForTimeout(900); await page.locator('.q-menu:visible').getByText('My Timesheets', { exact: true }).click(); await page.waitForTimeout(4000); console.log('PAGE', page.url().replace(/https:..[^/]*/, ''), T(await page.locator('main').innerText()).slice(0, 500)); });
+await step('chip', async () => { await page.locator('button, .q-chip').filter({ hasText: /Date Range/ }).first().click(); await page.waitForTimeout(1200); console.log('PANEL', T((await page.locator('.q-menu:visible, .q-dialog:visible').allInnerTexts()).join(' ')).slice(0, 500)); });
+await step('pick', async () => { const m = page.locator('.q-menu:visible, .q-dialog:visible').last(); for (let i = 0; i < 8 && !/September 2026/i.test(T(await m.innerText())); i++) { const b = m.locator('button', { hasText: /chevron_left|keyboard_arrow_left/ }).first(); await b.click(); await page.waitForTimeout(700); } console.log('CAL', T(await m.innerText()).slice(0, 300)); });
+process.exit(0);

@@ -1,0 +1,11 @@
+// STAGING, read only: Timesheet Activities November, all pages, against the 60 rows saved on 14 Dec; Sales By Customer November, all pages, against that day's CSV.
+import { start } from '../../bill-to-bv/staging-before/lib.mjs'; import fs from 'fs';
+const W = '/tmp/claude-0/s/251706331645/scratchpad/techprod/before'; const r = await start('st04', '/workorders');
+const then = JSON.parse(fs.readFileSync(`${W}/06.json`)).filter(x => /last_month/.test(x.url)); const old = then.map(t => JSON.parse(t.body).data); console.log('meta then', JSON.stringify({ ...old[0], collection: old[0].collection.length }).slice(0, 400));
+const all = async u => { const out = []; let d; for (let p = 1; p < 30; p++) { d = (await r.api(u.replace(/pagination%5Bpage%5D=\d+/, 'pagination%5Bpage%5D=' + p))).json?.data; if (!d?.collection?.length) break; out.push(...d.collection); if (d.collection.length < 30) break; } return out; };
+const now = await all(then[0].url), oldRows = old.flatMap(d => d.collection), m = new Map(now.map(x => [x.id + '|' + x.date, x]));
+console.log('rows then (first two pages)', oldRows.length, 'rows now, all pages', now.length); let gone = 0, ch = {};
+for (const o of oldRows) { const n = m.get(o.id + '|' + o.date); if (!n) { gone++; console.log('GONE', o.date, o.employee, o.work_order, o.clock_activity, o.clock_in, o.clock_out, o.hours); continue; } for (const k in o) if (JSON.stringify(o[k]) !== JSON.stringify(n[k])) (ch[k] ||= []).push([o.work_order, o[k], n[k]]); }
+console.log('gone', gone, 'changed', JSON.stringify(ch).slice(0, 900)); const oi = oldRows.map(x => x.id), ni = now.slice(0, 60).map(x => x.id); console.log('same rows on first two pages', oi.filter(x => ni.includes(x)).length, 'same order', JSON.stringify(oi) === JSON.stringify(ni)); 
+const added = now.slice(0, 60).filter(x => !oi.includes(x.id)); console.log('in the first 60 now, not then:', added.map(x => [x.date, x.employee, x.work_order, x.clock_in, x.clock_out, x.hours].join(' ')).join(' ; ').slice(0, 900)); fs.writeFileSync(`${W}/ts-now.json`, JSON.stringify(now));
+const sc = JSON.parse(fs.readFileSync(`${W}/03.json`)).filter(x => /2026-11-01/.test(x.url))[0]; const c = await all(sc.url); fs.writeFileSync(`${W}/sbc-now.json`, JSON.stringify(c)); console.log('customers now', c.length, JSON.stringify(c[0]).slice(0, 400)); process.exit(0);

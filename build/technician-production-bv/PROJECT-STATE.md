@@ -70,3 +70,18 @@ Tests that delete a clocked technician (state the site does not allow, Rule 126)
 | A year of work | Yes | South Dallas: 12,326 lines last year |
 
 By accident (25 Dec): "Save Details" was pressed on Settings → Settings, Organization; the values sent were the ones already there, nothing changed.
+
+## 25 Dec 2026, 17:50–18:00 UTC: staging looked at (read only), build v26.52.3-1bd91f7
+
+- Technician Production is **not on staging yet** (Reports → Performance does not list it). No staging test can be run.
+- Run 90: 326 tests, all "Not run", all at the latest version.
+
+| Test | What it relies on | Today on staging |
+|---|---|---|
+| C10006416, C10006418, C10006419 | November figures in the 14 Dec pictures | identical, value by value |
+| C10006417 | November figures in the 14 Dec pictures | identical, all 390 customers (against that day's CSV) |
+| C10006420 | November rows in the 14 Dec pictures | **out of date**: 4 rows added since (Nov 26, 28, 28, 29; S2-48259, S2-48591, S2-48754, S2-48899; "Manual entry by Mudassir Qamar", E2E test labor line), WO hours 47.56 → 57.56; "2 Trucking" is now "2 Trucking Updated". New pictures taken 25 Dec (private folder, 8 parts, all 99 rows). Proposal: replace the pictures and the date in the test, and say that rows added later do not count |
+| C10008099 | S2-15119, line "Diagnose - Engine", 54.43 h, Sep 18 12:40 PM to Sep 20 7:06 PM | exact; the line is Approved and still has its Complete button |
+| C10008100 | S2-33016, line "1", 94.79 h, Sep 10 5:17 AM to Sep 14 4:04 AM, the only entry Sep 8 to 15 | exact; My Timesheets, Date Range and Apply exist; the calendar opens on December, so the tester must go back to September with the arrow |
+
+QuickBooks sign-in received the same day: saved, **not used** (his order: ask before signing in).
