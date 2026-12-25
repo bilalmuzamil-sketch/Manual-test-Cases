@@ -1,4 +1,4 @@
-> 25 Dec 14:35 UTC: all these words were taken out of the tests again (QA lead). What was seen on the screen stays true and can be used on Staging.
+> 25 Dec 14:16 UTC: all these words were taken out of the tests again (QA lead). What was seen on the screen stays true and can be used on Staging.
 
 # The added words, carried out by hand on the screen (25 Dec 2026)
 Why: the QA lead read "closing that window with its X removes the invoice" as the instruction and doubted all added words. The test script makes the records in the background and skips these sentences, so its run proves only the steps, not the added set-up words. Each sentence is done by clicks, exactly as written: `e2e/tests/90-words-check.spec.ts` (all), `89-unpaid-invoice.spec.ts` (invoice). Ledger: `build/words-proved.json`; without it `corrected_case_gate.py` refuses a run that skipped the words.

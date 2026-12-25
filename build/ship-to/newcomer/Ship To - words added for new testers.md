@@ -1,4 +1,4 @@
-> **WITHDRAWN on 25 December 2026, 14:35 UTC.** The QA lead had all Ship To tests put back to their text of 25 December, 10:53 UTC. The words listed here are NOT in the tests any more. The first table still helps to find such gaps.
+> **WITHDRAWN on 25 December 2026, 14:16 UTC.** The QA lead had all Ship To tests put back to their text of 25 December, 10:53 UTC. The words listed here are NOT in the tests any more. The first table still helps to find such gaps.
 
 # Ship To: words added so that a new tester can run the tests
 
