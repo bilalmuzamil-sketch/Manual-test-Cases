@@ -62,6 +62,8 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 ## The app, for steps and set-up
 - A forgotten clock-out (open 24 hours or more): how to make one that keeps its "Forgotten" mark; editing its times clears it → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
 - A long clock entry that must NOT carry "Forgotten": type it with New on Reports → Timesheet Activities, or correct a forgotten one with Edit timesheet; a test that edits a record to 23.5 hours can never fail, use a real clock-in and out → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
+- Old clock entries without the "Forgotten" mark (two on staging, never edited), and how to list clock entries by script → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
+- A work order or invoice number without a location prefix ("S-48008"): use a location with an empty "Shop Id" → `build/APP-ACTIONS-PLAYBOOK.md` "Numbers without a location prefix".
 - Assets, VIN merges, completing a work order, Create Invoice, going offline → `build/APP-ACTIONS-PLAYBOOK.md` "§V — Assets, VINs and creating invoices".
 - Invoiced work orders are locked; putting one back → `build/APP-ACTIONS-PLAYBOOK.md` "Putting an invoiced work order back to Approved on staging".
 - Changing location in a scripted browser → `build/APP-ACTIONS-PLAYBOOK.md` "Staging location in a scripted browser comes from localStorage".

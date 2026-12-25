@@ -126,3 +126,10 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - Not makeable on screen: a clock record with no location or another organization's (S4-R8).
 - The QA lead asked to "create the test run" on 25 Dec: run 90 is that run (made 14 Dec); no second one was made. Its description still says PRD v21 and 20 held cases: out of date.
 - Differences sheet updated the same day.
+
+## 25 Dec 2026 (fourth pass): the two rules that needed old records - 6 NEW TESTS DRAFTED, WAITING FOR THE QA LEAD'S YES
+- Run 90 description corrected with the QA lead's yes (PRD v35, none on hold, the 7 tests not in it); only the description changed.
+- Staging searched read-only (v26.52.3, 12 locations, clock entries Jan 2025 to Dec 2026, all invoices). Three entries of 24 hours or more without the "Forgotten" mark and never edited, all Admin Shopview at Staging Heavy Duty - 9919: S2-15119 "Diagnose - Engine" 54.43 h (18-20 Sep 2026, line Authorized, only record on the line), S2-33016 line "1" 94.79 h (10-14 Sep 2026), S2-33043 (17-18 Sep; not used, its line has other forgotten entries). Seen on My Timesheets (last quarter).
+- Corrects the third pass: a number without a prefix does NOT need an old record. A location with an empty "Shop Id" gives them (staging: S-48008, S-44466 at BT-S8-22 Coast; do not touch those Bill To records).
+- Drafts `source-check-2026-12-25d/CHANGE-LIST.json`: S4-34, S11-26 (folder To be Run On Staging), S6-37, S6-38, S8-29, S8-30. Readiness and timing checks pass. Run 90 would go 320 -> 326, suite 327 -> 333.
+

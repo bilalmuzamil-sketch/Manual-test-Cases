@@ -3399,3 +3399,9 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 - Entries typed in by hand (Timesheet Activities → New: staff, Work Order, Line, Start, End, Create) and entries whose times a manager corrects (Edit timesheet) never carry the mark, however long they are (Chris Ward, 25 Dec 2026; PRD "Technician Production Report" v35 S4-E2). Saving with the same times keeps the mark. New and Edit need the role permission 'Timesheets → Create & Edit'; Timesheet Activities opens on This month.
 - So never set up a "just under 24 hours" record by editing: an edited record has no mark anyway and the test cannot fail. Clock in and out for real.
 - Entries closed before the mark existed (SV-11688, November 2026) were not marked; they can only be found, not made.
+  Found on staging 25 Dec 2026 (never edited; do not edit them): Admin Shopview, Staging Heavy Duty - 9919, S2-15119 "Diagnose - Engine" 54.43 h (18-20 Sep 2026) and S2-33016 line "1" 94.79 h (10-14 Sep 2026).
+- List clock entries by script: GET `/api/reporting/punch-clock-activities/custom?start_date=<ISO Z>&end_date=<ISO Z>&pagination[page]=1&pagination[rowsPerPage]=200` (date-only values give 400); own entries: `/api/reporting/individual-punch-clock/custom?range=custom&…`. My Timesheets is `/timesheets`; both pages take `?range=last_quarter`.
+
+### Numbers without a location prefix (25 Dec 2026)
+- "S2-12305" = S + the location's "Shop Id" (Settings → Locations) + number. A location with an empty Shop Id gives "S-48008" on the work order and the invoice. The number is fixed when the record is created; changing the Shop Id later does not change it. So a number "saved without a prefix" can be made on any site.
+- `build/testing-tools/ensure_bridge.sh` must be run from the repository's main folder; from elsewhere it fails with MODULE_NOT_FOUND.
