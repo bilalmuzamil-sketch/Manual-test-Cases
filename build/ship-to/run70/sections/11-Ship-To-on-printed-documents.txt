@@ -1,6 +1,6 @@
 ### item 371101 · case 10005727 · A modern invoice prints Bill To, Ship To and Remit Payment To boxes
 PRE:
-- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. Make sure the test location's "Remit To" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not "To this address"; with "To this address" the app prints no "Remit Payment To".
  - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
  - Have a customer created for this test, "ST-S11-1 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
  - "ST-S11-1 Shop" has a saved Ship To address "ST-S11-1 Yard" at 1101 Water Street, Address 2 "Gate 4", Kelowna, British Columbia V1Y 1Z2, Contact Phone 250-555-0111.
@@ -23,7 +23,7 @@ Step 2:
  - The Ship To box is headed "Ship To" and is a white box with rounded corners and a thin gray border, like the Bill To box.
  - The Ship To box prints, one per line: "ST-S11-1 Yard", "1101 Water Street", "Gate 4", the city line with "Kelowna", the province and "V1Y 1Z2", then "250-555-0111" in the app's phone format.
  - The city line either fits on one line as "Kelowna, British Columbia V1Y 1Z2" or breaks after "Kelowna,"; "British Columbia V1Y 1Z2" always stays together on one line and "V1Y 1Z2" is never split across two lines.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371102 · case 10005728 · The Ship To box leaves out an empty Address 2 and phone
@@ -53,7 +53,7 @@ AUTOMATION: READY
 
 ### item 371103 · case 10005729 · With a Bill To and a Ship To the modern invoice prints a Ship To banner
 PRE:
-- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. Make sure the test location's "Remit To" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not "To this address"; with "To this address" the app prints no "Remit Payment To".
  - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
  - Have a customer created for this test, "ST-S11-3 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
  - "ST-S11-3 Shop" has a saved Ship To address "ST-S11-3 Yard" at 1103 Water Street, Kelowna, British Columbia V1Y 1Z4, Contact Phone 250-555-0111.
@@ -75,7 +75,7 @@ Step 1:
 Step 2:
  - The address row prints Customer, Bill To and Remit Payment To only.
  - Under the row, a full-width Ship To banner prints on one line: "ST-S11-3 Yard" · "1103 Water Street" · the city line with "Kelowna" and "V1Y 1Z4" · "250-555-0111".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371104 · case 10005730 · A long Ship To banner wraps onto a second line
@@ -194,7 +194,7 @@ Step 4:
  - The field reads "ST-S11-7 Depot".
 Step 5:
  - The Ship To box now prints "ST-S11-7 Depot" and "1207 Water Street".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371108 · case 10005734 · A legacy estimate prints the Ship To in the middle
@@ -224,7 +224,7 @@ AUTOMATION: READY
 
 ### item 371109 · case 10005735 · A modern part sale invoice prints the Ship To
 PRE:
-- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. Make sure the test location's "Remit To" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not "To this address"; with "To this address" the app prints no "Remit Payment To".
  - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
  - Have a customer created for this test, "ST-S11-9 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
  - "ST-S11-9 Shop" has a saved Ship To address "ST-S11-9 Drop Ship Location" at 422 Macaw Avenue, Vancouver, British Columbia V1Y 3Z1.
@@ -244,7 +244,7 @@ Step 1:
  - The invoice shows.
 Step 2:
  - A Ship To block prints "ST-S11-9 Drop Ship Location", "422 Macaw Avenue" and the line with "Vancouver" and "V1Y 3Z1", as its own box between Bill To and Remit Payment To.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371110 · case 10005736 · A legacy part sale invoice prints the Ship To
@@ -444,7 +444,7 @@ Step 2:
  - A "Ship To" row prints right after Company.
  - It shows the address as one line that wraps beside the "Ship To" label, with the whole name, street and city line readable and nothing cut off.
  - Every label in the printout's header, "Ship To:" included, stays on one line.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371117 · case 10005743 · Print Work Order has no Ship To row for This customer
@@ -467,7 +467,7 @@ Step 1:
  - Work order ST-S11-17 opens.
 Step 2:
  - Customer and Company print; no "Ship To" row prints after Company.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371118 · case 10005744 · A Ship To equal to the customer's address prints no block
@@ -506,7 +506,7 @@ AUTOMATION: READY
 
 ### item 371120 · case 10005746 · A Ship To equal to the Bill To's address prints no block
 PRE:
-- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'. Make sure the test location's "Remit To" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not "To this address"; with "To this address" the app prints no "Remit Payment To".
  - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
  - Have a customer created for this test, "ST-S11-20 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.
  - Have another customer created for this test, "ST-S11-20 Payer", whose own address is 1220 Water Street, Kelowna, British Columbia V1Y 6Z4.
@@ -520,7 +520,7 @@ Step 1:
 Step 2:
  - The address row prints Customer, Bill To and Remit Payment To.
  - No Ship To box and no Ship To banner prints.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371121 · case 10005747 · A customer statement never prints a Ship To
@@ -684,7 +684,7 @@ Step 1:
  - Work order ST-S11-20 opens.
 Step 2:
  - Customer and Company print; no "Ship To" row prints after Company: capitals, commas and spaces are ignored, so the Ship To matches the customer's own address.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 667274 · case 10006541 · Print Work Order still prints a Ship To that matches only the Bill To
@@ -708,7 +708,7 @@ Step 1:
 Step 2:
  - A "Ship To" row prints right after Company: "ST-S11-21 Payer Site · 2421 Highway 97 North · Kelowna, British Columbia V1X 4J3".
  - No Bill To prints on this printout.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 667275 · case 10006542 · Print Work Order header labels stay on one line without a Ship To
@@ -730,7 +730,7 @@ Step 1:
 Step 2:
  - No "Ship To" row prints.
  - Every label in the printout's header (such as "Customer:" and "Company:") stays on one line.
- - The long customer name and the long address wrap beside their label, under themselves, with nothing cut off.
+ - The long customer name wraps beside its label, under itself, with nothing cut off.
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
@@ -757,7 +757,7 @@ Step 4:
  - While the change is saving, "Print Work Order" can't be used. If the change had already finished saving, it can be used; go on to step 5.
 Step 5:
  - The printout shows a "Ship To" row after Company with the address of "ST-T4 Yard" on one line: 1804 Water Street, Kelowna, British Columbia V1Y 9P5.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 697870 · case 10007813 · The History version of an emailed invoice shows the Ship To it printed

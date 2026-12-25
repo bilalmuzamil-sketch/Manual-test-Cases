@@ -838,7 +838,7 @@ Step 2:
 Step 3:
  - A window titled "Edit Address" opens with the one-off's values.
  - Only a grey "Cancel" and a blue "Save" button show at the bottom right; there is no "Delete" and no "Save to this customer's Ship To addresses" checkbox.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371189 · case 10005827 · Design: Editing an address open documents use asks Update them too
@@ -922,8 +922,8 @@ Attached pictures
 st-p03-address-phone-1-new.png
 [img]
 STEPS:
-- Open work order "ST-D-29-1" (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
- - Tap the pencil at the top right of the box with the work order's number, then tap the "Ship To" field on the Customer card.
+- Open work order "ST-D-29-1" (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens. Then tap the pencil at the top right of the box with the work order's number; the Customer card opens below it.
+ - Tap the "Ship To" field on the Customer card.
  - Tap "Add Address".
 EXPECTED:
 Step 1:
@@ -1074,7 +1074,7 @@ Step 3:
  - "Add Address" opens with the usual fields and Taxes reading "Default Tax Settings".
  - Under Taxes a blue ticked checkbox reads "Save to this customer's Ship To addresses".
  - A grey "Cancel" and a blue "Save" button sit at the bottom right.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371197 · case 10005835 · Design: Other customers' addresses are suggested in a work order's Add Address
@@ -1109,7 +1109,7 @@ Step 4:
 Step 5:
  - The fields fill from the pick, with the grey line "Copied from ST-D-35 Abbeyfield Harvesting. Edit anything; ST-D-35 Abbeyfield Harvesting won't change." under Name.
  - Taxes reads "HST BC (12%)" and the checkbox "Save to this customer's Ship To addresses" is still ticked.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371198 · case 10005836 · Design: A one-off Ship To sits right after the customer row with its pencil
@@ -1186,7 +1186,7 @@ Step 2:
 Step 3:
  - "Add Address" opens with Name, Address 1, City, ZIP/Postal Code, State/Province, Country, Contact Phone and Taxes (enabled).
  - There is no "Save to this customer's Ship To addresses" checkbox; "Cancel" and "Save" sit directly under Taxes.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371201 · case 10005839 · Design: A user who cannot change it sees Ship To read only, only when set
@@ -1212,7 +1212,7 @@ Step 2:
  - No list opens.
 Step 3:
  - The Customer card shows Contact, Phone and Authorizer but no "Ship To" line at all.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371202 · case 10005840 · Design: Picking a saved address updates the card and shows the tax toast
@@ -1240,7 +1240,7 @@ Step 3:
  - The card shows "ST-D-40 Calgary Yard" with the hint "7220 Fisher Street SE, Calgary".
  - A green toast at the bottom right, with a white check-mark icon, reads "Tax changed to GST (5%)." and has a "Close" at its right.
  - The toast fades on its own after a few seconds.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371203 · case 10005841 · Design: Work Order Log shows Ship To changed with old and new address
@@ -1290,7 +1290,7 @@ st-p04-wo-change-customer-1-new.png
 st-p04-wo-change-customer-2-new.png
 [img]
 STEPS:
-- Open work order "ST-D-42-1" (type its number in the search box at the top of the page and click its row in the results).
+- Open work order "ST-D-42-1" (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
  - Click the Change Customer icon at the top right of the Customer card.
  - Pick "ST-D-42 Abbeyfield Harvesting" in the Customer field.
  - Click "Update Customer".
@@ -1306,7 +1306,7 @@ Step 4:
  - The Customer card shows "ST-D-42 Abbeyfield Harvesting", "Bill To" "This customer" and "Ship To" "This customer" with no hint line.
 Step 5:
  - The newest rows, all with the same time, are "Customer changed" ("Customer: ST-D-42 Marine → ST-D-42 Abbeyfield Harvesting", both names as blue underlined links), "Tax overridden" ("Taxes: HST BC → GST", "Rate: 12% → 5%") and "Ship To changed" ("Ship To: ST-D-42 Kelowna Yard · 1855 Kirschner Road · Kelowna, British Columbia V1Y 4N7 → This customer").
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371205 · case 10005843 · Design: An invoiced work order shows the Ship To read only with a tooltip
@@ -1403,7 +1403,7 @@ Attached pictures
 st-p05-tax-this-customer-1-new-2026-12-15.png
 [img]
 STEPS:
-- Open work order "ST-D-46-1" (type its number in the search box at the top of the page and click its row in the results).
+- Open work order "ST-D-46-1" (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
  - Click the "Ship To" field on the Customer card.
  - Click the "ST-D-46 Marine" row ("This customer").
 EXPECTED:
@@ -1414,7 +1414,7 @@ Step 2:
 Step 3:
  - The card shows "Ship To" "This customer" with no hint line.
  - A green toast with a white check-mark icon reads "Tax changed back to your usual tax." with "Close" at its right.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371209 · case 10005847 · Design: A tax changed by hand stays and no tax toast shows
@@ -2175,7 +2175,7 @@ st-p11-dark-lists-1-dark.png
 st-p11-dark-lists-2-dark.png
 [img]
 STEPS:
-- Open work order "ST-D-71-1" (type its number in the search box at the top of the page and click its row in the results).
+- Open work order "ST-D-71-1" (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
  - Click the "Ship To" field on the Customer card.
  - Open "Edit Asset" for unit "ST-D-71-A" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row; then click the edit icon beside the asset's name).
  - Click the "Ship To" field.
@@ -2246,10 +2246,10 @@ st-p04-wo-card-2-after.png
 st-p04-wo-list-1-new.png
 [img]
 STEPS:
-- Open work order "ST-D-73-1" (type its number in the search box at the top of the page and click its row in the results).
+- Open work order "ST-D-73-1" (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
  - Take a screenshot of the Customer card.
  - Click the "Ship To" field on the Customer card.
- - Press Escape.
+ - Press Escape, then click an empty place on the page.
 EXPECTED:
 Step 1:
  - The card shows Contact, Phone, Authorizer, "Bill To", "Ship To" "ST-D-73 Kelowna Yard" and the hint "1855 Kirschner Road, Kelowna", then the asset card.
@@ -2259,7 +2259,7 @@ Step 3:
  - The list opens over the page; the labels "Bill To" and "Ship To", the hint line and the asset card stay at the same positions as in the screenshot.
 Step 4:
  - The list closes and the card matches the screenshot exactly.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371236 · case 10005874 · Design: Long and special-character customer names stay inside the suggestions

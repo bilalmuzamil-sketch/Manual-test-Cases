@@ -1,0 +1,2791 @@
+[
+ {
+  "id": "10005801",
+  "item": "371163",
+  "title": "Design: Customer page shows the default Ship To with Change on its own line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-1 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-1 Marine\" this saved Ship To address (Edit Customer → Ship To → Add Address, then Save): \"ST-D-1 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-1 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached pictures st-p02-customer-page-1-before.png and st-p02-customer-page-2-after-2026-12-17.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-1 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Resize the browser window to 1536 pixels wide."
+  ],
+  "exp": {
+   "1": [
+    "After the IBS line the left card shows a bold label \"Ship To\", the same size and weight as the bold \"IBS\" label above it.",
+    "Under it the address reads \"ST-D-1 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6\", in that order, with \" · \" between the name, the street and the city part.",
+    "A blue \"Change\" link shows on its own line under the address, lined up with the left edge of the address, as in the attached picture.",
+    "The text stays inside the card: nothing runs over the Contacts and Assets counts below it."
+   ],
+   "2": [
+    "The address and \"Change\" keep the same order, \"Change\" is still on its own line under the address, and nothing in the card overlaps or is cut off."
+   ]
+  }
+ },
+ {
+  "id": "10005802",
+  "item": "371164",
+  "title": "Design: Customer with no default Ship To shows no Ship To line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-2 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Open the attached pictures st-p10-rd-customer-1-before.png, st-p10-rd-customer-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-2 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "The left card shows Address, Phone, Credit term, Credit limit, Sales Representative, Website and IBS, then the Contacts and Assets counts.",
+    "No \"Ship To\" label and no \"Change\" link appear anywhere on the card."
+   ]
+  }
+ },
+ {
+  "id": "10005803",
+  "item": "371165",
+  "title": "Design: Without Customers Create & Edit the Ship To line shows with no Change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' but not 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-3 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-3 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-3 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-3 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default. (an admin does this setup).",
+   "Open the attached picture st-p02-customer-change-3-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-3 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "The card shows the bold label \"Ship To\" and \"ST-D-3 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6\".",
+    "No \"Change\" link shows after the address.",
+    "No edit icon shows at the top right of the card."
+   ]
+  }
+ },
+ {
+  "id": "10005804",
+  "item": "371166",
+  "title": "Design: Change opens the Ship To window with the help line above the field",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-4 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-4 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-4 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-4 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-4 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). Pick \"ST-D-4 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Open the attached pictures st-p02-customer-change-1-new-2026-12-17.png and st-p02-customer-change-2-new-2026-12-17.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-4 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click \"Change\" under the Ship To address.",
+   "Click the \"Ship To\" field in the window."
+  ],
+  "exp": {
+   "1": [
+    "The card shows the Ship To address with \"Change\" on its own line under it."
+   ],
+   "2": [
+    "A window titled \"Ship To\" opens with a blue X at its top right.",
+    "Above the field a grey line reads \"New work orders and part sales for ST-D-4 Marine will ship to this address. Existing ones don't change.\"",
+    "The field is labelled \"Ship To\" and reads \"ST-D-4 Penticton job site\", with a down arrow at its right.",
+    "At the bottom right are a grey \"Cancel\" button and a blue \"Save\" button."
+   ],
+   "3": [
+    "A list opens under the field: first \"ST-D-4 Marine\" with grey \"This customer\" under it.",
+    "Then the saved addresses A to Z, each with a pencil icon at its right: \"ST-D-4 Calgary Yard\" with grey \"Calgary, AB · GST (5%)\", \"ST-D-4 Kelowna Yard\" with grey \"Kelowna, BC · HST BC (12%)\" and \"ST-D-4 Penticton job site\" with grey \"Penticton, BC · HST BC (12%)\".",
+    "\"ST-D-4 Penticton job site\" has a blue check mark at its left, blue text and a light-blue background.",
+    "A thin divider line, then \"+ Add Address\" as the last row."
+   ]
+  }
+ },
+ {
+  "id": "10005805",
+  "item": "371167",
+  "title": "Design: Ship To window asks before closing after a new pick",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-5 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-5 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-5 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-5 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"). Pick \"ST-D-5 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached pictures st-p02-customer-change-1-new-2026-12-17.png, st-p03-address-close-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-5 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click \"Change\" under the Ship To address.",
+   "Click the \"Ship To\" field.",
+   "Click \"ST-D-5 Calgary Yard\".",
+   "Click the X at the top right of the \"Ship To\" window."
+  ],
+  "exp": {
+   "1": [
+    "The card shows the Ship To address with \"Change\" on its own line under it."
+   ],
+   "2": [
+    "The \"Ship To\" window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The field reads \"ST-D-5 Calgary Yard\" and the window stays open."
+   ],
+   "5": [
+    "A second window titled \"Confirmation\" opens on top, with a blue X at its top right.",
+    "It reads \"Are you sure you want to close this dialog?\"",
+    "At its bottom right are a grey \"Cancel\" button and a blue \"Close\" button."
+   ]
+  }
+ },
+ {
+  "id": "10005806",
+  "item": "371168",
+  "title": "Design: New Customer shows Ship To after Bill Invoices To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Start on the Customers page.",
+   "Open the attached pictures st-p02-customer-new-1-before.png, st-p02-customer-new-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Click Customers in the top menu, then the \"New Customer\" button.",
+   "Resize the browser window to 1536 pixels wide."
+  ],
+  "exp": {
+   "1": [
+    "The \"New Customer\" window shows, in order: Name *, Phone, Address 1 (with a + at its right), City beside ZIP/Postal Code, State/Province beside Country, \"Bill Invoices To\", \"Ship To\", then Notes.",
+    "The \"Ship To\" field is full width, reads \"This customer\" and has a down arrow at its right, like \"Bill Invoices To\".",
+    "No help line shows under the \"Ship To\" field.",
+    "If a Sales Representative field shows in the window, it sits directly below \"Ship To\"."
+   ],
+   "2": [
+    "The fields keep the same order and nothing in the window wraps, overlaps or is cut off."
+   ]
+  }
+ },
+ {
+  "id": "10005807",
+  "item": "371169",
+  "title": "Design: Edit Customer shows Ship To with its help line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-7 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-7 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-7 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-7 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached pictures st-p02-customer-edit-1-before.png, st-p02-customer-edit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-7 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The card shows the Ship To line."
+   ],
+   "2": [
+    "In \"Edit Customer\", \"Ship To\" sits directly under \"Bill Invoices To\" and its help line, and directly above \"Sales Representative\".",
+    "The field reads \"ST-D-7 Penticton job site\".",
+    "Under it a grey line reads \"New work orders and part sales ship to this address. Existing ones don't change.\"",
+    "The help line has the same small grey style as the line under \"Bill Invoices To\"."
+   ]
+  }
+ },
+ {
+  "id": "10005808",
+  "item": "371170",
+  "title": "Design: Edit Customer Ship To list shows rows, check mark and pencils",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-8 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-8 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-8 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\"); \"ST-D-8 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-8 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-8 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). Pick \"ST-D-8 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached picture st-p02-customer-list-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-8 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The \"Ship To\" field reads \"ST-D-8 Penticton job site\"."
+   ],
+   "2": [
+    "The list's first row is \"ST-D-8 Marine\" with grey \"This customer\" under it.",
+    "The saved addresses follow A to Z: \"ST-D-8 Calgary Yard\" (\"Calgary, AB · GST (5%)\"), \"ST-D-8 Kelowna Yard\" (\"Kelowna, BC · HST BC (12%)\"), \"ST-D-8 Penticton job site\" (\"Penticton, BC · HST BC (12%)\"), \"ST-D-8 Vernon Yard\" (\"Vernon, BC · HST BC (12%)\").",
+    "Each saved row has its name on line 1 and the grey city, two-letter province and tax on line 2, and a pencil icon at its right.",
+    "\"ST-D-8 Penticton job site\" has a blue check mark at its left, blue text on a light-blue background.",
+    "A thin divider line, then \"+ Add Address\" as the last row; the customer row has no pencil."
+   ]
+  }
+ },
+ {
+  "id": "10005809",
+  "item": "371171",
+  "title": "Design: Counter Sale's Edit Customer has no Ship To field",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Use the organization's Counter Sale customer.",
+   "Open the attached picture st-p02-customer-counter-1-new-2026-12-17.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of the Counter Sale customer (Customers in the top menu; on the QA site sv13430 it is listed as \"Bowline Energy Services\").",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Scroll to the bottom of the \"Edit Customer\" window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The \"Edit Customer\" window opens with the fields in the same order as the attached picture: Name, Phone, Address 1, Address 2, City and ZIP/Postal Code, State/Province and Country, Credit Terms and Credit Limit, Sales Representative, Default Labor Rate, Default Shop Supplies with Min and Max, Notes, Website.",
+    "No \"Ship To\" field shows between any of these fields."
+   ],
+   "3": [
+    "No \"Ship To\" field shows below Website either, greyed out or otherwise."
+   ]
+  }
+ },
+ {
+  "id": "10005810",
+  "item": "371172",
+  "title": "Design: Typing a name in Add Address lists other customers' addresses",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-10 Marine\", with a full Canadian address on file.",
+   "Have a second customer created for this test, \"ST-D-10 Abbeyfield Harvesting\", with address 992 Villa Curve Suite 233, Smithmouth, New Brunswick E3B 1A1, and one saved Ship To address \"ST-D-10 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Have a third customer created for this test, \"ST-D-10 Abbeyfield Tree Service\", with address 5493 Jason Views, Kamloops, British Columbia V2C 1A1.",
+   "Open the attached pictures st-p02-customer-other-1-new.png, st-p04-wo-other-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-10 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"abbeyfield\" in Name."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The \"Add Address\" window opens with an empty Name."
+   ],
+   "4": [
+    "Under Name a list opens headed \"FROM OTHER CUSTOMERS\" in small grey capital letters.",
+    "Rows, in this order: bold \"ST-D-10 Abbeyfield Harvesting\" over grey \"992 Villa Curve Suite 233, Smithmouth, NB\"; bold \"ST-D-10 Abbeyfield Harvesting\" followed by normal-weight \" · ST-D-10 Drop Ship Location\" over grey \"422 Macaw Avenue, Vancouver, BC · Tax: HST BC (12%)\"; bold \"ST-D-10 Abbeyfield Tree Service\" over grey \"5493 Jason Views, Kamloops, BC\".",
+    "No row is highlighted.",
+    "The list sits over the fields below Name; the Name field and the window title do not move."
+   ]
+  }
+ },
+ {
+  "id": "10005811",
+  "item": "371173",
+  "title": "Design: A picked suggestion fills the window and shows the Copied from line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-11 Marine\", with a full Canadian address on file.",
+   "Have a second customer created for this test, \"ST-D-11 Abbeyfield Harvesting\", with one saved Ship To address \"ST-D-11 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Open the attached pictures st-p02-customer-other-2-new.png, st-p04-wo-other-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-11 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"abbeyfield\" in Name.",
+   "Click the row \"ST-D-11 Abbeyfield Harvesting · ST-D-11 Drop Ship Location\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The \"Add Address\" window opens."
+   ],
+   "4": [
+    "The \"FROM OTHER CUSTOMERS\" list shows the row."
+   ],
+   "5": [
+    "Name reads \"ST-D-11 Drop Ship Location\".",
+    "Directly under Name a small grey line reads \"Copied from ST-D-11 Abbeyfield Harvesting. Edit anything; ST-D-11 Abbeyfield Harvesting won't change.\", with the first customer name in bold.",
+    "Address 1 \"422 Macaw Avenue\", City \"Vancouver\", ZIP/Postal Code \"V6B 1A1\", State/Province \"British Columbia\", Country \"Canada\", Taxes \"HST BC (12%)\".",
+    "Every field stays editable."
+   ]
+  }
+ },
+ {
+  "id": "10005812",
+  "item": "371174",
+  "title": "Design: A new address held in Edit Customer is listed before Save",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-12 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-12 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-12 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-12 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-12 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached picture st-p02-customer-other-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-12 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-12 Vancouver Dock\" in Name.",
+   "Type \"422 Macaw Avenue\" in Address 1.",
+   "Type \"Vancouver\" in City.",
+   "Type \"V6B 1A1\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\" in the \"Add Address\" window.",
+   "Click the \"Ship To\" field of \"Edit Customer\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens."
+   ],
+   "4": [
+    "Name reads \"ST-D-12 Vancouver Dock\"."
+   ],
+   "5": [
+    "Address 1 is filled."
+   ],
+   "6": [
+    "City is filled."
+   ],
+   "7": [
+    "ZIP/Postal Code reads \"V6B 1A1\"."
+   ],
+   "8": [
+    "State/Province reads \"British Columbia\"."
+   ],
+   "9": [
+    "\"Add Address\" closes and \"Edit Customer\" stays open with its own Save not yet clicked."
+   ],
+   "10": [
+    "The list shows the customer row, \"ST-D-12 Calgary Yard\", \"ST-D-12 Penticton job site\" (checked), then \"ST-D-12 Vancouver Dock\" with grey \"Vancouver, BC\" and a pencil, listed last before the divider and \"+ Add Address\"."
+   ]
+  }
+ },
+ {
+  "id": "10005813",
+  "item": "371175",
+  "title": "Design: Add Address window shows its fields in order",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-13 Marine\", with a full Canadian address on file in Canada.",
+   "Open the attached pictures st-p03-address-add-1-new.png, st-p03-address-fields-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-13 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click the + at the right of Address 1."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "A window titled \"Add Address\" opens over \"Edit Customer\", with a blue X at its top right.",
+    "Fields in order: \"Name *\"; \"Address 1 *\" with a + at the right inside the field; \"City *\" beside \"ZIP/Postal Code *\"; \"State/Province *\" with a down arrow beside \"Country\", which reads \"Canada\"; \"Contact Phone\"; \"Taxes\", which reads \"Default Tax Settings\".",
+    "At the bottom right are a grey \"Cancel\" button and a blue \"Save\" button; there is no \"Delete\"."
+   ],
+   "4": [
+    "An \"Address 2\" field appears directly under Address 1, with an x at the right inside the field, and the + is gone."
+   ]
+  }
+ },
+ {
+  "id": "10005814",
+  "item": "371176",
+  "title": "Design: State/Province searches as you type and Country pins Canada and US",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-14 Marine\", with a full Canadian address on file in Canada.",
+   "Open the attached pictures st-p03-address-fields-1-new.png, st-p03-address-fields-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-14 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"alb\" in State/Province.",
+   "Click \"Alberta\".",
+   "Click the Country field."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens."
+   ],
+   "4": [
+    "A list under State/Province shows one row, \"Alberta\"."
+   ],
+   "5": [
+    "State/Province reads \"Alberta\"."
+   ],
+   "6": [
+    "The country list shows \"Canada\" first, with a blue check mark and highlight, then \"United States\".",
+    "A thin divider line follows, then the other countries A to Z, starting \"Afghanistan\", \"Åland Islands\", \"Albania\", \"Algeria\"."
+   ]
+  }
+ },
+ {
+  "id": "10005815",
+  "item": "371177",
+  "title": "Design: Taxes lists Default Tax Settings first, then the shop's taxes",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-15 Marine\", with a full Canadian address on file.",
+   "Open the attached pictures st-p03-address-tax-1-new.png, st-p03-address-tax-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-15 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click the Taxes field.",
+   "Click \"GST (5%)\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens with Taxes reading \"Default Tax Settings\"."
+   ],
+   "4": [
+    "The list's first row is \"Default Tax Settings\", in blue on a light-blue background.",
+    "The organization's taxes follow A to Z, each as name and total rate in brackets, including \"GST (5%)\" and \"HST BC (12%)\"."
+   ],
+   "5": [
+    "Taxes reads \"GST (5%)\"."
+   ]
+  }
+ },
+ {
+  "id": "10005816",
+  "item": "371178",
+  "title": "Design: Taxes is disabled without Work orders Create & Edit",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-16 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p03-address-tax-3-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-16 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click the Taxes field."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens; Taxes is greyed out, with a lighter label and arrow than Contact Phone above it, and reads \"Default Tax Settings\"."
+   ],
+   "4": [
+    "No list opens and Taxes still reads \"Default Tax Settings\"."
+   ]
+  }
+ },
+ {
+  "id": "10005817",
+  "item": "371179",
+  "title": "Design: Used-before hint shows in grey under Taxes",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-17 Marine\", with a full Canadian address on file.",
+   "Have a second customer created for this test, \"ST-D-17 Other\", and an open work order for it whose Customer card \"Ship To\" is a one-off address \"ST-D-17 Old Dock\" at 200 Ridge Street, Iqaluit, Nunavut X0A 9Z9, Taxes \"HST BC (12%)\" (added with Add Address, \"Save to this customer's Ship To addresses\" unticked).",
+   "Open the attached picture st-p03-address-tax-notes-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-17 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-17 New Dock\" in Name.",
+   "Type \"1500 Water Street\" in Address 1.",
+   "Type \"Iqaluit\" in City.",
+   "Type \"X0A 9Z9\" in ZIP/Postal Code.",
+   "Pick \"Nunavut\" in State/Province."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens."
+   ],
+   "4": [
+    "Name is filled."
+   ],
+   "5": [
+    "Address 1 is filled."
+   ],
+   "6": [
+    "City is filled."
+   ],
+   "7": [
+    "ZIP/Postal Code reads \"X0A 9Z9\"."
+   ],
+   "8": [
+    "Directly under Taxes a small grey line reads \"Used before in X0A 9Z9: HST BC (12%)\".",
+    "Taxes still reads \"Default Tax Settings\"."
+   ]
+  }
+ },
+ {
+  "id": "10005818",
+  "item": "371180",
+  "title": "Design: Saving empty fields shows Required in red under each one",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-18 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p03-address-errors-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-18 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Click \"Save\" in the \"Add Address\" window."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens with empty fields."
+   ],
+   "4": [
+    "Name, Address 1, City and ZIP/Postal Code each get a red border and a red label.",
+    "State/Province gets a red border and red label.",
+    "A red \"Required\" shows directly under each of those five fields.",
+    "Country, Contact Phone and Taxes stay in their normal colours, and the window stays open."
+   ]
+  }
+ },
+ {
+  "id": "10005819",
+  "item": "371181",
+  "title": "Design: A wrong-shape Canadian postal code shows its red message",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-19 Marine\", with a full Canadian address on file in Canada.",
+   "Open the attached picture st-p03-address-errors-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-19 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-19 Shop Yard\" in Name.",
+   "Type \"1960 Spall Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 4R\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens with Country \"Canada\"."
+   ],
+   "4": [
+    "Name is filled."
+   ],
+   "5": [
+    "Address 1 is filled."
+   ],
+   "6": [
+    "City is filled."
+   ],
+   "7": [
+    "ZIP/Postal Code reads \"V1Y 4R\"."
+   ],
+   "8": [
+    "State/Province is filled."
+   ],
+   "9": [
+    "ZIP/Postal Code gets a red border and a red label, with red \"Enter a valid postal code\" under it.",
+    "No other field is red and the window stays open."
+   ]
+  }
+ },
+ {
+  "id": "10005820",
+  "item": "371182",
+  "title": "Design: A wrong-shape US ZIP code shows its red message",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-20 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p03-address-errors-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-20 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-20 Spokane Yard\" in Name.",
+   "Type \"4410 East Trent Avenue\" in Address 1.",
+   "Type \"Spokane\" in City.",
+   "Pick \"United States\" in Country.",
+   "Pick \"Washington\" in State/Province.",
+   "Type \"9920\" in ZIP/Postal Code.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens."
+   ],
+   "4": [
+    "Name is filled."
+   ],
+   "5": [
+    "Address 1 is filled."
+   ],
+   "6": [
+    "City is filled."
+   ],
+   "7": [
+    "Country reads \"United States\"."
+   ],
+   "8": [
+    "State/Province reads \"Washington\"."
+   ],
+   "9": [
+    "ZIP/Postal Code reads \"9920\"."
+   ],
+   "10": [
+    "ZIP/Postal Code gets a red border and a red label, with red \"Enter a valid ZIP code\" under it.",
+    "The window stays open."
+   ]
+  }
+ },
+ {
+  "id": "10005821",
+  "item": "371183",
+  "title": "Design: A duplicate address shows Already saved as under Address 1",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-21 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-21 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-21 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Open the attached picture st-p03-address-errors-4-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-21 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-21 Shop Yard\" in Name.",
+   "Type \"1855 kirschner road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"v1y4n7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens."
+   ],
+   "4": [
+    "Name is filled."
+   ],
+   "5": [
+    "Address 1 reads \"1855 kirschner road\"."
+   ],
+   "6": [
+    "City is filled."
+   ],
+   "7": [
+    "ZIP/Postal Code reads \"v1y4n7\"."
+   ],
+   "8": [
+    "ZIP/Postal Code now reads \"V1Y 4N7\" (capitals, one space)."
+   ],
+   "9": [
+    "Address 1 gets a red border and a red label, with red \"Already saved as ST-D-21 Kelowna Yard\" directly under it.",
+    "The window stays open."
+   ]
+  }
+ },
+ {
+  "id": "10005822",
+  "item": "371184",
+  "title": "Design: The customer's own address offers Keep This Address or Use This Customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-22 Marine\", with address 4100 Lakeshore Road, Apt. 12, Kelowna, British Columbia V1W 1V7.",
+   "Open the attached picture st-p03-address-own-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-22 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-22 Home\" in Name.",
+   "Type \"4100 Lakeshore Road\" in Address 1.",
+   "Click the + at the right of Address 1.",
+   "Type \"Apt. 12\" in Address 2.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1W 1V7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens."
+   ],
+   "4": [
+    "Name is filled."
+   ],
+   "5": [
+    "Address 1 is filled."
+   ],
+   "6": [
+    "Address 2 shows."
+   ],
+   "7": [
+    "Address 2 is filled."
+   ],
+   "8": [
+    "City is filled."
+   ],
+   "9": [
+    "ZIP/Postal Code is filled."
+   ],
+   "10": [
+    "State/Province is filled."
+   ],
+   "11": [
+    "The window keeps its title \"Add Address\" and now shows only the text \"This is the customer's own address. Use This customer instead?\"",
+    "At the bottom right are a grey \"Keep This Address\" button and a blue \"Use This Customer\" button."
+   ]
+  }
+ },
+ {
+  "id": "10005823",
+  "item": "371185",
+  "title": "Design: Closing Add Address with changes asks for confirmation",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-23 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p03-address-close-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-23 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-23 Dock\" in Name.",
+   "Click the X at the top right of \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens."
+   ],
+   "4": [
+    "Name reads \"ST-D-23 Dock\"."
+   ],
+   "5": [
+    "A window titled \"Confirmation\" opens on top of \"Add Address\", with a blue X at its top right.",
+    "It reads \"Are you sure you want to close this dialog?\"",
+    "At its bottom right are a grey \"Cancel\" button and a blue \"Close\" button."
+   ]
+  }
+ },
+ {
+  "id": "10005824",
+  "item": "371186",
+  "title": "Design: Edit Address shows a red Delete at the bottom left",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-24 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-24 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-24 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Open the attached picture st-p03-address-edit-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-24 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-D-24 Kelowna Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "A window titled \"Edit Address\" opens with the saved values: Name \"ST-D-24 Kelowna Yard\", Address 1 \"1855 Kirschner Road\", City \"Kelowna\", ZIP/Postal Code \"V1Y 4N7\", State/Province \"British Columbia\", Country \"Canada\", Contact Phone \"(250) 555 - 0142\", Taxes \"HST BC (12%)\".",
+    "A solid red \"Delete\" button with white text sits at the bottom left.",
+    "A grey \"Cancel\" and a blue \"Save\" button sit at the bottom right."
+   ]
+  }
+ },
+ {
+  "id": "10005825",
+  "item": "371187",
+  "title": "Design: Delete asks first, naming the address in quotes",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-25 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-25 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-25 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Open the attached picture st-p03-address-edit-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-25 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-D-25 Kelowna Yard\".",
+   "Click \"Delete\"."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Edit Address\" opens."
+   ],
+   "4": [
+    "A window titled \"Delete Address\" opens on top, with a blue X.",
+    "It reads \"Are you sure you want to delete the Ship To address \"ST-D-25 Kelowna Yard\"? Documents that already use it keep it.\"",
+    "At its bottom right are a grey \"Cancel\" button and a red \"Delete\" button."
+   ]
+  }
+ },
+ {
+  "id": "10005826",
+  "item": "371188",
+  "title": "Design: Editing a one-off address on a work order shows no Delete",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-26 Marine\", with a full Canadian address on file.",
+   "Have an open work order created for this test for \"ST-D-26 Marine\", \"ST-D-26-1\" whose Customer card \"Ship To\" is a one-off address \"ST-D-26 Boat Launch\" at 13211 Lakeshore Drive, Summerland, British Columbia V0H 1Z7, Taxes \"HST BC (12%)\" (added with Add Address, \"Save to this customer's Ship To addresses\" unticked).",
+   "Open the attached picture st-p03-address-edit-oneoff-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-26-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click the pencil icon on \"ST-D-26 Boat Launch\"."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-26 Boat Launch\" with the hint line \"13211 Lakeshore Drive, Summerland\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "A window titled \"Edit Address\" opens with the one-off's values.",
+    "Only a grey \"Cancel\" and a blue \"Save\" button show at the bottom right; there is no \"Delete\" and no \"Save to this customer's Ship To addresses\" checkbox."
+   ]
+  }
+ },
+ {
+  "id": "10005827",
+  "item": "371189",
+  "title": "Design: Editing an address open documents use asks Update them too",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-27 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-27 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-27 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have one open work order (status Approved) and two estimates created for this test for \"ST-D-27 Marine\", each with \"ST-D-27 Kelowna Yard\" picked in its Customer card \"Ship To\" field; note their numbers.",
+   "Open the attached picture st-p03-address-open-docs-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-27 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-D-27 Kelowna Yard\".",
+   "Change Address 1 to \"1857 Kirschner Road\".",
+   "Click \"Save\" in the \"Edit Address\" window."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Edit Address\" opens."
+   ],
+   "4": [
+    "Address 1 reads \"1857 Kirschner Road\"."
+   ],
+   "5": [
+    "The window keeps its title \"Edit Address\" and reads \"1 open work order and 2 estimates use ST-D-27 Kelowna Yard. Update them too?\"",
+    "Under it a bulleted list, in any order: \"Work order\" followed by the work order's number, and \"Estimate\" followed by each estimate's number.",
+    "Under the list a small grey line reads \"Invoiced documents never change.\"",
+    "At the bottom right are a grey \"Just The Saved Address\" button and a blue \"Update All\" button."
+   ]
+  }
+ },
+ {
+  "id": "10005828",
+  "item": "371190",
+  "title": "Design: Documents the user cannot edit show a grey note and no Update All",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-28 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-28 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-28 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have one open work order created for this test for \"ST-D-28 Marine\" with \"ST-D-28 Kelowna Yard\" picked in its Customer card \"Ship To\" field (an admin does this); note its number.",
+   "Open the attached picture st-p03-address-open-docs-2-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-28 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click the pencil icon on \"ST-D-28 Kelowna Yard\".",
+   "Change Address 1 to \"1857 Kirschner Road\".",
+   "Click \"Save\" in the \"Edit Address\" window."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Edit Address\" opens."
+   ],
+   "4": [
+    "Address 1 reads \"1857 Kirschner Road\"."
+   ],
+   "5": [
+    "The window reads \"1 open work order uses ST-D-28 Kelowna Yard. Update it too?\"",
+    "The bullet \"Work order\" with its number is followed by grey \"(you can't edit it, so it keeps the old address)\".",
+    "The only button is a grey \"Just The Saved Address\"; there is no \"Update All\"."
+   ]
+  }
+ },
+ {
+  "id": "10005829",
+  "item": "371191",
+  "title": "Design: On a phone the Ship To list and Add Address fit one column",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a phone, or a desktop browser narrowed to 390 pixels wide.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-29 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-29 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-29 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-29 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-29 Marine\", \"ST-D-29-1\" with \"ST-D-29 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached picture st-p03-address-phone-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-29-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens. Then tap the pencil at the top right of the box with the work order's number; the Customer card opens below it.",
+   "Tap the \"Ship To\" field on the Customer card.",
+   "Tap \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "The work order opens in the phone layout; the Customer card shows \"Ship To\" \"ST-D-29 Kelowna Yard\" with the hint \"1855 Kirschner Road, Kelowna\"."
+   ],
+   "2": [
+    "The list opens over the card and stays inside the screen: customer row, \"ST-D-29 Calgary Yard\" and \"ST-D-29 Kelowna Yard\" (checked), each with its two lines and pencil, a divider and \"+ Add Address\".",
+    "The tax at the end of each row's second line is fully visible."
+   ],
+   "3": [
+    "\"Add Address\" shows one column: Name *, Address 1 * with +, City *, ZIP/Postal Code *, State/Province *, Country, Contact Phone, Taxes, each full width.",
+    "The ticked checkbox \"Save to this customer's Ship To addresses\" sits under Taxes.",
+    "A full-width grey \"Cancel\" button sits above a full-width blue \"Save\" button, and nothing runs off the screen sideways."
+   ]
+  }
+ },
+ {
+  "id": "10005830",
+  "item": "371192",
+  "title": "Design: Work order Customer card shows Ship To under Bill To with a hint line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-30 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-30 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-30 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-30 Marine\", \"ST-D-30-1\" with \"ST-D-30 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-card-1-before.png, st-p04-wo-card-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-30-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens."
+  ],
+  "exp": {
+   "1": [
+    "After \"Authorizer\" the Customer card shows \"Bill To\" with \"This customer\", then \"Ship To\".",
+    "\"Ship To\" is a small grey label like \"Authorizer\", with the value \"ST-D-30 Kelowna Yard\" under it in normal text.",
+    "Under the value a smaller grey hint line reads \"1855 Kirschner Road, Kelowna\".",
+    "The hint line stays inside the card and the asset card below does not overlap it."
+   ]
+  }
+ },
+ {
+  "id": "10005831",
+  "item": "371193",
+  "title": "Design: Card Ship To reading This customer has no hint line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-31 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have an open work order created for this test for \"ST-D-31 Marine\", \"ST-D-31-1\".",
+   "Open the attached pictures st-p04-wo-oneoff-1-new.png, st-p10-rd-wo-1-before.png, st-p10-rd-wo-2-after.png, st-p04-wo-change-customer-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-31-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens."
+  ],
+  "exp": {
+   "1": [
+    "The Customer card shows \"Bill To\" \"This customer\", then \"Ship To\" \"This customer\".",
+    "No grey hint line shows under \"This customer\"."
+   ]
+  }
+ },
+ {
+  "id": "10005832",
+  "item": "371194",
+  "title": "Design: Work order Ship To list is 320 pixels wide with the tax on line 2",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-32 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-32 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-32 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-32 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-32 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"); \"ST-D-32 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-32 Marine\", \"ST-D-32-1\" with \"ST-D-32 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached picture st-p04-wo-list-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-32-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-32 Kelowna Yard\"."
+   ],
+   "2": [
+    "The list opens over the page, wider than the Customer card, and overlaps the Lines area without moving it.",
+    "Rows: \"ST-D-32 Marine\" with grey \"This customer\"; \"ST-D-32 Calgary Yard\", \"ST-D-32 Kelowna Yard\", \"ST-D-32 Penticton job site\", \"ST-D-32 Vernon Yard\", each with grey \"City, two-letter province · tax\" on line 2 and a pencil at the right.",
+    "\"ST-D-32 Kelowna Yard\" has the blue check mark and light-blue background.",
+    "A divider, then \"+ Add Address\" last.",
+    "The fields of the card under and above the list keep their places."
+   ]
+  }
+ },
+ {
+  "id": "10005833",
+  "item": "371195",
+  "title": "SV-14859 - Design: Long and special-character names stay inside the Ship To list and card",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.",
+   "Have a customer created for this test, \"ST-D-33 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-33 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-33 Northern Plains Heavy Truck and Trailer Service Yard Number Two\" (100 Main Street, Fort Saskatchewan, Alberta T8L 1A1, Taxes \"GST (5%)\"); \"ST-D-33 NorthernPlainsHeavyTruckAndTrailerServiceYardNumberThree\" (200 Main Street, Fort Saskatchewan, Alberta T8L 1A2, Taxes \"GST (5%)\"); \"ST-D-33 A&B O'Neil [less-than sign]1[greater-than sign] & Sons\" with one double-quote character typed at the end of the name (300 Main Street, Fort Saskatchewan, Alberta T8L 1A3, Taxes \"GST (5%)\").",
+   "If the Name field stops before the end of a name, use the longest name it takes.",
+   "Have an open work order created for this test for \"ST-D-33 Marine\", \"ST-D-33-1\" with the no-spaces address \"ST-D-33 NorthernPlains…Three\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-list-1-new.png, st-p11-dark-lists-1-dark.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-33-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Rest the mouse pointer on the name in the \"Ship To\" field of the Customer card for a few seconds.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Press Escape, then click an empty place on the page."
+  ],
+  "exp": {
+   "1": [
+    "The card's Ship To value stays inside the card: it ends in \"…\", never running past the card's right edge or over the hint line \"200 Main Street, Fort Saskatchewan\"."
+   ],
+   "2": [
+    "The full name \"ST-D-33 NorthernPlainsHeavyTruckAndTrailerServiceYardNumberThree\" shows in a small box by the field, as it does for a long Bill To name."
+   ],
+   "3": [
+    "Each long name shows on one line ending in \"…\"; no name runs over the row below or past the list's right edge.",
+    "Line 2 of each row wraps if needed, and \"GST (5%)\" is fully visible on every row.",
+    "The special-character name shows &, ', [less-than sign], [greater-than sign] and the double quote exactly as typed."
+   ],
+   "4": [
+    "The list closes and the card looks as it did in step 1."
+   ]
+  }
+ },
+ {
+  "id": "10005834",
+  "item": "371196",
+  "title": "Design: Work order Add Address shows the Save to customer checkbox ticked",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-34 Marine\", with a full Canadian address on file.",
+   "Have an open work order created for this test for \"ST-D-34 Marine\", \"ST-D-34-1\".",
+   "Open the attached picture st-p04-wo-add-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-34-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"This customer\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens with the usual fields and Taxes reading \"Default Tax Settings\".",
+    "Under Taxes a blue ticked checkbox reads \"Save to this customer's Ship To addresses\".",
+    "A grey \"Cancel\" and a blue \"Save\" button sit at the bottom right."
+   ]
+  }
+ },
+ {
+  "id": "10005835",
+  "item": "371197",
+  "title": "Design: Other customers' addresses are suggested in a work order's Add Address",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-35 Marine\", with a full Canadian address on file.",
+   "Have an open work order created for this test for \"ST-D-35 Marine\", \"ST-D-35-1\".",
+   "Have a second customer created for this test, \"ST-D-35 Abbeyfield Harvesting\", with one saved Ship To address \"ST-D-35 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Open the attached pictures st-p04-wo-other-1-new.png, st-p04-wo-other-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-35-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"Add Address\".",
+   "Type \"abbeyfield\" in Name.",
+   "Click the row \"ST-D-35 Abbeyfield Harvesting · ST-D-35 Drop Ship Location\"."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens with the ticked checkbox."
+   ],
+   "4": [
+    "A list headed \"FROM OTHER CUSTOMERS\" opens under Name, two lines per row, the second line grey and ending \" · Tax: HST BC (12%)\" for the saved address."
+   ],
+   "5": [
+    "The fields fill from the pick, with the grey line \"Copied from ST-D-35 Abbeyfield Harvesting. Edit anything; ST-D-35 Abbeyfield Harvesting won't change.\" under Name.",
+    "Taxes reads \"HST BC (12%)\" and the checkbox \"Save to this customer's Ship To addresses\" is still ticked."
+   ]
+  }
+ },
+ {
+  "id": "10005836",
+  "item": "371198",
+  "title": "Design: A one-off Ship To sits right after the customer row with its pencil",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-36 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-36 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-36 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-36 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-36 Marine\", \"ST-D-36-1\" whose Customer card \"Ship To\" is a one-off address \"ST-D-36 Boat Launch\" at 13211 Lakeshore Drive, Summerland, British Columbia V0H 1Z7, Taxes \"HST BC (12%)\" (added with Add Address, \"Save to this customer's Ship To addresses\" unticked).",
+   "Open the attached pictures st-p04-wo-oneoff-2-new.png, st-p04-wo-oneoff-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-36-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-36 Boat Launch\" with the hint \"13211 Lakeshore Drive, Summerland\"."
+   ],
+   "2": [
+    "Row 1 is \"ST-D-36 Marine\" with \"This customer\".",
+    "Row 2 is \"ST-D-36 Boat Launch\" with grey \"Summerland, BC · HST BC (12%)\", the blue check mark, light-blue background and a pencil.",
+    "Then \"ST-D-36 Calgary Yard\" and \"ST-D-36 Kelowna Yard\" with pencils, a divider and \"+ Add Address\"."
+   ]
+  }
+ },
+ {
+  "id": "10005837",
+  "item": "371199",
+  "title": "Design: Without Customers Create & Edit the work order list shows no pencils",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' but not 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-37 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-37 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-37 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-37 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have an open work order created for this test for \"ST-D-37 Marine\", \"ST-D-37-1\".",
+   "Open the attached picture st-p04-wo-limited-1-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-37-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"This customer\" as an editable field."
+   ],
+   "2": [
+    "The list shows the customer row, \"ST-D-37 Calgary Yard\" and \"ST-D-37 Kelowna Yard\" with their second lines.",
+    "No row has a pencil icon.",
+    "\"+ Add Address\" shows as the last row."
+   ]
+  }
+ },
+ {
+  "id": "10005838",
+  "item": "371200",
+  "title": "Design: Without Customers Create & Edit, Add Address has no Save checkbox",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' but not 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-38 Marine\", with a full Canadian address on file.",
+   "Have an open work order created for this test for \"ST-D-38 Marine\", \"ST-D-38-1\".",
+   "Open the attached picture st-p04-wo-limited-2-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-38-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens with Name, Address 1, City, ZIP/Postal Code, State/Province, Country, Contact Phone and Taxes (enabled).",
+    "There is no \"Save to this customer's Ship To addresses\" checkbox; \"Cancel\" and \"Save\" sit directly under Taxes."
+   ]
+  }
+ },
+ {
+  "id": "10005839",
+  "item": "371201",
+  "title": "Design: A user who cannot change it sees Ship To read only, only when set",
+  "pre": [
+   "Sign in as a user whose role has permission to open work orders but not 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-39 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-39 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-39 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have two open work orders created for this test for \"ST-D-39 Marine\" (an admin does this): \"ST-D-39-1\" with \"ST-D-39 Kelowna Yard\" picked in its Customer card \"Ship To\" field, and \"ST-D-39-2\" left on \"This customer\".",
+   "Open the attached picture st-p04-wo-card-3-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-39-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the Ship To value on the Customer card.",
+   "Open work order \"ST-D-39-2\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-39 Kelowna Yard\" with the hint \"1855 Kirschner Road, Kelowna\" as plain text, with no down arrow or field border."
+   ],
+   "2": [
+    "No list opens."
+   ],
+   "3": [
+    "The Customer card shows Contact, Phone and Authorizer but no \"Ship To\" line at all."
+   ]
+  }
+ },
+ {
+  "id": "10005840",
+  "item": "371202",
+  "title": "Design: Picking a saved address updates the card and shows the tax toast",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-40 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-40 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-40 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-40 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"). Pick \"ST-D-40 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have a new open work order created for this test for \"ST-D-40 Marine\" after the default was set, \"ST-D-40-1\"; its Ship To starts on \"ST-D-40 Penticton job site\".",
+   "Open the attached picture st-p04-wo-pick-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-40-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-40 Calgary Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-40 Penticton job site\" with the hint \"2150 Dartmouth Drive, Penticton\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The card shows \"ST-D-40 Calgary Yard\" with the hint \"7220 Fisher Street SE, Calgary\".",
+    "A green toast at the bottom right, with a white check-mark icon, reads \"Tax changed to GST (5%).\" and has a \"Close\" at its right.",
+    "The toast fades on its own after a few seconds."
+   ]
+  }
+ },
+ {
+  "id": "10005841",
+  "item": "371203",
+  "title": "Design: Work Order Log shows Ship To changed with old and new address",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' and access to the Work Order Log (the Roles screen shows no separate switch for it), at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-41 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-41 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-41 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-41 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"). Pick \"ST-D-41 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default. (an admin does this setup).",
+   "Have a new open work order created for this test for \"ST-D-41 Marine\" after the default was set, \"ST-D-41-1\".",
+   "Open the attached picture st-p04-wo-log-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-41-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-41 Calgary Yard\".",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"ST-D-41 Penticton job site\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The card shows \"ST-D-41 Calgary Yard\"."
+   ],
+   "4": [
+    "The \"Work Order Log\" window lists, newest first, a row with Event \"Ship To changed\", Line \"-\" and Details: bold \"Ship To:\" then \"ST-D-41 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6 → ST-D-41 Calgary Yard · 7220 Fisher Street SE · Calgary, Alberta T2H 2H8\".",
+    "A \"Tax overridden\" row with the same date and time reads \"Taxes: HST BC → GST\" and \"Rate: 12% → 5%\", with \"Taxes:\" and \"Rate:\" in bold.",
+    "Long Details text wraps inside the Details column; the Date and Time columns stay in place."
+   ]
+  }
+ },
+ {
+  "id": "10005842",
+  "item": "371204",
+  "title": "Design: Change Customer resets Ship To and logs the change",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' and access to the Work Order Log (the Roles screen shows no separate switch for it), at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-42 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-42 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-42 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have a second customer created for this test, \"ST-D-42 Abbeyfield Harvesting\", with no saved Ship To addresses.",
+   "Have an open work order created for this test for \"ST-D-42 Marine\", \"ST-D-42-1\" with \"ST-D-42 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-change-customer-1-new.png, st-p04-wo-change-customer-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-42-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the Change Customer icon at the top right of the Customer card.",
+   "Pick \"ST-D-42 Abbeyfield Harvesting\" in the Customer field.",
+   "Click \"Update Customer\".",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-42 Kelowna Yard\"."
+   ],
+   "2": [
+    "The Change Customer window opens."
+   ],
+   "3": [
+    "The Customer field reads \"ST-D-42 Abbeyfield Harvesting\"."
+   ],
+   "4": [
+    "The Customer card shows \"ST-D-42 Abbeyfield Harvesting\", \"Bill To\" \"This customer\" and \"Ship To\" \"This customer\" with no hint line."
+   ],
+   "5": [
+    "The newest rows, all with the same time, are \"Customer changed\" (\"Customer: ST-D-42 Marine → ST-D-42 Abbeyfield Harvesting\", both names as blue underlined links), \"Tax overridden\" (\"Taxes: HST BC → GST\", \"Rate: 12% → 5%\") and \"Ship To changed\" (\"Ship To: ST-D-42 Kelowna Yard · 1855 Kirschner Road · Kelowna, British Columbia V1Y 4N7 → This customer\")."
+   ]
+  }
+ },
+ {
+  "id": "10005843",
+  "item": "371205",
+  "title": "Design: An invoiced work order shows the Ship To read only with a tooltip",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-43 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-43 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-43 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have a work order created for this test for \"ST-D-43 Marine\", \"ST-D-43-1\", with \"ST-D-43 Kelowna Yard\" picked in its Customer card \"Ship To\" field and then invoiced.",
+   "Open the attached picture st-p04-wo-invoiced-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-43-1\" (type its number in the search box at the top of the page and click its row in the results).",
+   "Hover over the Ship To value on the Customer card."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-43 Kelowna Yard\" with the hint \"1855 Kirschner Road, Kelowna\", as plain text with no down arrow."
+   ],
+   "2": [
+    "A dark grey tooltip with white text reads exactly \"This document is invoiced, so its Ship To can no longer change.\"",
+    "The tooltip shows just under the Ship To value and its text is fully readable."
+   ]
+  }
+ },
+ {
+  "id": "10005844",
+  "item": "371206",
+  "title": "Design: Clicking an invoiced Ship To shows a red error toast",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-44 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-44 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-44 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have a work order created for this test for \"ST-D-44 Marine\", \"ST-D-44-1\", with \"ST-D-44 Kelowna Yard\" picked in its Customer card \"Ship To\" field and then invoiced.",
+   "Open the attached picture st-p04-wo-invoiced-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-44-1\" (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the Ship To value on the Customer card."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-44 Kelowna Yard\" read only."
+   ],
+   "2": [
+    "A red toast at the bottom right, with a white warning-triangle icon, reads \"This document is invoiced, so its Ship To can no longer change.\" and has a \"Close\" at its right.",
+    "No list opens."
+   ]
+  }
+ },
+ {
+  "id": "10005845",
+  "item": "371207",
+  "title": "Design: The Ship To tax shows on the work order totals",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-45 Marine\", with a full Canadian address on file whose own Taxes setting is \"Default Tax Settings\".",
+   "Give \"ST-D-45 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-45 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-45 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"). Pick \"ST-D-45 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have a new open work order created for this test for \"ST-D-45 Marine\" after the default was set, \"ST-D-45-1\", with one approved line whose total before tax is $20.00.",
+   "Open the attached pictures st-p05-tax-on-1-new.png, st-p05-tax-on-2-new.png, st-p05-tax-hand-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-45-1\" (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the Finance tab.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-45 Calgary Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-45 Penticton job site\"."
+   ],
+   "2": [
+    "The estimate's totals read Subtotal $20.00, \"HST BC (12%)\" $2.40 (20.00 × 12%), Total $22.40."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The totals now read Subtotal $20.00, \"GST (5%)\" $1.00 (20.00 × 5%), Total $21.00, Balance $21.00."
+   ]
+  }
+ },
+ {
+  "id": "10005846",
+  "item": "371208",
+  "title": "Design: Picking This customer moves the tax back and shows the toast",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-46 Marine\", with a full Canadian address on file whose own Taxes setting is \"Default Tax Settings\".",
+   "Give \"ST-D-46 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-46 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-46 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have a new open work order created for this test for \"ST-D-46 Marine\" after the default was set, \"ST-D-46-1\".",
+   "Open the attached picture st-p05-tax-this-customer-1-new-2026-12-15.png at 100% zoom beside the screen and compare the toast with it."
+  ],
+  "steps": [
+   "Open work order \"ST-D-46-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click the \"ST-D-46 Marine\" row (\"This customer\")."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-46 Penticton job site\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The card shows \"Ship To\" \"This customer\" with no hint line.",
+    "A green toast with a white check-mark icon reads \"Tax changed back to your usual tax.\" with \"Close\" at its right."
+   ]
+  }
+ },
+ {
+  "id": "10005847",
+  "item": "371209",
+  "title": "Design: A tax changed by hand stays and no tax toast shows",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-47 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-47 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-47 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-47 Marine\", \"ST-D-47-1\", with one approved line whose total before tax is $20.00, and its tax changed by hand to \"GST\" on the Finance tab.",
+   "Open the attached pictures st-p05-tax-manual-1-new.png, st-p05-tax-manual-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-47-1\" (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-47 Kelowna Yard\".",
+   "Click the Finance tab."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"This customer\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The card shows \"ST-D-47 Kelowna Yard\" with its hint line.",
+    "No \"Tax changed\" toast appears."
+   ],
+   "4": [
+    "The totals read Subtotal $20.00, \"GST (5%)\" $1.00, Total $21.00; no \"HST BC\" line shows."
+   ]
+  }
+ },
+ {
+  "id": "10005848",
+  "item": "371210",
+  "title": "Design: A tax-exempt customer shows no tax line whatever the Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-48 Marine\", with a full Canadian address on file whose own Taxes setting is \"Exempt\".",
+   "Give \"ST-D-48 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-48 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-48 Marine\", \"ST-D-48-1\", with one approved line whose total before tax is $20.00.",
+   "Open the attached picture st-p05-tax-exempt-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-48-1\" (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"ST-D-48 Kelowna Yard\".",
+   "Click the Finance tab."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"This customer\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The card shows \"ST-D-48 Kelowna Yard\"."
+   ],
+   "4": [
+    "The totals read Subtotal $20.00 and Total $20.00 with no tax line between them."
+   ]
+  }
+ },
+ {
+  "id": "10005849",
+  "item": "371211",
+  "title": "Design: Part sale Customer card shows Bill To then Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-49 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-49 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-49 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Have an open part sale created for this test for \"ST-D-49 Marine\", \"ST-D-49-1\", with \"ST-D-49 Drop Ship Location\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p06-ps-card-1-before.png, st-p06-ps-card-2-after.png, st-p06-ps-list-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open part sale \"ST-D-49-1\" (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Click the \"Ship To\" field on the Customer card."
+  ],
+  "exp": {
+   "1": [
+    "After \"Authorizer\" the card shows \"Bill To\" \"This customer\", then \"Ship To\" \"ST-D-49 Drop Ship Location\" with the grey hint \"422 Macaw Avenue, Vancouver\".",
+    "The Add Asset card below starts after the hint line, with no overlap."
+   ],
+   "2": [
+    "A list opens under the field, wider than the card: \"ST-D-49 Marine\" with \"This customer\"; \"ST-D-49 Drop Ship Location\" with grey \"Vancouver, BC · HST BC (12%)\", checked, highlighted and with a pencil; a divider; \"+ Add Address\"."
+   ]
+  }
+ },
+ {
+  "id": "10005850",
+  "item": "371212",
+  "title": "Design: Counter Sale part sale lists only the customer row and Add Address",
+  "pre": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have an open part sale created for this test for the organization's Counter Sale customer, \"ST-D-50-1\".",
+   "Open the attached pictures st-p06-ps-counter-1-new.png, st-p06-ps-counter-2-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open part sale \"ST-D-50-1\" (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Click \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Bill To\" \"This customer\" and \"Ship To\" \"This customer\"."
+   ],
+   "2": [
+    "The list shows only the Counter Sale customer's row with \"This customer\" (checked), a divider and \"+ Add Address\"."
+   ],
+   "3": [
+    "\"Add Address\" opens with no \"Save to this customer's Ship To addresses\" checkbox; \"Cancel\" and \"Save\" sit directly under Taxes."
+   ]
+  }
+ },
+ {
+  "id": "10005851",
+  "item": "371213",
+  "title": "Design: Asset page shows Ship To after Drivetrain",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-51 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-51 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-51 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have an asset created for this test for \"ST-D-51 Marine\", unit \"ST-D-51-A\", with \"ST-D-51 Vernon Yard\" picked in Edit Asset's \"Ship To\" field (an admin does this).",
+   "Open the attached pictures st-p07-asset-page-1-before.png, st-p07-asset-page-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the asset page of unit \"ST-D-51-A\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row)."
+  ],
+  "exp": {
+   "1": [
+    "In the asset details, directly after \"Drivetrain:\", a line shows bold \"Ship To:\" followed by \"ST-D-51 Vernon Yard\".",
+    "A long value wraps under itself inside the details card; \"Fault Codes Lookup\" stays below it."
+   ]
+  }
+ },
+ {
+  "id": "10005852",
+  "item": "371214",
+  "title": "Design: Edit Asset shows Ship To above Notes with its help line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-52 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-52 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-52 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\").",
+   "Have an asset created for this test for \"ST-D-52 Marine\", unit \"ST-D-52-A\", with \"ST-D-52 Vernon Yard\" picked in its \"Ship To\" field.",
+   "Open the attached pictures st-p07-asset-edit-1-before.png, st-p07-asset-edit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the asset page of unit \"ST-D-52-A\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The asset details show \"Ship To: ST-D-52 Vernon Yard\"."
+   ],
+   "2": [
+    "\"Edit Asset\" shows a full-width \"Ship To\" field after the Licence Plate and Color row and before Notes, reading \"ST-D-52 Vernon Yard\".",
+    "Under it a grey line reads \"New work orders and part sales with this asset ship to this address. Existing ones don't change.\"",
+    "The red \"Delete\" and blue \"Save\" buttons stay at the bottom."
+   ]
+  }
+ },
+ {
+  "id": "10005853",
+  "item": "371215",
+  "title": "Design: New Asset shows Ship To on This customer with its help line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can create assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-53 Marine\", with a full Canadian address on file.",
+   "Open the attached picture st-p07-asset-new-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-53 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the Assets tab.",
+   "Click \"New Asset\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The asset list shows."
+   ],
+   "3": [
+    "\"New Asset\" shows a full-width \"Ship To\" field after Licence Plate and Color, reading \"This customer\", with the grey help line \"New work orders and part sales with this asset ship to this address. Existing ones don't change.\" under it, then Notes and \"Save\"."
+   ]
+  }
+ },
+ {
+  "id": "10005854",
+  "item": "371216",
+  "title": "Design: Asset Ship To list shows the customer default and no pencils",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-54 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-54 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-54 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-54 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-54 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\"). Pick \"ST-D-54 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have an asset created for this test for \"ST-D-54 Marine\", unit \"ST-D-54-A\", with \"ST-D-54 Vernon Yard\" picked in its \"Ship To\" field.",
+   "Open the attached pictures st-p07-asset-list-1-new.png, st-p11-dark-lists-2-dark.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Asset\" for unit \"ST-D-54-A\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row; then click the edit icon beside the asset's name).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Asset\" shows \"Ship To\" \"ST-D-54 Vernon Yard\"."
+   ],
+   "2": [
+    "The list's first row is \"ST-D-54 Marine\" with grey \"This customer · ST-D-54 Penticton job site\" under it.",
+    "Then \"ST-D-54 Calgary Yard\", \"ST-D-54 Penticton job site\" and \"ST-D-54 Vernon Yard\" (checked, highlighted) with their grey second lines and no pencil icons.",
+    "A divider, then \"+ Add Address\" last; the list is as wide as the field."
+   ]
+  }
+ },
+ {
+  "id": "10005855",
+  "item": "371217",
+  "title": "Design: A held address in Edit Asset shows checked with a pencil until Save",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-55 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-55 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-55 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\").",
+   "Have an asset created for this test for \"ST-D-55 Marine\", unit \"ST-D-55-A\".",
+   "Open the attached pictures st-p07-asset-add-1-new.png, st-p07-asset-add-2-new.png, st-p07-asset-add-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Asset\" for unit \"ST-D-55-A\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row; then click the edit icon beside the asset's name).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-D-55 Fort Smith Job Site\" in Name.",
+   "Type \"88 McDougal Road\" in Address 1.",
+   "Type \"Fort Smith\" in City.",
+   "Type \"X0E 0P0\" in ZIP/Postal Code.",
+   "Pick \"Northwest Territories\" in State/Province.",
+   "Click \"Save\" in the \"Add Address\" window.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Asset\" opens."
+   ],
+   "2": [
+    "The list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens with no \"Save to this customer's Ship To addresses\" checkbox."
+   ],
+   "4": [
+    "Name is filled."
+   ],
+   "5": [
+    "Address 1 is filled."
+   ],
+   "6": [
+    "City is filled."
+   ],
+   "7": [
+    "ZIP/Postal Code reads \"X0E 0P0\"."
+   ],
+   "8": [
+    "State/Province reads \"Northwest Territories\"."
+   ],
+   "9": [
+    "\"Add Address\" closes and the \"Ship To\" field of \"Edit Asset\" reads \"ST-D-55 Fort Smith Job Site\", with the help line under it."
+   ],
+   "10": [
+    "The list shows the customer row and \"ST-D-55 Vernon Yard\" with no pencil, then \"ST-D-55 Fort Smith Job Site\" with grey \"Fort Smith, NT\", the blue check mark and a pencil, last before the divider and \"+ Add Address\"."
+   ]
+  }
+ },
+ {
+  "id": "10005856",
+  "item": "371218",
+  "title": "Design: Edit Asset hides Ship To when there is nothing to pick",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' but not 'Customers → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-56 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have an asset created for this test for \"ST-D-56 Marine\", unit \"ST-D-56-A\", with no Ship To.",
+   "Open the attached picture st-p07-asset-hidden-1-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Asset\" for unit \"ST-D-56-A\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row; then click the edit icon beside the asset's name)."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Asset\" shows the Licence Plate and Color row followed directly by Notes; there is no \"Ship To\" field and no Ship To help line."
+   ]
+  }
+ },
+ {
+  "id": "10005857",
+  "item": "371219",
+  "title": "Design: Picking only, the asset list has no Add Address and no pencils",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' but not 'Customers → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-57 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-57 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-57 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-57 Vernon Yard\" (3400 30 Avenue, Vernon, British Columbia V1T 2C8, Taxes \"HST BC (12%)\"). (an admin does this setup).",
+   "Have an asset created for this test for \"ST-D-57 Marine\", unit \"ST-D-57-A\", with \"ST-D-57 Vernon Yard\" picked in its \"Ship To\" field (an admin does this).",
+   "Open the attached picture st-p07-asset-pick-only-1-limited.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Asset\" for unit \"ST-D-57-A\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row; then click the edit icon beside the asset's name).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Asset\" shows \"Ship To\" \"ST-D-57 Vernon Yard\"."
+   ],
+   "2": [
+    "The list shows the customer row, \"ST-D-57 Calgary Yard\" and \"ST-D-57 Vernon Yard\" (checked).",
+    "No row has a pencil, and there is no divider and no \"+ Add Address\" row."
+   ]
+  }
+ },
+ {
+  "id": "10005858",
+  "item": "371220",
+  "title": "Design: Modern invoice prints separate Bill To, Ship To and Remit boxes",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-D-58 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-58 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-58 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
+   "Have a work order created for this test for \"ST-D-58 Marine\", \"ST-D-58-1\", with \"ST-D-58 Kelowna Yard\" picked in its Customer card \"Ship To\" field and then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-invoice-1-before.png, st-p08-doc-modern-invoice-2-after.png, st-p08-doc-legacy-invoice-1-before.png, st-p08-doc-legacy-invoice-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-58-1\"'s Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Open work order \"ST-D-58-1\"'s invoice PDF again (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows the invoice."
+   ],
+   "2": [
+    "Under \"ADDRESSES\" three separate white boxes with rounded corners and thin grey borders sit side by side: \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\", headed in small grey capitals.",
+    "The \"SHIP TO\" box shows \"ST-D-58 Kelowna Yard\" in bold, then \"4410 Industrial Way\", the city line and \"(250) 555-0101\", one per line.",
+    "No text runs into the next box.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "3": [
+    "The setting reads legacy."
+   ],
+   "4": [
+    "\"Bill To\" prints at the left, \"Ship To\" in the middle with its lines centred, \"Remit Payment To\" at the right.",
+    "The Ship To block shows the same four lines.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "5": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005859",
+  "item": "371221",
+  "title": "Design: Customer, Bill To and Ship To print a full-width Ship To banner",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-D-59 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-59 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-59 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
+   "Have a second customer created for this test, \"ST-D-59 Payer\", with a full address on file.",
+   "Have a work order created for this test for \"ST-D-59 Marine\", \"ST-D-59-1\", with \"ST-D-59 Payer\" picked as its Bill To and \"ST-D-59 Kelowna Yard\" picked in its Customer card \"Ship To\" field, then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-four-1-before.png, st-p08-doc-modern-four-2-billto-only.png, st-p08-doc-modern-four-3-billto-shipto.png, st-p08-doc-legacy-four-1-before.png, st-p08-doc-legacy-four-2-billto-only.png, st-p08-doc-legacy-four-3-billto-shipto.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-59-1\"'s Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Open work order \"ST-D-59-1\"'s invoice PDF again (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows the invoice."
+   ],
+   "2": [
+    "The three boxes \"CUSTOMER\", \"BILL TO\" and \"REMIT PAYMENT TO\" print side by side.",
+    "Under them a full-width rounded box headed \"SHIP TO\" shows one line: \"ST-D-59 Kelowna Yard · 4410 Industrial Way · Kelowna, British Columbia V1X 7K5 · (250) 555-0101\"."
+   ],
+   "3": [
+    "The setting reads legacy."
+   ],
+   "4": [
+    "\"Customer\" left, \"Bill To\" centred in the middle, \"Remit Payment To\" right; under them a full-width box with a thin grey border, headed \"Ship To\" in bold, holding the same text, wrapping onto a second line only if it does not fit on one."
+   ],
+   "5": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005860",
+  "item": "371222",
+  "title": "Design: Modern and legacy estimates print the current Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-D-60 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-60 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-60 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
+   "Have an open work order created for this test for \"ST-D-60 Marine\", \"ST-D-60-1\" with \"ST-D-60 Kelowna Yard\" picked in its Customer card \"Ship To\" field (status Estimate or Approved, not invoiced).",
+   "Open the attached pictures st-p08-doc-modern-estimate-1-before.png, st-p08-doc-modern-estimate-2-after.png, st-p08-doc-legacy-estimate-1-before.png, st-p08-doc-legacy-estimate-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-60-1\"'s Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the download icon (\"Download\") on the Finance tab, then open the downloaded PDF.",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Click the download icon (\"Download\") on the Finance tab again, then open the downloaded PDF.",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows the estimate."
+   ],
+   "2": [
+    "Under \"ADDRESSES\" three boxes \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\"; the \"SHIP TO\" box shows \"ST-D-60 Kelowna Yard\", \"4410 Industrial Way\", the city line, \"(250) 555-0101\".",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "3": [
+    "The setting reads legacy."
+   ],
+   "4": [
+    "\"Bill To\" left, \"Ship To\" centred in the middle with the same four lines, \"Remit Payment To\" right.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "5": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005861",
+  "item": "371223",
+  "title": "Design: Part sale invoice prints the Ship To box and block",
+  "pre": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
+   "Have a customer created for this test, \"ST-D-61 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-61 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-61 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Have a part sale created for this test for \"ST-D-61 Marine\", \"ST-D-61-1\", with one part at $40.00 and \"ST-D-61 Drop Ship Location\" picked in its Customer card \"Ship To\" field, then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-partsale-1-before.png, st-p08-doc-modern-partsale-2-after.png, st-p08-doc-legacy-partsale-1-before.png, st-p08-doc-legacy-partsale-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open part sale \"ST-D-61-1\"'s Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Open part sale \"ST-D-61-1\"'s invoice PDF again (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows the invoice."
+   ],
+   "2": [
+    "Three boxes \"BILL TO\", \"SHIP TO\", \"REMIT PAYMENT TO\"; \"SHIP TO\" shows \"ST-D-61 Drop Ship Location\" in bold, \"422 Macaw Avenue\" and the city line, with no phone line.",
+    "The \"Terms\" pill and the \"PARTS\" section follow below, unchanged.",
+    "The city line either fits on one line as \"Vancouver, British Columbia V6B 1A1\" or breaks after \"Vancouver,\"; \"British Columbia V6B 1A1\" always stays together on one line and \"V6B 1A1\" is never split across two lines."
+   ],
+   "3": [
+    "The setting reads legacy."
+   ],
+   "4": [
+    "\"Bill To\" left, \"Ship To\" centred in the middle (\"ST-D-61 Drop Ship Location\", \"422 Macaw Avenue\", the city line), \"Remit Payment To\" right.",
+    "The city line either fits on one line as \"Vancouver, British Columbia V6B 1A1\" or breaks after \"Vancouver,\"; \"British Columbia V6B 1A1\" always stays together on one line and \"V6B 1A1\" is never split across two lines."
+   ],
+   "5": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005862",
+  "item": "371224",
+  "title": "Design: Batch invoice adds the Ship To block beside Bill To",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can create batch invoices. The role also needs 'Accounting access' and Sales 'View' under Accounting.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-62 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-62 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-62 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Have a batch invoice created for this test for \"ST-D-62 Marine\" from a work order whose Customer card \"Ship To\" was \"ST-D-62 Kelowna Yard\" before invoicing.",
+   "Open the attached pictures st-p08-doc-batch-1-before.png, st-p08-doc-batch-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open AccountingHub's Invoices list (click \"ShopHub\" at the top left, then AccountingHub, then Invoices in the left menu), tick the box on the rows of its invoices and click \"Print\" above the list; open the PDF that downloads."
+  ],
+  "exp": {
+   "1": [
+    "\"Bill To\" prints at the left and \"Ship To\" beside it, with \"ST-D-62 Kelowna Yard\", \"4410 Industrial Way\", \"Kelowna, British Columbia V1X 7K5\" and \"(250) 555-0101\" one per line.",
+    "The Bill To block is not moved, hidden or relabelled, and the two blocks do not overlap."
+   ]
+  }
+ },
+ {
+  "id": "10005863",
+  "item": "371225",
+  "title": "Design: Credit memo prints Credit To and Ship To side by side",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can issue credits. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-D-63 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-63 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-63 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Have a work order created for this test for \"ST-D-63 Marine\", \"ST-D-63-1\", with \"ST-D-63 Kelowna Yard\" picked in its Customer card \"Ship To\" field, invoiced, and a credit issued from that invoice.",
+   "Open the attached pictures st-p08-doc-modern-credit-1-before.png, st-p08-doc-modern-credit-2-after.png, st-p08-doc-legacy-credit-1-before.png, st-p08-doc-legacy-credit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and \"Print credit memo\".",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and \"Print credit memo\" again.",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "Under \"ADDRESSES\" two boxes sit side by side: \"CREDIT TO\" and \"SHIP TO\"; \"SHIP TO\" shows \"ST-D-63 Kelowna Yard\" in bold, \"4410 Industrial Way\", \"Kelowna, British Columbia V1X 7K5\", \"(250) 555-0101\".",
+    "The credit number, status and invoice number row follows below, unchanged."
+   ],
+   "2": [
+    "The setting reads legacy."
+   ],
+   "3": [
+    "\"Credit To\" prints at the left and \"Ship To\" beside it with the same four lines."
+   ],
+   "4": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005864",
+  "item": "371226",
+  "title": "Design: Part sale credit prints Credit To and Ship To boxes",
+  "pre": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can issue credits. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-D-64 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-64 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-64 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Have a part sale created for this test for \"ST-D-64 Marine\" with \"ST-D-64 Drop Ship Location\" picked in its Customer card \"Ship To\" field, invoiced, and a part sale credit issued from that invoice.",
+   "Open the attached pictures st-p08-doc-partsale-credit-1-before.png, st-p08-doc-partsale-credit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the part sale credit's row and \"Print credit memo\"."
+  ],
+  "exp": {
+   "1": [
+    "Under \"ADDRESSES\" two boxes: \"CREDIT TO\" and \"SHIP TO\"; \"SHIP TO\" shows \"ST-D-64 Drop Ship Location\" in bold, \"422 Macaw Avenue\", \"Vancouver, British Columbia V6B 1A1\"."
+   ]
+  }
+ },
+ {
+  "id": "10005865",
+  "item": "371227",
+  "title": "Design: Print Work Order shows a Ship To row after Company",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-65 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-65 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-65 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-65 Marine\", \"ST-D-65-1\" with \"ST-D-65 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p08-doc-print-wo-1-before.png, st-p08-doc-print-wo-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-65-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Print Work Order\"."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-65 Kelowna Yard\"."
+   ],
+   "2": [
+    "Directly after \"Company:\" a row reads bold \"Ship To:\" followed by the address on one line: \"ST-D-65 Kelowna Yard · 1855 Kirschner Road · Kelowna, British Columbia V1Y 4N7\".",
+    "When it is too long for the column it wraps under itself beside the label, not under \"Ship To:\".",
+    "The asset details column on the right does not move into it."
+   ]
+  }
+ },
+ {
+  "id": "10005866",
+  "item": "371228",
+  "title": "Design: Long and special-character Ship To names stay inside printed blocks",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
+   "Have a customer created for this test, \"ST-D-66 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-66 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-66 NorthernPlainsHeavyTruckAndTrailerServiceYardNumberThree\" (200 Industrial Way Building 7 Rear Gate, Fort Saskatchewan, Alberta T8L 1A2, Taxes \"GST (5%)\"); \"ST-D-66 A&B O'Neil [less-than sign]1[greater-than sign] & Sons Yard\" with one double-quote character typed at the end (300 Main Street, Fort Saskatchewan, Alberta T8L 1A3, Taxes \"GST (5%)\").",
+   "If the Name field stops before the end of a name, use the longest name it takes.",
+   "Have two work orders created for this test for \"ST-D-66 Marine\": \"ST-D-66-1\" with the no-spaces address picked in its Customer card \"Ship To\" field, and \"ST-D-66-2\" with the special-character address picked; invoice both.",
+   "Open the attached pictures st-p08-doc-modern-invoice-2-after.png, st-p08-doc-legacy-invoice-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-66-1\"'s invoice PDF (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open work order \"ST-D-66-2\"'s invoice PDF (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Open work order \"ST-D-66-1\"'s invoice PDF again (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "The long name and every address line stay inside the \"SHIP TO\" box: nothing runs into the \"REMIT PAYMENT TO\" box or past the page edge, and \"Alberta T8L 1A2\" stays together on one line."
+   ],
+   "2": [
+    "The \"SHIP TO\" box shows the name exactly as saved: &, ', [less-than sign], [greater-than sign] and the double quote appear as typed, not as codes."
+   ],
+   "3": [
+    "The setting reads legacy."
+   ],
+   "4": [
+    "The centred Ship To block stays between \"Bill To\" and \"Remit Payment To\" without overlapping either."
+   ],
+   "5": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005867",
+  "item": "371229",
+  "title": "Design: Finance tab estimate shows Ship To in the middle block",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location. Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-67 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-67 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-67 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\").",
+   "Have an open work order created for this test for \"ST-D-67 Marine\", \"ST-D-67-1\" with \"ST-D-67 Calgary Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-pick-2-new.png, st-p05-tax-manual-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-67-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the Finance tab."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" \"ST-D-67 Calgary Yard\"."
+   ],
+   "2": [
+    "The estimate on screen shows \"Bill To\" at the left, \"Ship To\" in the middle and \"Remit Payment To\" at the right.",
+    "The middle block reads \"ST-D-67 Calgary Yard\", \"7220 Fisher Street SE\", \"Calgary, Alberta T2H 2H8\", with its lines centred."
+   ]
+  }
+ },
+ {
+  "id": "10005868",
+  "item": "371230",
+  "title": "Design: Sales Tax Collected shows a Ship To column after Customer",
+  "pre": [
+   "Sign in as a user whose role has 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can open reports.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-68 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-68 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-68 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\").",
+   "Have a work order created for this test for \"ST-D-68 Marine\", \"ST-D-68-1\", with \"ST-D-68 Calgary Yard\" picked in its Customer card \"Ship To\" field, then invoiced and paid in full this month, and at least one other invoice paid this month with no Ship To.",
+   "Open the attached pictures st-p09-report-sales-tax-1-before.png, st-p09-report-sales-tax-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Click Reports in the top menu, then \"Sales Tax Collected\" under FINANCE.",
+   "Set Date Range to \"This month\".",
+   "Click the \"Ship To\" column heading."
+  ],
+  "exp": {
+   "1": [
+    "The report opens."
+   ],
+   "2": [
+    "The headings read Invoice Status, Invoice Created Date, Invoice Paid Date, Invoice Number, Customer, \"Ship To\", Labor Total, Parts Total, Shop Supply Total, Invoice Subtotal, Taxes, Invoice Total.",
+    "The row of invoice \"ST-D-68-1\" shows \"Calgary, Alberta\" under \"Ship To\"; invoices with no Ship To show it blank.",
+    "Note the Total at the bottom right."
+   ],
+   "3": [
+    "The rows re-order by Ship To; the headings and columns keep their places, and the Total at the bottom right is unchanged."
+   ]
+  }
+ },
+ {
+  "id": "10005869",
+  "item": "371231",
+  "title": "Design: Edit Customer with no saved addresses shows both fields on This customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-69 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Open the attached pictures st-p10-rd-edit-customer-1-before.png, st-p10-rd-edit-customer-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-69 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens))."
+  ],
+  "exp": {
+   "1": [
+    "After the Credit Terms and Credit Limit row, \"Bill Invoices To\" reads \"This customer\" with its grey help line, then \"Ship To\" reads \"This customer\" with the grey help line \"New work orders and part sales ship to this address. Existing ones don't change.\"",
+    "Sales Representative, Default Labor Rate and the rest of the window follow in their usual order."
+   ]
+  }
+ },
+ {
+  "id": "10005870",
+  "item": "371232",
+  "title": "Design: Documents with no Ship To print as they did before",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure the test location's \"Remit To\" (Settings → Locations, edit icon at the right of the location's row) is another location or a custom address, not \"To this address\"; with \"To this address\" the app prints no \"Remit Payment To\".",
+   "Have a customer created for this test, \"ST-D-70 Marine\", with a full Canadian address on file.",
+   "Have a work order created for this test for \"ST-D-70 Marine\", \"ST-D-70-1\", left on Ship To \"This customer\", then invoiced.",
+   "Open the attached pictures st-p10-rd-docs-1-before.png, st-p10-rd-docs-2-after.png, st-p10-rd-docs-3-before.png, st-p10-rd-docs-4-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-70-1\"'s invoice PDF (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Open work order \"ST-D-70-1\"'s invoice PDF again (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "Under \"ADDRESSES\" one joined box with two halves, \"BILL TO\" and \"REMIT PAYMENT TO\", separated by a thin line; no \"SHIP TO\" box or banner prints."
+   ],
+   "2": [
+    "The setting reads legacy."
+   ],
+   "3": [
+    "\"Bill To\" prints at the left and \"Remit Payment To\" at the right; nothing prints in the middle and no \"Ship To\" heading appears."
+   ],
+   "4": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005871",
+  "item": "371233",
+  "title": "Design: Ship To lists are readable in dark mode",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location. Your role can edit assets.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the app is set to dark mode for your user.",
+   "Have a customer created for this test, \"ST-D-71 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-71 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-71 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"); \"ST-D-71 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-71 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\"). Pick \"ST-D-71 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have an open work order created for this test for \"ST-D-71 Marine\", \"ST-D-71-1\" with \"ST-D-71 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Have an asset created for this test for \"ST-D-71 Marine\", unit \"ST-D-71-A\", with \"ST-D-71 Calgary Yard\" picked in its \"Ship To\" field.",
+   "Open the attached pictures st-p11-dark-lists-1-dark.png, st-p11-dark-lists-2-dark.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-71-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Open \"Edit Asset\" for unit \"ST-D-71-A\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row; then click the edit icon beside the asset's name).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The page shows dark backgrounds with light text."
+   ],
+   "2": [
+    "The list has a dark background; names are white and second lines light grey, all readable.",
+    "The current row \"ST-D-71 Kelowna Yard\" shows blue text and a blue check mark on a slightly lighter band; pencils are light grey."
+   ],
+   "3": [
+    "\"Edit Asset\" shows dark fields with light text."
+   ],
+   "4": [
+    "The asset list shows the customer row \"This customer · ST-D-71 Penticton job site\" and the saved rows in readable light text, \"ST-D-71 Calgary Yard\" in blue with its check mark, then \"+ Add Address\"."
+   ]
+  }
+ },
+ {
+  "id": "10005872",
+  "item": "371234",
+  "title": "Design: Add Address and the customer card are readable in dark mode",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the app is set to dark mode for your user.",
+   "Have a customer created for this test, \"ST-D-72 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-72 Marine\" this saved Ship To address (Edit Customer → Ship To → Add Address, then Save): \"ST-D-72 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-72 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Have a second customer created for this test, \"ST-D-72 Abbeyfield Harvesting\", with one saved Ship To address \"ST-D-72 Drop Ship Location\" (422 Macaw Avenue, Vancouver, British Columbia V6B 1A1, Taxes \"HST BC (12%)\").",
+   "Open the attached pictures st-p11-dark-window-1-dark.png and st-p11-dark-window-2-dark.png at 100% zoom beside the screen. Use them for the dark colours only: st-p11-dark-window-2-dark.png still shows \"Change\" right after the address, and this test expects it on its own line under the address (Step 1)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-72 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"abbeyfield\" in Name.",
+   "Click the row \"ST-D-72 Abbeyfield Harvesting · ST-D-72 Drop Ship Location\"."
+  ],
+  "exp": {
+   "1": [
+    "The card shows \"Ship To\" and \"ST-D-72 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6\" in light text, with a blue \"Change\" on its own line under it."
+   ],
+   "2": [
+    "\"Edit Customer\" opens with dark fields."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "\"Add Address\" opens."
+   ],
+   "5": [
+    "The \"FROM OTHER CUSTOMERS\" list opens, readable on its dark background."
+   ],
+   "6": [
+    "The grey line \"Copied from ST-D-72 Abbeyfield Harvesting. Edit anything; ST-D-72 Abbeyfield Harvesting won't change.\" shows under Name, with the first customer name in bold light grey, readable against the dark window.",
+    "Field labels and values are light and readable; \"Cancel\" grey, \"Save\" blue."
+   ]
+  }
+ },
+ {
+  "id": "10005873",
+  "item": "371235",
+  "title": "Design: Opening and closing the card Ship To list leaves the card in place",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-73 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-73 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-73 Calgary Yard\" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes \"GST (5%)\"); \"ST-D-73 Kelowna Yard\" (1855 Kirschner Road, Kelowna, British Columbia V1Y 4N7, Contact Phone (250) 555-0142, Taxes \"HST BC (12%)\").",
+   "Have an open work order created for this test for \"ST-D-73 Marine\", \"ST-D-73-1\" with \"ST-D-73 Kelowna Yard\" picked in its Customer card \"Ship To\" field.",
+   "Open the attached pictures st-p04-wo-card-2-after.png, st-p04-wo-list-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-73-1\" (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Take a screenshot of the Customer card.",
+   "Click the \"Ship To\" field on the Customer card.",
+   "Press Escape, then click an empty place on the page."
+  ],
+  "exp": {
+   "1": [
+    "The card shows Contact, Phone, Authorizer, \"Bill To\", \"Ship To\" \"ST-D-73 Kelowna Yard\" and the hint \"1855 Kirschner Road, Kelowna\", then the asset card."
+   ],
+   "2": [
+    "The screenshot is saved."
+   ],
+   "3": [
+    "The list opens over the page; the labels \"Bill To\" and \"Ship To\", the hint line and the asset card stay at the same positions as in the screenshot."
+   ],
+   "4": [
+    "The list closes and the card matches the screenshot exactly."
+   ]
+  }
+ },
+ {
+  "id": "10005874",
+  "item": "371236",
+  "title": "Design: Long and special-character customer names stay inside the suggestions",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Where this test writes [less-than sign] or [greater-than sign], type, or look for, the less-than or greater-than character itself; the test case tool cannot display those two characters.",
+   "Have a customer created for this test, \"ST-D-74 Marine\", with a full Canadian address on file.",
+   "Have three customers created for this test: \"ST-D-74 Zephyrvale Northern Plains Heavy Truck and Trailer Repair Services West\"; \"ST-D-74 ZephyrvaleNorthernPlainsHeavyTruckAndTrailerRepairServicesEast\"; \"ST-D-74 Zephyrvale A&B O'Neil [less-than sign]1[greater-than sign] & Sons\" with one double-quote character typed at the end. Give each a full address at 100 Main Street, Fort Saskatchewan, Alberta, with different postal codes T8L 1B1, T8L 1B2, T8L 1B3.",
+   "If the Name field stops before the end of a name, use the longest name it takes.",
+   "Open the attached picture st-p02-customer-other-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open \"Edit Customer\" for \"ST-D-74 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed; then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"zephyrvale\" in Name."
+  ],
+  "exp": {
+   "1": [
+    "\"Edit Customer\" opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "\"Add Address\" opens."
+   ],
+   "4": [
+    "The \"FROM OTHER CUSTOMERS\" list shows the three customers A to Z.",
+    "A line 1 too long for the list ends in \"…\" and never runs past the list's right edge or over line 2.",
+    "Each line 2 (\"100 Main Street, Fort Saskatchewan, AB\") is fully readable and wraps if needed.",
+    "The special-character name shows &, ', [less-than sign], [greater-than sign] and the double quote exactly as typed."
+   ]
+  }
+ },
+ {
+  "id": "10005875",
+  "item": "371237",
+  "title": "Design: A long Ship To city keeps the Sales Tax report columns in place",
+  "pre": [
+   "Sign in as a user whose role has 'Invoicing & payments → View' and 'See Financial Data', at the test location. Your role can open reports.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Have a customer created for this test, \"ST-D-75 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-75 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-75 River Yard\" (1 River Road, Saint-Jean-Baptiste-de-Rouville-sur-Richelieu, Quebec J0L 2B0, Taxes \"GST (5%)\").",
+   "Have a work order created for this test for \"ST-D-75 Marine\" with \"ST-D-75 River Yard\" picked in its Customer card \"Ship To\" field, then invoiced and paid in full this month.",
+   "Open the attached picture st-p09-report-sales-tax-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Click Reports in the top menu, then \"Sales Tax Collected\" under FINANCE.",
+   "Set Date Range to \"This month\".",
+   "Resize the browser window to 1536 pixels wide."
+  ],
+  "exp": {
+   "1": [
+    "The report opens."
+   ],
+   "2": [
+    "The invoice's \"Ship To\" cell reads \"Saint-Jean-Baptiste-de-Rouville-sur-Richelieu, Quebec\", wrapped inside its own cell or shortened with \"…\"; it never runs into the \"Labor Total\" column.",
+    "Every column heading through \"Invoice Total\" stays visible and in place."
+   ],
+   "3": [
+    "The headings keep their order and nothing overlaps; any sideways scrolling happens inside the table, never for the whole page."
+   ]
+  }
+ },
+ {
+  "id": "10005878",
+  "item": "371238",
+  "title": "Design: Add Address from New Customer starts on the Country picked there",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Start on the Customers page.",
+   "Open the attached picture st-p02-customer-new-3-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Click Customers in the top menu, then the \"New Customer\" button.",
+   "Type \"ST-D-78 Lakeshore Supply\" in Name.",
+   "Pick \"United States\" in Country.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\"."
+  ],
+  "exp": {
+   "1": [
+    "\"New Customer\" opens with Country \"Canada\"."
+   ],
+   "2": [
+    "Name reads \"ST-D-78 Lakeshore Supply\"."
+   ],
+   "3": [
+    "Country reads \"United States\"."
+   ],
+   "4": [
+    "The Ship To list opens with \"ST-D-78 Lakeshore Supply\" and \"This customer\" first, then the divider and \"+ Add Address\"."
+   ],
+   "5": [
+    "\"Add Address\" opens over \"New Customer\" with Country reading \"United States\".",
+    "The other fields are empty and Taxes reads \"Default Tax Settings\"; grey \"Cancel\" and blue \"Save\" sit at the bottom right."
+   ]
+  }
+ },
+ {
+  "id": "10005876",
+  "item": "371264",
+  "title": "Design: Printed Ship To city line keeps the postal code whole",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-D-76 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-76 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-76 Kelowna Yard\" (4410 Industrial Way, Kelowna, British Columbia V1X 7K5, Contact Phone (250) 555-0101, Taxes \"HST BC (12%)\").",
+   "Make sure the test location has a Remit To address set.",
+   "Have a work order created for this test for \"ST-D-76 Marine\", \"ST-D-76-1\", with \"ST-D-76 Kelowna Yard\" picked in its Customer card \"Ship To\" field and then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-invoice-2-after.png, st-p08-doc-legacy-invoice-2-after.png, st-p05-tax-manual-1-new.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-76-1\"'s invoice PDF (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab)."
+  ],
+  "exp": {
+   "1": [
+    "The \"SHIP TO\" box prints \"ST-D-76 Kelowna Yard\", \"4410 Industrial Way\", the city line, then \"(250) 555-0101\".",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines.",
+    "Unlike the attached pictures, \"7K5\" never stands alone on a line."
+   ]
+  }
+ },
+ {
+  "id": "10005877",
+  "item": "371265",
+  "title": "Design: Customer page Ship To address wraps inside the card",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Have a customer created for this test, \"ST-D-77 Marine\", with a full Canadian address on file.",
+   "Give \"ST-D-77 Marine\" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): \"ST-D-77 Penticton job site\" (2150 Dartmouth Drive, Penticton, British Columbia V2A 7W6, Taxes \"HST BC (12%)\"). Pick \"ST-D-77 Penticton job site\" in Edit Customer's Ship To field and save, so it is the default.",
+   "Open the attached picture st-p02-customer-page-2-after-2026-12-17.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-D-77 Marine\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "Under the bold \"Ship To\" label the address is one joined run of text, \"ST-D-77 Penticton job site · 2150 Dartmouth Drive · Penticton, British Columbia V2A 7W6\", wrapping onto further lines inside the card as in the attached picture.",
+    "Every word shows: nothing is cut off and no \"…\" appears.",
+    "The blue \"Change\" shows on its own line under the address, not after its last word."
+   ]
+  }
+ },
+ {
+  "id": "10005897",
+  "item": "371266",
+  "title": "Design: Printed Bill To city line keeps the postal code whole on invoices",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure the test location has a Remit To address set.",
+   "Have a customer created for this test, \"ST-D-79 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have a second customer created for this test, \"ST-D-79 Kelowna Payer\", whose own address is 4410 Industrial Way, Kelowna, British Columbia V1X 7K5.",
+   "Have a work order created for this test for \"ST-D-79 Marine\", \"ST-D-79-1\", with \"ST-D-79 Kelowna Payer\" picked in its Customer card \"Bill To\" field and Ship To \"This customer\", then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-four-2-billto-only.png, st-p08-doc-legacy-four-2-billto-only.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-79-1\"'s invoice PDF (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Open work order \"ST-D-79-1\"'s invoice PDF again (type its number in the search box at the top of the page and click its row in the results; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "The \"BILL TO\" block prints \"ST-D-79 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "2": [
+    "The setting reads legacy."
+   ],
+   "3": [
+    "The \"BILL TO\" block prints \"ST-D-79 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "4": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005898",
+  "item": "371267",
+  "title": "Design: Printed Bill To city line keeps the postal code whole on estimates",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure the test location has a Remit To address set.",
+   "Have a customer created for this test, \"ST-D-80 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have a second customer created for this test, \"ST-D-80 Kelowna Payer\", whose own address is 4410 Industrial Way, Kelowna, British Columbia V1X 7K5.",
+   "Have an open work order created for this test for \"ST-D-80 Marine\", \"ST-D-80-1\", with \"ST-D-80 Kelowna Payer\" picked in its Customer card \"Bill To\" field and Ship To \"This customer\" (status Estimate or Approved, not invoiced).",
+   "Open the attached pictures st-p08-doc-modern-estimate-2-after.png, st-p08-doc-legacy-estimate-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-80-1\"'s Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the download icon (\"Download\") on the Finance tab, then open the downloaded PDF.",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Click the download icon (\"Download\") on the Finance tab again, then open the downloaded PDF.",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows the estimate."
+   ],
+   "2": [
+    "The \"BILL TO\" block prints \"ST-D-80 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "3": [
+    "The setting reads legacy."
+   ],
+   "4": [
+    "The \"BILL TO\" block prints \"ST-D-80 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "5": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005899",
+  "item": "371268",
+  "title": "Design: Printed Bill To city line keeps the postal code whole on part sales",
+  "pre": [
+   "Sign in as a user whose role has 'Part sales → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the organization has the taxes \"GST\" at 5% and \"HST BC\" at 12%, and that the test location's own tax is \"GST\" (5%).",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure the test location has a Remit To address set.",
+   "Have a customer created for this test, \"ST-D-81 Marine\", with a full Canadian address on file and no saved Ship To addresses.",
+   "Have a second customer created for this test, \"ST-D-81 Kelowna Payer\", whose own address is 4410 Industrial Way, Kelowna, British Columbia V1X 7K5.",
+   "Have a part sale created for this test for \"ST-D-81 Marine\", \"ST-D-81-1\", with \"ST-D-81 Kelowna Payer\" picked in its Customer card \"Bill To\" field and Ship To \"This customer\", with one part at $40.00, then invoiced.",
+   "Open the attached pictures st-p08-doc-modern-partsale-2-after.png, st-p08-doc-legacy-partsale-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open part sale \"ST-D-81-1\"'s invoice PDF (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" on and click \"Switch To Legacy\" in the window that opens.",
+   "Open part sale \"ST-D-81-1\"'s invoice PDF again (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; then click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab).",
+   "Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch \"Legacy invoice layout\" off and click \"Switch To Modern\" in the window that opens."
+  ],
+  "exp": {
+   "1": [
+    "The \"BILL TO\" block prints \"ST-D-81 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "2": [
+    "The setting reads legacy."
+   ],
+   "3": [
+    "The \"BILL TO\" block prints \"ST-D-81 Kelowna Payer\", \"4410 Industrial Way\", then the city line.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1X 7K5\" or breaks after \"Kelowna,\"; \"British Columbia V1X 7K5\" always stays together on one line and \"V1X 7K5\" is never split across two lines."
+   ],
+   "4": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005900",
+  "item": "371269",
+  "title": "Design: A long Ship To city line on a credit memo keeps the postal code whole",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data', at the test location. The role also needs 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
+   "Use a desktop browser window 1440 pixels wide, at 100% zoom.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-D-82 Marine\", with a full Canadian address on file and a saved Ship To address \"ST-D-82 Richelieu Yard\" (82 Rue Champlain, Saint-Jean-sur-Richelieu, Quebec J3B 6V4).",
+   "Have a work order created for this test for \"ST-D-82 Marine\", \"ST-D-82-1\", with \"ST-D-82 Richelieu Yard\" picked in its Customer card \"Ship To\" field, invoiced, with one part that can be credited.",
+   "Open the attached pictures st-p08-doc-modern-credit-2-after.png, st-p08-doc-legacy-credit-2-after.png at 100% zoom beside the screen."
+  ],
+  "steps": [
+   "Open work order \"ST-D-82-1\"'s Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\"; keep the part ticked, pick \"Issue Store Credit\" under Outcome, type any reason and click \"Issue Credit\".",
+   "Open the customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed), click the Invoices tab, then the three dots on the credit's row and \"Print credit memo\"."
+  ],
+  "exp": {
+   "1": [
+    "The Finance tab shows the invoice."
+   ],
+   "2": [
+    "A credit memo is created."
+   ],
+   "3": [
+    "The \"SHIP TO\" box prints \"ST-D-82 Richelieu Yard\", \"82 Rue Champlain\", then the city line.",
+    "The city line either fits on one line as \"Saint-Jean-sur-Richelieu, Quebec J3B 6V4\" or breaks after \"Saint-Jean-sur-Richelieu,\"; \"Quebec J3B 6V4\" always stays together on one line and \"J3B 6V4\" is never split across two lines."
+   ]
+  }
+ }
+]

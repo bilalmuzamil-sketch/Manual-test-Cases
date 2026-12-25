@@ -11,7 +11,7 @@ Step 1:
  - Work order ST-S8-1 opens in Estimate.
 Step 2:
  - The "Ship To" field reads "ST-S8-1 Asset Yard" with "901 Harvey Avenue, Kelowna" under it.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371056 · case 10005681 · A new work order on an asset with no Ship To takes the customer's default
@@ -26,7 +26,7 @@ Step 1:
  - Work order ST-S8-2 opens.
 Step 2:
  - The "Ship To" field reads "ST-S8-2 Default Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371057 · case 10005682 · A new work order without an asset takes the customer's default
@@ -70,7 +70,7 @@ Step 1:
  - Work order ST-S8-4 opens.
 Step 2:
  - The "Ship To" field reads "This customer".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371059 · case 10005684 · A default Ship To filled in on a new work order brings its tax
@@ -98,7 +98,7 @@ Step 2:
 Step 3:
  - The estimate's tax is "ST-S8-5 HST" at 12%: $12.00 on $100.00, not the location's 5% ($5.00).
  - The total is $112.00 ($100.00 + $12.00).
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371060 · case 10005685 · An asset's Ship To filled in on a new work order brings its tax
@@ -125,7 +125,7 @@ Step 2:
  - The line shows the part at $100.00.
 Step 3:
  - The estimate's tax is $12.00 (12% of $100.00) and the total is $112.00.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371061 · case 10005686 · A new part sale takes the customer's default and its tax
@@ -173,7 +173,7 @@ Step 2:
  - The New Work Order window opens.
 Step 3:
  - The window shows no "Ship To" field.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371063 · case 10005688 · New Part Sale shows no Ship To field
@@ -191,7 +191,7 @@ Step 2:
  - The new part sale window or page opens.
 Step 3:
  - No "Ship To" field shows before the part sale is created.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371064 · case 10005689 · A work order made from an appointment starts on the default
@@ -207,7 +207,7 @@ Step 1:
  - Work order ST-S8-10 opens.
 Step 2:
  - The "Ship To" field reads "ST-S8-10 Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371065 · case 10005690 · A work order made from a due maintenance service starts on the asset's Ship To
@@ -223,7 +223,7 @@ Step 1:
  - Work order ST-S8-11 opens.
 Step 2:
  - The "Ship To" field reads "ST-S8-11 Asset Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371066 · case 10005691 · A work order made from an inspection starts on the default
@@ -238,7 +238,7 @@ Step 1:
  - Work order ST-S8-12 opens.
 Step 2:
  - The "Ship To" field reads "ST-S8-12 Yard".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371067 · case 10005692 · Change Customer resets the Ship To to the new customer's default and tax
@@ -275,7 +275,7 @@ Step 5:
  - The customer reads "ST-S8-13 New" and the "Ship To" field reads "ST-S8-13 New Yard".
 Step 6:
  - The tax is "ST-S8-13 PST" at 7%: $7.00 on $100.00, and the total is $107.00.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371068 · case 10005693 · Change Customer to a customer with no default resets to This customer
@@ -306,7 +306,7 @@ Step 4:
  - "ST-S8-14 New" is picked.
 Step 5:
  - The "Ship To" field reads "This customer": it re-defaults from the new customer, never from the asset.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371069 · case 10005694 · Changing only the contact keeps the Ship To and its tax
@@ -336,7 +336,7 @@ Step 3:
  - The "Ship To" field still reads "ST-S8-15 Yard".
 Step 4:
  - The tax is still $12.00 (12% of $100.00) and the total $112.00.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371070 · case 10005695 · Change Customer on a part sale moved to Counter Sale resets to This customer
@@ -394,7 +394,7 @@ Step 4:
  - The "Ship To" field reads "ST-S8-17 Job Site", not the default "ST-S8-17 Default Yard".
 Step 5:
  - The tax is $12.00 (12% of $100.00) and the total is $112.00.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371072 · case 10005697 · Splitting a part sale copies its Ship To to the new part sale
@@ -416,7 +416,7 @@ Step 3:
  - Part sale ST-S8-18-2 opens.
 Step 4:
  - The "Ship To" field reads "ST-S8-18 Drop Site".
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371073 · case 10005698 · Reopening a paid work order copies its Ship To to the new work order
@@ -469,7 +469,7 @@ Step 6:
 Step 7:
  - The customer reads "ST-S8-20 New".
  - The "Ship To" field reads "ST-S8-20 New Yard", the new customer's default.
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371075 · case 10005700 · A default whose tax was deleted brings no tax
@@ -495,7 +495,7 @@ Step 4:
  - The line shows the part at $100.00.
 Step 5:
  - The tax is the location's tax at 5%: $5.00 on $100.00, total $105.00, not 9%.
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 667266 · case 10006539 · Reopening a paid work order whose Ship To tax was deleted falls back quietly

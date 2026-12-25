@@ -1,0 +1,1107 @@
+[
+ {
+  "id": "10005526",
+  "item": "370918",
+  "title": "New Customer shows Ship To after Bill Invoices To with no help line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'."
+  ],
+  "steps": [
+   "Click Customers in the top menu.",
+   "Click \"New Customer\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer list opens."
+   ],
+   "2": [
+    "The New Customer window opens.",
+    "A \"Ship To\" field sits right after \"Bill Invoices To\" and before \"Sales Representative\".",
+    "The \"Ship To\" field reads \"This customer\".",
+    "No help line shows under the \"Ship To\" field."
+   ]
+  }
+ },
+ {
+  "id": "10005527",
+  "item": "370919",
+  "title": "Edit Customer shows the Ship To field with its help line",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'View and Manage AP/AR Data'.",
+   "Have a customer created for this test, \"ST-S1-2 Shop\", with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-2 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page of \"ST-S1-2 Shop\" opens."
+   ],
+   "2": [
+    "The Edit Customer window opens.",
+    "A \"Ship To\" field sits right after \"Bill Invoices To\" and before \"Sales Representative\", reading \"This customer\".",
+    "Under the field the help line reads \"New work orders and part sales ship to this address. Existing ones don't change.\""
+   ]
+  }
+ },
+ {
+  "id": "10005528",
+  "item": "370920",
+  "title": "The Ship To list in Edit Customer shows saved addresses and Add Address",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-3 Shop\", in Canada.",
+   "Have a tax created for this test in Settings → Taxes, \"ST-S1-3 HST\" at 12%.",
+   "\"ST-S1-3 Shop\" has two saved Ship To addresses: \"ST-S1-3 Lake Yard\" at 103 Orchard Road, Kelowna, British Columbia V1Y 1A3 with Taxes \"ST-S1-3 HST (12%)\", and \"ST-S1-3 River Yard\" at 203 Orchard Road, Vernon, British Columbia V1T 1A3 with Taxes \"ST-S1-3 HST (12%)\".",
+   "\"ST-S1-3 River Yard\" is the customer's default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-3 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Ship To field reads \"ST-S1-3 River Yard\"."
+   ],
+   "3": [
+    "The first row is \"ST-S1-3 Shop\" with \"This customer\" under it.",
+    "Then \"ST-S1-3 Lake Yard\" with \"Kelowna, BC · ST-S1-3 HST (12%)\" under it, and \"ST-S1-3 River Yard\" with \"Vernon, BC · ST-S1-3 HST (12%)\" under it.",
+    "\"ST-S1-3 River Yard\" has a check mark. No other row has one.",
+    "Each saved address row has an edit icon.",
+    "A divider, then \"Add Address\" is the last row."
+   ]
+  }
+ },
+ {
+  "id": "10005529",
+  "item": "370921",
+  "title": "Picking a saved address in Edit Customer and saving makes it the default",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-4 Shop\", with one saved Ship To address, \"ST-S1-4 Yard\" at 104 Orchard Road, Kelowna, British Columbia V1Y 1A4, and no default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-4 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Pick \"ST-S1-4 Yard\".",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens. The left card shows no \"Ship To\" line."
+   ],
+   "2": [
+    "The Ship To field reads \"This customer\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The field reads \"ST-S1-4 Yard\"."
+   ],
+   "5": [
+    "The window closes.",
+    "The customer page's left card shows a \"Ship To\" line with \"ST-S1-4 Yard\" and its address."
+   ]
+  }
+ },
+ {
+  "id": "10005530",
+  "item": "370922",
+  "title": "Picking This customer in Edit Customer and saving clears the default",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-5 Shop\", with a saved Ship To address \"ST-S1-5 Yard\" at 105 Orchard Road, Kelowna, British Columbia V1Y 1A5, set as its default Ship To."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-5 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Pick the \"ST-S1-5 Shop\" row.",
+   "Click \"Save\".",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The left card shows a \"Ship To\" line with \"ST-S1-5 Yard\"."
+   ],
+   "2": [
+    "The Ship To field reads \"ST-S1-5 Yard\"."
+   ],
+   "3": [
+    "The list opens with \"ST-S1-5 Shop\" (\"This customer\") first."
+   ],
+   "4": [
+    "The field reads \"This customer\"."
+   ],
+   "5": [
+    "The window closes.",
+    "The left card shows no \"Ship To\" line."
+   ],
+   "6": [
+    "The Ship To field reads \"This customer\".",
+    "\"ST-S1-5 Yard\" is still in the Ship To list, without a check mark."
+   ]
+  }
+ },
+ {
+  "id": "10005531",
+  "item": "370923",
+  "title": "A new default changes only work orders created afterwards",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-6 Shop\", with a saved Ship To address \"ST-S1-6 Yard\" at 106 Orchard Road, Kelowna, British Columbia V1Y 1A6, and no default Ship To.",
+   "Have an Estimate work order for \"ST-S1-6 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S1-6-1)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-6 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "In the \"Ship To\" field, pick \"ST-S1-6 Yard\".",
+   "Click \"Save\".",
+   "Open work order ST-S1-6-1 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Create a new work order for \"ST-S1-6 Shop\" (work order ST-S1-6-2): click Work Orders in the top menu, then \"Create Work Order\", pick the customer and its asset, then \"Save\".",
+   "Look at its Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The field reads \"ST-S1-6 Yard\"."
+   ],
+   "4": [
+    "The window closes."
+   ],
+   "5": [
+    "Work order ST-S1-6-1 opens."
+   ],
+   "6": [
+    "The \"Ship To\" field still reads \"This customer\"."
+   ],
+   "7": [
+    "Work order ST-S1-6-2 opens."
+   ],
+   "8": [
+    "The \"Ship To\" field reads \"ST-S1-6 Yard\", with \"106 Orchard Road, Kelowna\" under it."
+   ]
+  }
+ },
+ {
+  "id": "10005532",
+  "item": "370924",
+  "title": "An address added in Edit Customer is lost when the window is closed unsaved",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-7 Shop\", in Canada, with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S1-7 Yard\" in Name.",
+   "Type \"107 Orchard Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 1A7\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the close X in the Edit Customer window's header.",
+   "Click \"Close\" in the \"Confirmation\" window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The list shows only \"ST-S1-7 Shop\" (\"This customer\") and \"Add Address\"."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S1-7 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"107 Orchard Road\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 1A7\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "The Add Address window closes.",
+    "\"ST-S1-7 Yard\" is listed in the Ship To list."
+   ],
+   "11": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ],
+   "12": [
+    "The Edit Customer window closes."
+   ],
+   "13": [
+    "The Edit Customer window opens."
+   ],
+   "14": [
+    "The list shows only \"ST-S1-7 Shop\" (\"This customer\") and \"Add Address\": \"ST-S1-7 Yard\" was not saved."
+   ]
+  }
+ },
+ {
+  "id": "10005533",
+  "item": "370925",
+  "title": "An address added in Edit Customer is saved with Save, not as the default",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-8 Shop\", in Canada, with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-8 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S1-8 Yard\" in Name.",
+   "Type \"108 Orchard Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 1A8\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\" in the Add Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card again (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S1-8 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"108 Orchard Road\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 1A8\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "The Add Address window closes.",
+    "The Ship To field still reads \"This customer\"."
+   ],
+   "11": [
+    "The window closes.",
+    "The left card shows no \"Ship To\" line: the new address is not the default."
+   ],
+   "12": [
+    "The Edit Customer window opens."
+   ],
+   "13": [
+    "\"ST-S1-8 Yard\" is listed with \"Kelowna, BC\" under it, without a check mark."
+   ]
+  }
+ },
+ {
+  "id": "10005534",
+  "item": "370926",
+  "title": "An address edited in Edit Customer keeps its old details when cancelled",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-9 Shop\", with a saved Ship To address \"ST-S1-9 Yard\" at 109 Orchard Road, Kelowna, British Columbia V1Y 1A9, used by no work order or part sale."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-9 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S1-9 Yard\".",
+   "Change Name to \"ST-S1-9 Yard Renamed\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click the close X of the Edit Customer window.",
+   "Click \"Close\" in the \"Confirmation\" window.",
+   "Click the edit icon at the top right of the customer card again (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The list shows \"ST-S1-9 Yard\" with an edit icon."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with Name \"ST-S1-9 Yard\"."
+   ],
+   "5": [
+    "Name reads \"ST-S1-9 Yard Renamed\"."
+   ],
+   "6": [
+    "The Edit Address window closes and the list shows \"ST-S1-9 Yard Renamed\"."
+   ],
+   "7": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ],
+   "8": [
+    "The Edit Customer window closes."
+   ],
+   "9": [
+    "The Edit Customer window opens."
+   ],
+   "10": [
+    "The list shows \"ST-S1-9 Yard\"; \"ST-S1-9 Yard Renamed\" is not listed."
+   ]
+  }
+ },
+ {
+  "id": "10005535",
+  "item": "370927",
+  "title": "Deleting an address in Edit Customer and closing unsaved keeps the address",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-10 Shop\", with a saved Ship To address \"ST-S1-10 Yard\" at 110 Orchard Road, Kelowna, British Columbia V1Y 2A1, used by no work order or part sale."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-10 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S1-10 Yard\".",
+   "Click \"Delete\".",
+   "Click \"Delete\" in the Delete Address window.",
+   "Click the close X in the Edit Customer window's header.",
+   "Click \"Close\" in the \"Confirmation\" window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with a red \"Delete\" at the bottom left."
+   ],
+   "5": [
+    "A confirmation reads \"Are you sure you want to delete the Ship To address \"ST-S1-10 Yard\"? Documents that already use it keep it.\""
+   ],
+   "6": [
+    "The Edit Address window closes and \"ST-S1-10 Yard\" is no longer in the Ship To list."
+   ],
+   "7": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ],
+   "8": [
+    "The Edit Customer window closes."
+   ],
+   "9": [
+    "The Edit Customer window opens."
+   ],
+   "10": [
+    "\"ST-S1-10 Yard\" is listed again: the delete was not saved."
+   ]
+  }
+ },
+ {
+  "id": "10005536",
+  "item": "370928",
+  "title": "Deleting an address in Edit Customer and saving removes it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-11 Shop\", with two saved Ship To addresses used by no work order or part sale: \"ST-S1-11 Yard\" at 111 Orchard Road, Kelowna, British Columbia V1Y 2A2, and \"ST-S1-11 Depot\" at 211 Orchard Road, Kelowna, British Columbia V1Y 2B2."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-11 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S1-11 Yard\".",
+   "Click \"Delete\".",
+   "Click \"Delete\" in the Confirmation window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card again (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The list shows \"ST-S1-11 Depot\" and \"ST-S1-11 Yard\"."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens."
+   ],
+   "5": [
+    "The delete confirmation shows."
+   ],
+   "6": [
+    "\"ST-S1-11 Yard\" is no longer in the list."
+   ],
+   "7": [
+    "The window closes."
+   ],
+   "8": [
+    "The Edit Customer window opens."
+   ],
+   "9": [
+    "The list shows \"ST-S1-11 Depot\" only; \"ST-S1-11 Yard\" is gone."
+   ]
+  }
+ },
+ {
+  "id": "10005537",
+  "item": "370929",
+  "title": "New Customer saves a new address and its default with the customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'."
+  ],
+  "steps": [
+   "Click Customers in the top menu.",
+   "Click \"New Customer\".",
+   "Type \"ST-S1-12 Shop\" in the customer name.",
+   "Pick \"Canada\" in Country.",
+   "Fill in every other field the window requires.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S1-12 Yard\" in Name.",
+   "Type \"112 Orchard Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 2A3\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\" in the Add Address window.",
+   "In the \"Ship To\" field, pick \"ST-S1-12 Yard\".",
+   "Click \"Save\" in the New Customer window.",
+   "Open the customer page of \"ST-S1-12 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "The customer list opens."
+   ],
+   "2": [
+    "The New Customer window opens."
+   ],
+   "3": [
+    "The customer name shows \"ST-S1-12 Shop\"."
+   ],
+   "4": [
+    "Country shows \"Canada\"."
+   ],
+   "5": [
+    "Every required field is filled."
+   ],
+   "6": [
+    "The list shows the customer row with \"This customer\" under it, and \"Add Address\"."
+   ],
+   "7": [
+    "The \"Add Address\" window opens."
+   ],
+   "8": [
+    "Name shows \"ST-S1-12 Yard\"."
+   ],
+   "9": [
+    "Address 1 shows \"112 Orchard Road\"."
+   ],
+   "10": [
+    "City shows \"Kelowna\"."
+   ],
+   "11": [
+    "ZIP/Postal Code shows \"V1Y 2A3\"."
+   ],
+   "12": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "13": [
+    "The Add Address window closes."
+   ],
+   "14": [
+    "The field reads \"ST-S1-12 Yard\"."
+   ],
+   "15": [
+    "The window closes and customer \"ST-S1-12 Shop\" is created."
+   ],
+   "16": [
+    "The left card shows a \"Ship To\" line with \"ST-S1-12 Yard\" and \"112 Orchard Road\"."
+   ]
+  }
+ },
+ {
+  "id": "10005538",
+  "item": "370930",
+  "title": "Update All in Edit Customer reaches open work orders only after Save",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-13 Shop\", with a saved Ship To address \"ST-S1-13 Yard\" at 113 Orchard Road, Kelowna, British Columbia V1Y 2A4.",
+   "Have an Estimate work order for \"ST-S1-13 Shop\" created for this test whose Ship To is \"ST-S1-13 Yard\" (work order ST-S1-13)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-13 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field, then click the edit icon of \"ST-S1-13 Yard\" in its list.",
+   "Change Address 1 to \"913 Orchard Road\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "In another browser tab, open work order ST-S1-13 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Back in the first tab, click \"Save\" in the Edit Customer window.",
+   "In the second tab, reload the page.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The \"Edit Address\" window opens."
+   ],
+   "4": [
+    "Address 1 reads \"913 Orchard Road\"."
+   ],
+   "5": [
+    "The window asks \"1 open estimate uses ST-S1-13 Yard. Update it too?\", lists \"Estimate\" with work order ST-S1-13's number, and shows \"Just The Saved Address\" and \"Update All\"."
+   ],
+   "6": [
+    "The Edit Address window closes."
+   ],
+   "7": [
+    "Work order ST-S1-13 opens in the second tab."
+   ],
+   "8": [
+    "The Ship To hint line still reads \"113 Orchard Road, Kelowna\": nothing is saved before the Edit Customer window's Save."
+   ],
+   "9": [
+    "The window closes."
+   ],
+   "10": [
+    "Work order ST-S1-13 opens again."
+   ],
+   "11": [
+    "The Ship To reads \"ST-S1-13 Yard\" with \"913 Orchard Road, Kelowna\" under it."
+   ]
+  }
+ },
+ {
+  "id": "10005539",
+  "item": "370931",
+  "title": "Update All in Edit Customer is dropped when the window is closed unsaved",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-14 Shop\", with a saved Ship To address \"ST-S1-14 Yard\" at 114 Orchard Road, Kelowna, British Columbia V1Y 2A5.",
+   "Have an Estimate work order for \"ST-S1-14 Shop\" created for this test whose Ship To is \"ST-S1-14 Yard\" (work order ST-S1-14)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-14 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field, then click the edit icon of \"ST-S1-14 Yard\" in its list.",
+   "Change Address 1 to \"914 Orchard Road\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click the close X in the Edit Customer window's header.",
+   "Click \"Close\" in the \"Confirmation\" window.",
+   "Open work order ST-S1-14 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Open the customer page of \"ST-S1-14 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S1-14 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The \"Edit Address\" window opens."
+   ],
+   "4": [
+    "Address 1 reads \"914 Orchard Road\"."
+   ],
+   "5": [
+    "The question \"1 open estimate uses ST-S1-14 Yard. Update it too?\" shows."
+   ],
+   "6": [
+    "The Edit Address window closes."
+   ],
+   "7": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ],
+   "8": [
+    "The Edit Customer window closes."
+   ],
+   "9": [
+    "Work order ST-S1-14 opens."
+   ],
+   "10": [
+    "The Ship To reads \"ST-S1-14 Yard\" with \"114 Orchard Road, Kelowna\" under it: nothing changed."
+   ],
+   "11": [
+    "The customer page opens."
+   ],
+   "12": [
+    "The Edit Customer window opens."
+   ],
+   "13": [
+    "The Ship To list opens."
+   ],
+   "14": [
+    "Address 1 reads \"114 Orchard Road\"."
+   ]
+  }
+ },
+ {
+  "id": "10005540",
+  "item": "370932",
+  "title": "New Customer closes at once when nothing changed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'."
+  ],
+  "steps": [
+   "Click Customers in the top menu.",
+   "Click \"New Customer\".",
+   "Press Escape.",
+   "Click \"New Customer\".",
+   "Click the close X in the window's header."
+  ],
+  "exp": {
+   "1": [
+    "The customer list opens."
+   ],
+   "2": [
+    "The New Customer window opens."
+   ],
+   "3": [
+    "The New Customer window closes at once, with no question."
+   ],
+   "4": [
+    "The New Customer window opens."
+   ],
+   "5": [
+    "The New Customer window closes at once, with no question."
+   ]
+  }
+ },
+ {
+  "id": "10005541",
+  "item": "370933",
+  "title": "New Customer asks before closing after a change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'."
+  ],
+  "steps": [
+   "Click Customers in the top menu.",
+   "Click \"New Customer\".",
+   "Type \"ST-S1-16 Draft\" in the customer name field.",
+   "Click the close X in the window's header."
+  ],
+  "exp": {
+   "1": [
+    "The customer list opens."
+   ],
+   "2": [
+    "The New Customer window opens."
+   ],
+   "3": [
+    "The name field reads \"ST-S1-16 Draft\"."
+   ],
+   "4": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ]
+  }
+ },
+ {
+  "id": "10005542",
+  "item": "370934",
+  "title": "Edit Customer closes at once when nothing changed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-17 Shop\", in Canada, with Phone \"(250) 555-0117\" and Notes \"Gate code 1717\", so the window opens with a formatted phone and notes."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-17 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Press Escape.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the close X in the window's header."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Edit Customer window closes at once, with no question."
+   ],
+   "4": [
+    "The Edit Customer window opens."
+   ],
+   "5": [
+    "The Edit Customer window closes at once, with no question."
+   ]
+  }
+ },
+ {
+  "id": "10005543",
+  "item": "370935",
+  "title": "Edit Customer asks before closing after a change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-18 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-18 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S1-18 Yard\" in Name.",
+   "Type \"118 Orchard Road\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Type \"V1Y 2A8\" in ZIP/Postal Code.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the close X of the Edit Customer window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-S1-18 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"118 Orchard Road\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 2A8\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "The Add Address window closes and \"ST-S1-18 Yard\" is in the Ship To list. No other Edit Customer field was changed."
+   ],
+   "11": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\": the held address counts as a change."
+   ]
+  }
+ },
+ {
+  "id": "10005544",
+  "item": "370936",
+  "title": "New Work Order closes at once when nothing changed",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'."
+  ],
+  "steps": [
+   "Click Work Orders in the top menu.",
+   "Click the \"Create Work Order\" button (the \"New Work Order\" window opens).",
+   "Press Escape.",
+   "Click the \"Create Work Order\" button (the \"New Work Order\" window opens).",
+   "Click the close X in the window's header."
+  ],
+  "exp": {
+   "1": [
+    "The work order list opens."
+   ],
+   "2": [
+    "The New Work Order window opens."
+   ],
+   "3": [
+    "The New Work Order window closes at once, with no question."
+   ],
+   "4": [
+    "The New Work Order window opens."
+   ],
+   "5": [
+    "The New Work Order window closes at once, with no question."
+   ]
+  }
+ },
+ {
+  "id": "10005545",
+  "item": "370937",
+  "title": "New Work Order asks before closing after a change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-20 Shop\"."
+  ],
+  "steps": [
+   "Click Work Orders in the top menu.",
+   "Click the \"Create Work Order\" button (the \"New Work Order\" window opens).",
+   "Pick the customer \"ST-S1-20 Shop\" in the window's customer field.",
+   "Click the close X in the window's header."
+  ],
+  "exp": {
+   "1": [
+    "The work order list opens."
+   ],
+   "2": [
+    "The New Work Order window opens."
+   ],
+   "3": [
+    "The customer field reads \"ST-S1-20 Shop\"."
+   ],
+   "4": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ]
+  }
+ },
+ {
+  "id": "10005548",
+  "item": "370940",
+  "title": "Without Customers Create & Edit, New and Edit Customer do not open",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' but not 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S1-23 Shop\"."
+  ],
+  "steps": [
+   "Click Customers in the top menu.",
+   "Open the customer page of \"ST-S1-23 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "The customer list opens.",
+    "No \"New Customer\" button is offered, so New Customer cannot be opened from the customer list."
+   ],
+   "2": [
+    "The customer page opens.",
+    "No \"Edit Customer\" action is offered, so the window with the Ship To field cannot be opened."
+   ]
+  }
+ },
+ {
+  "id": "10005549",
+  "item": "370941",
+  "title": "Counter Sale's Edit Customer shows no Ship To field",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as \"Bowline Energy Services\")."
+  ],
+  "steps": [
+   "Open the customer page of the Counter Sale customer (Customers in the top menu; on the QA site sv13430 it is listed as \"Bowline Energy Services\").",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Scroll to the bottom of the \"Edit Customer\" window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The \"Edit Customer\" window opens."
+   ],
+   "3": [
+    "No \"Ship To\" field shows anywhere in the window, neither greyed out nor reading \"This customer\"."
+   ]
+  }
+ },
+ {
+  "id": "10005882",
+  "item": "371239",
+  "title": "Without AP/AR access Ship To sits right before Sales Representative",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'View and Manage AP/AR Data'.",
+   "Have a customer created for this test, \"ST-S1-27 Shop\", with no saved Ship To addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S1-27 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens with no \"Bill Invoices To\" field.",
+    "The \"Ship To\" field sits directly before \"Sales Representative\" and reads \"This customer\".",
+    "Under it the help line reads \"New work orders and part sales ship to this address. Existing ones don't change.\""
+   ]
+  }
+ },
+ {
+  "id": "10005902",
+  "item": "371270",
+  "title": "New Customer from New Work Order hides Ship To without Customers access",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Customers → View' but not 'Customers → Create & Edit'."
+  ],
+  "steps": [
+   "Click Work Orders in the top menu.",
+   "Click the \"Create Work Order\" button (the \"New Work Order\" window opens).",
+   "In the \"New Work Order\" window, click the \"Add\" button beside the Customer field (the \"New Customer\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The work order list opens."
+   ],
+   "2": [
+    "The New Work Order window opens."
+   ],
+   "3": [
+    "The New Customer window opens.",
+    "No \"Ship To\" field shows anywhere in the New Customer window."
+   ]
+  }
+ },
+ {
+  "id": "10005903",
+  "item": "371271",
+  "title": "New Customer from a new part sale hides Ship To without Customers access",
+  "pre": [
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Part sales → Create & Edit' and 'Customers → View' but not 'Customers → Create & Edit'."
+  ],
+  "steps": [
+   "Click Parts in the top menu, then Part Sales in the left menu.",
+   "Click the \"New Part Sale\" button.",
+   "In the \"New part sale\" window, click the \"Add\" button beside the Customer field (the \"New Customer\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The part sale list opens."
+   ],
+   "2": [
+    "The new part sale window or page opens."
+   ],
+   "3": [
+    "The New Customer window opens.",
+    "No \"Ship To\" field shows anywhere in the New Customer window."
+   ]
+  }
+ },
+ {
+  "id": "10007809",
+  "item": "697855",
+  "title": "The browser's Back button closes Edit Customer, as in every window today",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TP-7 Shop\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-TP-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the browser's Back button."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Edit Customer window closes and the page you were on before the customer page opens."
+   ]
+  }
+ },
+ {
+  "id": "10007810",
+  "item": "697856",
+  "title": "The browser's Back button closes New Work Order, as in every window today",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'."
+  ],
+  "steps": [
+   "Click Work Orders in the top menu.",
+   "Click the \"Create Work Order\" button (the \"New Work Order\" window opens).",
+   "Click the browser's Back button."
+  ],
+  "exp": {
+   "1": [
+    "The work order list opens."
+   ],
+   "2": [
+    "The New Work Order window opens."
+   ],
+   "3": [
+    "The New Work Order window closes and the page you were on before the work order list opens."
+   ]
+  }
+ },
+ {
+  "id": "10007812",
+  "item": "697857",
+  "title": "Edit Customer asks before closing after a change made right as it opens",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TP-10 Shop\".",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-TP-10 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Straight away, as soon as the window shows, type \" Test\" at the end of the customer's name.",
+   "Click the close X of the Edit Customer window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The name reads \"ST-TP-10 Shop Test\"."
+   ],
+   "4": [
+    "The \"Confirmation\" window asks \"Are you sure you want to close this dialog?\": the change made as the window opened counts as a change.",
+    "Edit Customer does not close at once."
+   ]
+  }
+ }
+]

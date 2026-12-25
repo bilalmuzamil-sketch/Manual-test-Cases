@@ -133,7 +133,7 @@ Step 9:
  - Work order ST-S10-4 opens.
 Step 10:
  - The Ship To hint line still reads "104 Richter Street, Kelowna".
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371092 · case 10005718 · Update All changes every open document but never an invoiced one
@@ -273,7 +273,7 @@ Step 9:
  - The newest entry is "Ship To changed", from "ST-S10-7 Yard · 107 Richter Street · Kelowna, British Columbia V1Y 2T7" to "ST-S10-7 Yard · 117 Richter Street · Kelowna, British Columbia V1Y 2T7".
 Step 10:
  - It has the same "Ship To changed" entry.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371095 · case 10005721 · Deleting a saved address leaves each document its copy as a one-off
@@ -318,7 +318,7 @@ Step 9:
  - The "Ship To" field still reads "ST-S10-8 Yard" with "108 Richter Street, Kelowna" under it.
 Step 10:
  - "ST-S10-8 Yard" is listed right after the customer's row as the work order's one-off address, with a check mark and an edit icon.
-Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371096 · case 10005722 · Deleting the customer's default leaves the customer with no default
@@ -408,7 +408,7 @@ Step 12:
  - Work order ST-S10-10-2 opens.
 Step 13:
  - The Ship To hint line still reads "1010 Richter Street, Kelowna".
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 371098 · case 10005724 · When no listed document can be edited Update All is hidden
@@ -513,7 +513,7 @@ Step 6:
  - The question reads "1 open estimate uses ST-S10-13 Yard. Update it too?"
 Step 7:
  - The window closes and the card's hint line reads "1113 Richter Street, Kelowna".
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 667292 · case 10006562 · Deleting a saved address leaves an invoiced work order and its invoice unchanged
@@ -602,7 +602,7 @@ Step 10:
  - The "Ship To" field still reads "ST-TP-14 Yard" with "1314 Richter Street, Kelowna" under it: the work order keeps its own copy.
 Step 11:
  - The list shows the saved address as "ST-TP-14 North Yard".
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 697880 · case 10007847 · The update question lists the documents you can't edit first
@@ -710,17 +710,17 @@ PRE:
  - Have a customer created for this test, "ST-V36-4 Shop", with a saved Ship To address "ST-V36-4 Yard" at 3604 Richter Street, Kelowna, British Columbia V1Y 3T9, Canada.
  - Have 501 Estimate work orders for "ST-V36-4 Shop" created for this test, each with Ship To "ST-V36-4 Yard"; the first is work order ST-V36-4-1 and the last is work order ST-V36-4-501. The work orders are made in bulk with the script named in this feature's setup notes, not by hand.
 STEPS:
-- Open work order ST-V36-4-1 (type its number in the search box at the top of the page and click its row in the results).
+- Open work order ST-V36-4-1 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
  - Click the edit icon of "ST-V36-4 Yard".
  - Change Address 1 to "3614 Richter Street".
  - Click "Save" in the Edit Address window.
  - Click "Update All".
- - In a second tab, open work order ST-V36-4-501 (type its number in the search box at the top of the page and click its row in the results).
+ - In a second tab, open work order ST-V36-4-501 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
  - Look at its Customer card at the left of the page (on a computer it is already open).
  - Back in the first tab, click "Just The Saved Address".
- - Reload work order ST-V36-4-1.
+ - Reload work order ST-V36-4-1. If a "New Line" window opens by itself, close it with its X, each time it opens.
  - Look at its Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
  - Click the edit icon of "ST-V36-4 Yard".
@@ -797,7 +797,7 @@ Step 10:
  - Work order ST-V36-5-500 opens.
 Step 11:
  - The hint line reads "3615 Richter Street, Kelowna".
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 712483 · case 10007883 · A document you can't edit is in the first 10 even when it was made last
@@ -921,7 +921,7 @@ Step 10:
  - Work order ST-V37-11-1 opens.
 Step 11:
  - The Ship To hint line still reads "3711 Richter Street, Kelowna": the document keeps its copy.
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 712501 · case 10007900 · Documents you can't edit do not count toward the 500 limit
@@ -965,7 +965,7 @@ Step 10:
  - Work order ST-V37-12-501 opens.
 Step 11:
  - The Ship To hint line still reads "3712 Richter Street, Kelowna": it was not touched.
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY
 
 ### item 712502 · case 10007901 · Two addresses saved together each have their own limit of 500
@@ -1026,5 +1026,5 @@ Step 16:
  - Work order ST-V37-13-600 opens.
 Step 17:
  - The Ship To hint line reads "6713 Richter Street, Kelowna".
-Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
+Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
 AUTOMATION: READY

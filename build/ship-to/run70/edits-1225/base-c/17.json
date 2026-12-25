@@ -1,0 +1,494 @@
+[
+ {
+  "id": "10005785",
+  "item": "371152",
+  "title": "Without a Ship To an invoice prints as it did before Ship To, on staging",
+  "pre": [
+   "Sign in on staging as \"ST-S-10005785 Tester\", whose role \"ST-S-10005785 Role\" has exactly 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'Settings → App' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).",
+   "Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a \"Ship To\" field).",
+   "Use the same user and the same location as the attached \"before\" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.",
+   "Have the customer \"ST-S-10005785 Customer\" (785 ZZAUTOTEST Avenue SE, Calgary, Alberta T2G 0P6, Canada), set up on staging before Ship To reached it.",
+   "Have a work order for \"ST-S-10005785 Customer\" created for this test with one line from the canned job \"Wheels off Driving Force\" (it prints as \"Service - Wheels off single axle medium duty\", Line total $100.00), left on Ship To \"This customer\", then invoiced.",
+   "The attached pictures st-10005785-02-invoice-pdf-modern.png and st-10005785-02-invoice-pdf-legacy.png show the invoice PDF of work order S2-48471 for \"ST-S-10005785 Customer\" with the same single line, made on staging before Ship To reached it, in the modern and the legacy design.",
+   "Make sure the organization's document design setting (Settings → Invoice tab; it switches invoices and estimates between the modern and legacy layouts) is modern.",
+   "\"Before\" pictures (staging, taken before Ship To reached it)",
+   "pictures: staging-before-2026-12-22",
+   "Work order S2-48471 for ST-S-10005785 Customer (Invoiced), opened by ST-S-10005785 Tester; document design setting: modern - taken 2026-12-22 10:35:01 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.",
+   "Invoice PDF of work order S2-48471 (ST-S-10005785 Customer), document design setting modern, page 1 - taken 2026-12-22 10:35:05 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.",
+   "Work order S2-48471 for ST-S-10005785 Customer (Invoiced), opened by ST-S-10005785 Tester; document design setting: legacy - taken 2026-12-22 10:36:05 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton.",
+   "Invoice PDF of work order S2-48471 (ST-S-10005785 Customer), document design setting legacy, page 1 - taken 2026-12-22 10:36:06 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005785 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton."
+  ],
+  "steps": [
+   "Open the work order's invoice PDF.",
+   "Set the organization's document design setting (Settings → Invoice tab; it switches invoices and estimates between the modern and legacy layouts) to legacy.",
+   "Open the work order's invoice PDF again.",
+   "Set the organization's document design setting (Settings → Invoice tab; it switches invoices and estimates between the modern and legacy layouts) back to modern."
+  ],
+  "exp": {
+   "1": [
+    "Apart from the invoice number and dates, the PDF shows the same blocks in the same places, with the same headings and text, as st-10005785-02-invoice-pdf-modern.png.",
+    "No Ship To block or banner prints."
+   ],
+   "2": [
+    "The setting reads legacy."
+   ],
+   "3": [
+    "Apart from the invoice number and dates, the PDF matches st-10005785-02-invoice-pdf-legacy.png.",
+    "No \"Ship To\" heading prints."
+   ],
+   "4": [
+    "The setting reads modern."
+   ]
+  }
+ },
+ {
+  "id": "10005786",
+  "item": "371153",
+  "title": "Without a Ship To a work order's tax and total stay as before Ship To",
+  "pre": [
+   "Sign in on staging as \"ST-S-10005786 Tester\", whose role \"ST-S-10005786 Role\" has exactly 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).",
+   "Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a \"Ship To\" field).",
+   "Use the same user and the same location as the attached \"before\" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.",
+   "Have the customer \"ST-S-10005786 Customer\" (Taxes on \"Default Tax Settings\") and its Estimate work order S2-48477, with one part \"ST-S-10005786 Part\" sold at $100.00 and no labor, fees or shop supplies, both set up on staging before Ship To reached it.",
+   "Make sure the location's own tax has the same name and rate as in the attached picture st-10005786-02-finance-tab.png, which shows work order S2-48477's Finance tab before Ship To reached staging.",
+   "\"Before\" pictures (staging, taken before Ship To reached it)",
+   "pictures: staging-before-2026-12-22",
+   "Work order S2-48477 Finance tab scrolled to the estimate SUMMARY: tax name (GST), tax amount and total - taken 2026-12-22 11:48:03 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005786 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton."
+  ],
+  "steps": [
+   "Open work order S2-48477.",
+   "Open the Finance tab."
+  ],
+  "exp": {
+   "1": [
+    "Work order S2-48477 opens."
+   ],
+   "2": [
+    "The tax name, the tax amount and the total are the same as in st-10005786-02-finance-tab.png."
+   ]
+  }
+ },
+ {
+  "id": "10005791",
+  "item": "371154",
+  "title": "In the Customer window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings'.",
+   "Have a customer created for this test, \"ST-REL-7 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of a customer created for this test, \"ST-REL-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Close the window without saving."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "Edit Customer opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005792",
+  "item": "371155",
+  "title": "In the Vendor window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings'.",
+   "Have a vendor created for this test, \"ST-REL-8 Vendor\", in Canada."
+  ],
+  "steps": [
+   "Click Parts in the top menu, then Vendors in the left menu.",
+   "Click the row of the vendor created for this test, \"ST-REL-8 Vendor\", then the edit icon on its page (the \"Edit Vendor\" window opens).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Close the window without saving."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "Edit Vendor opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005793",
+  "item": "371156",
+  "title": "In the Location window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'App Settings' and can edit locations, the organization and IBS settings."
+  ],
+  "steps": [
+   "Open Settings → Locations (click your location name and initials at the top right, then Settings, then Locations in the left menu).",
+   "Click the edit icon at the right of a location's row (the \"Edit Location\" window opens).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Close the window without saving."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "The location window opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005794",
+  "item": "371157",
+  "title": "In the Remit To address window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'App Settings' and can edit locations, the organization and IBS settings."
+  ],
+  "steps": [
+   "Open Settings → Locations (click your location name and initials at the top right, then Settings, then Locations in the left menu) and click the edit icon at the right of a location's row (the \"Edit Location\" window opens).",
+   "Pick \"Custom Address\" in the Remit To field (a \"Remit To Address\" block with its own fields opens in the window).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Close the window without saving."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "The Remit To address window opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005795",
+  "item": "371158",
+  "title": "In the Organization window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'App Settings' and can edit locations, the organization and IBS settings."
+  ],
+  "steps": [
+   "Open Settings → Settings (click your location name and initials at the top right, then Settings, then Settings in the left menu).",
+   "Stay on the Organization tab; its fields are open for editing.",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Leave the page without clicking \"Save Details\"."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "The organization window opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005796",
+  "item": "371159",
+  "title": "In the IBS Remit To window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'App Settings' and can edit locations, the organization and IBS settings.",
+   "The organization uses IBS, so the IBS Remit To window can be opened."
+  ],
+  "steps": [
+   "Open Settings → IBS (click your location name and initials at the top right, then Settings, then IBS in the left menu, under INTEGRATIONS).",
+   "Click the edit icon beside \"IBS Remit To Address\" (its fields open for editing).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Click \"Cancel\" (nothing is saved)."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "The IBS Remit To window opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005797",
+  "item": "371160",
+  "title": "Windows outside Ship To keep today's closing behavior",
+  "pre": [
+   "Sign in on staging as \"ST-S-10005797 Tester\", whose role \"ST-S-10005797 Role\" has exactly 'Customers → View' and 'Customers → Create & Edit'.",
+   "Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).",
+   "Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a \"Ship To\" field).",
+   "Use the same user and the same location as the attached \"before\" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.",
+   "Have the customer \"ST-S-10005797 Customer\" with an asset \"ST-S-10005797 Unit\", set up on staging before Ship To reached it.",
+   "The attached picture st-10005797-02-edit-asset-after-close.png shows what happened on staging before Ship To reached it when \"ST-S-10005797 change\" was typed in Notes of Edit Asset and the close X was clicked.",
+   "\"Before\" pictures (staging, taken before Ship To reached it)",
+   "pictures: staging-before-2026-12-22",
+   "What happens right after clicking the close X of Edit Asset with unsaved Notes, before Ship To - taken 2026-12-22 12:08:55 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005797 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton."
+  ],
+  "steps": [
+   "Open asset \"ST-S-10005797 Unit\".",
+   "Open Edit Asset.",
+   "Type \"ST-S-10005797 change\" in Notes.",
+   "Click the close X."
+  ],
+  "exp": {
+   "1": [
+    "The asset page opens."
+   ],
+   "2": [
+    "The Edit Asset window opens."
+   ],
+   "3": [
+    "Notes shows the text."
+   ],
+   "4": [
+    "The window behaves as in st-10005797-02-edit-asset-after-close.png: it asks or closes in the same way."
+   ]
+  }
+ },
+ {
+  "id": "10005798",
+  "item": "371161",
+  "title": "The Work Orders list shows no Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-REL-14 Shop\", with a saved Ship To address \"ST-REL-14 Yard\" at 1714 Ellis Street, Kelowna, British Columbia V1Y 9M4.",
+   "Have an Estimate work order for \"ST-REL-14 Shop\" created for this test with Ship To \"ST-REL-14 Yard\" (work order ST-REL-14)."
+  ],
+  "steps": [
+   "Click Work Orders in the top menu, click the \"All\" tab, clear the filters if any is set (for example \"Status: Invoiced\"), then click \"Search\" and type the number of work order ST-REL-14 (the list shows one page at a time)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-REL-14 is listed with \"ST-REL-14 Shop\".",
+    "No column or line shows \"ST-REL-14 Yard\" or a Ship To."
+   ]
+  }
+ },
+ {
+  "id": "10005799",
+  "item": "371162",
+  "title": "Board View and Tech View show no Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', and can open Board View and Tech View.",
+   "Have a customer created for this test, \"ST-REL-15 Shop\", with a saved Ship To address \"ST-REL-15 Yard\" at 1715 Ellis Street, Kelowna, British Columbia V1Y 9M5.",
+   "Have an In Progress work order for \"ST-REL-15 Shop\" created for this test with Ship To \"ST-REL-15 Yard\", assigned to a technician (work order ST-REL-15)."
+  ],
+  "steps": [
+   "Click Work Orders in the top menu, then the \"Board View\" icon button at the top right, then the \"All\" tab; clear the filters if any is set (for example \"Status: Invoiced\") and type the number of work order ST-REL-15 in Search.",
+   "Click the \"Tech View\" icon button at the top right of the Work Orders page , then the \"All\" tab; type the number of work order ST-REL-15 in Search and find the assigned technician."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-REL-15's card shows \"ST-REL-15 Shop\" and no Ship To or \"ST-REL-15 Yard\"."
+   ],
+   "2": [
+    "Work order ST-REL-15 shows with no Ship To or \"ST-REL-15 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005934",
+  "item": "396628",
+  "title": "The Customers list opens and searches with a customer that has a default Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-REL-16 Shop\", whose default Ship To is its saved address \"ST-REL-16 Yard\" (1016 Water Street, Kelowna, British Columbia V1Y 1Z6)."
+  ],
+  "steps": [
+   "Click Customers in the top menu.",
+   "Type \"ST-REL-16\" in the search box.",
+   "Click \"ST-REL-16 Shop\"."
+  ],
+  "exp": {
+   "1": [
+    "The Customers list loads and shows customers, with no error message."
+   ],
+   "2": [
+    "The list shows \"ST-REL-16 Shop\", with no error message."
+   ],
+   "3": [
+    "The customer page of \"ST-REL-16 Shop\" opens and its left card shows \"Ship To\" with \"ST-REL-16 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005787",
+  "item": "396645",
+  "title": "On release day existing work orders read This customer",
+  "pre": [
+   "Sign in on staging as \"ST-S-10005787 Tester\", whose role \"ST-S-10005787 Role\" has exactly 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).",
+   "Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a \"Ship To\" field).",
+   "Use the same user and the same location as the attached \"before\" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.",
+   "Have work order S2-48472 for \"ST-S-10005787 Customer\", set up on staging before Ship To reached it.",
+   "The attached picture st-10005787-02-customer-card.png shows work order S2-48472's Customer card (left side of the work order) before Ship To reached staging.",
+   "\"Before\" pictures (staging, taken before Ship To reached it)",
+   "pictures: staging-before-2026-12-22",
+   "Work order S2-48472 for ST-S-10005787 Customer: the customer card at the left (Customer, Contact, Phone, Authorizer, Bill To) as it shows before Ship To; today it has no expand control - taken 2026-12-22 11:55:32 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005787 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton."
+  ],
+  "steps": [
+   "Open work order S2-48472.",
+   "Expand the Customer card."
+  ],
+  "exp": {
+   "1": [
+    "Work order S2-48472 opens."
+   ],
+   "2": [
+    "A \"Ship To\" field under Bill To reads \"This customer\".",
+    "Every other field matches st-10005787-02-customer-card.png."
+   ]
+  }
+ },
+ {
+  "id": "10005788",
+  "item": "396646",
+  "title": "On release day no customer has saved Ship To addresses",
+  "pre": [
+   "Sign in on staging as \"ST-S-10005788 Tester\", whose role \"ST-S-10005788 Role\" has exactly 'Customers → View' and 'Customers → Create & Edit'.",
+   "Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).",
+   "Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a \"Ship To\" field).",
+   "Have the customer \"ST-S-10005788 Customer\", set up on staging before Ship To reached it.",
+   "Staging records",
+   "pictures: staging-before-2026-12-22 (records only; no picture is needed)"
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S-10005788 Customer\".",
+   "Click \"Edit Customer\".",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The left card shows no \"Ship To\" line."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The list shows only \"ST-S-10005788 Customer\" (\"This customer\") and \"Add Address\"."
+   ]
+  }
+ },
+ {
+  "id": "10005789",
+  "item": "396647",
+  "title": "On release day the Sales Tax report's Ship To column is blank",
+  "pre": [
+   "Sign in on staging as \"ST-S-10005789 Tester\", whose role \"ST-S-10005789 Role\" has exactly 'Customers → View', 'Reports → Page Access', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).",
+   "Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a \"Ship To\" field).",
+   "Use the same user and the same location as the attached \"before\" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.",
+   "Have two invoices for the customer \"ST-S-10005789 Customer\", S2-48473 and S2-48474 ($116.03 each, GST $5.53), dated Dec 22, 2026 and paid in full in cash the same day, made on staging before Ship To reached it (the report lists only paid and partially paid invoices).",
+   "The attached picture st-10005789-02-sales-tax-report.png shows the Sales Tax report before Ship To reached staging, for 12/01/2026 to 12/22/2026, searched for \"ST-S-10005789\".",
+   "\"Before\" pictures (staging, taken before Ship To reached it)",
+   "pictures: staging-before-2026-12-22",
+   "Reports → Sales Tax Collected, Invoices view, date range 12/01/2026 to 12/22/2026, searched for ST-S-10005789: the two paid invoices of ST-S-10005789 Customer (S2-48473 and S2-48474, $116.03 each, paid in cash 12:01 UTC), before Ship To - taken 2026-12-22 12:05:05 UTC on staging v26.50.4-9ad9e84, signed in as ST-S-10005789 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton."
+  ],
+  "steps": [
+   "Open Reports → Sales Tax Collected.",
+   "Set the report's date range to 12/01/2026 to 12/22/2026.",
+   "Type \"ST-S-10005789\" in the report's search."
+  ],
+  "exp": {
+   "1": [
+    "The Sales Tax Collected report opens."
+   ],
+   "2": [
+    "The report lists invoices for that range."
+   ],
+   "3": [
+    "A \"Ship To\" column sits right after Customer and is blank on both \"ST-S-10005789 Customer\" invoices.",
+    "Every other column of those two rows matches st-10005789-02-sales-tax-report.png."
+   ]
+  }
+ },
+ {
+  "id": "10005790",
+  "item": "396648",
+  "title": "Invoices made before the release never print a Ship To",
+  "pre": [
+   "Sign in on staging as \"ST-S-10005790 Tester\", whose role \"ST-S-10005790 Role\" has exactly 'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).",
+   "Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a \"Ship To\" field).",
+   "Use the same user and the same location as the attached \"before\" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.",
+   "Have invoice INV-S2-48475 for \"ST-S-10005790 Customer\", made on staging before Ship To reached it.",
+   "The attached picture st-10005790-02-invoice-pdf-modern.png is invoice INV-S2-48475's PDF opened before Ship To reached staging.",
+   "\"Before\" pictures (staging, taken before Ship To reached it)",
+   "pictures: staging-before-2026-12-22",
+   "Invoice PDF of work order S2-48475 (ST-S-10005790 Customer), document design setting modern, page 1 - taken 2026-12-22 10:37:06 UTC on staging v26.50.3-b388dda, signed in as ST-S-10005790 Tester, location Staging Heavy Duty - 9919, app time zone America/Edmonton (Mountain Time), browser time zone America/Edmonton."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S-10005790 Customer\".",
+   "Open the Invoices tab.",
+   "Open the PDF of invoice INV-S2-48475."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "Invoice INV-S2-48475 is listed."
+   ],
+   "3": [
+    "No Ship To block or banner prints.",
+    "The PDF matches st-10005790-02-invoice-pdf-modern.png."
+   ]
+  }
+ }
+]

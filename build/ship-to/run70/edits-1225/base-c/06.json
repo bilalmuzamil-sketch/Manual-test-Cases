@@ -1,0 +1,1319 @@
+[
+ {
+  "id": "10005636",
+  "item": "371019",
+  "title": "The work order Ship To list shows every address with its tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-S6-1 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S6-1 Shop\", with two saved Ship To addresses with Taxes \"ST-S6-1 HST\": \"ST-S6-1 Lake Yard\" at 601 Pandosy Street, Kelowna, British Columbia V1Y 1C1, and \"ST-S6-1 Spokane Yard\" at 601 Division Street, Spokane, Washington 99202, United States.",
+   "Have an Estimate work order for \"ST-S6-1 Shop\" created for this test whose Ship To is \"ST-S6-1 Lake Yard\" (work order ST-S6-1)."
+  ],
+  "steps": [
+   "Open work order ST-S6-1 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S6-1 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The first row reads \"ST-S6-1 Shop\" with \"This customer\" under it.",
+    "\"ST-S6-1 Lake Yard\" reads \"Kelowna, BC · ST-S6-1 HST (12%)\" under its name and has a check mark.",
+    "\"ST-S6-1 Spokane Yard\" reads \"Spokane, WA · ST-S6-1 HST (12%)\" under its name.",
+    "A divider, then \"Add Address\" is the last row."
+   ]
+  }
+ },
+ {
+  "id": "10005637",
+  "item": "371020",
+  "title": "A long saved address name ends in dots and its tax still shows",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-S6-2 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S6-2 Shop\", with two saved Ship To addresses with Taxes \"ST-S6-2 HST\": \"ST-S6-2 Okanagan Lakeshore Heavy Equipment Marshalling Yard North Gate\" at 602 Pandosy Street, Kelowna, British Columbia V1Y 1C2, and \"ST-S6-2_OKANAGANLAKESHOREHEAVYEQUIPMENTMARSHALLINGYARD&'\"#\" (its last four characters are &, ', \" and #) at 702 Pandosy Street, Kelowna, British Columbia V1Y 1C3 (no spaces, with special characters).",
+   "Have an Estimate work order for \"ST-S6-2 Shop\" created for this test (work order ST-S6-2)."
+  ],
+  "steps": [
+   "Open work order ST-S6-2 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S6-2 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "Each long name stays on one line and ends in \"…\".",
+    "The line under each name wraps if needed, so \"ST-S6-2 HST (12%)\" shows in full on both rows.",
+    "No row overlaps the next one and the list does not scroll sideways."
+   ]
+  }
+ },
+ {
+  "id": "10005638",
+  "item": "371021",
+  "title": "Typing three letters in Name lists other customers' addresses",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-3 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-3 Zorvane Haulage\", with its own address 603 Pandosy Street, Kelowna, British Columbia V1Y 1C4.",
+   "Have an Estimate work order for \"ST-S6-3 Shop\" created for this test (work order ST-S6-3)."
+  ],
+  "steps": [
+   "Open work order ST-S6-3 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"zor\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S6-3 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "Suggestions open under Name, headed \"From other customers\".",
+    "\"ST-S6-3 Zorvane Haulage\" is suggested.",
+    "No other field of the window changed."
+   ]
+  }
+ },
+ {
+  "id": "10005639",
+  "item": "371022",
+  "title": "Fewer than three letters show no suggestions",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-4 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-4 Zorvix Freight\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-4 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"zo\" in Name and wait a moment.",
+   "Type \" \" (a space) after it, so Name reads \"zo \", and wait a moment.",
+   "Type \"r\", so Name reads \"zo r\", and wait a moment.",
+   "Replace Name with \"zor\" and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "No suggestions show."
+   ],
+   "6": [
+    "No suggestions show: spaces do not count."
+   ],
+   "7": [
+    "No suggestions show: \"zo r\" matches no word start."
+   ],
+   "8": [
+    "\"ST-S6-4 Zorvix Freight\" is suggested under \"From other customers\"."
+   ]
+  }
+ },
+ {
+  "id": "10005640",
+  "item": "371023",
+  "title": "Name suggestions match the start of a word in a customer's name",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-5 Shop\", in Canada.",
+   "Have seven other customers created for this test, each with its own full address: \"ST-S6-5 Qorvex-Lumtra\", \"ST-S6-5 Wendal/Pirok\", \"ST-S6-5 Hask&Trimo\", \"ST-S6-5 Jolba,Venix\", \"ST-S6-5 Mardo.Kestil\", \"ST-S6-5 (Fennor) Yards\" and \"ST-S6-5 Bradsonix\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-5 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"LUMT\" in Name and wait a moment.",
+   "Replace Name with \"pirok\" and wait a moment.",
+   "Replace Name with \"trimo\" and wait a moment.",
+   "Replace Name with \"venix\" and wait a moment.",
+   "Replace Name with \"kestil\" and wait a moment.",
+   "Replace Name with \"fennor\" and wait a moment.",
+   "Replace Name with \"sonix\" and wait a moment.",
+   "Replace Name with \"bradso\" and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-5 Qorvex-Lumtra\" is suggested (after a hyphen, capitals ignored)."
+   ],
+   "6": [
+    "\"ST-S6-5 Wendal/Pirok\" is suggested (after a slash)."
+   ],
+   "7": [
+    "\"ST-S6-5 Hask&Trimo\" is suggested (after an ampersand)."
+   ],
+   "8": [
+    "\"ST-S6-5 Jolba,Venix\" is suggested (after a comma)."
+   ],
+   "9": [
+    "\"ST-S6-5 Mardo.Kestil\" is suggested (after a period)."
+   ],
+   "10": [
+    "\"ST-S6-5 (Fennor) Yards\" is suggested (after an opening parenthesis)."
+   ],
+   "11": [
+    "Nothing is suggested: \"sonix\" is inside the word \"Bradsonix\", not at its start."
+   ],
+   "12": [
+    "\"ST-S6-5 Bradsonix\" is suggested."
+   ]
+  }
+ },
+ {
+  "id": "10005641",
+  "item": "371024",
+  "title": "Name suggestions never search streets or cities, or this customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-6 Pelvarno Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-6 Pelvarno Fleet\", whose own address is 606 Vextromor Road, Quilmabay, British Columbia V1Y 1C6."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-6 Pelvarno Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"vextro\" in Name and wait a moment.",
+   "Replace Name with \"quilma\" and wait a moment.",
+   "Replace Name with \"pelvar\" and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "Nothing is suggested: streets are not searched."
+   ],
+   "6": [
+    "Nothing is suggested: cities are not searched."
+   ],
+   "7": [
+    "\"ST-S6-6 Pelvarno Fleet\" is suggested.",
+    "\"ST-S6-6 Pelvarno Shop\", the customer being edited, is not suggested."
+   ]
+  }
+ },
+ {
+  "id": "10005642",
+  "item": "371025",
+  "title": "At most five suggestions, customers A to Z, main address first",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-7 Shop\", in Canada.",
+   "Have three other customers created for this test, each with its own full address: \"ST-S6-7 Plovric Alpha\", \"ST-S6-7 Plovric Beta\" and \"ST-S6-7 Plovric Gamma\".",
+   "\"ST-S6-7 Plovric Alpha\" has two saved Ship To addresses, \"B Yard\" (607 Pandosy Street, Kelowna, British Columbia V1Y 1D7) and \"A Yard\" (707 Pandosy Street, Kelowna, British Columbia V1Y 1E7). \"ST-S6-7 Plovric Beta\" has one, \"C Yard\" (807 Pandosy Street, Kelowna, British Columbia V1Y 1F7). That makes 6 matching addresses."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"plovric\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "Exactly 5 suggestions show, in this order: \"ST-S6-7 Plovric Alpha\", \"ST-S6-7 Plovric Alpha · A Yard\", \"ST-S6-7 Plovric Alpha · B Yard\", \"ST-S6-7 Plovric Beta\", \"ST-S6-7 Plovric Beta · C Yard\".",
+    "\"ST-S6-7 Plovric Gamma\", the sixth match, is not shown."
+   ]
+  }
+ },
+ {
+  "id": "10005643",
+  "item": "371026",
+  "title": "Each suggestion shows the customer in bold and the address in gray",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-S6-8 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S6-8 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-8 Trelvigo Marine\", whose own address is 608 Pandosy Street, Kelowna, British Columbia V1Y 1G8, and which has a saved Ship To address \"Drop Ship Location\" at 422 Macaw Avenue, Vancouver, British Columbia V5K 1G8 with Taxes \"ST-S6-8 HST\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-8 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"trelv\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "The first suggestion's line 1 reads \"ST-S6-8 Trelvigo Marine\" in bold; its line 2, in gray, reads \"608 Pandosy Street, Kelowna, BC\" with no tax.",
+    "The second suggestion's line 1 reads \"ST-S6-8 Trelvigo Marine · Drop Ship Location\"; its line 2, in gray, reads \"422 Macaw Avenue, Vancouver, BC · Tax: ST-S6-8 HST (12%)\"."
+   ]
+  }
+ },
+ {
+  "id": "10005644",
+  "item": "371027",
+  "title": "A long suggestion cuts line 1 with dots and wraps line 2",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-9 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-9 Brovantis Okanagan Valley Commercial Transport and Heavy Haul Limited Partnership\", whose own address is 6090 Okanagan Valley Industrial Park Boulevard Northeast Building Fourteen Loading Dock South Entrance, Kelowna, British Columbia V1Y 1H9."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-9 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"brovan\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "Line 1 stays on one line and ends in \"…\".",
+    "Line 2 wraps onto more lines and shows the whole address, ending in \"Kelowna, BC\"."
+   ]
+  }
+ },
+ {
+  "id": "10005645",
+  "item": "371028",
+  "title": "Picking a saved-address suggestion fills every field and its tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-S6-10 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S6-10 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-10 Abvorne Harvesting\", with a saved Ship To address \"Drop Ship Location\" at 422 Macaw Avenue, Address 2 \"Dock 3\", Vancouver, British Columbia V5K 2J1, Contact Phone 604-555-0110, Taxes \"ST-S6-10 HST\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-10 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"abvo\" in Name and wait a moment.",
+   "Click that suggestion.",
+   "Change City to \"Burnaby\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-10 Abvorne Harvesting · Drop Ship Location\" is suggested."
+   ],
+   "6": [
+    "Name reads \"Drop Ship Location\".",
+    "Address 1 \"422 Macaw Avenue\", Address 2 \"Dock 3\", City \"Vancouver\", State/Province \"British Columbia\", ZIP/Postal Code \"V5K 2J1\", Country \"Canada\" and the Contact Phone are filled in.",
+    "Taxes reads \"ST-S6-10 HST (12%)\".",
+    "A gray line under Name reads \"Copied from ST-S6-10 Abvorne Harvesting. Edit anything; ST-S6-10 Abvorne Harvesting won't change.\""
+   ],
+   "7": [
+    "City reads \"Burnaby\": the fields stay editable. The \"Copied from\" line still shows."
+   ]
+  }
+ },
+ {
+  "id": "10005646",
+  "item": "371029",
+  "title": "Picking a customer's main address uses its name and brings no tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-11 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-11 Calverdo Logistics\", whose own address is 611 Pandosy Street, Kelowna, British Columbia V1Y 2K1, with its Taxes set in Edit Customer to any tax other than \"Default Tax Settings\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-11 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"calver\" in Name and wait a moment.",
+   "Click that suggestion.",
+   "Clear Name."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-11 Calverdo Logistics\" is suggested."
+   ],
+   "6": [
+    "Name reads \"ST-S6-11 Calverdo Logistics\".",
+    "Address 1 \"611 Pandosy Street\", City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 2K1\" are filled in.",
+    "Taxes reads \"Default Tax Settings\": a main address brings no tax."
+   ],
+   "7": [
+    "The \"Copied from ST-S6-11 Calverdo Logistics\" line goes away."
+   ]
+  }
+ },
+ {
+  "id": "10005647",
+  "item": "371030",
+  "title": "A copied address on a work order is a one-off and takes its tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%.",
+   "Have a tax created for this test, \"ST-S6-12 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S6-12 Shop\", in Canada, with Taxes on \"Default Tax Settings\" and no saved Ship To addresses.",
+   "Have another customer created for this test, \"ST-S6-12 Dravelle Farms\", with a saved Ship To address \"Grain Yard\" at 612 Pandosy Street, Kelowna, British Columbia V1Y 2K2 with Taxes \"ST-S6-12 HST\".",
+   "Have an Estimate work order for \"ST-S6-12 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies (work order ST-S6-12)."
+  ],
+  "steps": [
+   "Open work order ST-S6-12 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Untick \"Save to this customer's Ship To addresses\".",
+   "Type \"drav\" in Name and wait a moment.",
+   "Click that suggestion.",
+   "Click \"Save\".",
+   "Click the Finance tab.",
+   "Open the customer page of \"ST-S6-12 Dravelle Farms\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S6-12 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "The box is unticked."
+   ],
+   "6": [
+    "\"ST-S6-12 Dravelle Farms · Grain Yard\" is suggested."
+   ],
+   "7": [
+    "Every field is filled and Taxes reads \"ST-S6-12 HST (12%)\"."
+   ],
+   "8": [
+    "The field reads \"Grain Yard\" with \"612 Pandosy Street, Kelowna\" under it.",
+    "A toast reads \"Tax changed to ST-S6-12 HST (12%).\""
+   ],
+   "9": [
+    "The estimate's tax is $12.00 (12% of $100.00) and the total is $112.00 ($100.00 + $12.00)."
+   ],
+   "10": [
+    "The customer page opens."
+   ],
+   "11": [
+    "The Edit Customer window opens."
+   ],
+   "12": [
+    "\"Grain Yard\" is still listed at 612 Pandosy Street with its tax: the other customer did not change."
+   ]
+  }
+ },
+ {
+  "id": "10005648",
+  "item": "371031",
+  "title": "A copied address with the box ticked is saved to this customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-13 Shop\", in Canada, with no saved Ship To addresses.",
+   "Have another customer created for this test, \"ST-S6-13 Ostrelli Timber\", with a saved Ship To address \"Mill Gate\" at 613 Pandosy Street, Kelowna, British Columbia V1Y 2K3.",
+   "Have an Estimate work order for \"ST-S6-13 Shop\" created for this test (work order ST-S6-13)."
+  ],
+  "steps": [
+   "Open work order ST-S6-13 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ostrel\" in Name and wait a moment.",
+   "Click that suggestion.",
+   "Click \"Save\".",
+   "Open the customer page of \"ST-S6-13 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S6-13 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens with the save box ticked."
+   ],
+   "5": [
+    "\"ST-S6-13 Ostrelli Timber · Mill Gate\" is suggested."
+   ],
+   "6": [
+    "Every field is filled from it."
+   ],
+   "7": [
+    "The field reads \"Mill Gate\"."
+   ],
+   "8": [
+    "The customer page opens."
+   ],
+   "9": [
+    "The Edit Customer window opens."
+   ],
+   "10": [
+    "\"Mill Gate\" is listed as a saved address of \"ST-S6-13 Shop\"."
+   ]
+  }
+ },
+ {
+  "id": "10005649",
+  "item": "371032",
+  "title": "A copy in Edit Customer is held and dropped when the window is closed unsaved",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-14 Shop\", in Canada, with no saved Ship To addresses.",
+   "Have another customer created for this test, \"ST-S6-14 Ruvelton Grain\", with a saved Ship To address \"Silo Road\" at 614 Pandosy Street, Kelowna, British Columbia V1Y 2K4."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-14 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ruvel\" in Name and wait a moment.",
+   "Click that suggestion.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the close X in the Edit Customer window's header.",
+   "Click \"Close\" in the \"Confirmation\" window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-14 Ruvelton Grain · Silo Road\" is suggested."
+   ],
+   "6": [
+    "Every field is filled from it."
+   ],
+   "7": [
+    "\"Silo Road\" is listed in the Ship To list."
+   ],
+   "8": [
+    "A confirmation asks \"Are you sure you want to close this dialog?\"."
+   ],
+   "9": [
+    "The Edit Customer window closes."
+   ],
+   "10": [
+    "The Edit Customer window opens."
+   ],
+   "11": [
+    "\"Silo Road\" is not listed: nothing was saved."
+   ]
+  }
+ },
+ {
+  "id": "10005650",
+  "item": "371033",
+  "title": "Editing a copied address never changes the other customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-15 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-15 Quenmar Docks\", with a saved Ship To address \"Pier 2\" at 615 Pandosy Street, Kelowna, British Columbia V1Y 2K5."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-15 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"quenm\" in Name and wait a moment.",
+   "Click that suggestion.",
+   "Change Name to \"ST-S6-15 Pier 2 Copy\".",
+   "Change Address 1 to \"715 Pandosy Street\".",
+   "Click \"Save\" in the Add Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open the customer page of \"ST-S6-15 Quenmar Docks\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-15 Quenmar Docks · Pier 2\" is suggested."
+   ],
+   "6": [
+    "Every field is filled from it."
+   ],
+   "7": [
+    "Name reads \"ST-S6-15 Pier 2 Copy\"."
+   ],
+   "8": [
+    "Address 1 reads \"715 Pandosy Street\"."
+   ],
+   "9": [
+    "\"ST-S6-15 Pier 2 Copy\" is listed."
+   ],
+   "10": [
+    "The window closes."
+   ],
+   "11": [
+    "The customer page opens."
+   ],
+   "12": [
+    "The Edit Customer window opens."
+   ],
+   "13": [
+    "\"Pier 2\" is listed, still at 615 Pandosy Street: the other customer did not change."
+   ]
+  }
+ },
+ {
+  "id": "10005651",
+  "item": "371034",
+  "title": "Enter or Tab keeps the typed Name and closes the suggestions",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-16 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-16 Halvorin Haul\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-16 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"halvo\" in Name and wait a moment.",
+   "Press Enter.",
+   "Type \"r\", so Name reads \"halvor\", and wait a moment.",
+   "Press Tab."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "The suggestions open and none is highlighted."
+   ],
+   "6": [
+    "The suggestions close and Name still reads \"halvo\"; no other field is filled."
+   ],
+   "7": [
+    "The suggestions open again."
+   ],
+   "8": [
+    "The suggestions close, Name still reads \"halvor\" and the cursor moves to the next field."
+   ]
+  }
+ },
+ {
+  "id": "10005652",
+  "item": "371035",
+  "title": "Arrow keys highlight a suggestion and Enter picks it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-17 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-17 Kemrado Trucking\", with its own full address 617 Pandosy Street, Kelowna, British Columbia V1Y 2K7."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-17 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"kemra\" in Name and wait a moment.",
+   "Press Arrow Down.",
+   "Press Enter."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-17 Kemrado Trucking\" is suggested, not highlighted."
+   ],
+   "6": [
+    "\"ST-S6-17 Kemrado Trucking\" is highlighted."
+   ],
+   "7": [
+    "The suggestion is picked: Name reads \"ST-S6-17 Kemrado Trucking\" and Address 1 reads \"617 Pandosy Street\"."
+   ]
+  }
+ },
+ {
+  "id": "10005653",
+  "item": "371036",
+  "title": "Escape closes the suggestions, not the Add Address window",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-18 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-18 Pimsoro Lines\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-18 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"pimso\" in Name and wait a moment.",
+   "Press Escape."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "The suggestions open."
+   ],
+   "6": [
+    "The suggestions close.",
+    "The Add Address window stays open with Name reading \"pimso\"."
+   ]
+  }
+ },
+ {
+  "id": "10005654",
+  "item": "371037",
+  "title": "Another customer's address at this customer's own place is not suggested",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-19 Shop\", in Canada, with a saved Ship To address \"ST-S6-19 Yard\" at 619 Pandosy Street, Kelowna, British Columbia V1Y 2K9.",
+   "Have another customer created for this test, \"ST-S6-19 Velmora Freight\", with two saved Ship To addresses: \"Same Yard\" at \"619 PANDOSY street\", Kelowna, British Columbia \"V1Y2K9\", and \"Other Yard\" at 719 Pandosy Street, Kelowna, British Columbia V1Y 2L9."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-19 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"velmo\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-19 Velmora Freight · Other Yard\" is suggested.",
+    "\"ST-S6-19 Velmora Freight · Same Yard\" is not suggested: it is at the same street, city and ZIP/Postal as \"ST-S6-19 Yard\", which this customer already has."
+   ]
+  }
+ },
+ {
+  "id": "10005655",
+  "item": "371038",
+  "title": "A customer whose main address has no postal code is not suggested",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-20 Shop\", in Canada.",
+   "Have two other customers created for this test: \"ST-S6-20 Nozarel Fleet\", whose own address has no ZIP/Postal Code, and \"ST-S6-20 Nozarel Yards\", whose own address is complete (620 Pandosy Street, Kelowna, British Columbia V1Y 2M1)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-20 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"nozar\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-20 Nozarel Yards\" is suggested.",
+    "\"ST-S6-20 Nozarel Fleet\" is not suggested: its main address has no postal code."
+   ]
+  }
+ },
+ {
+  "id": "10005657",
+  "item": "371039",
+  "title": "Without Work orders Create & Edit a copied address brings no tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-S6-22 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S6-22 Shop\", in Canada.",
+   "Have another customer created for this test, \"ST-S6-22 Zelvanto Marine\", with a saved Ship To address \"Boat Yard\" at 622 Pandosy Street, Kelowna, British Columbia V1Y 2M2 with Taxes \"ST-S6-22 HST\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-22 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"zelvan\" in Name and wait a moment.",
+   "Click that suggestion."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-22 Zelvanto Marine · Boat Yard\" is suggested."
+   ],
+   "6": [
+    "Name, Address 1, City, State/Province and ZIP/Postal Code are filled in.",
+    "Taxes stays on \"Default Tax Settings\", disabled: the copy brought no tax."
+   ]
+  }
+ },
+ {
+  "id": "10005659",
+  "item": "371245",
+  "title": "Another organization's customers are never suggested",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a second organization you can sign in to, with a customer named \"ST-S6-24 Wexmoral Other Org\" that has a full address.",
+   "In the organization under test, have a customer created for this test, \"ST-S6-24 Shop\", in Canada, and another customer \"ST-S6-24 Wexmoral Fleet\" with a full address."
+  ],
+  "steps": [
+   "In the organization under test, open the customer page of \"ST-S6-24 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"wexmor\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-24 Wexmoral Fleet\" is suggested.",
+    "\"ST-S6-24 Wexmoral Other Org\" is not suggested."
+   ]
+  }
+ },
+ {
+  "id": "10005660",
+  "item": "371246",
+  "title": "A saved address with no tax shows its city line in the list",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-S6-25 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-S6-25 Shop\", with two saved Ship To addresses: \"ST-S6-25 Yard\" at 625 Pandosy Street, Kelowna, British Columbia V1Y 2M5 with Taxes \"Default Tax Settings\", and \"ST-S6-25 Lake Yard\" at 725 Pandosy Street, Kelowna, British Columbia V1Y 2M6 with Taxes \"ST-S6-25 HST\".",
+   "Have an Estimate work order for \"ST-S6-25 Shop\" created for this test (work order ST-S6-25)."
+  ],
+  "steps": [
+   "Open work order ST-S6-25 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S6-25 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "\"ST-S6-25 Lake Yard\" shows \"Kelowna, BC · ST-S6-25 HST (12%)\" under its name.",
+    "\"ST-S6-25 Yard\" shows \"Kelowna, BC\" alone under its name, with no \" · \" and no tax after it."
+   ]
+  }
+ },
+ {
+  "id": "10005800",
+  "item": "371247",
+  "title": "A deleted customer's saved addresses are never suggested",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Customers → Delete'.",
+   "Have three customers created for this test: \"ST-S6-26 Shop\", in Canada; \"ST-S6-26 Gravillon Fleet\", with a saved Ship To address \"Old Yard\" at 1716 Ellis Street, Kelowna, British Columbia V1Y 9M6 and no documents; and \"ST-S6-26 Gravillon Yards\", with a full address of its own, so a match still shows."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-26 Gravillon Fleet\" (Customers in the top menu, then click the name; type it in Search if it is not listed), then click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens); click \"Delete\" in it, then \"Delete\" in the Confirmation window.",
+   "Open the customer page of \"ST-S6-26 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"gravil\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer is deleted."
+   ],
+   "2": [
+    "The customer page opens."
+   ],
+   "3": [
+    "The Edit Customer window opens."
+   ],
+   "4": [
+    "The Ship To list opens."
+   ],
+   "5": [
+    "The Add Address window opens."
+   ],
+   "6": [
+    "\"ST-S6-26 Gravillon Yards\" is suggested.",
+    "\"ST-S6-26 Gravillon Fleet · Old Yard\" of the deleted customer is not suggested."
+   ]
+  }
+ },
+ {
+  "id": "10005656",
+  "item": "371248",
+  "title": "A main address with a region outside its country's list is not suggested",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-21 Shop\", in Canada.",
+   "Have a customer created for this test, \"ST-S6-21 Quorvane Fleet\", whose own address is 621 Pandosy Street, Kelowna, ZIP/Postal Code 99202, Country \"United States\" and State/Province \"British Columbia\" (in New Customer pick Country \"Canada\", pick State/Province \"British Columbia\", then change Country to \"United States\" and save).",
+   "Have a customer created for this test, \"ST-S6-21 Quorvane Yards\", whose own address is complete (721 Pandosy Street, Kelowna, British Columbia V1Y 2M7, Canada), so a match still shows."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-21 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"quorva\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "\"ST-S6-21 Quorvane Yards\" is suggested.",
+    "\"ST-S6-21 Quorvane Fleet\" is not suggested: its State/Province is not one of its country's."
+   ]
+  }
+ },
+ {
+  "id": "10005886",
+  "item": "371249",
+  "title": "The walk-in Counter Sale customer is never suggested",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-27 Shop\", in Canada.",
+   "Make sure the organization's Counter Sale customer has a full address on file (street, city, province and postal code), so only the rule can keep it out.",
+   "Have a customer created for this test, \"ST-S6-27 Counterpoint Haulage\", with a full address of its own, so a match still shows."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-27 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"counte\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "\"ST-S6-27 Counterpoint Haulage\" is suggested.",
+    "The Counter Sale customer is not suggested."
+   ]
+  }
+ },
+ {
+  "id": "10005887",
+  "item": "371250",
+  "title": "A customer whose main address has no street is not suggested",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-28 Shop\", in Canada.",
+   "Have two other customers created for this test: \"ST-S6-28 Strelvano Fleet\", whose own address has City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 2M8\" but no Address 1, and \"ST-S6-28 Strelvano Yards\", whose own address is complete (628 Pandosy Street, Kelowna, British Columbia V1Y 2M9)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-28 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"strelv\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "\"ST-S6-28 Strelvano Yards\" is suggested.",
+    "\"ST-S6-28 Strelvano Fleet\" is not suggested: its main address has no street."
+   ]
+  }
+ },
+ {
+  "id": "10005888",
+  "item": "371251",
+  "title": "Left-out addresses do not use up the five suggestions",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-29 Shop\", in Canada.",
+   "Have six other customers created for this test, none with saved Ship To addresses: \"ST-S6-29 Brovander A\", whose own address has no ZIP/Postal Code, and \"ST-S6-29 Brovander B\", \"C\", \"D\", \"E\" and \"F\" (named \"ST-S6-29 Brovander B\" to \"ST-S6-29 Brovander F\"), each with a complete own address in Kelowna, British Columbia."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S6-29 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"brovan\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Five suggestions show: \"ST-S6-29 Brovander B\", \"C\", \"D\", \"E\" and \"F\", in that order.",
+    "\"ST-S6-29 Brovander A\" is not suggested: its main address has no postal code."
+   ]
+  }
+ },
+ {
+  "id": "10005921",
+  "item": "383936",
+  "title": "A copied address whose Name this customer already uses is refused",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S6-30 Shop\", in Canada, with a saved Ship To address \"ST-S6-30 Grain Yard\" at 630 Ellis Street, Kelowna, British Columbia V1Y 1Z3.",
+   "Have another customer created for this test, \"ST-S6-30 Dravelle Farms\", with a saved Ship To address with the same Name, \"ST-S6-30 Grain Yard\", at 730 Pandosy Street, Kelowna, British Columbia V1Y 2K3.",
+   "Have an Estimate work order for \"ST-S6-30 Shop\" created for this test (work order ST-S6-30)."
+  ],
+  "steps": [
+   "Open work order ST-S6-30 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-S6-30 Drav\" in Name and wait a moment.",
+   "Click the suggestion \"ST-S6-30 Dravelle Farms · ST-S6-30 Grain Yard\".",
+   "Click \"Save\".",
+   "Change Name to \"ST-S6-30 Pandosy Yard\".",
+   "Click \"Save\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S6-30 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens with \"Save to this customer's Ship To addresses\" ticked."
+   ],
+   "5": [
+    "\"ST-S6-30 Dravelle Farms · ST-S6-30 Grain Yard\" is suggested under \"From other customers\"."
+   ],
+   "6": [
+    "Name reads \"ST-S6-30 Grain Yard\" and Address 1 reads \"730 Pandosy Street\"."
+   ],
+   "7": [
+    "\"Name already used\" shows under Name: this customer already has \"ST-S6-30 Grain Yard\".",
+    "The window stays open."
+   ],
+   "8": [
+    "Name shows \"ST-S6-30 Pandosy Yard\"."
+   ],
+   "9": [
+    "The window closes and the \"Ship To\" field reads \"ST-S6-30 Pandosy Yard\" with \"730 Pandosy Street, Kelowna\" under it."
+   ]
+  }
+ },
+ {
+  "id": "10007882",
+  "item": "712482",
+  "title": "A tax that comes with a picked suggestion is not replaced by an earlier tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have two taxes created for this test: \"ST-TP11-2 HST\" at 12% and \"ST-TP11-2 PST\" at 7%.",
+   "Have a customer created for this test, \"ST-TP11-2 Harbor\", in Canada, with a saved Ship To address \"ST-TP11-2 Harbor Yard\" at 622 Quarry Lane, Kelowna, British Columbia V1Y 7B3 with Taxes \"ST-TP11-2 HST\".",
+   "Have a customer created for this test, \"ST-TP11-2 Owner\", with two Estimate work orders created for this test: one whose one-off Ship To is 612 Quarry Lane, Kelowna, British Columbia V1Y 7B2 with Taxes \"ST-TP11-2 HST\", and one whose one-off Ship To is 622 Quarry Lane, Kelowna, British Columbia V1Y 7B3 with Taxes \"ST-TP11-2 PST\".",
+   "Have another customer created for this test, \"ST-TP11-2 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-TP11-2 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card.",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"612 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 7B2\" in ZIP/Postal Code.",
+   "Type \"ST-TP11-2 Harbor\" in Name.",
+   "Click the suggestion \"ST-TP11-2 Harbor · ST-TP11-2 Harbor Yard\".",
+   "Wait about 5 seconds."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Address 1 shows \"612 Quarry Lane\"."
+   ],
+   "6": [
+    "City shows \"Kelowna\"."
+   ],
+   "7": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "8": [
+    "Taxes reads \"ST-TP11-2 HST (12%)\", pre-selected."
+   ],
+   "9": [
+    "Suggestions show under Name, headed \"From other customers\"."
+   ],
+   "10": [
+    "Address 1 reads \"622 Quarry Lane\" and ZIP/Postal Code reads \"V1Y 7B3\".",
+    "Taxes reads \"ST-TP11-2 HST (12%)\", the tax saved on the picked address."
+   ],
+   "11": [
+    "Taxes still reads \"ST-TP11-2 HST (12%)\". It does not change to \"ST-TP11-2 PST (7%)\"."
+   ]
+  }
+ },
+ {
+  "id": "10007892",
+  "item": "712497",
+  "title": "Another customer's address in a different suite is still suggested",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V37-4 Shop\", in Canada, with a saved Ship To address \"ST-V37-4 Suite 100\" at 3704 Pandosy Street, Address 2 \"Suite 100\", Kelowna, British Columbia V1Y 2L4.",
+   "Have another customer created for this test, \"ST-V37-4 Quillon Freight\", with two saved Ship To addresses at the same building, 3704 Pandosy Street, Kelowna, British Columbia V1Y 2L4: \"Same Suite\" with Address 2 \"Suite 100\", and \"Other Suite\" with Address 2 \"Suite 200\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V37-4 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"quill\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "\"ST-V37-4 Quillon Freight · Other Suite\" is suggested.",
+    "\"ST-V37-4 Quillon Freight · Same Suite\" is not suggested: this customer already has that suite."
+   ]
+  }
+ }
+]

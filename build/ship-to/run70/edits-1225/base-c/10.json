@@ -1,0 +1,1346 @@
+[
+ {
+  "id": "10005714",
+  "item": "371088",
+  "title": "Editing an address one open work order uses asks to update it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S10-1 Shop\", with a saved Ship To address \"ST-S10-1 Yard\" at 101 Richter Street, Kelowna, British Columbia V1Y 2T1.",
+   "Have a work order for \"ST-S10-1 Shop\" created for this test in Approved status whose Ship To is \"ST-S10-1 Yard\" (work order ST-S10-1)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-1 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-1 Yard\".",
+   "Change Address 1 to \"111 Richter Street\".",
+   "Click \"Save\" in the Edit Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"111 Richter Street\"."
+   ],
+   "6": [
+    "The window reads \"1 open work order uses ST-S10-1 Yard. Update it too?\"",
+    "It lists \"Work order\" followed by work order ST-S10-1's number.",
+    "Under the list it reads \"Invoiced documents never change.\"",
+    "It offers \"Just The Saved Address\" and \"Update All\"."
+   ]
+  }
+ },
+ {
+  "id": "10005715",
+  "item": "371089",
+  "title": "The update question counts work orders, estimates and part sales in order",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S10-2 Shop\", with a saved Ship To address \"ST-S10-2 Yard\" at 102 Richter Street, Kelowna, British Columbia V1Y 2T2.",
+   "Have four open documents for \"ST-S10-2 Shop\" created for this test, each with Ship To \"ST-S10-2 Yard\": work orders ST-S10-2-1 and ST-S10-2-2 in Approved status, work order ST-S10-2-3 in Estimate status, and part sale ST-S10-2-4."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-2 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-2 Yard\".",
+   "Change Address 1 to \"112 Richter Street\".",
+   "Click \"Save\" in the Edit Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"112 Richter Street\"."
+   ],
+   "6": [
+    "The window reads \"2 open work orders, 1 estimate and 1 part sale use ST-S10-2 Yard. Update them too?\"",
+    "The list shows \"Work order\" with the numbers of ST-S10-2-1 and ST-S10-2-2, \"Estimate\" with the number of ST-S10-2-3, and \"Part sale\" with the number of ST-S10-2-4."
+   ]
+  }
+ },
+ {
+  "id": "10005716",
+  "item": "371090",
+  "title": "The update question names only the kinds present",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S10-3 Shop\", with a saved Ship To address \"ST-S10-3 Yard\" at 103 Richter Street, Kelowna, British Columbia V1Y 2T3.",
+   "Have two Estimate work orders for \"ST-S10-3 Shop\" created for this test, each with Ship To \"ST-S10-3 Yard\" (work orders ST-S10-3-1 and ST-S10-3-2), and no other open document using it."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-3 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-3 Yard\".",
+   "Change Address 1 to \"113 Richter Street\".",
+   "Click \"Save\" in the Edit Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"113 Richter Street\"."
+   ],
+   "6": [
+    "The window reads \"2 open estimates use ST-S10-3 Yard. Update them too?\"",
+    "Both are listed as \"Estimate\" with their numbers."
+   ]
+  }
+ },
+ {
+  "id": "10005717",
+  "item": "371091",
+  "title": "Just The Saved Address leaves open documents on their old copy",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S10-4 Shop\", with a saved Ship To address \"ST-S10-4 Yard\" at 104 Richter Street, Kelowna, British Columbia V1Y 2T4.",
+   "Have an Estimate work order for \"ST-S10-4 Shop\" created for this test whose Ship To is \"ST-S10-4 Yard\" (work order ST-S10-4)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-4 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-4 Yard\".",
+   "Change Address 1 to \"114 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Just The Saved Address\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-S10-4 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"114 Richter Street\"."
+   ],
+   "6": [
+    "The update question shows."
+   ],
+   "7": [
+    "The Edit Address window closes."
+   ],
+   "8": [
+    "The window closes."
+   ],
+   "9": [
+    "Work order ST-S10-4 opens."
+   ],
+   "10": [
+    "The Ship To hint line still reads \"104 Richter Street, Kelowna\"."
+   ]
+  }
+ },
+ {
+  "id": "10005718",
+  "item": "371092",
+  "title": "Update All changes every open document but never an invoiced one",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S10-5 Shop\", with a saved Ship To address \"ST-S10-5 Yard\" at 105 Richter Street, Kelowna, British Columbia V1Y 2T5.",
+   "Have three documents for \"ST-S10-5 Shop\" created for this test, each with Ship To \"ST-S10-5 Yard\": Estimate work order ST-S10-5-1, open part sale ST-S10-5-2, and work order ST-S10-5-3, which is invoiced."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-5 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-5 Yard\".",
+   "Change Address 1 to \"115 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-S10-5-1 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Open part sale ST-S10-5-2 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Open work order ST-S10-5-3 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"115 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"1 open estimate and 1 part sale use ST-S10-5 Yard. Update them too?\"; work order ST-S10-5-3 is not listed."
+   ],
+   "7": [
+    "The Edit Address window closes."
+   ],
+   "8": [
+    "The window closes."
+   ],
+   "9": [
+    "Work order ST-S10-5-1 opens."
+   ],
+   "10": [
+    "The Ship To hint line reads \"115 Richter Street, Kelowna\"."
+   ],
+   "11": [
+    "Part sale ST-S10-5-2 opens."
+   ],
+   "12": [
+    "The Ship To hint line reads \"115 Richter Street, Kelowna\"."
+   ],
+   "13": [
+    "Work order ST-S10-5-3 opens."
+   ],
+   "14": [
+    "The Ship To hint line still reads \"105 Richter Street, Kelowna\": the invoiced work order did not change."
+   ]
+  }
+ },
+ {
+  "id": "10005719",
+  "item": "371093",
+  "title": "Update All moves the tax only where it was the address's old tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have three taxes created for this test: \"ST-S10-6 T0\" at 7%, \"ST-S10-6 T1\" at 12% and \"ST-S10-6 T2\" at 15%.",
+   "Have a customer created for this test, \"ST-S10-6 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S10-6 Yard\" at 106 Richter Street, Kelowna, British Columbia V1Y 2T6.",
+   "Have two Estimate work orders for \"ST-S10-6 Shop\" created for this test, each with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, set up in this order: (1) with the address's Taxes on \"ST-S10-6 T0\", work order ST-S10-6-1 picks \"ST-S10-6 Yard\" (tax $7.00); (2) the address's Taxes is changed to \"ST-S10-6 T1\" with \"Just The Saved Address\"; (3) work order ST-S10-6-2 picks \"ST-S10-6 Yard\" (tax $12.00)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-6 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-6 Yard\".",
+   "Change Taxes to \"ST-S10-6 T2 (15%)\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-S10-6-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Open work order ST-S10-6-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "Taxes reads \"ST-S10-6 T1 (12%)\"."
+   ],
+   "5": [
+    "Taxes reads \"ST-S10-6 T2 (15%)\"."
+   ],
+   "6": [
+    "The question \"2 open estimates use ST-S10-6 Yard. Update them too?\" shows."
+   ],
+   "7": [
+    "The Edit Address window closes."
+   ],
+   "8": [
+    "The window closes."
+   ],
+   "9": [
+    "The tax is now \"ST-S10-6 T2\": $15.00 on $100.00, total $115.00 (its tax was the address's old tax, T1)."
+   ],
+   "10": [
+    "The tax is still \"ST-S10-6 T0\": $7.00, total $107.00 (its tax was not the address's old tax)."
+   ]
+  }
+ },
+ {
+  "id": "10005720",
+  "item": "371094",
+  "title": "Update All writes a Work Order Log entry on each updated work order",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Have a customer created for this test, \"ST-S10-7 Shop\", with a saved Ship To address \"ST-S10-7 Yard\" at 107 Richter Street, Kelowna, British Columbia V1Y 2T7.",
+   "Have two Estimate work orders for \"ST-S10-7 Shop\" created for this test, each with Ship To \"ST-S10-7 Yard\" (work orders ST-S10-7-1 and ST-S10-7-2)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-7 Yard\".",
+   "Change Address 1 to \"117 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-S10-7-1's Work Order Log (type its number in the search box at the top of the page and click its row in the results; if a \"New Line\" window opens by itself, close it with its X, each time it opens; click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\").",
+   "Open work order ST-S10-7-2's Work Order Log (type its number in the search box at the top of the page and click its row in the results; if a \"New Line\" window opens by itself, close it with its X, each time it opens; click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\")."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"117 Richter Street\"."
+   ],
+   "6": [
+    "The update question shows."
+   ],
+   "7": [
+    "The Edit Address window closes."
+   ],
+   "8": [
+    "The window closes."
+   ],
+   "9": [
+    "The newest entry is \"Ship To changed\", from \"ST-S10-7 Yard · 107 Richter Street · Kelowna, British Columbia V1Y 2T7\" to \"ST-S10-7 Yard · 117 Richter Street · Kelowna, British Columbia V1Y 2T7\"."
+   ],
+   "10": [
+    "It has the same \"Ship To changed\" entry."
+   ]
+  }
+ },
+ {
+  "id": "10005721",
+  "item": "371095",
+  "title": "Deleting a saved address leaves each document its copy as a one-off",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S10-8 Shop\", with a saved Ship To address \"ST-S10-8 Yard\" at 108 Richter Street, Kelowna, British Columbia V1Y 2T8.",
+   "Have an Estimate work order for \"ST-S10-8 Shop\" created for this test whose Ship To is \"ST-S10-8 Yard\" (work order ST-S10-8)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-8 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-8 Yard\".",
+   "Click \"Delete\".",
+   "Click \"Delete\" in the Delete Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-S10-8 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "The confirmation reads \"Are you sure you want to delete the Ship To address \"ST-S10-8 Yard\"? Documents that already use it keep it.\""
+   ],
+   "6": [
+    "\"ST-S10-8 Yard\" leaves the list."
+   ],
+   "7": [
+    "The window closes."
+   ],
+   "8": [
+    "Work order ST-S10-8 opens."
+   ],
+   "9": [
+    "The \"Ship To\" field still reads \"ST-S10-8 Yard\" with \"108 Richter Street, Kelowna\" under it."
+   ],
+   "10": [
+    "\"ST-S10-8 Yard\" is listed right after the customer's row as the work order's one-off address, with a check mark and an edit icon."
+   ]
+  }
+ },
+ {
+  "id": "10005722",
+  "item": "371096",
+  "title": "Deleting the customer's default leaves the customer with no default",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S10-9 Shop\", with a saved Ship To address \"ST-S10-9 Yard\" at 109 Richter Street, Kelowna, British Columbia V1Y 2T9, set as its default Ship To, used by no document."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-9 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-9 Yard\".",
+   "Click \"Delete\".",
+   "Click \"Delete\" in the Confirmation window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Create a new work order for \"ST-S10-9 Shop\" (work order ST-S10-9): click Work Orders in the top menu, then \"Create Work Order\", pick the customer and its asset, then \"Save\".",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The left card shows a \"Ship To\" line with \"ST-S10-9 Yard\"."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "The delete confirmation shows."
+   ],
+   "6": [
+    "The Ship To field reads \"This customer\"."
+   ],
+   "7": [
+    "The left card shows no \"Ship To\" line."
+   ],
+   "8": [
+    "Work order ST-S10-9 opens."
+   ],
+   "9": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ]
+  }
+ },
+ {
+  "id": "10005723",
+  "item": "371097",
+  "title": "A document at a location the user cannot reach keeps the old address",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', with access to the test location only.",
+   "Have a second location in the organization that this user cannot access; below it is called the other location.",
+   "Have a customer created for this test, \"ST-S10-10 Shop\", with a saved Ship To address \"ST-S10-10 Yard\" at 1010 Richter Street, Kelowna, British Columbia V1Y 3T1.",
+   "Have two Estimate work orders for \"ST-S10-10 Shop\" created for this test with Ship To \"ST-S10-10 Yard\": work order ST-S10-10-1 at the test location, and work order ST-S10-10-2 at the other location (created by a user who can reach it)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-10 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-10 Yard\".",
+   "Change Address 1 to \"1110 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-S10-10-1 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Sign in as a user who can reach the other location.",
+   "Open work order ST-S10-10-2 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"1110 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"2 open estimates use ST-S10-10 Yard. Update them too?\"",
+    "Work order ST-S10-10-2's line ends in gray text \"(you can't edit it, so it keeps the old address)\". Work order ST-S10-10-1's does not."
+   ],
+   "7": [
+    "The Edit Address window closes."
+   ],
+   "8": [
+    "The window closes."
+   ],
+   "9": [
+    "Work order ST-S10-10-1 opens."
+   ],
+   "10": [
+    "The Ship To hint line reads \"1110 Richter Street, Kelowna\"."
+   ],
+   "11": [
+    "The app opens for that user."
+   ],
+   "12": [
+    "Work order ST-S10-10-2 opens."
+   ],
+   "13": [
+    "The Ship To hint line still reads \"1010 Richter Street, Kelowna\"."
+   ]
+  }
+ },
+ {
+  "id": "10005724",
+  "item": "371098",
+  "title": "When no listed document can be edited Update All is hidden",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit' or 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S10-11 Shop\", with a saved Ship To address \"ST-S10-11 Yard\" at 1011 Richter Street, Kelowna, British Columbia V1Y 3T2.",
+   "Have an Estimate work order for \"ST-S10-11 Shop\" created for this test with Ship To \"ST-S10-11 Yard\" (work order ST-S10-11)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-11 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-11 Yard\".",
+   "Change Address 1 to \"1111 Richter Street\".",
+   "Click \"Save\" in the Edit Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"1111 Richter Street\"."
+   ],
+   "6": [
+    "The question lists work order ST-S10-11 with \"(you can't edit it, so it keeps the old address)\".",
+    "\"Just The Saved Address\" shows; \"Update All\" does not."
+   ]
+  }
+ },
+ {
+  "id": "10005725",
+  "item": "371099",
+  "title": "Editing an address no open document uses saves without asking",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S10-12 Shop\", with a saved Ship To address \"ST-S10-12 Yard\" at 1012 Richter Street, Kelowna, British Columbia V1Y 3T3, used by no open work order or part sale."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S10-12 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-12 Yard\".",
+   "Change Address 1 to \"1112 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-12 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"1112 Richter Street\"."
+   ],
+   "6": [
+    "The Edit Address window closes at once: no update question shows."
+   ],
+   "7": [
+    "The window closes."
+   ],
+   "8": [
+    "The Edit Customer window opens."
+   ],
+   "9": [
+    "The Ship To list opens."
+   ],
+   "10": [
+    "Address 1 reads \"1112 Richter Street\": the edit was saved."
+   ]
+  }
+ },
+ {
+  "id": "10005726",
+  "item": "371100",
+  "title": "Editing a used address from a work order card asks to update",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S10-13 Shop\", with a saved Ship To address \"ST-S10-13 Yard\" at 1013 Richter Street, Kelowna, British Columbia V1Y 3T4.",
+   "Have an Estimate work order for \"ST-S10-13 Shop\" created for this test whose Ship To is \"ST-S10-13 Yard\" (work order ST-S10-13)."
+  ],
+  "steps": [
+   "Open work order ST-S10-13 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-S10-13 Yard\".",
+   "Change Address 1 to \"1113 Richter Street\".",
+   "Click \"Save\".",
+   "Click \"Update All\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S10-13 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"1113 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"1 open estimate uses ST-S10-13 Yard. Update it too?\""
+   ],
+   "7": [
+    "The window closes and the card's hint line reads \"1113 Richter Street, Kelowna\"."
+   ]
+  }
+ },
+ {
+  "id": "10006562",
+  "item": "667292",
+  "title": "Deleting a saved address leaves an invoiced work order and its invoice unchanged",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', access to the Work Order Log (the Roles screen shows no separate switch for it), 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a customer created for this test, \"ST-V30-3 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V30-3 Yard\" at 3003 Pandosy Street, Kelowna, British Columbia V1Y 1W3, with no Taxes, used by no open work order, estimate or part sale.",
+   "Have a work order for \"ST-V30-3 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, Ship To \"ST-V30-3 Yard\", invoiced (tax $5.00, total $105.00) (work order ST-V30-3)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V30-3 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V30-3 Yard\".",
+   "Click \"Delete\".",
+   "Click \"Delete\" in the Delete Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-V30-3 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The list shows \"ST-V30-3 Yard\" with an edit icon."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with a red \"Delete\" at the bottom left."
+   ],
+   "5": [
+    "The confirmation reads \"Are you sure you want to delete the Ship To address \"ST-V30-3 Yard\"? Documents that already use it keep it.\""
+   ],
+   "6": [
+    "\"ST-V30-3 Yard\" leaves the list."
+   ],
+   "7": [
+    "The window closes."
+   ],
+   "8": [
+    "Work order ST-V30-3 opens as Invoiced."
+   ],
+   "9": [
+    "The \"Ship To\" field still reads \"ST-V30-3 Yard\" with \"3003 Pandosy Street, Kelowna\" under it, read-only."
+   ],
+   "10": [
+    "The Ship To box prints \"ST-V30-3 Yard\" and \"3003 Pandosy Street\".",
+    "The tax is still $5.00 and the total $105.00."
+   ],
+   "11": [
+    "The newest entry is still the one from when the work order was invoiced.",
+    "The delete added no entry: no \"Ship To changed\" entry and no tax change entry."
+   ]
+  }
+ },
+ {
+  "id": "10007816",
+  "item": "697869",
+  "title": "A work order keeps its Ship To name after Just The Saved Address renames it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TP-14 Shop\", with a saved Ship To address \"ST-TP-14 Yard\" at 1314 Richter Street, Kelowna, British Columbia V1Y 2T6.",
+   "Have an Estimate work order for \"ST-TP-14 Shop\" created for this test whose Ship To is \"ST-TP-14 Yard\" (work order ST-TP-14)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-TP-14 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-TP-14 Yard\".",
+   "Change Name to \"ST-TP-14 North Yard\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Just The Saved Address\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-TP-14 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Name reads \"ST-TP-14 North Yard\"."
+   ],
+   "6": [
+    "The update question shows."
+   ],
+   "7": [
+    "The Edit Address window closes."
+   ],
+   "8": [
+    "The window closes."
+   ],
+   "9": [
+    "Work order ST-TP-14 opens."
+   ],
+   "10": [
+    "The \"Ship To\" field still reads \"ST-TP-14 Yard\" with \"1314 Richter Street, Kelowna\" under it: the work order keeps its own copy."
+   ],
+   "11": [
+    "The list shows the saved address as \"ST-TP-14 North Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10007847",
+  "item": "697880",
+  "title": "The update question lists the documents you can't edit first",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', with access to the test location only.",
+   "Have a second location in the organization that this user cannot access; below it is called the other location.",
+   "Have a customer created for this test, \"ST-V36-1 Shop\", with a saved Ship To address \"ST-V36-1 Yard\" at 3601 Richter Street, Kelowna, British Columbia V1Y 3T6, Canada.",
+   "Have three Estimate work orders for \"ST-V36-1 Shop\" created for this test, each with Ship To \"ST-V36-1 Yard\", in this order: ST-V36-1-1 and ST-V36-1-2 at the test location, then ST-V36-1-3 at the other location (created by a user who can reach it)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V36-1 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V36-1 Yard\".",
+   "Change Address 1 to \"3611 Richter Street\".",
+   "Click \"Save\" in the Edit Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"3611 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"3 open estimates use ST-V36-1 Yard. Update them too?\"",
+    "Work order ST-V36-1-3 is the first in the list, with \"(you can't edit it, so it keeps the old address)\".",
+    "ST-V36-1-1 and ST-V36-1-2 follow it, without that note."
+   ]
+  }
+ },
+ {
+  "id": "10007848",
+  "item": "697881",
+  "title": "More than 10 documents show the first 10 and a blue Show all link",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V36-2 Shop\", with a saved Ship To address \"ST-V36-2 Yard\" at 3602 Richter Street, Kelowna, British Columbia V1Y 3T7, Canada.",
+   "Have 25 Estimate work orders for \"ST-V36-2 Shop\" created for this test, each with Ship To \"ST-V36-2 Yard\"; note their numbers.",
+   "Use a browser window about 700 pixels high (a small laptop screen). In a taller window all 25 lines fit and nothing has to scroll."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V36-2 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V36-2 Yard\".",
+   "Change Address 1 to \"3612 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Show all\".",
+   "Scroll to the end of the list."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"3612 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"25 open estimates use ST-V36-2 Yard. Update them too?\"",
+    "Ten of the work orders are listed, then a blue \"Show all\" link."
+   ],
+   "7": [
+    "The list now holds all 25 work orders.",
+    "The list scrolls inside the window."
+   ],
+   "8": [
+    "All 25 numbers you noted are in the list, once each.",
+    "\"Just The Saved Address\" and \"Update All\" stay in view the whole time."
+   ]
+  }
+ },
+ {
+  "id": "10007849",
+  "item": "697882",
+  "title": "Exactly 10 documents are all listed, with no Show all link",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V36-3 Shop\", with a saved Ship To address \"ST-V36-3 Yard\" at 3603 Richter Street, Kelowna, British Columbia V1Y 3T8, Canada.",
+   "Have ten Estimate work orders for \"ST-V36-3 Shop\" created for this test, each with Ship To \"ST-V36-3 Yard\"; note their numbers."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V36-3 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V36-3 Yard\".",
+   "Change Address 1 to \"3613 Richter Street\".",
+   "Click \"Save\" in the Edit Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"3613 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"10 open estimates use ST-V36-3 Yard. Update them too?\"",
+    "All ten numbers are listed.",
+    "There is no \"Show all\" link."
+   ]
+  }
+ },
+ {
+  "id": "10007850",
+  "item": "697883",
+  "title": "Update All is refused when more than 500 documents use the address",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V36-4 Shop\", with a saved Ship To address \"ST-V36-4 Yard\" at 3604 Richter Street, Kelowna, British Columbia V1Y 3T9, Canada.",
+   "Have 501 Estimate work orders for \"ST-V36-4 Shop\" created for this test, each with Ship To \"ST-V36-4 Yard\"; the first is work order ST-V36-4-1 and the last is work order ST-V36-4-501. The work orders are made in bulk with the script named in this feature's setup notes, not by hand."
+  ],
+  "steps": [
+   "Open work order ST-V36-4-1 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V36-4 Yard\".",
+   "Change Address 1 to \"3614 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "In a second tab, open work order ST-V36-4-501 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at its Customer card at the left of the page (on a computer it is already open).",
+   "Back in the first tab, click \"Just The Saved Address\".",
+   "Reload work order ST-V36-4-1. If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at its Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V36-4 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V36-4-1 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-V36-4 Yard\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"3614 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"501 open estimates use ST-V36-4 Yard. Update them too?\""
+   ],
+   "7": [
+    "The window stays open and shows \"Update All can change up to 500 documents at once. Choose Just The Saved Address.\"",
+    "Nothing is saved."
+   ],
+   "8": [
+    "Work order ST-V36-4-501 opens."
+   ],
+   "9": [
+    "The Ship To hint line reads \"3604 Richter Street, Kelowna\", the old address."
+   ],
+   "10": [
+    "The Edit Address window closes."
+   ],
+   "11": [
+    "Work order ST-V36-4-1 opens."
+   ],
+   "12": [
+    "The hint line still reads \"3604 Richter Street, Kelowna\": the document keeps its copy."
+   ],
+   "13": [
+    "The Ship To list opens with \"ST-V36-4 Yard\" listed."
+   ],
+   "14": [
+    "The Edit Address window opens and Address 1 shows \"3614 Richter Street\": only the saved address changed."
+   ]
+  }
+ },
+ {
+  "id": "10007851",
+  "item": "697884",
+  "title": "Update All still works with exactly 500 documents",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V36-5 Shop\", with a saved Ship To address \"ST-V36-5 Yard\" at 3605 Richter Street, Kelowna, British Columbia V1Y 3V1, Canada.",
+   "Have 500 Estimate work orders for \"ST-V36-5 Shop\" created for this test, each with Ship To \"ST-V36-5 Yard\"; the first is work order ST-V36-5-1 and the last is work order ST-V36-5-500. Making this many by hand is not practical: ask the QA lead for the work orders of this test, made in bulk with a script."
+  ],
+  "steps": [
+   "Open work order ST-V36-5-1 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V36-5 Yard\".",
+   "Change Address 1 to \"3615 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Open work order ST-V36-5-1 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at its Customer card at the left of the page (on a computer it is already open).",
+   "Open work order ST-V36-5-500 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at its Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V36-5-1 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-V36-5 Yard\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"3615 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"500 open estimates use ST-V36-5 Yard. Update them too?\""
+   ],
+   "7": [
+    "The window closes once everything is saved, with no error."
+   ],
+   "8": [
+    "Work order ST-V36-5-1 opens."
+   ],
+   "9": [
+    "The hint line reads \"3615 Richter Street, Kelowna\"."
+   ],
+   "10": [
+    "Work order ST-V36-5-500 opens."
+   ],
+   "11": [
+    "The hint line reads \"3615 Richter Street, Kelowna\"."
+   ]
+  }
+ },
+ {
+  "id": "10007883",
+  "item": "712483",
+  "title": "A document you can't edit is in the first 10 even when it was made last",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', with access to the test location only.",
+   "Have a second location in the organization that this user cannot access; below it is called the other location.",
+   "Have a customer created for this test, \"ST-TP11-3 Shop\", with a saved Ship To address \"ST-TP11-3 Yard\" at 613 Richter Street, Kelowna, British Columbia V1Y 3V2, Canada.",
+   "Have 12 Estimate work orders for \"ST-TP11-3 Shop\" created for this test, each with Ship To \"ST-TP11-3 Yard\": the first 11 at the test location, then work order ST-TP11-3-12, made last, at the other location (created by a user who can reach it)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-TP11-3 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card.",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-TP11-3 Yard\".",
+   "Change Address 1 to \"623 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Show all\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"623 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"12 open estimates use ST-TP11-3 Yard. Update them too?\"",
+    "Work order ST-TP11-3-12 is the first in the list, with \"(you can't edit it, so it keeps the old address)\".",
+    "Nine of the other work orders follow it, then a blue \"Show all\" link."
+   ],
+   "7": [
+    "All 12 work orders are listed, once each. Work order ST-TP11-3-12 is still the first."
+   ]
+  }
+ },
+ {
+  "id": "10007884",
+  "item": "712484",
+  "title": "The update question starts with 10 documents again each time it opens",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TP11-4 Shop\", with a saved Ship To address \"ST-TP11-4 Yard\" at 614 Richter Street, Kelowna, British Columbia V1Y 3V3, Canada.",
+   "Have 11 Estimate work orders for \"ST-TP11-4 Shop\" created for this test, each with Ship To \"ST-TP11-4 Yard\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-TP11-4 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card.",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-TP11-4 Yard\".",
+   "Change Address 1 to \"624 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Show all\".",
+   "Click the close X of the Edit Address window (if the app asks to discard changes, confirm).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-TP11-4 Yard\".",
+   "Change Address 1 to \"624 Richter Street\".",
+   "Click \"Save\" in the Edit Address window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"624 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"11 open estimates use ST-TP11-4 Yard. Update them too?\"",
+    "Ten work orders are listed, then a blue \"Show all\" link."
+   ],
+   "7": [
+    "All 11 work orders are listed."
+   ],
+   "8": [
+    "The Edit Address window closes."
+   ],
+   "9": [
+    "The Ship To list opens."
+   ],
+   "10": [
+    "The Edit Address window opens with Address 1 \"614 Richter Street\"."
+   ],
+   "11": [
+    "Address 1 reads \"624 Richter Street\"."
+   ],
+   "12": [
+    "Ten work orders are listed again, then the blue \"Show all\" link."
+   ]
+  }
+ },
+ {
+  "id": "10007899",
+  "item": "712500",
+  "title": "The 500 limit shows at once from Edit Customer too",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V37-11 Shop\", with a saved Ship To address \"ST-V37-11 Yard\" at 3711 Richter Street, Kelowna, British Columbia V1Y 3V4, Canada.",
+   "Have 501 Estimate work orders for \"ST-V37-11 Shop\" created for this test, each with Ship To \"ST-V37-11 Yard\"; the first is work order ST-V37-11-1. Making this many by hand is not practical: ask the QA lead for the work orders of this test, made in bulk with a script."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V37-11 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V37-11 Yard\".",
+   "Change Address 1 to \"4711 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click \"Just The Saved Address\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-V37-11-1 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"4711 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"501 open estimates use ST-V37-11 Yard. Update them too?\""
+   ],
+   "7": [
+    "The Edit Address window stays open and shows \"Update All can change up to 500 documents at once. Choose Just The Saved Address.\" straight away, before anything is saved in the Edit Customer window."
+   ],
+   "8": [
+    "The Edit Address window closes."
+   ],
+   "9": [
+    "The Edit Customer window closes with no error."
+   ],
+   "10": [
+    "Work order ST-V37-11-1 opens."
+   ],
+   "11": [
+    "The Ship To hint line still reads \"3711 Richter Street, Kelowna\": the document keeps its copy."
+   ]
+  }
+ },
+ {
+  "id": "10007900",
+  "item": "712501",
+  "title": "Documents you can't edit do not count toward the 500 limit",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit', with access to the test location only.",
+   "Have a second location in the organization that this user cannot access; below it is called the other location.",
+   "Have a customer created for this test, \"ST-V37-12 Shop\", with a saved Ship To address \"ST-V37-12 Yard\" at 3712 Richter Street, Kelowna, British Columbia V1Y 3V5, Canada.",
+   "Have 505 Estimate work orders for \"ST-V37-12 Shop\" created for this test, each with Ship To \"ST-V37-12 Yard\": 500 at the test location (the first is work order ST-V37-12-1, the last is work order ST-V37-12-500) and 5 at the other location (created by a user who can reach it; the first is work order ST-V37-12-501). Making this many by hand is not practical: ask the QA lead for the work orders of this test, made in bulk with a script."
+  ],
+  "steps": [
+   "Open work order ST-V37-12-1 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V37-12 Yard\".",
+   "Change Address 1 to \"4712 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Open work order ST-V37-12-500 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Sign in as a user who can reach the other location, click the location name and initials at the top right, then pick the other location under \"Change Location\".",
+   "Open work order ST-V37-12-501 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V37-12-1 opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The Edit Address window opens."
+   ],
+   "4": [
+    "Address 1 reads \"4712 Richter Street\"."
+   ],
+   "5": [
+    "The question reads \"505 open estimates use ST-V37-12 Yard. Update them too?\""
+   ],
+   "6": [
+    "No limit message shows, and the window closes once everything is saved: only 500 of them would change."
+   ],
+   "7": [
+    "Work order ST-V37-12-500 opens."
+   ],
+   "8": [
+    "The Ship To hint line reads \"4712 Richter Street, Kelowna\"."
+   ],
+   "9": [
+    "The app opens for that user."
+   ],
+   "10": [
+    "Work order ST-V37-12-501 opens."
+   ],
+   "11": [
+    "The Ship To hint line still reads \"3712 Richter Street, Kelowna\": it was not touched."
+   ]
+  }
+ },
+ {
+  "id": "10007901",
+  "item": "712502",
+  "title": "Two addresses saved together each have their own limit of 500",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V37-13 Shop\", with two saved Ship To addresses: \"ST-V37-13 North\" at 3713 Richter Street, Kelowna, British Columbia V1Y 3V6, Canada, and \"ST-V37-13 South\" at 5713 Richter Street, Kelowna, British Columbia V1Y 3V7, Canada.",
+   "Have 600 Estimate work orders for \"ST-V37-13 Shop\" created for this test: 300 with Ship To \"ST-V37-13 North\" (the last is work order ST-V37-13-300) and 300 with Ship To \"ST-V37-13 South\" (the last is work order ST-V37-13-600). Making this many by hand is not practical: ask the QA lead for the work orders of this test, made in bulk with a script."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V37-13 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V37-13 North\".",
+   "Change Address 1 to \"4713 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click the \"Ship To\" field again.",
+   "Click the edit icon of \"ST-V37-13 South\".",
+   "Change Address 1 to \"6713 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-V37-13-300 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Open work order ST-V37-13-600 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X, each time it opens.",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Edit Address window opens."
+   ],
+   "5": [
+    "Address 1 reads \"4713 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"300 open estimates use ST-V37-13 North. Update them too?\""
+   ],
+   "7": [
+    "The Edit Address window closes with no limit message."
+   ],
+   "8": [
+    "The Ship To list opens."
+   ],
+   "9": [
+    "The Edit Address window opens."
+   ],
+   "10": [
+    "Address 1 reads \"6713 Richter Street\"."
+   ],
+   "11": [
+    "The question reads \"300 open estimates use ST-V37-13 South. Update them too?\""
+   ],
+   "12": [
+    "The Edit Address window closes with no limit message, although 600 documents change in all."
+   ],
+   "13": [
+    "The window closes once everything is saved, with no error."
+   ],
+   "14": [
+    "Work order ST-V37-13-300 opens."
+   ],
+   "15": [
+    "The Ship To hint line reads \"4713 Richter Street, Kelowna\"."
+   ],
+   "16": [
+    "Work order ST-V37-13-600 opens."
+   ],
+   "17": [
+    "The Ship To hint line reads \"6713 Richter Street, Kelowna\"."
+   ]
+  }
+ }
+]

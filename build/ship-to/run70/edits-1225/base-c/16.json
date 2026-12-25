@@ -1,0 +1,217 @@
+[
+ {
+  "id": "10005780",
+  "item": "371147",
+  "title": "Public API work order and invoice responses carry no Ship To",
+  "pre": [
+   "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
+   "Have a customer created for this test, \"ST-API-1 Shop\", with a saved Ship To address \"ST-API-1 Yard\" at 4410 Quorlan Way, Kelowna, British Columbia V1Y 9K1.",
+   "Have a work order for \"ST-API-1 Shop\" created for this test with Ship To \"ST-API-1 Yard\", invoiced (work order ST-API-1)."
+  ],
+  "steps": [
+   "In API Documentation open Work Orders → \"Get work order\", paste the id of work order ST-API-1 in \"id\" and click \"Send API Request\".",
+   "Open Invoices → \"Get invoice with totals\", paste the id of work order ST-API-1's invoice in \"id\" and click \"Send API Request\" (to get that id, send Invoices → \"List invoices\" with the invoice number in \"invoice_number\": it is the first \"id\" in the answer)."
+  ],
+  "exp": {
+   "1": [
+    "The response is 200 and holds the id of \"ST-API-1 Shop\" in \"company_id\" (this answer gives the customer's id, not the name).",
+    "Neither \"Quorlan\" nor \"ST-API-1 Yard\" appears anywhere in the response, and no field is named for a Ship To."
+   ],
+   "2": [
+    "The response is 200 and names \"ST-API-1 Shop\".",
+    "Neither \"Quorlan\" nor \"ST-API-1 Yard\" appears in the response."
+   ]
+  }
+ },
+ {
+  "id": "10005781",
+  "item": "371148",
+  "title": "The Public API documentation has no Ship To field",
+  "pre": [
+   "Sign in as a user whose role has 'Settings → Integrations' (to reach Settings → Open API)."
+  ],
+  "steps": [
+   "Open the API Documentation page (click your location name and initials at the top right, then Settings, then Open API in the left menu, then the \"API Documentation\" button) and look at Work Orders, Invoices, Customers and Assets under ENDPOINTS."
+  ],
+  "exp": {
+   "1": [
+    "No request or response field for a Ship To is listed, so no request can set one."
+   ]
+  }
+ },
+ {
+  "id": "10005782",
+  "item": "371149",
+  "title": "Updating an asset through the Public API keeps its Ship To",
+  "pre": [
+   "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' (to check the asset in the app).",
+   "Have a customer created for this test, \"ST-API-3 Shop\", with a saved Ship To address \"ST-API-3 Yard\" (4430 Quorlan Way, Kelowna, British Columbia V1Y 9K3) and an asset \"ST-API-3 Unit\" whose Ship To is \"ST-API-3 Yard\"; note the asset's id."
+  ],
+  "steps": [
+   "In API Documentation open Assets → \"Update asset\", paste the id of \"ST-API-3 Unit\" in \"id\", replace the text in the Body box with { \"notes\": \"ST-API-3 updated\" } and click \"Send API Request\".",
+   "In the app, open asset \"ST-API-3 Unit\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row)."
+  ],
+  "exp": {
+   "1": [
+    "The response is 200."
+   ],
+   "2": [
+    "The notes read \"ST-API-3 updated\", so the update went through.",
+    "The details still show \"Ship To: ST-API-3 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005783",
+  "item": "371150",
+  "title": "A work order created through the Public API takes the default and its tax",
+  "pre": [
+   "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data' (to check the work order in the app).",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-API-4 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-API-4 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-API-4 Yard\" (4440 Quorlan Way, Kelowna, British Columbia V1Y 9K4) with Taxes \"ST-API-4 HST\", set as its default Ship To, and an asset \"ST-API-4 Unit\" with no Ship To of its own; and a contact; note the ids of the customer and the asset."
+  ],
+  "steps": [
+   "In API Documentation open Work Orders → \"Create work order\", replace the text in the Body box with { \"location_id\": \"...\", \"company_id\": \"...\", \"vehicle_id\": \"...\" } holding the ids of your location (send Locations → \"List locations\" to get it), of \"ST-API-4 Shop\" and of \"ST-API-4 Unit\", and click \"Send API Request\".",
+   "In the app, open work order ST-API-4.",
+   "Expand the Customer card.",
+   "Add a line with one part sold at $100.00 and no labor.",
+   "On the Customer card, click \"Contact\" and pick the customer's contact (a work order made through the Public API has none, and without a contact the Finance tab stays grey). Click \"Yes\" if it asks to change the asset's contact too.",
+   "Open the Finance tab."
+  ],
+  "exp": {
+   "1": [
+    "The response is 201 Created; note the new work order's number (work order ST-API-4)."
+   ],
+   "2": [
+    "Work order ST-API-4 opens."
+   ],
+   "3": [
+    "The \"Ship To\" field reads \"ST-API-4 Yard\"."
+   ],
+   "4": [
+    "The line shows the part at $100.00."
+   ],
+   "5": [
+    "The Contact shows the customer's contact."
+   ],
+   "6": [
+    "The tax is $12.00 (12% of $100.00) and the total $112.00."
+   ]
+  }
+ },
+ {
+  "id": "10005784",
+  "item": "371151",
+  "title": "A Public API work order on an asset takes the asset's Ship To",
+  "pre": [
+   "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit' (to check the work order in the app).",
+   "Have a customer created for this test, \"ST-API-5 Shop\", with two saved Ship To addresses, \"ST-API-5 Default Yard\" (4450 Quorlan Way, Kelowna, British Columbia V1Y 9K5), its default Ship To, and \"ST-API-5 Asset Yard\" (4550 Quorlan Way, Kelowna, British Columbia V1Y 9L5), and an asset \"ST-API-5 Unit\" whose Ship To is \"ST-API-5 Asset Yard\"; note both ids."
+  ],
+  "steps": [
+   "In API Documentation open Work Orders → \"Create work order\", replace the text in the Body box with { \"location_id\": \"...\", \"company_id\": \"...\", \"vehicle_id\": \"...\" } holding the ids of your location (send Locations → \"List locations\" to get it), of \"ST-API-5 Shop\" and of \"ST-API-5 Unit\", and click \"Send API Request\".",
+   "In the app, open work order ST-API-5 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open)."
+  ],
+  "exp": {
+   "1": [
+    "The response is 201 Created; note the new work order's number (work order ST-API-5)."
+   ],
+   "2": [
+    "Work order ST-API-5 opens."
+   ],
+   "3": [
+    "The \"Ship To\" field reads \"ST-API-5 Asset Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10007814",
+  "item": "697871",
+  "title": "Deleting a saved address does not move an invoiced work order's API update time",
+  "pre": [
+   "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' (to delete the address in the app).",
+   "Have a customer created for this test, \"ST-API-6 Shop\", with a saved Ship To address \"ST-API-6 Yard\" at 4460 Quorlan Way, Kelowna, British Columbia V1Y 9K6.",
+   "Have a work order for \"ST-API-6 Shop\" created for this test with Ship To \"ST-API-6 Yard\", invoiced, and not changed since (work order ST-API-6)."
+  ],
+  "steps": [
+   "In API Documentation open Work Orders → \"Get work order\", paste the id of work order ST-API-6 in \"id\" and click \"Send API Request\".",
+   "In the app, open the customer page of \"ST-API-6 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-API-6 Yard\".",
+   "Click \"Delete\" in the Edit Address window.",
+   "Click \"Delete\" in the Confirmation window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Send the request \"Get work order\" for work order ST-API-6 again, as in step 1."
+  ],
+  "exp": {
+   "1": [
+    "The response is 200; write down the work order's last-updated time (the \"updated_at\" value)."
+   ],
+   "2": [
+    "The customer page opens."
+   ],
+   "3": [
+    "The Edit Customer window opens."
+   ],
+   "4": [
+    "The Ship To list opens."
+   ],
+   "5": [
+    "The Edit Address window opens with a red \"Delete\"."
+   ],
+   "6": [
+    "The delete confirmation shows."
+   ],
+   "7": [
+    "\"ST-API-6 Yard\" is no longer listed (held until Save)."
+   ],
+   "8": [
+    "The window closes: the address is deleted."
+   ],
+   "9": [
+    "The response is 200 and the last-updated time is exactly the one written down in step 1: deleting the address did not touch the invoiced work order."
+   ]
+  }
+ },
+ {
+  "id": "10007824",
+  "item": "697894",
+  "title": "Changing a work order's customer through the Public API resets its Ship To",
+  "pre": [
+   "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\". The id of a customer, asset or work order is the long code in the browser's address bar while its page is open.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data' (to check the work order in the app).",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have two taxes created for this test: \"ST-V35-8 PST\" at 7% and \"ST-V35-8 HST\" at 12%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V35-8 First Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-8 First Yard\" (3508 Quorlan Way, Kelowna, British Columbia V1Y 9K8) with Taxes \"ST-V35-8 PST\".",
+   "Have another customer created for this test, \"ST-V35-8 Second Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-8 Second Yard\" (4508 Quorlan Way, Kelowna, British Columbia V1Y 9K9) with Taxes \"ST-V35-8 HST\", set as its default Ship To, and one contact; note the customer's id.",
+   "Have an Estimate work order for \"ST-V35-8 First Shop\" created for this test with a line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, whose Ship To is \"ST-V35-8 First Yard\" (work order ST-V35-8)."
+  ],
+  "steps": [
+   "In API Documentation open Work Orders → \"Update work order\", paste the id of work order ST-V35-8 in \"id\", replace the text in the Body box with { \"company_id\": \"...\", \"customer_id\": \"...\" } holding the id of \"ST-V35-8 Second Shop\" and the id of its contact (send Customers → \"List contacts for customer\" with the customer's id to get it), and click \"Send API Request\".",
+   "In the app, open work order ST-V35-8 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the Finance tab."
+  ],
+  "exp": {
+   "1": [
+    "The request is accepted and the answer holds the id of \"ST-V35-8 Second Shop\" in \"company_id\" (this answer gives the customer's id, not the name).",
+    "No field in the response is named for a Ship To, and \"Quorlan\" does not appear in it."
+   ],
+   "2": [
+    "Work order ST-V35-8 opens with customer \"ST-V35-8 Second Shop\"."
+   ],
+   "3": [
+    "The \"Ship To\" field reads \"ST-V35-8 Second Yard\", the new customer's default. It no longer reads \"ST-V35-8 First Yard\"."
+   ],
+   "4": [
+    "The tax is \"ST-V35-8 HST\": $12.00 on $100.00, total $112.00."
+   ]
+  }
+ }
+]

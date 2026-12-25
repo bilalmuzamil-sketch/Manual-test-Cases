@@ -1,0 +1,629 @@
+[
+ {
+  "id": "10005550",
+  "item": "396649",
+  "title": "Saving a Ship To address on Counter Sale is refused",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Know which customer is the organization's Counter Sale customer.",
+   "This check needs a save request that the screens never send (Counter Sale's Edit Customer has no Ship To field)."
+  ],
+  "steps": [
+   "Send a request that saves a Ship To address on the Counter Sale customer."
+  ],
+  "exp": {
+   "1": [
+    "The save is refused with \"Counter Sale has no saved Ship To addresses. Type a one-off Ship To on the document instead.\"",
+    "Counter Sale still has no saved Ship To addresses."
+   ]
+  }
+ },
+ {
+  "id": "10005551",
+  "item": "396650",
+  "title": "If saving a customer fails its new addresses are not kept",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "This check needs the customer's save to fail, which a tester cannot cause from the screen."
+  ],
+  "steps": [
+   "In Edit Customer, add a Ship To address \"ST-S1-26 Yard\" and click \"Save\" while the customer save fails."
+  ],
+  "exp": {
+   "1": [
+    "The app's standard error toast shows and the Edit Customer window stays open.",
+    "\"ST-S1-26 Yard\" is not saved to the customer: nothing is half saved."
+   ]
+  }
+ },
+ {
+  "id": "10005564",
+  "item": "396651",
+  "title": "If saving the Ship To window fails an error toast shows",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "This check needs the save to fail, which a tester cannot cause from the screen."
+  ],
+  "steps": [
+   "In the customer page's \"Ship To\" window, pick another address and click \"Save\" while the save fails."
+  ],
+  "exp": {
+   "1": [
+    "The app's standard error toast shows and the window stays open."
+   ]
+  }
+ },
+ {
+  "id": "10005594",
+  "item": "396652",
+  "title": "An address saved before the checks opens with State/Province empty",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "On the QA site sv13430, customer \"Test-SV-13430 Shop A\" has the saved Ship To address \"Old Canada Texas\": 1375 Border Road, Ottawa, K1A 0B1, stored with Country Canada and State/Province Texas. A developer put it there, because only older data can hold such an address.",
+   "Do not save this address with a new State/Province: it cannot be made again on the screen."
+  ],
+  "steps": [
+   "Open the customer page of \"Test-SV-13430 Shop A\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"Old Canada Texas\", then click \"Save\" in the Edit Address window without picking a State/Province."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens with \"Old Canada Texas\" listed."
+   ],
+   "4": [
+    "State/Province is empty and must be picked again before Save."
+   ]
+  }
+ },
+ {
+  "id": "10005595",
+  "item": "396653",
+  "title": "An address saved without a country opens in Canada or United States",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\".",
+   "Have a customer created for this test, \"ST-S3-31 Shop\", with Country \"United States\".",
+   "Have a second customer created for this test, \"ST-S3-31 Blank\", that has no country. New Customer always fills one in, so create it in API Documentation: open Customers → \"Create customer\", replace the text in the Body box with { \"name\": \"ST-S3-31 Blank\", \"address_1\": \"4595 Water Street\", \"city\": \"Kelowna\", \"postal_code\": \"V1Y 9T6\" } and click \"Send API Request\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-31 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "In Name, type \"ST-S3-31 Bl\" and wait for the list \"From other customers\".",
+   "Click \"ST-S3-31 Blank\" in the list."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens with Country on \"United States\"."
+   ],
+   "5": [
+    "The list shows \"ST-S3-31 Blank\" with \"4595 Water Street, Kelowna\"."
+   ],
+   "6": [
+    "Country reads \"Canada\", the country its postal code shape shows."
+   ]
+  }
+ },
+ {
+  "id": "10005596",
+  "item": "396654",
+  "title": "The server refuses an incomplete address with its own messages",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "This check needs save requests that the window never sends, because the window checks the same rules first."
+  ],
+  "steps": [
+   "Send a Ship To address save with no Name.",
+   "Send a Ship To address save with no country.",
+   "Send a Canadian Ship To address with a State/Province that is not a Canadian province.",
+   "Send a United States address with ZIP \"9920\".",
+   "Send a Canadian address with postal code \"V1Y 4R\".",
+   "Send a second address at the street, city and ZIP/Postal of a saved one.",
+   "Send a second address of the same customer with the Name of a saved one and a different street."
+  ],
+  "exp": {
+   "1": [
+    "Refused with \"Enter the Ship To name, Address 1, City, State/Province and ZIP/Postal.\", shown in red in the window, which stays open."
+   ],
+   "2": [
+    "Refused with \"Choose a country.\""
+   ],
+   "3": [
+    "Refused with \"Choose a State/Province in the chosen country.\""
+   ],
+   "4": [
+    "Refused with \"Enter a valid ZIP code\"."
+   ],
+   "5": [
+    "Refused with \"Enter a valid postal code\"."
+   ],
+   "6": [
+    "Refused with \"Already saved as\" and the saved address's name."
+   ],
+   "7": [
+    "Refused with \"Name already used\"."
+   ]
+  }
+ },
+ {
+  "id": "10005605",
+  "item": "396655",
+  "title": "Setting a Ship To tax without the permission is refused",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
+   "This check needs a save request with a tax, which the window never sends for this user (Taxes is disabled)."
+  ],
+  "steps": [
+   "Send a Ship To address save that sets a tax."
+  ],
+  "exp": {
+   "1": [
+    "Refused with \"You need permission to change a work order's tax to set the tax on a Ship To.\""
+   ]
+  }
+ },
+ {
+  "id": "10005635",
+  "item": "396656",
+  "title": "If the Ship To save fails the field keeps its previous value",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "This check needs the save to fail, which a tester cannot cause from the screen."
+  ],
+  "steps": [
+   "On the Customer card, pick another Ship To while the save fails."
+  ],
+  "exp": {
+   "1": [
+    "The app's standard error toast shows.",
+    "The field keeps its previous value."
+   ]
+  }
+ },
+ {
+  "id": "10005658",
+  "item": "396657",
+  "title": "If the suggestions cannot load, Name works as a plain text field",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "This check needs the suggestions to fail to load, which a tester cannot cause from the screen."
+  ],
+  "steps": [
+   "In Add Address, type three letters in Name while the suggestions cannot load."
+  ],
+  "exp": {
+   "1": [
+    "Nothing shows under Name.",
+    "Name keeps the typed text and the address can be saved."
+   ]
+  }
+ },
+ {
+  "id": "10005676",
+  "item": "396658",
+  "title": "If the asset's save fails its new addresses are not kept",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
+   "This check needs the asset's save to fail, which a tester cannot cause from the screen."
+  ],
+  "steps": [
+   "In Edit Asset, add a Ship To address and click \"Save\" while the asset save fails."
+  ],
+  "exp": {
+   "1": [
+    "The added address is not saved to the customer."
+   ]
+  }
+ },
+ {
+  "id": "10005677",
+  "item": "396659",
+  "title": "Pointing an asset at another customer's address is refused",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
+   "This check needs a save request naming another customer's address, which the asset window never offers."
+  ],
+  "steps": [
+   "Send an asset save whose Ship To is a saved address of a different customer."
+  ],
+  "exp": {
+   "1": [
+    "Refused with \"Choose one of this customer's saved Ship To addresses, or This customer.\""
+   ]
+  }
+ },
+ {
+  "id": "10005678",
+  "item": "396660",
+  "title": "Without Customers Create & Edit no address can be added from an asset",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', can open Edit Asset and does not have 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S7-18 Shop\", with an asset \"ST-S7-18 Unit\" and a saved Ship To address \"ST-S7-18 Yard\" (718 Main Street, Vernon, British Columbia V1T 3B9)."
+  ],
+  "steps": [
+   "Open asset \"ST-S7-18 Unit\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Pick \"ST-S7-18 Yard\".",
+   "Click \"Save\".",
+   "Click the edit icon beside the asset's name again, then click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The asset page opens."
+   ],
+   "2": [
+    "The \"Ship To\" field shows."
+   ],
+   "3": [
+    "The list shows the customer row and \"ST-S7-18 Yard\" only: no \"Add Address\" and no edit icon, so no new address can be typed."
+   ],
+   "4": [
+    "The field reads \"ST-S7-18 Yard\"."
+   ],
+   "5": [
+    "The asset details show \"Ship To: ST-S7-18 Yard\"."
+   ],
+   "6": [
+    "The list still shows only the customer row and \"ST-S7-18 Yard\": no address was added."
+   ]
+  }
+ },
+ {
+  "id": "10005771",
+  "item": "396661",
+  "title": "A failed QuickBooks sync of a Ship To invoice goes to the Unexported report",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "The organization is connected to a QuickBooks Online sandbox company that you can sign in to in a second tab.",
+   "Have a tax created for this test, \"ST-S13-11 Unmatched\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on. Do not match it to anything under \"ShopView Taxes\" on Settings → QuickBooks: an invoice with a tax that is matched to nothing cannot be sent.",
+   "Have a customer created for this test, \"ST-S13-11 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S13-11 Yard\" (1311 Ellis Street, Kelowna, British Columbia V1Y 8F2) with Taxes \"ST-S13-11 Unmatched\".",
+   "Have a work order for \"ST-S13-11 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S13-11 Yard\", Complete and ready to invoice (work order ST-S13-11)."
+  ],
+  "steps": [
+   "Open work order ST-S13-11's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click \"Create Invoice\"; in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click Reports in the top menu, then \"QB Unexported\" under ACCOUNTING."
+  ],
+  "exp": {
+   "1": [
+    "The estimate shows the tax \"ST-S13-11 Unmatched\" at $12.00 and a total of $112.00."
+   ],
+   "2": [
+    "The invoice is created."
+   ],
+   "3": [
+    "The invoice appears in the Unexported report."
+   ]
+  }
+ },
+ {
+  "id": "10005779",
+  "item": "396662",
+  "title": "The invoice data the portal reads includes the Ship To",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "The customer portal is in use, and the customer below has a contact who can sign in to it.",
+   "This check reads the invoice data behind the portal page, which no screen shows."
+  ],
+  "steps": [
+   "Read the invoice data the portal loads for an invoice with a Ship To."
+  ],
+  "exp": {
+   "1": [
+    "It includes the invoice's Ship To, read-only."
+   ]
+  }
+ },
+ {
+  "id": "10007825",
+  "item": "712485",
+  "title": "Continue in the discount window waits for a Ship To change still saving",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a tax created for this test, \"ST-V35-9 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V35-9 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-9 Yard\" (3509 Water Street, Kelowna, British Columbia V1Y 9S9) with Taxes \"ST-V35-9 HST\".",
+   "Have a work order for \"ST-V35-9 Shop\" created for this test with one line carrying one part sold at $100.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-V35-9).",
+   "Work order ST-V35-9 has a work order discount of $150.00, larger than its $100.00 subtotal: from the work order's menu, \"Add Work Order Fee / Discount\", Type \"Discount\", Calculation type \"Flat Amount\", Amount 150.00, then \"Add Discount\".",
+   "This check needs a Ship To change that is still saving when \"Continue\" is clicked, which a tester cannot time by hand."
+  ],
+  "steps": [
+   "In work order ST-V35-9's \"Discount exceeds subtotal\" window, click \"Continue\" while a change of the Ship To to \"ST-V35-9 Yard\" is still saving."
+  ],
+  "exp": {
+   "1": [
+    "No invoice is created until the Ship To change has saved.",
+    "Then one invoice is created, with \"ST-V35-9 Yard\" and its tax \"ST-V35-9 HST\"."
+   ]
+  }
+ },
+ {
+  "id": "10007826",
+  "item": "712486",
+  "title": "Continue shows why no invoice was made when the Ship To change did not save",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a tax created for this test, \"ST-V35-10 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V35-10 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-10 Yard\" (3510 Water Street, Kelowna, British Columbia V1Y 9S8) with Taxes \"ST-V35-10 HST\".",
+   "Have two work orders for \"ST-V35-10 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V35-10-1 and ST-V35-10-2).",
+   "This check needs a Ship To change that is still saving when \"Continue\" is clicked and then fails, or loses its connection, which a tester cannot cause by hand."
+  ],
+  "steps": [
+   "In work order ST-V35-10-1's \"Discount exceeds subtotal\" window, click \"Continue\" while a Ship To change is saving and then fails.",
+   "In work order ST-V35-10-2's \"Discount exceeds subtotal\" window, click \"Continue\" while a Ship To change waits for a connection."
+  ],
+  "exp": {
+   "1": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change could not be saved.\""
+   ],
+   "2": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change is waiting for a connection.\""
+   ]
+  }
+ },
+ {
+  "id": "10007838",
+  "item": "712487",
+  "title": "In Canada QuickBooks stores the invoice's Ship To on its credit memos",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
+   "Have a customer created for this test, \"ST-V35-16 Shop\", with a saved Ship To address \"ST-V35-16 Yard\" at 1316 Ellis Street, Address 2 \"Unit 5\", Kelowna, British Columbia V1Y 8F6, Canada.",
+   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-16 Shop\", created for this test with Ship To \"ST-V35-16 Yard\", invoiced and sent to QuickBooks (work order ST-V35-16-1, part sale ST-V35-16-2).",
+   "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the credit memo's own data."
+  ],
+  "steps": [
+   "Issue a store credit for the whole part of work order ST-V35-16-1.",
+   "Issue a store credit for the whole part of part sale ST-V35-16-2.",
+   "Read the shipping address QuickBooks stores on each of the two credit memos."
+  ],
+  "exp": {
+   "1": [
+    "The credit reaches QuickBooks as a credit memo."
+   ],
+   "2": [
+    "The credit reaches QuickBooks as a credit memo."
+   ],
+   "3": [
+    "Both hold their invoice's Ship To: street \"1316 Ellis Street\", Address 2 \"Unit 5\", city \"Kelowna\", \"British Columbia\" by full name, \"V1Y 8F6\" and the country Canada. QuickBooks does not show the country of a Canadian address."
+   ]
+  }
+ },
+ {
+  "id": "10007839",
+  "item": "712488",
+  "title": "In the US QuickBooks stores the invoice's Ship To on its credit memos",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
+   "Have a customer created for this test, \"ST-V35-17 Shop\", with a saved Ship To address \"ST-V35-17 Yard\" at 9 Frank H Ogawa Plaza, Address 2 \"Unit 5\", Oakland, California 94612, United States.",
+   "Have a work order with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale with one part sold at $100.00, both for \"ST-V35-17 Shop\", created for this test with Ship To \"ST-V35-17 Yard\", invoiced and sent to QuickBooks (work order ST-V35-17-1, part sale ST-V35-17-2).",
+   "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the credit memo's own data."
+  ],
+  "steps": [
+   "Issue a store credit for the whole part of work order ST-V35-17-1.",
+   "Issue a store credit for the whole part of part sale ST-V35-17-2.",
+   "Read the shipping address QuickBooks stores on each of the two credit memos."
+  ],
+  "exp": {
+   "1": [
+    "The credit reaches QuickBooks as a credit memo."
+   ],
+   "2": [
+    "The credit reaches QuickBooks as a credit memo."
+   ],
+   "3": [
+    "Both hold their invoice's Ship To: street \"9 Frank H Ogawa Plaza\", Address 2 \"Unit 5\", city \"Oakland\", \"California\" by full name, \"94612\" and the country United States."
+   ]
+  }
+ },
+ {
+  "id": "10007897",
+  "item": "712504",
+  "title": "Create Invoice shows once why the Ship To did not save, then creates it",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-V37-9 Shop\", with a saved Ship To address \"ST-V37-9 Yard\" (3709 Water Street, Kelowna, British Columbia V1Z 3B9).",
+   "Have a work order and a part sale for \"ST-V37-9 Shop\" created for this test, each with one part sold at $100.00 and no fees or discounts, ready to invoice, whose Ship To reads \"This customer\" (work order ST-V37-9-1, part sale ST-V37-9-2).",
+   "This check needs a Ship To change that fails to save, which a tester cannot cause by hand."
+  ],
+  "steps": [
+   "On work order ST-V37-9-1, change the Ship To to \"ST-V37-9 Yard\" while the save is made to fail.",
+   "Click \"Create Invoice\".",
+   "Click \"Create Invoice\" again.",
+   "On part sale ST-V37-9-2, change the Ship To to \"ST-V37-9 Yard\" while the save is made to fail.",
+   "Click \"Create Invoice\" on the part sale.",
+   "Click \"Create Invoice\" on the part sale again."
+  ],
+  "exp": {
+   "1": [
+    "The app's standard error toast shows and the \"Ship To\" field goes back to \"This customer\"."
+   ],
+   "2": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change could not be saved.\""
+   ],
+   "3": [
+    "The message does not show a second time.",
+    "The invoice is created with \"This customer\", the Ship To the field shows."
+   ],
+   "4": [
+    "The app's standard error toast shows and the \"Ship To\" field goes back to \"This customer\"."
+   ],
+   "5": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change could not be saved.\""
+   ],
+   "6": [
+    "The message does not show a second time.",
+    "The invoice is created with \"This customer\", the Ship To the field shows."
+   ]
+  }
+ },
+ {
+  "id": "10007905",
+  "item": "712505",
+  "title": "In Canada a refunded credit's credit memo keeps the invoice's Ship To",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
+   "Have a customer created for this test, \"ST-V37-17 Shop\", with a saved Ship To address \"ST-V37-17 Yard\" at 3717 Ellis Street, Address 2 \"Unit 7\", Kelowna, British Columbia V1Z 3C7, Canada.",
+   "Have a work order for \"ST-V37-17 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-17 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-17).",
+   "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the record's own data."
+  ],
+  "steps": [
+   "On work order ST-V37-17's Finance tab, click the last three dots at the top right (beside the gear; a paid work order shows no \"New Payment\"), then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Refund\" under Outcome.",
+   "Pick \"Cash\" in Payment Method.",
+   "Type \"ST-V37-17 part returned\" in Reason.",
+   "Click \"Issue Refund\".",
+   "Read the shipping address QuickBooks stores on the credit memo.",
+   "Read the cheque's own data."
+  ],
+  "exp": {
+   "1": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "2": [
+    "The window shows the credit's total."
+   ],
+   "3": [
+    "\"Cash\" is selected."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit reaches QuickBooks as a credit memo plus a cheque."
+   ],
+   "6": [
+    "It holds the invoice's Ship To: street \"3717 Ellis Street\", Address 2 \"Unit 7\", city \"Kelowna\", \"British Columbia\" by full name, \"V1Z 3C7\" and the country Canada. QuickBooks does not show the country of a Canadian address."
+   ],
+   "7": [
+    "The cheque holds no Ship To address."
+   ]
+  }
+ },
+ {
+  "id": "10007906",
+  "item": "712506",
+  "title": "In the US a refunded credit's credit memo keeps the invoice's Ship To",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
+   "Have a customer created for this test, \"ST-V37-18 Shop\", with a saved Ship To address \"ST-V37-18 Yard\" at 10 Frank H Ogawa Plaza, Address 2 \"Unit 7\", Oakland, California 94612, United States.",
+   "Have a work order for \"ST-V37-18 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-V37-18 Yard\", invoiced, paid and sent to QuickBooks (work order ST-V37-18).",
+   "QuickBooks keeps a credit memo's shipping address but shows it on no screen, so a manual tester cannot see it. A developer or an automated check reads the record's own data."
+  ],
+  "steps": [
+   "On work order ST-V37-18's Finance tab, click the last three dots at the top right (beside the gear; a paid work order shows no \"New Payment\"), then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Refund\" under Outcome.",
+   "Pick \"Cash\" in Payment Method.",
+   "Type \"ST-V37-18 part returned\" in Reason.",
+   "Click \"Issue Refund\".",
+   "Read the shipping address QuickBooks stores on the credit memo.",
+   "Read the check's own data."
+  ],
+  "exp": {
+   "1": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "2": [
+    "The window shows the credit's total."
+   ],
+   "3": [
+    "\"Cash\" is selected."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit reaches QuickBooks as a credit memo plus a check."
+   ],
+   "6": [
+    "It holds the invoice's Ship To: street \"10 Frank H Ogawa Plaza\", Address 2 \"Unit 7\", city \"Oakland\", \"California\" by full name, \"94612\" and the country United States."
+   ],
+   "7": [
+    "The check holds no Ship To address."
+   ]
+  }
+ },
+ {
+  "id": "10007912",
+  "item": "712515",
+  "title": "Continue shows the not-created message once, then creates the invoice",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a tax created for this test, \"ST-V38-3 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V38-3 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V38-3 Yard\" (3803 Water Street, Kelowna, British Columbia V1Z 4A3) with Taxes \"ST-V38-3 HST\".",
+   "Have two work orders for \"ST-V38-3 Shop\" created for this test, each with one line carrying one part sold at $100.00 and a work order discount of $150.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work orders ST-V38-3-1 and ST-V38-3-2).",
+   "This check needs a Ship To change that is still saving when \"Continue\" is clicked and then fails, or loses its connection, which a tester cannot cause by hand."
+  ],
+  "steps": [
+   "In work order ST-V38-3-1's \"Discount exceeds subtotal\" window, click \"Continue\" while a change of the Ship To to \"ST-V38-3 Yard\" is saving and then fails.",
+   "Click \"Continue\" again (click \"Create Invoice\" first if the window closed).",
+   "In work order ST-V38-3-2's \"Discount exceeds subtotal\" window, click \"Continue\" while a change of the Ship To to \"ST-V38-3 Yard\" waits for a connection.",
+   "Bring the connection back.",
+   "Click \"Continue\" again (click \"Create Invoice\" first if the window closed)."
+  ],
+  "exp": {
+   "1": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change could not be saved.\"",
+    "The \"Ship To\" field goes back to \"This customer\"."
+   ],
+   "2": [
+    "The message does not show a second time.",
+    "The invoice is created with \"This customer\", the Ship To the field shows."
+   ],
+   "3": [
+    "No invoice is created.",
+    "The message reads \"Invoice not created. The Ship To change is waiting for a connection.\""
+   ],
+   "4": [
+    "The \"Ship To\" field now reads \"ST-V38-3 Yard\": the change is saved."
+   ],
+   "5": [
+    "The message does not show a second time.",
+    "The invoice is created with \"ST-V38-3 Yard\", the Ship To the field shows."
+   ]
+  }
+ }
+]
