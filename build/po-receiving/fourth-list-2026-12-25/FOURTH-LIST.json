@@ -241,7 +241,8 @@
     "Type \"PR-S1-106\" in Search.",
     "Expand the work order group.",
     "Type 26.00 in the Cost cell of \"PR-S1-106-HOSE\".",
-    "Type 25.00 in the same cell."
+    "Type 25.00 in the same cell.",
+    "Point at \"Save\" on the row."
    ],
    "expected": [
     {
@@ -277,7 +278,13 @@
     {
      "step": 6,
      "results": [
-      "\"Unsaved\" goes away and Save shows \"No changes to save.\""
+      "\"Unsaved\" goes away."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Save\" is greyed out with the tooltip \"No changes to save.\""
      ]
     }
    ],
@@ -447,7 +454,7 @@
    "folder_path": "PO and Receiving > Gather and follow parts needs",
    "title": "Without purchasing rights, Add Part works for a job but not for Inventory",
    "preconditions": [
-    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'Part Library and Inventory → View', and does not have 'Vendor and order management → Create & Edit'.",
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
     "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
     "Every record below is at your active location.",
     "Have a work order for customer \"PR-S1-122 Customer\" with one approved line. Note its number.",
@@ -739,7 +746,7 @@
    "folder_path": "PO and Receiving > Gather and follow parts needs",
    "title": "+ Add Part is hidden in vendor groups without purchasing rights",
    "preconditions": [
-    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'Part Library and Inventory → View', and does not have 'Vendor and order management → Create & Edit'.",
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
     "Every record below is at your active location.",
     "Have a vendor named \"PR-S1-148 Vendor\".",
     "Have an inventory part \"PR-S1-148-FILTER\" (description \"PR-S1-148 Filter\") tracked at this location, vendor \"PR-S1-148 Vendor\", Min 4, Max 10, Total Qty 2, with no open POs.",
@@ -1065,7 +1072,7 @@
     "In the first browser, without reloading the page, click \"Order\" on the bar.",
     "Click \"Refresh\".",
     "Click \"Order\" on the bar.",
-    "Expand the work order group."
+    "Look at the work order group (open it again if it closed)."
    ],
    "expected": [
     {
@@ -1306,6 +1313,7 @@
     "Type 6 as the quantity.",
     "Click \"Save\" on the row.",
     "Click \"Receive\".",
+    "Tick \"PR-S6-50 Filter\".",
     "Type \"PR-S6-50-15\" in \"Vendor Invoice #\".",
     "Click the save button.",
     "Type \"PR-S6-50 Filter\" in the search box at the top of the page.",
@@ -1391,56 +1399,61 @@
     {
      "step": 13,
      "results": [
-      "The receive window shows \"PR-S6-50 Filter\" ticked, total $60.00 (6 × $10.00)."
+      "The receive window shows \"PR-S6-50 Filter\", not ticked."
      ]
     },
     {
      "step": 14,
      "results": [
-      "\"Vendor Invoice #\" reads \"PR-S6-50-15\"."
+      "It is ticked, and the total reads $60.00 (6 × $10.00)."
      ]
     },
     {
      "step": 15,
      "results": [
-      "The Vendor Invoices list opens, searched by the PO's number, and lists \"PR-S6-50-15\" at $60.00."
+      "\"Vendor Invoice #\" reads \"PR-S6-50-15\"."
      ]
     },
     {
      "step": 16,
      "results": [
-      "The search results list a purchase order holding \"PR-S6-50 Filter\"."
+      "The Vendor Invoices list opens, searched by the PO's number, and lists \"PR-S6-50-15\" at $60.00."
      ]
     },
     {
      "step": 17,
      "results": [
-      "PO detail shows \"PR-S6-50 Filter\" with 6 received."
+      "The search results list one purchase order holding \"PR-S6-50 Filter\": no other PO was created."
      ]
     },
     {
      "step": 18,
      "results": [
-      "The History records \"Added to PO\" and \"Ordered\"."
+      "PO detail shows \"PR-S6-50 Filter\" with 6 received."
      ]
     },
     {
      "step": 19,
      "results": [
-      "The Inventory page opens."
+      "The History records \"Added to PO\" and \"Ordered\"."
      ]
     },
     {
      "step": 20,
      "results": [
-      "\"PR-S6-50 Filter\" is listed with 6 more units."
+      "The Inventory page opens."
      ]
     },
     {
      "step": 21,
      "results": [
-      "Part History records \"Received\" for 6.",
-      "No other PO was created; the Purchase Orders list shows one PO holding \"PR-S6-50 Filter\"."
+      "\"PR-S6-50 Filter\" is listed with 6 more units."
+     ]
+    },
+    {
+     "step": 22,
+     "results": [
+      "Part History records \"Received\" for 6."
      ]
     }
    ],
@@ -1481,10 +1494,12 @@
     "Click \"Purchase Orders\" in the Parts left navigation.",
     "Open the work order's PO.",
     "Click \"Add Part\".",
+    "Choose the work order in \"Destination\".",
     "Type \"PR-S6-58 Hose\" as the part number.",
     "Choose the work order's \"PR-S6-58 Hose\".",
     "Click \"Save\" on the row.",
     "Click \"Receive\".",
+    "Tick \"PR-S6-58 Hose\".",
     "Type \"PR-S6-58-450\" in \"Vendor Invoice #\".",
     "Click the save button.",
     "Type \"PR-S6-58 Radiator\" in the search box at the top of the page.",
@@ -1519,53 +1534,65 @@
     {
      "step": 5,
      "results": [
-      "The work order's \"PR-S6-58 Hose\" is offered in the suggestions."
+      "\"Destination\" shows the work order."
      ]
     },
     {
      "step": 6,
      "results": [
-      "The row shows \"PR-S6-58 Hose\" for the work order."
+      "The work order's \"PR-S6-58 Hose\" is offered in the suggestions."
      ]
     },
     {
      "step": 7,
      "results": [
-      "PO detail lists \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\"."
+      "The row shows \"PR-S6-58 Hose\" for the work order."
      ]
     },
     {
      "step": 8,
      "results": [
-      "Both parts are ticked and \"Subtotal\" reads $450.00 ($400.00 + $50.00)."
+      "PO detail lists \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\". The hose shows \"Draft\"."
      ]
     },
     {
      "step": 9,
      "results": [
-      "\"Vendor Invoice #\" reads \"PR-S6-58-450\"."
+      "\"PR-S6-58 Radiator\" is ticked and \"PR-S6-58 Hose\" is not."
      ]
     },
     {
      "step": 10,
      "results": [
-      "The Vendor Invoices list opens, searched by the PO's number, and lists one vendor invoice, \"PR-S6-58-450\", at $450.00."
+      "\"Subtotal\" reads $450.00 ($400.00 + $50.00)."
      ]
     },
     {
      "step": 11,
      "results": [
-      "The search results list a purchase order holding \"PR-S6-58 Radiator\"."
+      "\"Vendor Invoice #\" reads \"PR-S6-58-450\"."
      ]
     },
     {
      "step": 12,
      "results": [
-      "PO detail shows \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\" as received."
+      "The Vendor Invoices list opens, searched by the PO's number, and lists one vendor invoice, \"PR-S6-58-450\", at $450.00."
      ]
     },
     {
      "step": 13,
+     "results": [
+      "The search results list a purchase order holding \"PR-S6-58 Radiator\"."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "PO detail shows \"PR-S6-58 Radiator\" and \"PR-S6-58 Hose\" as received."
+     ]
+    },
+    {
+     "step": 15,
      "results": [
       "The History shows who added \"PR-S6-58 Hose\" and when.",
       "The original entry for placing the order is still there, unchanged."
@@ -1772,7 +1799,11 @@
     "Click \"+ Add Part\".",
     "Choose the noted work order in \"Destination\".",
     "Point at \"Receive Parts\".",
+    "Choose the noted part sale in \"Destination\".",
+    "Point at \"Receive Parts\".",
     "Type \"PR-S6-84 Filter\" in \"Part Number\".",
+    "Point at \"Receive Parts\".",
+    "Choose the noted work order in \"Destination\".",
     "Point at \"Receive Parts\".",
     "Type \"Oil filter\" in \"Description\".",
     "Type 1 in \"Qty\".",
@@ -1827,47 +1858,71 @@
     {
      "step": 8,
      "results": [
-      "The part number shows."
+      "\"Destination\" shows the part sale."
      ]
     },
     {
      "step": 9,
      "results": [
-      "The tooltip reads \"Description is required for a part ordered for a work order.\""
+      "The tooltip reads \"Part number is required for a part ordered for a part sale.\""
      ]
     },
     {
      "step": 10,
      "results": [
-      "The description shows."
+      "The part number shows."
      ]
     },
     {
      "step": 11,
      "results": [
-      "The quantity shows."
+      "The tooltip reads \"Description is required for a part ordered for a part sale.\""
      ]
     },
     {
      "step": 12,
      "results": [
-      "The tooltip reads \"Sell price is required for a part ordered for a work order.\""
+      "\"Destination\" shows the work order."
      ]
     },
     {
      "step": 13,
      "results": [
-      "\"Destination\" shows the part sale."
+      "The tooltip reads \"Description is required for a part ordered for a work order.\""
      ]
     },
     {
      "step": 14,
      "results": [
-      "The tooltip reads \"Sell price is required for a part ordered for a part sale.\""
+      "The description shows."
      ]
     },
     {
      "step": 15,
+     "results": [
+      "The quantity shows."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The tooltip reads \"Sell price is required for a part ordered for a work order.\""
+     ]
+    },
+    {
+     "step": 17,
+     "results": [
+      "\"Destination\" shows the part sale."
+     ]
+    },
+    {
+     "step": 18,
+     "results": [
+      "The tooltip reads \"Sell price is required for a part ordered for a part sale.\""
+     ]
+    },
+    {
+     "step": 19,
      "results": [
       "\"Receive Parts\" can be clicked."
      ]
@@ -1980,7 +2035,7 @@
    "folder_path": "PO and Receiving > Receive actual quantities in one flow",
    "title": "Staff who can't open Vendor Invoices return to the PO after receiving",
    "preconditions": [
-    "Sign in as a user whose role has 'Work orders → View' and 'Work orders → Order parts', and no 'Vendor and order management → View'.",
+    "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data', and no 'Vendor and order management → View'.",
     "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
     "Have a vendor created for this test, \"PR-S6-86 Napa\".",
     "Have a work order created for this test for customer \"PR-S6-86 Customer\", by a user with full rights, with part \"PR-S6-86 Hose\" (quantity 1, vendor \"PR-S6-86 Napa\"), ordered and not received."
@@ -2758,7 +2813,7 @@
     "Have a work order created for this test for customer \"PR-S11-9 Customer A\", with a part line \"PR-S11-9 Part 1\" (quantity 1, cost $5.00, price $8.00).",
     "Have a work order created for this test for customer \"PR-S11-9 Customer B\", with a part line \"PR-S11-9 Part 2\" (quantity 1, cost $5.00, price $8.00).",
     "Have a work order created for this test for customer \"PR-S11-9 Customer C\", with a part line \"PR-S11-9 Part 3\" (quantity 1, cost $5.00, price $8.00).",
-    "Order the three parts from \"PR-S11-9 Vendor\" so each work order has a placed PO that is not yet received.",
+    "Order \"PR-S11-9 Part 1\" first, then \"PR-S11-9 Part 2\", then \"PR-S11-9 Part 3\" from \"PR-S11-9 Vendor\", so each work order has a placed PO that is not yet received.",
     "Open Receive Parts from Parts → Supply Chain → Tasks → Receive tab, with all three parts ticked."
    ],
    "steps": [
@@ -2847,7 +2902,7 @@
    "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
    "title": "Mark Reviewed on the credit clears Needs Freight Review",
    "preconditions": [
-    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work orders → Create & Edit', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
     "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
     "Work at one location where your role has these permissions.",
     "Have a vendor created for this test, \"PR-S11-41 Vendor\", with no default tax.",
@@ -3082,7 +3137,7 @@
    "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
    "title": "Freight on a part sale can be made not taxable",
    "preconditions": [
-    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Part sales → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
     "Work at one location where your role has these permissions.",
     "Make sure this location's sales tax rate is 8% and parts are taxable.",
     "Have a vendor created for this test, \"PR-S11-47 Vendor\", with no default tax.",
@@ -3152,7 +3207,7 @@
    "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
    "title": "Mark Reviewed on the vendor invoice page clears Needs Freight Review",
    "preconditions": [
-    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work orders → Create & Edit', 'Work order lines → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
     "Work at one location where your role has these permissions.",
     "Have a vendor created for this test, \"PR-S11-48 Vendor\", with no default tax.",
     "Have a work order created for this test for customer \"PR-S11-48 Customer\", with part lines \"PR-S11-48 Bolt\" (quantity 1, cost $60.00, price $90.00) and \"PR-S11-48 Nut\" (quantity 1, cost $40.00, price $60.00).",
@@ -3236,7 +3291,7 @@
    "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
    "title": "After a deleted vendor invoice, Mark Reviewed is in the Audit Log",
    "preconditions": [
-    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work order lines → Create & Edit' and 'Vendor and order management → Delete'.",
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Work orders → Create & Edit', 'Work order lines → Create & Edit' and 'Vendor and order management → Delete'.",
     "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
     "Work at one location where your role has these permissions.",
     "Make sure this location has no accounting connection (no QuickBooks and no Accounting Hub).",
@@ -3569,10 +3624,10 @@
    "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
    "title": "An unconfirmed $0.00 cost holds the vendor invoice",
    "preconditions": [
-    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Part Library and Inventory → View\" and \"See Financial Data\" at the location.",
     "Work at one location for the whole test.",
     "Have a vendor created for this test, \"PR-S13-58 Vendor\".",
-    "Have an inventory part with no cost created for this test, \"PR-S13-58 Filter\", from \"PR-S13-58 Vendor\". Order 2 with \"Order\" on the Tasks \"Inventory\" tab without typing a cost, so its PO line reads $0.00."
+    "Have an inventory part with no cost created for this test, \"PR-S13-58 Filter\", tracked at this location, vendor \"PR-S13-58 Vendor\", Min 1, Max 2, Total Qty 0. Order it (quantity 2) with \"Order\" on the Tasks \"Inventory\" tab without typing a cost, so its PO line reads $0.00."
    ],
    "steps": [
     "Open \"Tasks\".",
@@ -3660,10 +3715,10 @@
    "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
    "title": "Typing 0.00 confirms a $0.00 cost",
    "preconditions": [
-    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\", \"Part Library and Inventory → View\" and \"See Financial Data\" at the location.",
     "Work at one location for the whole test.",
     "Have a vendor created for this test, \"PR-S13-139 Vendor\".",
-    "Have an inventory part with no cost created for this test, \"PR-S13-139 Filter\", from \"PR-S13-139 Vendor\". Order 2 with \"Order\" on the Tasks \"Inventory\" tab without typing a cost, so its PO line reads $0.00."
+    "Have an inventory part with no cost created for this test, \"PR-S13-139 Filter\", tracked at this location, vendor \"PR-S13-139 Vendor\", Min 1, Max 2, Total Qty 0. Order it (quantity 2) with \"Order\" on the Tasks \"Inventory\" tab without typing a cost, so its PO line reads $0.00."
    ],
    "steps": [
     "Open \"Tasks\".",
@@ -4710,6 +4765,1345 @@
    "why": "New: the answer limits Retry to staff with both rights; only the QuickBooks shop was tested.",
    "questions": [
     83
+   ],
+   "released": false
+  },
+  {
+   "title": "A no-charge line keeps its price while the billable line reprices",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-TP-C-07 Vendor\", with no default tax.",
+    "The customer created below stays on the Default tier (a new customer starts there).",
+    "Have a work order created for this test for customer \"PR-TP-C-07 Customer\", with part lines \"PR-TP-C-07 Lamp\" (quantity 1, cost $40.00, price $60.00) and \"PR-TP-C-07 Bulb\" (quantity 1, cost $10.00, price $20.00), where the line holding \"PR-TP-C-07 Bulb\" is marked \"Mark as No Charge\".",
+    "Order those parts from \"PR-TP-C-07 Vendor\" so they sit on one placed PO that is not yet received.",
+    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-TP-C-07 Lamp\"."
+   ],
+   "steps": [
+    "In \"Vendor Invoice #\", type 990007.",
+    "In the Cost box of \"PR-TP-C-07 Lamp\", replace $40.00 with 44.00.",
+    "In the Cost box of \"PR-TP-C-07 Bulb\", replace $10.00 with 12.00.",
+    "Click \"Receive Parts (2)\".",
+    "Open the work order for \"PR-TP-C-07 Customer\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"Vendor Invoice #\" shows 990007."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Cost box shows $44.00."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Cost box shows $12.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts closes with no error message."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"PR-TP-C-07 Lamp\" shows cost $44.00 and price $66.00 ($44.00 × $60.00 ÷ $40.00).",
+      "\"PR-TP-C-07 Bulb\" shows cost $12.00. Its price still reads $20.00, not $24.00 ($12.00 × $20.00 ÷ $10.00)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13722 (S9-R21 S9-R1)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "no_manual": false,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "key": "PR-TP-C-07",
+   "action": "update",
+   "tms_id": 10007970,
+   "basis": [
+    "S9-R21",
+    "S9-R1"
+   ],
+   "_worker": "WT",
+   "why": "Setup added: these records exist only once Internal Work Orders is released, so the setting must be on.",
+   "questions": [
+    57,
+    64
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-S14-17",
+   "action": "update",
+   "tms_id": 10007326,
+   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+   "title": "Part number locks on a closed Internal work order, filled or empty",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Work at a location you can access.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Have a vendor created for this test, \"PR-S14-17 Vendor\".",
+    "Have an Internal work order created for this test with two approved lines ordered from \"PR-S14-17 Vendor\", nothing received: line 1 holds part \"PR-S14-17-A\" (description \"PR-S14-17 Belt\"), quantity 1, cost $30.00; line 2 holds a part with no part number, description \"PR-S14-17 Gasket\", quantity 1, cost $15.00.",
+    "Have the work order closed."
+   ],
+   "steps": [
+    "Go to \"Tasks\".",
+    "Click the \"Receive\" tab.",
+    "Expand the work order's group.",
+    "Hover over the part number on the \"PR-S14-17-A\" row.",
+    "Hover over the empty part number on the \"PR-S14-17 Gasket\" row.",
+    "Hover over the description on the \"PR-S14-17-A\" row.",
+    "Tick the \"PR-S14-17-A\" row.",
+    "Click \"Receive\" in the black bar.",
+    "Hover over the line's part number.",
+    "Click \"Cancel\".",
+    "Click the PO number on the row.",
+    "Hover over the \"PR-S14-17-A\" line's part number."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The work order's group is listed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Rows \"PR-S14-17-A\" and \"PR-S14-17 Gasket\" are listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A tooltip reads \"The part number can’t be edited once the work order is closed.\""
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The empty part number is read-only.",
+      "A tooltip reads \"The part number can’t be edited once the work order is closed.\""
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A tooltip reads \"The description can’t be edited once the work order is closed.\""
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The row is ticked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A window titled \"Receive Parts\" opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "A tooltip reads \"The part number can’t be edited once the work order is closed.\""
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The window closes and nothing is received: the \"PR-S14-17-A\" row is still on the \"Receive\" tab."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "PO detail opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "A tooltip reads \"The part number can’t be edited once the work order is closed.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13727 (S14-R1)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S14-R1"
+   ],
+   "no_manual": false,
+   "_worker": "W6",
+   "why": "Setup added: these records exist only once Internal Work Orders is released, so the setting must be on.",
+   "questions": [
+    64
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-S14-18",
+   "action": "update",
+   "tms_id": 10007327,
+   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+   "title": "Reopening a closed Internal work order unlocks the part number",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Order parts', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Work orders → Delete' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Work at a location you can access.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Have a vendor created for this test, \"PR-S14-18 Vendor\".",
+    "Have an Internal work order created for this test with one approved line holding part \"PR-S14-18-OLD\" (description \"PR-S14-18 Belt\"), quantity 1, cost $30.00, ordered from \"PR-S14-18 Vendor\", nothing received, and the work order closed."
+   ],
+   "steps": [
+    "Open the work order.",
+    "Click the \"Finance\" tab.",
+    "Click the ⋮ menu button on the Finance tab.",
+    "Click \"Reopen Work Order\".",
+    "Click \"Reopen Work Order\" in the dialog.",
+    "Go to \"Tasks\".",
+    "Click the \"Receive\" tab.",
+    "Expand the work order's group.",
+    "Click the part number on the row.",
+    "Type \"PR-S14-18-NEW\".",
+    "Click the row's \"Save\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order shows as closed."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Finance tab opens on the closed work order and shows a ⋮ menu button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A menu opens with \"Reopen Work Order\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A dialog asks to reopen the work order and has a \"Reopen Work Order\" button."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The dialog closes.",
+      "The work order is open again: it no longer shows as closed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The work order's group is listed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The row shows \"PR-S14-18-OLD\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The part number text is selected for typing (no tooltip)."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The field shows \"PR-S14-18-NEW\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The row shows \"PR-S14-18-NEW\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13727 (S14-R1)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S14-R1"
+   ],
+   "no_manual": false,
+   "_worker": "W6",
+   "why": "Setup added: these records exist only once Internal Work Orders is released, so the setting must be on.",
+   "questions": [
+    64
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-INV-066-2",
+   "action": "update",
+   "tms_id": 10007625,
+   "folder_path": "PO and Receiving > What must not change",
+   "title": "On a closed Internal work order the part number is read-only",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Have an Internal work order created for this test, closed, with the vendor part \"PR-INV-66b Seal\" (part number PRINV66B-SL, vendor \"PR-INV-66b Vendor\", quantity 1) ordered on its PO and not received."
+   ],
+   "steps": [
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
+    "Type the work order's number in the list's search.",
+    "On the PO's row, click \"Receive\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order's PO is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Receive Parts opens with \"PR-INV-66b Seal\".",
+      "The part number PRINV66B-SL shows as read-only text, not a field."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13727 (S14-R1), INV-66",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-6-receive-from-a-po-the-purchase-order-details-card-stays.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S14-R1",
+    "INV-66"
+   ],
+   "no_manual": false,
+   "_worker": "W8",
+   "why": "Setup added: these records exist only once Internal Work Orders is released, so the setting must be on.",
+   "questions": [
+    64
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-S11-31",
+   "action": "update",
+   "tms_id": 10007158,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "Edit Freight on a part sale changes the Freight row",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data', 'Part sales → Create & Edit' and 'Invoicing & payments → Create & Edit'.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-S11-31 Vendor\", with no default tax.",
+    "Have a part sale created for this test for customer \"PR-S11-31 Customer\", with \"PR-S11-31 Wiper\" (quantity 2, cost $20.00, price $25.00), ordered from \"PR-S11-31 Vendor\", received on vendor invoice 113101 with $10.00 freight split evenly and \"Charge freight to customers\" ticked."
+   ],
+   "steps": [
+    "Open the part sale for \"PR-S11-31 Customer\".",
+    "Open the ⋮ on the Freight row.",
+    "Click \"Edit Freight\".",
+    "Replace the amount with 8.00.",
+    "Click \"Save\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Freight row reads $10.00."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"Edit Freight\" and \"Delete line\" are offered."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The amount shows $10.00."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The amount shows $8.00."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Freight changed to $8.00.\" shows.",
+      "The Freight row reads $8.00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13724 (S11-R25 S11-R24)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow4-4-5-edit-freight-dialog-on-the-work-order-freight-line.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S11-R25",
+    "S11-R24"
+   ],
+   "no_manual": false,
+   "_worker": "W4",
+   "why": "Setup corrected: Edit Freight on a part sale needs the right to edit part sales.",
+   "questions": [
+    52
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-S13-134",
+   "action": "update",
+   "tms_id": 10007307,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "title": "Pre-release vendor invoice takes a new receipt on the one saved last",
+   "preconditions": [
+    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work on staging at one location.",
+    "Have a vendor created for this test, \"PR-S13-134 Vendor\".",
+    "Have two vendor invoices numbered \"PR-S13-134-OLD\" from \"PR-S13-134 Vendor\", saved on staging one after the other before the new receiving release was deployed there, on two purchase orders, both unpaid. Note the PO number of the one saved last.",
+    "Have a work order for a customer created for this test, \"PR-S13-134 Customer\", with an approved part line \"PR-S13-134 Pads\", cost $150.00, quantity 1, ordered from \"PR-S13-134 Vendor\" so that it sits on a placed purchase order.",
+    "Make sure the new receiving release has now been deployed to staging."
+   ],
+   "steps": [
+    "Open \"Tasks\".",
+    "Click the \"Receive\" tab.",
+    "Open the group that holds this test's part, with the group's arrow.",
+    "Tick the row for the pads.",
+    "Click \"Receive\".",
+    "Type \"PR-S13-134-OLD\" in \"Vendor Invoice #\".",
+    "Click \"Receive Parts\".",
+    "Click \"Add to Vendor Invoice\".",
+    "Go to \"Vendor Invoices\".",
+    "Search \"PR-S13-134-OLD\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "This test's parts show."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The row for the pads is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Receive Parts opens with the pads."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The field shows \"PR-S13-134-OLD\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The \"Add to vendor invoice PR-S13-134-OLD?\" dialog names the noted PO, the one of the vendor invoice saved last, in the form \"Vendor invoice PR-S13-134-OLD from PR-S13-134 Vendor (PO ...) already exists. These parts will be added to it.\""
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The receipt saves."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "Two rows for \"PR-S13-134-OLD\" still show; the pads are on the one saved last only."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13726 (S13-R4 S13-R10)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow3-3-4-state-a-vendor-invoice-number-already-saved-at-this-location.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S13-R4",
+    "S13-R10"
+   ],
+   "no_manual": false,
+   "_worker": "W5",
+   "why": "Clearer: \"the most recent one\" means the one saved last.",
+   "questions": [
+    56
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-S1-124",
+   "action": "update",
+   "tms_id": 10006692,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Tasks toolbar shows Search left and the buttons in order on the right",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+    "Have at least one draft PO at this location (New PO → Save as Draft).",
+    "Start on the Parts page (top menu \"Parts\")."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab.",
+      "The toolbar sits below the tabs, with Search at the left.",
+      "At the right, in this order: Group By, Assignee, \"Drafts (N)\", \"Quick Receive\", the blue \"Add Part\" and the ⋮ menu.",
+      "There is no \"New PO\" button in the toolbar."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13715, SV-6941 (S1-R36 S3-R15)",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-11-tasks-as-it-opens-the-requested-tab-opens-first-every-work-o.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S1-R36",
+    "S3-R15"
+   ],
+   "no_manual": false,
+   "_worker": "W1",
+   "why": "Added: the toolbar has no New PO button.",
+   "questions": [
+    10
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-S1-150",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "A picked part must be moved before its line can need approval again",
+   "preconditions": [
+    "Sign in as a user whose role has 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Pick parts', 'Work order lines → Create & Edit' and 'Full View' (under Work order lines).",
+    "Make sure Settings → Work Orders → 'Require Picking Inventory Parts' is on.",
+    "Every record below is at your active location.",
+    "Have an inventory part \"PR-S1-150-WIPER\" (description \"PR-S1-150 Wiper\") with Total Qty 5.",
+    "Have a work order for customer \"PR-S1-150 Customer\" with two approved lines, \"PR-S1-150 Line A\" and \"PR-S1-150 Line B\". Line A holds 1 \"PR-S1-150-WIPER\" from inventory, already picked with \"Pick\".",
+    "Open that work order."
+   ],
+   "steps": [
+    "Click the \"⋮\" on \"PR-S1-150 Line A\".",
+    "Click \"Authorization required\".",
+    "Click the \"Parts\" tab.",
+    "Click the \"⋮\" on the \"PR-S1-150 Wiper\" row.",
+    "Click \"Move\".",
+    "Choose \"PR-S1-150 Line B\" in \"Target Line\".",
+    "Click \"Move to line\".",
+    "Click \"Please confirm\".",
+    "Click the \"Lines\" tab.",
+    "Click the \"⋮\" on \"PR-S1-150 Line A\".",
+    "Click \"Authorization required\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The line's menu opens and lists \"Authorization required\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A message says to move the part to another line or return it.",
+      "\"PR-S1-150 Line A\" stays approved."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-S1-150 Wiper\" is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The menu lists \"Move\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The \"Move part to line:\" window opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-S1-150 Line B\" shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The button changes to \"Please confirm\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The part moves to \"PR-S1-150 Line B\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "Both lines show."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The menu lists \"Authorization required\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"PR-S1-150 Line A\" shows that it needs approval again. No message blocks the change."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13715 (S1-R29)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S1-R29"
+   ],
+   "no_manual": false,
+   "_worker": "W1",
+   "why": "New: the answer names picked parts too, and moving the part as the way through.",
+   "questions": [
+    1
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-S1-151",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Without purchasing rights, Add Part works for a part sale",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Part sales → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Every record below is at your active location.",
+    "Have an open part sale for customer \"PR-S1-151 Customer\". Note its number.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the blue \"Add Part\" button in the toolbar.",
+    "Type the noted part sale number in Destination.",
+    "Choose the noted part sale.",
+    "Type \"PR-S1-151-CLAMP\" as the part number.",
+    "Type \"PR-S1-151 Clamp\" as the description.",
+    "Type 1 as the quantity.",
+    "Click \"Add Part\" on the row.",
+    "Open the noted part sale."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The add-part row opens with Destination first."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The noted part sale is listed.",
+      "\"Inventory\" is not in the list."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Destination shows the part sale."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The number shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The description shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The quantity shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The part is added with no error message."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-S1-151-CLAMP\" is on it, quantity 1."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13715, SV-13729 (S1-R48 S16-R8)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S1-R48",
+    "S16-R8"
+   ],
+   "no_manual": false,
+   "_worker": "W1",
+   "why": "New: the answer covers part sales as well as work orders.",
+   "questions": [
+    8
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-S11-50",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Show work-order freight and vendor extras",
+   "title": "No Freight line is added to a paid job and a message says so",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+    "Work at one location where your role has these permissions.",
+    "Have a vendor created for this test, \"PR-S11-50 Vendor\", with no default tax.",
+    "Make sure Settings → Work Orders → \"Require Receiving Parts Before Completion\" is off.",
+    "Have a work order created for this test for customer \"PR-S11-50 Customer A\", with a part line \"PR-S11-50 Bolt\" (quantity 1, cost $60.00, price $90.00), invoiced for $90.00 with no tax and paid in full.",
+    "Have a work order created for this test for customer \"PR-S11-50 Customer B\", with a part line \"PR-S11-50 Nut\" (quantity 1, cost $40.00, price $60.00).",
+    "Order both parts from \"PR-S11-50 Vendor\" so each work order has a placed PO that is not yet received.",
+    "Open Receive Parts from Parts → Supply Chain → Tasks → Receive tab, with both parts ticked."
+   ],
+   "steps": [
+    "In \"Vendor Invoice #\", type 115001.",
+    "Click \"+ Add Freight\".",
+    "In \"Vendor Freight Amount\", type 20.00.",
+    "Tick \"Charge freight to customers\".",
+    "Click \"Add Freight\".",
+    "Click \"Receive Parts (2)\".",
+    "Open the work order for \"PR-S11-50 Customer A\".",
+    "Open the work order for \"PR-S11-50 Customer B\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"Vendor Invoice #\" shows 115001."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Add freight\" box opens with \"Split evenly\" selected."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Add Freight\" becomes clickable."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The box is ticked."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Each line shows $10.00 in the Freight column."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Freight not added to …: it’s invoiced.\" shows once, where … is the work order number of \"PR-S11-50 Customer A\".",
+      "Receive Parts closes and the receipt is saved."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "No Freight line is on the work order.",
+      "The invoice still totals $90.00 and is still paid."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A Freight line of $10.00 is on the work order."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13724 (S11-R20 S10-N3)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S11-R20",
+    "S10-N3"
+   ],
+   "no_manual": false,
+   "_worker": "W4",
+   "why": "New: only an invoiced job was tested, not a paid one.",
+   "questions": [
+    50
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-S13-140",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A full credit on a closed No Charge work order keeps its cost",
+   "preconditions": [
+    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-S13-140 Vendor\", with no tax rate.",
+    "Have a closed No Charge work order for customer \"PR-S13-140 Customer\" with part \"PR-S13-140 Radiator\" (quantity 1) received at $300.00 on vendor invoice \"PR-S13-140-INV\" from \"PR-S13-140 Vendor\", paid in full."
+   ],
+   "steps": [
+    "Open vendor invoice \"PR-S13-140-INV\".",
+    "Click \"Edit Vendor Invoice\".",
+    "Change \"Qty Received\" to 0.",
+    "Click \"Save Correction\".",
+    "Open the work order.",
+    "Open \"Tasks\".",
+    "Click the \"Receive\" tab.",
+    "Open the group that holds this test's part, with the group's arrow."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The vendor invoice page opens and reads Paid, $300.00."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The page turns into the form."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A \"Credit memo number\" field shows \"PR-S13-140-INV-C1\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Correction PR-S13-140-INV-C1 saved.\" shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The work order is still closed.",
+      "The radiator's cost still reads $300.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-S13-140 Radiator\" is listed as waiting to be received."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13726 (S13-R66 S13-R59 S13-R16)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S13-R66",
+    "S13-R59",
+    "S13-R16"
+   ],
+   "no_manual": false,
+   "_worker": "W5",
+   "why": "New: only Delete on an Internal work order was tested; the answer covers crediting and No Charge too. It can be run once Internal Work Orders is released.",
+   "questions": [
+    64
+   ],
+   "released": false
+  },
+  {
+   "title": "Ticks stay when moving between pages of the same Tasks tab",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Every record below is at your active location.",
+    "Have a vendor named \"PR-TP-A-11 Vendor\".",
+    "Have 51 work orders for customer \"PR-TP-A-11 Customer\", approved one after another, each with one approved line holding one part, \"PR-TP-A-11-P01\" to \"PR-TP-A-11-P51\" in that order (quantity 1, vendor \"PR-TP-A-11 Vendor\", cost $5.00, sell price $10.00), not ordered.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-TP-A-11\" in Search.",
+    "Click \"Expand All\".",
+    "Tick \"PR-TP-A-11-P01\".",
+    "Go to the next page.",
+    "Click \"Expand All\".",
+    "Tick \"PR-TP-A-11-P51\".",
+    "Go back to the first page.",
+    "Look at the group that holds \"PR-TP-A-11-P01\".",
+    "Click the \"Receive\" tab.",
+    "Click the \"Auth To Order\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "50 groups show on the first page, oldest first."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The parts \"PR-TP-A-11-P01\" to \"PR-TP-A-11-P50\" show."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The bar shows with 1 part selected."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The page shows the last group; the bar still counts 1 part."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-TP-A-11-P51\" shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The bar counts 2 parts."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The bar still counts 2 parts."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "Its checkbox is still ticked."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "Nothing is ticked and no bar shows: ticks clear on a tab change."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13715, SV-13716 (S1-R9 S2-R13 S2-R25)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "no_manual": false,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "key": "PR-TP-A-11",
+   "action": "update",
+   "tms_id": 10007930,
+   "basis": [
+    "S1-R9",
+    "S2-R13",
+    "S2-R25"
+   ],
+   "_worker": "WT",
+   "why": "Setup corrected: the role editor turns See Financial Data on with Order parts.",
+   "questions": [
+    116
+   ],
+   "released": false
+  },
+  {
+   "title": "New PO does not offer part sales to staff who cannot edit part sales",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data', and does not have 'Part sales → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-TP-A-20 Vendor\".",
+    "Have an open work order created for this test for customer \"PR-TP-A-20 Customer\" with one approved line. Note its number.",
+    "Have a part sale created for this test for customer \"PR-TP-A-20 Buyer\", authorized and not invoiced. Note its number."
+   ],
+   "steps": [
+    "Open \"Purchase Orders\".",
+    "Click \"New PO\".",
+    "Choose \"PR-TP-A-20 Vendor\" in the Vendor box.",
+    "Type the noted work order number in the Destination box.",
+    "Replace it with the noted part sale number."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"New Purchase Order\" window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Vendor box shows \"PR-TP-A-20 Vendor\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The noted work order is listed."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Inventory\" shows at the top of the list; the noted part sale is not listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-6941, SV-13729 (S3-R21 S16-R4 S16-R8)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "no_manual": false,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "key": "PR-TP-A-20",
+   "action": "update",
+   "tms_id": 10007939,
+   "basis": [
+    "S3-R21",
+    "S16-R4",
+    "S16-R8"
+   ],
+   "_worker": "WT",
+   "why": "Setup corrected: the role editor turns See Financial Data on with Order parts.",
+   "questions": [
+    116
+   ],
+   "released": false
+  },
+  {
+   "title": "Staff who only order for jobs can receive but not add a part on the job's PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-TP-A-21 Vendor\".",
+    "Have a work order created for this test for customer \"PR-TP-A-21 Customer\" with one approved line holding \"PR-TP-A-21 Hose\" (quantity 2, vendor \"PR-TP-A-21 Vendor\"), ordered and not received."
+   ],
+   "steps": [
+    "Open the work order's PO from \"Purchase Orders\".",
+    "Click \"Receive\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The PO lists \"PR-TP-A-21 Hose\".",
+      "\"Add Part\" cannot be used: it is not shown, or it is greyed out and does nothing when clicked."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"Receive Parts\" opens and \"PR-TP-A-21 Hose\" can be edited: a number can be typed in its \"Qty Received\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-13716, SV-13729 (S2-R29 S16-R20 S16-R7)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "no_manual": false,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "key": "PR-TP-A-21",
+   "action": "update",
+   "tms_id": 10007940,
+   "basis": [
+    "S2-R29",
+    "S16-R20",
+    "S16-R7"
+   ],
+   "_worker": "WT",
+   "why": "Setup corrected: the role editor turns See Financial Data on with Order parts.",
+   "questions": [
+    116
+   ],
+   "released": false
+  },
+  {
+   "key": "PR-A2-12",
+   "action": "update",
+   "tms_id": 10008023,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "New PO adds a part to a job for staff who cannot edit work order lines",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'. The role does not have 'Work order lines → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-A2-12 Vendor\".",
+    "Have a work order created for this test for customer \"PR-A2-12 Customer\", with one approved line \"PR-A2-12 Line A\" and no PO yet."
+   ],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"New PO\".",
+    "Choose \"PR-A2-12 Vendor\" in the Vendor box.",
+    "In the first part line, type \"PR-A2-12 Hose\" in the part number box.",
+    "Type 1 in \"Quantity\".",
+    "In the Destination box, choose the work order created for this test.",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Open the work order.",
+    "Click the \"Parts\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens"
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"New Purchase Order\" window opens"
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Vendor box shows \"PR-A2-12 Vendor\""
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The part line shows \"PR-A2-12 Hose\""
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The part line shows \"PR-A2-12 Hose\" with Quantity 1"
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Destination box shows the work order"
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The \"PR-A2-12 Hose\" line, quantity 1, moves into the parts table with the work order as its Destination."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "No \"Which line is this part for?\" dialog opens",
+      "The message \"Saved PO [number] as ordered with PR-A2-12 Vendor.\" shows straight away"
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-A2-12 Hose\" is listed under \"PR-A2-12 Line A\" with the status \"Awaiting\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/25/2026",
+   "refs": "SV-6941, SV-13729 (S3-R23 S16-R4)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [],
+   "no_manual": false,
+   "_worker": "WU",
+   "why": "Setup corrected: the role editor turns See Financial Data on with Order parts.",
+   "questions": [
+    116
    ],
    "released": false
   }

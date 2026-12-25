@@ -13,6 +13,12 @@ for c in C:
     if c['action']=='update' and not c.get('tms_id'): bad.append((k,'no TMS number'))
     P[k]={'fields':{'title':c['title'],'custom_preconds':'<ul>'+''.join('<li>%s</li>'%e(p) for p in c['preconditions'])+'</ul>','custom_steps':'<ol>'+''.join('<li>%s</li>'%e(p) for p in c['steps'])+'</ol>',
       'custom_expected':''.join('<p>Step %d:</p><ul>%s</ul>'%(x['step'],''.join('<li>%s</li>'%e(r) for r in x['results'])) for x in c['expected'])+'<p>&nbsp;</p><p>%s</p>'%e(c['automation']),'refs':c['refs']}}
+# The role editor turns See Financial Data on with Order parts (question 116): no role may list one without the other.
+live={d['key']:d for d in D if not d.get('remove') and d['key'] not in {r['key'] for r in S['remove']}}; live.update({c['key']:c for c in C})
+for k,d in live.items():
+    for p in d['preconditions']:
+        has=re.split(r"but not |does not have|do not have|, and no |, without ",p)[0]
+        if re.search(r'orders → Order parts',has) and 'See Financial Data' not in p: bad.append((k,'Order parts without See Financial Data'))
 bad+=[('same title twice',t) for t,n in titles.items() if n>1 and t in {c['title'] for c in C}]
 json.dump(P,open('gate/authoring/proposals.json','w'),ensure_ascii=False,indent=1); print(len(P),'tests;',len(bad),'format problems',bad)
 r=subprocess.run([sys.executable,'../../testing-tools/tester_readiness_check.py','gate','--sample','0'],capture_output=True,text=True); print(r.stdout[-1800:],r.stderr[-600:],'readiness exit',r.returncode)

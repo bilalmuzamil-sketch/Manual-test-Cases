@@ -28,6 +28,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Readiness gate: `build/testing-tools/tester_readiness_check.py`. Newest drafting pattern: `build/founder-mode/ship-to/answers-50-51-2026-12-23/make_drafts.py`.
 - A PO who is answering keeps answering: read the answer pages again right before finishing and right before the write, and never renumber questions meanwhile.
 - The PRD Validation page: the ids in its database are not the question numbers on its cards; use the card numbers in every record.
+- A change list is checked by an independent worker before it goes to the QA lead: roles, starting state (a Draft line is not ticked in Receive Parts) and every record type an answer names (L-42). A role with Order parts always has See Financial Data.
 - An answer about closing, permissions or a message touches tests that never name it: search every step that does that action (for example every Cancel after typing in Receive Parts), not only the held tests.
 
 ## When a design is involved
