@@ -1,5 +1,10 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+## 25 Dec 07:15 UTC (newest)
+- All four open defects are in Code Review (06:21 UTC); no new build on sv13430 yet (still v26.52.2-9d4c7d0). SV-14862 is held by Nikola Milosevic since 02:10 UTC (he took it himself), the other three by Dipesh.
+- SV-14862 retest = 10007811 + `e2e/tests/67-asset-refusal-table.spec.ts` (run both tests in parallel with -g "edit asset" / -g "new asset", ~95 s): BEFORE on v26.52.2-9d4c7d0 = 2 pop-ups in Edit Asset AND New Asset for name clash, other 400, 409, 429, 500 and no connection; 1 for 422. AFTER must be 1 everywhere, 422 still 1 (the window's own message must not be lost). 401 not simulated (it signs the tester out).
+- His comment also says Edit Customer still shows two messages on a 429 (existing behaviour, outside this ticket): not ours to file for Ship To; mention only if asked.
+
 ## 24 Dec 14:45 UTC (newest)
 - Chris's answers 53-59 applied. Filed: SV-14859 (10005833 Failed), SV-14861 (new test 10007917, Failed), SV-14862 (10007811 Failed), SV-14863 (10006555 stays Passed).
 - His yes 14:46 UTC done: 10007910, 10007911 reworded and Passed; 10007917 added to run 70, Failed (SV-14861). Same-street test 10007918 added 15:34 UTC, Failed (SV-14861, widened); 10005833 reworded to PRD v41, Failed at steps 1 and 2 (hover too, SV-14859). 16:02 UTC: review of 28 tests done (`run70/edit_review28.py`: 12 reworded, 16 moved to their normal folders, move = POST /cases/{id}/move); 10006555 Failed (SV-14863). 502 counted: 478 Passed, 5 Failed (all with an open Story Defect), 19 wait for Staging. sv13430 uses the Staging sign-in value since 15:32 UTC.

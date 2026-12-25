@@ -35,14 +35,15 @@ import subprocess, json, sys
 from concurrent.futures import ThreadPoolExecutor
 def live(k):
     for _ in range(3):
-        try: f = json.loads(subprocess.run(['curl', '-s', '-m', '20', f'https://shopview.atlassian.net/rest/api/3/issue/{k}?fields=status,summary'], capture_output=True, text=True).stdout)['fields']; return f['status']['name'], f['summary']
+        try: f = json.loads(subprocess.run(['curl', '-s', '-m', '20', f'https://shopview.atlassian.net/rest/api/3/issue/{k}?fields=status,summary,assignee'], capture_output=True, text=True).stdout)['fields']; return f['status']['name'], f['summary'], (f['assignee'] or {}).get('displayName', 'nobody')
         except Exception: pass
     return None
 T = list(csv.DictReader(open('ship-to-tickets.csv')))
 with ThreadPoolExecutor(5) as ex: L = list(ex.map(live, [t['ticket'] for t in T]))
 bad = [t['ticket'] for t, l in zip(T, L) if not l]
 if bad: sys.exit('Jira could not be read for ' + ', '.join(bad) + ' - ship-to-tickets.csv left as it was; do NOT stamp the page as checked now')
-for t, (st, su) in zip(T, L):
+for t, (st, su, who) in zip(T, L):
+    if st != 'QA Complete': print('OPEN', t['ticket'], st, '- held by', who)
     if t['status'] != st: print('CHANGED', t['ticket'], t['status'], '->', st)
     t['status'], t['summary'] = st, su
 with open('ship-to-tickets.csv', 'w', newline='') as f: w = csv.DictWriter(f, T[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(T)
