@@ -2553,7 +2553,8 @@
    "Type \"PR-TP-B-03-INV\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
    "Click \"Cancel\" in the question.",
-   "Close the receive window with its \"Cancel\"."
+   "Close the receive window with its \"Cancel\".",
+   "Confirm that you want to discard."
   ],
   "expected": [
    {
@@ -2601,6 +2602,12 @@
    {
     "step": 8,
     "results": [
+     "A question asks \"Discard entered details?\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
      "PO detail shows \"PR-TP-B-03 Filter\" with 0 received and 3 remaining: nothing was saved."
     ]
    }
@@ -2609,7 +2616,7 @@
   "refs": "SV-13719 (S6-R9)",
   "pictures": [],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "no_manual": false,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "key": "PR-TP-B-03",
@@ -2983,7 +2990,8 @@
    "Type \"PR-TP-B-08 Discount\" as the charge's name.",
    "Type -10.01 as the charge's amount.",
    "Click \"Receive Parts (1)\".",
-   "Click \"Cancel\" in the receive window."
+   "Click \"Cancel\" in the receive window.",
+   "Confirm that you want to discard."
   ],
   "expected": [
    {
@@ -3038,6 +3046,12 @@
    {
     "step": 9,
     "results": [
+     "A question asks \"Discard entered details?\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
      "PO detail shows \"PR-TP-B-08 Filter\" with 0 received and 1 remaining: nothing was saved."
     ]
    }
@@ -3048,7 +3062,7 @@
    "build/po-receiving/design-2026-12-21/shots/flow3-3-3-vendor-charge-and-discount-vendor-charge-a-negative-amount-i.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "no_manual": false,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "key": "PR-TP-B-08",
@@ -4130,9 +4144,9 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-TP-C-03 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-TP-C-03 Customer\", with part lines \"PR-TP-C-03 Cap\" (quantity 1, cost $0.00, no price) and \"PR-TP-C-03 Clip\" (quantity 1, cost $0.00, price $0.00).",
    "Order those parts from \"PR-TP-C-03 Vendor\" so they sit on one placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-TP-C-03 Cap\"."
@@ -4199,9 +4213,9 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-TP-C-05 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-TP-C-05 Customer\", with a job line set to Fixed Line Total $250.00 that holds the part \"PR-TP-C-05 Sensor\" (quantity 1, no cost, no price).",
    "Order \"PR-TP-C-05 Sensor\" from \"PR-TP-C-05 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-TP-C-05 Sensor\"."
@@ -4324,7 +4338,7 @@
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-TP-C-07 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-TP-C-07 Customer\", with part lines \"PR-TP-C-07 Lamp\" (quantity 1, cost $40.00, price $60.00) and \"PR-TP-C-07 Bulb\" (quantity 1, cost $10.00, price $20.00), where the line holding \"PR-TP-C-07 Bulb\" is marked \"Mark as No Charge\".",
    "Order those parts from \"PR-TP-C-07 Vendor\" so they sit on one placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-TP-C-07 Lamp\"."

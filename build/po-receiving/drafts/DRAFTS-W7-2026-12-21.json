@@ -2256,9 +2256,9 @@
   "action": "update",
   "tms_id": 10007465,
   "folder_path": "PO and Receiving > Preserve page permissions and financial visibility",
-  "title": "Receive Later on a work order works with the Receive later permission only",
+  "title": "Receive Later works without purchasing Create & Edit",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Work orders → Receive later' and 'Vendor and order management → View', and does not have 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Work orders → Receive later', 'Vendor and order management → View' and 'See Financial Data', and does not have 'Vendor and order management → Create & Edit'.",
    "Make sure Settings → Work Orders 'Require Receiving Parts Before Completion' is on.",
    "Work at the location where the records below were created.",
    "Have a work order for customer \"PR-S16-34 Customer\" with an approved line holding 1 \"PR-S16-34 Fan Belt\" from vendor \"PR-S16-34 Vendor\" at cost $18.00, placed on its PO, nothing received."
@@ -2287,7 +2287,7 @@
    {
     "step": 3,
     "results": [
-     "The part is marked to be received later; no cost or price can be seen or typed ($18.00 is not shown)."
+     "The part is marked to be received later."
     ]
    },
    {
@@ -2305,15 +2305,15 @@
    {
     "step": 6,
     "results": [
-     "The \"PR-S16-34 Fan Belt\" row shows \"Awaiting Vendor Invoice\" and no dollar amount."
+     "The \"PR-S16-34 Fan Belt\" row shows \"Awaiting Vendor Invoice\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
-  "refs": "SV-13729 (S16-R14 S16-N1)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13729 (S16-R14)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S16-R14",
    "S16-N1"
@@ -4506,19 +4506,21 @@
  {
   "key": "PR-S18-03",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007495,
   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
-  "title": "Saving a receipt whose accounting is not complete says it needs attention",
+  "title": "A receipt whose vendor invoice is held says accounting needs attention",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at this location.",
    "Work at a location whose books are in Accounting Hub (not QuickBooks).",
-   "Have a placed inventory PO for vendor \"PR-S18-3 Vendor\" with 1 \"PR-S18-3 Hose\" at $10.00, nothing received."
+   "Have a placed inventory PO for vendor \"PR-S18-3 Vendor\" with 1 \"PR-S18-3 Hose\" with no cost, nothing received."
   ],
   "steps": [
    "Choose \"Receive\" on the PO for \"PR-S18-3 Vendor\".",
    "Type \"PRS18-3-88603\" in \"Vendor Invoice #\".",
    "Type 1 in \"Qty Received\".",
-   "Choose \"Save\"."
+   "Leave the cost blank and click \"Receive Parts (1)\".",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Type \"PRS18-3-88603\" in the search box."
   ],
   "expected": [
    {
@@ -4542,15 +4544,27 @@
    {
     "step": 4,
     "results": [
-     "When \"Receipt saved. Accounting completion still needs attention.\" shows will be written in once the PO answers the open point on this."
+     "\"Receipt saved. Accounting completion still needs attention.\" shows."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The vendor invoice is listed as held, with the reason \"Line cost missing\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 82)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13731 (S18-R7)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "S18-R7 gives the message but not which accounting states show it (every hold, only account holds, or a failed send). Waiting on question 82.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S18-R7"
   ],

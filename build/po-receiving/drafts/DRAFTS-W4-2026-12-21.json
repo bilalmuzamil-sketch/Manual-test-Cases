@@ -9,7 +9,7 @@
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-1 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-1 Customer\", with a part line \"PR-S9-1 Brake Pad\" (quantity 1, cost $60.00, price $90.00), and its job line approved by the customer.",
    "Order \"PR-S9-1 Brake Pad\" from \"PR-S9-1 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-1 Brake Pad\"."
@@ -66,13 +66,14 @@
  {
   "key": "PR-S9-02",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007029,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "Cost notice on a work-order line after a cost edit on Receive",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-2 Vendor\", with no default tax.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a work order created for this test for customer \"PR-S9-2 Customer\", with a part line \"PR-S9-2 Brake Pad\" (quantity 1, cost $60.00, price $90.00).",
    "Order \"PR-S9-2 Brake Pad\" from \"PR-S9-2 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-2 Brake Pad\"."
@@ -85,17 +86,17 @@
     "step": 1,
     "results": [
      "The Cost box shows $66.00.",
-     "The notice \"Updating the cost also updates the sell price to keep the margin.\" appears under the line."
+     "The notice \"Updating the cost also updates the sell price.\" appears under the line."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S9-R1"
   ],
@@ -111,7 +112,7 @@
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-3 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-3 Customer\", with part lines \"PR-S9-3 Clamp\" (quantity 1, cost $7.00, price $10.00) and \"PR-S9-3 Washer\" (quantity 1, cost $2.00, price $1.01).",
    "Order those parts from \"PR-S9-3 Vendor\" so they sit on one placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-3 Clamp\"."
@@ -178,7 +179,7 @@
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-4 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-4 Customer\", with a part line \"PR-S9-4 Brake Pad\" (quantity 1, cost $60.00, price $95.00), where the $95.00 price was typed over the suggested price.",
    "Order \"PR-S9-4 Brake Pad\" from \"PR-S9-4 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-4 Brake Pad\"."
@@ -239,7 +240,7 @@
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-5 Vendor\", with no default tax.",
    "Have a part created for this test, \"PR-S9-5 Fixed Pad\", with a Fixed Sell Price of $120.00.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-5 Customer\", with a part line \"PR-S9-5 Fixed Pad\" (quantity 1, cost $60.00, price $120.00).",
    "Order \"PR-S9-5 Fixed Pad\" from \"PR-S9-5 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-5 Fixed Pad\"."
@@ -301,7 +302,7 @@
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-6 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-6 Customer\", with a job line set to Fixed Line Total $250.00 that holds the part \"PR-S9-6 Brake Pad\" (quantity 1, cost $60.00, price $90.00).",
    "Order \"PR-S9-6 Brake Pad\" from \"PR-S9-6 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-6 Brake Pad\"."
@@ -363,7 +364,7 @@
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-7 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-7 Customer\", with a job line of $200.00 Fixed Labor that holds the part \"PR-S9-7 Brake Pad\" (quantity 1, cost $60.00, price $90.00), so the line totals $290.00.",
    "Order \"PR-S9-7 Brake Pad\" from \"PR-S9-7 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-7 Brake Pad\"."
@@ -423,7 +424,7 @@
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-8 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-8 Customer\", with a part line \"PR-S9-8 Rotor\" (quantity 4, cost $10.00, price $15.00).",
    "Order \"PR-S9-8 Rotor\" from \"PR-S9-8 Vendor\" so it sits on a placed PO that is not yet received.",
    "Have 2 of the 4 already received at $10.00 on vendor invoice 90800, so 2 are still waiting.",
@@ -491,9 +492,9 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S9-9 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-9 Customer\", with a part line \"PR-S9-9 Starter\" (quantity 1, cost $100.00, price no price yet).",
    "Order \"PR-S9-9 Starter\" from \"PR-S9-9 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-9 Starter\"."
@@ -563,15 +564,15 @@
  {
   "key": "PR-S9-10",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007037,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
-  "title": "A price typed before the part had a cost is kept at its first cost",
+  "title": "A price typed before the part had a cost is replaced at its first cost",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S9-10 Vendor\", with no default tax.",
-   "Have a work order created for this test for customer \"PR-S9-10 Customer\", with a part line \"PR-S9-10 Alternator\" (quantity 1, cost no cost, price $85.00 typed by hand).",
+   "Have a work order created for this test for customer \"PR-S9-10 Customer\", with a part line \"PR-S9-10 Alternator\" (quantity 1, no cost, price $85.00 typed by hand).",
    "Order \"PR-S9-10 Alternator\" from \"PR-S9-10 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-10 Alternator\"."
   ],
@@ -604,17 +605,17 @@
     "step": 4,
     "results": [
      "\"PR-S9-10 Alternator\" shows cost $50.00.",
-     "Its price still reads $85.00, not the matrix price of $75.00."
+     "Its price reads $75.00 ($50.00 + 50%), not the $85.00 typed before."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
-  "refs": "SV-13722 (S9-R2)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13722 (S9-R2 S9-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-12-tasks-waiting-on-parts-receive-on-a-part-that-has-no-cost-ye.png"
   ],
-  "held": true,
-  "hold_reason": "The PO has not yet said which price rule a receipt follows on the release day (question 44).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S9-R2"
   ],
@@ -629,9 +630,9 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S9-11 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-11 Customer\", with a part line \"PR-S9-11 Sensor\" (quantity 1, cost no cost, price no price), still an estimate that has not been sent to the customer.",
    "Order \"PR-S9-11 Sensor\" from \"PR-S9-11 Vendor\" so it sits on a placed PO that is not yet received.",
    "Have \"PR-S9-11 Sensor\" received at cost $40.00 on vendor invoice 91101."
@@ -678,7 +679,7 @@
    "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
    "Work at one location where your role has these permissions.",
    "Have a vendor created for this test, \"PR-S9-12 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-12 Customer\", with a part line \"PR-S9-12 Brake Pad\" (quantity 1, cost $60.00, price $90.00).",
    "Order \"PR-S9-12 Brake Pad\" from \"PR-S9-12 Vendor\" so it sits on a placed PO that is not yet received.",
    "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-12 Brake Pad\"."
@@ -821,7 +822,7 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S9-14 Vendor\", with no default tax.",
    "Have an inventory part created for this test, \"PR-S9-14 Oil Filter\", with no category, Fixed Sell Price off and 0 in stock at this location.",
    "Have an inventory PO for \"PR-S9-14 Vendor\", placed, with 5 × \"PR-S9-14 Oil Filter\" at cost $0.00.",
@@ -928,7 +929,7 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S9-15 Vendor\", with no default tax.",
    "Have an inventory part created for this test, \"PR-S9-15 Air Filter\", with no category, Fixed Sell Price off and 0 in stock at this location.",
    "Have an inventory PO for \"PR-S9-15 Vendor\", placed, with 10 × \"PR-S9-15 Air Filter\" at cost $8.00.",
@@ -1095,13 +1096,13 @@
  {
   "key": "PR-S9-17",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007044,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "Inventory sell price follows the part category's pricing matrix",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S9-17 Vendor\", with no default tax.",
    "Have a part category created for this test, \"PR-S9-17 Filters\", whose pricing matrix \"PR-S9-17 Matrix\" marks up every cost from $0.00 to $1,000.00 by Markup % 40.",
    "Have an inventory part created for this test, \"PR-S9-17 Cabin Filter\", in category \"PR-S9-17 Filters\", Fixed Sell Price off, 0 in stock.",
@@ -1152,7 +1153,7 @@
     "step": 6,
     "results": [
      "Avg Cost reads $10.00.",
-     "Sell Price reads $14.00 ($10.00 + 40% from the category's matrix), not $15.00 from the default matrix."
+     "Sell Price reads $14.00 ($10.00 + 40% from the category's matrix), not $15.00 from the General Matrix."
     ]
    }
   ],
@@ -1171,13 +1172,13 @@
  {
   "key": "PR-S9-18",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007045,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "An inventory part with a Fixed Sell Price keeps its sell price",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S9-18 Vendor\", with no default tax.",
    "Have an inventory part created for this test, \"PR-S9-18 Wiper\", with a Fixed Sell Price of $25.00 and 0 in stock.",
    "Have an inventory PO for \"PR-S9-18 Vendor\", placed, with 3 × \"PR-S9-18 Wiper\" at cost $9.00.",
@@ -1513,13 +1514,13 @@
  {
   "key": "PR-S9-22",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007049,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A filled-in inventory cost can be changed on the bulk receive page",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S9-22 Vendor\", with no default tax.",
    "Have an inventory part created for this test, \"PR-S9-22 Hose\", with no category, Fixed Sell Price off and 0 in stock.",
    "Have an inventory PO for \"PR-S9-22 Vendor\", placed, with 10 × \"PR-S9-22 Hose\" at cost $8.00."
@@ -1999,7 +2000,7 @@
  {
   "key": "PR-S9-28",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007055,
   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
   "title": "A cost change is refused when the work order was invoiced meanwhile",
   "preconditions": [
@@ -2019,6 +2020,7 @@
    "In the Cost box of \"PR-S9-28 Brake Pad\", replace $60.00 with 66.00.",
    "Click \"Receive Parts (1)\".",
    "Click \"Cancel\".",
+   "Confirm that you want to discard.",
    "Click \"Parts\" in the top menu.",
    "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type 92801 in the search.",
@@ -2059,41 +2061,47 @@
    {
     "step": 6,
     "results": [
-     "Receive Parts closes."
+     "A question asks \"Discard entered details?\"."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The Parts page opens."
+     "Receive Parts closes."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 9,
     "results": [
-     "No vendor invoice 92801 is listed; the search box shows 92801."
+     "The Vendor Invoices list opens."
     ]
    },
    {
     "step": 10,
     "results": [
+     "No vendor invoice 92801 is listed; the search box shows 92801."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
      "\"PR-S9-28 Brake Pad\" still shows \"Awaiting\" with cost $60.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R30)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-13-qty-ordered-on-receive-for-an-invoiced-or-paid-work-order-or.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S9-R30"
   ],
@@ -2179,9 +2187,9 @@
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
    "Make sure Settings → Work Orders → \"Require Receiving Parts Before Completion\" is off.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S9-30 Vendor\", with no default tax.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-30 Customer\", with part lines \"PR-S9-30 Horn\" (quantity 1, cost no cost, price no price) and \"PR-S9-30 Fuse Kit\" (quantity 1, cost $10.00, price $20.00).",
    "Order those parts from \"PR-S9-30 Vendor\" so they sit on one placed PO that is not yet received.",
    "Have the work order invoiced, with an invoice total of $20.00 and no tax.",
@@ -4184,7 +4192,7 @@
  {
   "key": "PR-S9-54",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007081,
   "folder_path": "PO and Receiving > To be Run On Staging",
   "title": "A matching receipt is blocked when no pre-release invoice can take it",
   "preconditions": [
@@ -4199,6 +4207,7 @@
    "In \"Vendor Invoice #\", type 95401.",
    "Point at the disabled \"Receive Parts (1)\" button.",
    "Click \"Cancel\".",
+   "Confirm that you want to discard.",
    "Click \"Parts\" in the top menu.",
    "Click \"Vendor Invoices\" in the Parts left navigation.",
    "Type 95401 in the search."
@@ -4220,36 +4229,42 @@
    {
     "step": 3,
     "results": [
-     "Receive Parts closes."
+     "A question asks \"Discard entered details?\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The Parts page opens."
+     "Receive Parts closes."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The Vendor Invoices list opens."
+     "The Parts page opens."
     ]
    },
    {
     "step": 6,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 7,
     "results": [
      "Still only the two paid vendor invoices 95401 are listed.",
      "Neither of them includes \"PR-S9-54 Hose\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R25 S13-R72 S13-R10)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-4a-state-a-paid-or-closed-period-vendor-invoice-number-is-block.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S9-R25",
    "S13-R72",
@@ -4464,7 +4479,9 @@
   "basis": [
    "S9-N2"
   ],
-  "no_manual": false
+  "no_manual": false,
+  "remove": true,
+  "remove_reason": "25 Dec 2026: Question 116: invoicing without See Financial Data isn't possible, so nobody can reach this screen."
  },
  {
   "key": "PR-S9-59",
@@ -4558,8 +4575,8 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
-   "If the customer page shows pricing tiers, keep the customer on the Default tier.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
+   "The customer created below stays on the Default tier (a new customer starts there).",
    "Have a work order created for this test for customer \"PR-S9-60 Customer\", with a part line \"PR-S9-60 Gauge\" (quantity 1, cost no cost, price $0.00), received with Quick Receive by a user without 'See Financial Data' on vendor invoice 96001, so its cost is missing."
   ],
   "steps": [
@@ -5856,13 +5873,13 @@
  {
   "key": "PR-S10-18",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007106,
   "folder_path": "PO and Receiving > Enter vendor and carrier freight on Receive",
   "title": "Freight shares on stock lines leave cost, Avg Cost and price alone",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Part Library and Inventory → Create & Edit'.",
    "Work at one location where your role has these permissions.",
-   "Make sure the default pricing matrix (Settings → PARTS → Pricing → \"Pricing Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a vendor created for this test, \"PR-S10-18 Vendor\", with no default tax.",
    "Have inventory parts created for this test, \"PR-S10-18 Part A\" and \"PR-S10-18 Part B\" and \"PR-S10-18 Part C\" and \"PR-S10-18 Part D\" and \"PR-S10-18 Part E\", each with no category, Fixed Sell Price off and 0 in stock at this location.",
    "Have an inventory PO for \"PR-S10-18 Vendor\", placed, with 1 each of \"PR-S10-18 Part A\" to \"PR-S10-18 Part E\" at cost $20.00.",
@@ -6645,6 +6662,7 @@
    "In \"Subtotal\", type 30.00.",
    "Click \"Cancel\".",
    "Click \"Cancel\" on Receive Parts.",
+   "Confirm that you want to discard.",
    "Click \"Parts\" in the top menu.",
    "Click \"Vendor Invoices\" in the Parts left navigation."
   ],
@@ -6689,17 +6707,23 @@
    {
     "step": 7,
     "results": [
-     "Receive Parts closes."
+     "A question asks \"Discard entered details?\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Parts page opens."
+     "Receive Parts closes."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The Vendor Invoices list opens.",
      "Vendor invoice 102600 is listed. No vendor invoice from \"PR-S10-26 Carrier\" is listed."
@@ -6712,7 +6736,7 @@
    "build/po-receiving/design-2026-12-21/shots/flow5-5-1-receive-parts-the-separate-record-carrier-invoice-link-opens.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S10-R3"
   ],
@@ -7772,6 +7796,7 @@
    "In \"Subtotal\", type 30.00.",
    "Click \"Save Carrier Invoice\".",
    "Click \"Cancel\" on Receive Parts.",
+   "Confirm that you want to discard.",
    "Click \"Parts\" in the top menu.",
    "Click \"Vendor Invoices\" in the Parts left navigation."
   ],
@@ -7815,17 +7840,23 @@
    {
     "step": 7,
     "results": [
-     "Receive Parts closes."
+     "A question asks \"Discard entered details?\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Parts page opens."
+     "Receive Parts closes."
     ]
    },
    {
     "step": 9,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 10,
     "results": [
      "The Vendor Invoices list opens.",
      "Vendor invoice P103901 from \"PR-S10-39 Carrier\" is listed with a total of $31.50 ($30.00 + 5% tax $1.50).",
@@ -7839,7 +7870,7 @@
    "build/po-receiving/design-2026-12-21/shots/flow5-5-1-receive-parts-the-separate-record-carrier-invoice-link-opens.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S10-R3"
   ],

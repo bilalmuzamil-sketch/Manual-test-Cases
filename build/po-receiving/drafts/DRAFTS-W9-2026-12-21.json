@@ -3164,7 +3164,7 @@
     {
      "step": 3,
      "results": [
-      "The Status filter lists \"All\", \"Pending/Held\", \"Unpaid\", \"Partial\" and \"Paid\"."
+      "The Status filter lists \"All\", \"Pending/Held\", \"Unpaid\", \"Partial\", \"Paid\" and \"Cancelled: Not A Separate Vendor Invoice\". The last one is not on the design picture: the PO added it on 24 December."
      ]
     },
     {
@@ -3182,7 +3182,7 @@
     "build/po-receiving/design-2026-12-21/shots/visual/main-vendor-invoices-1440.png"
    ],
    "held": false,
-   "hold_reason": "",
+   "hold_reason": null,
    "basis": [
     "S13-R53",
     "S13-R23"
@@ -4371,7 +4371,7 @@
   {
    "key": "PR-D-64",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007735,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: Leaving Tasks with unsaved lines shows the designed warning",
    "preconditions": [
@@ -4447,7 +4447,9 @@
    "basis": [
     "S1-R52"
    ],
-   "no_manual": false
+   "no_manual": false,
+   "remove": true,
+   "remove_reason": "25 Dec 2026: Question 94: the window follows the PRD (title with a full stop, no subtitle), so the design version is no longer needed. The PRD version is already tested by PR-S1-100 to PR-S1-104."
   },
   {
    "key": "PR-D-65",
@@ -4654,7 +4656,7 @@
   {
    "key": "PR-D-68",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007739,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: The numbering switch is labelled Use alternate PO numbering",
    "preconditions": [
@@ -4705,7 +4707,9 @@
    "basis": [
     "S3-R12"
    ],
-   "no_manual": false
+   "no_manual": false,
+   "remove": true,
+   "remove_reason": "25 Dec 2026: Question 96: the setting is called \"Alternate purchase order numbering\", as the PRD says, so the design's other name is not built. Tested by PR-S3-25 (C10006797)."
   },
   {
    "key": "PR-D-69",
@@ -5167,7 +5171,9 @@
     "S3-R12",
     "S1-R15"
    ],
-   "no_manual": false
+   "no_manual": false,
+   "remove": true,
+   "remove_reason": "25 Dec 2026: Question 103: the Settings page keeps saving as today, so the design's extra line is not built. The question before the switch is already tested by PR-TP-A-01 to PR-TP-A-04 (C10007920, C10007921, C10007922, C10007923)."
   },
   {
    "key": "PR-D-76",
@@ -5531,7 +5537,7 @@
   {
    "key": "PR-D-84",
    "action": "create",
-   "tms_id": null,
+   "tms_id": 10007753,
    "folder_path": "PO and Receiving > Design — how it looks",
    "title": "Design: With picking off, an approved stock part shows Picked",
    "preconditions": [
@@ -5573,7 +5579,9 @@
     "S1-R50",
     "RD-OQ-41"
    ],
-   "no_manual": false
+   "no_manual": false,
+   "remove": true,
+   "remove_reason": "25 Dec 2026: Question 108: the part shows \"Received\", not the design's \"Picked\". Tested by PR-INV-005 (C10007541), changed above."
   },
   {
    "key": "PR-D-85",

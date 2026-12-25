@@ -471,9 +471,9 @@
  {
   "key": "PR-INV-005",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007541,
   "folder_path": "PO and Receiving > What must not change",
-  "title": "With picking off an approved inventory part needs no Pick",
+  "title": "With picking off an approved inventory part shows Received without Pick",
   "preconditions": [
    "Sign in as a user whose role has 'Work orders → Create & Edit' and 'Work order lines → Create & Edit'.",
    "Make sure Settings → Work Orders → 'Require Picking Inventory Parts' is off.",
@@ -495,18 +495,18 @@
     "step": 2,
     "results": [
      "The line shows as approved.",
-     "\"PR-INV-5 Wiper\" has no \"Pick\" button and does not show \"In Stock\"."
+     "\"PR-INV-5 Wiper\" shows \"Received\", has no \"Pick\" button and does not show \"In Stock\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13715 (S1-R50), INV-05",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow19-19-10-picking-turned-off-the-inventory-part-shows-picked-with-no-p.png",
    "build/po-receiving/design-2026-12-21/shots/flow19-19-9-settings-require-picking-inventory-parts.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S1-R50",
    "INV-05"
@@ -4148,27 +4148,31 @@
   "key": "PR-INV-041-4",
   "action": "update",
   "tms_id": 10007592,
-  "folder_path": "PO and Receiving > To be Run On Staging",
-  "title": "With Require Receiving on invoicing waits for the receipt as before",
+  "folder_path": "PO and Receiving > Receive when a packing slip comes before the vendor invoice",
+  "title": "With Require Receiving on, Finance waits for the receipt",
   "preconditions": [
-   "Sign in as the user \"PR-INV-41d Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data', but not 'Work orders → Receive later'.",
+   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data', but not 'Work orders → Receive later'.",
    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
-   "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-41d Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
-   "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
-   "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result.",
-   "Have a work order created for this test for the customer \"PR-INV-41d Customer\" (the customer and its contact set on the work order), with one approved line, its work done, holding the vendor part \"PR-INV-41d Pump\" (part number PRINV41D-PMP, vendor \"PR-INV-41d Vendor\", quantity 1) ordered on its PO and not received."
+   "Work at one location for the whole test.",
+   "Have a work order created for this test for the customer \"PR-INV-41d Customer\" (the customer and its contact set on the work order, and the unit has a VIN), with one approved line, its work done, holding the vendor part \"PR-INV-41d Pump\" (part number PRINV41D-PMP, vendor \"PR-INV-41d Vendor\", quantity 1, cost $10.00, sell price $20.00) ordered on its PO and not received."
   ],
   "steps": [
    "Open the work order.",
    "Click the \"Finance\" tab.",
-   "Put the attached \"before\" screenshot side by side with the screen."
+   "Try to create the invoice with \"Create Invoice\".",
+   "Click the \"Parts\" tab.",
+   "Click \"Receive\" on the \"PR-INV-41d Pump\" row.",
+   "Type \"PR-INV-41d-1\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Complete the work order.",
+   "Click the \"Finance\" tab.",
+   "Click \"Create Invoice\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The work order opens and is not completed.",
-     "Its status reads the same as in the attached \"before\" screenshot."
+     "The work order opens with \"PR-INV-41d Pump\" not received."
     ]
    },
    {
@@ -4180,17 +4184,57 @@
    {
     "step": 3,
     "results": [
-     "Whether \"Create Invoice\" shows and whether it can be used match the \"before\" screenshot."
+     "No invoice is created: the part must be received first."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-INV-41d Pump\" shows \"Awaiting\" with \"Receive\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with \"PR-INV-41d Pump\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-INV-41d-1\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves and \"PR-INV-41d Pump\" shows \"Received\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The work order completes."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Finance tab opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The invoice is created and shows \"PR-INV-41d Pump\" at $20.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13721 (S8-R4), INV-41",
-  "pictures": [
-   "build/po-receiving/design-2026-12-21/shots/flow19-19-8-complete-is-blocked-the-line-completes-but-the-work-order-ca.png"
-  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13721 (S8-R4)",
+  "pictures": [],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S8-R4",
    "INV-41"
@@ -4981,13 +5025,16 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "Staff without See Financial Data can receive and see no money values",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', but not 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', but not 'Work orders → Order parts' or 'See Financial Data'.",
+   "Work at one location for the whole test.",
    "Have a work order created for this test for the customer \"PR-INV-51 Customer\", with the vendor part \"PR-INV-51 Pad\" (part number PRINV51-PAD, vendor \"PR-INV-51 Vendor\", quantity 2, cost $40.00, sell price $90.00) ordered on its PO and not received."
   ],
   "steps": [
-   "Open the work order.",
-   "On the \"PR-INV-51 Pad\" row, click \"Receive\".",
-   "Tick \"PR-INV-51 Pad\".",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-INV-51 Pad\" in Search.",
+   "Expand the work order group.",
+   "Click \"Receive\" on the \"PR-INV-51 Pad\" row.",
    "Type \"PR-INV-51-1\" in \"Vendor Invoice #\".",
    "Type the current date in \"Invoice Date\" as MM/DD/YYYY.",
    "Click \"Receive Parts (1)\"."
@@ -4996,49 +5043,61 @@
    {
     "step": 1,
     "results": [
-     "The work order opens."
+     "Tasks opens on the \"Requested\" tab."
     ]
    },
    {
     "step": 2,
     "results": [
-     "Receive Parts opens.",
-     "No cost, sell price, tax, subtotal or total values show anywhere in it.",
-     "Qty Ordered 2 and Qty Received show for \"PR-INV-51 Pad\"."
+     "The Receive tab opens."
     ]
    },
    {
     "step": 3,
     "results": [
-     "\"PR-INV-51 Pad\" is ticked."
+     "The work order group is listed."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-51-1."
+     "\"PR-INV-51 Pad\" is listed with no money amount."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "Receive Parts opens with \"PR-INV-51 Pad\" ticked.",
+     "No cost, sell price, tax, subtotal or total shows anywhere in it.",
+     "Qty Ordered 2 and Qty Received show for \"PR-INV-51 Pad\"."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The receipt saves."
+     "\"Vendor Invoice #\" shows PR-INV-51-1."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Invoice Date\" shows the date."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The receipt saves and \"PR-INV-51 Pad\" leaves the Receive tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R1), SV-13729 (S16-R5 S16-E2), INV-51",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S9-R1",
    "S16-R5",
@@ -5054,14 +5113,17 @@
   "folder_path": "PO and Receiving > What must not change",
   "title": "A receipt by staff without money rights keeps the PO cost and price",
   "preconditions": [
-   "Have two users for this test: \"PR-INV-51b Receiver\", whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', but not 'See Financial Data'; and \"PR-INV-51b Checker\", whose role has 'Work orders → Create & Edit', 'Vendor and order management → View' and 'See Financial Data'.",
+   "Have two users for this test: \"PR-INV-51b Receiver\", whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', but not 'Work orders → Order parts' or 'See Financial Data'; and \"PR-INV-51b Checker\", whose role has 'Work orders → View', 'Vendor and order management → View' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
    "Have a work order created for this test for the customer \"PR-INV-51b Customer\", with the vendor part \"PR-INV-51b Pad\" (part number PRINV51B-PAD, vendor \"PR-INV-51b Vendor\", quantity 2, cost $40.00, sell price $90.00) ordered on its PO and not received."
   ],
   "steps": [
    "Sign in as \"PR-INV-51b Receiver\".",
-   "Open the work order.",
-   "On the \"PR-INV-51b Pad\" row, click \"Receive\".",
-   "Tick \"PR-INV-51b Pad\".",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-INV-51b Pad\" in Search.",
+   "Expand the work order group.",
+   "Click \"Receive\" on the \"PR-INV-51b Pad\" row.",
    "Type \"PR-INV-51b-1\" in \"Vendor Invoice #\".",
    "Type the current date in \"Invoice Date\" as MM/DD/YYYY.",
    "Click \"Receive Parts (1)\".",
@@ -5080,72 +5142,84 @@
    {
     "step": 2,
     "results": [
-     "The work order opens."
+     "Tasks opens on the \"Requested\" tab."
     ]
    },
    {
     "step": 3,
     "results": [
-     "Receive Parts opens with no money values."
+     "The Receive tab opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "\"PR-INV-51b Pad\" is ticked."
+     "The work order group is listed."
     ]
    },
    {
     "step": 5,
     "results": [
-     "\"Vendor Invoice #\" shows PR-INV-51b-1."
+     "\"PR-INV-51b Pad\" is listed with no money amount."
     ]
    },
    {
     "step": 6,
     "results": [
-     "\"Invoice Date\" shows the date."
+     "Receive Parts opens with \"PR-INV-51b Pad\" ticked and no money amounts."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "\"Vendor Invoice #\" shows PR-INV-51b-1."
     ]
    },
    {
     "step": 8,
     "results": [
-     "ShopView opens for the checker."
+     "\"Invoice Date\" shows the date."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"PR-INV-51b Pad\" shows cost $40.00 and sell price $90.00, unchanged."
+     "The receipt saves."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The Vendor Invoices list opens."
+     "ShopView opens for the checker."
     ]
    },
    {
     "step": 11,
     "results": [
+     "\"PR-INV-51b Pad\" shows cost $40.00 and sell price $90.00, unchanged."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
      "The line shows cost $40.00 and the total reads $80.00 (2 × $40.00)."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R1), INV-51",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow3-3-2-no-see-financial-data-no-cost-sell-or-vendor-charges-total-i.png",
    "build/po-receiving/design-2026-12-21/shots/flow16-16-9-delivery-page-vendor-invoice-88301-opened-from-the-vendor-in.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S9-R1",
    "INV-51"
@@ -8048,15 +8122,13 @@
  {
   "key": "PR-INV-087",
   "action": "create",
-  "tms_id": null,
-  "folder_path": "PO and Receiving > To be Run On Staging",
-  "title": "Receiving more than ordered still raises the PO quantity and total",
+  "tms_id": 10007651,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "Receiving more than ordered keeps the ordered quantity on the PO",
   "preconditions": [
-   "Sign in as the user \"PR-INV-87 Tester\" whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
-   "Use the staging site for both sides, at the same location and signed in as the same user (\"PR-INV-87 Tester\") as when the \"before\" screenshots were taken, with the same app time-zone setting and the same browser and computer time zone.",
-   "Have the \"before\" screenshots attached to this test: they were taken on staging before this feature was deployed there, with the same records and values named below.",
-   "Keep both screenshots (the attached \"before\" one and one you take of the same screen now) with the test result.",
-   "Have an inventory PO created for this test for \"PR-INV-87 Vendor\", with one placed line: \"PR-INV-87 Filter\" (part number PRINV87-FLT, quantity 2, cost $5.00, line total $10.00)."
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have a vendor created for this test, \"PR-INV-87 Vendor\".",
+   "Have an inventory PO created for this test for \"PR-INV-87 Vendor\", with one placed line: \"PR-INV-87 Filter\" (part number PRINV87-FLT, quantity 2, cost $5.00), nothing received. Write down its PO number."
   ],
   "steps": [
    "Click \"Parts\" in the top menu.",
@@ -8068,9 +8140,8 @@
    "Set \"Qty Received\" to 3.",
    "Click \"Receive Parts (1)\".",
    "Confirm receiving more than is on the order.",
-   "Type the PO number in the global search.",
-   "Click the PO.",
-   "Put the attached \"before\" screenshot side by side with the screen."
+   "Type the PO number in the search box at the top of the page.",
+   "Click the PO in the search results."
   ],
   "expected": [
    {
@@ -8112,13 +8183,13 @@
    {
     "step": 7,
     "results": [
-     "\"Qty Received\" shows 3."
+     "The line shows \"More than ordered: 2 ordered originally, 0 already received.\""
     ]
    },
    {
     "step": 8,
     "results": [
-     "A confirmation about receiving more than ordered shows."
+     "A question asks \"Receive more than is on the order?\""
     ]
    },
    {
@@ -8136,24 +8207,15 @@
    {
     "step": 11,
     "results": [
-     "PO detail opens.",
-     "The line's quantity reads 3 and its total $15.00 (3 × $5.00)."
-    ]
-   },
-   {
-    "step": 12,
-    "results": [
-     "The PO's quantity and total after the over-receipt match the \"before\" screenshot of the same steps."
+     "PO detail shows \"PR-INV-87 Filter\" with Ordered 2, Received 3 and Outstanding 0."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13719 (S6-R9), INV-87",
-  "pictures": [
-   "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
-  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13719 (S6-R9) SV-13716 (S2-R32)",
+  "pictures": [],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S6-R9",
    "INV-87"
@@ -8465,7 +8527,7 @@
  {
   "key": "PR-INV-043",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007656,
   "folder_path": "PO and Receiving > What must not change",
   "title": "Receiving at a new cost keeps the line's margin",
   "preconditions": [
@@ -8518,7 +8580,7 @@
     "step": 6,
     "results": [
      "Sell changes to $99.00 ($66.00 × 1.5, keeping the 1.5 markup of $90.00 ÷ $60.00).",
-     "The notice reads \"Updating the cost also updates the sell price to keep the margin.\""
+     "The notice reads \"Updating the cost also updates the sell price.\""
     ]
    },
    {
@@ -8540,14 +8602,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R1 S9-R2), INV-43, INV-44",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png",
    "build/po-receiving/design-2026-12-21/shots/flow5-5-7-receive-parts-vendor-cost-and-sell-price-are-editable-cost-h.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO: the PRD's keep-the-margin rule and notice differ from the current development code (question 44).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S9-R1",
    "S9-R2",
@@ -8559,11 +8621,12 @@
  {
   "key": "PR-INV-043-2",
   "action": "create",
-  "tms_id": null,
-  "folder_path": "PO and Receiving > What must not change",
-  "title": "A sell price typed before the first cost is kept",
+  "tms_id": 10007657,
+  "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+  "title": "Typing the first cost on Receive Parts replaces a sell price typed before",
   "preconditions": [
    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up every cost from $0.00 to $1,000.00 by Markup % 50 in its Default column.",
    "Have a work order created for this test for the customer \"PR-INV-43b Customer\", not invoiced, with the vendor part \"PR-INV-43b Rotor\" (part number PRINV43B-RTR, vendor \"PR-INV-43b Vendor\", quantity 1) that had no cost when its sell price was typed as $85.00, ordered on its PO and not received."
   ],
   "steps": [
@@ -8611,7 +8674,7 @@
    {
     "step": 6,
     "results": [
-     "Sell stays $85.00."
+     "Sell changes to $75.00 ($50.00 + 50%)."
     ]
    },
    {
@@ -8629,17 +8692,17 @@
    {
     "step": 9,
     "results": [
-     "The receipt saves and \"PR-INV-43b Rotor\" shows cost $50.00 and sell price $85.00."
+     "The receipt saves and \"PR-INV-43b Rotor\" shows cost $50.00 and sell price $75.00, not the $85.00 typed before."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 44)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13722 (S9-R2), INV-43",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-10-receive-cost-notices-and-the-po-line-takes-the-received-cost.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO: whether a typed price is kept at first cost at release (question 44).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S9-R2",
    "INV-43"
@@ -8824,9 +8887,9 @@
  {
   "key": "PR-INV-080",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007660,
   "folder_path": "PO and Receiving > What must not change",
-  "title": "A failed send to Accounting Hub keeps the receipt and shows the failure",
+  "title": "A failed send to Accounting Hub keeps the receipt and can be sent again",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Make sure this location is connected to Accounting Hub, and that Accounting Hub cannot be reached for this test: its connection has been made to fail on the Accounting Hub side (a developer can do this on staging).",
@@ -8841,7 +8904,10 @@
    "Type the current date in \"Invoice Date\" as MM/DD/YYYY.",
    "Click \"Receive Parts (1)\".",
    "Click \"Vendor Invoices\" in the Parts left navigation.",
-   "Type \"PR-INV-80-1\" in the list's search."
+   "Type \"PR-INV-80-1\" in the list's search.",
+   "Have the connection to Accounting Hub restored.",
+   "Send PR-INV-80-1 again from that vendor invoice.",
+   "Open the vendor's bills in Accounting Hub."
   ],
   "expected": [
    {
@@ -8883,7 +8949,7 @@
    {
     "step": 7,
     "results": [
-     "The receipt saves."
+     "\"Receipt saved. Accounting completion still needs attention.\" shows."
     ]
    },
    {
@@ -8895,19 +8961,36 @@
    {
     "step": 9,
     "results": [
-     "PR-INV-80-1 is listed: the receipt stayed saved.",
-     "The vendor invoice shows that sending to Accounting Hub failed, with a way to send it again."
+     "PR-INV-80-1 is listed: the receipt stayed saved. The vendor invoice shows that sending it to Accounting Hub failed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Accounting Hub can be reached again."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The vendor invoice no longer shows that sending failed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "Exactly one bill PR-INV-80-1 is there, total $8.00."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 87)",
-  "refs": "SV-13714, INV-80",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13714, SV-13731 (S18-R7), INV-80",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png",
    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO: no source says what staff see when sending to Accounting Hub fails (question 87).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "INV-80"
   ],
@@ -8982,9 +9065,9 @@
  {
   "key": "PR-INV-018",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007662,
   "folder_path": "PO and Receiving > What must not change",
-  "title": "Deleting a work order whose received parts were returned removes its PO",
+  "title": "Deleting a job whose received parts were returned keeps its PO",
   "preconditions": [
    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → Delete' and 'See Financial Data'.",
    "Have a work order created for this test for the customer \"PR-INV-18 Customer\", not invoiced, with the vendor part \"PR-INV-18 Pump\" (part number PRINV18-PMP, vendor \"PR-INV-18 Vendor\", quantity 1) received as vendor invoice PR-INV-18-1 and then fully returned to the vendor."
@@ -8995,7 +9078,10 @@
    "Confirm the deletion.",
    "Click \"Parts\" in the top menu.",
    "Click \"Purchase Orders\" in the Parts left navigation.",
-   "Type the work order's number in the list's search."
+   "Type the work order's number in the list's search.",
+   "Open the PO.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Type \"PR-INV-18-1\" in the list's search."
   ],
   "expected": [
    {
@@ -9031,17 +9117,35 @@
    {
     "step": 6,
     "results": [
-     "No PO is listed for the deleted work order, while the list's other POs still show."
+     "The PO is still listed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "PO detail opens and shows vendor invoice PR-INV-18-1."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "PR-INV-18-1 is still listed."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 88)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R7), INV-18",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-4-delete-work-order-a-plain-confirmation-as-today.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO: the PO is left behind with no work order in the product, while the PRD says it is deleted (question 88).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S5-R7",
    "INV-18"
@@ -9425,9 +9529,9 @@
  {
   "key": "PR-INV-094",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007668,
   "folder_path": "PO and Receiving > To be Run On Staging",
-  "title": "An In Stock part counts in the line total only after Pick",
+  "title": "Pick does not change the line total or Total Price, as before",
   "preconditions": [
    "Sign in as the user \"PR-INV-94 Tester\" whose role has 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Pick parts' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Picking Inventory Parts' is on.",
@@ -9440,8 +9544,9 @@
   "steps": [
    "Open the work order.",
    "Put the attached \"before\" screenshot side by side with the screen.",
+   "Write down the line's total and the work order's Total Price.",
    "On the \"PR-INV-94 Wiper\" row, click \"Pick\".",
-   "Put the attached \"before\" screenshot side by side with the screen."
+   "Look at the line's total and the work order's Total Price again."
   ],
   "expected": [
    {
@@ -9459,24 +9564,31 @@
    {
     "step": 3,
     "results": [
-     "\"PR-INV-94 Wiper\" is picked."
+     "You have both amounts."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The line's total and the work order's Total Price match the second \"before\" screenshot."
+     "\"PR-INV-94 Wiper\" is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Both amounts are the same as the ones you wrote down.",
+     "They match the second \"before\" screenshot."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13715 (S1-R50)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow10-10-4-work-order-s2-1057-parts-tab-as-today-parts-grouped-by-line-.png",
    "build/po-receiving/design-2026-12-21/shots/flow10-10-2-work-order-s2-1057-record-as-today-lines-tab-with-job-lines-.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S1-R50",
    "RD-OQ-40"

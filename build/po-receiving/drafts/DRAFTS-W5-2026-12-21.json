@@ -1664,7 +1664,7 @@
    {
     "step": 4,
     "results": [
-     "The save is refused."
+     "The message \"Invoice number PR-S13-18-A is already recorded for PR-S13-18 Vendor. Enter a different number.\" shows and nothing is saved."
     ]
    },
    {
@@ -1676,7 +1676,7 @@
    {
     "step": 6,
     "results": [
-     "Two rows show: \"PR-S13-18-A\" at $100.00 and \"PR-S13-18-B\" at $50.00."
+     "Two rows show: \"PR-S13-18-A\" at $100.00 and \"PR-S13-18-B\" at $50.00. They were not merged."
     ]
    }
   ],
@@ -1686,7 +1686,7 @@
    "build/po-receiving/design-2026-12-21/shots/flow17-17-2-edit-vendor-invoice-save-vendor-invoice-and-save-correction-.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S13-R72",
    "S13-R61"
@@ -4322,7 +4322,7 @@
    {
     "step": 3,
     "results": [
-     "The vendor invoice shows as cancelled."
+     "The vendor invoice shows the status \"Cancelled: Not A Separate Vendor Invoice\"."
     ]
    },
    {
@@ -4362,7 +4362,7 @@
    "build/po-receiving/design-2026-12-21/shots/flow3-3-8-not-a-separate-vendor-invoice-receipt-reversed-or-blocked.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S13-R44",
    "S13-R49",
@@ -5090,7 +5090,7 @@
  {
   "key": "PR-S13-62",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007235,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "Status and Export filters show only matching vendor invoices",
   "preconditions": [
@@ -5120,7 +5120,7 @@
     "step": 2,
     "results": [
      "All five invoices are listed.",
-     "The \"Status\" filter offers All, Pending/Held, Unpaid, Partial and Paid.",
+     "The \"Status\" filter offers All, Pending/Held, Unpaid, Partial, Paid and \"Cancelled: Not A Separate Vendor Invoice\".",
      "The \"Export\" filter offers All, Needs Export Review and QB Unexported."
     ]
    },
@@ -5156,14 +5156,14 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R23 S13-R53 S13-R54)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow16-16-12-vendor-invoices-export-filter-qb-unexported-vendor-invoice-8.png",
    "build/po-receiving/design-2026-12-21/shots/flow16-16-11-vendor-invoices-with-the-seeded-vendor-invoices-each-invoice.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S13-R23",
    "S13-R53",
@@ -8229,7 +8229,7 @@
  {
   "key": "PR-S13-108",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007281,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
   "title": "A correction in a closed period waits for confirmation",
   "preconditions": [
@@ -8247,7 +8247,9 @@
    "Go to \"Vendor Invoices\".",
    "Search \"PR-S13-108-INV\".",
    "Hover over the status.",
-   "Click the row's \"⋮\"."
+   "Click the row's \"⋮\".",
+   "Close the menu.",
+   "Open vendor invoice \"PR-S13-108-INV\"."
   ],
   "expected": [
    {
@@ -8296,17 +8298,29 @@
    {
     "step": 8,
     "results": [
-     "The menu lists \"Confirm Correction\" and \"Discard Correction\"."
+     "The menu lists \"Confirm Correction\" and \"Discard Correction\". \"Edit Vendor Invoice\" is not listed."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The menu closes."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The vendor invoice page opens. \"Edit Vendor Invoice\" is not offered on it."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13726 (S13-R53 S13-R52 S13-R56)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-5-closed-period-correction-waits-for-confirmation-s9-r13.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S13-R53",
    "S13-R52",
@@ -8317,16 +8331,17 @@
  {
   "key": "PR-S13-109",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007282,
   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
-  "title": "A held linked credit is dated on the edit day in the location's time zone",
+  "title": "A held closed-month correction is dated in the first open month",
   "preconditions": [
    "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
    "Run this test around midday in the location's time zone, so no date rolls over during the test; every date in this test is in the location's time zone.",
    "Work at one location for the whole test.",
    "Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.",
    "Have a vendor created for this test, \"PR-S13-109 Vendor\".",
-   "Have vendor invoice \"PR-S13-109-INV\" from \"PR-S13-109 Vendor\" for 1 part at $100.00, posted, paid in full, dated in a month since closed in Accounting Hub."
+   "Have vendor invoice \"PR-S13-109-INV\" from \"PR-S13-109 Vendor\" for 1 part at $100.00, posted, paid in full and dated two months ago.",
+   "Make sure that in Accounting Hub the month two months ago is closed, and last month and this month are open (for example, on December 3: October closed, November and December open)."
   ],
   "steps": [
    "Open vendor invoice \"PR-S13-109-INV\".",
@@ -8364,7 +8379,7 @@
    {
     "step": 5,
     "results": [
-     "The credit's date is today's date in the location's time zone."
+     "The credit's date is in last month, the first open month. It is not today's date and not in the invoice's own month."
     ]
    },
    {
@@ -8374,13 +8389,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
-  "refs": "SV-13726 (S13-R52 S13-R56)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
+  "refs": "SV-13722 (S9-R13) SV-13726 (S13-R52 S13-R56)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow17-17-5-closed-period-correction-waits-for-confirmation-s9-r13.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S13-R52",
    "S13-R56"

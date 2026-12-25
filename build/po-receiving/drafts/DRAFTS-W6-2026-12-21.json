@@ -234,7 +234,7 @@
    "Open that PO.",
    "Click the line's part number.",
    "Type \"PR-S14-03-NEW\".",
-   "Save the line the way PO detail offers.",
+   "Click \"Save\" on the line's row.",
    "Open the work order from the line's work-order number."
   ],
   "expected": [
@@ -275,13 +275,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 68)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13727 (S14-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
   ],
-  "held": true,
-  "hold_reason": "question 68",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S14-R1"
   ],
@@ -1049,7 +1049,7 @@
    "Open that PO.",
    "Click the line's Part Number cell.",
    "Pick \"PR-S14-12-B\".",
-   "Save the line the way PO detail offers."
+   "Click \"Save\" on the line's row."
   ],
   "expected": [
    {
@@ -1083,13 +1083,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 68)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13727 (S14-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
   ],
-  "held": true,
-  "hold_reason": "question 68",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S14-R1"
   ],
@@ -2701,14 +2701,13 @@
  {
   "key": "PR-S14-31",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007340,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
-  "title": "Conflict when the user can't see the other part",
+  "title": "A number used by a part you cannot see is refused without naming the part",
   "preconditions": [
-   "Sign in as a user whose role has 'Part Library and Inventory → Create & Edit', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
-   "Work at a location you can access.",
-   "Have an inventory part created for this test at this location, part number \"PR-S14-31-OF51\", description \"PR-S14-31 Oil Filter\", quantity on hand 5.",
-   "Have a catalog part \"PR-S14-31-BP300\", \"PR-S14-31 Brake Pads\", that this user is not permitted to see, created for this test."
+   "Sign in as a user whose role has 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' and 'See Financial Data', and who has access to one location only.",
+   "Have an inventory part created for this test at that location, part number \"PR-S14-31-OF51\", description \"PR-S14-31 Oil Filter\", quantity on hand 5.",
+   "Have another user create an inventory part at a second location that you have no access to: part number \"PR-S14-31-BP300\", description \"PR-S14-31 Brake Pads\". Check that searching \"PR-S14-31-BP300\" in your own Inventory and Part Library lists nothing."
   ],
   "steps": [
    "Click \"Parts\" in the top menu.",
@@ -2716,7 +2715,8 @@
    "Search \"PR-S14-31-OF51\".",
    "Click the blue part number on the row.",
    "Type \"PR-S14-31-BP300\" in \"Alternate or superseded part number\".",
-   "Click \"Add Number\"."
+   "Click \"Add Number\".",
+   "Hover over the message."
   ],
   "expected": [
    {
@@ -2752,17 +2752,23 @@
    {
     "step": 6,
     "results": [
-     "What shows follows the product owner's answer; the link is not saved."
+     "\"This part number already exists.\" shows. The link is not saved."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "No tooltip shows, and nothing names \"PR-S14-31 Brake Pads\" or its location."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 69)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13727 (S14-R8 S14-R9)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow12-12-5-conflict-the-number-already-identifies-another-part-nothing-.png"
   ],
-  "held": true,
-  "hold_reason": "question 69",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S14-R8",
    "S14-R9"
@@ -3865,22 +3871,32 @@
  {
   "key": "PR-S14-44",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007353,
   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
-  "title": "A part number typed on the Requested tab matches with periods counted",
+  "title": "A number typed on the Requested tab is received on the part with that number",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data'.",
    "Work at a location you can access.",
+   "Have a vendor created for this test, \"PR-S14-44 Vendor\".",
    "Have an inventory part created for this test at this location, part number \"PR-S14-44-332.34\", description \"PR-S14-44 Seal A\", quantity on hand 2.",
    "Have an inventory part created for this test at this location, part number \"PR-S14-44-33234\", description \"PR-S14-44 Seal B\", quantity on hand 2.",
-   "Have a work order created for this test with a line awaiting approval and a vendor part on it with description \"PR-S14-44 Seal\", quantity 1, and no part number."
+   "Have a work order created for this test for customer \"PR-S14-44 Customer\" with one line awaiting approval. The line holds a vendor part \"PR-S14-44 Seal\" (quantity 1, cost $10.00, no sell price, no part number, vendor \"PR-S14-44 Vendor\").",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on."
   ],
   "steps": [
-   "Go to \"Tasks\".",
-   "Expand the work order's group.",
-   "Click the part number on the row.",
-   "Type \"PR-S14-44-332.34\".",
-   "Click the row's \"Save\"."
+   "Open \"Tasks\".",
+   "Expand the group for \"PR-S14-44 Customer\".",
+   "Type \"PR-S14-44-332.34\" in the row's part number.",
+   "Type 25.00 in the row's Sell Price.",
+   "Click the row's \"Save\".",
+   "Open the work order for \"PR-S14-44 Customer\".",
+   "Approve the line.",
+   "Order \"PR-S14-44 Seal\" from the work order.",
+   "Click \"Receive\" for \"PR-S14-44 Seal\".",
+   "Type \"PR-S14-44-INV\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Open the Part Library page of \"PR-S14-44-332.34\".",
+   "Open the Part Library page of \"PR-S14-44-33234\"."
   ],
   "expected": [
    {
@@ -3898,29 +3914,77 @@
    {
     "step": 3,
     "results": [
-     "The field accepts typing."
+     "The field shows \"PR-S14-44-332.34\"."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The field shows \"PR-S14-44-332.34\"."
+     "Sell Price shows $25.00."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The part is matched to \"PR-S14-44-332.34\" (\"PR-S14-44 Seal A\"), not \"PR-S14-44-33234\"."
+     "The row saves and leaves the Requested tab."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The line shows as approved."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The part shows as ordered."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Receive Parts opens with \"PR-S14-44 Seal\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Vendor Invoice #\" shows PR-S14-44-INV."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The receipt on vendor invoice PR-S14-44-INV is listed."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The receipt on vendor invoice PR-S14-44-INV is not listed."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 71)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13727 (S14-R12)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
   ],
-  "held": true,
-  "hold_reason": "question 71",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S14-R12"
   ],
@@ -4541,7 +4605,7 @@
   "action": "update",
   "tms_id": 10007362,
   "folder_path": "PO and Receiving > Find POs and trace purchasing history",
-  "title": "Purchase Orders list shows receipts and vendor invoices of open POs",
+  "title": "Receipts and vendor invoices are reached from the PO, not from the list",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Work at a location you can access.",
@@ -4549,23 +4613,51 @@
    "Have an inventory PO created for this test for \"PR-S15-06 Vendor\" with one line \"PR-S15-06-A\", quantity 3, cost $4.00, ordered, and 1 of the 3 received on vendor invoice \"PR-S15-06-INV\"."
   ],
   "steps": [
-   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\")."
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open the PO of \"PR-S15-06 Vendor\".",
+   "Go back to the Purchase Orders list.",
+   "Click \"⋮\" on that PO's row.",
+   "Click \"History\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The PO row shows its receipt and vendor invoice \"PR-S15-06-INV\" where the product owner says, and the list's other columns are all still there."
+     "The PO's row is listed. The list has no column for receipts or vendor invoices."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "PO detail opens and shows 1 of 3 \"PR-S15-06-A\" received, with vendor invoice \"PR-S15-06-INV\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The menu opens with \"History\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The history page opens and lists the receipt of 1 \"PR-S15-06-A\" with vendor invoice \"PR-S15-06-INV\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 72)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13728 (S15-R2)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-1-purchase-orders-open-pos-only-a-fully-received-po-leaves-the.png"
   ],
-  "held": true,
-  "hold_reason": "question 72",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S15-R2"
   ],
@@ -4682,7 +4774,7 @@
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Open the PO.",
    "Change the line's quantity to 3.",
-   "Save the line the way PO detail offers.",
+   "Click \"Save\" on the line's row.",
    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
    "Click \"⋮\" on that PO's row.",
    "Click \"History\"."
@@ -4732,13 +4824,13 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 68)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13728 (S15-R3)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-3-po-detail-history-po-i2-2001-ordered-with-napa-then-received.png"
   ],
-  "held": true,
-  "hold_reason": "question 68",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S15-R3"
   ],
@@ -6714,15 +6806,15 @@
     "step": 4,
     "results": [
      "The work order's Audit Log opens.",
-     "An entry records the PO number assignment, with who, when, and the value before and after."
+     "An entry for the PO number assignment shows for \"PR-S15-30-BP\", with your name, the date and time, no PO number before and the PO number after."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 76)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13728 (S15-R18)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 76",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S15-R18"
   ],
@@ -9916,7 +10008,9 @@
    "S1-R29",
    "PRD Validation page (PRD Review session), question 6, Ammar Mughamis, 21 Dec 2026: \"A job part that still shows Awaiting shows on the Receive tab under S1-R29, as any Awaiting part does.\""
   ],
-  "no_manual": false
+  "no_manual": false,
+  "remove": true,
+  "remove_reason": "25 Dec 2026: Question 118: a PO with a work order can't be closed as fulfilled, so Ammar asked us to remove this test. PR-S15-S19 (C10007790) still covers a PO closed before release."
  },
  {
   "key": "PR-S15-S21",

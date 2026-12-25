@@ -1713,7 +1713,7 @@
  {
   "key": "PR-S3-20",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006792,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
   "title": "A failed number reservation shows Try Again and makes one Draft",
   "preconditions": [
@@ -1726,83 +1726,83 @@
    "Write down the number on the \"Drafts\" button (0 if there is no button).",
    "Open \"Purchase Orders\".",
    "Click \"New PO\".",
-   "Turn off the computer's network connection.",
    "Click \"Save & Close\".",
+   "Turn off the computer's network connection.",
+   "Click \"Save as Draft\".",
    "Turn the network connection back on.",
    "Click \"Try Again\".",
-   "Click \"Save as Draft\" if the confirmation shows.",
    "Open \"Tasks\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The Tasks page opens"
+     "The Tasks page opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The Tasks page opens"
+     "You have the number of drafts before the test."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The Purchase Orders list opens"
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The \"New Purchase Order\" window opens."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The computer shows it is offline"
+     "The confirmation \"Save now and add the details later?\" opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The message \"The PO number could not be reserved.\" shows with a \"Try Again\" button",
-     "No PO number is shown as assigned"
+     "The computer shows it is offline."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The computer is back online"
+     "The message \"The PO number could not be reserved.\" shows with a \"Try Again\" button.",
+     "No PO number is shown as assigned."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The confirmation \"Save now and add the details later?\" shows with a real PO number"
+     "The computer is back online."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The message \"Saved PO [number] as a Draft.\" shows with the same number"
+     "The message \"Saved PO [number] as a Draft.\" shows with a real PO number."
     ]
    },
    {
     "step": 10,
     "results": [
-     "The \"Drafts\" button now shows a number exactly one higher than the number written down"
+     "The \"Drafts\" button shows a number exactly one higher than the number you wrote down, so only one Draft was made."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 21)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-6941 (S3-R8 S3-R1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-2-save-close-with-no-vendor-or-no-parts-confirm-save-as-draft.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 21 (when the number is reserved and whether a preview is shown).",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S3-R8",
    "S3-R1"
@@ -1897,18 +1897,20 @@
  {
   "key": "PR-S3-22",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006794,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
-  "title": "Next-number preview refreshes each time New PO opens",
+  "title": "The next-number preview refreshes each time New PO opens",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit'. Have a second user, \"PR-S3-22 User B\", with the same permissions.",
    "Work at one location for the whole test.",
    "Use two browsers, one signed in as each user."
   ],
   "steps": [
-   "In the first browser, Open \"Purchase Orders\".",
-   "In the first browser, Click \"New PO\".",
-   "Close the window without saving.",
+   "In the first browser, open \"Purchase Orders\".",
+   "In the first browser, click \"New PO\".",
+   "In the first browser, write down the number shown as a preview.",
+   "In the first browser, close the window without saving.",
+   "In the second browser, open \"Purchase Orders\".",
    "In the second browser, click \"New PO\".",
    "In the second browser, click \"Save & Close\".",
    "In the second browser, click \"Save as Draft\".",
@@ -1918,53 +1920,65 @@
    {
     "step": 1,
     "results": [
-     "The Purchase Orders list opens"
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"New Purchase Order\" window shows a next-number preview"
+     "The \"New Purchase Order\" window shows a next-number preview."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The window closes"
+     "You have the first preview number."
     ]
    },
    {
     "step": 4,
     "results": [
-     "The \"New Purchase Order\" window opens"
+     "The window closes."
     ]
    },
    {
     "step": 5,
     "results": [
-     "The confirmation \"Save now and add the details later?\" opens"
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 6,
     "results": [
-     "The message \"Saved PO [number] as a Draft.\" shows"
+     "The \"New Purchase Order\" window opens."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The preview shows a number different from the one the second browser just saved"
+     "The confirmation \"Save now and add the details later?\" opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The message \"Saved PO [number] as a Draft.\" shows."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The preview shows a number different from the one the second browser just saved."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 21)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-6941 (S3-R3 S3-E1)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 21.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S3-R3",
    "S3-E1"
@@ -3684,11 +3698,11 @@
  {
   "key": "PR-S3-45",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006817,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
-  "title": "What happens to a reserved Draft whose part went to the job's PO",
+  "title": "A reserved Draft left with no parts is removed",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
@@ -3703,9 +3717,12 @@
    "Type \"PR-S3-45 Radiator\" in the part number box.",
    "Type 1 in \"Quantity\".",
    "Save the new part.",
-   "Search \"Purchase Orders\" for the number you wrote down.",
+   "Open \"Purchase Orders\".",
+   "Search for the Draft PO number you wrote down.",
+   "Replace it with the work order's number.",
+   "Open that PO.",
    "Open \"Tasks\".",
-   "Click the \"Drafts\" button."
+   "Click the \"Drafts\" button, if it shows."
   ],
   "expected": [
    {
@@ -3747,29 +3764,45 @@
    {
     "step": 7,
     "results": [
-     "The reserved Draft PO is shown as the PO answers"
+     "The Purchase Orders list opens."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The Tasks page opens"
+     "No PO with that number is listed."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The Drafts window shows the reserved Draft as the PO answers"
+     "The work order's one PO is listed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "It lists \"PR-S3-45 Filter\" and \"PR-S3-45 Radiator\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Tasks page opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Drafts window does not list the Draft PO number you wrote down. If there is no \"Drafts\" button, there are no drafts left, which is also right."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 20)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-6941 (S3-R17 S3-R5)",
-  "pictures": [
-   "build/po-receiving/design-2026-12-21/shots/flow2-2-3-saved-as-a-draft-details-added-later.png"
-  ],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 20.",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S3-R17",
    "S3-R5"
@@ -4293,9 +4326,9 @@
  {
   "key": "PR-S3-52",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006824,
   "folder_path": "PO and Receiving > Obtain and share the PO reference",
-  "title": "Closing New PO while Save & Close is still saving",
+  "title": "Closing New PO during the save still saves the PO",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit'.",
    "Work at one location for the whole test.",
@@ -4310,7 +4343,8 @@
    "Click \"Add\".",
    "Click \"Save & Close\".",
    "At once, close the window.",
-   "Search the Purchase Orders list for \"PR-S3-52 Vendor\"."
+   "Search the Purchase Orders list for \"PR-S3-52 Vendor\".",
+   "Open that PO."
   ],
   "expected": [
    {
@@ -4358,23 +4392,29 @@
    {
     "step": 8,
     "results": [
-     "The window closes"
+     "The window closes. The message \"Saved PO [number] as ordered with PR-S3-52 Vendor.\" then shows on the Purchase Orders page."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The list shows the result the PO gives for this timing"
+     "Exactly one PO is listed for \"PR-S3-52 Vendor\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "It holds \"PR-S3-52 Hose\", quantity 1, and shows as ordered."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 29)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-6941 (S3-R14)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow2-2-1-new-po-number-assigned-at-once-vendor-chosen-later.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 29.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S3-R14"
   ],
@@ -5077,40 +5117,62 @@
   "action": "create",
   "tms_id": 10006835,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
-  "title": "A user who can receive but not order and a Draft work-order line",
+  "title": "A user who cannot order sees a Draft line read-only in Receive Parts",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit', and does not have 'Work orders → Order parts'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
    "Have a vendor created for this test, \"PR-S4-11 Vendor\".",
-   "Have a work order created for this test for customer \"PR-S4-11 Customer\" whose PO has a Draft line \"PR-S4-11 Hose\" (quantity 2, vendor \"PR-S4-11 Vendor\") not yet ordered.",
+   "Have a work order created for this test for customer \"PR-S4-11 Customer\" whose PO has two lines from \"PR-S4-11 Vendor\": \"PR-S4-11 Belt\" (quantity 1), ordered and not received, and \"PR-S4-11 Hose\" (quantity 2), a Draft line that is not ordered yet.",
    "Start on the work order's PO detail page."
   ],
   "steps": [
    "Click \"Receive\".",
-   "Look at the \"PR-S4-11 Hose\" line in Receive Parts."
+   "Try to change \"Qty Received\" on the \"PR-S4-11 Hose\" line.",
+   "Type \"PR-S4-11-INV\" in \"Vendor Invoice #\".",
+   "Type 1 in \"Qty Received\" of \"PR-S4-11 Belt\".",
+   "Click \"Receive Parts (1)\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "Receive Parts opens."
+     "Receive Parts opens with \"PR-S4-11 Belt\" and \"PR-S4-11 Hose\"."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The \"PR-S4-11 Hose\" line shows as the PO answers (read-only, or not listed)."
+     "The \"PR-S4-11 Hose\" line is read-only: nothing can be typed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S4-11-INV\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Qty Received\" shows 1."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The receipt saves and PO detail shows \"PR-S4-11 Belt\" as received.",
+     "\"PR-S4-11 Hose\" is still a Draft line with nothing received."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 24)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R9)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO, question 24",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S4-R9"
   ],
@@ -6257,9 +6319,9 @@
  {
   "key": "PR-S4-29",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006853,
   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
-  "title": "Order Details Complete clicked while the part is still saving",
+  "title": "Order Details Complete waits for the part to save, then clears the flag",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit'.",
    "Work at one location for the whole test.",
@@ -6273,7 +6335,8 @@
    "Type \"PR-S4-29 Radiator\" in the part number box of a new row.",
    "Type 1 in \"Quantity\".",
    "Save the part.",
-   "While it is still saving, click \"Order Details Complete\"."
+   "While it is still saving, click \"Order Details Complete\".",
+   "Open the PO from \"Purchase Orders\"."
   ],
   "expected": [
    {
@@ -6309,17 +6372,25 @@
    {
     "step": 6,
     "results": [
-     "The result is as the PO answers"
+     "The action waits until the part is saved. No error shows.",
+     "Then the \"Parts Missing\" flag is gone."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The PO holds \"PR-S4-29 Radiator\", quantity 1.",
+     "\"Parts Missing\" does not show on it."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 29)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13717 (S4-R18 S4-R14)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow9-9-8-tasks-a-placed-po-with-parts-missing-opens-add-part-over-tas.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 29.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S4-R18",
    "S4-R14"
@@ -7522,7 +7593,7 @@
     "step": 3,
     "results": [
      "\"The change could not be saved. Your entries are kept.\" shows with a \"Try Again\" button.",
-     "Nothing says the parts were cancelled."
+     "The dialog now shows the new balance: 2 still to come. Nothing says the parts were cancelled."
     ]
    },
    {
@@ -7538,7 +7609,7 @@
    "build/po-receiving/design-2026-12-21/shots/flow8-8-3-cancel-plain-confirmation-the-job-still-needs-these.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S5-N4"
   ],
@@ -10412,45 +10483,48 @@
  {
   "key": "PR-S5-62",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006915,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
-  "title": "A part credited to the customer cannot be credited again after reorder",
+  "title": "A part already credited to the customer is not offered for credit again",
   "preconditions": [
-   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Work orders → View', 'Work orders → Order parts', 'Vendor and order management → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Have a vendor created for this test, \"PR-S5-62 Vendor\".",
-   "Have a paid work order created for this test for customer \"PR-S5-62 Customer\" whose part \"PR-S5-62 Filter\" was credited to the customer and then reordered from \"PR-S5-62 Vendor\"."
+   "Have a paid work order created for this test for customer \"PR-S5-62 Customer\" with two received parts from \"PR-S5-62 Vendor\": \"PR-S5-62 Filter\" (quantity 1) and \"PR-S5-62 Belt\" (quantity 1). The filter was credited to the customer with \"Issue Credit\", then ordered again and received. The belt was never credited.",
+   "Open the work order."
   ],
   "steps": [
-   "Receive the reordered \"PR-S5-62 Filter\".",
-   "Open the work order's invoice.",
-   "Try to credit \"PR-S5-62 Filter\" again."
+   "Click the \"Finance\" tab.",
+   "Click the \"⋮\" on the invoice.",
+   "Click \"Issue Credit\"."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The receipt saves"
+     "The Finance tab opens with the paid invoice."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The invoice opens"
+     "The menu opens and lists \"Issue Credit\"."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The second credit is not possible, shown as the PO answers"
+     "The list of parts to return opens.",
+     "\"PR-S5-62 Belt\" is offered.",
+     "\"PR-S5-62 Filter\" is not offered, although it was received again."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 23)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-N7)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 23.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S5-N7"
   ],
@@ -10459,11 +10533,11 @@
  {
   "key": "PR-S5-63",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006916,
   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
-  "title": "With ordering off, a removed part back on Receive and its PO",
+  "title": "With ordering off, a removed part is on no PO until it is received",
   "preconditions": [
-   "Sign in as a user whose role has 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
    "Work at one location for the whole test.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
    "Have a vendor created for this test, \"PR-S5-63 Vendor\".",
@@ -10473,35 +10547,105 @@
   "steps": [
    "Click \"Remove Item\" on the \"PR-S5-63 Hose\" line.",
    "Click \"Remove Item\" in the confirmation.",
-   "Open the work order's PO again."
+   "Click \"Parts\" in the top menu.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-S5-63\" in Search.",
+   "Expand the group for \"PR-S5-63 Customer\".",
+   "Tick \"PR-S5-63 Hose\".",
+   "Click \"Receive\".",
+   "Type \"PR-S5-63-INV\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Open the work order for \"PR-S5-63 Customer\".",
+   "Open the work order's PO."
   ],
   "expected": [
    {
     "step": 1,
     "results": [
-     "The confirmation opens"
+     "The confirmation \"Remove this item from the PO?\" opens."
     ]
    },
    {
     "step": 2,
     "results": [
-     "The message \"Removed PR-S5-63 Hose from this PO. It is back in Receive.\" shows"
+     "The message \"Removed PR-S5-63 Hose from this PO. It is back in Receive.\" shows."
     ]
    },
    {
     "step": 3,
     "results": [
-     "The PO shows \"PR-S5-63 Hose\" as the PO answers (a Draft line, or not on any PO)"
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Receive tab opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The group for \"PR-S5-63 Customer\" is listed."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-S5-63 Hose\" is listed with no PO number: it is on no PO."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"PR-S5-63 Hose\" is ticked."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Receive Parts opens with \"PR-S5-63 Hose\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Vendor Invoice #\" shows PR-S5-63-INV."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Receive Parts closes with no error message."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"PR-S5-63 Hose\" shows as received."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The PO lists \"PR-S5-63 Hose\" as received."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 22)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13718 (S5-R25 S5-R14 S5-R16)",
   "pictures": [
    "build/po-receiving/design-2026-12-21/shots/flow8-8-10-remove-this-item-from-the-po-confirmation.png"
   ],
-  "held": true,
-  "hold_reason": "Waiting on the PO's answer to question 22.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S5-R25",
    "S5-R14",

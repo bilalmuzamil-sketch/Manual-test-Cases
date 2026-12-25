@@ -1,0 +1,776 @@
+{
+ "date": "2026-12-25",
+ "feature_squad": "PO and Receiving",
+ "what": "second list, all of Ammar's answers up to 24 Dec 19:20 UTC",
+ "counts": {
+  "update": 82,
+  "create": 39,
+  "remove": 6
+ },
+ "remove": [
+  {
+   "key": "PR-D-64",
+   "tms_id": 10007735,
+   "title": "Design: Leaving Tasks with unsaved lines shows the designed warning",
+   "why": "Question 94: the window follows the PRD (title with a full stop, no subtitle), so the design version is no longer needed. The PRD version is already tested by PR-S1-100 to PR-S1-104."
+  },
+  {
+   "key": "PR-D-75",
+   "tms_id": 10007746,
+   "title": "Design: Turning a parts switch shows a confirmation line",
+   "why": "Question 103: the Settings page keeps saving as today, so the design's extra line is not built. The question before the switch is already tested by PR-TP-A-01 to PR-TP-A-04 (C10007920, C10007921, C10007922, C10007923)."
+  },
+  {
+   "key": "PR-D-84",
+   "tms_id": 10007753,
+   "title": "Design: With picking off, an approved stock part shows Picked",
+   "why": "Question 108: the part shows \"Received\", not the design's \"Picked\". Tested by PR-INV-005 (C10007541), changed above."
+  },
+  {
+   "key": "PR-D-68",
+   "why": "Question 96: the setting is called \"Alternate purchase order numbering\", as the PRD says, so the design's other name is not built. Tested by PR-S3-25 (C10006797).",
+   "tms_id": 10007739,
+   "title": "Design: The numbering switch is labelled Use alternate PO numbering"
+  },
+  {
+   "key": "PR-S9-58",
+   "why": "Question 116: invoicing without See Financial Data isn't possible, so nobody can reach this screen.",
+   "tms_id": 10007085,
+   "title": "Invoicing with a pending part cost shows no cost without the permission"
+  },
+  {
+   "key": "PR-S15-S20",
+   "why": "Question 118: a PO with a work order can't be closed as fulfilled, so Ammar asked us to remove this test. PR-S15-S19 (C10007790) still covers a PO closed before release.",
+   "tms_id": 10007791,
+   "title": "A job part still Awaiting on a PO closed as fulfilled shows on the Receive tab"
+  }
+ ],
+ "cases": [
+  {
+   "key": "PR-S2-59",
+   "action": "update",
+   "tms_id": 10006771,
+   "held": false
+  },
+  {
+   "key": "PR-S3-20",
+   "action": "update",
+   "tms_id": 10006792,
+   "held": false
+  },
+  {
+   "key": "PR-S3-22",
+   "action": "update",
+   "tms_id": 10006794,
+   "held": false
+  },
+  {
+   "key": "PR-S5-63",
+   "action": "update",
+   "tms_id": 10006916,
+   "held": false
+  },
+  {
+   "key": "PR-A2-09",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S9-02",
+   "action": "update",
+   "tms_id": 10007029,
+   "held": false
+  },
+  {
+   "key": "PR-INV-043",
+   "action": "update",
+   "tms_id": 10007656,
+   "held": false
+  },
+  {
+   "key": "PR-S9-10",
+   "action": "update",
+   "tms_id": 10007037,
+   "held": false
+  },
+  {
+   "key": "PR-INV-043-2",
+   "action": "update",
+   "tms_id": 10007657,
+   "held": false
+  },
+  {
+   "key": "PR-TP-C-04",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-01",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-02",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-03",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S14-44",
+   "action": "update",
+   "tms_id": 10007353,
+   "held": false
+  },
+  {
+   "key": "PR-A2-04",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S1-127",
+   "action": "update",
+   "tms_id": 10006695,
+   "held": false
+  },
+  {
+   "key": "PR-A2-05",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-06",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-07",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-08",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S3-45",
+   "action": "update",
+   "tms_id": 10006817,
+   "held": false
+  },
+  {
+   "key": "PR-INV-087",
+   "action": "update",
+   "tms_id": 10007651,
+   "held": false
+  },
+  {
+   "key": "PR-INV-005",
+   "action": "update",
+   "tms_id": 10007541,
+   "held": false
+  },
+  {
+   "key": "PR-A2-12",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-10",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S13-109",
+   "action": "update",
+   "tms_id": 10007282,
+   "held": false
+  },
+  {
+   "key": "PR-A2-11",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S1-16",
+   "action": "update",
+   "tms_id": 10006584,
+   "held": false
+  },
+  {
+   "key": "PR-S1-95",
+   "action": "update",
+   "tms_id": 10006663,
+   "held": false
+  },
+  {
+   "key": "PR-S2-11",
+   "action": "update",
+   "tms_id": 10006723,
+   "held": false
+  },
+  {
+   "key": "PR-S1-105",
+   "action": "update",
+   "tms_id": 10006673,
+   "held": false
+  },
+  {
+   "key": "PR-S1-131",
+   "action": "update",
+   "tms_id": 10006699,
+   "held": false
+  },
+  {
+   "key": "PR-A2-13",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S2-57",
+   "action": "update",
+   "tms_id": 10006769,
+   "held": false
+  },
+  {
+   "key": "PR-S5-62",
+   "action": "update",
+   "tms_id": 10006915,
+   "held": false
+  },
+  {
+   "key": "PR-S4-11",
+   "action": "update",
+   "tms_id": 10006835,
+   "held": false
+  },
+  {
+   "key": "PR-S3-52",
+   "action": "update",
+   "tms_id": 10006824,
+   "held": false
+  },
+  {
+   "key": "PR-S4-29",
+   "action": "update",
+   "tms_id": 10006853,
+   "held": false
+  },
+  {
+   "key": "PR-S5-18",
+   "action": "update",
+   "tms_id": 10006871,
+   "held": false
+  },
+  {
+   "key": "PR-S6-49",
+   "action": "update",
+   "tms_id": 10006965,
+   "held": false
+  },
+  {
+   "key": "PR-S6-59",
+   "action": "update",
+   "tms_id": 10006975,
+   "held": false
+  },
+  {
+   "key": "PR-A2-14",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S6-62",
+   "action": "update",
+   "tms_id": 10006978,
+   "held": false
+  },
+  {
+   "key": "PR-A2-15",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S13-18",
+   "action": "update",
+   "tms_id": 10007191,
+   "held": false
+  },
+  {
+   "key": "PR-A2-16",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S14-03",
+   "action": "update",
+   "tms_id": 10007312,
+   "held": false
+  },
+  {
+   "key": "PR-S14-12",
+   "action": "update",
+   "tms_id": 10007321,
+   "held": false
+  },
+  {
+   "key": "PR-S15-08",
+   "action": "update",
+   "tms_id": 10007364,
+   "held": false
+  },
+  {
+   "key": "PR-S14-31",
+   "action": "update",
+   "tms_id": 10007340,
+   "held": false
+  },
+  {
+   "key": "PR-S15-06",
+   "action": "update",
+   "tms_id": 10007362,
+   "held": false
+  },
+  {
+   "key": "PR-S15-30",
+   "action": "update",
+   "tms_id": 10007386,
+   "held": false
+  },
+  {
+   "key": "PR-S18-03",
+   "action": "update",
+   "tms_id": 10007495,
+   "held": false
+  },
+  {
+   "key": "PR-INV-080",
+   "action": "update",
+   "tms_id": 10007660,
+   "held": false
+  },
+  {
+   "key": "PR-INV-018",
+   "action": "update",
+   "tms_id": 10007662,
+   "held": false
+  },
+  {
+   "key": "PR-INV-041-4",
+   "action": "update",
+   "tms_id": 10007592,
+   "held": false
+  },
+  {
+   "key": "PR-INV-094",
+   "action": "update",
+   "tms_id": 10007668,
+   "held": false
+  },
+  {
+   "key": "PR-INV-051",
+   "action": "update",
+   "tms_id": 10007602,
+   "held": false
+  },
+  {
+   "key": "PR-INV-051-2",
+   "action": "update",
+   "tms_id": 10007603,
+   "held": false
+  },
+  {
+   "key": "PR-S16-34",
+   "action": "update",
+   "tms_id": 10007465,
+   "held": false
+  },
+  {
+   "key": "PR-S6-78",
+   "action": "update",
+   "tms_id": 10006994,
+   "held": true
+  },
+  {
+   "key": "PR-S9-28",
+   "action": "update",
+   "tms_id": 10007055,
+   "held": false
+  },
+  {
+   "key": "PR-S9-54",
+   "action": "update",
+   "tms_id": 10007081,
+   "held": false
+  },
+  {
+   "key": "PR-S10-26",
+   "action": "update",
+   "tms_id": 10007114,
+   "held": false
+  },
+  {
+   "key": "PR-S10-39",
+   "action": "update",
+   "tms_id": 10007127,
+   "held": false
+  },
+  {
+   "key": "PR-TP-B-03",
+   "action": "update",
+   "tms_id": 10007950,
+   "held": false
+  },
+  {
+   "key": "PR-TP-B-08",
+   "action": "update",
+   "tms_id": 10007955,
+   "held": false
+  },
+  {
+   "key": "PR-S12-05",
+   "action": "update",
+   "tms_id": 10007027,
+   "held": false
+  },
+  {
+   "key": "PR-S13-108",
+   "action": "update",
+   "tms_id": 10007281,
+   "held": false
+  },
+  {
+   "key": "PR-S13-51",
+   "action": "update",
+   "tms_id": 10007224,
+   "held": false
+  },
+  {
+   "key": "PR-S13-62",
+   "action": "update",
+   "tms_id": 10007235,
+   "held": false
+  },
+  {
+   "key": "PR-D-47",
+   "action": "update",
+   "tms_id": 10007717,
+   "held": false
+  },
+  {
+   "key": "PR-A2-17",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S1-86",
+   "action": "update",
+   "tms_id": 10006654,
+   "held": false
+  },
+  {
+   "key": "PR-A2-18",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S6-72",
+   "action": "update",
+   "tms_id": 10006988,
+   "held": false
+  },
+  {
+   "key": "PR-A2-19",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-20",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-21",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-22",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-23",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-24",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-25",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-26",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-27",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-28",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-29",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-30",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-31",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-32",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-33",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-34",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-35",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-36",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-37",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-A2-38",
+   "action": "create",
+   "tms_id": null,
+   "held": false
+  },
+  {
+   "key": "PR-S1-70",
+   "action": "update",
+   "tms_id": 10006638,
+   "held": false
+  },
+  {
+   "key": "PR-S1-71",
+   "action": "update",
+   "tms_id": 10006639,
+   "held": false
+  },
+  {
+   "key": "PR-S6-71",
+   "action": "update",
+   "tms_id": 10006987,
+   "held": false
+  },
+  {
+   "key": "PR-S6-77",
+   "action": "update",
+   "tms_id": 10006993,
+   "held": false
+  },
+  {
+   "key": "PR-S9-01",
+   "action": "update",
+   "tms_id": 10007028,
+   "held": false
+  },
+  {
+   "key": "PR-S9-03",
+   "action": "update",
+   "tms_id": 10007030,
+   "held": false
+  },
+  {
+   "key": "PR-S9-04",
+   "action": "update",
+   "tms_id": 10007031,
+   "held": false
+  },
+  {
+   "key": "PR-S9-05",
+   "action": "update",
+   "tms_id": 10007032,
+   "held": false
+  },
+  {
+   "key": "PR-S9-06",
+   "action": "update",
+   "tms_id": 10007033,
+   "held": false
+  },
+  {
+   "key": "PR-S9-07",
+   "action": "update",
+   "tms_id": 10007034,
+   "held": false
+  },
+  {
+   "key": "PR-S9-08",
+   "action": "update",
+   "tms_id": 10007035,
+   "held": false
+  },
+  {
+   "key": "PR-S9-09",
+   "action": "update",
+   "tms_id": 10007036,
+   "held": false
+  },
+  {
+   "key": "PR-S9-11",
+   "action": "update",
+   "tms_id": 10007038,
+   "held": false
+  },
+  {
+   "key": "PR-S9-12",
+   "action": "update",
+   "tms_id": 10007039,
+   "held": false
+  },
+  {
+   "key": "PR-S9-14",
+   "action": "update",
+   "tms_id": 10007041,
+   "held": false
+  },
+  {
+   "key": "PR-S9-15",
+   "action": "update",
+   "tms_id": 10007042,
+   "held": false
+  },
+  {
+   "key": "PR-S9-17",
+   "action": "update",
+   "tms_id": 10007044,
+   "held": false
+  },
+  {
+   "key": "PR-S9-18",
+   "action": "update",
+   "tms_id": 10007045,
+   "held": false
+  },
+  {
+   "key": "PR-S9-22",
+   "action": "update",
+   "tms_id": 10007049,
+   "held": false
+  },
+  {
+   "key": "PR-S9-30",
+   "action": "update",
+   "tms_id": 10007057,
+   "held": false
+  },
+  {
+   "key": "PR-S9-60",
+   "action": "update",
+   "tms_id": 10007087,
+   "held": false
+  },
+  {
+   "key": "PR-S10-18",
+   "action": "update",
+   "tms_id": 10007106,
+   "held": false
+  },
+  {
+   "key": "PR-TP-C-03",
+   "action": "update",
+   "tms_id": 10007967,
+   "held": false
+  },
+  {
+   "key": "PR-TP-C-05",
+   "action": "update",
+   "tms_id": 10007968,
+   "held": false
+  },
+  {
+   "key": "PR-TP-C-07",
+   "action": "update",
+   "tms_id": 10007970,
+   "held": false
+  }
+ ]
+}

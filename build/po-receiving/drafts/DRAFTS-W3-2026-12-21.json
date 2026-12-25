@@ -4395,9 +4395,9 @@
  {
   "key": "PR-S6-49",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006965,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
-  "title": "A five decimal cost reads the same after the receipt is reopened",
+  "title": "A five decimal cost shows in full on the saved vendor invoice",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-49 Napa\".",
@@ -4409,9 +4409,13 @@
    "Open the PO.",
    "Click \"Receive\".",
    "Change the cost of \"PR-S6-49 Washer\" to 1.23456.",
+   "Type a 7 after the 6 in the cost box.",
    "Type \"PR-S6-49-22\" in \"Vendor Invoice #\".",
-   "Click the save button.",
-   "Reopen the saved receipt where the product owner says it is reopened."
+   "Click \"Receive Parts (1)\".",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Open vendor invoice \"PR-S6-49-22\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Type a 7 after the 6 in the cost box."
   ],
   "expected": [
    {
@@ -4447,27 +4451,51 @@
    {
     "step": 6,
     "results": [
-     "\"Vendor Invoice #\" reads \"PR-S6-49-22\"."
+     "The cost still reads $1.23456: a sixth decimal can't be typed."
     ]
    },
    {
     "step": 7,
     "results": [
-     "The receipt is saved."
+     "\"Vendor Invoice #\" reads \"PR-S6-49-22\"."
     ]
    },
    {
     "step": 8,
     "results": [
-     "The cost reads $1.23456 and the line total reads $8.64 (7 × $1.23456)."
+     "The receipt is saved."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The line shows unit cost $1.23456 and line total $8.64 (7 × $1.23456, rounded to the cent)."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The cost box of \"PR-S6-49 Washer\" shows 1.23456."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The cost box still shows 1.23456."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 34)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R22)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 34: S6-R22 does not name where a saved receipt is reopened.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S6-R22"
   ],
@@ -5437,7 +5465,7 @@
   "action": "create",
   "tms_id": 10006975,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
-  "title": "A receipt that no longer matches its vendor or location asks to resolve",
+  "title": "Switching location in another tab stops the receipt from saving",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -5453,8 +5481,16 @@
    "Click \"Receive\".",
    "In a second browser tab, switch the location to \"PR-S6-59 Location B\".",
    "Back in the first tab, type \"PR-S6-59-02\" in \"Vendor Invoice #\".",
-   "Click the save button.",
-   "Resolve it the way the product owner says."
+   "Click \"Receive Parts (1)\".",
+   "Click \"Cancel\".",
+   "Confirm that you want to discard.",
+   "Switch the location back to \"PR-S6-59 Location A\".",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Click \"Receive\" on the \"PR-S6-59 Filter\" row.",
+   "Type \"PR-S6-59-02\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\"."
   ],
   "expected": [
    {
@@ -5503,21 +5539,69 @@
     "step": 8,
     "results": [
      "The window reads \"This receipt no longer matches the vendor or location you started from.\"",
-     "Nothing is saved and \"PR-S6-59 Filter\" is not moved to another vendor or location."
+     "Nothing is saved."
     ]
    },
    {
     "step": 9,
     "results": [
-     "The receipt can then be saved at \"PR-S6-59 Location A\" only."
+     "A question asks \"Discard entered details?\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The window closes."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The app works at \"PR-S6-59 Location A\"."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "\"PR-S6-59 Filter\" is still listed with 1 to receive."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "Receive Parts opens with \"Vendor Invoice #\" empty."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-S6-59-02\"."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "The receipt saves at \"PR-S6-59 Location A\" and the filter leaves the \"Receive\" tab."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 37)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-E2 S6-N2)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 37: S6-E2 does not say how the mismatch arises or how staff resolve it.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S6-E2",
    "S6-N2"
@@ -5763,7 +5847,7 @@
   "action": "create",
   "tms_id": 10006978,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
-  "title": "Closing Receive Parts while it saves does not lose or double the receipt",
+  "title": "X and Cancel are off while Receive Parts is saving",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
@@ -5778,7 +5862,10 @@
    "Click \"Receive\".",
    "Type \"PR-S6-62-16\" in \"Vendor Invoice #\".",
    "Click \"Receive Parts (1)\".",
-   "Click \"X\" before the window closes by itself."
+   "Before the save finishes, click \"X\".",
+   "Wait until the window closes by itself.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Type \"PR-S6-62-16\" in the search box."
   ],
   "expected": [
    {
@@ -5826,15 +5913,33 @@
    {
     "step": 8,
     "results": [
-     "What happens follows the product owner's answer; the receipt is either saved once or not at all, never twice."
+     "\"X\" and \"Cancel\" are off, so nothing happens and the window stays until the save finishes."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The receipt is saved and \"PR-S6-62 Filter\" leaves the \"Receive\" tab."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Exactly one vendor invoice is listed, holding 1 \"PR-S6-62 Filter\"."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 38)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13719 (S6-R11 S6-N1)",
   "pictures": [],
-  "held": true,
-  "hold_reason": "question 38: The PRD does not say what closing Receive Parts during a save does.",
+  "held": false,
+  "hold_reason": null,
   "basis": [
    "S6-R11",
    "S6-N1"
@@ -6510,13 +6615,13 @@
  {
   "key": "PR-S6-71",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006987,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive Add Part adds a line, moves the cursor and prices from the matrix",
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-71 Napa\".",
-   "Make sure the location's pricing matrix gives a sell price of $15.00 for a cost of $10.00."
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") gives, in its Default column, a sell price of $15.00 for a cost of $10.00."
   ],
   "steps": [
    "Open \"Tasks\".",
@@ -6611,7 +6716,7 @@
   "preconditions": [
    "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part sales → Create & Edit', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-72 Napa\", with tax rate 0%, and a customer, \"PR-S6-72 Customer\".",
-   "Have an open work order created for this test for \"PR-S6-72 Customer\" with two lines, \"PR-S6-72 Line 1 Brakes\" and \"PR-S6-72 Line 2 Oil\".",
+   "Have an open work order created for this test for \"PR-S6-72 Customer\" with two approved lines, \"PR-S6-72 Line 1 Brakes\" and \"PR-S6-72 Line 2 Oil\".",
    "Have a work order created for this test for \"PR-S6-72 Customer\" whose status is Complete.",
    "Have an open part sale created for this test for \"PR-S6-72 Customer\"."
   ],
@@ -6754,7 +6859,7 @@
    "build/po-receiving/design-2026-12-21/shots/flow2-2-6-save-close-with-a-work-order-destination-which-line-is-this-.png"
   ],
   "held": false,
-  "hold_reason": "",
+  "hold_reason": null,
   "basis": [
    "S6-R45",
    "S6-R47"
@@ -7463,7 +7568,7 @@
  {
   "key": "PR-S6-77",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10006993,
   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
   "title": "Quick Receive without See Financial Data saves the cost missing",
   "preconditions": [
@@ -7471,7 +7576,7 @@
    "Have a second user, \"PR-S6-77 Buyer\", whose role has 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S6-77 Napa\".",
    "Have an inventory part \"PR-S6-77 Filter\" with a saved cost of $12.00.",
-   "Make sure the location's pricing matrix gives a sell price of $15.00 for a cost of $10.00."
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") gives, in its Default column, a sell price of $15.00 for a cost of $10.00."
   ],
   "steps": [
    "Open \"Inventory\".",
@@ -7618,7 +7723,7 @@
    "Have a vendor created for this test, \"PR-S6-78 Napa\", and a customer, \"PR-S6-78 Customer\".",
    "Have an inventory part \"PR-S6-78 Pad\" with a saved sell price of $18.00.",
    "Have an open work order created for this test for \"PR-S6-78 Customer\" with one line.",
-   "Make sure the location's pricing matrix gives a sell price of $15.00 for a cost of $10.00."
+   "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") gives, in its Default column, a sell price of $15.00 for a cost of $10.00."
   ],
   "steps": [
    "Open \"Tasks\".",
@@ -7750,11 +7855,11 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting on the PO (question 116)",
+  "automation": "AUTOMATION: HOLD - waiting on the PO (question 125)",
   "refs": "SV-13719 (S6-R46 S6-R50)",
   "pictures": [],
   "held": true,
-  "hold_reason": "Waiting on the PO, question 116: a role with \"Order parts\" or invoicing rights but no See Financial Data cannot be saved in today's role editor",
+  "hold_reason": "Waiting on the PO, question 125: whether staff without See Financial Data can use Quick Receive for a job at all",
   "basis": [
    "S6-R46",
    "S6-R50"
@@ -10505,9 +10610,9 @@
  {
   "key": "PR-S12-05",
   "action": "create",
-  "tms_id": null,
+  "tms_id": 10007027,
   "folder_path": "PO and Receiving > Open Receive Parts from Waiting On Parts",
-  "title": "Parts Waiting on a work order with two POs opens the right PO",
+  "title": "Parts Waiting opens every waiting part, whichever PO it is on",
   "preconditions": [
    "Sign in as a user whose role has 'Work orders → Create & Edit', 'Work orders → Order parts', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
    "Have a vendor created for this test, \"PR-S12-5 Napa\".",
@@ -10527,12 +10632,12 @@
    {
     "step": 2,
     "results": [
-     "Receive Parts opens for the work order's own PO with \"PR-S12-5 Filter\".",
-     "\"PR-S12-5 Belt\" is not listed."
+     "Receive Parts opens with both parts: \"PR-S12-5 Filter\" from the work order's own PO and \"PR-S12-5 Belt\" from the other PO.",
+     "The window lists no other parts."
     ]
    }
   ],
-  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/21/2026",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/24/2026",
   "refs": "SV-13725 (S12-R10)",
   "pictures": [],
   "held": false,
