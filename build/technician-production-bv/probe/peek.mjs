@@ -1,0 +1,3 @@
+// What does the site's sign-in page show right now? (gate cookie only)
+import { ctxGate, clean } from './staff_signin.mjs'; const { browser, ctx } = await ctxGate(), p = await ctx.newPage(); p.on('response', r => { if (/api\/|\.html|login/.test(r.url())) console.log(r.status(), r.url().replace(/\?.*/, '').slice(0, 100)); }); p.on('requestfailed', r => console.log('FAILED', r.failure()?.errorText, r.url().slice(0, 80)));
+await p.goto(`https://${process.env.BR}.qa.shopview.com/login`).catch(e => console.log(clean(e.message).slice(0, 150))); await p.waitForTimeout(12000); console.log(p.url().split('?')[0], clean(await p.locator('body').innerText()).slice(0, 400)); await browser.close();

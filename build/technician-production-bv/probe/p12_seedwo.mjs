@@ -1,0 +1,11 @@
+// OUR OWN customer, contact, asset and one work order with a line assigned to our technician, then look at the work order page: line window, line menu, More menu.
+import { open, T } from './common.mjs'; import fs from 'fs'; const k = await open('p12', '/workorders'), { page, step, log, done, api } = k;
+const TAG = 'Test-SV-13755', SD = 'b3c8c820-f815-4cf1-8938-10956c5ee71a', id1 = x => JSON.stringify(x).match(/[0-9a-f]{8}-[0-9a-f-]{27}/)?.[0], m = r => r.s + ' ' + (r.s > 299 ? JSON.stringify(r.d).slice(0, 200) : '');
+const S = {}; const staff = (await api('GET', 'staff?limit=400')).d.collection || []; S.staff = Object.fromEntries(staff.filter(x => x.first_name === TAG).map(x => [x.last_name, { id: x.id, staff_id: x.staff_id }])); log('STAFF', Object.keys(S.staff));
+await step('make', async () => { let r = await api('POST', 'customers/create', { name: `${TAG} Customer A`, credit_term: 'Net 7', credit_limit: 100000, address_1: '100 Test Street', postal_code: 'V1Y 9T1', city: 'Kelowna', state_or_province: 'British Columbia', country_code: 'CA' }); log('cust', m(r)); S.co = id1(r.d);
+  r = await api('POST', 'contacts/create', { is_authorizer: true, has_portal_access: false, company_id: S.co, first_name: TAG, last_name: 'Contact', email: null }); log('contact', m(r)); S.ct = id1(r.d);
+  r = await api('POST', 'vehicles/create', { company_id: S.co, vin: 'TESTSV13755A00001', make: 'Test', model: 'Truck', year: 2020, unit_number: 'TP1', type: 'truck' }); log('asset', m(r)); S.v = id1(r.d);
+  r = await api('POST', 'work-orders/create', { is_vehicle_here: true, mileage: null, engine_hours: null, tech_assigned_id: null, vin: '', vehicle_id: S.v || null, company_id: S.co, customer_id: S.ct, no_charge: false, workplace_id: SD, type: 'service', no_charge_category_key: null, original_work_order_id: null, original_not_in_shopview: false, original_line_id: null }); log('wo', m(r)); S.wo = r.d.work_order_id; });
+fs.writeFileSync(process.env.OUT + '/../seed.json', JSON.stringify(S, null, 1));
+await step('page', async () => { await page.goto(`https://${process.env.BR}.qa.shopview.com/workorders/${S.wo}`); await page.waitForTimeout(6000); log('URL', page.url().slice(28)); log('BTNS', await k.btns('.q-page')); await k.shot('wo'); });
+await done();

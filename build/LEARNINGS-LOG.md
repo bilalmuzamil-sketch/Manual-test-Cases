@@ -1124,3 +1124,6 @@ On the Ship To site (24 Dec) a click on an invoice row in the portal did nothing
 
 ## L0077 — 2026-12-24 — ensure_bridge.sh now starts from any folder and says FAILED when nothing listens
 24 Dec: started from another folder it could not find its own program, printed "OK" with an empty port, and every browser step failed with ERR_PROXY_CONNECTION_FAILED, which looks like the site being down. Fixed in `build/testing-tools/ensure_bridge.sh`: the program's path is absolute and an empty port says FAILED. If ERR_PROXY_CONNECTION_FAILED shows, the helper is down, not the site: source it again and read the port.
+
+## L0078 — 2026-12-25 — A QA site's sign-in service can sleep: the first call takes over 12 s, and then the quick sign-in buttons never load
+sv13755, 25 Dec 2026: 'no DEV MODE Admin button after 30s' three times while the site was fine. The first call to quick-login/users took more than 12 s, the page gave up and never asked again. Fix: call that address once with curl (up to 25 s, 3 tries) before opening the browser; build/technician-production-bv/probe/run.sh does it. A technician we invite in Settings > Staff can sign in for real: invitation mail, 'Set credentials to start using ShopView', button 'Login' (staff_signin.mjs).

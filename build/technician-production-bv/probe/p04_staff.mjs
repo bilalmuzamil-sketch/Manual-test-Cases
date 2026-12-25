@@ -1,0 +1,7 @@
+// Settings > Staff: list, row menu, New staff window (closed without saving). Looks only.
+import { open, T } from './common.mjs'; const k = await open('p04', '/workorders'), { page, step, log, done, dump } = k;
+await step('settings', async () => { await k.settings(); log('SETTINGS MENU', T(await page.locator('.q-drawer:visible, aside:visible').first().innerText().catch(() => '')).slice(0, 1200)); await k.shot('settings'); });
+await step('staff', async () => { await page.getByText('Staff', { exact: true }).filter({ visible: true }).first().click(); await page.waitForTimeout(4000); log('URL', page.url().slice(20), 'HEAD', (await page.locator('th:visible').allInnerTexts()).map(T)); log('PAGE BTNS', await k.btns('.q-page')); await k.shot('staff'); });
+await step('row', async () => { const r = page.locator('tbody tr:visible').filter({ hasText: 'Tech ShopView' }).first(); log('ROW', T(await r.innerText()), await r.locator('button,a,.q-icon').evaluateAll(a => a.map(x => (x.innerText || '') + '|' + (x.getAttribute('aria-label') || '') + '|' + (x.getAttribute('data-test-id') || '')))); await r.locator('button').last().click(); await page.waitForTimeout(900); log('ROW MENU/DIALOG', await k.popt()); await k.shot('rowmenu'); await page.keyboard.press('Escape'); await page.waitForTimeout(700); });
+await step('new', async () => { await page.locator('.q-page button:visible').filter({ hasText: /new|add|invite/i }).first().click(); await page.waitForTimeout(1500); log('NEW', await k.popt()); log('FIELDS', await k.fields()); await k.shot('new'); });
+await done();

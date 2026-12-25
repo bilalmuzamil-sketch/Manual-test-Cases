@@ -1,0 +1,5 @@
+// Settings > Staff: a row's buttons, the edit window of the Tech user (closed without saving), and what deleting asks (dismissed). Looks only.
+import { open, T } from './common.mjs'; const k = await open('p08', '/workorders'), { page, step, log, done } = k;
+await step('staff', async () => { await k.settings('Staff'); await page.locator('tbody tr:visible').first().waitFor({ timeout: 15000 }); log('ROWS', (await page.locator('tbody tr:visible').allInnerTexts()).length); });
+await step('row', async () => { const r = page.locator('tbody tr:visible').filter({ hasText: 'tech@' }).first(); log('CELLS', T(await r.innerText()).replace(/\S+@\S+/, '<email>')); log('B', await r.locator('button,a').evaluateAll(a => a.map(x => (x.innerText || '') + '|' + (x.getAttribute('aria-label') || '') + '|' + (x.getAttribute('data-test-id') || '')))); await r.locator('button').first().click(); await page.waitForTimeout(1500); log('POP', await k.popt()); log('F', await k.fields()); await k.shot('edit'); });
+await done();

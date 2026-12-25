@@ -1,0 +1,8 @@
+// Timesheet Activities: Edit window of a closed record and the New window. Closed without saving. Looks only.
+import { open, T } from './common.mjs'; const k = await open('p07', '/workorders'), { page, step, log, done } = k;
+await step('ts', async () => { await k.report('Timesheet Activities'); });
+await step('new', async () => { await page.locator('[data-test-id=button_new_timesheet]').click(); await page.waitForTimeout(1500); log('NEW', await k.popt()); log('F', await k.fields()); await k.shot('new');
+  const q = page.locator('.q-dialog:visible .q-field'); for (let i = 0; i < Math.min(await q.count(), 4); i++) { const l = T(await q.nth(i).innerText()); if (/activity|type|staff|employee|work order/i.test(l)) { await q.nth(i).click(); await page.waitForTimeout(1100); log('OPTIONS', l.slice(0, 40), (await page.locator('.q-menu:visible').allInnerTexts()).map(T).map(s => s.slice(0, 300))); await page.keyboard.press('Escape'); await page.waitForTimeout(300); if (!await page.locator('.q-dialog:visible').count()) { await page.locator('[data-test-id=button_new_timesheet]').click(); await page.waitForTimeout(1000); } } }
+  await page.locator('.q-dialog:visible button').first().click(); await page.waitForTimeout(800); });
+await step('edit', async () => { const r = page.locator('tbody tr:visible').filter({ hasText: 'Andrew Burns' }).first(); await r.locator('[data-test-id=button_edit_timesheet]').click(); await page.waitForTimeout(1500); log('EDIT', await k.popt()); log('F', await k.fields()); await k.shot('edit'); await page.locator('.q-dialog:visible button').first().click(); });
+await done();
