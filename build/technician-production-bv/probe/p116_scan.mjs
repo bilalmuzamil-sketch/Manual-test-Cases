@@ -1,0 +1,8 @@
+// Do records of the six on-hold tests already exist? Reads the report for every location, 2022-2026, both tabs. Look only.
+import { open, T } from './common.mjs'; const k = await open('p116', '/workorders'), { step, log, done, api } = k;
+await step('scan', async () => { const w = await api('GET', 'workplaces?limit=100'); const W = (w.d.collection || w.d || []); const ids = W.map(x => x.id).join(',');
+  const rates = await api('GET', 'labour-types?limit=500'); log('rates seen', String((rates.d.collection || []).length));
+  for (const basis of ['completed', 'invoiced']) await Promise.all([2023, 2024, 2025, 2026].map(async y => { const r = await api('GET', `reporting/technician-pay-grouped/custom?range=custom&startDate=${y}-01-01&endDate=${y}-12-31&locations=${ids}&hoursBasis=estimated&dateBasis=${basis}&lines=all&sortBy=technician&descending=false`); const C = r.d?.collection || []; const L = C.flatMap(c => (c.lines || []).map(l => ({ ...l, del: c.deleted, un: c.unassigned })));
+    const g = { rows: L.length, negLabor: L.filter(l => l.laborDollars < 0), delClocked: L.filter(l => l.del && l.clockedHours > 0), noCust: L.filter(l => !l.customerName || /No company/i.test(l.customerName)) };
+    log(basis, String(y), String(r.s), JSON.stringify({ rows: g.rows, negLabor: g.negLabor.length, delRow: L.filter(l => l.del).length, delClocked: g.delClocked.length, noCust: g.noCust.length, ex: [g.negLabor[0], g.delClocked[0], g.noCust[0]].map(x => x && [x.workOrderNumber, x.day, x.laborDollars, x.clockedHours]), rates: (r.d?.laborRates || []).filter(q => /delet/i.test(JSON.stringify(q))).length })); })); });
+await done();

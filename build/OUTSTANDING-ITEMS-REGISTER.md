@@ -7,16 +7,19 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-25 — Technician Production: six tests on hold need a decision
-- **What a user would see:** nothing wrong. These six tests need records that no screen can make: a line billed at a negative labor
-  price, a labor fee on a $0.00 job, a removed technician who had clocked time, a line on another location's rate, a work order without
-  a customer, and labor rates for the whole company.
-- **Decision (his):** (a) ask Chris Ward to agree that the developers' automated tests cover them, as he did for four others, then
-  close them as hand tests (recommended); (b) ask the developers to put such records on the test site; (c) leave them on hold.
-- **If nothing is said:** they stay on hold; the other 321 tests are not affected.
+## 2026-12-25 — Technician Production: question 27 for Chris, and four tests whose set-up needs one more line
+- **What a user would see:** nothing wrong. Four tests need records that no screen can make: a removed technician who had clocked time, a
+  line on another location's labor rate, a work order without a customer, a labor fee on a job with $0.00 labor.
+- **Decision (his), 1:** put question 27 on Chris Ward's page (automated tests cover the four, no hand test). Written and proved, NOT sent:
+  `build/technician-production-bv/questions/q27-page.json`, proof in `q27-evidence.txt` and `q27-claim.json` beside it.
+- **Decision (his), 2:** correct the set-up of four tests with a negative amount: the job needs a second line for another technician,
+  because the discounts can never take a whole job below $0.00. Expected results unchanged. C10006217 then comes off hold; the other
+  three are Ready today but would FAIL as written (the report shows $0.00 instead of (-$17.61)).
+- **Decision (his), 3:** C10008098 repeats what C10006290 already checks (a deleted rate is stored as a rate with no location): retire it.
+- **If nothing is said:** the four and C10008098 stay on hold, and the three Ready tests fail when run.
 - Waiting for others: the feature on staging (7 tests are ready for that day; compare the November figures again just before).
-- Reference: C10006217, C10006255, C10006269, C10006303, C10006326, C10008098; staging C10006416 to C10006420, C10008099, C10008100;
-  `build/technician-production-bv/PROJECT-STATE.md`.
+- Reference: question 27 = C10006269, C10006303, C10006326, C10006255; set-up = C10006217, C10006260, C10006440, C10008061; staging
+  C10006416 to C10006420, C10008099, C10008100; `build/technician-production-bv/PROJECT-STATE.md`.
 
 ## 2026-12-16 — Bill To: state-vs-step check recorded as Rule 126; two items held for the NEXT Bill To feature check
 - **QA lead, 16 Dec:** "Dont change any test case now, this instruction is for the feature build verification" — no test was changed

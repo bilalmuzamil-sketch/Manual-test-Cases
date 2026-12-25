@@ -103,3 +103,15 @@ Suite read back: 333 tests = 321 READY + 12 HOLD, none "Not available". Run 90: 
 **C10006378, tried for real:** the report takes at most one year ("Date range cannot be over one year."); every location together has 21,050 rows last year and 20,377 this year, so 50,000 cannot be reached with the data there is.
 
 State check on all 333: 9 flags, all read by hand, none real ("nobody clocks into it" is not a clocking; internal shop time in C10006265 and C10006397).
+
+## 25 Dec 2026, third round: the six tests on hold, checked again before asking Chris (same build, read again: v26.50.1-9c5014a)
+Nothing changed in TMS, on staging, in Slack or on Chris's page.
+
+| Test | Found on the site | Next |
+|---|---|---|
+| C10006217 | **My hold was wrong.** The discount stops at $0.00 for the whole job, not for the line. With a second line on the job ($100.00 labor, another technician) and 1.00 hour clocked, the report reads (-$45.00) and (-$45.00)/hr (S13755-19879). With one line only it reads (-$10.50) (S13755-19874, 19875) | add the second line to the set-up, then READY (his yes) |
+| C10006260, C10006440, C10008061 | Same stop: one line with a $100.00 part and $117.61 off shows $0.00 (S13755-19877); with a second line of $100.00 labor (-$17.61), on Completed and on Invoiced (S13755-19878) | add the second line to the set-up (his yes) |
+| C10006269, C10006303, C10006326, C10006255 | Cannot be made by any way tried | question 27 for Chris, `questions/q27-page.json`, proof `questions/q27-evidence.txt` |
+| C10008098 | No screen makes a company-wide rate, but a deleted rate is stored as one; C10006290 checks the same | retire (his yes) |
+
+Walks: `probe/p116_scan.mjs` to `probe/p130_delline.mjs`. The site was put back to South Dallas Service Center.

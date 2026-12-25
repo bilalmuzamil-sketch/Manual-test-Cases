@@ -1,0 +1,38 @@
+{
+ "n": 27,
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Stories 4, 5 and 6 (labor, labor rates, customer)",
+ "title": "Should four rules be covered by automated tests only?",
+ "stem": "Four rules in the PRD need a record that nobody can make on screen: (1) a technician who was deleted after clocking time; (2) a line that uses another location's labor rate; (3) a work order without a customer; (4) a labor fee on a work order whose labor is $0.00. We tried each one on the QA site and ShopView did not allow it. Each rule already has an automated test. Do you want the same handling as in your answer 14?",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Yes: the four tests stay written, are marked \"Covered by automated tests\", and are skipped on QA and staging.",
+   "why": "nobody can make these records on screen, so a hand test could never be run."
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "No: the developers put these four records on the QA site, and the rules are tested by hand.",
+   "why": ""
+  },
+  {
+   "k": "d",
+   "rec": false,
+   "t": "Something else (please say).",
+   "why": ""
+  }
+ ],
+ "context": "PRD S4-E4: \"A line shared by a deleted and a living technician splits by clocked time as usual; the deleted technician's share goes to \"Deleted technician\".\" S5-E4: \"A counted line whose labor rate belongs to a location the user cannot access is never labeled \"Deleted labor rate\", and that rate is not a Labor Rate option (S5-R12).\" S6-N6: \"A work order with no customer shows \"(No company)\" in Customer, as plain text.\" S4-R12: \"If every line on the work order has a $0.00 labor price, those amounts are spread evenly across its lines.\" On the QA site on 25 Dec 2026: Delete is greyed out for a technician with clocked time; the Labor Rate list only has the current location's rates; a work order cannot be saved without a customer; the only labor fee on a whole work order is a percentage, so it is $0.00 when labor is $0.00. Four tests wait on this answer.",
+ "held_cases": [
+  "10006269",
+  "10006303",
+  "10006326",
+  "10006255"
+ ],
+ "held_keys": [],
+ "pictures": [],
+ "waiting": 4,
+ "where": "PRD \"Technician Production Report\" (Confluence, v35) S4-E4, S5-E4, S6-N6, S4-R12; your answer to question 14 (24 Dec 2026)"
+}

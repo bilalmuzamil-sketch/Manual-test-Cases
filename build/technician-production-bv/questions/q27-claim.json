@@ -1,0 +1,86 @@
+{
+ "question": "Should four rules be covered by automated tests only? Four rules in the PRD need a record that nobody can make on screen: (1) a technician who was deleted after clocking time; (2) a line that uses another location's labor rate; (3) a work order without a customer; (4) a labor fee on a work order whose labor is $0.00. We tried each one on the QA site and ShopView did not allow it. Each rule already has an automated test. Do you want the same handling as in your answer 14?",
+ "for": "product owner",
+ "facts": [
+  {
+   "fact": "a technician with clocked time cannot be deleted",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/q27-evidence.txt",
+   "words": "STAFF Dee DELETE grey? true   HINT This staff can't be deleted, they have tasks records history."
+  },
+  {
+   "fact": "nor from a window opened earlier",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/q27-evidence.txt",
+   "words": "warning Staff is being used elsewhere. Please try to resolve this."
+  },
+  {
+   "fact": "another location's rates are not offered on a line",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/q27-evidence.txt",
+   "words": "at Test-SV-13755 Location C: none of those three is offered"
+  },
+  {
+   "fact": "nor through a saved line",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/q27-evidence.txt",
+   "words": "at Location C: FOUND No results"
+  },
+  {
+   "fact": "a work order needs a customer",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/q27-evidence.txt",
+   "words": "NO CUSTOMER, SAVE: New Work Order Customer is a required field"
+  },
+  {
+   "fact": "a customer with a job cannot be deleted",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/q27-evidence.txt",
+   "words": "Company with a customer cannot be deleted. Please try to resolve this."
+  },
+  {
+   "fact": "a labor fee on a whole job with $0.00 labor is $0.00",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/q27-evidence.txt",
+   "words": "$0.00 LABOR JOB WINDOW SAYS Base · Labor total $0.00 Fee · 40% +$0.00"
+  },
+  {
+   "fact": "a line's fee does not stay when the line leaves the job",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/q27-evidence.txt",
+   "words": "line deleted: the fee is gone from the job"
+  }
+ ],
+ "times_seen": 2,
+ "control": {
+  "what": "the same screens do allow it where they should: a technician without work, a customer without a job, this location's own rates, a job with labor",
+  "file": "build/technician-production-bv/questions/q27-evidence.txt",
+  "words": "CONTROL $100.00 LABOR JOB WINDOW SAYS Base · Labor total $100.00 Fee · 40% +$40.00"
+ },
+ "requirement": {
+  "file": "build/technician-production-bv/PRD-v35.md",
+  "words": "the deleted technician's share goes to \"Deleted technician\""
+ },
+ "searched": {
+  "notes": "PROJECT-STATE, NEEDS-DECISION, learnings, the test-writing session's folder: only our own hold reasons",
+  "requirements": "PRD v35 whole text: S4-E4, S5-E4, S6-N6, S4-R12 name the records, none says how one comes about or that they are automated only",
+  "answered questions": "all 26 on his page: 14 and 19 cover other rules (automated only); 10 is about rates with no location; none names these four",
+  "slack": "Technician Production + automated, his messages since 24 Dec: only the message about answer 14"
+ },
+ "without_the_feature": {
+  "does_the_same": true,
+  "how_checked": "these limits are ShopView's own (staff, customer, rate and fee windows), not part of the new report; not looked at on another site",
+  "where": "product code at 9c5014ab0c: staff delete, company delete, LabourTypeFetcher, work order adjustments"
+ },
+ "deliberate": {
+  "is_deliberate": true,
+  "how_checked": "the app gives its own message for each refusal, and the product code has a check for each",
+  "where": "QA site messages in the evidence file; product code at 9c5014ab0c"
+ },
+ "why_this_person": "He decided the same for four other rules and owns the requirement; only he can say a rule needs no hand test.",
+ "why_i_could_be_wrong": "Another way on screen could still make one of these records, as happened with the negative labor line, which came off this question.",
+ "how_ruled_out": "Each was tried by at least two ways, each with a control: windows opened earlier, a saved line, Edit labor, declining and deleting the line with the fee; ready-made records were searched for 2023 to 2026 at all locations.",
+ "sealed_text": [
+  "2b65e1a05b62e8d3ef0aada68d96bf777b67a584f4a1223fb2268490f3094fbf"
+ ]
+}

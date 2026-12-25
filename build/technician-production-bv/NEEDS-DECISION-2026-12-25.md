@@ -1,6 +1,7 @@
 # Technician Production: 25 tests that cannot be made as written (25 Dec 2026, v26.50.1-9c5014a, QA site sv13755)
 
 **DONE on 25 Dec 2026 after the QA lead's yes; see "Second round" in `build/technician-production-bv/PROJECT-STATE.md`. The rest of this file is the proposal as he read it.**
+**Corrected later the same day: C10006217 CAN be made by hand, and the part discount of C10006260, C10006440 and C10008061 needs a second line on the job; see "third round" there.**
 
 Nothing in these tests was changed. Each line: what the screen refuses, and the proposed set-up. The expected result stays unless said.
 

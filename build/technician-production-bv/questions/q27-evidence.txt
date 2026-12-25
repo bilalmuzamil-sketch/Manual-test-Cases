@@ -1,0 +1,49 @@
+Technician Production, question 27: what was seen on the QA site sv13755, build v26.50.1-9c5014a, 25 Dec 2026.
+Own records only (named Test-SV-13755 ...). Lines are copied from the walks' logs; other people's records left out.
+Walks: build/technician-production-bv/probe/ p23, p26, p34, p63, p99, p118, p119, p122, p124, p125, p127, p128, p130.
+
+1. A TECHNICIAN DELETED AFTER CLOCKING TIME
+Settings > Staff, Edit Staff Member, Delete button:
+ p23  Ana DELETE off? true   TIP This staff can't be deleted, they have tasks records history.
+ p23  Ben DELETE off? false  (control: Ben had no work, Delete is offered)
+ p125 STAFF Ana DELETE grey? true   HINT This staff can't be deleted, they have tasks records history.
+ p125 STAFF Dee DELETE grey? true   HINT This staff can't be deleted, they have tasks records history.
+Window opened before the technician had any work, Delete pressed afterwards:
+ p26  AFTER warning Staff is being used elsewhere. Please try to resolve this.
+
+2. A LINE ON ANOTHER LOCATION'S LABOR RATE
+New Line, Labor Rate list:
+ p125 at South Dallas: RATES OFFERED, ours only: Test-SV-13755 [Rate] *A*, Test-SV-13755 Rate 100, Test-SV-13755 Rate 50 (control: this location's own rates are offered)
+ p63  at Test-SV-13755 Location C: none of those three is offered, only that location's own rate and the two fixed prices
+Saved line ("Save as canned line") made at South Dallas on Test-SV-13755 Rate 100:
+ p128 at South Dallas: FOUND Test-SV-13755 Canned Rate Test-SV-13755 Rate 100
+ p128 at Location C: FOUND No results
+Edit labor on a line has only a Technician field, no rate:
+ p127 WIN Edit Labor close Technician Test-SV-13755 Ana Max 5 selections Save & Close
+
+3. A WORK ORDER WITHOUT A CUSTOMER
+ p34  New Work Order, Save with nothing chosen: Customer is a required field
+ p125 NO CUSTOMER, SAVE: New Work Order Customer is a required field
+ p118 CUSTOMER Test-SV-13755 N1 Customer (has one job) DELETE grey? true
+ p119 CUSTOMER Test-SV-13755 N3 Customer, before it had a job: DELETE grey now? false (control)
+ p119 the same window, Delete pressed after the job existed: Company with a customer cannot be deleted. Please try to resolve this.
+
+4. A LABOR FEE ON A WORK ORDER WHOSE LABOR IS $0.00
+Work order menu > Add Work Order Fee / Discount:
+ p125 CALCULATION TYPES Flat Amount, % of Labor Total, % of Parts Total, % of Subtotal
+ p125 $0.00 LABOR JOB WINDOW SAYS Base · Labor total $0.00 Fee · 40% +$0.00
+ p125 CONTROL $100.00 LABOR JOB WINDOW SAYS Base · Labor total $100.00 Fee · 40% +$40.00
+ p99  the same four types and the same percentage behaviour on two other work orders
+A $40.00 labor fee on a line, and that line then taken off the job:
+ p122 WITH FEE Labor $200.00 Fees & Discounts (1) $40.00
+ p124 line declined: Fees & Discounts (1) $0.00
+ p130 line approved again: Fees & Discounts (1) $40.00 ; line deleted: the fee is gone from the job
+
+READY-MADE RECORDS
+ p116 the report searched for 2023 to 2026, all locations, both tabs: no line with "(No company)", no clocked line on "Deleted technician"
+
+AUTOMATED TESTS (read in the product code at 9c5014ab0c, the commit this site runs; not run by us)
+ 1 test_a_deleted_technicians_work_stays_on_one_deleted_technician_row
+ 2 test_a_rate_of_a_location_the_user_cannot_access_is_hidden_and_its_line_counts_until_narrowed
+ 3 testAWorkOrderWithNoCustomerRowCountsUnderTheNoCompanyLabel
+ 4 test_an_invoice_whose_lines_all_price_at_zero_splits_its_labor_evenly_across_them
