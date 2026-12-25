@@ -9,7 +9,7 @@ import datetime, json, os, re, subprocess, sys
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'case-edit-approvals.json')
 LANES = {'writing session (1. Create Test Cases/Source verification)': 'claude/slack-session-setup-7v5itm', 'build session (2. Build verification setup)': 'claude/build-verification-setup-aieu36'}
 def git(*a):
-    r = subprocess.run(['git', '-C', os.path.dirname(F), *a], capture_output=True, text=True); return r.stdout if r.returncode in (0, 1) else sys.exit('STOPPED (Rule 177): cannot read the other sessions\' rules: ' + r.stderr[-300:])
+    r = subprocess.run(['git', '-C', os.path.join(os.path.dirname(F), '..'), *a], capture_output=True, text=True); return r.stdout if r.returncode in (0, 1) else sys.exit('STOPPED (Rule 177): cannot read the other sessions\' rules: ' + r.stderr[-300:])
 def heads(): git('fetch', '-q', 'origin', *LANES.values()); return ','.join(git('rev-parse', '--short=9', 'origin/' + b).strip() for b in LANES.values())
 def lane_ok(read, now, conflict, ignore):
     """'' = may be recorded, else the reason (Rule 177)"""
@@ -38,7 +38,9 @@ def main(a):
     if a and a[0] == 'lanes':
         assert a[1:], __doc__; h = heads()
         for n, b in LANES.items():
-            print(f'\n===== {n}'); [print(l[:420]) for l in git('grep', '-n', '-i', '-E', '|'.join(a[1:]), 'origin/' + b, '--', 'CLAUDE.md', 'build/rules/RULES-*.md', 'build/skills/*.md').replace('origin/' + b + ':', '').splitlines()[:60]]
+            look = lambda w: git('grep', '-n', '-i', '-E', w, 'origin/' + b, '--', 'CLAUDE.md', 'build/rules/RULES-*.md', 'build/skills/*.md').replace('origin/' + b + ':', '').splitlines()
+            if not look('precondition'): sys.exit(f'STOPPED: no rule text found in {b}; the look-up is broken, "nothing found" would be false')
+            R = look('|'.join(a[1:])); print(f'\n===== {n}: {len(R)} lines' + (' (first 60 shown, use narrower words)' if len(R) > 60 else '')); [print(l[:420]) for l in R[:60]]
         print(f'\nRead the full rule before judging: git show origin/<branch>:<file>. Nothing of it is copied into my rules, skills or learnings.\n--read {h}'); return 0
     if a and a[0] == 'approve':
         i, w, s = g('--ids'), g('--what'), g('--words'); assert i and w and s, __doc__
