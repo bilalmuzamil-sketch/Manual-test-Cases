@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """stamp_1225.py — 25 Dec 2026, correction 4 (QA lead: "yes, make all four corrections"): the "Last checked against build" line becomes today's build, ONLY in tests that passed again on it.
-A test qualifies when its newest full script result since --since is a full pass (or its id is in --also, passed by hand). Only that one line may change: checked before the write and on the read-back.
+A test qualifies when its newest full script result since --since is a full pass (or its id is in --also: passed by hand, or a picture had to be looked at and was). Only that one line may change: checked before the write and on the read-back.
 Usage: python3 stamp_1225.py [--apply] [--also id,id] [--only id,id]   Before-texts: edits-1225/stamp-before.json"""
 import concurrent.futures as cf, glob, json, os, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__)); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; NEW = 'Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.'
@@ -16,7 +16,7 @@ for f in glob.glob('/tmp/claude-0/out/st-s*/*/result.json'):
     j = json.load(open(f))
     if j['id'] not in best or m > best[j['id']][0]: best[j['id']] = (m, j)
 exp = {x['id']: sum(map(len, x['exp'].values())) for f in glob.glob(f'{H}/../e2e/cases/*.json') for x in json.load(open(f))}
-ok = {i for i, (m, j) in best.items() if not j.get('stopped') and len(j['lines']) >= exp.get(i, 1) and all(l['st'] != 'fail' for l in j['lines'])} | set(arg('--also')); ok = set(arg('--only')) & ok if '--only' in sys.argv else ok
+ok = {i for i, (m, j) in best.items() if not j.get('stopped') and len(j['lines']) >= exp.get(i, 1) and all(l['st'] in ('ok', 'seen') for l in j['lines'])} | set(arg('--also')); ok = set(arg('--only')) & ok if '--only' in sys.argv else ok
 print(len(best), 'run again;', len(ok), 'passed; not passed:', sorted(set(best) - ok) if '--only' not in sys.argv else '-')
 def do(i):
     d = case(i); e = d['expected']; n = len(RX.findall(e))

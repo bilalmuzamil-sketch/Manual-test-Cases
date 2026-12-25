@@ -14,6 +14,7 @@ import './rules18.js';
 import './rules21.js';
 import './rules13.js';
 import './rules22.js';
+import './rules24.js';
 import './rules23.js';
 import './rules09.js';
 import './rules23.js';

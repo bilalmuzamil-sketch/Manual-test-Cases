@@ -14,7 +14,7 @@ def why(r):   # what a waiting test waits for, from its own marker
 if not os.path.exists('ship-to-tickets.csv'): open('ship-to-tickets.csv', 'w').write('ticket,summary,status,link\n')
 import json; HOLD = json.load(open('../run70/hold.json'))   # tests held back on purpose, with the plain reason
 # Failed only because the test's own wording must be corrected first (the ticket is fixed): {case: 'Name: what is needed'}
-WORDING = {'10005833': 'QA lead: yes to correct one step of the test (the fix itself works)'}
+WORDING = {}
 rows = []
 for r in csv.DictReader(open('../run70/PLAN.csv')):
     if r['status'] == 'Skipped': continue
