@@ -39,7 +39,7 @@ Client: `build/testing-tools/tms_client.py`, with `export TMS_API_KEY=dummy` (th
 | GET | `/me/api-keys` | List the authenticated user's API keys (never their value) |
 | DELETE | `/me/api-keys/{id}` | Revoke an API key (only its own owner may) |
 | GET | `/milestones/{id}` | Get a milestone with a summary of its runs |
-| PATCH | `/milestones/{id}` | Edit a milestone (name, description, dates, completion, parent) |
+| PATCH | `/milestones/{id}` | Edit a milestone (name, description, dates, completion, parent). Close = `{"is_completed": true}`; its runs stay open and in the milestone (seen 25 Dec 2026); undo with `false` |
 | DELETE | `/milestones/{id}` | Delete a milestone that has no child milestones |
 | POST | `/projects` | Create a project |
 | GET | `/projects` | List active (non-archived) projects |
