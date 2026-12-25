@@ -1,9 +1,45 @@
-{"case":"10005833","status":5,"defects":"SV-14859","lines":[
-"**Failed at steps 1 and 2** - Ship To test site (sv13430.qa.shopview.com), build v26.52.2-9d4c7d0, 24 Dec 2026.",
-"- **Step 1: the long Ship To name is cut off in the middle of a word, with no \"…\".** The card shows \"… Northern Pla\" and nothing says that the name goes on. (Screenshot 1)",
-"- **Step 2: resting the mouse on the Ship To name shows nothing.** The full name of a long Bill To shows in a small box in the same way. (Screenshot 2)",
-"- How to see it: pick a saved address with a long name in the Ship To field of a work order, look at the Customer card, then rest the mouse on the name.",
-"- Fails against: Ship To PRD v41, S5-R2: \"A name too long for the field ends in \"…\", and the full name shows on hover or tap, as Bill To does.\"",
-"- What to do: run this test again when the ticket is fixed.",
-"Follow the status here https://shopview.atlassian.net/browse/SV-14859"],
-"pics":[{"src":"/tmp/claude-0/shipto/tl.png","title":"Step 1 · Customer card on a work order and on a part sale","marks":[]},{"src":"/tmp/claude-0/shipto/tl2.png","title":"Step 2 · The mouse rests on the name","marks":[]}]}
+{
+ "case": "10005833",
+ "status": 1,
+ "lines": [
+  "Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.3-b97a067, 25 Dec 2026. The steps were followed on the screen and every expected result was checked.",
+  "- What the test checks holds: Long and special-character names stay inside the Ship To list and card. → Passed",
+  "- Step 1: The card's Ship To value stays inside the card and ends in \"…\"; it does not run past the card's right edge or over the hint line \"200 Main Street, Fort Saskatchewan\". → Verified (Screenshot 1)",
+  "- Step 2: The full name shows in a small box by the field, as it does for a long Bill To name. → Verified (Screenshot 2)",
+  "- Step 3: Each long name shows on one line ending in \"…\"; no name runs over the row below or past the list's right edge. → Verified (Screenshot 3)",
+  "- Step 3: \"GST (5%)\" is fully visible on every row. → Verified (Screenshot 3)",
+  "- Step 3: The special-character name shows &, ', the less-than sign, the greater-than sign and the double quote exactly as typed. → Verified (Screenshot 3)",
+  "- Step 4: The list closes and the card looks as it did in step 1. → Verified (Screenshot 4)",
+  "- The fix was checked in https://shopview.atlassian.net/browse/SV-14859 (QA Complete)."
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/ret/s1833.png",
+   "title": "Step 1 · The long name on the Customer card",
+   "marks": [
+    "70,1355,415,130:good:Step 1: ends in \"…\", inside the card"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/ret/s2833.png",
+   "title": "Step 2 · The mouse rests on the name",
+   "marks": [
+    "2,1538,640,144:good:Step 2: the full name in a small box"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/long/list-end.png",
+   "title": "Step 3 · The Ship To list",
+   "marks": [
+    "80,1535,640,330:good:Step 3: long names end in \"…\", the tax is whole, the special characters show as typed"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/ret/s4833.png",
+   "title": "Step 4 · After Escape",
+   "marks": [
+    "70,1355,415,130:good:Step 4: the list is closed, the card is as in step 1"
+   ]
+  }
+ ]
+}

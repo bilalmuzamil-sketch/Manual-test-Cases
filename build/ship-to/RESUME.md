@@ -1,6 +1,12 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-## 25 Dec 09:05 UTC (newest)
+## 25 Dec 10:20 UTC (newest)
+- SV-14859 (comment 84820), SV-14861 (84823), SV-14862 (84821), SV-14863 (84822): retested on v26.52.3-b97a067, all QA Complete + label. 15 of 15 Ship To defects are QA Complete. Posted Passed: 10006555, 10007811, 10007917, 10007918. **10005833 NOT posted (still Failed):** the fix works, but step 4 ("the card looks as it did in step 1") is not literally true right after Escape: the name stays highlighted until a click elsewhere. `hand/10005833.json` is ready; post after his yes to the wording (W38).
+- Requirements are version 42 (24 Dec 15:35 UTC, S5-E3: every Create Invoice click while waiting for a connection shows the message again). Built and seen on work order and part sale (`tests/74-offline-every-click.spec.ts`); no test covers it yet.
+- **Asked (W38), his yes needed:** (1) 10005833 + 10005873 step 4: "Press Escape, then click an empty place on the page."; (2) 10007827 + 10007898: a second Create Invoice click while still offline, PRD v42 quoted; (3) "If a "New Line" window opens by itself, close it with its X." in the open-work-order step of the 80 tests whose work order has no line (list `run70/new-line-tests.txt`; wording as in 10007807); (4) the "Last checked against build" line of tests re-run on the new version.
+- Re-run on the new version: part A (153) done, part B (183) running with 3-4 lanes, `xargs` can be paused with kill -STOP / -CONT. Differences so far were all the script's or the slow site's, none the product's: 10005932 (rule), 10007830 (read the invoice text), 10005597 (long tax list, whole list proved by test 76), 10007817/10006550/10006551/10007910 (site ~20 s per save under load), 10007898/10007911 (missing rule, added).
+
+## 25 Dec 09:05 UTC
 - New version on sv13430: v26.52.3-b97a067 (head of ShopView/shopview branch SV-13430-ship-to-feature, PR 5170). It holds the fixes of all four open defects (75d94d566, 42b99c6cf, c53169da3), but the tickets are still in Code Review: NOT retested, commented or moved until Ready for QA (Rule 170). Asked the QA lead (W37).
 - Running since 09:01 UTC: 336 Passed tests of the areas this version changed (customer card, New/Edit Customer, asset, default Ship To, address window, list, taxes, saved-address edit/delete, new document, print, log/report). `e2e/lanes_new_tester.sh rgA|rgB "$(cat /tmp/claude-0/shipto/reg-A.txt|reg-B.txt)"`, LANES=4; end line "REGRESSION b97a067 ALL DONE" in /tmp/claude-0/shipto.status. Results: /tmp/claude-0/out/st-s*rg*/**/result.json. Nothing is posted unless a result differs.
 - Not included: QuickBooks tests (sign-in ended), design (82), portal, public API, browser-only.

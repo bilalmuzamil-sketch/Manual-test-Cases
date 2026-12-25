@@ -13,12 +13,15 @@ def why(r):   # what a waiting test waits for, from its own marker
     return "Dipesh: put the next update on the test site"
 if not os.path.exists('ship-to-tickets.csv'): open('ship-to-tickets.csv', 'w').write('ticket,summary,status,link\n')
 import json; HOLD = json.load(open('../run70/hold.json'))   # tests held back on purpose, with the plain reason
+# Failed only because the test's own wording must be corrected first (the ticket is fixed): {case: 'Name: what is needed'}
+WORDING = {'10005833': 'QA lead: yes to correct one step of the test (the fix itself works)'}
 rows = []
 for r in csv.DictReader(open('../run70/PLAN.csv')):
     if r['status'] == 'Skipped': continue
     m = re.match(r'^\s*((?:SV-\d+[,\s]*)+)-\s+', r['title']); ticket = m.group(1).strip() if m else ''; title = r['title'][m.end():] if m else r['title']
     s, w = r['status'], ''
     if s == 'Passed': st = 'Passed'
+    elif s == 'Failed' and r['case'] in WORDING: st, w = 'Waiting for a colleague', WORDING[r['case']]
     elif s == 'Failed': st, w = 'Failed', 'Developer fix' + (f' ({ticket})' if ticket else '')
     elif s == 'Blocked' and r['case'] in HOLD: st, w = 'Waiting for a colleague', HOLD[r['case']]   # run, and only a person's answer is missing (24 Dec 2026)
     elif s == 'Blocked': st, w = 'Blocked', 'See the comment in the test run'

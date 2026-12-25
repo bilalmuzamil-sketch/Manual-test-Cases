@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/skills/06-DEFECT-PREP.md · playbook "Filing a defect ticket — the organisation's required format" · playbook "§Z — jira.sh OUTPUT CARRIES A STATUS SUFFIX" · build/ATLASSIAN-JIRA-ACCESS-METHOD.md · Rules 62, 112, 113, 120, 140, 143, 152, 154, 155, 162
 
-## Facts (51)
+## Facts (52)
 
+- A ticket passes QA in one command: post the comment and move it to QA Complete (qa_pass_ticket.py) · Every check needs its own picture: a claim shown by another check's picture was split off and photographed first. (L0967 · 2026-12-25)
 - The status page's defect list was a hand-kept file: a refresh could show an old ticket status · build/ship-to/report/make_status_csv.py read the tests live but never Jira; ship-to-tickets.csv was edited by hand. (L0963 · 2026-12-25)
 - Deleting a Jira comment deletes its pictures from the ticket: "Preview unavailable" in the copy · Now: testing-tools/jira_comment_as_him.py: attach + figure + post, then check KEY = every picture in every comment really opens. delete refuses a comment while the new one still carries pictures. (L0947 · 2026-12-24)
 - Pictures in a Jira comment looked tiny until he pressed Edit and Save; and Jira's "Claude with <name>" label (L0946 · 2026-12-24)

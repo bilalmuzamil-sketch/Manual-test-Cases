@@ -589,3 +589,24 @@
 - Read the assignee live too: a ticket assigned to one developer can be taken by another (SV-14862 moved from Dipesh to Nikola), so "waiting for Dipesh" was wrong for a few hours.
 - In search words: two error messages asset save refused, retest while in code review, QA env is sleeping message, who holds the ticket.
 #retest #code-review #refused-save #qa-env #assignee #ship-to
+
+## L0965 — 2026-12-25 — Hover box missing because the New Line window opens by itself, and other things that looked like a fault on a new version and were not
+- **"The box does not show" (2 of 5 runs):** a work order WITHOUT a line opens the app's own New Line window a moment later; it covers the card and closes the hover box. Give the work order a line, or expect the window. Tell-tale: `document.activeElement` sits in `select_line_canned_line`.
+- **After Escape a Ship To field stays active:** the name is highlighted and shows no "…" until a click elsewhere (an active text field never draws "…"); Bill To keeps its "…". Not a fault, but a test step "looks as before" must say "then click an empty place on the page".
+- **A restricted user's page lands on "Environment Sleeping"** when the location is one the user is not set up at (all requests 403, then the blocked sign-out). Run with ST_WORKPLACE="South Dallas".
+- **Names with a run number are longer than the test's own names:** the list cut a special-character name that fits in the real test (test 72). Judge cut-off text with the test's exact names.
+- **Six to eight browsers make this test site answer in ~20 s per save:** "field still reads the old value", "no invoice", "payment window missing" were all late answers. Two or three lanes; repeat a miss alone before believing it. Pausing a running batch: `kill -STOP` on its xargs, `-CONT` to go on; `-USR2` takes one lane away.
+- **A list read by a script may stop early:** 505 taxes, the app lists all (test 76), my reader stopped scrolling.
+- In search words: hover box missing New Line window, name highlighted after Escape, slow test site false failures, pause a running batch.
+#retest #new-line-window #hover #escape #slow-site #qa-complete #ship-to
+
+## L0966 — 2026-12-25 — Read the requirements page again whenever tickets come back: version 42 had arrived a day earlier unseen
+- The Ship To page moved to version 42 on 24 Dec 15:35 UTC (one rule: every Create Invoice click while offline shows the message again). Found only when all tests were checked for old wording. `https://shopview.atlassian.net/wiki/api/v2/pages/1044676610?body-format=storage&version=N` gives any version: compare the texts, then find the tests by the words of the changed rule.
+- An unseen change is the usual reason for a rule without a test: the build already had it, no test covered it.
+- In search words: requirements page new version compare two versions, PRD version changed unnoticed.
+#prd #versions #coverage #ship-to
+
+## L0967 — 2026-12-25 — A ticket passes QA in one command: post the comment and move it to QA Complete (`qa_pass_ticket.py`)
+- `testing-tools/qa_pass_ticket.py <spec.json>` posts the Passed comment with pictures, moves the ticket to QA Complete, sets the label and reads back; it refuses a ticket that is not Ready for QA or Testing QA.
+- The spec names key, site, build, date, intro, checks (each ends with "(Picture N)") and pictures; `--dry` shows the text and runs the comment gate. Every check needs its own picture: a claim shown by another check's picture was split off and photographed first.
+#qa-complete #ticket #comment #jira
