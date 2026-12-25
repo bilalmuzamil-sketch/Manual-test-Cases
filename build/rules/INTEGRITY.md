@@ -501,3 +501,5 @@ the Rule 27 tie), skills `00-COMMON-CORE.md` (×2) and `13-CROSS-SESSION-SAFETY.
 - 2026-12-25: **Rules 174 and 175 REMOVED** on the QA lead's word ("remove the rules which you had created following my these prompts"), with their tools (`new_tester_report.py`, `words-proved.json`), guards and pointers. **Rule 176** added ("never edit any test case without my approval"): `case_edit_guard.py`, `case-edit-approvals.json`, index row and §1 bullet. The removed texts are only in git history (commit 146f54921 and earlier).
 
 - 2026-12-25: Rule 171 amended (cl. 8: how a change is proposed) and Rule 176 amended (cl. 8-9: ticket number in a title is the one free edit; Rule 173 kept) on the QA lead's answers.
+
+- 2026-12-25: **Rule 177** added at the end of `RULES-61-ONWARD.md` (QA lead: "yes, save it as a rule including the three cases") — before any test edit, check it against the live rules of the writing and build sessions, never adopt them; enforced in `case_edit_guard.py`; index row 177, §1 bullet, KNOWLEDGE-MAP row.
