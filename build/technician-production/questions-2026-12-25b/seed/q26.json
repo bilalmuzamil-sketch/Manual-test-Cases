@@ -1,0 +1,33 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 7 (sorting)",
+ "title": "Which comes first when two names differ only in an accent?",
+ "stem": "The PRD treats names that differ only in an accent as the same name, so the invoice or work order number decides the order. In the technical plan, the spelling decides first. Example: lines are sorted by Customer, and \"José Trucking\" has a lower work order number than \"Jose Trucking\". Under the PRD, \"José Trucking\" comes first because of its number; under the plan, the spelling of the two names decides. Which one do you want?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The spelling decides, as in the technical plan, and the PRD says so.",
+   "rec": true,
+   "why": "all lines of one customer then stay together instead of mixing with those of the similar name."
+  },
+  {
+   "k": "b",
+   "t": "The invoice or work order number decides, as in the PRD.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S7-R19: \"Names ignore capitals and accents.\" PRD S7-R21: \"Ties fall back to technician name, or for lines to the invoice number (Invoiced) or work order number (Completed), then the default line order.\" Plan, Known limits: \"Names that differ only in accents sort by their spelling before the next tie-breaker.\" No test waits: our tests follow the PRD and will be changed if you answer otherwise.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v33) S7-R19, S7-R21; technical implementation plan (Confluence 1102970919, v1) Known limits",
+ "waiting": 0,
+ "n": 26,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

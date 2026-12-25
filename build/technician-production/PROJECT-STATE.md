@@ -7,7 +7,7 @@ creating them, give me the link."
 ## 25 Dec 2026, third update: PRD v33 + technical plan v1 WRITTEN TO TMS (QA lead: "Yes, do all of it for Sales by Technician")
 - **Written:** 22 tests changed, 21 new (C10008069-C10008089), C10006410 removed (copy: `tms-2026-12-25b/removed-C10006410.json`; restorable). Suite **318** tests, all read back equal to `authoring/FINAL-DRAFTS.json`. Run 90: 289 -> **311** tests (new ones and C10008062, C10008063 assigned to Mudassir), all at the latest version, no result anywhere, nothing lost (`tms-2026-12-25b/`). Folder note 12/25/2026.
 - **Not in run 90 (7), as before:** C10006237, C10006263, C10008058, C10008064 (covered by automated tests, Chris Ward answers 14 and 19) and C10006222, C10006320, C10006378 (large amounts of data, kept out earlier). No test is held on a PO question.
-- **Questions 21-25** on Chris's page since 25 Dec (`questions-2026-12-25b/`), read back equal. A sixth difference (order of two names that differ only in an accent, PRD S7-R19/S7-R21 vs plan Known limits) is found but NOT asked yet: proposed as question 26.
+- **Questions 21-26** on Chris's page since 25 Dec (`questions-2026-12-25b/`), read back equal; the QA lead had me tell Chris in Slack the same day (from the QA lead's own account, with the saved Slack key).
 - **PRD and tech plan differences sheet:** `TECH-PLAN-IMPACT-SHEET-2026-12-25.md`.
 - Lifted: the "please don't run yet" list of nine tests given earlier the same day.
 
