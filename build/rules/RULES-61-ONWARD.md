@@ -5658,6 +5658,10 @@ Still unchanged: Passed needs every line × every view observed (L0606 coverage 
 3. **A way found is written down at once** (SITE-FACTS for site tricks, playbook/learning for methods, the script with a header line), so it is never rediscovered.
 4. Unchanged and still held: no new Jira ticket without his go-ahead where that hold applies (62/113, 140 gate), Expected never edited (114), Vladimir's cases (38), Automated cases (71), secrets (82), payments/contracts/CAPTCHAs (145).
 
+**Amendment, 25 Dec 2026 (QA lead, permanent):** *"Always ask me if you need the QA environment or anything which is stopping you from continuing"*
+5. **What only a person can give is asked for at once, never waited on in silence.** When the ladder (1) shows that the next step needs a test site (asleep, gone, missing, or without the version to be tested), a deploy, a sign-in, access, a setting, a record or an answer that I cannot get myself: ask him in the next message, even in an hourly "nothing changed" one. The ask says what I need, the full web address (138), what it stops and what goes on meanwhile, and my recommendation (134); it gets a row in `build/WAITING-ON-QA-LEAD.md` (166). Work that is only waiting for a colleague is named too, with what he could do to speed it up.
+6. **At every hourly refresh check what the next step needs** (site awake and its version, sign-ins alive, QuickBooks session) so that a missing thing is asked for before it stops the work, not after. The ladder still comes first: he is never asked for what I can do myself.
+
 **First applied:** 14 Dec 2026 — 296922, 296923, 296925 passed with Accounting Hub hidden in the test browser only (`NOACCT=1`, sdF.mjs); SV-14092 then signed off (comment 83610, QA Complete, Rule 155). The draft question to the developer was dropped.
 
 ---
