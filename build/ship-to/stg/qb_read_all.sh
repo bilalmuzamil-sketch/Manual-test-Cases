@@ -4,7 +4,7 @@ H=$(cd "$(dirname "$0")" && pwd); cd "$H/../../testing-tools/qbo" || exit 2
 python3 - "$1" "$H" <<'P' > /tmp/claude-0/shipto/qb-todo.txt
 import json,sys,os
 for k,v in json.load(open(sys.argv[2]+'/qb-prepared-staging.json')).items():
-    if v['location']!=sys.argv[1] or v['notSent']: continue
+    if v['location']!=sys.argv[1] or v.get('notSent'): continue
     a=[(v['workOrder'],'Invoice')]+([(v['credit'],'Credit Memo')] if v.get('credit') else [])
     for n,t in a:
         f=f"/tmp/claude-0/qbo/out/{k}-{t.replace(' ','')}.json"; ok=os.path.exists(f) and n.split('-')[-1] in open(f).read()
