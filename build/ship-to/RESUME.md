@@ -1,6 +1,6 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-## 26 Dec 2026, 17:32 UTC: SV-15020 retested on https://sv15020.qa.shopview.com, all 6 checks pass (IN-FLIGHT row 28); comment and status change need his OK; on Staging the 2 tests stay Failed until the fix is merged there
+## 26 Dec 2026, 17:32 UTC: SV-15020 retested on https://sv15020.qa.shopview.com, all 6 checks pass (IN-FLIGHT row 28); comment 84916 posted, QA Complete + label; hourly ticket check ended (his stop condition); on Staging the 2 tests stay Failed until the fix is merged there
 
 ## 26 Dec 2026, 16:50 UTC: the four "developer" tests done without a developer (rules30.ts ST_OLDWAY=1, tests/117-120); all 4 posted; 10005594 reworded with his yes (edit_5594.py), run again from its new text, result 122960. Open: only SV-15020 (10005730, 10005732)
 
