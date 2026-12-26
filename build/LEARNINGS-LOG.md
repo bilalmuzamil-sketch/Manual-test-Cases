@@ -710,3 +710,12 @@
 - **"Quebec" typed without the accent finds nothing** in State/Province, in the customer's own address too (older field): existing behaviour, not Ship To (`114-quebec-typed.spec.ts`).
 - **An oddity explained away is a missed defect:** the broken phone number was in my own QA picture of 23 Dec, waved through as "this run's name is longer" (Rule 178).
 - #staging #new-build #jira-reply #annotated-pictures #payment-window #rate-limit #sales-tax-report #ship-to → L0980, L0946
+
+
+## L0982 — 2026-12-26 — Rule 180 (no fixed values in test wording), and a new wording is only true for the user the test names
+- **Rule 180**, his words: "nothing hard coded unless required with a genuine reason".
+- **Run a new wording as the user the test names, not as admin:** in 10005790 the invoice's number is a link only with 'Work orders → View'; as admin the step looked fine. `e2e/tests/115-role-add.spec.ts` adds one permission to a role and reads it back; `116-invoice-row.spec.ts` shows what a row offers that user.
+- **A switch in the preconditions must really be on in the script:** rules11 turned the older invoice layout on only for a printout, so 10005867 (looks at the screen) ran in the modern one and its words still "matched". Compare the picture with the sentence ("lines centred").
+- **A message that fades needs its picture at once** (part sale page: gone after 6 s): wait for the message, not for a fixed time.
+- **An edit script that borrows another script's helpers can lose its own switches** (`A = '--apply' in sys.argv` was set again by the borrowed code): nothing was written and it printed no error; always read back.
+- #wording #hard-coded #approval #roles #legacy-layout #ship-to → L0976, L0974, L0981

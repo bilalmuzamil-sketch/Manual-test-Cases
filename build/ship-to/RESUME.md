@@ -1,6 +1,6 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-## 26 Dec 2026, 16:00 UTC — NEWEST: nine wordings changed (edit_nine_1226.py), 8 run again and posted; only 10005790 waits (W59: 'Work orders → View' in its role line; the role on Staging already has it), then post hand/stg-10005790.json
+## 26 Dec 2026, 16:00 UTC — NEWEST: nine wordings changed (edit_nine_1226.py), 8 run again and posted; 10005790 too (his yes to 'Work orders → View', posted 26 Dec): all nine done
 
 ## 26 Dec 2026, 15:45 UTC: Staging pass nearly closed
 - 506 of 521 Passed on Staging, 2 Failed (10005730, 10005732 → SV-15020, Code Review 15:21 UTC). Reply to Stefan posted: SV-13430 comment 84915 (`run70/reply_stefan.py fix 84915` rewrites it).

@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** Rule 118 (Reset To Template proves a role is default) · playbook §G. Roles & permissions testing · playbook ROLES / STAFF / ADMIN · playbook "STAGING — permissions, roles and location switching" · build/custom-roles/PROJECT-STATE.md · build/CUSTOM-ROLES-PERMISSION-VIU-PROCESS.md
 
-## Facts (28)
+## Facts (29)
 
+- Rule 180 (no fixed values in test wording), and a new wording is only true for the user the test names · An edit script that borrows another script's helpers can lose its own switches (A = '--apply' in sys.argv was set again by the borrowed code): nothing was written and it printed no error; always read back. (L0982 · 2026-12-26)
 - "The server accepts it although the person has no permission": can a person do it on the screen? Take the permission away while the window is open · A refusal proves the rule only when its message names that rule. (L0952 · 2026-12-24)
 - Aging permission tests on sv11315: new staff + switch-user, not "change Tech's role" · POST /api/iam/create on sv11315 needs workPlaceId (400 "Workplace ID is missing." without it) - the wo-board person() body lacks it; pm1's first run created nobody. (L0679 · 2026-11-11)
 - Create Role: "Invoicing & payments" / "Part sales" View open an "Enable See Financial Data?" dialog · Roles made (p71, sv11315): ZZAUTOTEST P71 Reports only 2551b1bb-…, VOM view 5b89f5ff-…, VOM create-edit 269548a7-…, Customers view 9711d3a3-… ("Similar role already exists" → Create Anyway). (L0668 · 2026-11-11)

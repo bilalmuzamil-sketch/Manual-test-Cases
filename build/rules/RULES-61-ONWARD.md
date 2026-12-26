@@ -5959,3 +5959,12 @@ Both were written on 25 December 2026 and removed the same day on his word: *"re
 3. **"From my key" in his words means this tool.** Before saying that a key is missing, look at the environment's network secrets (`get_environment`), not only at variables.
 4. What may be sent does not change: only what he ordered, his exact text, never the word Claude, a bare defect link as a bullet in the Ship To thread.
 **Why (same day):** he said "send that slack msg to dipesh from my key" and I sent it through the connector without looking for the key.
+
+## STANDING RULE 180 — NO FIXED VALUES IN THE WORDING OF A TEST UNLESS THERE IS A GENUINE REASON (QA lead 2026-12-26, permanent)
+**His words (26 Dec 2026):** *"I do not wantbthe tests to show any hard codded sorr of wording"* and *"Remember: I don't want fixed values in the wording (nothing hard coded unless required with a genuine reason)"*.
+1. **In every wording I propose** (title, preconditions, steps, expected): say WHAT is needed in general words. When a value must be typed, add one example in brackets: *Type a street address in Address 1 (for example "437 Wharf Street").*
+2. **A result names what was typed or made, not the value:** *ZIP/Postal Code reads the code you typed.*
+3. **Never an example number of a record** (work order, invoice, credit): a tester would go looking for it.
+4. **A genuine reason keeps the value, and I say the reason when I ask him:** the result depends on it (a tax of 12%, a limit of 500, a 60-character name), the requirement or the screen prints exactly that text (a label, a message), or the test needs one kept record (an invoice made before the release).
+5. **Existing tests are not touched because of this rule** without his yes (Rule 176); a fixed value I meet while proposing another change to the same test is offered in the same question.
+**First use:** the nine Ship To tests of 26 December (`ship-to/run70/edit_nine_1226.py`).
