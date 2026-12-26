@@ -1,5 +1,12 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+## 26 Dec 2026, 22:20 UTC: PAUSED for Technician Production (QA lead: "Ok save the state. We. An come back but in the meantime we need to start running the test cases for the Technician production")
+
+**Where Ship To stands:** Staging run 70: 519 of 521 Passed; 2 Failed (10005730, 10005732) wait for the fix of SV-15020 (QA Complete, commit 6583bf618, branch SV-15020-keep-ship-to-phone-together, NOT merged; Staging v26.52.3-752692a at 22:12 UTC without it). Regression check Production against Staging: done, no regression (`regression/RESULTS.md`; words of every screen `regression/words/*.tgz`). Ordinary bug SV-15043 filed.
+**What goes on by itself:** hourly task trig_012xRHxRpCNJcN6Yeaufvzv4 (`bash build/ship-to/stg/fix_15020_on_staging.sh`), weekday page refresh trig_01MCN87AceRn4uh6SCwyT9pZ, reminder trig_016MCc1PYH1Jbj4q4CTUGxEd (30 Dec, fixed values in about 105 tests).
+**To resume:** when the script says ON STAGING: yes → IN-FLIGHT row 23 (run the two tests: `cd build/ship-to/e2e; SECT=<section> ST_LITERAL=1 ./run.sh staging fix1 tests/run.spec.ts -g @c10005730`, the same for 10005732; post, sweep, snapshot, page, delete the two hourly tasks). After the release of 29 Dec → row 24.
+**Nothing is half-done:** Production settings put back (Require Review on), Las Goku tax and matches put back, no test open for editing.
+
 ## 26 Dec 2026, 17:32 UTC: SV-15020 retested on https://sv15020.qa.shopview.com, all 6 checks pass (IN-FLIGHT row 28); comment 84916 posted, QA Complete + label; hourly ticket check ended (his stop condition); on Staging the 2 tests stay Failed until the fix is merged there
 
 ## 26 Dec 2026, 16:50 UTC: the four "developer" tests done without a developer (rules30.ts ST_OLDWAY=1, tests/117-120); all 4 posted; 10005594 reworded with his yes (edit_5594.py), run again from its new text, result 122960. Open: only SV-15020 (10005730, 10005732)

@@ -1,0 +1,9 @@
+# Technician Production: running TMS run 90 (my own folder; the other sessions' folders are read for facts only, Rule 119)
+
+**Checked 26 Dec 2026, 22:20 UTC**
+- Run 90 "Sales By Technician - Execution" https://tms.shopview.com/runs/90: 338 tests, 336 untested, 1 Passed (C10006378), 1 skipped (C10008098, retired); all assigned to user 6 (Mudassir Qamar); nobody has tested yet.
+- Site https://sv13755.qa.shopview.com v26.52.3-c7d8395: awake, my sign-in works (`/tmp/qa-cookies/sv13755-sso.txt`, the Staging one, ends about 27 Dec 11:20 UTC), `build/ship-to/e2e/run.sh sv13755 …` works. Locations: Fort Worth, South Dallas, Test-SV-13755 Location C to I; other shops Org B (report on), Org C (switch off).
+- Tests ready on that version: 333 (build verification session, 26 Dec 22:30 UTC). Not now: C10006205 (question 27), C10006320 (question 29), C10008098 retired, C10008149 and C10008150 (staging).
+- Epic SV-12778, stories SV-13754 to SV-13763, SV-14146. PO Chris Ward. PRD Confluence 1042710552 **v38, 26 Dec 22:06 UTC**, newer than the v37 the tests were checked with. New in v38: a line not finished when its technician is deleted goes to whoever is still assigned, else Unassigned (S4-E5, E5a, E5b, E6); Expand all loads lines within 10 s up to 10,000 lines (S6-R2a, R2b, R18 to R18b); the messages for too many lines / too many reports / Retry (S6, S9-N3). Tests on these points are run last, after the test-writing session has compared them.
+- Chris Ward, Slack 26 Dec 17:17 UTC: focus on his question page's answers, figures, filters, exports, links, permissions; name the version in every bug. The switch "TechnicianProduction" is new (question 27 open).
+- Facts about set-ups that work on the site: `origin/claude/build-verification-setup-aieu36:build/technician-production-bv/PROJECT-STATE.md`.
