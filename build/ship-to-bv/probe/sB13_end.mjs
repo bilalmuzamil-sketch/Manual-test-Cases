@@ -1,0 +1,5 @@
+// End of the worker-B walks: build number, MY 129 credit's state on the customer's Invoices tab, how far the Taxes list goes in Edit Address without typing (look only).
+import { sb } from './sB00_lib.mjs'; const k = await sb('sB13'); const { step, log, page, build, load, menu, T, dlg, fld, done, shot } = k;
+await step('build', async () => log('BUILD', await build()));
+await step('list', async () => { const S = load('140'); await k.edit(S.c); await k.pencil('Yard'); await fld(dlg(), /^Taxes/).click(); await page.waitForTimeout(1500); const names = new Set(); const g = async () => { for (const x of await menu().last().locator('.q-item').allInnerTexts()) names.add(T(x)); }; await g(); const at0 = names.size; for (let i = 0; i < 40; i++) { await menu().last().hover(); await page.mouse.wheel(0, 900); await page.waitForTimeout(150); await g(); } log('listed at once', at0, 'after scrolling to the end', names.size, 'last', [...names].at(-1), 'mine there', [...names].some(x => x.includes('ST-SM-14 New ' + S.uid))); await shot('list'); });
+await done();

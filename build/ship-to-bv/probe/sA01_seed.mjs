@@ -1,0 +1,6 @@
+// Staging: make id for our assets, and the records of C10008132 to C10008137 (behind the screen).
+import { sa, u4 } from './sAlib.mjs'; const k = await sa('sA01'), { log, step, done, raw, api, q, keep, db, setMk, build, num, P } = k; await build();
+await step('make', async () => { for (const p of ['vehicle-makers', 'vehicles/makers', 'vehicle-makers?search=Freightliner', 'vehicles?limit=5']) { const r = await raw('GET', p); const s = JSON.stringify(r.d); const id = s.match(/"vehicle_maker_id":"([0-9a-f-]{36})"/)?.[1] || s.match(/"id":"([0-9a-f-]{36})"[^{}]*Freightliner/i)?.[1]; log(p, r.s, !!id, Object.keys((r.d?.collection || [r.d])[0] || {}).slice(0, 25).join(',')); if (id) { setMk(id); break; } } log('make', k.db.mk); });
+await step('seed', async () => { const u = u4(); for (const n of ['ST-SM-6 Shop', 'ST-SM-8 Shop', 'ST-SM-9 Shop', 'ST-SM-10 Shop', 'ST-SM-10 Owner', 'ST-SM-11 Shop', 'ST-SM-11 Owner', 'ST-SM-7 Shop']) { const nm = n + ' ' + u; const id = await q.cust(nm); keep(n, { name: P + nm, id, u }); log(nm, !!id); }
+  await q.saved(k.db['ST-SM-7 Shop'].id, 'ST-SM-7 Yard ' + u, '5307 Bernard Avenue', 'V1Y 6S7'); for (const n of ['ST-SM-8 Shop', 'ST-SM-9 Shop', 'ST-SM-10 Owner', 'ST-SM-11 Owner']) { const w = await q.wo(k.db[n].id); keep(n, { wo: w, num: w && await num(w) }); log(n, 'wo', w && k.db[n].num); } });
+await done();
