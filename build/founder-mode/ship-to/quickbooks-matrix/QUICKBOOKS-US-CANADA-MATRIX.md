@@ -20,3 +20,6 @@ All in TMS since 23 Dec 2026. PRD "Ship To" (Confluence 1044676610) version 36, 
 | Staging, compared with 22 Dec: "This customer" invoice | S13-N1 | C10007840 | C10007844 |
 | Staging, compared with 22 Dec: credit on "This customer" | S13-R2 | C10007841 | C10007842 (part sale and its credit) |
 | Staging, compared with 22 Dec: cash refund | S13-R2 | C10007843 | C10007846 |
+| Credit with $0 tax and a Ship To (work order) | S13-R3 | C10008129 | C10008127 |
+| Credit with $0 tax and a Ship To (part sale) | S13-R3 | Only US companies are sent the tax amount; Canada side shown by C10008129 | C10008128 |
+| Part sale credit with tax and no Ship To | S13-R3, S13-N1 | Only US companies are sent the tax amount; Canada side shown by C10005764 and C10007841 | C10008130 |

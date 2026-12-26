@@ -247,3 +247,10 @@ not shared yet).
 
 ## 23 Dec 2026, evening: Chris answered 50, 51 and review 18-20 (PRD v38)
 Change list and drafts: `answers-50-51-2026-12-23/CHANGE-LIST.md`, `DRAFTS-V38.json` WRITTEN to TMS 18:25 UTC with the QA lead's yes: C10007897 and C10005674 edited, C10007907-C10007915 created; run 70 = 504. C10007903, C10005890 (retired) and C10007895 were done by the build verification session on the QA lead's order; our drafts for those three were not used. Rule 142: no result lost (`tms-2026-12-23-v38/`). What to verify: `tms-2026-12-23-v38/RECHECK-LIST.md`. No Ship To question is open.
+
+## 26 Dec 2026 - Stefan's test list (SV-13430 comment 84906) compared with run 70
+- Ship To is on staging (v26.52.3-96e24f7); release planned Tuesday 29 Dec. PRD v42 read; its changes since v38 were already covered.
+- 18 tests created (C10008127 to C10008144) and added to run 70 (506 -> 524); no existing test changed; Rule 142: 534 entries and 807 results unchanged. Coverage: `stefan-comment-2026-12-26/COVERAGE.md`; evidence `tms-2026-12-26-stefan/`.
+- None of the 18 has been run on a build. C10008132, C10008133 and C10008134 need staging (Google suggestions).
+- QA lead, 26 Dec: the 18 tests are in their own folder "Stefan's check list" (section 10000265, inside Ship To 10000170); still in run 70, all untested. A later test for a point on Stefan's list goes there too.
+- Tickets swept 26 Dec: 16 defects from our own tests (SV-14833 to SV-14863), all QA Complete. Offered: one test that Enter keeps the chosen address (SV-14833).

@@ -25,7 +25,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Before/after and staging/production need the same conditions on both sides (L-22) → `build/testing-tools/rule141_gate.py`.
 - After any script rewrites cases, prove that no expected result was lost: `build/testing-tools/lost_checks.py BEFORE AFTER` (L-36).
 - A screen with groups or tabs: write its starting state first (closed groups on Tasks), and prove "not listed" with a search (L-37).
-- Readiness gate: `build/testing-tools/tester_readiness_check.py`. Newest drafting pattern: `build/founder-mode/ship-to/answers-50-51-2026-12-23/make_drafts.py`.
+- Readiness gate: `build/testing-tools/tester_readiness_check.py`. It now fails when it finds no text to read: on 26 Dec it had passed 18 Ship To drafts unread because their fields are named preconditions/steps/expected; if its printed sample is blank, the result means nothing (L-43). Newest drafting pattern: `build/founder-mode/ship-to/answers-50-51-2026-12-23/make_drafts.py`.
 - A PO who is answering keeps answering: read the answer pages again right before finishing and right before the write, and never renumber questions meanwhile.
 - The PRD Validation page: the ids in its database are not the question numbers on its cards; use the card numbers in every record.
 - A change list is checked by an independent worker before it goes to the QA lead: roles, starting state (a Draft line is not ticked in Receive Parts) and every record type an answer names (L-42). A role with Order parts always has See Financial Data.

@@ -47,6 +47,8 @@ def txt(s):
 
 
 def tester_text(f):
+    # 26 Dec 2026: TMS drafts name the fields preconditions / steps / expected; they used to be read as empty text, so the check passed them unread
+    f = {**f, **{c: f.get(c) or f.get(o) for c, o in (("custom_preconds", "preconditions"), ("custom_steps", "steps"), ("custom_expected", "expected"))}}
     e = f.get("custom_expected") or ""
     i = e.find("Exact quotes")
     return {"title": f.get("title", ""), "pre": txt(f.get("custom_preconds")), "steps": txt(f.get("custom_steps")),
@@ -64,8 +66,10 @@ def main():
     hard, neg, T = [], [], {}
     for k, v in P.items():
         f = v.get("fields", v); t = tester_text(f); T[k] = t
+        for part in ("pre", "steps", "exp"):
+            if not t[part]: hard.append(f"{k}: empty text: the check found no {part} text to read (wrong field names?)")
         body = "\n".join(t.values()); inner = "\n".join([t["pre"], t["steps"], t["exp"]])
-        raw = "\n".join(f.get(x) or "" for x in ("custom_preconds", "custom_steps"))  # a link's address is lost when tags are stripped
+        raw = "\n".join(f.get(x) or "" for x in ("custom_preconds", "custom_steps", "preconditions", "steps"))  # a link's address is lost when tags are stripped
         for name, pat in HARD.items():
             # a look word inside a quoted design name ("The native Location menu") or in a design title is not the check itself
             src = re.sub(r'\S+\.png', '', re.sub(r'"[^"\n]*"|“[^”]*”', '""', inner)) if name == "vague look" else (re.sub(r"\b[A-Z]{2,4}-[A-Z0-9]+-[A-Z0-9]+(?:-[A-Z0-9]+)*[a-z]?\b", "RECNAME", inner) if name == "case id in tester text" else (body + "\n" + raw if "link" in name else body))
