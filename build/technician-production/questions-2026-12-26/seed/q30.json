@@ -1,0 +1,39 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 4 (deleted technicians)",
+ "title": "A technician is deleted while a line is still open. Who gets the line when it is finished?",
+ "stem": "Your message covers lines that were already finished. Example: a 2.00-hour line is assigned to Ana and Dan. Dan is deleted while the line is still open. Later the line is marked Complete, and nobody clocked it. The new version takes Dan off open lines, so Ana gets all 2.00 hours; if Dan had been the only one on it, the line goes to Unassigned. Which do you want?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The technicians still on the line get all of it. If the deleted technician was the only one, it goes to \"Deleted technician\".",
+   "rec": true,
+   "why": "the deleted technician did not finish that work, and a line that had only them stays out of Unassigned, as S4-E5 says."
+  },
+  {
+   "k": "b",
+   "t": "As the new version does it: the technicians still on the line get all of it; if nobody is left, it goes to Unassigned.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "The deleted technician's share always goes to \"Deleted technician\", also when the line was still open.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S4-E5: \"A line nobody clocked that is assigned to a deleted technician goes to \"Deleted technician\", not Unassigned.\" PRD S4-E6: \"In an even split, each deleted technician counts as one technician, and their shares then add up on the \"Deleted technician\" row.\" Neither says whether the line was finished before the technician was deleted. No test waits: a test is added with your answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v37) S4-E5, S4-E6; version v26.52.3-c7d8395 on the QA site",
+ "waiting": 0,
+ "n": 30,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}

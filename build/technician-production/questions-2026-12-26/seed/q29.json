@@ -1,0 +1,37 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 6 (Expand all)",
+ "title": "How fast must Expand all be, now that lines load after the click?",
+ "stem": "The PRD asks for one second when all technicians are expanded for a year at one location. Until now the lines were already on the page; in the new version they load after the click. Example: Date is \"Last year\" at a location with about 8,600 lines and someone clicks Expand all. How fast must the lines be there?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Every technician opens within 1 second, and all their lines show within 5 seconds.",
+   "rec": true,
+   "why": "5 seconds is what the PRD already allows for loading the report itself (S2-R13)."
+  },
+  {
+   "k": "b",
+   "t": "All lines must show within 1 second, as the PRD says now.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PRD S6-R18: \"Expand all on a year at one location (about 8,600 rows) shows the table within 1 second.\" PRD S2-R13: \"A year at one location (about 8,600 lines, section 6) loads within 5 seconds.\" One test waits for your answer: the one that times Expand all on a year.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v37) S6-R18, S2-R13; version v26.52.3-c7d8395 on the QA site",
+ "waiting": 1,
+ "n": 29,
+ "pictures": [],
+ "held_cases": [
+  "10006320"
+ ],
+ "held_keys": [
+  "S6-17"
+ ]
+}

@@ -21104,5 +21104,751 @@
    "S8-R4"
   ],
   "held": false
+ },
+ {
+  "key": "S6-39",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "A technician with over 500 lines shows every line as you scroll",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Use a location and a date range where one technician has more than 500 lines (for example South Dallas Service Center with Date \"Last year\": in Column Selection turn on Jobs and pick a technician whose Jobs is above 500).",
+   "Make sure Lines is \"All lines\" and the table is sorted by Technician A to Z (the default)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click \"Last year\".",
+   "Press Escape to close the panel.",
+   "Click the Technician chip.",
+   "In the Technician list, leave only the technician with more than 500 lines selected.",
+   "Press Escape to close the panel.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (CSV)\".",
+   "Click the chevron on the technician row.",
+   "Scroll slowly to the last line of the technician."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Last year\" is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The table shows last year."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Technician panel opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Only that technician is selected."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Only that technician has a row."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "A CSV downloads."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The lines load and show, newest first."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "More lines keep loading as you scroll, until the last one.",
+     "The last line on screen has the same Date, Work Order and WO Line as the last line in the CSV."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026",
+  "refs": "SV-13759, S6-R1, S6-R6, S8-R3",
+  "pictures": [],
+  "basis": [
+   "S6-R1",
+   "S6-R6",
+   "S8-R3"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-40",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "Sorting a technician with over 500 lines sorts all of their lines",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Use a location and a date range where one technician has more than 500 lines (for example South Dallas Service Center with Date \"Last year\": in Column Selection turn on Jobs and pick a technician whose Jobs is above 500)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click \"Last year\".",
+   "Press Escape to close the panel.",
+   "Click the Technician chip.",
+   "In the Technician list, leave only the technician with more than 500 lines selected.",
+   "Press Escape to close the panel.",
+   "Click the chevron on the technician row.",
+   "Click the Subtotal column header.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (CSV)\".",
+   "In the CSV, find the highest Subtotal among the line rows."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Last year\" is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The table shows last year."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Technician panel opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Only that technician is selected."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Only that technician has a row."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The first lines show. Do not scroll down."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The lines sort by Subtotal, highest first. The technician stays open."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "A CSV downloads."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The first line on screen shows that same Subtotal: it is the highest of all the lines, not only of the lines loaded before the sort."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026",
+  "refs": "SV-13760, SV-13759, S7-R13, S7-R18, S6-E1",
+  "pictures": [],
+  "basis": [
+   "S7-R13",
+   "S7-R18",
+   "S6-E1"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-41",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "Changing the date while lines are still loading leaves no old lines behind",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Use a location and a date range where one technician has more than 500 lines (for example South Dallas Service Center with Date \"Last year\": in Column Selection turn on Jobs and pick a technician whose Jobs is above 500).",
+   "That technician has fewer lines this month than last year."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click \"Last year\".",
+   "Press Escape to close the panel.",
+   "Click the double chevron in the column header row.",
+   "Click the Date chip straight away.",
+   "Click \"This month\" at once.",
+   "Press Escape to close the panel.",
+   "Wait 30 seconds without clicking anything.",
+   "Click the chevron on the technician row."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Last year\" is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The table shows last year."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The technicians open and their lines start to load."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"This month\" is picked."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The table loads this month."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Every technician is closed, and no line of last year shows."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Every line shown has a Date in this month."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026",
+  "refs": "SV-13759, S6-E1, S6-R8",
+  "pictures": [],
+  "basis": [
+   "S6-E1",
+   "S6-R8"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-42",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "When a technician's lines cannot load, Retry loads them",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Pick a location and a technician with many lines last year, so the lines take a moment to load (for example the technician with the most Jobs; turn on Jobs in Column Selection).",
+   "Be ready to turn off your computer's internet connection quickly (for example the Wi-Fi switch)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click \"Last year\".",
+   "Press Escape to close the panel.",
+   "Click the chevron on the row of the technician you picked.",
+   "Turn off your internet connection before the lines show.",
+   "Turn the internet connection on again.",
+   "Click \"Retry\" under the technician."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Last year\" is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The table shows last year."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The lines start to load."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Under that technician a message says that the lines could not load, with a \"Retry\" button.",
+     "The technician rows and the Totals row still show their figures."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The connection is back."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The message goes away and the lines of that technician show."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026",
+  "refs": "SV-13759, SV-13762, S6-R1, S9",
+  "pictures": [],
+  "basis": [
+   "S6-R1"
+  ],
+  "held": false
+ },
+ {
+  "key": "S9-11",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 9: Edge and permission states",
+  "title": "When the report cannot load, it says so and Retry loads it",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Use a location with a year of finished work, so the report takes a few seconds to load (for example Staging Heavy Duty - 9919).",
+   "Be ready to turn off your computer's internet connection quickly (for example the Wi-Fi switch)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click \"Last year\".",
+   "Press Escape to close the panel.",
+   "Turn off your internet connection before the figures show.",
+   "Turn the internet connection on again.",
+   "Click \"Retry\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Last year\" is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The report starts to load last year."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "A message above the table says that the report could not load and asks you to try again, with a \"Retry\" button.",
+     "The table does not say \"No record matches these filters\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The connection is back."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The message goes away and the technicians and the Totals row of last year show."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026",
+  "refs": "SV-13762, S9",
+  "pictures": [],
+  "basis": [
+   "S9-R1"
+  ],
+  "held": false
+ },
+ {
+  "key": "S9-12",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 9: Edge and permission states",
+  "title": "With Technician Production switched off, the report cannot be found or opened",
+  "preconditions": [
+   "Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S9-12 Organization\" and Work Order Start Number 1, then click Register.",
+   "Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
+   "Make its first location: click New Location, fill Name \"TP-S9-12 Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
+   "The on/off switch of Technician Production is off for this new organization. It was turned on only for the main test shop."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Open the address of the test site with /reports/technician-production at its end."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens.",
+     "Technician Production is not listed.",
+     "The other reports of the Performance group are listed: \"Sales\", \"Technician Efficiency\", \"Technician Utilization\", \"Advisor Analysis\", \"Shop Efficiency\", \"Work In Progress\", \"Sales By Customer\" and \"Sales By Representative\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Technician Production does not open. An error page shows instead."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026",
+  "refs": "SV-12778, SV-13754, S1-R1",
+  "pictures": [],
+  "basis": [
+   "S1-R1"
+  ],
+  "held": false
+ },
+ {
+  "key": "S11-27",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 11: My Timesheets summary",
+  "title": "With Technician Production switched off, My Timesheets shows no summary card",
+  "preconditions": [
+   "Sign in as the administrator of a second organization, made as below; its role Admin has 'Work orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S11-27 Organization\" and Work Order Start Number 1, then click Register.",
+   "Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
+   "Make its first location: click New Location, fill Name \"TP-S11-27 Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
+   "The on/off switch of Technician Production is off for this new organization. It was turned on only for the main test shop.",
+   "Make a department in it (Settings → Departments → New Department): a new organization has none.",
+   "In Settings → Staff, put your own administrator record in that department and turn Time Clock on, so that My Timesheets is in your profile menu."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "My Timesheets opens, with its Date Range chip and its table.",
+     "No summary card with WO Hours, Completed Hours and Invoiced Hours shows above the table."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026",
+  "refs": "SV-14146, S11-R1",
+  "pictures": [],
+  "basis": [
+   "S11-R1"
+  ],
+  "held": false
+ },
+ {
+  "key": "S4-35",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "Saving a finished line again keeps a deleted technician's share",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View' and 'Work order lines → Create & Edit', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Use a location where no other deleted technician has a line completed this month (a location made for this test, if yours has one).",
+   "Have technicians \"TP-S4-35 Ana\", \"TP-S4-35 Dan\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-35 Customer\".",
+   "Have work order 1 for \"TP-S4-35 Customer\" at this location with two approved lines, \"TP-S4-35 Line 1\" and \"TP-S4-35 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts.",
+   "\"TP-S4-35 Line 1\" is assigned to TP-S4-35 Ana and TP-S4-35 Dan and nobody clocked it.",
+   "\"TP-S4-35 Line 1\" is marked Complete today. \"TP-S4-35 Line 2\" is not complete, so the work order stays open.",
+   "After that work, the staff record of TP-S4-35 Dan was deleted (Settings → Staff, Delete)."
+  ],
+  "steps": [
+   "Open work order 1.",
+   "Click the title of \"TP-S4-35 Line 1\".",
+   "In Description, type \"Checked again\".",
+   "Click \"Save & close\".",
+   "Wait 30 seconds.",
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens with its two lines."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Line window opens. Under Technicians it lists TP-S4-35 Ana."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The text shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The window closes and the line stays Complete."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "30 seconds have passed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "TP-S4-35 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00, half of the line and not all of it.",
+     "The \"Deleted technician\" row reads Estimated Hrs 1.00 and Labor Earned $100.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026",
+  "refs": "SV-13757, S4-E6, S2-R4",
+  "pictures": [],
+  "basis": [
+   "S4-E6",
+   "S2-R4"
+  ],
+  "held": false
+ },
+ {
+  "key": "S4-36",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "A leftover cent stays with the same technician after a sort or filter",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have technicians \"TP-S4-36 Ana\", \"TP-S4-36 Ben\", \"TP-S4-36 Cal\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-36 Customer\".",
+   "Have work order 1 for \"TP-S4-36 Customer\" at this location with one approved line, \"TP-S4-36 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "\"TP-S4-36 Line 1\" is assigned to TP-S4-36 Ana, TP-S4-36 Ben and TP-S4-36 Cal and nobody clocked it.",
+   "\"TP-S4-36 Line 1\" is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Technician column header.",
+   "Click the Technician chip.",
+   "In the Technician list, leave only the technician who has $33.34 selected.",
+   "Press Escape to close the panel.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Summary (CSV)\".",
+   "Open the downloaded file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "One of the three technicians reads Estimated Hrs 0.34, the other two 0.33.",
+     "One of the three reads Labor Earned $33.34, the other two $33.33. Write down who has 0.34 and who has $33.34."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The technicians change order. The 0.34 and the $33.34 are still with the technicians you wrote down."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Technician panel opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Only that technician is selected."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "That technician still reads Labor Earned $33.34."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "A CSV downloads."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "That technician reads Labor Earned 33.34."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026",
+  "refs": "SV-13757, SV-13761, S4-R19, S8-R3",
+  "pictures": [],
+  "basis": [
+   "S4-R19",
+   "S8-R3"
+  ],
+  "held": false
  }
 ]

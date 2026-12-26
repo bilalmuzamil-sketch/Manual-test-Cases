@@ -1,0 +1,33 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 6 (technician lines) and Story 9 (states)",
+ "title": "When should \"Too many lines to show\" appear, and will the new messages be in the PRD?",
+ "stem": "Your message says Expand all can show \"Too many lines to show. Narrow the date range or filters.\" In the new version, Expand all with more than 10,000 lines still opens every technician and loads their lines one technician at a time, without that message. It appears only for one technician with more than 50,000 lines. The PRD has neither this text, nor \"Too many reports are running at once\", nor the message with the Retry button. Is this how it should work?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes, keep it as the new version does it, and the PRD gets the three messages and when each one shows.",
+   "rec": true,
+   "why": "Expand all then still works on a long date range, and testers have the exact texts to check."
+  },
+  {
+   "k": "b",
+   "t": "No, Expand all itself must show \"Too many lines to show\" above a number of lines you name.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "The two limits (10,000 lines for all technicians together, 50,000 for one technician) were read in the code of the new version. No test waits: a test is added with your answer.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v37) Story 6 and Story 9; version v26.52.3-c7d8395 on the QA site",
+ "waiting": 0,
+ "n": 28,
+ "pictures": [],
+ "held_cases": [],
+ "held_keys": []
+}
