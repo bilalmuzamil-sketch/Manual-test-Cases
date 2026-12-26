@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Ship To - new tests for the gaps in SV-13430 comment 84906, asked for by the QA lead on 26 Dec 2026. Creates only; changes no existing test;
+adds the new tests to run 70 (union only). Dry run unless --apply."""
+import sys, json, re, html, os
+sys.path.insert(0, '/home/user/Manual-test-Cases/build/testing-tools')
+from tms_client import TMS, case_payload
+import tester_readiness_check as R
+S = '/home/user/Manual-test-Cases/build/founder-mode/ship-to/enter-key-2026-12-26'; RUN = 70; APPLY = '--apply' in sys.argv
+F = ('title', 'template', 'preconditions', 'steps', 'steps_separated', 'expected', 'priority', 'is_deferred', 'type', 'automation_status', 'automation_type', 'test_layer', 'refs')
+TXT = ('title', 'preconditions', 'steps', 'expected')
+norm = lambda h: re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', h or ''))).strip()
+same = lambda a, b, f: norm(a[f]) == norm(b[f]) if f in TXT else a[f] == b[f]
+R.require(S); print('readiness gate passed')
+t = TMS(log_path='ops.jsonl')
+D = json.load(open(S + '/DRAFTS.json'))
+B = json.load(open('snap-before.json'))
+st = json.load(open('state.json')) if os.path.exists('state.json') else {'updated': [], 'moved': [], 'created': {}, 'added': [], 'repinned': []}
+save = lambda: json.dump(st, open('state.json', 'w'), indent=1)
+get = lambda i: (lambda d: d.get('data', d))(t.case(i))
+assert all(v['kind'] == 'NEW' for v in D.values())
+news = {k: v for k, v in D.items() if v['kind'] == 'NEW'}; titles = {}
+for k, v in news.items():
+    if k in st['created']: continue
+    s = v['section_id']; titles.setdefault(s, None)
+    if titles[s] is None: titles[s] = {c['title'] for c in t.get_all('/projects/1/cases', {'section_id': s})}
+    if v['title'] in titles[s]: sys.exit('REFUSED: title exists: ' + v['title'])
+    print('CREATE in', s, k, v['title'])
+if not APPLY: print('DRY RUN'); sys.exit()
+for k, v in news.items():
+    if k in st['created']: continue
+    body = {f: v[f] for f in TXT + ('refs',)}
+    code, d = t.create_case(v['section_id'], case_payload(template=1, priority=2, type=7, test_layer=1, **body)); d = (d or {}).get('data', d) or {}
+    if code >= 300 or not d.get('id'): sys.exit('STOP create %s %s' % (k, code))
+    st['created'][k] = d['id']; save(); b = get(d['id']); bad = [f for f in body if norm(b[f]) != norm(body[f])] + ([] if b['section_id'] == v['section_id'] else ['section'])
+    t.log('verify_create', d['id'], 200, 'OK' if not bad else 'MISMATCH %s' % bad); print('created C%s %s %s %s' % (d['id'], k, v['title'], bad or 'OK'))
+    if bad: sys.exit('STOP')
+add = [c for c in st['created'].values() if c not in st['added']]
+if add:
+    code, d = t.call('POST', '/runs/%d/items' % RUN, {'selection': {'mode': 'ids', 'case_ids': add}}); t.log('run_add_items', RUN, code, json.dumps(add))
+    if code >= 300: sys.exit('STOP run add %s' % code)
+    st['added'] += add; save()
+it = {i['case_id']: i for i in t.get_all('/runs/%d/items' % RUN)}
+print('in run 70:', all(c in it for c in st['created'].values()), 'items', len(it)); print('DONE')

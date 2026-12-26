@@ -253,4 +253,6 @@ Change list and drafts: `answers-50-51-2026-12-23/CHANGE-LIST.md`, `DRAFTS-V38.j
 - 18 tests created (C10008127 to C10008144) and added to run 70 (506 -> 524); no existing test changed; Rule 142: 534 entries and 807 results unchanged. Coverage: `stefan-comment-2026-12-26/COVERAGE.md`; evidence `tms-2026-12-26-stefan/`.
 - None of the 18 has been run on a build. C10008132, C10008133 and C10008134 need staging (Google suggestions).
 - QA lead, 26 Dec: the 18 tests are in their own folder "Stefan's check list" (section 10000265, inside Ship To 10000170); still in run 70, all untested. A later test for a point on Stefan's list goes there too.
-- Tickets swept 26 Dec: 15 defects from our own tests (SV-14833 to SV-14863), all QA Complete. Offered: one test that Enter keeps the chosen address (SV-14833).
+- Tickets swept 26 Dec: 15 defects from our own tests (SV-14833 to SV-14863), all QA Complete. C10008145 (Enter keeps the chosen address, SV-14833) created with the QA lead's yes, in "Stefan's check list"; run 70 = 525.
+- QA lead, 26 Dec: the 10 older staging tests are being handled ("Done"). Counter Sale asset window: ask Chris ONLY if C10008141 fails. The test links on ticket SV-13430: "Leave it for now", do not add or remind.
+- QA lead, 26 Dec: he wants links to tests, not test numbers, and each point explained from the start.
