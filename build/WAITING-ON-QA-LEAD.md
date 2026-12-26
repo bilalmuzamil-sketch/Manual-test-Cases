@@ -8,6 +8,7 @@ Items waiting on **other people** (Chris, Dipesh, …) are listed too, marked `o
 
 | # | Opened (UTC) | Project | on | Status | What I am waiting for | Where it was asked | Closed (UTC) — how |
 |---|---|---|---|---|---|---|---|
+| W60 | 2026-12-26 16:00 UTC | Ship To | QA lead | OPEN | "No hard-coded wording": only the nine changed tests, or list the other Ship To tests with fixed values and propose new words (recommended: leave them) | chat 26 Dec |  |
 | W59 | 2026-12-26 16:00 UTC | Ship To on Staging | QA lead | OPEN | His yes to add 'Work orders → View' to the role in the preconditions of 10005790 (without it the invoice number is no link; proved as that user; result ready in `ship-to/run70/hand/stg-10005790.json`) | chat 26 Dec |  |
 | W57 | 2026-12-26 15:35 UTC | Ship To on Staging | QA lead | DONE 26 Dec: "yes, change the wording of all nine tests …" and "I do not wantbthe tests to show any hard codded sorr of wording" (all nine changed, 8 posted) | His yes to new wording in 9 tests, old and new words in `ship-to/run70/edit_nine_1226.py`: 10005812 address · 10005867 older layout switch · 10005860, 10005898 New Line window · 10007842 Charge Account button · 10007841, 10007842, 10007843, 10007846 credit number · 10005790 role | chat 26 Dec |  |
 | W58 | 2026-12-26 13:08 UTC | Ship To on Staging | on: Dipesh Changawala | OPEN | A person with database access who runs the prepared records for 4 tests (10005698, 10006539, 10005594, 10005906) | Slack 26 Dec 13:06 UTC |  |
