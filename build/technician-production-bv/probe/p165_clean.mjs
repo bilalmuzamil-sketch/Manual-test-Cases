@@ -1,0 +1,4 @@
+// Delete OUR two leftover jobs whose customer is gone and that are not invoiced (finishing one breaks the Completed tab of its location). Looks at each before deleting.
+import { open } from './common.mjs'; import { m, S } from './fin.mjs'; const k = await open('p165', '/workorders'), { step, log, done, api } = k; const w = process.argv[2] === 'D' ? S.un.D.nc.w : S.un.nocust.w;
+await step('clean', async () => { const r = await api('GET', `work-orders/lines/${w}`), c = r.d?.collection || []; log('LINES', String(r.s), String(c.length), JSON.stringify([...new Set(c.map(x => x.line_name.replace(/\d+$/, '')))])); if (c.some(x => !/^Test-SV-13755/.test(x.line_name))) return log('not ours, left alone'); log('delete', m(await api('POST', 'work-orders/delete', { id: w, work_order_id: w }))); log('AFTER', String((await api('GET', `work-orders/lines/${w}`)).s)); });
+await done();

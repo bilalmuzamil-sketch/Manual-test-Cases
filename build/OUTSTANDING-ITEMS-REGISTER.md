@@ -9,11 +9,13 @@
 
 ## 2026-12-26 — Technician Production: nothing is with Chris Ward any more
 - **Question 27 was WITHDRAWN** (off his page, his Slack message edited to "please ignore"). C10006255, C10006269, C10006303 and C10006326 are unblocked by us (Rule 131):
-  walks `build/technician-production-bv/probe/p144_fee.mjs` to `p148_read.mjs`, written, not run yet.
-- **On the QA lead:** a fresh sign-in for the Technician Production QA site; the saved one has expired. It also releases C10006378 (`p142_bulk.mjs`, `p143_export.mjs`).
-  26 Dec, second message: two of the three values came; the main one (`sv_sso_session`, 64 characters) is missing, and the two alone open neither the QA site nor staging (tried twice, with a control).
-- **Seen 26 Dec: Ship To IS on staging** (build v26.52.3-96e24f7, merged that morning); Technician Production is not in its Reports menu and not in its code. Due now: the Ship To staging tests
-  and the walk of C293 to C299; before them, agree with the QA lead, who wrote that he started testing on staging himself.
+  their records are on the QA site, read twice on the report, all four tests are ready. C10006378 was run on his order and passed. Nothing is needed from him for these five.
+- **On whoever runs the tests:** C10006320 needs a way to measure one second; the running session agrees that with the QA lead (his order of 26 Dec). If nothing is said, only that one test stays unrun.
+- **For his information, no ticket proposed:** when a finished job that is not invoiced yet has no customer, the whole Completed tab shows an error for that location. Such a job cannot be made on any screen,
+  only by two requests sent at the same moment. Notes: `build/technician-production-bv/PROJECT-STATE.md`, last section.
+- **Seen 26 Dec: Ship To IS on staging** (build v26.52.3-96e24f7, merged that morning); Technician Production is not in its Reports menu and not in its code. **Nothing for this session on staging:** QA lead,
+  26 Dec: *"if the build verification of Ship To has been done on the QAQ branch then we do not need to do it on staging for the same feature"*. The walk of C293 to C299 and the staging look at the waiting
+  Ship To tests are dropped here; running them on staging belongs to whoever executes the runs.
 
 ## 2026-12-25 — Technician Production: question 27 is with Chris Ward (SUPERSEDED by the entry above)
 - **On Chris Ward (product owner):** question 27 on his page: may four rules whose records nobody can make on screen be covered by
@@ -21,7 +23,7 @@
 - **When he answers:** (a) mark the four "Covered by automated tests" and take them out of the run; (b) ask the developers for the records.
 - **If nothing is said:** four tests stay on hold; the other tests of the run are not affected.
 - **On the developers:** the feature on staging (7 tests are ready for that day; compare the November figures again just before).
-- **On the QA lead, before the end of the run:** C10006378 needs a fresh sign-in for the QA site; then this session adds the data itself (about 3,050 lines) and runs it, before 31 Dec 2026, and C10006320 needs an agreed way to measure one second. Whoever runs them asks him first. If nothing is said, both stay on hold.
+- **On the QA lead, before the end of the run:** ~~C10006378 needs a fresh sign-in~~ (done, passed 26 Dec); C10006320 needs an agreed way to measure one second. Whoever runs them asks him first. If nothing is said, both stay on hold.
 - Reference: C10006255, C10006269, C10006303, C10006326; staging C10006416 to C10006420, C10008099, C10008100;
   `build/technician-production-bv/PROJECT-STATE.md`.
 

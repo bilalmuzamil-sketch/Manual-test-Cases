@@ -154,3 +154,20 @@ Walks: `probe/p116_scan.mjs` to `probe/p130_delline.mjs`. The site was put back 
 | C10006326 | The same between "create work order" and "delete customer", own customer without contact and asset | `p146_nocust.mjs race`, `finish` |
 
 - If the site refuses one of them: write down what came back, try the next route, and only then a hold with `build/hold-proofs/<id>.json`.
+
+## 26 Dec 2026, last: the four tests are ready, C10006378 was run and passed (build v26.50.1-9c5014a, read again at the end)
+All records are ours and stay on the QA site; do not change them. Four at "Test-SV-13755 Location D", dated Dec 26, 2026, all invoiced:
+
+| Test | Record | Read twice on the report |
+|---|---|---|
+| C10006255 | S-19910, Fee Line A and B, Fee Tech | Invoiced tab: $20.00 and $20.00 |
+| C10006269 | S-19911, Shared Line, Shared Tech and a deleted technician | 2.00 / $200.00; Deleted technician 1.00, 1.00, $100.00 |
+| C10006303 | S-19912, Location C Line with Location C's rate, Rate Tech | as a user of Location D only: neither "Location C rate" nor "Deleted labor rate" in the list; $100.00; the line drops out with only D Rate 80 |
+| C10006326 | S-19920, No Company Line, No Company Tech | "(No company)", not a link |
+
+- **C10006378:** signed in at Location C, This year, All locations, 50,613 rows: no file, the refusal message in red after about 4 seconds. Recorded as passed in run 90 on the QA lead's order.
+  Signed in at South Dallas on the same day it gave a file with 20,412 rows: Location C is a day ahead, so its rows were not in South Dallas' "This year" yet (not a difference).
+- **Seen, not a ticket:** a finished, NOT invoiced job without a customer makes the whole Completed tab of its location show an error (twice; fine again when the line left the report). It cannot be made on a screen.
+  Both leftovers of that kind were deleted.
+- Made by `probe/p160_locD.mjs` (Location D), `p142_bulk.mjs` + `p158_dep.mjs` (large data), read by `p161_readD.mjs`, `p163_nc.mjs`, `p168_donly.mjs`, `p143_export.mjs press`; tests written by `tms_ready_five.py`.
+- Run 90 read back live: 329 tests, 327 ready, 1 retired (C10008098), 1 to be timed by the running session (C10006320); no result lost.

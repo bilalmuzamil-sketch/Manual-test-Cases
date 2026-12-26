@@ -1,0 +1,5 @@
+// Look only: who gets rows from the bulk jobs, and does the location switch hold?
+import fs from 'fs'; import { open } from './common.mjs'; const k = await open('p157', '/workorders'), { step, log, done, api } = k; const B = JSON.parse(fs.readFileSync(process.env.OUT + '/../bulk.json'));
+await step('rows', async () => { log('techs', JSON.stringify(B.techs)); const me = await api('GET', 'iam/me'); log('ME', String(me.s), JSON.stringify(me.d).match(/"(current_)?workplace[^}]{0,160}/)?.[0]); const r = await api('GET', `work-orders/lines/${B.wos.at(-1).w}`), c = r.d?.collection || r.d; log('TASKS', JSON.stringify(c.map(l => (l.tasks || []).map(t => t.last_name))));
+ const x = await api('GET', `reporting/technician-pay-grouped/this_year?range=this_year&locations=dd38743d-6ed9-4390-9abb-612419bce321&hoursBasis=estimated&dateBasis=completed&lines=all&sortBy=technician&descending=false`); const t = x.d.collection[0]; log('T', JSON.stringify({ ...t, lines: 0 }).slice(0, 300), 'options', JSON.stringify(x.d.technicianOptions).slice(0, 200)); log('L', JSON.stringify(t.lines.at(-1)).slice(0, 700)); });
+await done();

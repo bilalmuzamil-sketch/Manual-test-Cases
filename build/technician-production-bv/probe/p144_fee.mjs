@@ -2,8 +2,9 @@
 // arg: make | x (delete X) . Read with p148. Control = the same job read before X is deleted.
 import { open } from './common.mjs'; import { m, wo, line, doneLine, doneWo, clock, keep, invoice, rate, S } from './fin.mjs'; const a = process.argv[2], k = await open('p144-' + a, '/workorders'), { step, log, done, api } = k; const ana = S.staff.Ana.staff_id || S.staff.Ana.id;
 if (a === 'make') await step('make', async () => { const r0 = await rate(api, 'Rate 0', 0); const w = await wo(api), u = { w }; for (const n of ['A', 'B', 'X']) u[n] = await line(api, w, { name: `Test-SV-13755 Zero ${n}`, tech: n === 'X' ? [] : [ana], rate: r0 });
+  await api('POST', 'work-orders/change-mileage', { work_order_id: w, mileage: '123456' }); keep('fee', u);
   log('fee', m(await api('POST', 'work-orders/adjustments/add', { workOrderId: w, kind: 'fee', name: 'Test-SV-13755 labor fee', calculationType: 'flat', amount: 40, maxCap: null, scope: 'labor_line', targetId: u.X, taxable: false, templateId: null, description: null })));
-  log('clock A', m(await clock(api, w, u.A, ana, '21/12/2026 08:00:00', '21/12/2026 09:00:00'))); log('clock B', m(await clock(api, w, u.B, ana, '21/12/2026 09:00:00', '21/12/2026 10:00:00')));
+  log('clock A', m(await clock(api, w, u.A, ana, '21/12/2026 13:00:00', '21/12/2026 14:00:00'))); log('clock B', m(await clock(api, w, u.B, ana, '21/12/2026 14:00:00', '21/12/2026 15:00:00')));
   for (const n of ['A', 'B', 'X']) await doneLine(api, w, u[n]); await doneWo(api, w); u.no = await invoice(k, w); keep('fee', u); log('JOB', u.no, w); await k.shot('inv'); });
 if (a === 'x') await step('x', async () => { const u = S.un.fee; log('delete X', m(await api('POST', 'work-orders/lines/delete-lines', { lines: { [u.X]: { labour: [], parts: [], partRequests: [], partReturnRequests: [] } } }))); await k.page.goto(`https://${process.env.BR}.qa.shopview.com/workorders/${u.w}/lines`); await k.page.waitForTimeout(5000); await k.shot('lines'); log('LINES', (await k.page.locator('tbody tr:visible').allInnerTexts()).map(t => t.replace(/\s+/g, ' ').slice(0, 120))); });
 await done();

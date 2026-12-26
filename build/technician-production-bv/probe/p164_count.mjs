@@ -1,0 +1,5 @@
+// Look only: how many rows does each location give for this year, signed in at South Dallas or elsewhere (LOC)?
+import { open } from './common.mjs'; const k = await open('p164', '/workorders'), { step, log, done, api } = k; const L = (await api('GET', 'workplaces?limit=100')).d.collection;
+const n = async (what, ids, r = 'this_year') => { const x = await api('GET', `reporting/technician-pay-grouped/${r}?range=${r}&locations=${ids}&hoursBasis=estimated&dateBasis=completed&lines=all&sortBy=technician&descending=false`), c = x.d?.collection || []; log(what, r, String(x.s), 'lines', String(c.reduce((a, t) => a + t.lines.length, 0)), 'bulk', String(c.filter(t => /Load|Bulk/.test(t.technician)).reduce((a, t) => a + t.lines.length, 0)), c.filter(t => /Load 01/.test(t.technician)).map(t => t.lines[0].day + ' ' + t.lines[0].date).join()); };
+await step('count', async () => { for (const x of L) await n(/Test/.test(x.name) ? x.name.slice(14) : x.timezone, x.id); await n('ALL', L.map(x => x.id).join(',')); await n('C', L.find(x => /Location C/.test(x.name)).id, 'this_month'); });
+await done();

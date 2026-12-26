@@ -1,0 +1,5 @@
+// C10006326, second route: our saved line on the job whose customer is gone. arg: list | add <canned id>
+import { open } from './common.mjs'; import { m, clock, S, keep, doneLine, doneWo } from './fin.mjs'; const [a, id] = process.argv.slice(2), k = await open('p149-' + a, '/workorders'), { step, log, done, api } = k; const u = S.un.nocust;
+if (a === 'list') await step('list', async () => { for (const p of ['work-orders/canned-lines?pagination%5BrowsPerPage%5D=1000&search=13755', 'canned-lines?search=13755', 'work-orders/canned-lines/list?search=13755']) { const r = await api('GET', p), c = r.d?.collection || r.d; log(p, String(r.s), Array.isArray(c) ? c.filter(x => /13755/.test(JSON.stringify(x))).map(x => [x.id, x.canned_line_name || x.name || x.line_name]).slice(0, 5) : JSON.stringify(c).slice(0, 120)); } });
+if (a === 'add') await step('add', async () => { const x = await api('POST', `work-orders/${u.w}/lines/create-from-canned-line`, { canned_line_id: id, status: 'authorized' }); log('add', m(x), JSON.stringify(x.d).slice(0, 200)); if (x.d?.line_id) keep('nocust', { ...u, l: x.d.line_id }); });
+await done();
