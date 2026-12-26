@@ -7,10 +7,9 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-26 — Ship To: 14 of the 19 new tests are ready, 5 wait
-- **On the QA lead:** his yes to three small corrections (C10008131, C10008141, C10008142; words in `build/ship-to-bv/STAGING-19-TESTS-2026-12-26.md`). If nothing is said, a tester gets $0.00 instead of
-  $12.00, does not find the right customer, or looks for a VIN the list does not show yet.
-- **On the running session:** save the two wordings he approved on 26 Dec that are not in the live tests (C10006551 step 6, C10008139 step 9), and run C10008129 with QuickBooks open.
+## 2026-12-26 — Ship To: 18 of the 19 new tests are ready, 1 waits
+- **C10008139 step 9 and C10006551 step 6:** the QA lead approved new words in the running session on 26 Dec; the live tests still have the old ones. Whoever he names saves them, then C10008139 is
+  marked ready. Notes: `build/ship-to-bv/STAGING-19-TESTS-2026-12-26.md`.
 
 ## 2026-12-26 — Technician Production: nothing is with Chris Ward any more
 - **Question 27 was WITHDRAWN** (off his page, his Slack message edited to "please ignore"). C10006255, C10006269, C10006303 and C10006326 are unblocked by us (Rule 131):

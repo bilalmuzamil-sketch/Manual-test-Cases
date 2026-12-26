@@ -6,18 +6,16 @@ again by this session. Only the last-checked line and the mark were written (`tm
 |---|---|---|
 | C10008132 to C10008138, C10008140, C10008143, C10008144, C10008145 | READY | every step and expected line seen as written |
 | C10008127, C10008128, C10008130 | READY | steps 1 to 5 walked by us; the QuickBooks step read on the running session's pictures in run 70 (same day, same build): $0.00/$100.00, $0.00/$100.00, $12.00/$112.00 |
-| C10008129 | waits | steps 1 to 5 walked, credit CMMQ123-5002 (customer ST-SM-3 Shop 8ra2, QB Location); the running session has no result with a QuickBooks picture yet |
-| C10008131 | waits for a yes | the two taxes are not said to have Tax Labor, Tax Parts and Tax Shop Supplies on; New Tax opens with all three off and step 1 then shows $0.00 instead of $12.00 |
+| C10008129 | READY | steps 1 to 5 walked by us; the running session's result of 14:19 UTC has the QuickBooks picture: tax $0.00, total $100.00 |
+| C10008131, C10008141, C10008142 | READY | corrected after the QA lead's yes ("Yes, make the three corrections and mark them ready"), walked again on staging's newer version v26.52.3-6122ad8 |
 | C10008139 | waits | step 9's new words were approved on 26 Dec 13:03 UTC in the running session but are not in the live test; same for C10006551 step 6. The site does what the requirement says (Story 1 Error Handling) |
-| C10008141 | waits for a yes | names the QA site's Counter Sale customer only; on staging it is "Gennadiy's Mobile Truck Repair", and two ordinary customers are called "Counter Sale" |
-| C10008142 | waits for a yes | after step 5 the Assets list keeps the old VIN until the page is reloaded; two red messages show while the shared asset is made, the sharing works |
 
-## Words proposed (nothing written)
-Needed: 
-- C10008131, precondition: `Have two taxes created for this test: "ST-SM-5 HST"` becomes `Have two taxes created for this test, each with Tax Labor, Tax Parts and Tax Shop Supplies all on: "ST-SM-5 HST"`.
-- C10008141, precondition: `(on the QA site sv13430 it is listed as "Bowline Energy Services")` becomes `(on staging it is listed as "Gennadiy's Mobile Truck Repair", on the QA site sv13430 as "Bowline Energy Services"; a customer simply named "Counter Sale" is not it)`.
-- C10008142, step 6: `(Assets tab, then the asset's row)` becomes `(reload the page, Assets tab, then the asset's row)`; precondition, after `then "Are You Sure?".` add `Two red messages may show; reload the page.`
-Helpful, the tests run without them:
+## Words changed (`tms_three_1226.py`)
+- C10008131, precondition: both taxes "each with Tax Labor, Tax Parts and Tax Shop Supplies all on" (New Tax opens with all three off).
+- C10008141, precondition: the Counter Sale customer's name on staging, "Gennadiy's Mobile Truck Repair", and "a customer simply named "Counter Sale" is not it".
+- C10008142, step 6: "reload the page" first; the list still shows the old VIN on v26.52.3-6122ad8. NOT added: "Two red messages may show"; the newer version no longer shows them (joined twice, `sA22_142reload.mjs`).
+
+Helpful, the tests run without them (not changed):
 - C10008131, step 3: the two arrows show only with the mouse over the Customer card. C10008140, step 5: type the tax's name if it is not listed. C10008144, step 2: the three dots beside "Description".
 - C10008135, C10008136, C10008137, the Address 1 step: if address suggestions open, do not pick one, click the window's title to close them.
 

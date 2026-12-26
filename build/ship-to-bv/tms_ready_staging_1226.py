@@ -4,7 +4,7 @@ of the eleven that were walked as written; tms_client.py refuses any other chang
 import sys, re, json, html; sys.path.insert(0, 'build/bill-to-bv/tms')
 from tms_client import TMS, no_ending
 IDS = [10008132, 10008133, 10008134, 10008135, 10008136, 10008137, 10008138, 10008140, 10008143, 10008144, 10008145]
-if '--qb' in sys.argv: IDS = [10008127, 10008128, 10008130]  # QuickBooks step read on the running session's pictures of the same day and build
+if '--qb' in sys.argv: IDS = [10008129] if '--129' in sys.argv else [10008127, 10008128, 10008130]  # QuickBooks step read on the running session's pictures of the same day and build
 END = '<p></p><p>Last checked against build v26.52.3-96e24f7 (staging) on 12/26/2026.</p><p>AUTOMATION: READY</p>'
 t = TMS(); keep = {}; out = sys.argv[1]
 for i in IDS:

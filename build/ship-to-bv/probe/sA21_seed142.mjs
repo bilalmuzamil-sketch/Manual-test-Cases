@@ -1,0 +1,4 @@
+// Fresh customers for C10008142 (Shop and Owner, one saved address each), behind the screen, in the folder OUT points at.
+import { sa, u4 } from './sAlib.mjs'; const k = await sa('sA21'), { log, step, done, api, q, keep, db, P } = k, u = u4(); await k.build();
+await step('142', async () => { for (const [n, a, st, pc] of [['ST-SM-16 Shop', 'ST-SM-16 Yard', '5316 Main Street', 'V1T 5S6'], ['ST-SM-16 Owner', 'ST-SM-16 Owner Yard', '6316 Main Street', 'V1T 6S6']]) { const id = await q.cust(`${n} ${u}`); q.ok('address', await api('POST', `customers/${id}/ship-to-addresses`, { name: `${P}${a} ${u}`, address_1: st, address_2: null, postal_code: pc, city: 'Vernon', state_or_province: 'British Columbia', country_code: 'CA', phone: null, tax_id: null })); keep(n, { id, u, name: `${P}${n} ${u}`, addr: `${P}${a} ${u}` }); log(db[n]); } });
+await done();
