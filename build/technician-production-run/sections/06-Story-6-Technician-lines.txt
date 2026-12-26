@@ -1,0 +1,1139 @@
+##### 10006304 [Untested] A technician's chevron shows and hides that technician's lines   (SV-13759, S6-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-1 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-1 Customer".
+ - Have work order 1 for "TP-S6-1 Customer" at this location with one approved line, "TP-S6-1 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-1 Ana clocked into "TP-S6-1 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-1 Line 1" is marked Complete today.
+Attached pictures
+e_one.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-1 Ana row.
+ - Click the chevron on the TP-S6-1 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-1 Line 1" shows under TP-S6-1 Ana.
+Step 4:
+ - TP-S6-1 Ana's lines are hidden again.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006305 [Untested] The header chevron expands and collapses every technician   (SV-13759, S6-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S6-2 Ana", "TP-S6-2 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S6-2 Customer".
+ - Have work order 1 for "TP-S6-2 Customer" at this location with one approved line, "TP-S6-2 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-2 Ana clocked into "TP-S6-2 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S6-2 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S6-2 Customer" at this location with one approved line, "TP-S6-2 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-2 Ben clocked into "TP-S6-2 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S6-2 Line 2" is marked Complete today.
+Attached pictures
+e_all.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the double chevron in the column header row.
+ - Click the double chevron in the column header row again.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - Every technician is expanded: "TP-S6-2 Line 1" shows under TP-S6-2 Ana and "TP-S6-2 Line 2" under TP-S6-2 Ben.
+Step 4:
+ - Every technician is collapsed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006306 [Untested] An expanded technician's row stays pinned while their lines scroll   (SV-13759, S6-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S6-3 Ana", "TP-S6-3 Ben": active staff members at this location with Time Clock on.
+ - TP-S6-3 Ana has 30 counted work order lines finished this month (each clocked (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping) and marked Complete), enough that the expanded lines fill more than one screen.
+ - TP-S6-3 Ben has one counted line finished this month.
+Attached pictures
+e_pin_a.png
+[img]
+e_pin_c.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-3 Ana row.
+ - Scroll down through TP-S6-3 Ana's lines.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S6-3 Ana's lines show.
+Step 4:
+ - The TP-S6-3 Ana row stays pinned just under the column headers while the lines scroll under it. It shows only the chevron and the name in bold, with no figures.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006307 [Untested] The next technician's row pushes the pinned row off   (SV-13759, S6-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S6-4 Ana", "TP-S6-4 Ben": active staff members at this location with Time Clock on.
+ - TP-S6-4 Ana has 30 counted work order lines finished this month (each clocked (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping) and marked Complete), enough that the expanded lines fill more than one screen.
+ - TP-S6-4 Ben has one counted line finished this month.
+Attached pictures
+e_pin_b.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-4 Ana row.
+ - Scroll down past the last of TP-S6-4 Ana's lines.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S6-4 Ana's lines show.
+Step 4:
+ - When the TP-S6-4 Ben row reaches the column headers it pushes the pinned TP-S6-4 Ana row up and off, and takes its place.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006308 [Untested] The pinned row's chevron collapses that technician   (SV-13759, S6-R5)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-5 Ana": active staff member at this location with Time Clock on.
+ - TP-S6-5 Ana has 30 counted work order lines finished this month (each clocked (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping) and marked Complete), enough that the expanded lines fill more than one screen.
+Attached pictures
+e_pin_a.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-5 Ana row.
+ - Scroll down until the TP-S6-5 Ana row is pinned under the column headers.
+ - Click the chevron on the pinned TP-S6-5 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S6-5 Ana's lines show.
+Step 4:
+ - The TP-S6-5 Ana row is pinned under the column headers.
+Step 5:
+ - TP-S6-5 Ana's lines are hidden.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006309 [Untested] Lines show newest first   (SV-13759, S6-R6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Prepare this case over three days: the lines below must be finished on three different days.
+ - Have a technician "TP-S6-6 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-6 Customer".
+ - Have three work orders for "TP-S6-6 Customer", each with one approved line that TP-S6-6 Ana clocked into (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping): "TP-S6-6 Line 1" marked Complete two days ago, "TP-S6-6 Line 2" yesterday and "TP-S6-6 Line 3" today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-6 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S6-6 Ana's lines read, top to bottom: "TP-S6-6 Line 3", "TP-S6-6 Line 2", "TP-S6-6 Line 1" (newest date first).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006310 [Untested] A line on Completed shows Date, Work Order and every shown column   (SV-13759, S6-R7, S6-R8, S6-R9a, S6-R10, S6-R11, S6-R12)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-7 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-7 Customer".
+ - Have a labor rate named "TP-S6-7 Rate-A" at $100.00 per hour at this location.
+ - Have work order 1 (for example S2-12305) for "TP-S6-7 Customer" at this location with one approved line, "TP-S6-7 Line 1", on labor rate TP-S6-7 Rate-A: Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S6-7 Ana clocked into "TP-S6-7 Line 1" for exactly 1.60 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-7 Line 1" is marked Complete today.
+ - Make sure Billed Labor Rate is shown (Column Selection).
+Attached pictures
+e_one.png
+[img]
+c_all_left.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-7 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-7 Line 1" shows: Date (today, for example "Oct 27 2025"), Work Order (work order 1's number with its location prefix, for example "S2-12305"), Customer "TP-S6-7 Customer", WO Line "TP-S6-7 Line 1", Estimated Hrs 2.00, Clocked Hrs 1.60, Labor Delta +0.40, ELR $125.00/hr (200.00 ÷ 1.60), Billed Labor Rate $100.00/hr, Labor Earned $200.00, Parts Earned $50.00 and Subtotal $250.00.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006311 [Untested] A line on Invoiced shows the invoice number in the Invoice column   (SV-13759, S6-R7, S6-R9)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-8 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-8 Customer".
+ - Have work order 1 for "TP-S6-8 Customer" at this location with one approved line, "TP-S6-8 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-8 Ana clocked into "TP-S6-8 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-8 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+Attached pictures
+t_invoiced.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the chevron on the TP-S6-8 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The column next to Date is headed "Invoice".
+Step 4:
+ - "TP-S6-8 Line 1" shows the invoice number with its location prefix (for example "S2-12305").
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006312 [Untested] Completed shows the work order number on invoiced and open lines alike   (SV-13759, S6-R9a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-9 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-9 Customer".
+ - Have work order 1 for "TP-S6-9 Customer" at this location with one approved line, "TP-S6-9 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-9 Ana clocked into "TP-S6-9 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S6-9 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+ - Have work order 2 for "TP-S6-9 Customer" at this location with one approved line, "TP-S6-9 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-9 Ana clocked into "TP-S6-9 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S6-9 Line 2" is marked Complete today.
+ - Work order 2 is not invoiced.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-9 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The column next to Date is headed "Work Order".
+ - "TP-S6-9 Line 1" and "TP-S6-9 Line 2" each show their work order's number with its location prefix, as each work order shows it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006313 [Untested] Labor Delta on a line nobody clocked equals its hours   (SV-13759, S6-R10)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-10 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-10 Customer".
+ - Have work order 1 for "TP-S6-10 Customer" at this location with one approved line, "TP-S6-10 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - "TP-S6-10 Line 1" is assigned to TP-S6-10 Ana and nobody clocked it.
+ - "TP-S6-10 Line 1" is marked Complete today.
+Attached pictures
+e_unclocked.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-10 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-10 Line 1" reads Estimated Hrs 1.00, Clocked Hrs 0.00 and Labor Delta +1.00.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006314 [Untested] Jobs is blank on lines and Billed Labor Rate is blank on technician rows   (SV-13759, S6-R13)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-11 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-11 Customer".
+ - Have work order 1 for "TP-S6-11 Customer" at this location with one approved line, "TP-S6-11 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-11 Ana clocked into "TP-S6-11 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-11 Line 1" is marked Complete today.
+ - Make sure Jobs and Billed Labor Rate are shown (Column Selection).
+Attached pictures
+c_all_left.png
+[img]
+c_all_right.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-11 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The TP-S6-11 Ana row reads Jobs 1 and its Billed Labor Rate cell is blank.
+ - "TP-S6-11 Line 1" has a blank Jobs cell.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006315 [Untested] A line nobody clocked shows the Not clocked tag in its Technician cell   (SV-13759, S6-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-12 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-12 Customer".
+ - Have work order 1 for "TP-S6-12 Customer" at this location with one approved line, "TP-S6-12 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - "TP-S6-12 Line 1" is assigned to TP-S6-12 Ana and nobody clocked it.
+ - "TP-S6-12 Line 1" is marked Complete today.
+Attached pictures
+e_unclocked.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-12 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-12 Line 1" shows the "Not clocked" tag in its Technician cell.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006316 [Untested] On Invoiced the invoice number opens the work order's Finance page   (SV-13759, S6-R15)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View', 'Work orders → View mode → Full View', 'See Financial Data' and 'Invoicing & payments → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-13 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-13 Customer".
+ - Have work order 1 for "TP-S6-13 Customer" at this location with one approved line, "TP-S6-13 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-13 Ana clocked into "TP-S6-13 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-13 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+Attached pictures
+td_invoiced.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the chevron on the TP-S6-13 Ana row.
+ - Click the invoice number on "TP-S6-13 Line 1".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - The invoice number shows as a link.
+Step 5:
+ - Work order 1 opens on its Finance page.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006317 [Untested] On Completed the work order number opens the work order's Lines page   (SV-13759, S6-R15a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View' and 'Work orders → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-14 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-14 Customer".
+ - Have work order 1 for "TP-S6-14 Customer" at this location with one approved line, "TP-S6-14 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-14 Ana clocked into "TP-S6-14 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-14 Line 1" is marked Complete today.
+Attached pictures
+e_one.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-14 Ana row.
+ - Click the work order number on "TP-S6-14 Line 1".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The work order number shows as a link.
+Step 4:
+ - Work order 1 opens on its Lines page.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006318 [Untested] The customer name opens the customer   (SV-13759, S6-R16)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-15 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-15 Customer".
+ - Have work order 1 for "TP-S6-15 Customer" at this location with one approved line, "TP-S6-15 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-15 Ana clocked into "TP-S6-15 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-15 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-15 Ana row.
+ - Click "TP-S6-15 Customer" on "TP-S6-15 Line 1".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-15 Customer" shows as a link.
+Step 4:
+ - The TP-S6-15 Customer customer page opens.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006319 [Untested] Long technician, customer, line and location names end in an ellipsis   (SV-13759, S6-R17)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S6-16 Location-A and TP-S6-16 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-16 Bartholomew-Alexandria Montgomery-Wellington" (a long name) with Time Clock on.
+ - Have a customer "TP-S6-16 The Very Long Customer Company Name For Wrapping Incorporated".
+ - Have work order 1 for that customer at TP-S6-16 Location-A with one approved line, "TP-S6-16 Replace front and rear brake pads, rotors and calipers on both axles": Estimated time 1.00 hours, labor $100.00, no parts, that the technician clocked into for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart), marked Complete today.
+ - Make sure both locations are selected on the Location chip, so the Location column shows.
+Attached pictures
+e_one.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-16 Bartholomew-Alexandria Montgomery-Wellington row.
+ - Hover the WO Line text of the line.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The technician name, the customer name, the WO Line and the location each stay on one line and end in an ellipsis where cut. No row grows taller.
+Step 4:
+ - The full line name shows on hover.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006321 [Untested] Without See Financial Data the invoice number is plain text   (SV-13759, S6-N2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View', 'Work orders → View mode → Full View' and 'Invoicing & payments → View' but not 'See Financial Data', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-18 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-18 Customer".
+ - Have work order 1 for "TP-S6-18 Customer" at this location with one approved line, "TP-S6-18 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-18 Ana clocked into "TP-S6-18 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-18 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the chevron on the TP-S6-18 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - "TP-S6-18 Line 1"'s invoice number is plain text, not a link.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006322 [Untested] A line at another location shows its number as plain text   (SV-13759, S6-N3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Invoicing & payments → View', 'Work orders → View' and 'Customers → View', at two locations, TP-S6-19 Location-A and TP-S6-19 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-19 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-19 Customer".
+ - Have work order 1 for "TP-S6-19 Customer" at TP-S6-19 Location-B with one approved line, "TP-S6-19 Line 1": Estimated time 1.00 hours, labor $100.00, no parts, that TP-S6-19 Ana clocked into for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), marked Complete today and invoiced today.
+ - TP-S6-19 Location-A is the active location.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Click the chevron on the TP-S6-19 Ana row.
+ - Click the Invoiced tab.
+ - Click the chevron on the TP-S6-19 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Location panel opens.
+Step 4:
+ - Both locations are selected.
+Step 5:
+ - The panel closes.
+Step 6:
+ - On Completed, "TP-S6-19 Line 1"'s work order number is plain text. "TP-S6-19 Customer" is still a link.
+Step 7:
+ - The Invoiced tab shows.
+Step 8:
+ - On Invoiced, "TP-S6-19 Line 1"'s invoice number is plain text. "TP-S6-19 Customer" is still a link.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006323 [Untested] Without Work Orders → View the work order number is plain text   (SV-13759, S6-N3a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' but not 'Work orders → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-20 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-20 Customer".
+ - Have work order 1 for "TP-S6-20 Customer" at this location with one approved line, "TP-S6-20 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-20 Ana clocked into "TP-S6-20 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-20 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-20 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-20 Line 1"'s work order number is plain text, not a link.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006324 [Untested] Without Customers → View the customer name is plain text   (SV-13759, S6-N4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' but not 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-21 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-21 Customer".
+ - Have work order 1 for "TP-S6-21 Customer" at this location with one approved line, "TP-S6-21 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-21 Ana clocked into "TP-S6-21 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-21 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-21 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-21 Customer" on "TP-S6-21 Line 1" is plain text, not a link.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006325 [Untested] A line clocked for under 36 seconds shows a dash in ELR   (SV-13759, S6-N5)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-22 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-22 Customer".
+ - Have work order 1 for "TP-S6-22 Customer" at this location with one approved line, "TP-S6-22 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-22 Ana clocked into "TP-S6-22 Line 1" today for under 15 seconds (Clock In in the top bar, then Clock Out straight away).
+ - "TP-S6-22 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-22 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-22 Line 1" shows a dash in ELR.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006326 [Untested] A work order with no customer shows (No company) as plain text   (SV-13759, S6-N6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Customers → View'.
+ - Work at the location "Test-SV-13755 Location D": click the name at the top right → the button under "Change Location:" → Test-SV-13755 Location D.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.
+ - Technician "Test-SV-13755 No Company Tech".
+ - Invoice S-19920. Its work order has no customer, and it has one line, "Test-SV-13755 No Company Line": Estimated time 1.00 hours, labor $100.00, no parts, 1.00 hour clocked by Test-SV-13755 No Company Tech, marked Complete.
+ - All of them are dated Dec 26, 2026. The report opens on This month. If you run this test after December 2026, first click the Date chip and pick the choice that covers that day (Last month in January 2027, Last year later in 2027).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the Test-SV-13755 No Company Tech row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "Test-SV-13755 No Company Line" shows "(No company)" in Customer, as plain text.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006327 [Untested] Changing a filter collapses every technician but sorting does not   (SV-13759, S6-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-24 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-24 Customer".
+ - Have work order 1 for "TP-S6-24 Customer" at this location with one approved line, "TP-S6-24 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-24 Ana clocked into "TP-S6-24 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-24 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-24 Ana row.
+ - Click the Subtotal column header.
+ - Click the Date chip.
+ - Click "This year".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S6-24 Ana's lines show.
+Step 4:
+ - The table sorts by Subtotal and TP-S6-24 Ana's lines still show.
+Step 5:
+ - The Date panel opens.
+Step 6:
+ - The report shows this year and TP-S6-24 Ana is collapsed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006328 [Untested] Switching tab, Hours or Lines collapses every technician   (SV-13759, S6-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-25 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-25 Customer".
+ - Have work order 1 for "TP-S6-25 Customer" at this location with one approved line, "TP-S6-25 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-25 Ana clocked into "TP-S6-25 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-25 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-25 Ana row.
+ - Click the Invoiced tab.
+ - Click the chevron on the TP-S6-25 Ana row.
+ - Click the Hours chip.
+ - Click "Tech time".
+ - Click the chevron on the TP-S6-25 Ana row.
+ - Click the Lines chip.
+ - Click "Clocked lines only".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S6-25 Ana's lines show.
+Step 4:
+ - The Invoiced tab shows with TP-S6-25 Ana collapsed.
+Step 5:
+ - TP-S6-25 Ana's lines show.
+Step 6:
+ - The Hours panel opens.
+Step 7:
+ - TP-S6-25 Ana is collapsed.
+Step 8:
+ - TP-S6-25 Ana's lines show.
+Step 9:
+ - The Lines panel opens.
+Step 10:
+ - TP-S6-25 Ana is collapsed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006329 [Untested] Changing Labor Rate or Location collapses every technician   (SV-13759, S6-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S6-26 Location-A and TP-S6-26 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-26 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-26 Customer".
+ - Have work order 1 for "TP-S6-26 Customer" at this location with one approved line, "TP-S6-26 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-26 Ana clocked into "TP-S6-26 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-26 Line 1" is marked Complete today.
+ - Have a labor rate named "TP-S6-26 Rate-A" at $100.00 per hour at this location.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-26 Ana row.
+ - Click the Labor Rate chip.
+ - Clear TP-S6-26 Rate-A.
+ - Press Escape to close the panel.
+ - Click the chevron on the TP-S6-26 Ana row.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S6-26 Ana's lines show.
+Step 4:
+ - The Labor Rate panel opens.
+Step 5:
+ - TP-S6-26 Rate-A is not selected.
+Step 6:
+ - TP-S6-26 Ana is collapsed.
+Step 7:
+ - TP-S6-26 Ana's lines show.
+Step 8:
+ - The Location panel opens.
+Step 9:
+ - Both locations are selected.
+Step 10:
+ - TP-S6-26 Ana is collapsed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008053 [Untested] A line's Date shows the day at its own location   (SV-13759, S6-R8, S5-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S6-30 Location-A with time zone UTC+14 (for example Pacific/Kiritimati) and TP-S6-30 Location-B with time zone UTC-11 (for example Pacific/Pago_Pago).
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Run the whole test, setup included, between 12:00 and 09:00 UTC on one stretch, so that no day changes at either location while you work. At any moment in that window the date at TP-S6-30 Location-A is one day later than at TP-S6-30 Location-B.
+ - Have a technician "TP-S6-30 Ana": active staff member at both locations with Time Clock on.
+ - Have a customer named "TP-S6-30 Customer".
+ - Have work order 1 for "TP-S6-30 Customer" at TP-S6-30 Location-A with one approved line, "TP-S6-30 Line 1", and work order 2 at TP-S6-30 Location-B with one approved line, "TP-S6-30 Line 2": each Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-30 Ana clocked into each line for exactly 1.00 hour just now (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S6-30 Line 1" and "TP-S6-30 Line 2" are both marked Complete just now, one right after the other.
+Attached pictures
+c_loc_lines.png
+[img]
+STEPS:
+- Switch to TP-S6-30 Location-A (your name at the top right → the button under "Change Location:" → the location's name).
+ - Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Click the Date chip.
+ - Click yesterday's date in the calendar.
+ - Click today's date in the calendar.
+ - Click "Apply".
+ - Click the chevron on the TP-S6-30 Ana row.
+EXPECTED:
+Step 1:
+ - TP-S6-30 Location-A is the active location.
+Step 2:
+ - The Reports menu opens.
+Step 3:
+ - The "Technician Production" report opens on the Completed tab.
+Step 4:
+ - The Location panel opens.
+Step 5:
+ - Both locations are selected.
+Step 6:
+ - The panel closes.
+Step 7:
+ - The Date panel opens.
+Step 8:
+ - The start date is set.
+Step 9:
+ - The end date is set.
+Step 10:
+ - The Date chip shows the two days.
+Step 11:
+ - "TP-S6-30 Line 1" shows today's date at TP-S6-30 Location-A, for example "Oct 27 2025".
+ - "TP-S6-30 Line 2" shows the day before, for example "Oct 26 2025": the date at TP-S6-30 Location-B when it was finished.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008069 [Untested] On a shared line only the technician who forgot gets the Forgotten tag   (SV-13759, S6-R14a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S6-31 Ana", "TP-S6-31 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S6-31 Customer".
+ - Have work order 1 for "TP-S6-31 Customer" at this location with one approved line, "TP-S6-31 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - Prepare this case over two days of the same month.
+ - TP-S6-31 Ana clocked into "TP-S6-31 Line 1" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - Nobody edited that record: in Reports → Timesheet Activities it carries the "Forgotten" tag. Note its hours there (for example 25.50).
+ - TP-S6-31 Ben clocked into "TP-S6-31 Line 1" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-31 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-31 Ana row.
+ - Click the chevron on the TP-S6-31 Ben row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-31 Line 1" shows the "Forgotten" tag in its Technician cell.
+Step 4:
+ - "TP-S6-31 Line 1" reads Clocked Hrs 1.00 and shows no tag in its Technician cell.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008070 [Untested] A clock-in just under 24 hours shows no Forgotten tag   (SV-13757, SV-13759, S4-E2, S6-R14a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-32 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-32 Customer".
+ - Have work order 1 for "TP-S6-32 Customer" at this location with one approved line, "TP-S6-32 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - Prepare this case over two days of the same month.
+ - TP-S6-32 Ana clocked into "TP-S6-32 Line 1" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, more than 23 hours but less than 24 hours after clocking in (for example in at 10:00 AM, out at 9:30 AM).
+ - Nobody edited that record. Note its hours in Reports → Timesheet Activities (for example 23.50).
+ - "TP-S6-32 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-32 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-32 Line 1" reads the hours you noted under Clocked Hrs.
+ - Its Technician cell shows no tag.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008071 [Untested] Without Invoicing & Payments → View the invoice number is plain text   (SV-13759, S6-N2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View', 'Work orders → View mode → Full View' and 'See Financial Data' but not 'Invoicing & payments → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-33 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-33 Customer".
+ - Have work order 1 for "TP-S6-33 Customer" at this location with one approved line, "TP-S6-33 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-33 Ana clocked into "TP-S6-33 Line 1" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-33 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the chevron on the TP-S6-33 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - "TP-S6-33 Line 1"'s invoice number is plain text, not a link.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008072 [Untested] Without Work Orders → View the invoice number is plain text   (SV-13759, S6-N2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'See Financial Data' and 'Invoicing & payments → View' but not 'Work orders → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-34 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-34 Customer".
+ - Have work order 1 for "TP-S6-34 Customer" at this location with one approved line, "TP-S6-34 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S6-34 Ana clocked into "TP-S6-34 Line 1" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-34 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the chevron on the TP-S6-34 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - "TP-S6-34 Line 1"'s invoice number is plain text, not a link.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008091 [Untested] A corrected entry still over 24 hours long shows no Forgotten tag   (SV-13757, SV-13759, S4-E2, S6-R14a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-35 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-35 Customer".
+ - Have work order 1 for "TP-S6-35 Customer" at this location with one approved line, "TP-S6-35 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - Prepare this case on the 4th of the month or later, so every time below falls in the same month.
+ - TP-S6-35 Ana clocked into "TP-S6-35 Line 1" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - After that, in Reports → Timesheet Activities, a manager opened that entry with Edit timesheet and moved its Start one hour earlier, so it is now longer than before. Note its new hours there (for example 26.50).
+ - "TP-S6-35 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-35 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-35 Line 1" reads the new hours you noted, in full, under Clocked Hrs.
+ - Its Technician cell shows no tag.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008092 [Untested] A 26-hour entry typed in by hand counts in full with no Forgotten tag   (SV-13757, SV-13759, S4-E2, S6-R14a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-36 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-36 Customer".
+ - Have work order 1 for "TP-S6-36 Customer" at this location with one approved line, "TP-S6-36 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - Prepare this case on the 4th of the month or later, so every time below falls in the same month.
+ - In Reports → Timesheet Activities, a manager clicked New and typed in one entry for TP-S6-36 Ana on "TP-S6-36 Line 1" that starts at 8:00 AM two days ago and ends at 10:00 AM yesterday, 26.00 hours in all.
+ - "TP-S6-36 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-36 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S6-36 Line 1" reads Clocked Hrs 26.00.
+ - Its Technician cell shows no tag.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008101 [Untested] Work Order shows the number as saved at a location with no Shop Id   (SV-13759, S6-R9a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View' and 'Work orders → View mode → Full View', at "TP-S6-37 Location".
+ - Have a location "TP-S6-37 Location" whose "Shop Id" field is empty (Settings → Locations → New Location).
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-37 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-37 Customer".
+ - Have work order 1 for "TP-S6-37 Customer" at this location with one approved line, "TP-S6-37 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Note the number work order 1 shows on its own page: it has no location number after the first letter (for example "S-48008", not "S2-48008").
+ - TP-S6-37 Ana clocked into "TP-S6-37 Line 1" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-37 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S6-37 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Work Order cell of "TP-S6-37 Line 1" shows the number you noted, with nothing added to it (for example "S-48008").
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008102 [Untested] Invoice shows the number as saved at a location with no Shop Id   (SV-13759, S6-R9, S6-R9a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View' and 'Work orders → View mode → Full View', 'See Financial Data' and 'Invoicing & payments → View', at "TP-S6-38 Location".
+ - Have a location "TP-S6-38 Location" whose "Shop Id" field is empty (Settings → Locations → New Location).
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S6-38 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S6-38 Customer".
+ - Have work order 1 for "TP-S6-38 Customer" at this location with one approved line, "TP-S6-38 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Note the number work order 1 shows on its own page: it has no location number after the first letter (for example "S-48008", not "S2-48008").
+ - TP-S6-38 Ana clocked into "TP-S6-38 Line 1" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S6-38 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the chevron on the TP-S6-38 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - The Invoice cell of "TP-S6-38 Line 1" shows the number the invoice shows on its own page, with nothing added to it (for example "S-48008").
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008146 [Untested] A technician with over 500 lines shows every line as you scroll   (SV-13759, S6-R1, S6-R6, S8-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location and a date range where one technician has more than 500 lines (for example South Dallas Service Center with Date "Last year": in Column Selection turn on Jobs and pick a technician whose Jobs is above 500).
+ - Make sure Lines is "All lines" and the table is sorted by Technician A to Z (the default).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+ - Press Escape to close the panel.
+ - Click the Technician chip.
+ - In the Technician list, leave only the technician with more than 500 lines selected.
+ - Press Escape to close the panel.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Click the chevron on the technician row.
+ - Scroll slowly to the last line of the technician.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - "Last year" is picked.
+Step 5:
+ - The table shows last year.
+Step 6:
+ - The Technician panel opens.
+Step 7:
+ - Only that technician is selected.
+Step 8:
+ - Only that technician has a row.
+Step 9:
+ - The menu opens.
+Step 10:
+ - A CSV downloads.
+Step 11:
+ - The lines load and show, newest first.
+Step 12:
+ - More lines keep loading as you scroll, until the last one.
+ - The last line on screen has the same Date, Work Order and WO Line as the last line in the CSV.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008147 [Untested] Sorting a technician with over 500 lines sorts all of their lines   (SV-13760, SV-13759, S7-R13, S7-R18, S6-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location and a date range where one technician has more than 500 lines (for example South Dallas Service Center with Date "Last year": in Column Selection turn on Jobs and pick a technician whose Jobs is above 500).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+ - Press Escape to close the panel.
+ - Click the Technician chip.
+ - In the Technician list, leave only the technician with more than 500 lines selected.
+ - Press Escape to close the panel.
+ - Click the chevron on the technician row.
+ - Click the Subtotal column header.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - In the CSV, find the highest Subtotal among the line rows.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - "Last year" is picked.
+Step 5:
+ - The table shows last year.
+Step 6:
+ - The Technician panel opens.
+Step 7:
+ - Only that technician is selected.
+Step 8:
+ - Only that technician has a row.
+Step 9:
+ - The first lines show. Do not scroll down.
+Step 10:
+ - The lines sort by Subtotal, highest first. The technician stays open.
+Step 11:
+ - The menu opens.
+Step 12:
+ - A CSV downloads.
+Step 13:
+ - The first line on screen shows that same Subtotal: it is the highest of all the lines, not only of the lines loaded before the sort.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008148 [Untested] Changing the date while lines are still loading leaves no old lines behind   (SV-13759, S6-E1, S6-R8)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location and a date range where one technician has more than 500 lines (for example South Dallas Service Center with Date "Last year": in Column Selection turn on Jobs and pick a technician whose Jobs is above 500).
+ - That technician has fewer lines this month than last year.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+ - Press Escape to close the panel.
+ - Click the double chevron in the column header row.
+ - Click the Date chip straight away.
+ - Click "This month" at once.
+ - Press Escape to close the panel.
+ - Wait 30 seconds without clicking anything.
+ - Click the chevron on the technician row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - "Last year" is picked.
+Step 5:
+ - The table shows last year.
+Step 6:
+ - The technicians open and their lines start to load.
+Step 7:
+ - The Date panel opens.
+Step 8:
+ - "This month" is picked.
+Step 9:
+ - The table loads this month.
+Step 10:
+ - Every technician is closed, and no line of last year shows.
+Step 11:
+ - Every line shown has a Date in this month.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY

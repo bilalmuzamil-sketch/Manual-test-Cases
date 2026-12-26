@@ -1,0 +1,510 @@
+##### 10006225 [Untested] The Invoiced and Completed tabs sit at the left of the filter row   (SV-13756, SV-13758, S3-R1, S5-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,920 px wide with the sidebar open, in light mode.
+Attached pictures
+k_customer_width.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - Two tabs, "Invoiced" then "Completed", sit at the left end of the filter row, under the title and above the table.
+ - The filter chips sit on the same row, to the right of the tabs.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006226 [Untested] The tab labels are not in capitals and the active one is blue, underlined   (SV-13756, S3-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have Work Orders open in a second browser tab, to compare its tabs.
+Attached pictures
+t_completed.png
+[img]
+t_invoiced.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The tabs read "Invoiced" and "Completed" with only the first letter in capitals, the same lettering as the Work Orders tabs.
+ - Invoiced is now active: its label is blue, the same blue as an active Work Orders tab, with a thin blue underline exactly as wide as the word.
+ - Completed is no longer blue or underlined.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006227 [Untested] Invoiced counts only Invoiced or Paid work orders   (SV-13756, S3-R3, S3-N4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S3-3 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-3 Customer".
+ - Have work order 1 for "TP-S3-3 Customer" at this location with one approved line, "TP-S3-3 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S3-3 Ana clocked into "TP-S3-3 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S3-3 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+ - Have work order 2 for "TP-S3-3 Customer" at this location with one approved line, "TP-S3-3 Line 2": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - TP-S3-3 Ana clocked into "TP-S3-3 Line 2" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S3-3 Line 2" is marked Complete today.
+ - Work order 2 is invoiced and paid in full today (status Paid).
+ - Have work order 3 for "TP-S3-3 Customer" at this location with one approved line, "TP-S3-3 Line 3": Estimated time 4.00 hours, labor $400.00 and no parts.
+ - TP-S3-3 Ana clocked into "TP-S3-3 Line 3" for exactly 4.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S3-3 Line 3" is marked Complete today.
+ - Work order 3 is not invoiced (status Approved or In Progress).
+Attached pictures
+t_invoiced.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the chevron on the TP-S3-3 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+ - TP-S3-3 Ana's Estimated Hrs reads 3.00 and Labor Invoiced $300.00 (work orders 1 and 2 only).
+Step 4:
+ - Two lines show under TP-S3-3 Ana: TP-S3-3 Line 1 and TP-S3-3 Line 2, each dated today (the invoice date).
+ - TP-S3-3 Line 3 is not listed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006228 [Untested] Completed counts a Complete line on its completion date, invoiced or not   (SV-13756, S3-R4, S3-N4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S3-4 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-4 Customer".
+ - Have work order 1 for "TP-S3-4 Customer" at this location with one approved line, "TP-S3-4 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - TP-S3-4 Ana clocked into "TP-S3-4 Line 1" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S3-4 Line 1" is marked Complete today.
+ - Work order 1 is not invoiced.
+Attached pictures
+t_completed.png
+[img]
+td_completed.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S3-4 Ana row.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S3-4 Line 1" shows under TP-S3-4 Ana, dated today, with Labor Earned $200.00.
+Step 4:
+ - The Invoiced tab shows no TP-S3-4 Ana row: the work order is not invoiced.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006229 [Untested] Completed counts lines never marked Complete on the invoice date   (SV-13756, S3-R5, S3-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Prepare this case at least one day before you run it: the steps below compare yesterday with today.
+ - Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.
+ - Have a technician "TP-S3-5 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-5 Customer".
+ - Have work order 1 for "TP-S3-5 Customer" with two approved lines: "TP-S3-5 Line 1" (Estimated time 1.00 hours, labor $100.00) marked Complete yesterday, and "TP-S3-5 Line 2" (Estimated time 2.00 hours, labor $200.00) never marked Complete.
+ - Yesterday TP-S3-5 Ana clocked into each line for exactly the line's Estimated time (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - Work order 1 is invoiced today (status Invoiced).
+Attached pictures
+td_completed.png
+[img]
+td_invoiced.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S3-5 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S3-5 Line 1" is dated yesterday (its completion date).
+ - "TP-S3-5 Line 2" is dated today (the invoice date).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006230 [Untested] A Complete line invoiced later counts once, on its completion date   (SV-13756, S3-R6, S3-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Prepare this case at least one day before you run it: the steps below compare yesterday with today.
+ - Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.
+ - Have a technician "TP-S3-6 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-6 Customer".
+ - Have work order 1 for "TP-S3-6 Customer" at this location with one approved line, "TP-S3-6 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S3-6 Ana clocked into "TP-S3-6 Line 1" for exactly 1.00 hour yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S3-6 Line 1" was marked Complete yesterday.
+ - Work order 1 is invoiced today (status Invoiced).
+Attached pictures
+td_completed.png
+[img]
+td_invoiced.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Yesterday".
+ - Click the chevron on the TP-S3-6 Ana row.
+ - Click the Date chip.
+ - Click "Today".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The report shows yesterday.
+Step 5:
+ - "TP-S3-6 Line 1" is listed once under TP-S3-6 Ana, dated yesterday.
+Step 6:
+ - The Date panel opens.
+Step 7:
+ - The report shows today.
+ - "TP-S3-6 Line 1" is not counted today: there is no TP-S3-6 Ana row from this work order.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006231 [Untested] Money headers read Invoiced or Earned while hours and Subtotal stay   (SV-13756, S3-R7, S3-R8, OOS-HRSNAME)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+t_completed.png
+[img]
+t_invoiced.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - On Completed the money columns read "Labor Earned" and "Parts Earned"; the hours column reads "Estimated Hrs" and the last column "Subtotal".
+Step 3:
+ - On Invoiced the money columns read "Labor Invoiced" and "Parts Invoiced".
+ - The hours column still reads "Estimated Hrs" and the last column still reads "Subtotal".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006232 [Untested] A shared link opens on the tab it was copied from   (SV-13756, S3-R9)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a second browser (or a private window) that has never opened Technician Production, to open copied links.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Copy the page link from the address bar.
+ - Paste the link into the second browser.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - The link is copied.
+Step 5:
+ - The link is in the second browser's address bar.
+Step 6:
+ - Technician Production opens on the Invoiced tab.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006233 [Untested] A tab in the link wins over the tab this browser remembers   (SV-13756, S3-R9, S3-R9a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Copy the page link from the address bar.
+ - Click the Completed tab.
+ - Paste the copied link into the address bar.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - The link is copied.
+Step 5:
+ - The Completed tab shows; this browser now remembers Completed.
+Step 6:
+ - The copied link is in the address bar.
+Step 7:
+ - The report opens on the Invoiced tab, not the remembered Completed tab.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006234 [Untested] A link with filters but no tab opens on Completed and is remembered   (SV-13756, S3-R9, S3-R9a, KD-TABREMEMBER)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last month".
+ - Copy the page link from the address bar.
+ - Click the Invoiced tab.
+ - Paste the copied link into the address bar.
+ - Press Enter.
+ - Open the Reports menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The report shows "Last month" on the Completed tab.
+Step 5:
+ - The link is copied.
+Step 6:
+ - The Invoiced tab shows; this browser now remembers Invoiced.
+Step 7:
+ - The copied link is in the address bar.
+Step 8:
+ - The report opens on the Completed tab with Date "Last month".
+Step 9:
+ - The Reports menu opens.
+Step 10:
+ - The report opens on the Completed tab: the tab the link opened on is now the remembered one.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006235 [Untested] Switching tabs is remembered in this browser at once   (SV-13756, SV-13760, S3-R9a, S7-R22)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Open Work Orders from the top menu.
+ - Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - Work Orders opens.
+Step 5:
+ - The Reports menu opens.
+Step 6:
+ - Technician Production opens on the Invoiced tab.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006236 [Untested] A credit memo does not change the report on either tab   (SV-13756, S3-R10)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S3-12 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-12 Customer".
+ - Have work order 1 for "TP-S3-12 Customer" at this location with one approved line, "TP-S3-12 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S3-12 Ana clocked into "TP-S3-12 Line 1" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S3-12 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+ - Have a $40.00 credit memo issued today for "TP-S3-12 Customer" against work order 1's invoice.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - On Completed, TP-S3-12 Ana's row reads Labor Earned $200.00, Parts Earned $50.00 and Subtotal $250.00: the credit is not taken off.
+Step 3:
+ - On Invoiced, TP-S3-12 Ana's row reads Labor Invoiced $200.00, Parts Invoiced $50.00 and Subtotal $250.00.
+ - No Credits or Net column shows.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006238 [Untested] A work order whose only invoice is void is not on Invoiced   (SV-13756, S3-R12)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S3-14 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-14 Customer".
+ - Have work order 1 for "TP-S3-14 Customer" with two approved lines: "TP-S3-14 Line 1" (Estimated time 1.00 hours, labor $100.00) marked Complete today, and "TP-S3-14 Line 2" (Estimated time 2.00 hours, labor $200.00) never marked Complete.
+ - TP-S3-14 Ana clocked into each line today for exactly the line's Estimated time (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - Work order 1 was invoiced today and that invoice was then voided (Reverse in the invoice's three-dot menu); it has no other invoice.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S3-14 Ana row.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - On Completed only "TP-S3-14 Line 1" (marked Complete) is listed; "TP-S3-14 Line 2" is not.
+Step 4:
+ - The Invoiced tab shows no TP-S3-14 Ana row from work order 1.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006239 [Untested] A declined line never counts, even when it was clocked   (SV-13756, S3-N1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S3-15 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-15 Customer".
+ - Have work order 1 for "TP-S3-15 Customer" with two lines: "TP-S3-15 Line 1" approved (Estimated time 1.00 hours, labor $100.00) and "TP-S3-15 Line 2" declined (Estimated time 3.00 hours, labor $300.00).
+ - TP-S3-15 Ana clocked into "TP-S3-15 Line 1" for exactly 1.00 hour and into "TP-S3-15 Line 2" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S3-15 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S3-15 Ana row.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - On Completed, TP-S3-15 Ana reads Estimated Hrs 1.00, Clocked Hrs 1.00 and Labor Earned $100.00.
+ - "TP-S3-15 Line 2" is not listed.
+Step 4:
+ - On Invoiced, TP-S3-15 Ana reads Estimated Hrs 1.00, Clocked Hrs 1.00 and Labor Invoiced $100.00: the declined line adds no hours, no clocked time and no dollars.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006240 [Untested] A part sale never counts on either tab   (SV-13756, S3-N2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S3-16 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-16 Customer".
+ - Have work order 1 for "TP-S3-16 Customer" at this location with one approved line, "TP-S3-16 Line 1": Estimated time 1.00 hours, labor $100.00 and parts $20.00.
+ - TP-S3-16 Ana clocked into "TP-S3-16 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S3-16 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+ - Have a part sale for "TP-S3-16 Customer" invoiced today for $500.00 of parts.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - On Completed, TP-S3-16 Ana's Parts Earned reads $20.00.
+ - No row carries the $500.00 part sale, not even Unassigned.
+Step 3:
+ - On Invoiced, TP-S3-16 Ana's Parts Invoiced reads $20.00.
+ - No row carries the $500.00 part sale.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006241 [Untested] An unfinished line on an open work order is not on Completed   (SV-13756, S3-N3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S3-17 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-17 Customer".
+ - Have work order 1 for "TP-S3-17 Customer" at this location with one approved line, "TP-S3-17 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, not marked Complete, on a work order that is not invoiced.
+ - TP-S3-17 Ana clocked into "TP-S3-17 Line 1" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S3-17 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - If a TP-S3-17 Ana row shows, "TP-S3-17 Line 1" is not among its lines; with no other work, there is no TP-S3-17 Ana row.
+Step 3:
+ - "TP-S3-17 Line 1" is not listed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006242 [Untested] An internal work order never counts on either tab   (SV-13756, S3-N6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S3-18 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-18 Customer".
+ - Have an internal work order with one approved line, "TP-S3-18 Line 1" (Estimated time 2.00 hours), that TP-S3-18 Ana clocked into for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), marked Complete today, and closed today (Close Work Order).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - On Completed there is no TP-S3-18 Ana row: the internal work order's line is not counted.
+Step 3:
+ - On Invoiced there is no TP-S3-18 Ana row either.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006243 [Untested] A no-charge work order never counts on either tab   (SV-13756, S3-N6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S3-19 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S3-19 Customer".
+ - Have a no-charge work order for "TP-S3-19 Customer" with one approved line, "TP-S3-19 Line 1" (Estimated time 2.00 hours), that TP-S3-19 Ana clocked into for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), marked Complete today, and closed today (Close Work Order).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - On Completed there is no TP-S3-19 Ana row: the no-charge work order is not counted.
+Step 3:
+ - On Invoiced there is no TP-S3-19 Ana row either.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY

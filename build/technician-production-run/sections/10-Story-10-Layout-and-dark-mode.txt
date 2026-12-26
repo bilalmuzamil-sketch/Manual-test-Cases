@@ -1,0 +1,170 @@
+##### 10006389 [Untested] The page uses the same layout as Sales By Customer   (SV-13763, S10-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have Sales By Customer open in a second browser tab, at the same window size, to compare.
+Attached pictures
+o_default.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Switch to the Sales By Customer tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - Toolbar, column headers, rows and Totals sit on the same light grey page background as Sales By Customer, with a thin line under the column headers.
+ - No white card frames the table.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006390 [Untested] Margins and table corners match Sales By Customer   (SV-13763, S10-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have Sales By Customer open in a second browser tab, at the same window size, to compare.
+Attached pictures
+o_default.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Switch to the Sales By Customer tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The title sits the same distance from the top, and the table the same distance from the left and right edges, as on Sales By Customer (30 px each side, 20 px above the title).
+ - The table has square corners.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006391 [Untested] The gap above the column headers matches Sales By Customer   (SV-13763, S10-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have Sales By Customer open in a second browser tab, at the same window size, to compare.
+Attached pictures
+o_default.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Switch to the Sales By Customer tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The gap between the tabs and filters and the column headers is the same as on Sales By Customer (24 px).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006392 [Untested] In dark mode every part of the page takes the dark background   (SV-13763, S10-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in dark mode.
+ - Have a technician "TP-S10-4 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S10-4 Customer".
+ - Have work order 1 for "TP-S10-4 Customer" at this location with one approved line, "TP-S10-4 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S10-4 Ana clocked into "TP-S10-4 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S10-4 Line 1" is marked Complete today.
+Attached pictures
+d_overview.png
+[img]
+d_expand.png
+[img]
+d_menu.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S10-4 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The page, toolbar, column headers and rows all take the app's dark background, with no light patch.
+ - The pinned Subtotal column takes the same background as its row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006393 [Untested] Labor Delta keeps the same green and red in dark mode   (SV-13763, S10-R5)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S10-5 Ana", "TP-S10-5 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S10-5 Customer".
+ - Have work order 1 for "TP-S10-5 Customer" at this location with one approved line, "TP-S10-5 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - TP-S10-5 Ana clocked into "TP-S10-5 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S10-5 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S10-5 Customer" at this location with one approved line, "TP-S10-5 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S10-5 Ben clocked into "TP-S10-5 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S10-5 Line 2" is marked Complete today.
+Attached pictures
+d_overview.png
+[img]
+d_expand.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Switch the app to dark mode.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The report opens. TP-S10-5 Ana's +0.50 is green and TP-S10-5 Ben's -0.50 is red.
+Step 3:
+ - The same green and the same red show in dark mode.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006394 [Untested] The Not clocked tag is smaller and in muted text   (SV-13763, S10-R6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S10-6 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S10-6 Customer".
+ - Have work order 1 for "TP-S10-6 Customer" at this location with one approved line, "TP-S10-6 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - "TP-S10-6 Line 1" is assigned to TP-S10-6 Ana and nobody clocked it.
+ - "TP-S10-6 Line 1" is marked Complete today.
+Attached pictures
+e_unclocked.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S10-6 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The "Not clocked" tag shows in the muted grey text colour, smaller than the row text.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006395 [Untested] Below 1,024 px the filters become the mobile chip row   (SV-13763, S10-N1, OOS-PHONE)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a browser window about 900 px wide, in light mode.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The filters show as the mobile chip row under the tabs. The rest of the page keeps the desktop layout.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY

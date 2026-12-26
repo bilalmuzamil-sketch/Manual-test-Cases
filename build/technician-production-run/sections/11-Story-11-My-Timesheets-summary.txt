@@ -1,0 +1,627 @@
+##### 10006396 [Untested] A summary card with three sections sits above the table   (SV-14146, S11-R1, S11-R2, S11-R9)
+PRE:
+- Sign in as "TP-S11-1 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-1 Customer".
+ - Have work order 1 for "TP-S11-1 Customer" at this location with one approved line, "TP-S11-1 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-1 Ana clocked into "TP-S11-1 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-1 Line 1" is marked Complete today.
+Attached pictures
+ts-full-light-figure-55.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - Under the title and the Date Range chip, above the table, one card shows three sections in this order: "Clocked Hours", "Completed Hours", "Invoiced Hours".
+ - Each section has a bold heading over rows with the label on the left and the figure on the right.
+ - Completed Hours and Invoiced Hours each have two rows, "Tech Time" then "Estimated Time".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006397 [Untested] WO Hours counts only time clocked on work orders   (SV-14146, S11-R3)
+PRE:
+- Sign in as "TP-S11-2 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-2 Customer".
+ - Have work order 1 for "TP-S11-2 Customer" at this location with one approved line, "TP-S11-2 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-2 Ana clocked into "TP-S11-2 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-2 Line 1" is marked Complete today.
+ - TP-S11-2 Ana also clocked 1.00 hour of internal shop time today (Clock In on an internal activity).
+Attached pictures
+ts-full-light-figure-55.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - Clocked Hours shows one row, "WO Hours", reading 2.25. The 1.00 hour of internal time is not in it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006398 [Untested] WO Hours equals the WO Hours of the table's Totals row   (SV-14146, S11-R4)
+PRE:
+- Sign in as "TP-S11-3 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-3 Customer".
+ - Have work order 1 for "TP-S11-3 Customer" at this location with one approved line, "TP-S11-3 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-3 Ana clocked into "TP-S11-3 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-3 Line 1" is marked Complete today.
+Attached pictures
+ts-full-light-figure-55.png
+[img]
+ts-full-light-figure-56.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - The card's WO Hours and the Totals row's WO Hours both read 2.25.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006399 [Untested] The Totals row covers the whole range before every row loads   (SV-14146, S11-R5, S11-R4, KD-MTS-TOTALS)
+PRE:
+- Sign in as "TP-S11-4 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - TP-S11-4 Ana has more clock records this month than fit on the first screen of the table (for example 60), some on work orders and some internal, (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+Attached pictures
+ts-full-light-figure-56.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Before scrolling, read the Totals row.
+ - Scroll to the bottom of the table so every row loads.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+Step 3:
+ - Totals shows WO Hours, Internal Hours and Total Hours for the whole month. Total Hours equals WO Hours plus Internal Hours. The card's WO Hours equals the Totals WO Hours.
+Step 4:
+ - The Totals figures do not change as more rows load.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006400 [Untested] Completed Hours matches Technician Production's Completed tab   (SV-14146, S11-R6, S11-R9)
+PRE:
+- Sign in as "TP-S11-5 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-5 Customer".
+ - Have work order 1 for "TP-S11-5 Customer" at this location with one approved line, "TP-S11-5 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-5 Ana clocked into "TP-S11-5 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-5 Line 1" is marked Complete today.
+ - Make sure Technician Production is set to this location only and Lines "All lines".
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S11-5 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click the Hours chip.
+ - Click "Tech time".
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+ - Completed Hours reads Tech Time 1.50 and Estimated Time 2.00.
+Step 3:
+ - The Reports menu opens.
+Step 4:
+ - Technician Production opens on Completed.
+Step 5:
+ - The Technician panel opens.
+Step 6:
+ - Only TP-S11-5 Ana is selected.
+Step 7:
+ - TP-S11-5 Ana's Estimated Hrs reads 2.00, as on the card.
+Step 8:
+ - The Hours panel opens.
+Step 9:
+ - TP-S11-5 Ana's Tech Hrs reads 1.50, as on the card.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006401 [Untested] Invoiced Hours matches Technician Production's Invoiced tab   (SV-14146, S11-R7)
+PRE:
+- Sign in as "TP-S11-6 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-6 Customer".
+ - Have work order 1 for "TP-S11-6 Customer" at this location with one approved line, "TP-S11-6 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-6 Ana clocked into "TP-S11-6 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-6 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+ - Make sure Technician Production is set to this location only and Lines "All lines".
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+ - Invoiced Hours reads Tech Time 1.50 and Estimated Time 2.00.
+Step 3:
+ - The Reports menu opens.
+Step 4:
+ - Technician Production opens.
+Step 5:
+ - On Invoiced, TP-S11-6 Ana's Estimated Hrs reads 2.00, as on the card.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006402 [Untested] A Tech view user sees only Tech Time rows   (SV-14146, S11-R8)
+PRE:
+- Sign in as "TP-S11-7 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Tech view'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-7 Customer".
+ - Have work order 1 for "TP-S11-7 Customer" at this location with one approved line, "TP-S11-7 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-7 Ana clocked into "TP-S11-7 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-7 Line 1" is marked Complete today.
+Attached pictures
+ts-tech-view-figure-59.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - Completed Hours and Invoiced Hours each show one row, "Tech Time". There is no "Estimated Time" row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006403 [Untested] Every figure has two decimals and zero reads 0.00   (SV-14146, S11-R10)
+PRE:
+- Sign in as "TP-S11-8 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-8 Customer".
+ - Have work order 1 for "TP-S11-8 Customer" at this location with one approved line, "TP-S11-8 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-8 Ana clocked into "TP-S11-8 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-8 Line 1" is marked Complete today.
+ - Work order 1 is not invoiced.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - Every figure has two decimals.
+ - Invoiced Hours reads "0.00" on both rows, never blank.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006404 [Untested] Changing the Date Range updates every figure   (SV-14146, S11-R11)
+PRE:
+- Sign in as "TP-S11-9 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-9 Customer".
+ - Have work order 1 for "TP-S11-9 Customer" at this location with one approved line, "TP-S11-9 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-9 Ana clocked into "TP-S11-9 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-9 Line 1" is marked Complete today.
+ - TP-S11-9 Ana has no clocked, completed or invoiced work last month.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Click the Date Range chip.
+ - Click "Last month".
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+Step 3:
+ - The Date Range panel opens.
+Step 4:
+ - Every figure on the card now reads "0.00".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006405 [Untested] The card shows hours only and nothing on it can be clicked   (SV-14146, S11-R12, OOS-MTS)
+PRE:
+- Sign in as "TP-S11-10 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-10 Customer".
+ - Have work order 1 for "TP-S11-10 Customer" at this location with one approved line, "TP-S11-10 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-10 Ana clocked into "TP-S11-10 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-10 Line 1" is marked Complete today.
+Attached pictures
+ts-full-light-figure-55.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Hover over each heading and figure on the card.
+ - Click each heading and figure on the card.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - The card shows hours only: no dollars, icons or captions.
+Step 3:
+ - No tooltip shows.
+Step 4:
+ - Nothing opens.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006406 [Untested] The card shows a placeholder while loading, never old figures   (SV-14146, S11-R13)
+PRE:
+- Sign in as "TP-S11-11 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-11 Customer".
+ - Have work order 1 for "TP-S11-11 Customer" at this location with one approved line, "TP-S11-11 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-11 Ana clocked into "TP-S11-11 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-11 Line 1" is marked Complete today.
+ - TP-S11-11 Ana has no clocked, completed or invoiced work last month.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Click the Date Range chip.
+ - Click "Last month".
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+ - The card appears once the Clocked Hours have loaded.
+Step 3:
+ - The Date Range panel opens.
+Step 4:
+ - While the figures load each shows a loading placeholder; this month's figures never show for last month.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006407 [Untested] On a phone the card sections stack with dividers   (SV-14146, S11-R14)
+PRE:
+- Sign in as "TP-S11-12 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a phone, or a browser window about 390 px wide.
+ - Have a customer named "TP-S11-12 Customer".
+ - Have work order 1 for "TP-S11-12 Customer" at this location with one approved line, "TP-S11-12 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-12 Ana clocked into "TP-S11-12 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-12 Line 1" is marked Complete today.
+Attached pictures
+ts-phone-figure-58.png
+[img]
+STEPS:
+- Open the menu with the three-line icon at the top left.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The menu opens.
+Step 2:
+ - The three sections stack top to bottom with a divider line between them.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006408 [Untested] The card shows only the user's own hours and share   (SV-14146, S11-R15, S11-E2)
+PRE:
+- Sign in as "TP-S11-13 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S11-13 Ben": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S11-13 Customer".
+ - Have work order 1 for "TP-S11-13 Customer" at this location with one approved line, "TP-S11-13 Replace brake pads": Estimated time 3.00 hours, labor $360.00 and no parts.
+ - TP-S11-13 Ana clocked into "TP-S11-13 Replace brake pads" for exactly 2.00 hours and TP-S11-13 Ben clocked into "TP-S11-13 Replace brake pads" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S11-13 Replace brake pads" is marked Complete today.
+ - Have work order 2 for "TP-S11-13 Customer" at this location with one approved line, "TP-S11-13 Line 2": Estimated time 4.00 hours, labor $400.00 and no parts.
+ - TP-S11-13 Ben clocked into "TP-S11-13 Line 2" for exactly 4.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S11-13 Line 2" is marked Complete today.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - WO Hours reads 2.00 and Completed Estimated Time reads 2.00: TP-S11-13 Ana's share of the shared line only.
+ - None of TP-S11-13 Ben's hours are on the card.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006409 [Untested] Without a Work Orders view mode only Clocked Hours shows   (SV-14146, S11-N1)
+PRE:
+- Sign in as "TP-S11-14 Ana", a technician at this location whose staff record has Time Clock on, without 'Work orders → View mode → Full View' and 'Work orders → View mode → Tech view'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-14 Customer".
+ - Have work order 1 for "TP-S11-14 Customer" at this location with one approved line, "TP-S11-14 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-14 Ana clocked into "TP-S11-14 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-14 Line 1" is marked Complete today.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - The card shows the "Clocked Hours" section only.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006411 [Untested] With only one date picked the card and table keep the last range   (SV-14146, S11-N3)
+PRE:
+- Sign in as "TP-S11-16 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-16 Customer".
+ - Have work order 1 for "TP-S11-16 Customer" at this location with one approved line, "TP-S11-16 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-16 Ana clocked into "TP-S11-16 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-16 Line 1" is marked Complete today.
+ - TP-S11-16 Ana has no other clocked work this month.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Click the Date Range chip.
+ - Click one day of last month in the calendar.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - WO Hours on the card and in the Totals row read 2.25.
+Step 3:
+ - The Date Range panel opens.
+Step 4:
+ - Nothing is applied: the card and the table still show this month.
+Step 5:
+ - The Date Range chip still reads "This month".
+ - WO Hours on the card and in the Totals row still read 2.25.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006412 [Untested] A user without Time Clock cannot open My Timesheets   (SV-14146, S11-N4, KD-TIMECLOCK)
+PRE:
+- Sign in as a user whose staff record has Time Clock off.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click your name at the top right.
+EXPECTED:
+Step 1:
+ - The profile menu has no My Timesheets.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006413 [Untested] A clock running for less than 24 hours counts up to now   (SV-14146, S11-E1b)
+PRE:
+- Sign in as "TP-S11-18 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-18 Customer".
+ - Have work order 1 for "TP-S11-18 Customer" at this location with one approved line, "TP-S11-18 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-18 Ana clocked into "TP-S11-18 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-18 Line 1" is marked Complete today.
+ - TP-S11-18 Ana has no other clocked work this month.
+ - TP-S11-18 Ana clocked into "TP-S11-18 Line 1" again 30 minutes ago and has not clocked out.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Wait 12 minutes without clicking anything.
+ - Reload the page.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - The running clock-in is listed in the table.
+ - WO Hours on the card reads 2.25 plus the time since the clock-in: about 2.75 after 30 minutes.
+ - The Totals row shows the same WO Hours. Note the figure.
+Step 3:
+ - 12 minutes have passed.
+Step 4:
+ - WO Hours on the card and in the Totals row is about 0.20 higher than the figure you noted.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006414 [Untested] Switching location from My Timesheets goes to Work Orders   (SV-14146, S11-E3)
+PRE:
+- Sign in as "TP-S11-19 Ana", a technician at two locations, TP-S11-19 Location-A and TP-S11-19 Location-B whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Switch to TP-S11-19 Location-B (your name at the top right → the button under "Change Location:" → the location's name).
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+Step 3:
+ - Work Orders opens at TP-S11-19 Location-B; My Timesheets is not shown with TP-S11-19 Location-B's figures.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008066 [Untested] Picking two date ranges quickly shows the figures of the second one   (SV-14146, S11-R13, S11-R11, S11-R10)
+PRE:
+- Sign in as "TP-S11-20 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-20 Customer".
+ - Have work order 1 for "TP-S11-20 Customer" at this location with one approved line, "TP-S11-20 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-S11-20 Ana clocked into "TP-S11-20 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S11-20 Line 1" is marked Complete today.
+ - TP-S11-20 Ana has no clocked, completed or invoiced work last month.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Click the Date Range chip.
+ - Click "This year".
+ - Click the Date Range chip straight away.
+ - Click "Last month" at once.
+ - Wait 10 seconds without clicking anything.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens. On the card WO Hours reads 2.25, and under Completed Hours "Tech Time" reads 1.50 and "Estimated Time" reads 2.00.
+Step 3:
+ - The Date Range panel opens.
+Step 4:
+ - The figures start to load.
+Step 5:
+ - The Date Range panel opens.
+Step 6:
+ - The figures show a loading placeholder, or already read "0.00".
+Step 7:
+ - Every figure on the card reads "0.00", the figures of last month. The 2.25, 1.50 and 2.00 of this year do not come back.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008084 [Untested] Totals count only the hours inside the range of a clock-in over midnight   (SV-14146, S11-R5, S11-R4)
+PRE:
+- Sign in as "TP-S11-21 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-21 Customer".
+ - Have work order 1 for "TP-S11-21 Customer" at this location with one approved line, "TP-S11-21 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S11-21 Ana has one clock record on "TP-S11-21 Line 1" that starts yesterday at 11:00 PM and ends today at 1:00 AM, 2.00 hours in all (Reports → Timesheet Activities → New, with this Start and End).
+ - TP-S11-21 Ana has no other clock record yesterday or today.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Click the Date Range chip.
+ - Click "Today".
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+Step 3:
+ - The Date Range panel opens.
+Step 4:
+ - The clock-in is listed with its whole time, Total Hours 2.00 and WO Hours 2.00.
+ - The Totals row reads WO Hours 1.00 and Total Hours 1.00: only the hour after midnight.
+ - WO Hours on the card reads 1.00.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008085 [Untested] A forgotten clock-out is listed as Not counted and left out of the totals   (SV-14146, S11-E1, S11-E1a)
+PRE:
+- Sign in as "TP-S11-22 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-22 Customer".
+ - Have work order 1 for "TP-S11-22 Customer" at this location with one approved line, "TP-S11-22 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Have work order 2 for "TP-S11-22 Customer" at this location with one approved line, "TP-S11-22 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case over two days of the same month.
+ - TP-S11-22 Ana clocked into "TP-S11-22 Line 1" yesterday with Clock In in the top bar, and clocked out herself today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - Nobody edited that record: in Reports → Timesheet Activities it carries the "Forgotten" tag. Note its hours there (for example 25.50).
+ - TP-S11-22 Ana clocked into "TP-S11-22 Line 2" yesterday, before that, for exactly 2.25 hours (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - TP-S11-22 Ana has no other clocked work this month.
+Attached pictures
+ts_forgotten.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Point at the "Forgotten" tag.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - The "TP-S11-22 Line 1" clock-in is listed with the "Forgotten" tag. Its hours are struck through, with "Not counted" under them.
+ - WO Hours on the card and in the Totals row read 2.25: the forgotten hours are left out.
+Step 3:
+ - A tooltip reads "Forgotten clock-out: open more than 24 hours, not counted."
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008086 [Untested] A clock still open after 24 hours is listed as Not counted   (SV-14146, S11-E1, S11-E1a)
+PRE:
+- Sign in as "TP-S11-23 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-23 Customer".
+ - Have work order 1 for "TP-S11-23 Customer" at this location with one approved line, "TP-S11-23 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Have work order 2 for "TP-S11-23 Customer" at this location with one approved line, "TP-S11-23 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case over two days of the same month.
+ - TP-S11-23 Ana clocked into "TP-S11-23 Line 2" for exactly 2.25 hours yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - After that, TP-S11-23 Ana clocked into "TP-S11-23 Line 1" yesterday, more than 24 hours ago, and has not clocked out.
+ - TP-S11-23 Ana has no other clocked work this month.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - The "TP-S11-23 Line 1" clock-in is listed with the "Forgotten" tag. Its hours are struck through, with "Not counted" under them.
+ - WO Hours on the card and in the Totals row read 2.25.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008094 [Untested] My Timesheets counts a 26-hour entry typed in by hand, with no tag   (SV-13757, SV-14146, S4-E2, S11-E1)
+PRE:
+- Sign in as "TP-S11-24 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-24 Customer".
+ - Have work order 1 for "TP-S11-24 Customer" at this location with one approved line, "TP-S11-24 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case on the 4th of the month or later, so every time below falls in the same month.
+ - In Reports → Timesheet Activities, a manager clicked New and typed in one entry for TP-S11-24 Ana on "TP-S11-24 Line 1" that starts at 8:00 AM two days ago and ends at 10:00 AM yesterday, 26.00 hours in all.
+ - TP-S11-24 Ana has no other clocked work this month.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - The "TP-S11-24 Line 1" entry is listed with no "Forgotten" tag. Its hours read 26.00, not struck through, with no "Not counted".
+ - WO Hours on the card and in the Totals row read 26.00.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008095 [Untested] My Timesheets counts a forgotten clock-out again once it is corrected   (SV-13757, SV-14146, S4-E2, S11-E1)
+PRE:
+- Sign in as "TP-S11-25 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S11-25 Customer".
+ - Have work order 1 for "TP-S11-25 Customer" at this location with one approved line, "TP-S11-25 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case on the 4th of the month or later, so every time below falls in the same month.
+ - TP-S11-25 Ana clocked into "TP-S11-25 Line 1" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - After that, in Reports → Timesheet Activities, a manager opened that entry with Edit timesheet and moved its Start one hour earlier, so it is now longer than before. Note its new hours there (for example 26.50).
+ - TP-S11-25 Ana has no other clocked work this month.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - The "TP-S11-25 Line 1" entry is listed with no "Forgotten" tag. Its hours are not struck through and there is no "Not counted".
+ - WO Hours on the card and in the Totals row read the new hours you noted.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008152 [Untested] With Technician Production switched off, My Timesheets shows no summary card   (SV-14146, S11-R1)
+PRE:
+- Sign in as the administrator of a second organization, made as below; its role Admin has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name "TP-S11-27 Organization" and Work Order Start Number 1, then click Register.
+ - Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.
+ - Make its first location: click New Location, fill Name "TP-S11-27 Location", Shop Id "T1", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.
+ - The on/off switch of Technician Production is off for this new organization. It was turned on only for the main test shop.
+ - Make a department in it (Settings → Departments → New Department): a new organization has none.
+ - In Settings → Staff, on your own row, click "0 Department", pick that department in Select Department, click "Enroll" and close the window.
+ - On the same row click the pencil icon, choose "TP-S11-27 Location" in Location, turn Time Clock on and click "Save & Close". ShopView then signs you out: sign in again as the same administrator. My Timesheets is now in your profile menu.
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens, with its Date Range chip and its table.
+ - No summary card with WO Hours, Completed Hours and Invoiced Hours shows above the table.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY

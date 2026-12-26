@@ -1,0 +1,1143 @@
+##### 10006357 [Untested] The three-dot menu offers four downloads   (SV-13761, S8-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+x_menu.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu offers "Download Summary (PDF)", "Download Expanded View (PDF)", "Download Summary (CSV)" and "Download Expanded View (CSV)".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006358 [Untested] The Summary PDF holds technician rows and Totals with the screen's figures   (SV-13761, S8-R2, S8-R3, S8-R5, S8-R8, S8-R14, S8-R19, MSG-2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-2 Ana", "TP-S8-2 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-2 Customer".
+ - Have work order 1 for "TP-S8-2 Customer" at this location with one approved line, "TP-S8-2 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-2 Ana clocked into "TP-S8-2 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-2 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-2 Customer" at this location with one approved line, "TP-S8-2 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-2 Ben clocked into "TP-S8-2 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-2 Line 2" is marked Complete today.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+Attached pictures
+x_pdf_completed_summary-1.png
+[img]
+x_pdf_invoiced_summary-1.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A toast shows "Success" with "Data exported successfully." and a PDF downloads.
+Step 5:
+ - The PDF is titled "Technician Production Report" and is landscape.
+ - It holds the TP-S8-2 Ana row, the TP-S8-2 Ben row and Totals with the same figures as the screen, and no line rows.
+ - It has no Date, Work Order, Customer, WO Line, Location or Billed Labor Rate column.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006359 [Untested] The Expanded PDF holds every line under its technician   (SV-13761, S8-R2, S8-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-3 Ana", "TP-S8-3 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-3 Customer".
+ - Have work order 1 for "TP-S8-3 Customer" at this location with one approved line, "TP-S8-3 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-3 Ana clocked into "TP-S8-3 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-3 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-3 Customer" at this location with one approved line, "TP-S8-3 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-3 Ben clocked into "TP-S8-3 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-3 Line 2" is marked Complete today.
+Attached pictures
+x_pdf_completed_expanded-1.png
+[img]
+x_csv_expanded.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - "TP-S8-3 Line 1" is under TP-S8-3 Ana and "TP-S8-3 Line 2" under TP-S8-3 Ben, with the same figures as the screen when expanded.
+ - The number column is headed "Work Order" and shows each work order's location-prefixed number.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006360 [Untested] The Expanded CSV on Invoiced shows the Invoice column   (SV-13761, S8-R4, S8-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-4 Ana", "TP-S8-4 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-4 Customer".
+ - Have work order 1 for "TP-S8-4 Customer" at this location with one approved line, "TP-S8-4 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-4 Ana clocked into "TP-S8-4 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-4 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-4 Customer" at this location with one approved line, "TP-S8-4 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-4 Ben clocked into "TP-S8-4 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-4 Line 2" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+ - Work order 2 is invoiced today (status Invoiced).
+Attached pictures
+x_pdf_invoiced_summary-1.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - The menu opens.
+Step 5:
+ - A CSV downloads.
+Step 6:
+ - The number column is headed "Invoice" and shows each line's location-prefixed invoice number.
+ - The money columns are headed "Labor Invoiced" and "Parts Invoiced".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006361 [Untested] An export follows the screen's filters, sort and shown columns   (SV-13761, S8-R3, S8-R4, S8-R9)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-5 Ana", "TP-S8-5 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-5 Customer".
+ - Have work order 1 for "TP-S8-5 Customer" at this location with one approved line, "TP-S8-5 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-5 Ana clocked into "TP-S8-5 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-5 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-5 Customer" at this location with one approved line, "TP-S8-5 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-5 Ben clocked into "TP-S8-5 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-5 Line 2" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Hours chip.
+ - Click "Tech time".
+ - Click Column Selection.
+ - Turn off Labor Delta.
+ - Press Escape to close the panel.
+ - Click the Subtotal column header.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Hours panel opens.
+Step 4:
+ - The hours column reads "Tech Hrs".
+Step 5:
+ - The Column Selection list opens.
+Step 6:
+ - Labor Delta disappears.
+Step 7:
+ - The list closes.
+Step 8:
+ - The table sorts by Subtotal, TP-S8-5 Ana first.
+Step 9:
+ - The menu opens.
+Step 10:
+ - A CSV downloads.
+Step 11:
+ - The CSV has a "Tech Hrs" column and no Labor Delta column, with the rest in the screen's order.
+ - TP-S8-5 Ana's row comes before TP-S8-5 Ben's, as on screen.
+ - Its header lines include "Hours: Tech time".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006362 [Untested] Location is in the Expanded export only when it covers several locations   (SV-13761, S8-R6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S8-6 Location-A and TP-S8-6 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-6 Ana", "TP-S8-6 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-6 Customer".
+ - Have work order 1 for "TP-S8-6 Customer" at this location with one approved line, "TP-S8-6 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-6 Ana clocked into "TP-S8-6 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-6 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-6 Customer" at this location with one approved line, "TP-S8-6 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-6 Ben clocked into "TP-S8-6 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-6 Line 2" is marked Complete today.
+Attached pictures
+c_loc.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - It has no Location column.
+Step 6:
+ - The Location panel opens.
+Step 7:
+ - Both locations are selected.
+Step 8:
+ - The Location column shows.
+Step 9:
+ - The menu opens.
+Step 10:
+ - A second CSV downloads.
+Step 11:
+ - It has a Location column.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006363 [Untested] Unassigned is the first row in an export, then Deleted technician   (SV-13761, S8-R7)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-7 Ana", "TP-S8-7 Dan": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-7 Customer".
+ - Have work order 1 for "TP-S8-7 Customer" at this location with one approved line, "TP-S8-7 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-7 Ana clocked into "TP-S8-7 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-7 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-7 Customer" at this location with one approved line, "TP-S8-7 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - "TP-S8-7 Line 2" is assigned to nobody and nobody clocked it.
+ - "TP-S8-7 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-S8-7 Customer" at this location with one approved line, "TP-S8-7 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Only TP-S8-7 Dan is assigned to "TP-S8-7 Line 3", and nobody clocks into it.
+ - "TP-S8-7 Line 3" is marked Complete today.
+ - After that work, the staff record of TP-S8-7 Dan was deleted (Settings → Staff, Delete).
+Attached pictures
+g_deleted_lines.png
+[img]
+g_deleted_filter.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - The rows read "Unassigned", then "Deleted technician", then TP-S8-7 Ana, labelled as on screen.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006364 [Untested] Export header lines name the range, tab, hours, lines and locations   (SV-13761, S8-R9, S8-R12)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.
+ - Have technicians "TP-S8-8 Ana", "TP-S8-8 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-8 Customer".
+ - Have work order 1 for "TP-S8-8 Customer" at this location with one approved line, "TP-S8-8 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-8 Ana clocked into "TP-S8-8 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-8 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-8 Customer" at this location with one approved line, "TP-S8-8 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-8 Ben clocked into "TP-S8-8 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-8 Line 2" is marked Complete today.
+Attached pictures
+x_pdf_completed_summary-1.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - The header lines read, in order: "Date Range:" with this month's first and last day (in January 2026 it would read "Date Range: Jan 1, 2026 - Jan 31, 2026"), "Tab: Completed", "Hours: Estimated time", "Lines: All lines", then the Locations line naming this location.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006365 [Untested] A narrowed Technician filter adds a Technicians line   (SV-13761, S8-R10, S8-R13)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-9 Ana", "TP-S8-9 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-9 Customer".
+ - Have work order 1 for "TP-S8-9 Customer" at this location with one approved line, "TP-S8-9 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-9 Ana clocked into "TP-S8-9 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-9 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-9 Customer" at this location with one approved line, "TP-S8-9 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-9 Ben clocked into "TP-S8-9 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-9 Line 2" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S8-9 Ben selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens with every technician selected.
+Step 4:
+ - Only TP-S8-9 Ben is selected.
+Step 5:
+ - The table shows only the TP-S8-9 Ben row and the Totals row.
+Step 6:
+ - The menu opens.
+Step 7:
+ - A CSV downloads.
+Step 8:
+ - After the Lines line the header has a "Technicians:" line naming TP-S8-9 Ben only.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006366 [Untested] A narrowed Labor Rate filter adds a Labor Rates line   (SV-13761, S8-R11)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-10 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-10 Customer".
+ - Have a labor rate named "TP-S8-10 Rate-B" at $100.00 per hour at this location.
+ - Have a labor rate named "TP-S8-10 Rate-A" at $150.00 per hour at this location.
+ - Have a labor rate named "TP-S8-10 Rate-C" at $90.00 per hour at this location.
+ - Have work order 1 for "TP-S8-10 Customer" at this location with one approved line, "TP-S8-10 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts, on labor rate TP-S8-10 Rate-B.
+ - TP-S8-10 Ana clocked into "TP-S8-10 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-10 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - Clear TP-S8-10 Rate-C.
+ - Press Escape to close the panel.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Labor Rate panel opens.
+Step 4:
+ - TP-S8-10 Rate-C is not selected.
+Step 5:
+ - The panel closes.
+Step 6:
+ - The menu opens.
+Step 7:
+ - A PDF downloads.
+Step 8:
+ - A "Labor Rates:" line lists "No labor rate" first, then TP-S8-10 Rate-A and TP-S8-10 Rate-B, and does not name TP-S8-10 Rate-C.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006367 [Untested] All locations in an export means every location the user can open   (SV-13761, S8-R12)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S8-11 Location-A and TP-S8-11 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-11 Ana", "TP-S8-11 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-11 Customer".
+ - Have work order 1 for "TP-S8-11 Customer" at this location with one approved line, "TP-S8-11 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-11 Ana clocked into "TP-S8-11 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-11 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-11 Customer" at this location with one approved line, "TP-S8-11 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-11 Ben clocked into "TP-S8-11 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-11 Line 2" is marked Complete today.
+ - The organization also has TP-S8-11 Location-C, which this user cannot open.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Location panel opens.
+Step 4:
+ - Both locations are selected.
+Step 5:
+ - The panel closes.
+Step 6:
+ - The menu opens.
+Step 7:
+ - A CSV downloads.
+Step 8:
+ - The last header line reads "Locations: All locations".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006368 [Untested] The CSV repeats the PDF's header lines word for word   (SV-13761, S8-R13)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-12 Ana", "TP-S8-12 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-12 Customer".
+ - Have work order 1 for "TP-S8-12 Customer" at this location with one approved line, "TP-S8-12 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-12 Ana clocked into "TP-S8-12 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-12 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-12 Customer" at this location with one approved line, "TP-S8-12 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-12 Ben clocked into "TP-S8-12 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-12 Line 2" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open both downloaded files.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - The menu opens.
+Step 6:
+ - A CSV downloads.
+Step 7:
+ - The header lines above the CSV's table read word for word as the PDF's.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006369 [Untested] The PDF shows bold rows, coloured Labor Delta and ELR per hour   (SV-13761, S8-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-13 Ana", "TP-S8-13 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-13 Customer".
+ - Have work order 1 for "TP-S8-13 Customer" at this location with one approved line, "TP-S8-13 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-13 Ana clocked into "TP-S8-13 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-13 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-13 Customer" at this location with one approved line, "TP-S8-13 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-13 Ben clocked into "TP-S8-13 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-13 Line 2" is marked Complete today.
+Attached pictures
+x_pdf_completed_expanded-1.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - Technician rows and the Subtotal column are bold.
+ - TP-S8-13 Ana's Labor Delta +0.50 is green and TP-S8-13 Ben's -0.50 is red.
+ - ELR reads like $133.33/hr.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006370 [Untested] The CSV holds plain numbers with signed Labor Delta   (SV-13761, S8-R15)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-14 Ana", "TP-S8-14 Ben", "TP-S8-14 Cal": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-14 Customer".
+ - Have work order 1 for "TP-S8-14 Customer" at this location with one approved line, "TP-S8-14 Line 1": Estimated time 2.00 hours, labor $1500.00 and parts $50.00.
+ - TP-S8-14 Ana clocked into "TP-S8-14 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-14 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-14 Customer" at this location with one approved line, "TP-S8-14 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-14 Ben clocked into "TP-S8-14 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-14 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-S8-14 Customer" at this location with one approved line, "TP-S8-14 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-14 Cal clocked into "TP-S8-14 Line 3" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-14 Line 3" is marked Complete today.
+Attached pictures
+x_csv_summary.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - TP-S8-14 Ana's Labor Earned reads 1500.00 with no "$" and no thousands separator; ELR reads 1000.00 with no "/hr".
+ - Labor Delta reads +0.50 for TP-S8-14 Ana, -0.50 for TP-S8-14 Ben and 0.00 for TP-S8-14 Cal.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006371 [Untested] In the CSV a figure with no value is an empty cell   (SV-13761, S8-R16)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-15 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-15 Customer".
+ - Have work order 1 for "TP-S8-15 Customer" at this location with one approved line, "TP-S8-15 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - "TP-S8-15 Line 1" is assigned to TP-S8-15 Ana and nobody clocked it.
+ - "TP-S8-15 Line 1" is marked Complete today.
+Attached pictures
+x_csv_expanded.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - "TP-S8-15 Line 1"'s ELR cell is empty (the screen shows a dash).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006372 [Untested] Exports trim spaces around text values   (SV-13761, S8-R17)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-16 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named " TP-S8-16 Spaced Customer " (with two spaces before and after the name).
+ - Have work order 1 for "TP-S8-16 Spaced Customer" at this location with one approved line, "TP-S8-16 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-16 Ana clocked into "TP-S8-16 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-16 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - The Customer cell reads the name with no spaces before or after it, as the screen shows it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006373 [Untested] File names carry the preset or the custom dates   (SV-13761, S8-R18)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Run this test on the 2nd day of the month or later, so the start and end dates differ.
+ - Have technicians "TP-S8-17 Ana", "TP-S8-17 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-17 Customer".
+ - Have work order 1 for "TP-S8-17 Customer" at this location with one approved line, "TP-S8-17 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-17 Ana clocked into "TP-S8-17 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-17 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-17 Customer" at this location with one approved line, "TP-S8-17 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-17 Ben clocked into "TP-S8-17 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-17 Line 2" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Click the Date chip.
+ - Click the first day of this month in the calendar.
+ - Click today's date in the calendar.
+ - Click "Apply".
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - The file is named technician-production-summary-this_month.pdf.
+Step 5:
+ - The Date panel opens.
+Step 6:
+ - The start date is set.
+Step 7:
+ - The end date is set.
+Step 8:
+ - The range is applied.
+Step 9:
+ - The menu opens.
+Step 10:
+ - The file is named technician-production-expanded- followed by the start and end dates and .csv (for example, for February 2026, technician-production-expanded-2026-02-01_2026-02-28.csv).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006374 [Untested] The success toast fades after 5 seconds   (SV-13761, S8-R19, MSG-2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S8-18 Ana", "TP-S8-18 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-18 Customer".
+ - Have work order 1 for "TP-S8-18 Customer" at this location with one approved line, "TP-S8-18 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-S8-18 Ana clocked into "TP-S8-18 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-18 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-18 Customer" at this location with one approved line, "TP-S8-18 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-18 Ben clocked into "TP-S8-18 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S8-18 Line 2" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A toast shows "Success" with "Data exported successfully." and fades after about 5 seconds.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006375 [Untested] A running export shows a spinner and cannot be clicked again   (SV-13761, S8-R20)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location with about a year of work, so an export takes a few seconds.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Click the same menu item again while it runs.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The report shows last year.
+Step 5:
+ - The menu opens.
+Step 6:
+ - The menu item shows a spinner while the file is made.
+Step 7:
+ - Nothing happens: only one file downloads.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006376 [Untested] An export with no rows makes no file and warns   (SV-13761, S8-N1, MSG-3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure nothing was finished or invoiced at this location next month (pick a month with no work).
+Attached pictures
+g_empty.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - With the arrow beside the month, show next month in the calendar.
+ - Click the first day of next month.
+ - Click the last day of next month.
+ - Click "Apply".
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The calendar shows next month.
+Step 5:
+ - The start date is set.
+Step 6:
+ - The end date is set.
+Step 7:
+ - The table shows "No record matches these filters".
+Step 8:
+ - The menu opens.
+Step 9:
+ - No file downloads. A warning toast shows "Empty export" with "Export didn't yield any results" and fades after about 5 seconds.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006377 [Untested] A PDF over 1,000 rows is refused   (SV-13761, S8-N2, MSG-4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location with about a year of work (well over 1,000 technician and line rows when expanded).
+Attached pictures
+x_expanded_cap.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The report shows last year.
+Step 5:
+ - The menu opens.
+Step 6:
+ - No file downloads. A red toast shows "This report is too large for PDF. Export it as CSV, or narrow the filters, then try again." and fades after about 5 seconds.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006379 [Untested] The Expanded CSV starts with Unassigned, then Deleted technician   (SV-13761, S8-R7, S8-R2, S8-R4a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location where no other line without a technician and no line of another deleted technician was completed this month (a location made for this test, if yours has one).
+ - Have technicians "TP-S8-23 Ana", "TP-S8-23 Dan": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S8-23 Customer".
+ - Have work order 1 for "TP-S8-23 Customer" at this location with one approved line, "TP-S8-23 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-23 Ana clocked into "TP-S8-23 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-23 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S8-23 Customer" at this location with one approved line, "TP-S8-23 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - "TP-S8-23 Line 2" is assigned to nobody and nobody clocked it.
+ - "TP-S8-23 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-S8-23 Customer" at this location with one approved line, "TP-S8-23 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Only TP-S8-23 Dan is assigned to "TP-S8-23 Line 3", and nobody clocks into it.
+ - "TP-S8-23 Line 3" is marked Complete today.
+ - After that work, the staff record of TP-S8-23 Dan was deleted (Settings → Staff, Delete).
+Attached pictures
+x_csv_expanded.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - Below the header lines, the first technician row reads "Unassigned", followed by "TP-S8-23 Line 2".
+ - The next technician row reads "Deleted technician", followed by "TP-S8-23 Line 3", then TP-S8-23 Ana's row and "TP-S8-23 Line 1".
+ - Each line row carries the name of its own group in the Technician column: "Unassigned" on "TP-S8-23 Line 2", "Deleted technician" on "TP-S8-23 Line 3" and TP-S8-23 Ana on "TP-S8-23 Line 1".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008080 [Untested] The Expanded CSV repeats the technician and gives each line a Clock Status   (SV-13761, S8-R4a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-24 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-24 Customer".
+ - Have work order 1 for "TP-S8-24 Customer" at this location with one approved line, "TP-S8-24 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - Have work order 2 for "TP-S8-24 Customer" at this location with one approved line, "TP-S8-24 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Have work order 3 for "TP-S8-24 Customer" at this location with one approved line, "TP-S8-24 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case over two days of the same month.
+ - TP-S8-24 Ana clocked into "TP-S8-24 Line 1" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - Nobody edited that record: in Reports → Timesheet Activities it carries the "Forgotten" tag. Note its hours there (for example 25.50).
+ - TP-S8-24 Ana clocked into "TP-S8-24 Line 2" yesterday, before that, for exactly 1.00 hours (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-24 Line 3" is assigned to TP-S8-24 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+Attached pictures
+x_csv_expanded.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - All three lines under TP-S8-24 Ana carry TP-S8-24 Ana in the Technician column.
+ - In Clock Status, "TP-S8-24 Line 1" reads "Forgotten", "TP-S8-24 Line 2" is empty and "TP-S8-24 Line 3" reads "Not clocked".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008081 [Untested] The Expanded PDF prints Forgotten and Not clocked as plain text   (SV-13761, S8-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-25 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-25 Customer".
+ - Have work order 1 for "TP-S8-25 Customer" at this location with one approved line, "TP-S8-25 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - Have work order 2 for "TP-S8-25 Customer" at this location with one approved line, "TP-S8-25 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Have work order 3 for "TP-S8-25 Customer" at this location with one approved line, "TP-S8-25 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case over two days of the same month.
+ - TP-S8-25 Ana clocked into "TP-S8-25 Line 1" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - Nobody edited that record: in Reports → Timesheet Activities it carries the "Forgotten" tag. Note its hours there (for example 25.50).
+ - TP-S8-25 Ana clocked into "TP-S8-25 Line 2" yesterday, before that, for exactly 1.00 hours (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-25 Line 3" is assigned to TP-S8-25 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - In the Technician column, "TP-S8-25 Line 1" reads "Forgotten" and "TP-S8-25 Line 3" reads "Not clocked", as plain text with no colored box.
+ - TP-S8-25 Ana's name is on her own row only, not on each line.
+ - There is no Clock Status column.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008082 [Untested] The Summary CSV has no Clock Status column   (SV-13761, S8-R4a, S8-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-26 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-26 Customer".
+ - Have work order 1 for "TP-S8-26 Customer" at this location with one approved line, "TP-S8-26 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - Have work order 2 for "TP-S8-26 Customer" at this location with one approved line, "TP-S8-26 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Have work order 3 for "TP-S8-26 Customer" at this location with one approved line, "TP-S8-26 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case over two days of the same month.
+ - TP-S8-26 Ana clocked into "TP-S8-26 Line 1" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - Nobody edited that record: in Reports → Timesheet Activities it carries the "Forgotten" tag. Note its hours there (for example 25.50).
+ - TP-S8-26 Ana clocked into "TP-S8-26 Line 2" yesterday, before that, for exactly 1.00 hours (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-26 Line 3" is assigned to TP-S8-26 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - There is no Clock Status column.
+ - TP-S8-26 Ana has one row, and none of her lines is listed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008083 [Untested] A PDF with seven columns or fewer is portrait   (SV-13761, S8-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have a technician "TP-S8-27 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-27 Customer".
+ - Have work order 1 for "TP-S8-27 Customer" at this location with one approved line, "TP-S8-27 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S8-27 Ana clocked into "TP-S8-27 Line 1" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-27 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Open the downloaded file.
+ - Go back to the report.
+ - Click Column Selection.
+ - Turn off Labor Delta.
+ - Press Escape to close the panel.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Open the second file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - It has eight columns, Technician to Subtotal, and is landscape.
+Step 6:
+ - The report shows.
+Step 7:
+ - The Column Selection list opens.
+Step 8:
+ - Labor Delta disappears.
+Step 9:
+ - The list closes.
+Step 10:
+ - The menu opens.
+Step 11:
+ - A second PDF downloads.
+Step 12:
+ - It has seven columns and is portrait.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008093 [Untested] Exports show no Forgotten for a typed entry or a corrected one   (SV-13757, SV-13761, S4-E2, S8-R4a, S8-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-28 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-28 Customer".
+ - Have work order 1 for "TP-S8-28 Customer" at this location with one approved line, "TP-S8-28 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Have work order 2 for "TP-S8-28 Customer" at this location with one approved line, "TP-S8-28 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case on the 4th of the month or later, so every time below falls in the same month.
+ - In Reports → Timesheet Activities, a manager clicked New and typed in one entry for TP-S8-28 Ana on "TP-S8-28 Line 1" that starts at 8:00 AM two days ago and ends at 10:00 AM yesterday, 26.00 hours in all.
+ - TP-S8-28 Ana clocked into "TP-S8-28 Line 2" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - After that, in Reports → Timesheet Activities, a manager opened that entry with Edit timesheet and moved its Start one hour earlier, so it is now longer than before. Note its new hours there (for example 26.50).
+ - Both lines are marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+ - Go back to the report.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+ - Open the second file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - Clock Status is empty for both "TP-S8-28 Line 1" and "TP-S8-28 Line 2".
+Step 6:
+ - The report shows.
+Step 7:
+ - The menu opens.
+Step 8:
+ - A PDF downloads.
+Step 9:
+ - Neither "TP-S8-28 Line 1" nor "TP-S8-28 Line 2" reads "Forgotten" in the Technician column.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008103 [Untested] The Expanded CSV shows a number as saved when there is no Shop Id   (SV-13759, SV-13761, S6-R9a, S8-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View' and 'Work orders → View mode → Full View', at "TP-S8-29 Location".
+ - Have a location "TP-S8-29 Location" whose "Shop Id" field is empty (Settings → Locations → New Location).
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-29 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-29 Customer".
+ - Have work order 1 for "TP-S8-29 Customer" at this location with one approved line, "TP-S8-29 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Note the number work order 1 shows on its own page: it has no location number after the first letter (for example "S-48008", not "S2-48008").
+ - TP-S8-29 Ana clocked into "TP-S8-29 Line 1" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-29 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+ - Go back to the report.
+ - Click the Invoiced tab.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the second file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - Under Work Order, "TP-S8-29 Line 1" shows the number you noted, with nothing added to it (for example "S-48008").
+Step 6:
+ - The report shows.
+Step 7:
+ - The Invoiced tab shows.
+Step 8:
+ - The menu opens.
+Step 9:
+ - A CSV downloads.
+Step 10:
+ - Under Invoice, "TP-S8-29 Line 1" shows the number the invoice shows on its own page, with nothing added to it (for example "S-48008").
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008104 [Untested] The Expanded PDF shows a number as saved when there is no Shop Id   (SV-13759, SV-13761, S6-R9a, S8-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View' and 'Work orders → View mode → Full View', at "TP-S8-30 Location".
+ - Have a location "TP-S8-30 Location" whose "Shop Id" field is empty (Settings → Locations → New Location).
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-30 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-30 Customer".
+ - Have work order 1 for "TP-S8-30 Customer" at this location with one approved line, "TP-S8-30 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Note the number work order 1 shows on its own page: it has no location number after the first letter (for example "S-48008", not "S2-48008").
+ - TP-S8-30 Ana clocked into "TP-S8-30 Line 1" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S8-30 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+ - Open the downloaded file.
+ - Go back to the report.
+ - Click the Invoiced tab.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+ - Open the second file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - Under Work Order, "TP-S8-30 Line 1" shows the number you noted, with nothing added to it (for example "S-48008").
+Step 6:
+ - The report shows.
+Step 7:
+ - The Invoiced tab shows.
+Step 8:
+ - The menu opens.
+Step 9:
+ - A PDF downloads.
+Step 10:
+ - Under Invoice, "TP-S8-30 Line 1" shows the number the invoice shows on its own page, with nothing added to it (for example "S-48008").
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY

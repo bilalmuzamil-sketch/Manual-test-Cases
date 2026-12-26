@@ -1,0 +1,581 @@
+##### 10006206 [Untested] The report opens on Completed with its default filters the first time   (SV-13755, SV-13756, S2-R1, S3-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location, which has more than one location in the organization.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a browser that has not opened Technician Production before (or clear this site's stored data), so the report opens on its first-time tab.
+Attached pictures
+f_open.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The Completed tab is selected.
+ - The chips read Date "This month", Hours "Estimated time" and Lines "All lines".
+ - The Technician and Labor Rate chips show every option selected.
+ - The Location chip shows only the location you are signed into.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006207 [Untested] Each credited technician gets one row with a bold name   (SV-13755, S2-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S2-2 Ana", "TP-S2-2 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-2 Customer".
+ - Have work order 1 for "TP-S2-2 Customer" at this location with one approved line, "TP-S2-2 Line 1": Estimated time 3.00 hours, labor $360.00 and parts $200.00.
+ - TP-S2-2 Ana clocked into "TP-S2-2 Line 1" for exactly 2.00 hours and TP-S2-2 Ben clocked into "TP-S2-2 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S2-2 Line 1" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The report shows one "TP-S2-2 Ana" row and one "TP-S2-2 Ben" row.
+ - Both names are bold.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006208 [Untested] A technician with no counted line has no row   (SV-13755, S2-N1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S2-3 Ana", "TP-S2-3 Cara": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-3 Customer".
+ - Have work order 1 for "TP-S2-3 Customer" at this location with one approved line, "TP-S2-3 Line 1": Estimated time 3.00 hours, labor $360.00 and parts $200.00.
+ - TP-S2-3 Ana clocked into "TP-S2-3 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S2-3 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S2-3 Customer" with one approved line, "TP-S2-3 Line 2", that TP-S2-3 Cara clocked into for exactly 1.00 hour today; the line is not marked Complete and the work order is not invoiced.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The TP-S2-3 Ana row shows.
+ - There is no TP-S2-3 Cara row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006209 [Untested] A line nobody clocked or was assigned to goes on the Unassigned row   (SV-13755, SV-13757, S2-R3, S2-R6, S4-R3, KD-UNASSIGNED)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-S2-4 Customer".
+ - Have work order 1 for "TP-S2-4 Customer" at this location with one approved line, "TP-S2-4 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-S2-4 Line 1" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+e_all.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the Unassigned row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - An "Unassigned" row is the first row of the table, in bold, and its name is not a link.
+Step 3:
+ - "TP-S2-4 Line 1" is listed under Unassigned with Estimated Hrs 2.00 and the "Not clocked" tag.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006210 [Untested] Unassigned stays first whatever the sort   (SV-13755, SV-13760, S2-R3, S7-R15)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S2-5 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S2-5 Customer".
+ - Have work order 1 for "TP-S2-5 Customer" at this location with one approved line, "TP-S2-5 Line 1": Estimated time 3.00 hours, labor $900.00 and no parts.
+ - TP-S2-5 Ana clocked into "TP-S2-5 Line 1" for exactly 3.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S2-5 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S2-5 Customer" at this location with one approved line, "TP-S2-5 Line 2": Estimated time 1.00 hours, labor $50.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-S2-5 Line 2" is marked Complete today.
+Attached pictures
+c_sort_1.png
+[img]
+c_sort_2.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Subtotal column header.
+ - Click the Subtotal column header again.
+ - Click the Technician column header.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - Unassigned is the first row.
+Step 3:
+ - The rows sort by Subtotal, high to low.
+ - Unassigned is still the first row, although its Subtotal ($50.00) is lower than TP-S2-5 Ana's ($900.00).
+Step 4:
+ - The rows sort by Subtotal, low to high.
+ - Unassigned is still the first row.
+Step 5:
+ - The technicians sort by name.
+ - Unassigned is still the first row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006211 [Untested] Work of every deleted technician merges onto one Deleted technician row   (SV-13755, S2-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location where no other deleted technician has a line completed this month (a location made for this test, if yours has one).
+ - Have technicians "TP-S2-6 Ana", "TP-S2-6 Dan", "TP-S2-6 Dee": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-6 Customer".
+ - Have work order 1 for "TP-S2-6 Customer" at this location with one approved line, "TP-S2-6 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - Only TP-S2-6 Dan is assigned to "TP-S2-6 Line 1", and nobody clocks into it.
+ - "TP-S2-6 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S2-6 Customer" at this location with one approved line, "TP-S2-6 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Only TP-S2-6 Dee is assigned to "TP-S2-6 Line 2", and nobody clocks into it.
+ - "TP-S2-6 Line 2" is marked Complete today.
+ - After that work, the staff records of TP-S2-6 Dan and TP-S2-6 Dee were deleted (Settings → Staff, Delete).
+Attached pictures
+g_deleted.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - One row named "Deleted technician" shows Estimated Hrs 3.00, Clocked Hrs 0.00 and Labor Earned $300.00 (the work of both).
+ - There is no TP-S2-6 Dan row and no TP-S2-6 Dee row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006212 [Untested] Deleted technician sits right after Unassigned with a bold name   (SV-13755, SV-13760, S2-R5, S2-R6, S7-R15)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S2-7 Aaron", "TP-S2-7 Dan": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-7 Customer".
+ - Have work order 1 for "TP-S2-7 Customer" at this location with one approved line, "TP-S2-7 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S2-7 Aaron clocked into "TP-S2-7 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S2-7 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S2-7 Customer" at this location with one approved line, "TP-S2-7 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Only TP-S2-7 Dan is assigned to "TP-S2-7 Line 2", and nobody clocks into it.
+ - "TP-S2-7 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-S2-7 Customer" at this location with one approved line, "TP-S2-7 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-S2-7 Line 3" is marked Complete today.
+ - After that work, the staff record of TP-S2-7 Dan was deleted (Settings → Staff, Delete).
+Attached pictures
+g_deleted.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Clocked Hrs column header.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The first row is "Unassigned", the second is "Deleted technician", and the TP-S2-7 Aaron row comes after them.
+ - Both names are bold, like every technician name.
+Step 3:
+ - The rows sort by Clocked Hrs, high to low.
+ - Unassigned (Clocked Hrs 0.00) is still first and Deleted technician still second, ahead of TP-S2-7 Aaron.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006213 [Untested] A deactivated technician keeps their own name on the report   (SV-13755, S2-R7, KD-DEACT)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S2-8 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S2-8 Customer".
+ - Have work order 1 for "TP-S2-8 Customer" at this location with one approved line, "TP-S2-8 Line 1": Estimated time 3.00 hours, labor $360.00 and parts $200.00.
+ - TP-S2-8 Ana clocked into "TP-S2-8 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S2-8 Line 1" is marked Complete today.
+ - After that work, TP-S2-8 Ana's staff record was deactivated (not deleted).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The work shows on a "TP-S2-8 Ana" row.
+ - It is not on the "Deleted technician" row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006214 [Untested] A technician row shows hours, delta, ELR, jobs and money correctly   (SV-13755, S2-R8, COL-HRS, COL-CLK, COL-LD, COL-ELR, COL-JOBS, COL-LAB, COL-PARTS, COL-SUB)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S2-9 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S2-9 Customer".
+ - Have work order 1 for "TP-S2-9 Customer" at this location with one approved line, "TP-S2-9 Line 1": Estimated time 3.00 hours, labor $360.00 and parts $200.00.
+ - TP-S2-9 Ana clocked into "TP-S2-9 Line 1" for exactly 2.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S2-9 Line 1" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click Column Selection.
+ - Turn on Jobs.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Column Selection list opens.
+Step 4:
+ - Jobs is checked.
+Step 5:
+ - The TP-S2-9 Ana row reads: Estimated Hrs 3.00, Clocked Hrs 2.50, Labor Delta +0.50 in green, ELR $144.00/hr (360.00 ÷ 2.50), Jobs 1, Labor Earned $360.00, Parts Earned $200.00, Subtotal $560.00 (360.00 + 200.00).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006215 [Untested] Labor Delta is red below zero and plain at zero   (SV-12778, COL-LD)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S2-10 Ana", "TP-S2-10 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-10 Customer".
+ - Have work order 1 for "TP-S2-10 Customer" at this location with one approved line, "TP-S2-10 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - TP-S2-10 Ana clocked into "TP-S2-10 Line 1" for exactly 4.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S2-10 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S2-10 Customer" at this location with one approved line, "TP-S2-10 Line 2": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - TP-S2-10 Ben clocked into "TP-S2-10 Line 2" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S2-10 Line 2" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - TP-S2-10 Ana's Labor Delta reads -1.00 in red (3.00 - 4.00).
+ - TP-S2-10 Ben's Labor Delta reads 0.00 in the normal text color (2.00 - 2.00), neither green nor red.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006216 [Untested] Hours show two decimals with no thousands separator   (SV-12778, COL-HRS, COL-LAB, COL-SUB)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S2-11 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S2-11 Customer".
+ - Have work order 1 for "TP-S2-11 Customer" at this location with one approved line, "TP-S2-11 Line 1": Estimated time 1234.50 hours, labor $1,234.56 and parts $1,000.00.
+ - TP-S2-11 Ana clocked into "TP-S2-11 Line 1" for exactly 8.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S2-11 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - TP-S2-11 Ana's Estimated Hrs reads 1234.50 (no comma).
+ - Labor Earned reads $1,234.56, Parts Earned $1,000.00 and Subtotal $2,234.56 (money keeps its comma).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006217 [Untested] Negative labor and ELR show in brackets with a minus sign   (SV-12778, COL-LAB, COL-ELR, COL-SUB)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S2-12 Ana", "TP-S2-12 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-12 Customer".
+ - Have work order 1 for "TP-S2-12 Customer" at this location with a first approved line, "TP-S2-12 Line 1": Estimated time 1.00 hours, labor $50.00 and no parts, with a $95.00 labor discount put on "TP-S2-12 Line 1", so the line bills -$45.00 labor.
+ - Work order 1 also has a second approved line, "TP-S2-12 Line 2", assigned to TP-S2-12 Ben: Estimated time 1.00 hours, labor $100.00 and no parts. Nobody clocks into it. It keeps the whole work order above $0.00; without it ShopView does not show the full negative amount.
+ - TP-S2-12 Ana clocked into "TP-S2-12 Line 1" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+ - "TP-S2-12 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - TP-S2-12 Ana's Labor Earned reads (-$45.00) and Subtotal (-$45.00).
+ - ELR reads (-$45.00)/hr.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006218 [Untested] The Totals row is bold and adds up the shown technicians   (SV-13755, S2-R9, S2-R10, SC-1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S2-13 Ana", "TP-S2-13 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-13 Customer".
+ - Have work order 1 for "TP-S2-13 Customer" at this location with one approved line, "TP-S2-13 Line 1": Estimated time 3.00 hours, labor $360.00 and parts $200.00.
+ - TP-S2-13 Ana clocked into "TP-S2-13 Line 1" for exactly 2.00 hours and TP-S2-13 Ben clocked into "TP-S2-13 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S2-13 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S2-13 Customer" at this location with one approved line, "TP-S2-13 Line 2": Estimated time 1.50 hours, labor $150.00 and parts $40.00.
+ - TP-S2-13 Ben clocked into "TP-S2-13 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S2-13 Line 2" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S2-13 Ana and TP-S2-13 Ben selected (clear every other technician).
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens with every technician selected.
+Step 4:
+ - Only TP-S2-13 Ana and TP-S2-13 Ben are selected.
+Step 5:
+ - The table shows the TP-S2-13 Ana row, the TP-S2-13 Ben row and a last row labeled "Totals" with every figure in bold.
+ - Totals Estimated Hrs reads 4.50 (TP-S2-13 Ana 2.00 + TP-S2-13 Ben 2.50).
+ - Totals Labor Earned reads $510.00, Parts Earned $240.00 and Subtotal $750.00 (each the sum of the two rows).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006219 [Untested] Totals ELR divides total labor by total clocked hours   (SV-13755, S2-R11)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S2-14 Ana", "TP-S2-14 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-14 Customer".
+ - Have work order 1 for "TP-S2-14 Customer" at this location with one approved line, "TP-S2-14 Line 1": Estimated time 1.00 hours, labor $300.00 and no parts.
+ - TP-S2-14 Ana clocked into "TP-S2-14 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S2-14 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S2-14 Customer" at this location with one approved line, "TP-S2-14 Line 2": Estimated time 3.00 hours, labor $100.00 and no parts.
+ - TP-S2-14 Ben clocked into "TP-S2-14 Line 2" for exactly 3.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S2-14 Line 2" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S2-14 Ana and TP-S2-14 Ben selected (clear every other technician).
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens with every technician selected.
+Step 4:
+ - Only TP-S2-14 Ana and TP-S2-14 Ben are selected.
+Step 5:
+ - TP-S2-14 Ana's ELR reads $300.00/hr and TP-S2-14 Ben's $33.33/hr.
+ - Totals ELR reads $100.00/hr: total labor $400.00 ÷ total Clocked Hrs 4.00. It is not the average of the two rows ($166.67).
+ - Totals Labor Delta reads 0.00: Totals Estimated Hrs 4.00 minus Totals Clocked Hrs 4.00.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006220 [Untested] Totals ELR shows a dash when nobody clocked any time   (SV-13755, S2-R11, T-DASH)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S2-15 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S2-15 Customer".
+ - Have work order 1 for "TP-S2-15 Customer" at this location with one approved line, "TP-S2-15 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - "TP-S2-15 Line 1" is assigned to TP-S2-15 Ana and nobody clocked it.
+ - "TP-S2-15 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S2-15 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens with every technician selected.
+Step 4:
+ - Only TP-S2-15 Ana is selected.
+Step 5:
+ - Totals Clocked Hrs reads 0.00.
+ - Totals ELR shows the long dash (—), not $0.00 and not blank.
+ - Totals Labor Delta reads +2.00.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006221 [Untested] Totals Jobs counts a work order shared by two technicians once   (SV-13755, S2-R12, COL-JOBS)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S2-16 Ana", "TP-S2-16 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-16 Customer".
+ - Have work order 1 for "TP-S2-16 Customer" at this location with one approved line, "TP-S2-16 Line 1": Estimated time 3.00 hours, labor $360.00 and parts $200.00.
+ - TP-S2-16 Ana clocked into "TP-S2-16 Line 1" for exactly 2.00 hours and TP-S2-16 Ben clocked into "TP-S2-16 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S2-16 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S2-16 Ana and TP-S2-16 Ben selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click Column Selection.
+ - Turn on Jobs.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens with every technician selected.
+Step 4:
+ - Only TP-S2-16 Ana and TP-S2-16 Ben are selected.
+Step 5:
+ - The TP-S2-16 Ana and TP-S2-16 Ben rows and the Totals row show.
+Step 6:
+ - The Column Selection list opens.
+Step 7:
+ - Jobs is checked.
+Step 8:
+ - TP-S2-16 Ana's Jobs reads 1 and TP-S2-16 Ben's Jobs reads 1.
+ - Totals Jobs reads 1, not 2: both worked the same work order.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006223 [Untested] With nothing counted there are no rows and no Totals row   (SV-13755, SV-13762, S2-N2, S9-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+g_empty.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - With the arrow beside the month, show next month in the calendar.
+ - Click the first day of next month.
+ - Click the last day of next month.
+ - Click "Apply".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The calendar shows next month.
+Step 5:
+ - The start date is set.
+Step 6:
+ - The end date is set.
+Step 7:
+ - No technician row and no Totals row show.
+ - The table reads "No record matches these filters".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006224 [Untested] A technician with only unclocked lines shows a dash in ELR   (SV-13755, S2-E1, T-DASH)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S2-19 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S2-19 Customer".
+ - Have work order 1 for "TP-S2-19 Customer" at this location with one approved line, "TP-S2-19 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - "TP-S2-19 Line 1" is assigned to TP-S2-19 Ana and nobody clocked it.
+ - "TP-S2-19 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - TP-S2-19 Ana's row reads Estimated Hrs 3.00, Clocked Hrs 0.00 and Labor Delta +3.00 in green.
+ - ELR shows the long dash (—).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008061 [Untested] A credited part is taken off the Totals row   (SV-13755, SV-13757, S4-R18, S2-R10)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S2-20 Ana", "TP-S2-20 Ben", "TP-S2-20 Cara": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S2-20 Customer".
+ - Have work order 1 for "TP-S2-20 Customer" at this location with one approved line, "TP-S2-20 Line 1": Estimated time 1.00 hours, no labor and parts $100.00.
+ - TP-S2-20 Ana clocked into "TP-S2-20 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - Have work order 2 for "TP-S2-20 Customer" at this location with a first approved line, "TP-S2-20 Line 2": Estimated time 1.00 hours, no labor, and one $100.00 part with a $117.61 discount on it (the part's three-dot menu → Add Part Fee / Discount), so the work order's parts net -$17.61.
+ - Work order 2 also has a second approved line, "TP-S2-20 Line 3", assigned to TP-S2-20 Cara: Estimated time 1.00 hours, labor $100.00 and no parts. Nobody clocks into it. It keeps the whole work order above $0.00; without it ShopView does not show the full negative amount.
+ - TP-S2-20 Ben clocked into "TP-S2-20 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S2-20 Line 1" and "TP-S2-20 Line 2" are marked Complete today.
+Attached pictures
+e_negative.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Click "Select all" to untick every technician.
+ - Tick TP-S2-20 Ana.
+ - Tick TP-S2-20 Ben.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens.
+Step 4:
+ - No technician is selected.
+Step 5:
+ - TP-S2-20 Ana is selected.
+Step 6:
+ - Only TP-S2-20 Ana and TP-S2-20 Ben are selected.
+Step 7:
+ - TP-S2-20 Ana's Parts Earned reads $100.00.
+ - TP-S2-20 Ben's Parts Earned reads (-$17.61).
+ - Totals Parts Earned reads $82.39 ($100.00 less $17.61).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006222 [Untested] A year of work at one location loads within 5 seconds   (SV-13755, S2-R13)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location holding about a year of finished work, about 8,600 counted lines (the size the PRD plans for; for example South Dallas Service Center, 12,326 lines last year).
+ - Have a stopwatch or a clock with seconds.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+ - Start the stopwatch as you close the panel with Escape.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - "Last year" is picked.
+Step 5:
+ - The table finishes showing the technician rows and the Totals row within 5 seconds.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY

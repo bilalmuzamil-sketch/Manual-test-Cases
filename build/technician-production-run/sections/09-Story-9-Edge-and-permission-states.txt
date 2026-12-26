@@ -1,0 +1,423 @@
+##### 10006380 [Untested] The empty state offers Clear all filters when a filter is narrowed   (SV-13762, S9-R1, S9-R2, MSG-1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S9-1 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S9-1 Customer".
+ - Have work order 1 for "TP-S9-1 Customer" at this location with one approved line, "TP-S9-1 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S9-1 Ana clocked into "TP-S9-1 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S9-1 Line 1" is marked Complete today.
+Attached pictures
+g_empty_filtered.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Click "Select all" to untick every technician.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens.
+Step 4:
+ - No technician is selected.
+Step 5:
+ - The table shows "No record matches these filters" and "Try changing filters to widen your results."
+ - A "Clear all filters" button shows.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006381 [Untested] The empty state has no Clear all filters when only the date differs   (SV-13762, S9-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure nothing was finished or invoiced at this location next month (pick a month with no work).
+Attached pictures
+g_empty.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - With the arrow beside the month, show next month in the calendar.
+ - Click the first day of next month.
+ - Click the last day of next month.
+ - Click "Apply".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The calendar shows next month.
+Step 5:
+ - The start date is set.
+Step 6:
+ - The end date is set.
+Step 7:
+ - The table shows "No record matches these filters". There is no "Clear all filters" button.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006382 [Untested] Clear all filters resets Lines, Technician, Labor Rate and Location only   (SV-13762, S9-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S9-3 Location-A and TP-S9-3 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S9-3 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S9-3 Customer".
+ - Have work order 1 for "TP-S9-3 Customer" at this location with one approved line, "TP-S9-3 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S9-3 Ana clocked into "TP-S9-3 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S9-3 Line 1" is marked Complete today.
+ - Have a labor rate named "TP-S9-3 Rate-A" at $100.00 per hour at this location.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the Hours chip.
+ - Click "Tech time".
+ - Click the Date chip.
+ - Click "Last month".
+ - Click the Lines chip.
+ - Click "Clocked lines only".
+ - Click the Labor Rate chip.
+ - In the Labor Rate list, leave only TP-S9-3 Rate-A selected.
+ - Press Escape to close the panel.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Click the Technician chip.
+ - Click "Select all" to untick every technician.
+ - Press Escape to close the panel.
+ - Click "Clear all filters".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - The Hours panel opens.
+Step 5:
+ - Hours reads Tech time.
+Step 6:
+ - The Date panel opens.
+Step 7:
+ - Date reads Last month.
+Step 8:
+ - The Lines panel opens.
+Step 9:
+ - Lines reads Clocked lines only.
+Step 10:
+ - The Labor Rate panel opens.
+Step 11:
+ - Only TP-S9-3 Rate-A is selected.
+Step 12:
+ - The panel closes.
+Step 13:
+ - The Location panel opens.
+Step 14:
+ - Both locations are selected.
+Step 15:
+ - The panel closes.
+Step 16:
+ - The Technician panel opens.
+Step 17:
+ - No technician is selected.
+Step 18:
+ - The empty state shows with "Clear all filters".
+Step 19:
+ - Lines is back on "All lines", every technician and every labor rate is selected, and Location is back on the active location only.
+ - The Invoiced tab, Tech time and Last month stay.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006383 [Untested] Work at a location the user cannot access never shows   (SV-13762, S9-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at TP-S9-4 Location-A only.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S9-4 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S9-4 Customer".
+ - TP-S9-4 Ana has a counted work order line finished today at TP-S9-4 Location-A (Estimated time 1.00 hours, labor $100.00) and another finished today at TP-S9-4 Location-C (Estimated time 2.00 hours, labor $200.00), a location this user cannot access.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The report opens. TP-S9-4 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00: the TP-S9-4 Location-C line is not counted.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - It holds only the TP-S9-4 Location-A line, with the same figures.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006384 [Untested] Switching location in the top bar keeps the tab and every filter   (SV-13762, S9-R5)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S9-5 Location-A and TP-S9-5 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S9-5 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S9-5 Customer".
+ - Have work order 1 for "TP-S9-5 Customer" at this location with one approved line, "TP-S9-5 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S9-5 Ana clocked into "TP-S9-5 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S9-5 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the Date chip.
+ - Click "Last month".
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Switch to TP-S9-5 Location-B (your name at the top right → the button under "Change Location:" → the location's name).
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - The Date panel opens.
+Step 5:
+ - Date reads Last month.
+Step 6:
+ - The Location panel opens.
+Step 7:
+ - Both locations are selected.
+Step 8:
+ - The panel closes.
+Step 9:
+ - The report stays on Invoiced, Last month, with both locations selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006385 [Untested] A deselected technician stays deselected after a location switch   (SV-13762, S9-R6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S9-6 Location-A and TP-S9-6 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S9-6 Ana", "TP-S9-6 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S9-6 Customer".
+ - TP-S9-6 Ana and TP-S9-6 Ben each have a counted work order line finished today at TP-S9-6 Location-A, and TP-S9-6 Ben also one at TP-S9-6 Location-B.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S9-6 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Switch to TP-S9-6 Location-B (your name at the top right → the button under "Change Location:" → the location's name).
+ - Switch back to TP-S9-6 Location-A (your name at the top right → the button under "Change Location:" → the location's name).
+ - Click the Technician chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens with every technician selected.
+Step 4:
+ - Only TP-S9-6 Ana is selected.
+Step 5:
+ - The table shows only the TP-S9-6 Ana row and the Totals row.
+Step 6:
+ - The report shows TP-S9-6 Location-B.
+Step 7:
+ - The report shows TP-S9-6 Location-A.
+Step 8:
+ - TP-S9-6 Ben is listed and still not selected; TP-S9-6 Ana is selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006386 [Untested] While the report loads the previous rows stay on screen   (SV-13762, S9-R7)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location with about a year of work, so the report takes a moment to load.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - This month's rows stay on screen, never a blank table, until last year's rows replace them.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006388 [Untested] A line reopened and completed again moves to its new date   (SV-13762, S9-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work order lines → Create & Edit', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Prepare this case over two days.
+ - Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.
+ - Have a technician "TP-S9-9 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S9-9 Customer".
+ - Have work order 1 for "TP-S9-9 Customer" at this location with one approved line, "TP-S9-9 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S9-9 Ana clocked into "TP-S9-9 Line 1" for exactly 1.00 hour yesterday, before it was marked Complete (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S9-9 Line 1" was marked Complete yesterday.
+ - Work order 1 is not invoiced.
+ - Have work order 1 open in a second browser tab.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S9-9 Ana row.
+ - Switch to the second tab.
+ - Click the "TP-S9-9 Line 1" row.
+ - Set Status to "Authorized".
+ - Click "Save & Close".
+ - Click the "TP-S9-9 Line 1" row.
+ - Set Status to "Complete".
+ - Click "Save & Close".
+ - Wait 30 seconds.
+ - Go back to the report tab.
+ - Reload the page.
+ - Click the chevron on the TP-S9-9 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-S9-9 Line 1" is dated yesterday.
+Step 4:
+ - Work order 1 shows.
+Step 5:
+ - The Edit Line dialog for "TP-S9-9 Line 1" opens.
+Step 6:
+ - Status reads "Authorized".
+Step 7:
+ - The dialog closes and "TP-S9-9 Line 1" is Authorized.
+Step 8:
+ - The Edit Line dialog for "TP-S9-9 Line 1" opens.
+Step 9:
+ - Status reads "Complete".
+Step 10:
+ - The dialog closes and "TP-S9-9 Line 1" is Complete again.
+Step 11:
+ - 30 seconds have passed.
+Step 12:
+ - The report shows.
+Step 13:
+ - The report shows.
+Step 14:
+ - "TP-S9-9 Line 1" is now dated today, listed once.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006387 [Untested] A date range over one year sent in a link is refused   (SV-13762, S9-N2, MSG-8)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - With the arrows beside the month and the year, show January 2025 in the calendar.
+ - Click January 1, 2025.
+ - With the arrow beside the year, show January 2026 in the calendar.
+ - Click January 1, 2026.
+ - Click "Apply".
+ - In the address bar, change the end date in the link to 2026-01-02.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The calendar shows January 2025.
+Step 5:
+ - The start date is set.
+Step 6:
+ - The calendar shows January 2026.
+Step 7:
+ - The end date is set.
+Step 8:
+ - The range is applied.
+Step 9:
+ - The link now asks for 367 days.
+Step 10:
+ - The report refuses the range with "Date range cannot be over one year."
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008065 [Untested] Clicking Invoiced then Completed quickly ends on the Completed rows   (SV-13762, SV-13756, S9-R7, S3-R4, S3-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location with about a year of work, so the report takes a moment to load.
+ - Have a technician "TP-S9-10 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S9-10 Customer".
+ - Have work order 1 for "TP-S9-10 Customer" at this location with one approved line, "TP-S9-10 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - TP-S9-10 Ana clocked into "TP-S9-10 Line 1" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S9-10 Line 1" is marked Complete today.
+ - Work order 1 is not invoiced.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "This year".
+ - Click the Invoiced tab.
+ - Click the Completed tab straight away, before the Invoiced rows arrive.
+ - Wait 10 seconds without clicking anything.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The report shows this year, with a TP-S9-10 Ana row whose Labor Earned reads $200.00.
+Step 5:
+ - The Invoiced tab starts to load.
+Step 6:
+ - The Completed tab is the active one, with its label in blue.
+Step 7:
+ - The TP-S9-10 Ana row still shows, with Labor Earned $200.00. That work order is not invoiced, so the row would be missing if the Invoiced rows had arrived last.
+ - The money headers still read "Labor Earned" and "Parts Earned".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008151 [Untested] With Technician Production switched off, the report cannot be found or opened   (SV-12778, SV-13754, S1-R1)
+PRE:
+- Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name "TP-S9-12 Organization" and Work Order Start Number 1, then click Register.
+ - Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.
+ - Make its first location: click New Location, fill Name "TP-S9-12 Location", Shop Id "T1", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.
+ - The on/off switch of Technician Production is off for this new organization. It was turned on only for the main test shop.
+STEPS:
+- Click Reports in the top menu.
+ - Open the address of the test site with /reports/technician-production at its end.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+ - Technician Production is not listed.
+ - The other reports of the Performance group are listed: "Sales", "Technician Efficiency", "Technician Utilization", "Advisor Analysis", "Shop Efficiency", "Work In Progress", "Sales By Customer" and "Sales By Representative".
+Step 2:
+ - Technician Production does not open. An error page shows instead.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY

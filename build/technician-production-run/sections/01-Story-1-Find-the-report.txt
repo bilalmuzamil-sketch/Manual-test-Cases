@@ -1,0 +1,162 @@
+##### 10006197 [Untested] Technician Production is third in the Performance group   (SV-13754, S1-R1, NO-OTHER)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use an organization whose Reports menu lists Internal Work Orders.
+Attached pictures
+f_menu_after.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+ - The Performance group lists, top to bottom: "Sales", "Technician Efficiency", "Technician Production", "Technician Utilization", "Advisor Analysis", "Shop Efficiency", "Work In Progress", "Sales By Customer", "Sales By Representative", "Internal Work Orders".
+ - Technician Production sits directly after Technician Efficiency, and Technician Utilization follows it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006198 [Untested] Performance keeps the same order without Internal Work Orders   (SV-13754, S1-R1)
+PRE:
+- Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name "TP-S1-8 Organization" and Work Order Start Number 1, then click Register.
+ - Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.
+ - Make its first location: click New Location, fill Name "TP-S1-8 Location", Shop Id "T1", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.
+ - Have a developer switch Technician Production on for this new organization: a new organization starts with it off, and the report does not show there until it is on.
+ - Change nothing else: the Reports menu of a new organization does not list Internal Work Orders.
+Attached pictures
+f_menu_after.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+ - The Performance group lists, top to bottom: "Sales", "Technician Efficiency", "Technician Production", "Technician Utilization", "Advisor Analysis", "Shop Efficiency", "Work In Progress", "Sales By Customer", "Sales By Representative".
+ - Internal Work Orders is not listed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006199 [Untested] The phone menu lists the Performance reports in the same order   (SV-13754, S1-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a phone, or a browser window narrower than 600 px, so the app shows its phone menu.
+ - Use an organization whose Reports menu lists Internal Work Orders.
+STEPS:
+- Open the app's phone menu.
+ - Open Reports in the phone menu.
+EXPECTED:
+Step 1:
+ - The phone menu opens.
+Step 2:
+ - The Performance group lists, top to bottom: "Sales", "Technician Efficiency", "Technician Production", "Technician Utilization", "Advisor Analysis", "Shop Efficiency", "Work In Progress", "Sales By Customer", "Sales By Representative", "Internal Work Orders".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006200 [Untested] Technician Production has its own briefcase-with-clock icon   (SV-13754, S1-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click Reports in the top menu.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+ - The icon beside Technician Production is a briefcase with a small clock.
+ - No other report in the menu uses that icon.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006201 [Untested] Selecting Technician Production opens the report with its title   (SV-13754, S1-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+f_open.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The page title reads "Technician Production".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006202 [Untested] The browser tab reads Technician Production - Report | ShopView   (SV-13754, S1-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The browser tab reads "Technician Production - Report | ShopView".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006203 [Untested] Hovering the info icon beside the title explains the report   (SV-13754, S1-R5)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+o_info.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Point at the info icon beside the title.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - A tooltip reads "Hours and sales per technician. Shared lines split by clocked time. Lines nobody clocked go to the assigned technician. Credits not included."
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006204 [Untested] Without Reports page access the report cannot be reached   (SV-13754, S1-N1, KD-PERM)
+PRE:
+- Sign in as a user whose role has access to Work Orders but not 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have the Technician Production page link, copied from the address bar by a user who can open the report.
+STEPS:
+- Open Work Orders from the top menu.
+ - Paste the Technician Production link into the address bar.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - Work Orders opens.
+ - Reports is not in the top menu.
+Step 2:
+ - The link is in the address bar.
+Step 3:
+ - The Technician Production report does not open, and no export menu for it can be reached.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006205 [Untested] Every shop has the report with no setting to turn on   (SV-12778, ROLL-ALL)
+PRE:
+- Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name "TP-S1-15 Organization" and Work Order Start Number 1, then click Register.
+ - Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.
+ - Make its first location: click New Location, fill Name "TP-S1-15 Location", Shop Id "T1", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.
+ - Change nothing else: nobody has changed any setting for this report in a new organization.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens and lists Technician Production under Performance.
+Step 2:
+ - The "Technician Production" report opens.
+Last checked against build v26.50.1-9c5014a (QA site sv13755) on 12/25/2026.
+AUTOMATION: HOLD - question 27 is with Chris Ward: will every shop have the report on release day? Can run when he has answered it

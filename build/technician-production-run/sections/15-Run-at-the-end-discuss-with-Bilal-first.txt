@@ -1,0 +1,57 @@
+##### 10006378 [Passed] A CSV over 50,000 rows is refused   (SV-13761, S8-N3, MSG-5)
+PRE:
+RUN THIS TEST AT THE END. Before you run it, discuss with Bilal what is needed to run it.
+ - Sign in as a user whose role has 'Page Access → Reports'.
+ - Work at the location "Test-SV-13755 Location C": click the name at the top right → the button under "Change Location:" → Test-SV-13755 Location C.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - The data is already on the test site: over 50,000 rows on the Completed tab for the year 2026 with every location chosen (50,613 on 12/26/2026). Do not add or delete any of it.
+ - After step 2, click the Date chip and pick This year (Last year if you run this in 2027). Then click the Location chip and choose every location, so that it reads All locations. Then go on with step 3.
+What the data is, in case the test site is ever emptied
+ - One row is one technician on one finished work order line, so a line shared by two technicians makes two rows.
+ - About 20,400 rows are the site's own. The other 30,000 are about 1,000 finished lines at Test-SV-13755 Location C, each shared by the 30 technicians Test-SV-13755 Load 01 to Test-SV-13755 Load 30.
+ - The build verification session added them in bulk; it takes about 6 minutes.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - No file downloads. The message "This report is too large to export. Narrow the date range or filters, then try again." shows.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006320 [Untested] Expand all on a year at one location shows within a second   (SV-13759, S6-R18)
+PRE:
+RUN THIS TEST AT THE END. Before you run it, discuss with Bilal what is needed to run it.
+ - Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location with about a year of work (about 8,600 lines). On the QA site, South Dallas Service Center has 12,326 lines last year.
+What is needed for this test
+ - No data has to be made: the location above already has enough lines.
+ - A way to measure the time from the click in step 5 until every line shows. One second is too short to judge by eye or with a stopwatch.
+ - Whoever runs the test decides how to measure it, after discussing it with Bilal.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+ - Click the chevron in the column header row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The report shows last year.
+Step 5:
+ - Every technician's lines show within 1 second of the click.
+AUTOMATION: HOLD - run at the end; needs a way to measure one second exactly. Can run when the person running it has agreed with Bilal how to measure it

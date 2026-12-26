@@ -1,0 +1,1479 @@
+##### 10006272 [Untested] The filter chips sit in a fixed order to the right of the tabs   (SV-13758, S5-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-1 Location-A and TP-S5-1 Location-B.
+ - Use a desktop browser window about 1,920 px wide with the sidebar open, in light mode.
+Attached pictures
+k_customer_width.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - On the same row as the Invoiced and Completed tabs, at its right end, the chips read in this order: Date, Hours, Lines, Technician, Labor Rate, Location.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006273 [Untested] Date offers ten ready ranges and a calendar, and starts on This month   (SV-13758, S5-R2, S5-R2a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a browser that has not opened Technician Production before (or clear this site's stored data), so the report opens on its first-time tab.
+ - Run this test on the 3rd of the month or later.
+Attached pictures
+fl_date.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click the 1st of this month in the calendar.
+ - Click the 2nd of this month in the calendar.
+ - Click "Apply".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The report opens with the Date chip on "This month".
+Step 3:
+ - The Date panel lists these ready ranges, in this order: Today, Yesterday, This week, Last week, This month, Last month, This quarter, Last quarter, This year, Last year.
+ - The list has no "Custom" entry.
+ - A calendar sits beside the list.
+Step 4:
+ - The start date is set.
+Step 5:
+ - The end date is set.
+Step 6:
+ - The Date chip shows the 1st to the 2nd of this month.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006274 [Untested] Each line counts on the day at its own location, whoever runs the report   (SV-13758, S5-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-3 Location-A with time zone UTC+14 (for example Pacific/Kiritimati) and TP-S5-3 Location-B with time zone UTC-11 (for example Pacific/Pago_Pago).
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Run the whole test, setup included, between 12:00 and 09:00 UTC on one stretch, so that no day changes at either location while you work. At any moment in that window the date at TP-S5-3 Location-A is one day later than at TP-S5-3 Location-B.
+ - Have a technician "TP-S5-3 Ana": active staff member at both locations with Time Clock on.
+ - Have a customer named "TP-S5-3 Customer".
+ - Have work order 1 for "TP-S5-3 Customer" at TP-S5-3 Location-A with one approved line, "TP-S5-3 Line 1", and work order 2 at TP-S5-3 Location-B with one approved line, "TP-S5-3 Line 2": each Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S5-3 Ana clocked into each line for exactly 1.00 hour just now (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S5-3 Line 1" and "TP-S5-3 Line 2" are both marked Complete just now, one right after the other.
+STEPS:
+- Switch to TP-S5-3 Location-A (your name at the top right → the button under "Change Location:" → the location's name).
+ - Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Click the Date chip.
+ - Click "Today".
+ - Click the chevron on the TP-S5-3 Ana row.
+ - Click the Date chip.
+ - Click "Yesterday".
+ - Click the chevron on the TP-S5-3 Ana row.
+ - Switch to TP-S5-3 Location-B (your name at the top right → the button under "Change Location:" → the location's name).
+ - Click the Date chip.
+ - Click "Today".
+ - Click the Location chip.
+ - Make sure both locations are ticked.
+ - Press Escape to close the panel.
+ - Click the chevron on the TP-S5-3 Ana row.
+EXPECTED:
+Step 1:
+ - TP-S5-3 Location-A is the active location.
+Step 2:
+ - The Reports menu opens.
+Step 3:
+ - The "Technician Production" report opens on the Completed tab.
+Step 4:
+ - The Location panel opens.
+Step 5:
+ - Both locations are selected.
+Step 6:
+ - The panel closes.
+Step 7:
+ - The Date panel opens.
+Step 8:
+ - The Date chip reads Today.
+Step 9:
+ - Only "TP-S5-3 Line 1" is listed: at its own location, TP-S5-3 Location-A, it was finished today.
+Step 10:
+ - The Date panel opens.
+Step 11:
+ - The Date chip reads Yesterday.
+Step 12:
+ - Only "TP-S5-3 Line 2" is listed: at its own location, TP-S5-3 Location-B, it was finished on the day that is yesterday at TP-S5-3 Location-A.
+Step 13:
+ - TP-S5-3 Location-B is the active location.
+Step 14:
+ - The Date panel opens.
+Step 15:
+ - The Date chip reads Today.
+Step 16:
+ - The Location panel opens.
+Step 17:
+ - Both locations are ticked.
+Step 18:
+ - The panel closes.
+Step 19:
+ - Only "TP-S5-3 Line 2" is listed: "Today" now takes its date from TP-S5-3 Location-B. "TP-S5-3 Line 1" is not listed, because it still counts on its own location's day.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006275 [Untested] A Custom range of 366 days is applied   (SV-13758, S5-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+g_empty.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - With the arrows beside the month and the year, show January 2025 in the calendar.
+ - Click January 1, 2025.
+ - With the arrow beside the year, show January 2026 in the calendar.
+ - Click January 1, 2026.
+ - Click "Apply".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The calendar shows January 2025.
+Step 5:
+ - The start date is set.
+Step 6:
+ - The calendar shows January 2026.
+Step 7:
+ - The panel reads "Range: 366 days", with no "(max 366)" beside it.
+Step 8:
+ - The range is applied: the Date chip names the picked dates and the table shows that range.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006276 [Untested] A Custom range over 366 days is not applied   (SV-13758, S5-N4, S5-R4, MSG-6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - With the arrows beside the month and the year, show January 2025 in the calendar.
+ - Click January 1, 2025.
+ - With the arrow beside the year, show January 2026 in the calendar.
+ - Click January 2, 2026.
+ - Try to click "Apply".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The calendar shows January 2025.
+Step 5:
+ - The start date is set.
+Step 6:
+ - The calendar shows January 2026.
+Step 7:
+ - The panel shows "Range: 367 days (max 366)".
+Step 8:
+ - The range is not applied: the Date chip still reads "This month".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006277 [Untested] Hours offers Estimated time and Tech time, Estimated time first   (SV-13758, S5-R5)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a browser that has not opened Technician Production before (or clear this site's stored data), so the report opens on its first-time tab.
+Attached pictures
+fl_hours.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Hours chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The report opens with the Hours chip on "Estimated time".
+Step 3:
+ - The Hours panel offers "Estimated time" (selected) and "Tech time".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006278 [Untested] Without Full View, Hours offers only Estimated time   (SV-13758, S5-N1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' but not 'Work orders → View mode → Full View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+g_noperm_hours.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Hours chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Hours panel offers only "Estimated time". There is no "Tech time" option.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006279 [Untested] A Tech time link opens on Estimated time for a user without Full View   (SV-13758, S5-N2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location. This is TP-S5-8 User-A.
+ - Have a second user, TP-S5-8 User-B, with 'Page Access → Reports' but without 'Work orders → View mode → Full View', signed in in a second browser.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+g_noperm_link.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Hours chip.
+ - Click "Tech time".
+ - Copy the page link from the address bar.
+ - In the second browser, paste the link.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Hours panel opens.
+Step 4:
+ - The hours column reads "Tech Hrs".
+Step 5:
+ - The link is copied.
+Step 6:
+ - The link is in the second browser's address bar.
+Step 7:
+ - TP-S5-8 User-B sees the report with the Hours chip on "Estimated time" and the column "Estimated Hrs".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006280 [Untested] Lines offers All lines and Clocked lines only, All lines first   (SV-13758, S5-R6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a browser that has not opened Technician Production before (or clear this site's stored data), so the report opens on its first-time tab.
+Attached pictures
+fl_lines.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Lines chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The report opens with the Lines chip on "All lines".
+Step 3:
+ - The Lines panel offers "All lines" (selected) and "Clocked lines only".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006281 [Untested] Clocked lines only drops every line nobody clocked   (SV-13758, S5-R7)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S5-10 Ana", "TP-S5-10 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S5-10 Customer".
+ - Have work order 1 for "TP-S5-10 Customer" at this location with one approved line, "TP-S5-10 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S5-10 Ana clocked into "TP-S5-10 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S5-10 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S5-10 Customer" at this location with one approved line, "TP-S5-10 Line 2": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - "TP-S5-10 Line 2" is assigned to TP-S5-10 Ben and nobody clocked it.
+ - "TP-S5-10 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-S5-10 Customer" at this location with one approved line, "TP-S5-10 Line 3": Estimated time 1.00 hours, labor $50.00 and no parts.
+ - "TP-S5-10 Line 3" is assigned to nobody and nobody clocked it.
+ - "TP-S5-10 Line 3" is marked Complete today.
+Attached pictures
+fl_lines_clocked.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Lines chip.
+ - Click "Clocked lines only".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Lines panel opens.
+Step 4:
+ - TP-S5-10 Ana's row still shows with Estimated Hrs 1.00.
+ - There is no TP-S5-10 Ben row and no Unassigned row.
+ - No line shows the "Not clocked" tag.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006282 [Untested] The Technician list puts Unassigned and Deleted technician first   (SV-13758, S5-R8)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S5-11 Zoe", "TP-S5-11 Ana": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S5-11 Customer".
+ - Have work order 1 for "TP-S5-11 Customer" at this location with one approved line, "TP-S5-11 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S5-11 Zoe clocked into "TP-S5-11 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S5-11 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-S5-11 Customer" at this location with one approved line, "TP-S5-11 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S5-11 Ana clocked into "TP-S5-11 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-S5-11 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-S5-11 Customer" at this location with one approved line, "TP-S5-11 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - "TP-S5-11 Line 3" is assigned to nobody and nobody clocked it.
+ - "TP-S5-11 Line 3" is marked Complete today.
+ - Have a technician "TP-S5-11 Dan": active staff member at this location with Time Clock on.
+ - Have work order 4 for "TP-S5-11 Customer" at this location with one approved line, "TP-S5-11 Line 4": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Only TP-S5-11 Dan is assigned to "TP-S5-11 Line 4", and nobody clocks into it.
+ - "TP-S5-11 Line 4" is marked Complete today.
+ - After that work, the staff record of TP-S5-11 Dan was deleted (Settings → Staff, Delete).
+Attached pictures
+fl_tech.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Click "Select all" to untick every technician.
+ - Click "Select all".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The list reads, in order: "Unassigned", "Deleted technician", TP-S5-11 Ana, TP-S5-11 Zoe.
+ - Every option is selected.
+Step 4:
+ - No option is selected.
+Step 5:
+ - Every option is selected again.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006283 [Untested] Deleted technician is offered only when it has work in the range   (SV-13758, S5-R9)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location where no deleted technician has a line completed last year (a location made for this test, if yours has one).
+ - Have a technician "TP-S5-12 Dan": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-12 Customer".
+ - Have work order 1 for "TP-S5-12 Customer" at this location with one approved line, "TP-S5-12 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Only TP-S5-12 Dan is assigned to "TP-S5-12 Line 1", and nobody clocks into it.
+ - "TP-S5-12 Line 1" is marked Complete today.
+ - After that work, the staff record of TP-S5-12 Dan was deleted (Settings → Staff, Delete).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Press Escape to close the panel.
+ - Click the Date chip.
+ - Click "Last year".
+ - Click the Technician chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "Deleted technician" is in the list.
+Step 4:
+ - The panel closes.
+Step 5:
+ - The Date panel opens.
+Step 6:
+ - The report shows last year.
+Step 7:
+ - "Deleted technician" is not in the list (it has no work last year).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006284 [Untested] The Technician list holds only technicians with work in the range   (SV-13758, S5-R10)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S5-13 Ana", "TP-S5-13 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S5-13 Customer".
+ - Have a labor rate named "TP-S5-13 Rate-A" at $100.00 per hour at this location.
+ - Have a labor rate named "TP-S5-13 Rate-B" at $150.00 per hour at this location.
+ - Have work order 1 for "TP-S5-13 Customer" at this location with one approved line, "TP-S5-13 Line 1", on labor rate TP-S5-13 Rate-A: Estimated time 1.00 hours, labor $100.00 and no parts. TP-S5-13 Ana clocked into it for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart), and it is marked Complete today.
+ - TP-S5-13 Ben has no counted work order line finished or invoiced this month.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Press Escape to close the panel.
+ - Click the Labor Rate chip.
+ - In the Labor Rate list, leave only TP-S5-13 Rate-B selected.
+ - Press Escape to close the panel.
+ - Click the Technician chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S5-13 Ana is in the list. TP-S5-13 Ben is not.
+Step 4:
+ - The panel closes.
+Step 5:
+ - The Labor Rate panel opens.
+Step 6:
+ - Only TP-S5-13 Rate-B is selected.
+Step 7:
+ - The panel closes. There is no TP-S5-13 Ana row (her line is on TP-S5-13 Rate-A).
+Step 8:
+ - TP-S5-13 Ana is still in the Technician list.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006285 [Untested] Deselecting a technician removes the row and its share of Totals only   (SV-13758, S5-R11)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S5-14 Ana", "TP-S5-14 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S5-14 Customer".
+ - Have work order 1 for "TP-S5-14 Customer" at this location with one approved line, "TP-S5-14 Replace brake pads": Estimated time 3.00 hours, labor $360.00 and parts $200.00.
+ - TP-S5-14 Ana clocked into "TP-S5-14 Replace brake pads" for exactly 2.00 hours and TP-S5-14 Ben clocked into "TP-S5-14 Replace brake pads" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S5-14 Replace brake pads" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S5-14 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens with every technician selected.
+Step 4:
+ - Only TP-S5-14 Ana is selected.
+Step 5:
+ - Only the TP-S5-14 Ana row and the Totals row show.
+ - TP-S5-14 Ana still reads Estimated Hrs 2.00 and Labor Earned $240.00.
+ - Totals reads Estimated Hrs 2.00 and Labor Earned $240.00 (without TP-S5-14 Ben's 1.00 and $120.00).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006286 [Untested] Clearing every technician shows the empty state   (SV-13758, S5-N5, MSG-1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S5-15 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-15 Customer".
+ - Have work order 1 for "TP-S5-15 Customer" at this location with one approved line, "TP-S5-15 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S5-15 Ana clocked into "TP-S5-15 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S5-15 Line 1" is marked Complete today.
+Attached pictures
+g_empty_filtered.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Click "Select all" to untick every technician.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens.
+Step 4:
+ - No technician is selected.
+Step 5:
+ - The table shows "No record matches these filters" and "Try changing filters to widen your results."
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006287 [Untested] The Labor Rate list puts No labor rate first, then rates A to Z   (SV-13758, S5-R12, S5-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-16 Location-A and TP-S5-16 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a labor rate "TP-S5-16 Rate-M" at TP-S5-16 Location-A.
+ - Have a labor rate "TP-S5-16 Rate-Z" at TP-S5-16 Location-A.
+ - Have a labor rate "TP-S5-16 Rate-B" at TP-S5-16 Location-B.
+ - Have a third location, TP-S5-16 Location-C, that this user cannot access, with a labor rate "TP-S5-16 Rate-C".
+ - Have a technician "TP-S5-16 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-16 Customer".
+ - Have work order 1 for "TP-S5-16 Customer" at TP-S5-16 Location-A with one approved line, "TP-S5-16 Line 1", on labor rate TP-S5-16 Rate-M: Estimated time 1.00 hours, labor $100.00 and no parts, assigned to TP-S5-16 Ana and marked Complete today.
+ - TP-S5-16 Location-A is the active location.
+Attached pictures
+fl_rate.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The list starts with "No labor rate", then reads TP-S5-16 Rate-B, TP-S5-16 Rate-M, TP-S5-16 Rate-Z in A to Z order.
+ - TP-S5-16 Rate-C is not listed.
+ - Every option is selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006288 [Untested] Select all in the Labor Rate panel selects every labor rate   (SV-13758, S5-R12)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - Click "Select all" to untick every labor rate.
+ - Click "Select all".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Labor Rate panel opens with every option selected.
+Step 4:
+ - No option is selected.
+Step 5:
+ - Every option is selected again.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006289 [Untested] Labor rates sharing a name show as one option   (SV-13758, S5-R13)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-18 Location-A and TP-S5-18 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a labor rate "TP-S5-18 Diesel Rate" at TP-S5-18 Location-A and one named "TP-S5-18 diesel rate" (small letters, two spaces) at TP-S5-18 Location-B.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S5-18 Diesel Rate is listed once. There is no second option for TP-S5-18 diesel rate.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006290 [Untested] A deleted labor rate keeps its old name while a counted line uses it   (SV-13758, S5-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S5-19 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-19 Customer".
+ - Have a labor rate named "TP-S5-19 Rate-X" at $100.00 per hour at this location.
+ - Have work order 1 for "TP-S5-19 Customer" at this location with one approved line, "TP-S5-19 Line 1", on labor rate TP-S5-19 Rate-X: Estimated time 1.00 hours, labor $100.00 and no parts. TP-S5-19 Ana clocked into it for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart), and it is marked Complete today.
+ - Have a second labor rate named "TP-S5-19 Rate-Y" at $90.00 per hour at this location, used on no line.
+ - After that, TP-S5-19 Rate-X and TP-S5-19 Rate-Y were both deleted.
+Attached pictures
+fl_rate.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - In the Labor Rate list, leave only TP-S5-19 Rate-X selected.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S5-19 Rate-X is in the list under its old name.
+ - TP-S5-19 Rate-Y is not in the list: no line uses it.
+Step 4:
+ - Only TP-S5-19 Rate-X is selected.
+Step 5:
+ - TP-S5-19 Ana's row shows with Estimated Hrs 1.00 and Labor Earned $100.00 from "TP-S5-19 Line 1".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006291 [Untested] The Labor Rate filter keeps or drops whole lines   (SV-13758, S5-R15)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S5-20 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-20 Customer".
+ - Have a labor rate named "TP-S5-20 Rate-A" at $100.00 per hour at this location.
+ - Have a labor rate named "TP-S5-20 Rate-B" at $150.00 per hour at this location.
+ - Have work order 1 for "TP-S5-20 Customer" at this location with one approved line, "TP-S5-20 Line 1", on labor rate TP-S5-20 Rate-A: Estimated time 1.00 hours, labor $100.00 and parts $40.00. TP-S5-20 Ana clocked into it for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+ - Have work order 2 for "TP-S5-20 Customer" at this location with one approved line, "TP-S5-20 Line 2", on labor rate TP-S5-20 Rate-B: Estimated time 2.00 hours, labor $300.00 and parts $60.00. TP-S5-20 Ana clocked into it for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - In the Labor Rate list, leave only TP-S5-20 Rate-A selected.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Labor Rate panel opens.
+Step 4:
+ - Only TP-S5-20 Rate-A is selected.
+Step 5:
+ - TP-S5-20 Ana reads Estimated Hrs 1.00, Clocked Hrs 1.00, Labor Earned $100.00 and Parts Earned $40.00: only "TP-S5-20 Line 1" counts, with its hours, labor and parts.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006292 [Untested] A technician with no line left under the Labor Rate filter has no row   (SV-13758, S5-R16)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S5-21 Ana", "TP-S5-21 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S5-21 Customer".
+ - Have a labor rate named "TP-S5-21 Rate-A" at $100.00 per hour at this location.
+ - Have a labor rate named "TP-S5-21 Rate-B" at $150.00 per hour at this location.
+ - Have work order 1 for "TP-S5-21 Customer" at this location with one approved line, "TP-S5-21 Line 1", on labor rate TP-S5-21 Rate-A: Estimated time 1.00 hours, labor $100.00 and no parts. TP-S5-21 Ana clocked into it for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+ - Have work order 2 for "TP-S5-21 Customer" at this location with one approved line, "TP-S5-21 Line 2", on labor rate TP-S5-21 Rate-B: Estimated time 1.00 hours, labor $150.00 and no parts. TP-S5-21 Ben clocked into it for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - In the Labor Rate list, leave only TP-S5-21 Rate-A selected.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Labor Rate panel opens.
+Step 4:
+ - Only TP-S5-21 Rate-A is selected.
+Step 5:
+ - The TP-S5-21 Ana row shows. There is no TP-S5-21 Ben row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006293 [Untested] Each labor rate alone adds back to the all-rates figures   (SV-13758, S5-R17)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S5-22 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-22 Customer".
+ - Have a labor rate named "TP-S5-22 Rate-A" at $100.00 per hour at this location.
+ - Have a labor rate named "TP-S5-22 Rate-B" at $150.00 per hour at this location.
+ - Have work order 1 for "TP-S5-22 Customer" at this location with one approved line, "TP-S5-22 Line 1", on labor rate TP-S5-22 Rate-A: Estimated time 1.00 hours, labor $100.00 and parts $40.00. TP-S5-22 Ana clocked into it for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+ - Have work order 2 for "TP-S5-22 Customer" at this location with one approved line, "TP-S5-22 Line 2", on labor rate TP-S5-22 Rate-B: Estimated time 2.00 hours, labor $300.00 and parts $60.00. TP-S5-22 Ana clocked into it for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+ - Have work order 3 for "TP-S5-22 Customer" at this location with one approved line, "TP-S5-22 Line 3", with no labor rate: Estimated time 1.00 hours, labor $80.00 and no parts. TP-S5-22 Ana clocked into it for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - In the Labor Rate list, leave only TP-S5-22 Rate-A selected.
+ - In the Labor Rate list, leave only TP-S5-22 Rate-B selected.
+ - In the Labor Rate list, leave only "No labor rate" selected.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Labor Rate panel opens. With every rate selected, TP-S5-22 Ana reads Subtotal $580.00.
+Step 4:
+ - TP-S5-22 Ana reads Subtotal $140.00.
+Step 5:
+ - TP-S5-22 Ana reads Subtotal $360.00.
+Step 6:
+ - TP-S5-22 Ana reads Subtotal $80.00.
+Step 7:
+ - The three add back to the all-rates Subtotal: $140.00 + $360.00 + $80.00 = $580.00.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006294 [Untested] Location lists only accessible locations and starts on the active one   (SV-13758, S5-R18)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-23 Location-A and TP-S5-23 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a browser that has not opened Technician Production before (or clear this site's stored data), so the report opens on its first-time tab.
+ - Have a third location, TP-S5-23 Location-C, that this user cannot access.
+ - TP-S5-23 Location-A is the active location.
+Attached pictures
+fl_loc.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+ - Click "Select all".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Location panel lists TP-S5-23 Location-A and TP-S5-23 Location-B, not TP-S5-23 Location-C.
+ - Only TP-S5-23 Location-A is selected.
+Step 4:
+ - TP-S5-23 Location-A and TP-S5-23 Location-B are both selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006295 [Untested] Selecting two locations covers both   (SV-13758, S5-R19)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-24 Location-A and TP-S5-24 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S5-24 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-24 Customer".
+ - Have work order 1 for "TP-S5-24 Customer" at TP-S5-24 Location-A and work order 2 at TP-S5-24 Location-B, each with one approved line (Estimated time 1.00 hours, labor $100.00, no parts) that TP-S5-24 Ana clocked into for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Location panel opens.
+Step 4:
+ - Both locations are selected.
+Step 5:
+ - TP-S5-24 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the work at both locations.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006296 [Untested] A list with more than 8 options gets a search box   (SV-13758, S5-R20)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at nine locations.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have nine technicians, each with one counted work order line finished this month at the active location.
+ - Have nine labor rates at the active location.
+Attached pictures
+fl_tech.png
+[img]
+fl_rate.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Press Escape to close the panel.
+ - Click the Labor Rate chip.
+ - Press Escape to close the panel.
+ - Click the Location chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel has a search box reading "Search technicians".
+Step 4:
+ - The panel closes.
+Step 5:
+ - The Labor Rate panel has a search box reading "Search labor rates".
+Step 6:
+ - The panel closes.
+Step 7:
+ - The Location panel has a search box reading "Search locations".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006297 [Untested] A list with 8 options or fewer has no search box   (SV-13758, S5-R20)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-26 Location-A and TP-S5-26 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+fl_loc.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Location panel lists the two locations with no search box.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006298 [Untested] A shared link opens with every filter the same   (SV-13758, S5-R21)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-27 Location-A and TP-S5-27 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Prepare this case in the month before you run it: some lines below must be finished last month.
+ - Have technicians "TP-S5-27 Ana", "TP-S5-27 Ben": active staff members at this location with Time Clock on.
+ - Have a labor rate named "TP-S5-27 Rate-A" at $100.00 per hour at this location.
+ - TP-S5-27 Ana and TP-S5-27 Ben each have a counted work order line finished last month at TP-S5-27 Location-A.
+ - Use a second browser, signed in as this same user, to open the link.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the Date chip.
+ - Click "Last month".
+ - Click the Hours chip.
+ - Click "Tech time".
+ - Click the Lines chip.
+ - Click "Clocked lines only".
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S5-27 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click the Location chip.
+ - In the Location list, leave only TP-S5-27 Location-A selected.
+ - Press Escape to close the panel.
+ - Copy the page link from the address bar.
+ - In the second browser, paste the link.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - The Date panel opens.
+Step 5:
+ - Date reads Last month.
+Step 6:
+ - The Hours panel opens.
+Step 7:
+ - Hours reads Tech time.
+Step 8:
+ - The Lines panel opens.
+Step 9:
+ - Lines reads Clocked lines only.
+Step 10:
+ - The Technician panel opens.
+Step 11:
+ - Only TP-S5-27 Ana is selected.
+Step 12:
+ - The panel closes.
+Step 13:
+ - The Location panel opens.
+Step 14:
+ - Only TP-S5-27 Location-A is selected.
+Step 15:
+ - The panel closes.
+Step 16:
+ - The link is copied.
+Step 17:
+ - The link is in the address bar.
+Step 18:
+ - The report opens on Invoiced with Date Last month, Hours Tech time, Lines Clocked lines only, only TP-S5-27 Ana selected and only TP-S5-27 Location-A selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006299 [Untested] A user with one location sees no Location chip   (SV-13758, S5-N3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at one location only.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The chips read Date, Hours, Lines, Technician, Labor Rate. There is no Location chip.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006300 [Untested] A technician who appears after a date change comes in unselected   (SV-13758, S5-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Prepare this case in the month before you run it: some lines below must be finished last month.
+ - Have technicians "TP-S5-29 Ana", "TP-S5-29 Ben", "TP-S5-29 Cal": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S5-29 Customer".
+ - TP-S5-29 Ana and TP-S5-29 Ben each have a counted work order line finished this month.
+ - TP-S5-29 Cal has a counted line finished last month only.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S5-29 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click the Date chip.
+ - Click "Last month".
+ - Click the Technician chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens.
+Step 4:
+ - Only TP-S5-29 Ana is selected.
+Step 5:
+ - The panel closes.
+Step 6:
+ - The Date panel opens.
+Step 7:
+ - The report shows last month.
+Step 8:
+ - TP-S5-29 Cal is in the list but not selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006301 [Untested] A labor rate made after a link was narrowed comes in selected   (SV-13758, S5-E2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Settings → Service' and 'Work order lines → Create & Edit', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S5-30 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-30 Customer".
+ - Have a labor rate named "TP-S5-30 Rate-A" at $100.00 per hour at this location.
+ - Have a labor rate named "TP-S5-30 Rate-B" at $150.00 per hour at this location.
+ - Have work order 1 for "TP-S5-30 Customer" at this location with one approved line, "TP-S5-30 Line 1", on labor rate TP-S5-30 Rate-A: Estimated time 1.00 hours, labor $100.00 and no parts. TP-S5-30 Ana clocked into it for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+ - Have work order 2 for "TP-S5-30 Customer" at this location with one approved line, "TP-S5-30 Line 2", on labor rate TP-S5-30 Rate-B: Estimated time 1.00 hours, labor $150.00 and no parts. TP-S5-30 Ana clocked into it for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+ - Have work order 3 for "TP-S5-30 Customer" with one approved line, "TP-S5-30 Line 3" (Estimated time 1.00 hours, labor $90.00, no parts), that TP-S5-30 Ana clocked into for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), marked Complete today.
+ - Have Settings → Labor Rates open in a second browser tab, and work order 3 open in a third browser tab.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - Clear TP-S5-30 Rate-B.
+ - Press Escape to close the panel.
+ - Copy the page link from the address bar.
+ - Switch to the second tab.
+ - Click "New Labor Rate".
+ - Type "TP-S5-30 Rate-New" in Name.
+ - Type 120.00 in Rate.
+ - Click "Save & Close".
+ - Switch to the third tab.
+ - Reload the page.
+ - Click the "TP-S5-30 Line 3" row.
+ - Choose "TP-S5-30 Rate-New" in Labor rate.
+ - Click "Save & Close".
+ - Wait 30 seconds.
+ - Go back to the report tab.
+ - Paste the copied link into the address bar.
+ - Press Enter.
+ - Click the Labor Rate chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Labor Rate panel opens.
+Step 4:
+ - TP-S5-30 Rate-B is not selected.
+Step 5:
+ - The panel closes.
+Step 6:
+ - The link is copied.
+Step 7:
+ - The Labor Rates page shows.
+Step 8:
+ - The New Labor Rate dialog opens.
+Step 9:
+ - Name reads "TP-S5-30 Rate-New".
+Step 10:
+ - Rate reads 120.00.
+Step 11:
+ - The dialog closes and TP-S5-30 Rate-New is listed on the Labor Rates page.
+Step 12:
+ - Work order 3 shows.
+Step 13:
+ - Work order 3 shows again.
+Step 14:
+ - The Edit Line dialog for "TP-S5-30 Line 3" opens.
+Step 15:
+ - Labor rate reads "TP-S5-30 Rate-New".
+Step 16:
+ - The dialog closes and "TP-S5-30 Line 3" carries TP-S5-30 Rate-New.
+Step 17:
+ - 30 seconds have passed.
+Step 18:
+ - The report shows.
+Step 19:
+ - The link is in the address bar.
+Step 20:
+ - The report opens.
+Step 21:
+ - TP-S5-30 Rate-New is listed and selected. TP-S5-30 Rate-B is still not selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006302 [Untested] Chips that do not fit move to their own line under the tabs   (SV-13758, S5-E3, KD-WRAP)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-31 Location-A and TP-S5-31 Location-B.
+ - Use a desktop browser window about 1,600 px wide with the sidebar open, in light mode.
+Attached pictures
+fl_loc.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The chips sit on their own line under the tabs, starting at the left edge of the title, and wrap onto a further line if needed.
+ - No chip is hidden and there is no scroll arrow.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006303 [Untested] Another location's labor rate is never called Deleted labor rate   (SV-13758, S5-E4, S5-E5)
+PRE:
+- You need a user who can open only the location "Test-SV-13755 Location D". Make one as an admin: Settings → Staff → New Staff Member, with your own email address, Role Office User, any department and Location Test-SV-13755 Location D. Open the mail you get, click Accept Invitation, type a password twice and click Login.
+ - Sign in as that user for all steps.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.
+ - Technician "Test-SV-13755 Rate Tech".
+ - Labor rate "Test-SV-13755 Location C rate", which belongs to Test-SV-13755 Location C, a location this user cannot open.
+ - Invoice S-19912 at Test-SV-13755 Location D for "Test-SV-13755 Customer A" with one line, "Test-SV-13755 Location C Line", that carries Test-SV-13755 Location C rate: Estimated time 1.00 hours, labor $100.00, no parts, 1.00 hour clocked by Test-SV-13755 Rate Tech, marked Complete.
+ - Labor rate "Test-SV-13755 D Rate 80" at $80.00 per hour, which belongs to Test-SV-13755 Location D.
+ - All of them are dated Dec 26, 2026. The report opens on This month. If you run this test after December 2026, first click the Date chip and pick the choice that covers that day (Last month in January 2027, Last year later in 2027).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - In the Labor Rate list, leave only Test-SV-13755 D Rate 80 selected.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The list has no "Test-SV-13755 Location C rate" option and no "Deleted labor rate" option. With every rate selected, Test-SV-13755 Rate Tech reads Labor Earned $100.00 from "Test-SV-13755 Location C Line".
+Step 4:
+ - Only Test-SV-13755 D Rate 80 is selected.
+Step 5:
+ - "Test-SV-13755 Location C Line" drops out: there is no Test-SV-13755 Rate Tech row from it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008052 [Untested] An invoice counts on the day at its own location   (SV-13758, S5-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-37 Location-A with time zone UTC+14 (for example Pacific/Kiritimati) and TP-S5-37 Location-B with time zone UTC-11 (for example Pacific/Pago_Pago).
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Run the whole test, setup included, between 12:00 and 09:00 UTC on one stretch, so that no day changes at either location while you work. At any moment in that window the date at TP-S5-37 Location-A is one day later than at TP-S5-37 Location-B.
+ - Have a technician "TP-S5-37 Ana": active staff member at both locations with Time Clock on.
+ - Have a customer named "TP-S5-37 Customer".
+ - Have work order 1 for "TP-S5-37 Customer" at TP-S5-37 Location-A with one approved line, "TP-S5-37 Line 1", and work order 2 at TP-S5-37 Location-B with one approved line, "TP-S5-37 Line 2": each Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S5-37 Ana clocked into each line for exactly 1.00 hour just now (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - Both lines are marked Complete, and work orders 1 and 2 are both invoiced just now, one right after the other.
+STEPS:
+- Switch to TP-S5-37 Location-A (your name at the top right → the button under "Change Location:" → the location's name).
+ - Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Click the Date chip.
+ - Click "Today".
+ - Click the Date chip.
+ - Click "Yesterday".
+ - Click the chevron on the TP-S5-37 Ana row.
+EXPECTED:
+Step 1:
+ - TP-S5-37 Location-A is the active location.
+Step 2:
+ - The Reports menu opens.
+Step 3:
+ - The "Technician Production" report opens on the Completed tab.
+Step 4:
+ - The Invoiced tab shows.
+Step 5:
+ - The Location panel opens.
+Step 6:
+ - Both locations are selected.
+Step 7:
+ - The panel closes.
+Step 8:
+ - The Date panel opens.
+Step 9:
+ - TP-S5-37 Ana reads Labor Invoiced $100.00: only work order 1 was invoiced today at its own location.
+Step 10:
+ - The Date panel opens.
+Step 11:
+ - TP-S5-37 Ana reads Labor Invoiced $100.00: only work order 2, invoiced on the day that is yesterday at TP-S5-37 Location-A.
+Step 12:
+ - Only "TP-S5-37 Line 2" is listed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008054 [Untested] Clearing every location shows the empty state and No locations   (SV-13758, S5-N5, S9-R1, S9-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S5-38 Location-A and TP-S5-38 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S5-38 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-38 Customer".
+ - Have work order 1 for "TP-S5-38 Customer" at TP-S5-38 Location-A and work order 2 at TP-S5-38 Location-B, each with one approved line (Estimated time 1.00 hours, labor $100.00, no parts) that TP-S5-38 Ana clocked into for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), marked Complete today.
+Attached pictures
+g_no_locations.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+ - Untick TP-S5-38 Location-A.
+ - Press Escape to close the panel.
+ - Click "Clear all filters".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Location panel opens.
+Step 4:
+ - No location is ticked.
+Step 5:
+ - The Location chip reads "Location: No locations".
+ - The table shows "No record matches these filters" and "Try changing filters to widen your results.", and no technician row shows.
+ - A "Clear all filters" button shows.
+Step 6:
+ - The Location chip is back on the active location, and TP-S5-38 Ana shows again.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008055 [Untested] Clearing every labor rate shows the empty state   (SV-13758, S5-N5, S9-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S5-39 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-39 Customer".
+ - Have work order 1 for "TP-S5-39 Customer" at this location with one approved line, "TP-S5-39 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-S5-39 Ana clocked into "TP-S5-39 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-S5-39 Line 1" is marked Complete today.
+Attached pictures
+g_empty_filtered.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - Click "Select all" to untick every labor rate.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Labor Rate panel opens.
+Step 4:
+ - No labor rate is selected.
+Step 5:
+ - The table shows "No record matches these filters" and "Try changing filters to widen your results.", and no technician row shows.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008073 [Untested] A shared link opens on the same location without touching Location   (SV-13758, S5-R21)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S5-40 Location-A and TP-S5-40 Location-B, with TP-S5-40 Location-A active.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a second user, TP-S5-40 User-B, with 'Page Access → Reports' at the same two locations, signed in in a second browser with TP-S5-40 Location-B active.
+ - Have a technician "TP-S5-40 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-40 Customer".
+ - Have work order 1 for "TP-S5-40 Customer" at TP-S5-40 Location-A with one approved line, "TP-S5-40 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts, assigned to TP-S5-40 Ana and marked Complete today.
+ - Nobody has changed the Location filter: it is on its default.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Copy the page link from the address bar.
+ - In the second browser, paste the link.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The link is copied.
+Step 4:
+ - The link is in the second browser's address bar.
+Step 5:
+ - The report opens for TP-S5-40 User-B with the Location chip on TP-S5-40 Location-A, not TP-S5-40 Location-B.
+ - TP-S5-40 Ana reads the same Labor Earned as in the first browser.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008074 [Untested] A link to a location the reader cannot open says so   (SV-13758, S5-N6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S5-41 Location-A and TP-S5-41 Location-B, with TP-S5-41 Location-B active.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a second user, TP-S5-41 User-B, with 'Page Access → Reports' at TP-S5-41 Location-A and TP-S5-41 Location-C but not at TP-S5-41 Location-B, signed in in a second browser with TP-S5-41 Location-A active.
+ - Have a technician "TP-S5-41 Ana": active staff member at TP-S5-41 Location-A with Time Clock on.
+ - Have a customer named "TP-S5-41 Customer".
+ - Have work order 1 for "TP-S5-41 Customer" at TP-S5-41 Location-A with one approved line, "TP-S5-41 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts, assigned to TP-S5-41 Ana and marked Complete today.
+Attached pictures
+g_link_location.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Copy the page link from the address bar.
+ - In the second browser, paste the link.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The link is copied.
+Step 4:
+ - The link is in the second browser's address bar.
+Step 5:
+ - The report opens for TP-S5-41 User-B with the Location chip on TP-S5-41 Location-A.
+ - The line "A location in this link is not available to you." shows.
+ - TP-S5-41 Ana's row shows, from TP-S5-41 Location-A. Nothing from TP-S5-41 Location-B shows.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008075 [Untested] A link to two locations, one not available, opens on the reader's own location   (SV-13758, S5-N6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S5-46 Location-A and TP-S5-46 Location-B, with TP-S5-46 Location-B active.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a second user, TP-S5-46 User-B, with 'Page Access → Reports' at TP-S5-46 Location-A and TP-S5-46 Location-C but not at TP-S5-46 Location-B, signed in in a second browser with TP-S5-46 Location-A active.
+ - Have a technician "TP-S5-46 Ana": active staff member at TP-S5-46 Location-A with Time Clock on.
+ - Have a customer named "TP-S5-46 Customer".
+ - Have work order 1 for "TP-S5-46 Customer" at TP-S5-46 Location-A with one approved line, "TP-S5-46 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts, assigned to TP-S5-46 Ana and marked Complete today.
+Attached pictures
+g_link_location.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Copy the page link from the address bar.
+ - In the second browser, paste the link.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Location panel opens.
+Step 4:
+ - Both locations are selected.
+Step 5:
+ - The panel closes.
+Step 6:
+ - The link is copied.
+Step 7:
+ - The link is in the second browser's address bar.
+Step 8:
+ - The report opens for TP-S5-46 User-B with the Location chip on TP-S5-46 Location-A.
+ - The line "A location in this link is not available to you." shows.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008076 [Untested] A reopened filter panel lists the ticked values first   (SV-13758, S5-R8)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S5-42 Ana", "TP-S5-42 Ben", "TP-S5-42 Zoe": active staff members at this location with Time Clock on.
+ - Each of the three has a counted work order line finished this month.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S5-42 Zoe selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click the Technician chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S5-42 Zoe is listed after TP-S5-42 Ana and TP-S5-42 Ben.
+Step 4:
+ - Only TP-S5-42 Zoe is selected.
+Step 5:
+ - The panel closes.
+Step 6:
+ - TP-S5-42 Zoe is now first in the list, ticked, above TP-S5-42 Ana and TP-S5-42 Ben.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008077 [Untested] A technician who appears after a tab change comes in unselected   (SV-13758, S5-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Prepare this case in the month before you run it: some lines below must be finished last month.
+ - Have technicians "TP-S5-43 Ana", "TP-S5-43 Ben", "TP-S5-43 Cal": active staff members at this location with Time Clock on.
+ - TP-S5-43 Ana and TP-S5-43 Ben each have one line that was marked Complete this month and invoiced this month.
+ - TP-S5-43 Cal has one line that was marked Complete last month and invoiced this month, and no line marked Complete this month.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S5-43 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click the Invoiced tab.
+ - Click the Technician chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S5-43 Ana and TP-S5-43 Ben are in the list. TP-S5-43 Cal is not.
+Step 4:
+ - Only TP-S5-43 Ana is selected.
+Step 5:
+ - Only the TP-S5-43 Ana row and Totals show.
+Step 6:
+ - The Invoiced tab shows.
+Step 7:
+ - TP-S5-43 Cal is in the list but not selected.
+ - TP-S5-43 Ana is still selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008078 [Untested] A technician who appears after a location change comes in unselected   (SV-13758, S5-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S5-44 Location-A and TP-S5-44 Location-B, with TP-S5-44 Location-A active.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S5-44 Ana", "TP-S5-44 Ben", "TP-S5-44 Cal": active staff members at both locations with Time Clock on.
+ - TP-S5-44 Ana and TP-S5-44 Ben each have a counted work order line finished this month at TP-S5-44 Location-A.
+ - TP-S5-44 Cal has a counted work order line finished this month at TP-S5-44 Location-B only.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S5-44 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click the Location chip.
+ - Click "Select all".
+ - Press Escape to close the panel.
+ - Click the Technician chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S5-44 Ana and TP-S5-44 Ben are in the list. TP-S5-44 Cal is not.
+Step 4:
+ - Only TP-S5-44 Ana is selected.
+Step 5:
+ - Only the TP-S5-44 Ana row and Totals show.
+Step 6:
+ - The Location panel opens.
+Step 7:
+ - Both locations are selected.
+Step 8:
+ - The panel closes.
+Step 9:
+ - TP-S5-44 Cal is in the list but not selected.
+ - TP-S5-44 Ana is still selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008079 [Untested] A technician who appears after a Lines change comes in unselected   (SV-13758, S5-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S5-45 Ana", "TP-S5-45 Ben", "TP-S5-45 Cal": active staff members at this location with Time Clock on.
+ - TP-S5-45 Ana and TP-S5-45 Ben each clocked into a counted work order line finished this month.
+ - TP-S5-45 Cal is assigned to one counted work order line finished this month that nobody clocked, and has no other counted line this month.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Lines chip.
+ - Click "Clocked lines only".
+ - Press Escape to close the panel.
+ - Click the Technician chip.
+ - In the Technician list, leave only TP-S5-45 Ana selected (clear every other technician).
+ - Press Escape to close the panel.
+ - Click the Lines chip.
+ - Click "All lines".
+ - Press Escape to close the panel.
+ - Click the Technician chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Lines panel opens.
+Step 4:
+ - The chip reads "Lines: Clocked lines only".
+Step 5:
+ - The panel closes.
+Step 6:
+ - TP-S5-45 Ana and TP-S5-45 Ben are in the list. TP-S5-45 Cal is not.
+Step 7:
+ - Only TP-S5-45 Ana is selected.
+Step 8:
+ - Only the TP-S5-45 Ana row and Totals show.
+Step 9:
+ - The Lines panel opens.
+Step 10:
+ - The chip reads "Lines: All lines".
+Step 11:
+ - The panel closes.
+Step 12:
+ - TP-S5-45 Cal is in the list but not selected.
+ - TP-S5-45 Ana is still selected.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008098 [Skipped] An organization-wide labor rate that no counted line uses is not listed   (SV-13758, S5-R12, S5-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have two organization-wide labor rates, "TP-S5-47 Rate-Used" and "TP-S5-47 Rate-Unused".
+ - Have a technician "TP-S5-47 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-47 Customer".
+ - Have work order 1 for "TP-S5-47 Customer" at this location with one approved line, "TP-S5-47 Line 1", on labor rate TP-S5-47 Rate-Used: Estimated time 1.00 hours, labor $100.00 and no parts, assigned to TP-S5-47 Ana and marked Complete today.
+ - No line is on TP-S5-47 Rate-Unused.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-S5-47 Rate-Used is listed.
+ - TP-S5-47 Rate-Unused is not listed.
+Last checked against build v26.50.1-9c5014a (QA site sv13755) on 12/25/2026.
+AUTOMATION: HOLD - retired on 12/25/2026 (QA lead): no screen can make a labor rate for the whole organization, and C10006290 checks the same rule

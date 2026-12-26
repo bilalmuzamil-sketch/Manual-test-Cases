@@ -1,0 +1,195 @@
+##### 10006415 [Untested] Opening and exporting the report changes no work order or timesheet   (SV-12778, RO)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-INV-1 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-INV-1 Customer".
+ - Have work order 1 for "TP-INV-1 Customer" at this location with one approved line, "TP-INV-1 Line 1": Estimated time 2.00 hours, labor $300.00 and parts $100.00.
+ - TP-INV-1 Ana clocked into "TP-INV-1 Line 1" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-INV-1 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+ - Screenshot work order 1's Finance page and TP-INV-1 Ana's record in Reports → Timesheet Activities.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open work order 1's Finance page.
+ - Open Reports → Timesheet Activities.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - Work order 1's status, totals and invoice match the screenshot.
+Step 6:
+ - TP-INV-1 Ana's clock record matches the screenshot.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006421 [Untested] Tech time with clocked lines only matches Technician Efficiency's hours   (SV-12778, REL-TE)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Open both pages in one sitting, as this same user at this same location, with the same browser time zone and the same dates, and screenshot both.
+ - Have a technician "TP-INV-7 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-INV-7 Customer".
+ - Have work order 1 for "TP-INV-7 Customer" at this location with one approved line, "TP-INV-7 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.80 hours.
+ - TP-INV-7 Ana clocked into "TP-INV-7 Line 1" for exactly 1.60 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-INV-7 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Hours chip.
+ - Click "Tech time".
+ - Click the Lines chip.
+ - Click "Clocked lines only".
+ - Click Reports in the top menu.
+ - Click Technician Efficiency.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Hours panel opens.
+Step 4:
+ - TP-INV-7 Ana's Tech Hrs reads 1.80.
+Step 5:
+ - The Lines panel opens.
+Step 6:
+ - TP-INV-7 Ana reads Tech Hrs 1.80 and Clocked Hrs 1.60.
+Step 7:
+ - The Reports menu opens.
+Step 8:
+ - On Technician Efficiency, with the same dates and its Completed choice, TP-INV-7 Ana's hours match: 1.80 and 1.60, within 0.01 per line.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006422 [Untested] ELR matches Service Advisor Analysis for the same work   (SV-12778, REL-SAA)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Open both pages in one sitting, as this same user at this same location, with the same browser time zone and the same dates, and screenshot both.
+ - Have a technician "TP-INV-8 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-INV-8 Customer".
+ - Have work order 1 for "TP-INV-8 Customer" at this location with one approved line, "TP-INV-8 Line 1": Estimated time 2.00 hours, labor $300.00 and no parts, with a service advisor set.
+ - TP-INV-8 Ana clocked into "TP-INV-8 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-INV-8 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click Reports in the top menu.
+ - Click Advisor Analysis.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows TP-INV-8 Ana's ELR $200.00/hr (300.00 ÷ 1.50).
+Step 4:
+ - The Reports menu opens.
+Step 5:
+ - Service Advisor Analysis shows the same ELR, $200.00/hr, for this work: labor per clocked hour.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006423 [Untested] Sales takes off credits and supplies that this report leaves out   (SV-12778, REL-SALES)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Open both pages in one sitting, as this same user at this same location, with the same browser time zone and the same dates, and screenshot both.
+ - Have a technician "TP-INV-9 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-INV-9 Customer".
+ - Have work order 1 for "TP-INV-9 Customer" at this location with one approved line, "TP-INV-9 Line 1": Estimated time 2.00 hours, labor $300.00 and parts $100.00.
+ - TP-INV-9 Ana clocked into "TP-INV-9 Line 1" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-INV-9 Line 1" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+ - Work order 1 also carries $15.00 of shop supplies (the pencil on Financial Info).
+ - Have a $40.00 credit memo issued today for "TP-INV-9 Customer" against work order 1's invoice.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click Reports in the top menu.
+ - Click Sales.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows TP-INV-9 Ana's Subtotal $400.00 (labor $300.00 plus parts $100.00).
+Step 4:
+ - The Reports menu opens.
+Step 5:
+ - Sales for today shows this work with the $40.00 credit taken off and the $15.00 of shop supplies in its Subtotal; Technician Production's $400.00 does not change.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006424 [Untested] Technician Utilization dates clock time by the day it was clocked   (SV-12778, REL-SBE)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Open both pages in one sitting, as this same user at this same location, with the same browser time zone and the same dates, and screenshot both.
+ - Prepare this case over two days.
+ - Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.
+ - Have a technician "TP-INV-10 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-INV-10 Customer".
+ - Have work order 1 for "TP-INV-10 Customer" at this location with one approved line, "TP-INV-10 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - TP-INV-10 Ana clocked into "TP-INV-10 Line 1" for exactly 2.00 hours yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart), and 1.00 hour of internal shop time yesterday.
+ - "TP-INV-10 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click Reports in the top menu.
+ - Click Technician Utilization.
+ - Set its date to "Yesterday".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - Technician Production opens and shows "TP-INV-10 Line 1" under TP-INV-10 Ana today (its completion date) with Clocked Hrs 2.00.
+Step 3:
+ - The Reports menu opens.
+Step 4:
+ - Technician Utilization opens.
+Step 5:
+ - Technician Utilization counts TP-INV-10 Ana's 3.00 clocked hours (line plus shop time) on yesterday.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006425 [Untested] Estimated Hrs read the same line estimate as Technician Efficiency   (SV-12778, REL-EST)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Open both pages in one sitting, as this same user at this same location, with the same browser time zone and the same dates, and screenshot both.
+ - Have a technician "TP-INV-11 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-INV-11 Customer".
+ - Have work order 1 for "TP-INV-11 Customer" at this location with one approved line, "TP-INV-11 Line 1": Estimated time 2.50 hours, labor $250.00 and no parts.
+ - TP-INV-11 Ana clocked into "TP-INV-11 Line 1" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-INV-11 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click Reports in the top menu.
+ - Click Technician Efficiency.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - Technician Production opens. TP-INV-11 Ana's Estimated Hrs reads 2.50.
+Step 3:
+ - The Reports menu opens.
+Step 4:
+ - On Technician Efficiency, with the same dates and its Completed choice, TP-INV-11 Ana's estimated hours also read 2.50.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY

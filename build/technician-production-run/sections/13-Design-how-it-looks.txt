@@ -1,0 +1,2036 @@
+##### 10006426 [Untested] Design: Technician Production sits third in Performance, highlighted when open   (SV-13754, S1-R1, S1-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+Main-figure-0.png
+[img]
+f_menu_after.png
+[img]
+f_open.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+ - Under Performance, Technician Production is third, right after Technician Efficiency, with its own icon (the briefcase with a clock) that no other report in the menu uses.
+Step 2:
+ - The report opens.
+ - In the left menu, the Technician Production item and its icon turn blue, as in the attached picture.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006427 [Untested] Design: The report page looks as in the design on first opening   (SV-13755, SV-13760, S2-R1, S2-R2, S2-R3, S2-R9, S7-R7, S7-R10, S7-R14, T-DASH)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a browser that has not opened Technician Production before (or clear this site's stored data), so the report opens on its first-time tab.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-2 Ana", "TP-D-2 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-2 Customer".
+ - Have work order 1 for "TP-D-2 Customer" at this location with one approved line, "TP-D-2 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-2 Ana clocked into "TP-D-2 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-2 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-2 Customer" at this location with one approved line, "TP-D-2 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-2 Ben clocked into "TP-D-2 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-2 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-2 Customer" at this location with one approved line, "TP-D-2 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-2 Line 3" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+t_completed.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The title "Technician Production" has a grey info icon beside it; the Invoiced and Completed tabs and the filter chips sit under it, in the same look as the filter chips on every other report (no colour of this report's own).
+ - The chips read "Date: This month", "Hours: Estimated time", "Lines: All lines", "Technician: All technicians" and "Labor Rate: All labor rates" (and the Location chip names the current location, if the account has more than one).
+ - The headers, left to right: the expand-all double chevron, Technician with a small dark ▲, Date, Work Order, Customer, WO Line, Estimated Hrs, Clocked Hrs, Labor Delta, ELR, Labor Earned, Parts Earned, Subtotal. No header wraps onto a second line.
+ - Collapsed rows show a › chevron before the bold name; Subtotal is bold on every row.
+ - Unassigned is the first row: Estimated Hrs 1.00, Clocked Hrs 0.00, Labor Delta +1.00, ELR a long dash (—), Subtotal $100.00.
+ - TP-D-2 Ana: Labor Delta +0.50 in green, ELR $133.33/hr, Subtotal $250.00. TP-D-2 Ben: Labor Delta -0.50 in red, ELR $66.67/hr, Subtotal $100.00.
+ - The Totals row closes the table, all bold: Estimated Hrs 4.00, Clocked Hrs 3.00, Labor Delta +1.00 in green, Subtotal $450.00.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006428 [Untested] Design: The info icon turns blue and shows a dark tooltip   (SV-13754, S1-R5)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+o_info.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Point at the info icon beside the title.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The icon turns blue.
+ - A dark grey box with slightly rounded corners and white text shows "Hours and sales per technician. Shared lines split by clocked time. Lines nobody clocked go to the assigned technician. Credits not included."
+ - The box has no arrow and sits over the tabs and the first chips, as in the attached picture.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006429 [Untested] Design: The active tab is blue with a blue underline   (SV-13756, S3-R1, S3-R2, S3-R7, S3-R8)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a browser that has not opened Technician Production before (or clear this site's stored data), so the report opens on its first-time tab.
+ - Have technicians "TP-D-4 Ana", "TP-D-4 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-4 Customer".
+ - Have work order 1 for "TP-D-4 Customer" at this location with one approved line, "TP-D-4 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-4 Ana clocked into "TP-D-4 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-4 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-4 Customer" at this location with one approved line, "TP-D-4 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-4 Ben clocked into "TP-D-4 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-4 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-4 Customer" at this location with one approved line, "TP-D-4 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-4 Line 3" is marked Complete today.
+Attached pictures
+t_completed.png
+[img]
+t_invoiced.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab is active: its label is blue with a 2 px blue underline as wide as the label; Completed is in the normal text colour with no underline.
+ - Neither label is in capitals.
+ - The money headers read "Labor Invoiced" and "Parts Invoiced"; Subtotal keeps its header.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006430 [Untested] Design: At 1,600 px the chips move to their own lines under the tabs   (SV-13758, S5-R1, S5-E3, KD-WRAP)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-D-5 Location-A and TP-D-5 Location-B.
+ - Use a desktop browser window 1,600 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-D-5 Ana", "TP-D-5 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-5 Customer".
+ - Have work order 1 for "TP-D-5 Customer" at this location with one approved line, "TP-D-5 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-5 Ana clocked into "TP-D-5 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-5 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-5 Customer" at this location with one approved line, "TP-D-5 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-5 Ben clocked into "TP-D-5 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-5 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-5 Customer" at this location with one approved line, "TP-D-5 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-5 Line 3" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+t_completed.png
+[img]
+fl_loc.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The tabs sit on their own line under the title.
+ - The chips sit under the tabs, left-aligned with the title, on two lines: Date, Hours, Lines, Technician and Labor Rate on the first, Location on the second.
+ - No chip is hidden behind a scroll arrow and no chip overlaps another, as in the attached pictures.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006431 [Untested] Design: The Date panel has a calendar beside a list of ready ranges   (SV-13758, S5-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+fl_date.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - A white panel with rounded corners and a soft shadow opens, left-aligned under the Date chip, over the table.
+ - On the left, under "Select a date range", are the month and the year, each between two small arrows, and a Sunday to Saturday calendar with a thin circle around today.
+ - On the right are the ready ranges as plain grey text, with no radio circles, top to bottom: Today, Yesterday, This week, Last week, This month, Last month, This quarter, Last quarter, This year, Last year. "This month" is blue on a light blue band.
+ - Under a thin line are a grey "Range:" count of days on the left, and "Today" and a blue "Apply" button with white text on the right.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006432 [Untested] Design: The Hours and Lines panels show two radio options each   (SV-13758, S5-R5, S5-R6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+fl_hours.png
+[img]
+fl_lines.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Hours chip.
+ - Press Escape to close the panel.
+ - Click the Lines chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - A small white panel with rounded corners and a shadow opens under the Hours chip: "Estimated time" with its radio filled blue (white centre dot), "Tech time" with an empty radio.
+Step 4:
+ - The panel closes.
+Step 5:
+ - The same small white panel opens under the Lines chip: "All lines" filled blue, "Clocked lines only" empty.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006433 [Untested] Design: The Technician panel has a search box and blue checkboxes   (SV-13758, S5-R8, S5-R20)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have nine technicians, "TP-D-8 Ana", "TP-D-8 Ben", "TP-D-8 Cal", "TP-D-8 Dee", "TP-D-8 Eva", "TP-D-8 Fay", "TP-D-8 Gus", "TP-D-8 Hal" and "TP-D-8 Ivy": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-8 Customer".
+ - Have work order 1 for "TP-D-8 Customer" at this location with nine approved lines (Estimated time 1.00 hours, labor $100.00 each), each assigned to a different one of the nine technicians, nobody clocked into them, all marked Complete today.
+Attached pictures
+fl_tech.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Type "TP-D-8 Ivy" in "Search technicians".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - A white panel with rounded corners and a shadow opens over the table, with a "Search technicians" box at the top.
+ - Under the search box a "Select all" row, ticked, shows a grey count of the ticked names on the right.
+ - Under it, the nine technicians are listed A to Z, each with a square checkbox with a blue outline and a blue tick; the list scrolls inside the panel.
+ - A "Clear selection" link stays at the bottom of the panel, under a thin line.
+Step 4:
+ - Only TP-D-8 Ivy is listed, still ticked.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006434 [Untested] Design: The Labor Rate panel lists No labor rate first, then A to Z   (SV-13758, S5-R12)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-D-9 Ana": active staff member at this location with Time Clock on.
+ - Have a labor rate named "TP-D-9 Zeta rate" at $150.00 per hour at this location.
+ - Have a labor rate named "TP-D-9 alpha rate" at $120.00 per hour at this location.
+ - Have a customer named "TP-D-9 Customer".
+ - Have work order 1 for "TP-D-9 Customer" at this location with three approved lines, each Estimated time 1.00 hours and labor $100.00: "TP-D-9 Line 1" on labor rate "TP-D-9 Zeta rate", "TP-D-9 Line 2" on "TP-D-9 alpha rate" and "TP-D-9 Line 3" with no labor rate.
+ - TP-D-9 Ana clocked into each of the three lines for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - All three lines are marked Complete today.
+Attached pictures
+fl_rate.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The same white panel opens: "No labor rate" first, then the labor rates A to Z, ignoring capitals, so "TP-D-9 alpha rate" comes before "TP-D-9 Zeta rate".
+ - Each name keeps its own capitals and every box is ticked blue.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006435 [Untested] Design: The Location panel ticks the current location only   (SV-13758, S5-R18)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-D-10 Location-A and TP-D-10 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Sign in at TP-D-10 Location-A.
+Attached pictures
+fl_loc.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Location chip shows TP-D-10 Location-A, shortened with three dots if it does not fit.
+ - A white panel opens: TP-D-10 Location-A has a blue-outlined box with a blue tick; TP-D-10 Location-B has an empty light grey box.
+ - The top row reads "Select all", unticked, with a grey "1 selected" on the right.
+ - A "Clear selection" link sits at the bottom of the panel.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006436 [Untested] Design: Without Full View the Hours panel shows one option   (SV-13758, S5-N1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Tech view' but not 'Work orders → View mode → Full View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+g_noperm_hours.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Hours chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - A small white card opens under the Hours chip with one option, "Estimated time", its radio filled blue.
+ - "Tech time" is not offered.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006437 [Untested] Design: Expanded lines show blue links, colored deltas and a bold Subtotal   (SV-13759, S6-R1, S6-R6, S6-R7, S6-R15a, S6-R16, S6-R17)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have a technician "TP-D-12 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-12 Customer with a long company name for the cut-off test".
+ - Have work order 1 for "TP-D-12 Customer with a long company name for the cut-off test" at this location with three approved lines: "TP-D-12 Line 1 Replace both hoses at the upper radiator pipe" (Estimated time 1.00 hours, labor $100.00, parts $20.00), "TP-D-12 Line 2" (Estimated time 1.00 hours, labor $100.00, no parts) and "TP-D-12 Line 3" (Estimated time 1.00 hours, labor $100.00, no parts).
+ - TP-D-12 Ana clocked into "TP-D-12 Line 1 Replace both hoses at the upper radiator pipe" for exactly 0.75 hours and into "TP-D-12 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-12 Line 3" is assigned to TP-D-12 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+Attached pictures
+td_completed.png
+[img]
+e_one.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-D-12 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-D-12 Ana's chevron points down; it is blue, like the chevron on every other row.
+ - Each line row has no chevron and a blank Technician cell; its first text is the date in the Date column, newest first.
+ - Work order numbers and the customer name are blue; the long customer name and long WO Line are cut with three dots.
+ - Labor Delta reads +0.25 in green on the first line and 0.00 in the normal text colour, with no sign, on the second.
+ - Line values are not bold, except Subtotal, which is bold on every row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006438 [Untested] Design: The Not clocked tag is small grey text with no pill   (SV-13759, SV-13763, S6-R14, S10-R6, S6-R10)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-D-13 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-13 Customer with a long company name for the cut-off test".
+ - Have work order 1 for "TP-D-13 Customer with a long company name for the cut-off test" at this location with three approved lines: "TP-D-13 Line 1 Replace both hoses at the upper radiator pipe" (Estimated time 1.00 hours, labor $100.00, parts $20.00), "TP-D-13 Line 2" (Estimated time 1.00 hours, labor $100.00, no parts) and "TP-D-13 Line 3" (Estimated time 1.00 hours, labor $100.00, no parts).
+ - TP-D-13 Ana clocked into "TP-D-13 Line 1 Replace both hoses at the upper radiator pipe" for exactly 0.75 hours and into "TP-D-13 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-13 Line 3" is assigned to TP-D-13 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+Attached pictures
+e_pin_c.png
+[img]
+e_unclocked.png
+[img]
+c_loc_lines.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-D-13 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - On the "TP-D-13 Line 3" row, the Technician cell reads "Not clocked" in small grey text, with no pill and no fill.
+ - That line reads Clocked Hrs 0.00, Labor Delta +1.00 in green and a long dash (—) in ELR.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006439 [Untested] Design: Pointing at a cut-off cell shows its full text in a dark box   (SV-13759, S6-R17)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-D-14 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-14 Customer with a long company name for the cut-off test".
+ - Have work order 1 for "TP-D-14 Customer with a long company name for the cut-off test" at this location with three approved lines: "TP-D-14 Line 1 Replace both hoses at the upper radiator pipe" (Estimated time 1.00 hours, labor $100.00, parts $20.00), "TP-D-14 Line 2" (Estimated time 1.00 hours, labor $100.00, no parts) and "TP-D-14 Line 3" (Estimated time 1.00 hours, labor $100.00, no parts).
+ - TP-D-14 Ana clocked into "TP-D-14 Line 1 Replace both hoses at the upper radiator pipe" for exactly 0.75 hours and into "TP-D-14 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-14 Line 3" is assigned to TP-D-14 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+Attached pictures
+e_shared_a.png
+[img]
+e_shared_b.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-D-14 Ana row.
+ - Point at the cut-off WO Line "TP-D-14 Line 1 Replace both hoses at the upper radiator pipe".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-D-14 Ana's lines show.
+Step 4:
+ - The row gets a light grey highlight across its full width.
+ - A dark grey box with white text shows the full WO Line under the cell, over the next row, as in the attached pictures.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006440 [Untested] Design: Negative money shows in brackets in the normal text colour   (SV-12778, SC-4, COL-PARTS)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-D-15 Ana", "TP-D-15 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-15 Customer".
+ - Have work order 1 for "TP-D-15 Customer" at this location with a first approved line, "TP-D-15 Line 1": Estimated time 1.00 hours, no labor, and one $100.00 part with a $117.61 discount on it (the part's three-dot menu → Add Part Fee / Discount), so the work order's parts net -$17.61.
+ - Work order 1 also has a second approved line, "TP-D-15 Line 2", assigned to TP-D-15 Ben: Estimated time 1.00 hours, labor $100.00 and no parts. Nobody clocks into it. It keeps the whole work order above $0.00; without it ShopView does not show the full negative amount.
+ - TP-D-15 Ana clocked into "TP-D-15 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-15 Line 1" and "TP-D-15 Line 2" are marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+Attached pictures
+e_negative.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-D-15 Ana's Parts Invoiced reads (-$17.61) and Subtotal (-$17.61), in the normal text colour, not red; the Subtotal one is bold.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006441 [Untested] Design: The pinned technician row covers the lines scrolled under it   (SV-13759, S6-R3, S6-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-D-16 Ana", "TP-D-16 Ben": active staff members at this location with Time Clock on.
+ - TP-D-16 Ana has 30 counted work order lines finished this month (each clocked (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping) and marked Complete), enough that the expanded lines fill more than one screen.
+ - TP-D-16 Ben has one counted line finished this month.
+Attached pictures
+e_pin_a.png
+[img]
+e_pin_c.png
+[img]
+e_pin_b.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-D-16 Ana row.
+ - Scroll down through TP-D-16 Ana's lines.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-D-16 Ana's lines show.
+Step 4:
+ - The TP-D-16 Ana row stays fixed under the column headers on a solid background, with its chevron pointing down; the lines scrolling under it do not show through, as in the attached pictures.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006442 [Untested] Design: Expand all shows every technician's lines, Unassigned first   (SV-13759, S6-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-D-17 Ana", "TP-D-17 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-17 Customer".
+ - Have work order 1 for "TP-D-17 Customer" at this location with one approved line, "TP-D-17 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-17 Ana clocked into "TP-D-17 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-17 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-17 Customer" at this location with one approved line, "TP-D-17 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-17 Ben clocked into "TP-D-17 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-17 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-17 Customer" at this location with one approved line, "TP-D-17 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-17 Line 3" is marked Complete today.
+Attached pictures
+e_all.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the double chevron in the column header row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The header icon turns into a double chevron pointing up.
+ - Every technician is expanded, starting with Unassigned and its "TP-D-17 Line 3", whose ELR is a long dash (—).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006443 [Untested] Design: Column Selection shows on and off toggles   (SV-13760, S7-R2, S7-R3, S7-R5)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-18 Ana", "TP-D-18 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-18 Customer".
+ - Have work order 1 for "TP-D-18 Customer" at this location with one approved line, "TP-D-18 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-18 Ana clocked into "TP-D-18 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-18 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-18 Customer" at this location with one approved line, "TP-D-18 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-18 Ben clocked into "TP-D-18 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-18 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-18 Customer" at this location with one approved line, "TP-D-18 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-18 Line 3" is marked Complete today.
+Attached pictures
+c_select.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click Column Selection.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - A white panel with a shadow opens, right-aligned under the Column Selection icon, over the right-hand columns.
+ - Jobs and Billed Labor Rate are off: white knob on the left, light grey track. Every other column is on: blue knob on the right, light blue track.
+ - Technician and Location are not in the list.
+ - The list reads, top to bottom: Date, Work Order, Customer, WO Line, Jobs, Estimated Hrs, Clocked Hrs, Labor Delta, ELR, Billed Labor Rate, Labor Earned, Parts Earned, Subtotal (scroll the list to see the last ones).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006444 [Untested] Design: Turning on Jobs and Billed Labor Rate keeps Subtotal at the right   (SV-13759, SV-13760, S7-R5, S7-R6, S7-R8, S6-R13, S7-N1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-19 Ana", "TP-D-19 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-19 Customer".
+ - Have work order 1 for "TP-D-19 Customer" at this location with one approved line, "TP-D-19 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-19 Ana clocked into "TP-D-19 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-19 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-19 Customer" at this location with one approved line, "TP-D-19 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-19 Ben clocked into "TP-D-19 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-19 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-19 Customer" at this location with one approved line, "TP-D-19 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-19 Line 3" is marked Complete today.
+Attached pictures
+c_select_on.png
+[img]
+c_all_left.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click Column Selection.
+ - Turn on Jobs.
+ - Turn on Billed Labor Rate.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Column Selection panel opens.
+Step 4:
+ - The Jobs column shows whole numbers, right-aligned.
+Step 5:
+ - The Billed Labor Rate column shows; it is blank on every technician row.
+Step 6:
+ - The table is now wider than the window and scrolls sideways.
+ - Subtotal stays at the right edge, bold, with the column before it passing under it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006445 [Untested] Design: Scrolled sideways, only Subtotal stays in view   (SV-13760, S7-R7, S7-R8)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure every column is turned on in Column Selection.
+ - Have technicians "TP-D-20 Ana", "TP-D-20 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-20 Customer".
+ - Have work order 1 for "TP-D-20 Customer" at this location with one approved line, "TP-D-20 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-20 Ana clocked into "TP-D-20 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-20 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-20 Customer" at this location with one approved line, "TP-D-20 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-20 Ben clocked into "TP-D-20 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-20 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-20 Customer" at this location with one approved line, "TP-D-20 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-20 Line 3" is marked Complete today.
+Attached pictures
+c_all_left.png
+[img]
+c_all_right.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Scroll the table all the way to the right.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The other columns pass under Subtotal, which stays pinned at the right edge, bold in the header, every row and Totals.
+ - The Technician column and the Totals label scroll away with the other columns, as in the attached picture.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006446 [Untested] Design: A Location column appears when both locations are selected   (SV-13759, SV-13760, S7-R3, S6-N3, S6-R15a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-D-21 Location-A and TP-D-21 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Sign in at TP-D-21 Location-A.
+ - Have a technician "TP-D-21 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-21 Customer".
+ - Have work order 1 for "TP-D-21 Customer" at TP-D-21 Location-A and work order 2 for "TP-D-21 Customer" at TP-D-21 Location-B, each with one approved line (Estimated time 1.00 hours, labor $100.00), TP-D-21 Ana clocked into each for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), both lines marked Complete today.
+Attached pictures
+c_loc.png
+[img]
+c_loc_lines.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Location chip.
+ - Tick TP-D-21 Location-B.
+ - Press Escape to close the panel.
+ - Click the chevron on the TP-D-21 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Location panel opens.
+Step 4:
+ - Both locations are ticked.
+Step 5:
+ - A Location column shows between WO Line and Estimated Hrs.
+Step 6:
+ - Each line shows its location, cut with three dots if long.
+ - The TP-D-21 Location-A work order number is blue; the TP-D-21 Location-B number is plain text in the normal colour.
+ - The customer name is blue on both lines.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006447 [Untested] Design: The sort arrow shows only on the sorted header   (SV-13760, S7-R13, S7-R15, S7-R16)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-D-22 Ana", "TP-D-22 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-22 Customer".
+ - Have work order 1 for "TP-D-22 Customer" at this location with one approved line, "TP-D-22 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-22 Ana clocked into "TP-D-22 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-22 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-22 Customer" at this location with one approved line, "TP-D-22 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-22 Ben clocked into "TP-D-22 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-22 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-22 Customer" at this location with one approved line, "TP-D-22 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-22 Line 3" is marked Complete today.
+Attached pictures
+c_sort_1.png
+[img]
+c_sort_2.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Subtotal column header.
+ - Click the Subtotal column header again.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - A small dark ▼ shows beside Subtotal; Technician has no arrow.
+ - Unassigned stays first; TP-D-22 Ana ($250.00) comes before TP-D-22 Ben ($100.00).
+Step 4:
+ - A small dark ▲ shows beside Subtotal.
+ - Unassigned stays first; TP-D-22 Ben comes before TP-D-22 Ana.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006448 [Untested] Design: At 1,920 px Customer widens and no line hides behind Totals   (SV-13760, S7-R23)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,920 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have a technician "TP-D-23 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-23 Customer with a long company name for the cut-off test".
+ - Have work order 1 for "TP-D-23 Customer with a long company name for the cut-off test" at this location with three approved lines: "TP-D-23 Line 1 Replace both hoses at the upper radiator pipe" (Estimated time 1.00 hours, labor $100.00, parts $20.00), "TP-D-23 Line 2" (Estimated time 1.00 hours, labor $100.00, no parts) and "TP-D-23 Line 3" (Estimated time 1.00 hours, labor $100.00, no parts).
+ - TP-D-23 Ana clocked into "TP-D-23 Line 1 Replace both hoses at the upper radiator pipe" for exactly 0.75 hours and into "TP-D-23 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-23 Line 3" is assigned to TP-D-23 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+Attached pictures
+k_customer_width.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the double chevron in the column header row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The header icon is a double chevron pointing up.
+ - The Customer column is about 190 px wide, so more of the long customer name shows before it is cut; the WO Line column takes the rest.
+ - The last line ends above the Totals row; no row is half hidden behind it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006449 [Untested] Design: The three-dot menu lists four downloads with no icons   (SV-13761, S8-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Attached pictures
+x_menu.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - A menu drops from the three dots, right-aligned under them, over the chips and headers.
+ - It lists, in plain dark text with no icons and no dividers: "Download Summary (PDF)", "Download Expanded View (PDF)", "Download Summary (CSV)", "Download Expanded View (CSV)".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006450 [Untested] Design: The Summary PDF reads like the screen   (SV-13761, S8-R8, S8-R9, S8-R12, S8-R14, S8-R19, MSG-2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-25 Ana", "TP-D-25 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-25 Customer".
+ - Have work order 1 for "TP-D-25 Customer" at this location with one approved line, "TP-D-25 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-25 Ana clocked into "TP-D-25 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-25 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-25 Customer" at this location with one approved line, "TP-D-25 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-25 Ben clocked into "TP-D-25 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-25 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-25 Customer" at this location with one approved line, "TP-D-25 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-25 Line 3" is marked Complete today.
+Attached pictures
+x_pdf_completed_summary-1.png
+[img]
+x_pdf_invoiced_summary-1.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A toast shows "Success" with "Data exported successfully."
+Step 5:
+ - The PDF is landscape. "Technician Production Report" is the large bold title, with the ShopView logo; the company name and the location name follow, then "Date Range:", "Tab: Completed", "Hours: Estimated time", "Lines: All lines" and "Locations:" with the labels bold and the values regular.
+ - Rows alternate white and a very light blue-grey. Technician names and numbers are bold on technician rows; numbers are right-aligned.
+ - Labor Delta is green for TP-D-25 Ana's +0.50 and red for TP-D-25 Ben's -0.50; ELR reads $133.33/hr, and a long dash (—) for Unassigned.
+ - Subtotal is bold in the header, every row and Totals, as on the screen.
+ - The footer reads "Software Powered by ShopView" and "Page 1 of" with the page count.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006451 [Untested] Design: The Expanded PDF shows each line in full under its technician   (SV-13761, S8-R2, S8-R4, S8-R14, S8-R17)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have a technician "TP-D-26 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-26 Customer with a long company name for the cut-off test".
+ - Have work order 1 for "TP-D-26 Customer with a long company name for the cut-off test" at this location with three approved lines: "TP-D-26 Line 1 Replace both hoses at the upper radiator pipe" (Estimated time 1.00 hours, labor $100.00, parts $20.00), "TP-D-26 Line 2" (Estimated time 1.00 hours, labor $100.00, no parts) and "TP-D-26 Line 3" (Estimated time 1.00 hours, labor $100.00, no parts).
+ - TP-D-26 Ana clocked into "TP-D-26 Line 1 Replace both hoses at the upper radiator pipe" for exactly 0.75 hours and into "TP-D-26 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-26 Line 3" is assigned to TP-D-26 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+Attached pictures
+x_pdf_completed_expanded-1.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - The TP-D-26 Ana row is bold across every number; her three lines follow in regular weight, with only Subtotal bold.
+ - The number column is headed "Work Order"; the long customer name and the long WO Line show in full, with no three dots.
+ - "Not clocked" shows in the Technician column of the "TP-D-26 Line 3" line, with a long dash (—) in ELR.
+ - Labor Delta is green for a positive value and plain for 0.00.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006452 [Untested] Design: The CSV files are plain grids with the filter lines on top   (SV-13761, S8-R13, S8-R15, S8-R16)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-27 Ana", "TP-D-27 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-27 Customer".
+ - Have work order 1 for "TP-D-27 Customer" at this location with one approved line, "TP-D-27 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-27 Ana clocked into "TP-D-27 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-27 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-27 Customer" at this location with one approved line, "TP-D-27 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-27 Ben clocked into "TP-D-27 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-27 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-27 Customer" at this location with one approved line, "TP-D-27 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-27 Line 3" is marked Complete today.
+Attached pictures
+x_csv_summary.png
+[img]
+x_csv_expanded.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open the downloaded file in a spreadsheet app.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - Row 1 starts with "Date Range:", then "Tab: Completed", "Hours: Estimated time", "Lines: All lines" and "Locations:"; there is no title, company or logo line.
+ - The column headers follow, then the rows as plain numbers: no $, no /hr, no thousands separators, no colour and no bold.
+ - Labor Delta keeps its sign (+0.50, -0.50); Unassigned's ELR is an empty cell.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006453 [Untested] Design: The PDF-too-large message is a red toast with a warning icon   (SV-13761, S8-N2, MSG-4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a location with about a year of work (well over 1,000 technician and line rows when expanded).
+Attached pictures
+x_expanded_cap.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The report shows last year.
+Step 5:
+ - The menu opens.
+Step 6:
+ - No file downloads.
+ - A solid red toast at the bottom right, with white text, a white warning triangle on its left and "Close" in white on its right, shows "This report is too large for PDF. Export it as CSV, or narrow the filters, then try again." and fades after about 5 seconds.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006454 [Untested] Design: The Invoiced Summary PDF uses the Invoiced headers   (SV-13756, SV-13761, S8-R9, S3-R7, S8-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-48 Ana", "TP-D-48 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-48 Customer".
+ - Have work order 1 for "TP-D-48 Customer" at this location with one approved line, "TP-D-48 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-48 Ana clocked into "TP-D-48 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-48 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-48 Customer" at this location with one approved line, "TP-D-48 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-48 Ben clocked into "TP-D-48 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-48 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-48 Customer" at this location with one approved line, "TP-D-48 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-48 Line 3" is marked Complete today.
+ - Work order 1 is invoiced today (status Invoiced).
+ - Work order 2 is invoiced today (status Invoiced).
+ - Work order 3 is invoiced today (status Invoiced).
+Attached pictures
+x_pdf_invoiced_summary-1.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Invoiced tab.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (PDF)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Invoiced tab shows.
+Step 4:
+ - The menu opens.
+Step 5:
+ - A PDF downloads.
+Step 6:
+ - The header lines read "Tab: Invoiced"; the money columns are headed "Labor Invoiced" and "Parts Invoiced", with the same look as the Completed PDF (zebra rows, green and red Labor Delta).
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006455 [Untested] Design: Each chip shows its current value and grows with it   (SV-13758, S5-R6, S5-R18, S5-E3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-D-49 Location-A and TP-D-49 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Sign in at TP-D-49 Location-A.
+ - Have technicians "TP-D-49 Ana", "TP-D-49 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-49 Customer".
+ - Have work order 1 for "TP-D-49 Customer" at this location with one approved line, "TP-D-49 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-49 Ana clocked into "TP-D-49 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-49 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-49 Customer" at this location with one approved line, "TP-D-49 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-49 Ben clocked into "TP-D-49 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-49 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-49 Customer" at this location with one approved line, "TP-D-49 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-49 Line 3" is marked Complete today.
+Attached pictures
+fl_lines_clocked.png
+[img]
+c_loc.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Lines chip.
+ - Click "Clocked lines only".
+ - Press Escape to close the panel.
+ - Click the Location chip.
+ - Tick TP-D-49 Location-B.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Lines panel opens.
+Step 4:
+ - The chip reads "Lines: Clocked lines only".
+Step 5:
+ - The Lines chip is wider and pushes the Technician and Labor Rate chips to the right; no chip overlaps another.
+Step 6:
+ - The Location panel opens.
+Step 7:
+ - Both locations are ticked.
+Step 8:
+ - The chip reads "Location: All locations".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006456 [Untested] Design: The empty state shows a magnifier and two lines of text   (SV-13755, SV-13762, S9-R1, S2-N2, MSG-1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure nothing was finished or invoiced at this location next month (pick a month with no work).
+Attached pictures
+g_empty.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - With the arrow beside the month, show next month in the calendar.
+ - Click the first day of next month.
+ - Click the last day of next month.
+ - Click "Apply".
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The calendar shows next month.
+Step 5:
+ - The start date is set.
+Step 6:
+ - The end date is set.
+Step 7:
+ - The column headers stay; there are no rows and no Totals row.
+ - Under the headers, centred: a magnifier in a grey circle, "No record matches these filters" in dark text and "Try changing filters to widen your results." in grey.
+ - There is no "Clear all filters" button.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006457 [Untested] Design: With every technician cleared, Clear all filters is an outlined button   (SV-13758, SV-13762, S5-N5, S9-R2, MSG-1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-D-30 Ana", "TP-D-30 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-30 Customer".
+ - Have work order 1 for "TP-D-30 Customer" at this location with one approved line, "TP-D-30 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-30 Ana clocked into "TP-D-30 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-30 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-30 Customer" at this location with one approved line, "TP-D-30 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-30 Ben clocked into "TP-D-30 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-30 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-30 Customer" at this location with one approved line, "TP-D-30 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-30 Line 3" is marked Complete today.
+Attached pictures
+g_empty_filtered.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Click "Select all" to untick every technician.
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens.
+Step 4:
+ - Every technician is unticked.
+Step 5:
+ - The Technician chip reads "Technician: No technicians".
+ - The empty state shows "No record matches these filters" and "Try changing filters to widen your results.", with a white "Clear all filters" button with a thin outline and dark text under it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006458 [Untested] Design: The Deleted technician row looks like any technician row   (SV-13755, SV-13758, S2-R5, S2-R6, S5-R8)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-D-31 Aaron", "TP-D-31 Dan": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-31 Customer".
+ - Have work order 1 for "TP-D-31 Customer" at this location with one approved line, "TP-D-31 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-31 Aaron clocked into "TP-D-31 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-31 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-31 Customer" at this location with one approved line, "TP-D-31 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Only TP-D-31 Dan is assigned to "TP-D-31 Line 2", and nobody clocks into it.
+ - "TP-D-31 Line 2" is marked Complete today.
+ - After that work, the staff record of TP-D-31 Dan was deleted (Settings → Staff, Delete).
+Attached pictures
+g_deleted.png
+[img]
+g_deleted_lines.png
+[img]
+g_deleted_filter.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - "Deleted technician" sits right after Unassigned, bold like every name, with a › chevron, no special colour and no icon.
+Step 3:
+ - In the panel, "Deleted technician" is listed after "Unassigned" and before TP-D-31 Aaron, ticked like the others.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006459 [Untested] Design: In dark mode the report, chips and tabs look as in the design   (SV-13756, SV-13763, S10-R4, S10-R5, S3-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in dark mode.
+ - Have technicians "TP-D-32 Ana", "TP-D-32 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-32 Customer".
+ - Have work order 1 for "TP-D-32 Customer" at this location with one approved line, "TP-D-32 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-32 Ana clocked into "TP-D-32 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-32 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-32 Customer" at this location with one approved line, "TP-D-32 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-32 Ben clocked into "TP-D-32 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-32 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-32 Customer" at this location with one approved line, "TP-D-32 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-32 Line 3" is marked Complete today.
+Attached pictures
+d_overview.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The page, header, sidebar, toolbar, column headers and rows are dark navy with white text; nothing stays light.
+ - The filter chips follow dark mode like the filter chips on every other report: their text and icons stay readable.
+ - The Completed tab is blue with a blue underline, and Technician Production is blue in the left menu.
+ - TP-D-32 Ana's +0.50 is green and TP-D-32 Ben's -0.50 is red; Subtotal stays bold.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006460 [Untested] Design: In dark mode the panels and the export menu are dark cards   (SV-13763, S10-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in dark mode.
+Attached pictures
+d_hours.png
+[img]
+d_tech.png
+[img]
+d_menu.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Hours chip.
+ - Press Escape to close the panel.
+ - Click the Technician chip.
+ - Press Escape to close the panel.
+ - Click the three dots at the top right of the report.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - A dark card with white text opens; the selected radio is filled blue, the other a grey outline.
+Step 4:
+ - The panel closes.
+Step 5:
+ - A dark card opens; the search box has a light grey outline, and each checkbox has a blue outline and a blue tick. The top row reads "Select all" with a grey count on the right, and "Clear selection" sits at the bottom.
+Step 6:
+ - The panel closes.
+Step 7:
+ - The export menu is a dark card with white text and a faint border, right-aligned under the three dots.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006461 [Untested] Design: In dark mode expanded lines keep blue links and a bold Subtotal   (SV-13763, S10-R4, S10-R6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in dark mode.
+ - Have a technician "TP-D-34 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-34 Customer with a long company name for the cut-off test".
+ - Have work order 1 for "TP-D-34 Customer with a long company name for the cut-off test" at this location with three approved lines: "TP-D-34 Line 1 Replace both hoses at the upper radiator pipe" (Estimated time 1.00 hours, labor $100.00, parts $20.00), "TP-D-34 Line 2" (Estimated time 1.00 hours, labor $100.00, no parts) and "TP-D-34 Line 3" (Estimated time 1.00 hours, labor $100.00, no parts).
+ - TP-D-34 Ana clocked into "TP-D-34 Line 1 Replace both hoses at the upper radiator pipe" for exactly 0.75 hours and into "TP-D-34 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-34 Line 3" is assigned to TP-D-34 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+Attached pictures
+d_expand.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-D-34 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - Work order numbers and the customer name are blue; "Not clocked" is small grey text.
+ - Subtotal is bold white on every line; positive Labor Delta is green.
+ - The rows take the dark background; the pinned Subtotal column takes the same background as its row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006462 [Untested] Design: The My Timesheets card has three bordered sections side by side   (SV-14146, S11-R1, S11-R2, S11-R9, S11-R10, S11-R12)
+PRE:
+- Sign in as "TP-D-35 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-D-35 Customer".
+ - Have work order 1 for "TP-D-35 Customer" at this location with one approved line, "TP-D-35 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-D-35 Ana clocked into "TP-D-35 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-35 Line 1" is marked Complete today.
+Attached pictures
+ts-before-figure-54.png
+[img]
+ts-full-light-figure-55.png
+[img]
+ts-full-light-figure-56.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - Under the title and the Date Range chip, a white card with rounded corners and a thin grey border shows three equal sections side by side, divided by thin vertical lines.
+ - Each section title ("Clocked Hours", "Completed Hours", "Invoiced Hours") is large, bold and black; the row labels are small and regular; the figures are right-aligned in grey with two decimals.
+ - A thin line separates "Tech Time" from "Estimated Time" in the Completed and Invoiced sections.
+ - The card has no dollars, icons or captions.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006463 [Untested] Design: The My Timesheets Totals row is bold and matches WO Hours   (SV-14146, S11-R4, S11-R5)
+PRE:
+- Sign in as "TP-D-36 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-D-36 Customer".
+ - Have work order 1 for "TP-D-36 Customer" at this location with one approved line, "TP-D-36 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-D-36 Ana clocked into "TP-D-36 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-36 Line 1" is marked Complete today.
+Attached pictures
+ts-full-light-figure-56.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Scroll to the bottom of the table.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+Step 3:
+ - The Totals row is bold; its WO Hours reads 2.25, the same as "WO Hours" on the card.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006464 [Untested] Design: In dark mode the My Timesheets card is a dark card   (SV-13763, SV-14146, S11-R2, S10-R4)
+PRE:
+- Sign in as "TP-D-37 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide, in dark mode.
+ - Have a customer named "TP-D-37 Customer".
+ - Have work order 1 for "TP-D-37 Customer" at this location with one approved line, "TP-D-37 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-D-37 Ana clocked into "TP-D-37 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-37 Line 1" is marked Complete today.
+Attached pictures
+ts-full-dark-figure-57.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - The card has a dark background with a light grey border and light grey dividers; the titles and labels are white.
+ - The Date Range chip is dark navy with white text.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006465 [Untested] Design: At phone width the card's sections stack with dividers   (SV-14146, S11-R14)
+PRE:
+- Sign in as "TP-D-38 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a phone-width browser window, 390 px wide, in light mode.
+ - Have a customer named "TP-D-38 Customer".
+ - Have work order 1 for "TP-D-38 Customer" at this location with one approved line, "TP-D-38 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-D-38 Ana clocked into "TP-D-38 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-38 Line 1" is marked Complete today.
+Attached pictures
+ts-phone-figure-58.png
+[img]
+STEPS:
+- Open the menu with the three-line icon at the top left.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The menu opens.
+Step 2:
+ - The card spans the full width; Clocked Hours, Completed Hours and Invoiced Hours stack top to bottom with a full-width divider line between them.
+ - The table follows below the card and continues off the right edge.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006466 [Untested] Design: With Tech view the card shows one row per section   (SV-14146, S11-R8)
+PRE:
+- Sign in as "TP-D-39 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Tech view'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-D-39 Customer".
+ - Have work order 1 for "TP-D-39 Customer" at this location with one approved line, "TP-D-39 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+ - TP-D-39 Ana clocked into "TP-D-39 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-39 Line 1" is marked Complete today.
+Attached pictures
+ts-tech-view-figure-59.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - Clocked Hours shows "WO Hours"; Completed Hours and Invoiced Hours each show one row, "Tech Time", with no divider under it and no "Estimated Time".
+ - The card is shorter than with Full View.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006467 [Untested] Design: At 1,440 and 1,536 px the table scrolls with Subtotal in view   (SV-13758, SV-13760, S7-R10, S7-R12, S7-N1, S5-E3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window 1,440 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-40 Ana", "TP-D-40 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-40 Customer".
+ - Have work order 1 for "TP-D-40 Customer" at this location with one approved line, "TP-D-40 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-40 Ana clocked into "TP-D-40 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-40 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-40 Customer" at this location with one approved line, "TP-D-40 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-40 Ben clocked into "TP-D-40 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-40 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-40 Customer" at this location with one approved line, "TP-D-40 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-40 Line 3" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+c_all_left.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Widen the window to 1,536 px.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The table scrolls sideways; Subtotal stays pinned at the right, in view.
+ - No header wraps; every heading and value reads in full; the chips wrap under the tabs without overlapping.
+Step 3:
+ - The same: the table still scrolls sideways with Subtotal in view, and nothing overlaps.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006468 [Untested] Design: Long and special names stay on one line on the report   (SV-13759, SV-13760, S6-R17, S7-R11)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have a technician whose name has spaces and is about 50 characters long, for example "TP-D-41 Maximiliana Christobelle Montgomery-Featherstone", and one whose name is about 40 characters with no spaces, for example "TP-D-41-Bartholomewsonandersonvanderbilt": both active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-41 R&D" followed by a double quote, an apostrophe, a less-than sign, a greater-than sign and the words "Fleet Services of the Northern Territories" (about 60 characters).
+ - Have work order 1 for that customer at this location with two approved lines, each Estimated time 1.00 hours and labor $100.00, one named with about 60 characters and no spaces, for example "TP-D-41-ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide".
+ - Each long-named technician clocked into one of the lines for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart); both lines are marked Complete today.
+Attached pictures
+e_one.png
+[img]
+e_shared_a.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the double chevron in the column header row.
+ - Point at the long customer name on a line.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - Each long technician name stays on one line inside its cell, cut with three dots; no name runs over the next column or the next row.
+Step 3:
+ - The long customer name and the long WO Line with no spaces stay on one line, cut with three dots; every column is still visible and keeps its width.
+Step 4:
+ - The dark box shows the full customer name, with the ampersand, double quote, apostrophe, less-than and greater-than signs exactly as typed.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006469 [Untested] Design: Long names stay inside the filter panels   (SV-13758, S5-R8, S5-R12)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician whose name has spaces and is about 50 characters long, for example "TP-D-42 Maximiliana Christobelle Montgomery-Featherstone", and one whose name is about 40 characters with no spaces, for example "TP-D-42-Bartholomewsonandersonvanderbilt": both active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-42 R&D" followed by a double quote, an apostrophe, a less-than sign, a greater-than sign and the words "Fleet Services of the Northern Territories" (about 60 characters).
+ - Have work order 1 for that customer at this location with two approved lines, each Estimated time 1.00 hours and labor $100.00, one named with about 60 characters and no spaces, for example "TP-D-42-ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide".
+ - Each long-named technician clocked into one of the lines for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart); both lines are marked Complete today.
+ - Have a labor rate named "TP-D-42 Northern Territories heavy duty fleet rate with a long name" at $150.00 per hour at this location.
+ - Make sure one of the two lines carries that labor rate.
+Attached pictures
+fl_tech.png
+[img]
+fl_rate.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Press Escape to close the panel.
+ - Click the Labor Rate chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - Each long technician name wraps inside its own row or is cut with three dots; no name runs past the panel edge or over the next row, and every checkbox is still visible.
+Step 4:
+ - The panel closes.
+Step 5:
+ - The long labor rate name wraps inside its own row or is cut with three dots, inside the panel.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006470 [Untested] Design: Long and special names show in full in the exports   (SV-13761, S8-R14, S8-R17)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have a technician whose name has spaces and is about 50 characters long, for example "TP-D-43 Maximiliana Christobelle Montgomery-Featherstone", and one whose name is about 40 characters with no spaces, for example "TP-D-43-Bartholomewsonandersonvanderbilt": both active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-43 R&D" followed by a double quote, an apostrophe, a less-than sign, a greater-than sign and the words "Fleet Services of the Northern Territories" (about 60 characters).
+ - Have work order 1 for that customer at this location with two approved lines, each Estimated time 1.00 hours and labor $100.00, one named with about 60 characters and no spaces, for example "TP-D-43-ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide".
+ - Each long-named technician clocked into one of the lines for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart); both lines are marked Complete today.
+Attached pictures
+x_pdf_completed_expanded-1.png
+[img]
+x_csv_expanded.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (PDF)".
+ - Open the downloaded file.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file in a spreadsheet app.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A PDF downloads.
+Step 5:
+ - Every long name shows in full, wrapped inside its own cell; nothing runs over the next column or row, and every column is on the page.
+ - The special characters show exactly as typed.
+Step 6:
+ - The menu opens.
+Step 7:
+ - A CSV downloads.
+Step 8:
+ - Each name is in its own cell exactly as typed, special characters included, with no spaces added before or after.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006471 [Untested] Design: Opening and closing a technician keeps every column in place   (SV-13760, S7-R11)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have a technician "TP-D-44 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-44 Customer with a long company name for the cut-off test".
+ - Have work order 1 for "TP-D-44 Customer with a long company name for the cut-off test" at this location with three approved lines: "TP-D-44 Line 1 Replace both hoses at the upper radiator pipe" (Estimated time 1.00 hours, labor $100.00, parts $20.00), "TP-D-44 Line 2" (Estimated time 1.00 hours, labor $100.00, no parts) and "TP-D-44 Line 3" (Estimated time 1.00 hours, labor $100.00, no parts).
+ - TP-D-44 Ana clocked into "TP-D-44 Line 1 Replace both hoses at the upper radiator pipe" for exactly 0.75 hours and into "TP-D-44 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-44 Line 3" is assigned to TP-D-44 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+Attached pictures
+o_default.png
+[img]
+e_one.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Take a screenshot of the table.
+ - Click the chevron on the TP-D-44 Ana row.
+ - Click the chevron on the TP-D-44 Ana row.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - You have a picture of where every column header and the Totals row sit.
+Step 4:
+ - TP-D-44 Ana's lines show.
+ - Compared with the screenshot, every column header keeps its place and its width, and the Totals row and the Subtotal column stay where they were.
+Step 5:
+ - TP-D-44 Ana's lines are hidden.
+ - Compared with the screenshot, every column header keeps its place and its width, and the Totals row and the Subtotal column stay where they were.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006472 [Untested] Design: Expand all and collapse all keep every column in place   (SV-13760, S7-R11)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-45 Ana", "TP-D-45 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-45 Customer".
+ - Have work order 1 for "TP-D-45 Customer" at this location with one approved line, "TP-D-45 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-45 Ana clocked into "TP-D-45 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-45 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-45 Customer" at this location with one approved line, "TP-D-45 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-45 Ben clocked into "TP-D-45 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-45 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-45 Customer" at this location with one approved line, "TP-D-45 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-45 Line 3" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+e_all.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Take a screenshot of the table.
+ - Click the double chevron in the column header row.
+ - Click the double chevron in the column header row again.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - You have a picture of where every column header and the Totals row sit.
+Step 4:
+ - Every technician is expanded.
+ - Compared with the screenshot, every column header keeps its place and its width, and the Totals row and the Subtotal column stay where they were.
+Step 5:
+ - Every technician is collapsed.
+ - Compared with the screenshot, every column header keeps its place and its width, and the Totals row and the Subtotal column stay where they were.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006473 [Untested] Design: Sorting keeps every column in place   (SV-13760, S7-R11)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-46 Ana", "TP-D-46 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-46 Customer".
+ - Have work order 1 for "TP-D-46 Customer" at this location with one approved line, "TP-D-46 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-46 Ana clocked into "TP-D-46 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-46 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-46 Customer" at this location with one approved line, "TP-D-46 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-46 Ben clocked into "TP-D-46 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-46 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-46 Customer" at this location with one approved line, "TP-D-46 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-46 Line 3" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+c_sort_1.png
+[img]
+c_sort_2.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Take a screenshot of the table.
+ - Click the Subtotal column header.
+ - Click the Technician column header.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - You have a picture of where every column header and the Totals row sit.
+Step 4:
+ - The rows sort by Subtotal.
+ - Compared with the screenshot, every column header keeps its place and its width, and the Totals row and the Subtotal column stay where they were.
+Step 5:
+ - The rows sort by Technician.
+ - Compared with the screenshot, every column header keeps its place and its width, and the Totals row and the Subtotal column stay where they were.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006474 [Untested] Design: Changing a filter keeps every column in place   (SV-13760, SV-13762, S7-R11, S9-R7)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have technicians "TP-D-47 Ana", "TP-D-47 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-47 Customer".
+ - Have work order 1 for "TP-D-47 Customer" at this location with one approved line, "TP-D-47 Line 1": Estimated time 2.00 hours, labor $200.00 and parts $50.00.
+ - TP-D-47 Ana clocked into "TP-D-47 Line 1" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-47 Line 1" is marked Complete today.
+ - Have work order 2 for "TP-D-47 Customer" at this location with one approved line, "TP-D-47 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - TP-D-47 Ben clocked into "TP-D-47 Line 2" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+ - "TP-D-47 Line 2" is marked Complete today.
+ - Have work order 3 for "TP-D-47 Customer" at this location with one approved line, "TP-D-47 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.
+ - "TP-D-47 Line 3" is marked Complete today.
+Attached pictures
+o_default.png
+[img]
+fl_hours_tech.png
+[img]
+fl_lines_clocked.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Take a screenshot of the table.
+ - Click the Hours chip.
+ - Click "Tech time".
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - You have a picture of where every column header and the Totals row sit.
+Step 4:
+ - The Hours panel opens.
+Step 5:
+ - The hours column is headed "Tech Hrs".
+Step 6:
+ - The panel is closed.
+ - Compared with the screenshot, every column header keeps its place and its width, and the Totals row and the Subtotal column stay where they were.
+ - The chips keep their places; only the Hours chip's width changes with its text.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006475 [Untested] Design: The Expanded CSV has a Clock Status column after Technician   (SV-13759, SV-13761, S8-R4, S8-R4a, S8-R16, S6-R14)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).
+ - Have a technician "TP-D-50 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-50 Customer with a long company name for the cut-off test".
+ - Have work order 1 for "TP-D-50 Customer with a long company name for the cut-off test" at this location with three approved lines: "TP-D-50 Line 1 Replace both hoses at the upper radiator pipe" (Estimated time 1.00 hours, labor $100.00, parts $20.00), "TP-D-50 Line 2" (Estimated time 1.00 hours, labor $100.00, no parts) and "TP-D-50 Line 3" (Estimated time 1.00 hours, labor $100.00, no parts).
+ - TP-D-50 Ana clocked into "TP-D-50 Line 1 Replace both hoses at the upper radiator pipe" for exactly 0.75 hours and into "TP-D-50 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+ - "TP-D-50 Line 3" is assigned to TP-D-50 Ana and nobody clocked it.
+ - All three lines are marked Complete today.
+Attached pictures
+x_csv_expanded.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the three dots at the top right of the report.
+ - Click "Download Expanded View (CSV)".
+ - Open the downloaded file in a spreadsheet app.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The menu opens.
+Step 4:
+ - A CSV downloads.
+Step 5:
+ - "Clock Status" is the second column, right after "Technician".
+ - All three lines under TP-D-50 Ana repeat TP-D-50 Ana in the Technician column.
+ - The "TP-D-50 Line 3" line reads "Not clocked" in Clock Status, with an empty ELR cell.
+ - Clock Status is empty on the other two lines and on the technician's own row.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006479 [Untested] Design: Filter panels have Select all, a grey count and Clear selection   (SV-13758, S5-R8, S5-R12, S5-R18)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have nine technicians, "TP-D-93 Ana", "TP-D-93 Ben", "TP-D-93 Cal", "TP-D-93 Dee", "TP-D-93 Eva", "TP-D-93 Fay", "TP-D-93 Gus", "TP-D-93 Hal" and "TP-D-93 Ivy": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-93 Customer".
+ - Have work order 1 for "TP-D-93 Customer" at this location with nine approved lines (Estimated time 1.00 hours, labor $100.00 each), each assigned to a different one of the nine technicians, nobody clocked into them, all marked Complete today.
+Attached pictures
+fl_tech.png
+[img]
+fl_rate.png
+[img]
+g_deleted_filter.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Untick "TP-D-93 Ivy".
+ - Press Escape to close the panel.
+ - Click the Labor Rate chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens. Its top row reads "Select all", with a grey count of the ticked names on the right, for example "9 selected".
+ - A "Clear selection" link sits at the bottom of the panel, as on every other report's filter panels.
+Step 4:
+ - The grey count goes down by one.
+Step 5:
+ - The panel closes.
+Step 6:
+ - The Labor Rate panel opens. Its top row reads "Select all", with a grey count of the selected labor rates on the right.
+ - A "Clear selection" link sits at the bottom of the panel.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006480 [Untested] Design: Labor rates starting with a bracket come before an asterisk   (SV-13758, SV-13760, S5-R12, S7-R19)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-D-94 Ana": active staff member at this location with Time Clock on.
+ - Have a labor rate named "TP-D-94 (2025) rate" at $150.00 per hour at this location.
+ - Have a labor rate named "TP-D-94 ***old rate" at $120.00 per hour at this location.
+ - Have a customer named "TP-D-94 Customer".
+ - Have work order 1 for "TP-D-94 Customer" at this location with two approved lines, each Estimated time 1.00 hours and labor $100.00, one on "TP-D-94 (2025) rate" and one on "TP-D-94 ***old rate".
+ - TP-D-94 Ana clocked into both lines for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping); both lines are marked Complete today.
+Attached pictures
+fl_rate.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "TP-D-94 (2025) rate" is listed before "TP-D-94 ***old rate": a name starting with a bracket comes before one starting with an asterisk.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006481 [Untested] Design: With no records the Technician chip looks like other reports' chips   (SV-13758, S5-R1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a test location where no work order line was marked Complete this month, so the report opens with no rows.
+Attached pictures
+g_empty.png
+[img]
+g_empty_filtered.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click Reports in the top menu.
+ - Click Sales By Customer.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab and reads "No record matches these filters".
+ - Note how the Technician chip looks: its fill, text colour and icon colour.
+Step 3:
+ - The Reports menu opens.
+Step 4:
+ - Sales By Customer opens. Its Customer chip, set to all customers, has the same fill, text colour and icon colour as Technician Production's Technician chip had: neither chip narrows anything.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10006483 [Untested] Design: The pinned technician row shows only the name and chevron   (SV-13755, SV-13759, S6-R3, S2-R2)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-D-97 Ana", "TP-D-97 Ben": active staff members at this location with Time Clock on.
+ - TP-D-97 Ana has 30 counted work order lines finished this month (each clocked (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping) and marked Complete), enough that the expanded lines fill more than one screen.
+ - TP-D-97 Ben has one counted line finished this month.
+Attached pictures
+e_pin_a.png
+[img]
+e_pin_c.png
+[img]
+e_pin_b.png
+[img]
+d_expand.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-D-97 Ana row.
+ - Scroll down through TP-D-97 Ana's lines.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-D-97 Ana's lines show.
+Step 4:
+ - The TP-D-97 Ana row stays pinned under the column headers and shows only the chevron and the name, in bold, with no figures in the other columns.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008059 [Untested] Design: The grey count in the Technician panel follows the ticks   (SV-13758, S5-R8)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-D-98 Ana", "TP-D-98 Ben", "TP-D-98 Cal": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-D-98 Customer".
+ - Have work order 1 for "TP-D-98 Customer" at this location with three approved lines (Estimated time 1.00 hours, labor $100.00 each), each assigned to a different one of the three technicians, nobody clocked into them, all marked Complete today.
+Attached pictures
+fl_tech.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Untick TP-D-98 Ana.
+ - Tick TP-D-98 Ana.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - "Select all" is ticked, and the grey count beside it equals the number of names in the list. Note it.
+Step 4:
+ - The count goes down by one, and "Select all" no longer shows a full tick.
+Step 5:
+ - The count is back to the first number, and "Select all" is ticked again.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008060 [Untested] Design: In dark mode the pinned technician name stays readable   (SV-13763, S6-R3, S10-R4)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in dark mode.
+ - Have a technician "TP-D-99 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-99 Customer".
+ - Have work order 1 for "TP-D-99 Customer" at this location with 30 approved lines (Estimated time 1.00 hours, labor $100.00 each) assigned to TP-D-99 Ana, nobody clocked into them, all marked Complete today.
+Attached pictures
+d_expand.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-D-99 Ana row.
+ - Scroll down through TP-D-99 Ana's lines.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - TP-D-99 Ana's lines show.
+Step 4:
+ - TP-D-99 Ana's row stays under the column headers on the dark background, with a blue chevron and the name in bold white, and no figures.
+ - No line shows through it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008062 [Untested] Design: Clear selection works the same in all three filter panels   (SV-13758, S5-R8, S5-R8a, S5-N5, S9-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-D-100 Location-A and TP-D-100 Location-B.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-D-100 Ana" with a counted work order line finished this month at the active location.
+Attached pictures
+fl_tech.png
+[img]
+fl_rate.png
+[img]
+fl_loc.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Technician chip.
+ - Click "Clear selection".
+ - Press Escape to close the panel.
+ - Click "Clear all filters".
+ - Click the Labor Rate chip.
+ - Click "Clear selection".
+ - Press Escape to close the panel.
+ - Click "Clear all filters".
+ - Click the Location chip.
+ - Click "Clear selection".
+ - Press Escape to close the panel.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Technician panel opens.
+Step 4:
+ - Every technician is unticked.
+Step 5:
+ - The table shows "No record matches these filters".
+Step 6:
+ - Every technician shows again.
+Step 7:
+ - The Labor Rate panel opens.
+Step 8:
+ - Every labor rate is unticked.
+Step 9:
+ - The table shows "No record matches these filters".
+Step 10:
+ - Every technician shows again.
+Step 11:
+ - The Location panel opens.
+Step 12:
+ - Every location is unticked.
+Step 13:
+ - The table shows "No record matches these filters".
+ - The Location chip reads "No locations".
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008063 [Untested] Design: Hours of 1,000 or more on the card show a comma   (SV-14146, S11-R10)
+PRE:
+- Sign in as a technician whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View', and who clocked more than 1,000 hours on work orders at this location last year.
+ - Use a desktop browser window about 1,700 px wide, in light mode.
+Attached pictures
+ts-full-light-figure-56.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+ - Click the Date Range chip.
+ - Click "Last year".
+ - Scroll to the bottom of the table.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens.
+Step 3:
+ - The Date Range panel opens.
+Step 4:
+ - WO Hours on the card has a comma and two decimals, for example 1,668.56.
+Step 5:
+ - WO Hours in the Totals row reads the same, comma included.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008087 [Untested] Design: The unavailable location line sits between the chips and the table   (SV-13758, S5-N6)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-D-102 Location-A and TP-D-102 Location-B, with TP-D-102 Location-B active.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a second user, TP-D-102 User-B, with 'Page Access → Reports' at TP-D-102 Location-A and TP-D-102 Location-C but not at TP-D-102 Location-B, signed in in a second browser with TP-D-102 Location-A active.
+ - Have a technician "TP-D-102 Ana": active staff member at TP-D-102 Location-A with Time Clock on.
+ - Have a customer named "TP-D-102 Customer".
+ - Have work order 1 for "TP-D-102 Customer" at TP-D-102 Location-A with one approved line, "TP-D-102 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts, assigned to TP-D-102 Ana and marked Complete today.
+Attached pictures
+g_link_location.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Copy the page link from the address bar.
+ - In the second browser, paste the link.
+ - Press Enter.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The link is copied.
+Step 4:
+ - The link is in the second browser's address bar.
+Step 5:
+ - "A location in this link is not available to you." shows on its own line, under the filter chips and above the column headers.
+ - It is small plain dark text, starting at the left edge of the table, with no box, color or icon.
+ - The chips and the table do not overlap it.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008088 [Untested] Design: The Forgotten tag is an orange box with a warning sign   (SV-13759, S6-R14a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-D-103 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-D-103 Customer".
+ - Have work order 1 for "TP-D-103 Customer" at this location with one approved line, "TP-D-103 Line 1": Estimated time 3.00 hours, labor $300.00 and no parts.
+ - Have work order 2 for "TP-D-103 Customer" at this location with one approved line, "TP-D-103 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case over two days of the same month.
+ - TP-D-103 Ana clocked into "TP-D-103 Line 1" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - Nobody edited that record: in Reports → Timesheet Activities it carries the "Forgotten" tag. Note its hours there (for example 25.50).
+ - "TP-D-103 Line 2" is assigned to TP-D-103 Ana and nobody clocked it.
+ - Both lines are marked Complete today.
+Attached pictures
+e_forgotten.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-D-103 Ana row.
+ - Point at the "Forgotten" tag.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - On the "TP-D-103 Line 1" row, the Technician cell shows an orange box with rounded corners, holding a small dark warning triangle and the word "Forgotten" in dark text.
+ - On the "TP-D-103 Line 2" row, "Not clocked" is small grey text with no box.
+ - The tag stays inside the Technician column and does not cover the Date.
+Step 4:
+ - A dark grey tooltip with white text opens next to the tag, on one line.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
+
+##### 10008089 [Untested] Design: A forgotten clock-in on My Timesheets is marked and struck through   (SV-14146, S11-E1a)
+PRE:
+- Sign in as "TP-D-104 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a customer named "TP-D-104 Customer".
+ - Have work order 1 for "TP-D-104 Customer" at this location with one approved line, "TP-D-104 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+ - Prepare this case over two days of the same month.
+ - TP-D-104 Ana clocked into "TP-D-104 Line 1" yesterday with Clock In in the top bar, and clocked out herself today with Clock Out in the top bar, at least 24 hours after clocking in.
+ - Nobody edited that record: in Reports → Timesheet Activities it carries the "Forgotten" tag. Note its hours there (for example 25.50).
+Attached pictures
+ts_forgotten.png
+[img]
+STEPS:
+- Click your name at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - On the forgotten row, an orange box with a small dark warning triangle and the word "Forgotten" sits right after the Clock Out time.
+ - Total Hours, WO Hours and Internal Hours on that row are light grey and struck through, each with "Not counted" in light grey under it.
+ - The Totals row stays bold, in normal text.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
