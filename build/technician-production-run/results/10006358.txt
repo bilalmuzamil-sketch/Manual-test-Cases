@@ -1,0 +1,10 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-5a5b6fa, 26 Dec 2026, 23:27 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: The Summary PDF holds technician rows and Totals with the screen's figures. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The menu opens. Seen: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 3)
+- Step 4: A toast shows "Success" with "Data exported successfully." and a PDF downloads. Seen: "check_circle Success Data exported successfully. Close"; technician-production-summary-this_month.pdf. → Verified (Screenshot 4)
+- Step 5: The PDF is titled "Technician Production Report" and is landscape. Seen: title in the file: true, landscape: true. → Verified (Screenshot 5)
+- Step 5: It holds the TP-S8-2k Ana row, the TP-S8-2k Ben row and Totals with the same figures as the screen, and no line rows. Seen: TP-S8-2k Ana 2.00 1.50 +0.50 $133.33/hr $200.00 $50.00 $250.00; TP-S8-2k Ben 1.00 1.50 -0.50 $66.67/hr $100.00 $0.00 $100.00; Totals 37.00 36.00 +1.00 $138.89/hr $5,000.00 $550.00 $5,550.00. → Verified (Screenshot 5)
+- Step 5: It has no Date, Work Order, Customer, WO Line, Location or Billed Labor Rate column. Seen: Technician Estimated Hrs Clocked Hrs Labor Delta ELR Labor Earned Parts Earned Subtotal. → Verified (Screenshot 5)
+- The records of this run carry the letter "k" after the number in their names (every run makes its own records). They are at the location "TP S8", work orders SS8-20155, SS8-20157.

@@ -1,0 +1,3 @@
+#!/bin/bash
+# sched.sh — starts the lanes written in /tmp/claude-0/tp/queue (one per line: name|location|ids|extra env, e.g. BT_VW=1600) one after another, never more than MAX (default 6) at the same time. Start once in the background; add lines at any time; the line "stop" ends it.
+HERE="$(cd "$(dirname "$0")" && pwd)"; Q=/tmp/claude-0/tp/queue; touch $Q; while true; do L=$(head -1 $Q); [ "$L" = stop ] && exit; if [ -n "$L" ] && [ "$(pgrep -fc "$HERE/run.sh")" -lt "${MAX:-6}" ]; then sed -i 1d $Q; IFS='|' read -r N LOC IDS EXTRA <<< "$L"; (export TP_LOC="$LOC" $EXTRA; "$HERE/lanes.sh" "$N" 1 "$IDS"); echo "queued $N started $(date -u +%H:%M)" >> /tmp/claude-0/tp.status; sleep 4; fi; sleep 3; done

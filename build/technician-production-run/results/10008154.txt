@@ -1,0 +1,13 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-c7d8395, 26 Dec 2026, 23:21 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A leftover cent stays with the same technician after a sort or filter. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: One of the three technicians reads Estimated Hrs 0.34, the other two 0.33. Seen: TP-S4-36k Ana 0.34 $33.34; TP-S4-36k Ben 0.33 $33.33; TP-S4-36k Cal 0.33 $33.33. → Verified (Screenshot 2)
+- Step 2: One of the three reads Labor Earned $33.34, the other two $33.33. Write down who has 0.34 and who has $33.34. Seen: TP-S4-36k Ana 0.34 $33.34; TP-S4-36k Ben 0.33 $33.33; TP-S4-36k Cal 0.33 $33.33. → Verified (Screenshot 2)
+- Step 3: The technicians change order. The 0.34 and the $33.34 are still with the technicians you wrote down. Seen: now: TP-S4-36k Cal 0.33 $33.33; TP-S4-36k Ben 0.33 $33.33; TP-S4-36k Ana 0.34 $33.34. → Verified (Screenshot 3)
+- Step 4: The Technician panel opens. Seen: the panel is open. → Verified (Screenshot 4)
+- Step 5: Only that technician is selected. Seen: ticked: TP-S4-36k Ana. → Verified (Screenshot 5)
+- Step 6: That technician still reads Labor Earned $33.34. Seen: TP-S4-36k Ana 0.34 $33.34. → Verified (Screenshot 6)
+- Step 7: The menu opens. Seen: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 7)
+- Step 8: A CSV downloads. Seen: technician-production-summary-this_month.csv. → Verified (Screenshot 8)
+- Step 9: That technician reads Labor Earned 33.34. Seen: TP-S4-36k Ana, 0.34, 0.00, +0.34, , 33.34, 0.00, 33.34. → Verified (Screenshot 9)
+- The records of this run carry the letter "k" after the number in their names (every run makes its own records). They are at the location "TP S4", work order SS4-20071.
