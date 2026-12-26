@@ -730,3 +730,12 @@
 - **A Slack message sent through the connector can be changed with his own key** (`chat.update`, `blocks='[]'` removes the "Sent using" line): `slack_as_him.py edit`. DELETING it is refused (`cant_delete_message`): say so, take the request out with an edit, he deletes it by hand (three dots → Delete message).
 - **A tax list search** in Settings → Taxes shows "No taxes match the search" as good proof that a tax is gone (the plain list is 322 long).
 - #blocked #old-data #developer-record #clock-in #paid #complete #tax #location #race #ship-to #bill-to → L0798, L0940, L0972, Rule 157
+
+
+## L0984 — 2026-12-26 — A fix marked "Ready for QA" lives on its own test site: SV-15020 retested in half an hour with the Staging sign-in
+- **The Staging sign-in works on a ticket's test site** (`sv15020.qa.shopview.com`): copy `/tmp/qa-cookies/staging-sso.txt` to `sv15020-sso.txt`. The older test-site sign-in had expired; no new one was needed. Site address = `sv<ticket number>`; the version it shows can be the same as Staging's when only the server part changed (look at the branch: `git fetch origin <branch>`).
+- **A fresh test site has no location that pays to another one**, so no document prints three address boxes and no Ship To banner: `ship-to/e2e/tests/122-remit-elsewhere.spec.ts` makes one, `121-…` lists them.
+- **That site is small:** four test windows at once made it too slow (nothing finished in 2 minutes); two at a time, each test about 90 s.
+- **An added stamp changes text-length tests:** with names 5 characters longer the address took a third line, with the exact names two. `ST_STAMP=none` plus `ST_SWAP` (one digit changed) keeps the length and avoids "name already exists".
+- **Read what the fix touches and test every document it changed** (five templates here: extra cases in `e2e/cases/98.json`, batch print `tests/123-batch-pdf.spec.ts`). Pictures before/now: `run70/pics_15020.py`; comment: `run70/comment_15020.py`.
+- #retest #ready-for-qa #qa-site #sign-in #banner #pdf #ship-to → L0939, L0978, L0983

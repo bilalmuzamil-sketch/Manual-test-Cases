@@ -6,12 +6,12 @@ below with its reason — proved by `python3 build/testing-tools/check_digest_co
 `python3 build/testing-tools/build_digest.py` and the coverage check in the SAME pass.** To move an entry to another area, reword a bullet,
 record a supersession or a "no lasting fact", edit the tables at the top of `build_digest.py` — never these generated files.
 
-Learnings: **983 L-numbers** (996 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
+Learnings: **984 L-numbers** (997 entries; 12 numbers were used twice in September: L0015, L0016, L0017, L0018, L0019, L0034, L0035, L0036, L0056, L0057, L0058, L0059 — both entries
 are covered). Superseded entries are cited inside the bullet that replaced them ("supersedes L0xyz"). Near-duplicate entries in one area are one bullet citing all.
 
 | # | Area | Part | Bullets | L-entries |
 |---|---|---|---|---|
-| 01 | Sign-in and sessions (QA sites, Staging, production, cookies, quick-login) | `build/kb/DIGEST-BY-AREA/01-sign-in-and-sessions.md` | 97 | 98 |
+| 01 | Sign-in and sessions (QA sites, Staging, production, cookies, quick-login) | `build/kb/DIGEST-BY-AREA/01-sign-in-and-sessions.md` | 98 | 99 |
 | 02 | Sites and environments (which site has what, builds changing) | `build/kb/DIGEST-BY-AREA/02-sites-and-environments.md` | 42 | 42 |
 | 03 | Locations and time zones | `build/kb/DIGEST-BY-AREA/03-locations-and-time-zones.md` | 30 | 31 |
 | 04 | Work orders and lines | `build/kb/DIGEST-BY-AREA/04-work-orders-and-lines.md` | 29 | 29 |

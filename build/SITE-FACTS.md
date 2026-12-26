@@ -37,6 +37,9 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 - **"Collect In Portal" needs an active location IN THE BROWSER** (localStorage `location`, written by the normal sign-in / the profile menu's location picker). A cookie-only quick sign-in leaves it empty → the button is greyed out with "No active location…" (L0859; e2e boot.ts writes it).
 - **Portal admin = the shop's admin side** (Profile → Customer Portal: Deposits, Contacts, Settings, Payments); customer contacts have no admin role.
 
+## Test site of SV-15020 — https://sv15020.qa.shopview.com (26 Dec 2026, L0984)
+- Staging's sign-in works there; locations South Dallas, Fort Worth and my "ZZAUTOTEST Remit Elsewhere"; newer layout on; slow: two test windows at once at most. Disappears when the ticket is closed.
+
 ## Staging — https://app.staging.shopview.com
 - **26 Dec 2026 (L0983):** a paid work order back to Complete and a location without a tax are made here WITHOUT a developer (`ship-to/e2e/rules30.ts` ST_OLDWAY=1; `tests/118-no-tax-location.spec.ts` MODE=empty|back). "ZZAUTOTEST Spare Location" was given the company's default tax (HST) again afterwards. The code of this build = ShopView/shopview develop.
 - **26 Dec 2026:** build v26.52.3-6122ad8 since ~14:12 UTC (before: v26.52.3-96e24f7, the first one with Ship To). Las Goku was put back after the tests (QuickBooks matches empty, location tax HST); QuickBooks "QA 2 US" has an extra custom rate "California Dept rate" (8%), because its rate "California" is filed under Alabama. Last API Documentation key and the invoice layout switch: Settings → Invoice tab asks "Switch To Legacy / Modern" in a window.

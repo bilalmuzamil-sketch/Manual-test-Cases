@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §A. Auth & session · playbook "THE THREE-COOKIE LADDER ON A QA BRANCH API HOST" · playbook "CORRECTION 2026-09-17 — sv_sso_session DOES EXPIRE" · build/SITE-FACTS.md (sign-in per site) · build/skills/14-ACCESS-RESILIENCE.md · build/ENVIRONMENT-CREDENTIALS.md
 
-## Facts (97)
+## Facts (98)
 
+- A fix marked "Ready for QA" lives on its own test site: SV-15020 retested in half an hour with the Staging sign-in · Site address = sv<ticket number>; the version it shows can be the same as Staging's when only the server part changed (look at the branch: git fetch origin <branch>). (L0984 · 2026-12-26)
 - "Start unattended" needs live sign-ins: check BOTH before saying ready; a machine restart kills the kept QuickBooks browser · Asked to run by myself later ⇒ work out the end and ask for a fresh one from a private window at once (sso_required = ended, not_authenticated = alive). (L0977 · 2026-12-25; supersedes part of L0934)
 - "Hover shows nothing in my browser" was my mouse on the wrong spot: tooltips DO show headless · Always hover a control that must show one. (L0961 · 2026-12-24)
 - A learning only counts when it can be found again: save, then PROVE it (QA lead, this session) · His words: "whatever I learn … is always used when needed … it becomes not useable for whatever reason costing us to learning the same thing again is not acceptable." For THIS session's rule book only (Rule 119). (L0935 · 2026-12-24)

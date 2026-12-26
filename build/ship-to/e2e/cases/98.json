@@ -1,0 +1,77 @@
+[
+ {
+  "id": "98000001",
+  "item": "0",
+  "title": "EXTRA: modern part sale invoice, long Ship To banner",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S98-1 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S98-1 Shop\" has a saved Ship To address \"ST-S98-1 Okanagan Lakeshore Heavy Equipment Marshalling Yard\" at 11040 Okanagan Valley Industrial Park Boulevard Northeast, Address 2 \"Building 14, Loading Dock South Entrance\", Kelowna, British Columbia V1Y 1Z5, Contact Phone 250-555-0114.",
+   "Have another customer created for this test, \"ST-S98-1 Payer\", with a full address.",
+   "Have a part sale for \"ST-S98-1 Shop\" created for this test billed to \"ST-S98-1 Payer\", whose Ship To is that long address, invoiced (part sale ST-S98-1)."
+  ],
+  "steps": [
+   "Open part sale ST-S98-1's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The Ship To banner under the address row wraps onto a second line and shows the whole name, street, city line and phone, with nothing cut off and no overlap with the table below."
+   ]
+  }
+ },
+ {
+  "id": "98000002",
+  "item": "0",
+  "title": "EXTRA: legacy part sale invoice, long Ship To banner",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S98-2 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S98-2 Shop\" has a saved Ship To address \"ST-S98-2 Okanagan Lakeshore Heavy Equipment Marshalling Yard\" at 11040 Okanagan Valley Industrial Park Boulevard Northeast, Address 2 \"Building 14, Loading Dock South Entrance\", Kelowna, British Columbia V1Y 1Z5, Contact Phone 250-555-0114.",
+   "Have another customer created for this test, \"ST-S98-2 Payer\", with a full address.",
+   "Have a part sale for \"ST-S98-2 Shop\" created for this test billed to \"ST-S98-2 Payer\", whose Ship To is that long address, invoiced (part sale ST-S98-2)."
+  ],
+  "steps": [
+   "Open part sale ST-S98-2's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The Ship To banner under the address row wraps onto a second line and shows the whole name, street, city line and phone, with nothing cut off and no overlap with the table below."
+   ]
+  }
+ },
+ {
+  "id": "98000003",
+  "item": "0",
+  "title": "EXTRA: legacy work order invoice, long Ship To banner",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-S98-3 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S98-3 Shop\" has a saved Ship To address \"ST-S98-3 Okanagan Lakeshore Heavy Equipment Marshalling Yard\" at 11040 Okanagan Valley Industrial Park Boulevard Northeast, Address 2 \"Building 14, Loading Dock South Entrance\", Kelowna, British Columbia V1Y 1Z5, Contact Phone 250-555-0114.",
+   "Have another customer created for this test, \"ST-S98-3 Payer\", with a full address.",
+   "Have a work order for \"ST-S98-3 Shop\" created for this test billed to \"ST-S98-3 Payer\", whose Ship To is that long address, invoiced (work order ST-S98-3)."
+  ],
+  "steps": [
+   "Open work order ST-S98-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The Ship To banner under the address row wraps onto a second line and shows the whole name, street, city line and phone, with nothing cut off and no overlap with the table below."
+   ]
+  }
+ }
+]
