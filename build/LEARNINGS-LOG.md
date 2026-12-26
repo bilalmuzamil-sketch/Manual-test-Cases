@@ -1154,3 +1154,6 @@ ShopView accepts a labor or part discount larger than the price. The JOB total n
 
 ## L0087 — 2026-12-26 — Send a Slack message in the QA lead's name with his own key, not the connector
 The environment holds his Slack user key as a network secret for slack.com: a plain request to slack.com is signed in as him, no key is ever read or written. Tool: build/testing-tools/slack_send.py <channel> <text file> [--send]; it refuses an unsealed question and a text already sent there. Chat with Chris Ward: D0B48J5BYQ7. Read the chat first for an answer already given. Only for a message he ordered; to Dipesh still drafts only.
+
+## L0088 — 2026-12-26 — Not possible on the screen is not blocked: look behind the screen before a hold or a question
+26 Dec 2026: question 27 went to the product owner because four records could not be made on the screen; only screens had been tried. The code of the same build showed ways behind the screens for all four within an hour: a saved line added to a work order of another location, a line deleted together with its fee after the invoice, and two requests at the same moment. Rule 131: six kinds of routes, at least five tried and written down (build/testing-tools/unblock_check.py) before AUTOMATION: HOLD or any question. A Slack message sent too early is edited down with chat.update; chat.delete is refused with his key.

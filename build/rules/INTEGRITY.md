@@ -590,3 +590,7 @@ Rule count 116 → **117**.
   `build/testing-tools/learn.py`; reminders `build/LEARNINGS-TRIGGERS.json`; switched on in `.claude/settings.json`; check in `build/git-hooks/pre-commit`.
   §1: one new bullet; room made by moving the two opening sentences of §1 word for word to the end of Rule 130. Rule count 129 → **130**. Nothing removed.
   `build/LEARNINGS-LOG.md`: 15 headings renumbered or given a heading form so every entry has its own number; all other lines unchanged.
+- **2026-12-26 — Rule 131 added and admitted to CLAUDE.md §1 (QA lead: "Always check and do everything to unblock yourself first ..."):**
+  every route of our own before a hold or a question. Full text: end of `build/rules/RULES-61-ONWARD.md`; check `build/testing-tools/unblock_check.py`, used by
+  `question_gate.py` and `build/bill-to-bv/tms/tms_client.py`. §1: part (c) of the "Search the repo first" bullet amended in place; room made by moving one parenthesis and one
+  "Full text" pointer word for word to the end of Rule 131. Rule count 130 → **131**. Nothing removed.

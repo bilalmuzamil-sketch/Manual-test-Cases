@@ -141,3 +141,16 @@ Walks: `probe/p116_scan.mjs` to `probe/p130_delline.mjs`. The site was put back 
 - Ready to start: `probe/p142_bulk.mjs` (look, setup, pilot, fill) and `probe/p143_export.mjs` (the test itself with `press`).
 - **Blocked on:** the saved sign-in for the QA site has expired (tried twice; the site goes to the company Google sign-in with and without it).
   Do it before 31 Dec 2026: lines count on the day they are completed, so from 1 Jan 2027 they would land in a new, empty year.
+
+## 26 Dec 2026, later: question 27 withdrawn, the four tests are ours to unblock (Rule 131)
+- Page document `questions/q27` deleted (its text stays in `questions/q27-page.json`); Slack message edited, not deleted (Slack refused the delete with his key). Chris had not read-reacted, replied or answered.
+- Routes found in the code of the build (`techprod`), **read only, not seen on the site yet** (Rule 128). Run order once signed in, each read twice with `p148_read.mjs`:
+
+| Test | Route behind the screens | Walk |
+|---|---|---|
+| C10006303 | A saved line resolves its rate at the location we are signed in at, but the job is only checked against the organization: signed in at Location C, add C's saved line to our South Dallas job | `p147_otherrate.mjs job`, then `add` with LOC set to Location C, then `finish`, `finish done` |
+| C10006255 | A labor fee on a third $0.00 line X; invoice ($40.00 labor); then delete X with the many-lines delete, which does not look at the job's state. The fee is then on no line. A fee sent with an unknown line is worth $0.00, so that shorter way does not work | `p144_fee.mjs make`, `x` |
+| C10006269 | The delete looks for clocked time first and deletes after; the clock record looks for the technician first and saves after. Both sent at the same moment, own throw-away technician | `p145_gone.mjs make`, `race <name>`, `finish` |
+| C10006326 | The same between "create work order" and "delete customer", own customer without contact and asset | `p146_nocust.mjs race`, `finish` |
+
+- If the site refuses one of them: write down what came back, try the next route, and only then a hold with `build/hold-proofs/<id>.json`.

@@ -20,7 +20,7 @@ The previous CLAUDE.md was **738 KB / roughly 183,000 tokens**, and it was **TRU
 AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSENT** while believing
 they had read the whole file. A rule you have never seen is a rule you will break.
 
-**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **130 numbered Standing Rules**.
+**THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **131 numbered Standing Rules**.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -53,8 +53,7 @@ old file did; grep it, or read the relevant `RULES-*.md`.
   Jira ticket and no new artefact in any other system of record — temporary, lifted by his next order, so
   CHECK whether it still stands (register H1). **(b)** Build ≠ document ⇒ the documented Expected STAYS (57),
   the case gains the three outcomes in plain words, the marker stays `AUTOMATION: READY` (`EXPECT FAIL` needs a live ticket), and the finding is
-  reported with its C-id — no ticket, no ask, no candidate file (supersedes 51/52/53/62/73/94 and skill 06
-  for this lane's own output). **(c)** His "go ahead" = permission to LOOK AGAIN: hold every candidate ·
+  reported with its C-id — no ticket, no ask, no candidate file. **(c)** His "go ahead" = permission to LOOK AGAIN: hold every candidate ·
   re-open · reproduce on today's build — gone ⇒ close it and say so; still there ⇒ ask PER candidate.
   **(d)** Before any defect reaches him, reconcile three ways: the case's Expected read live · the source
   as it reads TODAY, quoted verbatim with page id, requirement id and read date (our own text is not the
@@ -77,7 +76,7 @@ old file did; grep it, or read the relevant `RULES-*.md`.
   column header, `value` for an input, `textContent` otherwise, icons stripped — flattened text only answers
   "does this appear". (b) Quote what the tester SEES: where CSS `text-transform` applies, reconcile it with
   `textContent` before changing a character; capitalisation alone is no divergence. A WRITE-hold (71) is not an
-  OBSERVATION-hold. Full text: `build/skills/03-RUN-CHECK.md`.
+  OBSERVATION-hold.
 - **VERIFIED MEANS OBSERVED, NEVER INFERRED — CODE READ ⇒ TEST ON SCREEN TOO (12 · 128).** Only mark Verified / Pass / Fail / present /
   absent if it was observed live, with evidence captured that run. Anything not observed is labelled
   **NOT VERIFIED** or **Blocked-with-reason**. Never fill a gap with inference to look complete. What was
@@ -132,7 +131,8 @@ old file did; grep it, or read the relevant `RULES-*.md`.
   back · repo searched · "what would make this MY fault?". Probes use `build/testing-tools/probe_guard.mjs`; nothing negative
   reaches a BLOCKED file, ask or result until `python3 build/testing-tools/blocker_gate.py --check <claim>`
   exits 0; an unclosable proof is an OPEN GAP.
-  **(c) Unblock yourself (107).** On QA branches and staging, without asking: create/change/delete test
+  **(c) Unblock yourself (107 · 131).** BEFORE ANY hold or ask: try every route, behind the screen too;
+  message nobody for what you can do yourself. On QA branches and staging, without asking: create/change/delete test
   data, edit roles/permissions and assign them, switch workplace, use the screen or go behind it, walk a
   neighbouring feature, write tooling — tag `Test-<code>`, restore what is not the point (6). Try and NAME
   seven routes (search · read the refusal · other surface · seed · neighbouring feature · change the
@@ -226,7 +226,7 @@ old file did; grep it, or read the relevant `RULES-*.md`.
   changed** — check `created_by == 1` before the write; no general go-ahead reaches them and we do not re-ask.
   Automated cases still need his go-ahead (71).
 
-## 2 · THE RULE INDEX — all 130 rules, and where each one lives
+## 2 · THE RULE INDEX — all 131 rules, and where each one lives
 
 **Read the rule in its file before applying it.** One line per rule; the line is a locator, not the
 rule. Generated from the split files' own headers.
@@ -307,7 +307,7 @@ rule. Generated from the split files' own headers.
 | **59** | RE-READ THE SOURCES IMMEDIATELY BEFORE THE WRITES BEGIN — a second currency check, not only the |
 | **60** | THE BUILD WILL NEVER BE DECLARED FINAL — SEPARATE WHAT DEPENDS ON THE BUILD FROM WHAT DOES NOT |
 
-### `build/rules/RULES-61-ONWARD.md` — rules 61–130 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
+### `build/rules/RULES-61-ONWARD.md` — rules 61–131 (**range-free name, permanent since 2026-09-03 — it is NOT renamed when a rule is added; see `build/rules/INTEGRITY.md`**)
 
 | # | Rule (short title) |
 |---|---|
@@ -381,6 +381,7 @@ rule. Generated from the split files' own headers.
 | **128** | WHAT WAS ONLY READ IN THE CODE IS ALWAYS TESTED ON SCREEN TOO — a claim about what the app does that comes from the code, a developer, another session or a document is walked on the site with our own records before it is reported as fact, becomes a question, or changes, holds or releases a test; every button and way out of that window, twice, with a control; what can't be walked yet is called "read only, not seen" and is walked first when it can be; the screen never becomes the expected result (57/114) (QA lead, 2026-12-23) |
 | **129** | BEFORE CORRECTING ANYTHING, CHECK AGAIN WHETHER ANOTHER SESSION ALREADY DID — read it live right before the change, judge that correction against the requirement, the screen and the wording check; right ⇒ leave it, partly right ⇒ fix only the rest, wrong ⇒ correct it and say so; tests, questions, notes and files alike; tool `changed_since.py` (QA lead, 2026-12-24) |
 | **130** | EVERY LEARNING IS SAVED THE SAME TURN, STAYS USABLE AND COMES UP WHEN NEEDED; nothing is learnt twice — `learn.py add` saves it together with the moment it is needed, reminders come up by themselves, every commit tests them; learnt twice ⇒ widen its reminder the same turn and tell him; THIS SESSION ONLY (QA lead, 2026-12-24) |
+| **131** | UNBLOCK YOURSELF FIRST, ALWAYS — before a test goes on hold and before anyone is asked, every route is tried by us: on the screen, behind the screen, with our own data, with another role or setting, on another test site, from earlier notes; nobody is messaged for something we can do ourselves; only a decision, a sign-in or work that only that person can do is asked; `question_gate.py` and `tms_client.py` refuse a question or a new hold without the routes (`build/testing-tools/unblock_check.py`) (QA lead, 2026-12-26) |
 
 **Operator forms** (the rule bodies are all in `build/rules/RULES-61-ONWARD.md`): **95** →
 `build/skills/TOKEN-DISCIPLINE-CHARTER.md` · **96** → `build/skills/17-REGRESSION-IMPACT-V1-TO-V2.md`

@@ -4644,3 +4644,34 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     ## 1 · CRITICAL CORE — obey these even if you read nothing else
     Every **imperative** here is stated in full, because a session that gets only this far must still be
     safe. The **evidence** for each one lives in the rule or skill the bullet points at.
+
+131. **UNBLOCK YOURSELF FIRST, ALWAYS: NOTHING IS PUT ON HOLD AND NOBODY IS ASKED BEFORE EVERY ROUTE OF OUR OWN HAS BEEN TRIED
+    (all projects, permanent, QA lead, 2026-12-26). Widens 107, 118, 123 and 127.**
+    **Recorded, verbatim:** *"unblock yourself without requiring the need of chris, anything which you can unblock yourself on by yourself, never
+    message anyone on slack to unblock you fir that and never keep yourself blocked for something you can yourself unblock yourself. Always check
+    and do everything to unblock yourself first before holding a test case or asking anyone to help make it a permanent rule."*
+    **THE RULE.** "It cannot be done on the screen" is not a blocker. Before a test gets an on-hold mark, and before a word goes to anyone:
+    **(a) Try, and write down with what came back:** on the screen · behind the screen (the same requests the screen sends, also with the record of
+    another location, in another order, or two at the same moment) · our own data made for it · another role, location or setting · another test
+    site · earlier notes and the product code of the build. At least five, always with one on the screen and one behind it. A route only read in the
+    code is not tried yet (128). A route that cannot be tried now, because a sign-in is missing, is OPEN: neither a blocker nor a question to a third person.
+    **(b) Ask only for what nobody but that person can give:** a decision about what the product should do, a sign-in or a key, work on a system we
+    cannot reach. "How should we make this record" and "please make it for us" are ours to solve.
+    **(c) Never message anyone to be unblocked.** One message at most per matter, only after (a) and (b) and only with his yes. A message sent too
+    early is taken back or edited down to what is left for that person, never followed by another one ("do not spam him").
+    **(d) Making a record behind the screen changes only the set-up.** The expected result stays the document's (57/114), the result is still read on
+    the screen (128), and the test says in plain words that the record is ready-made and what it is called (102/115).
+    **(e) Not a licence:** production, sign-ins given for something else, a CAPTCHA, secrets, results in runs, Vladimir's and Automated tests,
+    Jira tickets and the session's own permission checks stay as they are (6 · 38 · 62 · 71 · 82 · 125).
+    **ENFORCED:** `build/testing-tools/unblock_check.py` holds the list. `question_gate.py` refuses a question without it; `build/bill-to-bv/tms/tms_client.py`
+    refuses to put a NEW `AUTOMATION: HOLD` on a test without `build/hold-proofs/<case id>.json`.
+    **Worked example, the fault:** 26 Dec 2026, question 27 to the product owner: four records "nobody can make on screen". Only the screens had been
+    tried. The code of the same build showed ways behind the screens for all four within an hour. The Slack message was edited to ask for nothing and the question was
+    taken off the page (`build/technician-production-bv/questions/q27-slack-withdrawn.txt`).
+
+    **§1 text moved here on 2026-12-26, word for word, to make room for Rule 131 in §1 (checked by `build/testing-tools/core_guard.py`; nothing dropped):**
+    **(b)** Build ≠ document ⇒ the documented Expected STAYS (57),
+    the case gains the three outcomes in plain words, the marker stays `AUTOMATION: READY` (`EXPECT FAIL` needs a live ticket), and the finding is
+    reported with its C-id — no ticket, no ask, no candidate file (supersedes 51/52/53/62/73/94 and skill 06
+    for this lane's own output).
+    Full text: `build/skills/03-RUN-CHECK.md`.

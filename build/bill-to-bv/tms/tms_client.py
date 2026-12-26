@@ -152,6 +152,11 @@ class TMS:
         return code, d
 
     def update_case(self, case_id, payload):
+        if "AUTOMATION: HOLD" in (payload.get("expected") or ""):  # Rule 131: a new hold needs its tried routes
+            sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../testing-tools"))
+            import unblock_check
+            bad = unblock_check.hold_problems(case_id, payload["expected"], (self.case(case_id) or {}).get("expected"))
+            if bad: raise SystemExit("REFUSED, C%s may not go on hold: %s" % (case_id, "; ".join(bad)))
         code, d = self.call("PATCH", "/cases/%d" % case_id, payload)
         self.log("update_case", case_id, code)
         return code, d

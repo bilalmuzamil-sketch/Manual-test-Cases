@@ -10,6 +10,8 @@ The text file holds the exact message (.txt/.md), or for a question page the exa
 build/testing-tools/question_block.py (a hook, Rule 127) lets a message or page question out only with one of the last two.
 """
 import datetime, glob, hashlib, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import unblock_check
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LOG = "build/question-log.jsonl"
 CLAIMS = "build/**/questions/*claim*.json"
@@ -19,7 +21,7 @@ NEW = {"question": "", "for": "developer | product owner", "facts": [{"fact": ""
  "times_seen": 0, "control": {"what": "the same thing working somewhere", "file": "", "words": ""},
  "requirement": {"file": "", "words": ""}, "searched": {"notes": "", "requirements": "", "answered questions": "", "slack": ""},
  "without_the_feature": {"does_the_same": None, "how_checked": "", "where": ""},
- "deliberate": {"is_deliberate": None, "how_checked": "", "where": ""}, "why_this_person": "", "why_i_could_be_wrong": "", "how_ruled_out": ""}
+ "deliberate": {"is_deliberate": None, "how_checked": "", "where": ""}, "why_this_person": "", "why_i_could_be_wrong": "", "how_ruled_out": "", "unblock": unblock_check.NEW}
 N = lambda s: re.sub(r'[\W_]+', ' ', s.lower()).strip()
 def leaves(x):
     if isinstance(x, dict): return [y for k in sorted(x) for y in leaves(x[k])]
@@ -64,7 +66,7 @@ def check(c):
         elif d[y] and dev: bad.append(f"{k}: yes, so this is not a developer's mistake; at most a product owner's decision")
     for k in ("why_this_person", "why_i_could_be_wrong", "how_ruled_out"):
         if len(c.get(k, "")) < 20: bad.append(f"{k}: not answered")
-    return bad
+    return bad + unblock_check.check(c.get("unblock"))  # Rule 131: our own routes first
 if __name__ == "__main__":
     if sys.argv[1:] == ["--new"]: print(json.dumps(NEW, indent=1)); sys.exit(0)
     a = sys.argv[1:]

@@ -7,7 +7,12 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-25 — Technician Production: question 27 is with Chris Ward
+## 2026-12-26 — Technician Production: nothing is with Chris Ward any more
+- **Question 27 was WITHDRAWN** (off his page, his Slack message edited to "please ignore"). C10006255, C10006269, C10006303 and C10006326 are unblocked by us (Rule 131):
+  walks `build/technician-production-bv/probe/p144_fee.mjs` to `p148_read.mjs`, written, not run yet.
+- **On the QA lead:** a fresh sign-in for the Technician Production QA site; the saved one has expired. It also releases C10006378 (`p142_bulk.mjs`, `p143_export.mjs`).
+
+## 2026-12-25 — Technician Production: question 27 is with Chris Ward (SUPERSEDED by the entry above)
 - **On Chris Ward (product owner):** question 27 on his page: may four rules whose records nobody can make on screen be covered by
   automated tests only? Posted 25 Dec 2026 after the QA lead's yes. Message sent to him on Slack 26 Dec 2026. Text and proof: `build/technician-production-bv/questions/`.
 - **When he answers:** (a) mark the four "Covered by automated tests" and take them out of the run; (b) ask the developers for the records.

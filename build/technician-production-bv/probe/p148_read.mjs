@@ -1,0 +1,5 @@
+// Read on the report screen only: args <technician row words> <line words> [tab]. Run twice for every record (Rule 128).
+import { open, T } from './common.mjs'; const [who, what, tab] = process.argv.slice(2), k = await open('p148-' + who.replace(/\W/g, ''), '/workorders'), { page, step, log, done } = k;
+await step('read', async () => { await k.report('Technician Production'); if (tab) { await page.getByText(tab, { exact: true }).filter({ visible: true }).first().click(); await page.waitForTimeout(3500); } log('HEAD', (await page.locator('thead th:visible').allInnerTexts()).map(T)); const row = page.locator('tbody tr:visible').filter({ hasText: new RegExp(who) }).first(); log('ROW', T(await row.innerText())); await row.locator('button, .q-icon').first().click(); await page.waitForTimeout(2500);
+  for (const r of await page.locator('tr:visible').filter({ hasText: new RegExp(what) }).all()) { log('LINE', T(await r.innerText())); log('LINKS', (await r.locator('a').allInnerTexts()).map(T)); } await k.shot('read'); });
+await done();
