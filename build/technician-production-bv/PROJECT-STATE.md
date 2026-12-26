@@ -124,3 +124,12 @@ Walks: `probe/p116_scan.mjs` to `probe/p130_delline.mjs`. The site was put back 
 - C10008098 retired: folder "Skipped - retired, covered by another test" (10000263), marked Skipped in run 90.
 - Suite read back: 333 tests = 322 READY + 10 HOLD + 1 retired. Run 90: 327 tests, all on their latest version, no result lost. Writes:
   `tms/apply3.py`, `tms/write-log-3.jsonl`.
+
+## 26 Dec 2026: message to Chris sent, two more tests in the run (QA lead's order)
+- **Chris:** Slack message about question 27 sent in the QA lead's name with his own key, not the connector (`questions/q27-slack.txt`,
+  sent with `build/testing-tools/slack_send.py`, logged in `build/slack-sent.jsonl`). His answer may come on the page or in that chat.
+- **C10006378 and C10006320** are now in run 90, in the folder 10000264 (run at the end), each with a heading above the preconditions:
+  run at the end, discuss with the QA lead first what is needed. C10006378 says exactly which data (over 50,000 rows within one year;
+  21,050 and 20,377 there, Completed tab, all locations); C10006320 needs a way to measure one second, which the running session decides.
+- Not in the run any more: only the four Chris gave to automated tests (C10006237, C10006263, C10008058, C10008064).
+- Run 90: 329 tests, all on their latest version, no result lost. Writes: `tms/apply4.py`, `tms/write-log-4.jsonl`.

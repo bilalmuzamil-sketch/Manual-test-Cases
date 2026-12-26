@@ -1151,3 +1151,6 @@ sv13755, 25 Dec 2026. Signed in with a ShopView login, open the site's address +
 
 ## L0086 — 2026-12-25 — A discount stops at $0.00 for the whole job, not for the line
 ShopView accepts a labor or part discount larger than the price. The JOB total never goes below $0.00, and then the report scales the line (one-line job: $0.00 or -$10.50 instead of the full negative). With enough other labor on the job, the line keeps its full negative amount, e.g. (-$45.00). On 25 Dec 2026 I put C10006217 on hold as impossible after reading only the job's money card, and made three Ready tests whose set-up was proven on a job with extra labor but written with one line. Read the REPORT itself, and prove the set-up exactly as the test writes it.
+
+## L0087 — 2026-12-26 — Send a Slack message in the QA lead's name with his own key, not the connector
+The environment holds his Slack user key as a network secret for slack.com: a plain request to slack.com is signed in as him, no key is ever read or written. Tool: build/testing-tools/slack_send.py <channel> <text file> [--send]; it refuses an unsealed question and a text already sent there. Chat with Chris Ward: D0B48J5BYQ7. Read the chat first for an answer already given. Only for a message he ordered; to Dipesh still drafts only.
