@@ -48,7 +48,7 @@ for line in PRD_TXT.split("\n"):
     if m and m.group(1) not in CODE: CODE[m.group(1)] = m.group(2).strip()
 if len(CODE) != 237: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 237 (PRD v38, read 26 Dec 2026)")
 
-# ---- §8 messages (the table has no codes: MSG-1 .. MSG-11 in table order) ------------------------------------------------------
+# ---- §8 messages (the table has no codes: MSG-1 .. MSG-14 in table order) ------------------------------------------------------
 MSGS = {}
 _rows = [l for l in PRD_MD.split("## 8. User Feedback Summary")[1].split("\n") if l.startswith("|")][2:]
 for i, line in enumerate(_rows, 1):
@@ -56,7 +56,7 @@ for i, line in enumerate(_rows, 1):
 if len(MSGS) != 14: raise SystemExit(f"§8 has {len(MSGS)} messages; expected 14 (v38 added three loading messages)")
 
 # ---- named PRD items without a code (each covered by a case or listed in NOT_TESTABLE with the reason) --------------------------
-NAMED = {}
+NAMED = {}; MISSING = []
 def _n(key, start):
     i = PRDW.find(start)
     if i < 0: raise KeyError(start)
@@ -83,7 +83,7 @@ for k, s in [("SC-1", "Scenario 1 (shared clocked line)."), ("SC-2", "Scenario 2
              ("ROLL-NOMIG", "Nothing to migrate: the report reads existing data only."),
              ("OOS-EFF", "An efficiency percentage. Technician Efficiency is the efficiency report."),
              ("OOS-SUPPLIES", "Shop supplies and adjustments in Subtotal."),
-             ("OOS-PAY", "Pay calculation: commission percentage"), ("OOS-INTERNAL", "Internal shop time (time clocked outside work order lines)."),
+             ("OOS-PAY", "Pay calculation: commission percentage"), ("OOS-INTERNAL", "Internal shop time (time clocked outside work order lines)"),
              ("OOS-PHONE", "A phone layout. The report is desktop only by rule (Story 10)."),
              ("OOS-HRSNAME", "Renaming the hours column (for example to \"Completed Hrs\")."),
              ("OOS-MTS", "On My Timesheets: dollars, other people's figures, other locations"),
@@ -94,7 +94,9 @@ for k, s in [("SC-1", "Scenario 1 (shared clocked line)."), ("SC-2", "Scenario 2
              ("KD-UNASSIGNED", "Unassigned is treated like a technician, pinned at the top."),
              ("KD-DEACT", "Deactivated technicians keep their own names."),
              ("KD-MTS-TOTALS", "The My Timesheets Totals row shows the whole date range.")]:
-    _n(k, s)
+    try: _n(k, s)
+    except KeyError: MISSING.append((k, s))
+if MISSING: raise SystemExit("PRD sentences not found: " + repr(MISSING))
 
 # PRD items no manual case can check, each with its reason (the build check of these goes to the developers / automation owner).
 NOT_TESTABLE = {
@@ -105,7 +107,10 @@ NOT_TESTABLE = {
     "EH-S9": "needs the report to fail to load because of a server error; a tester cannot make the server fail by hand",
     "MSG-10": "the standard error toast of the server-error rule above; it cannot be brought up by hand",
     "EH-S11": "needs the Completed or Invoiced Hours of My Timesheets to fail to load; a tester cannot make the server fail by hand",
-    "MSG-11": "the card message of the loading-failure rule above; it cannot be brought up by hand",
+    "MSG-11": "needs more requests at once than one person can start by hand (the limits are higher still on the QA site and staging)",
+    "S9-N3": "same as the too-many-reports message: a tester cannot start that many requests at once by hand",
+    "MSG-12": "needs one technician with more than 50,000 lines; no test location has that many",
+    "MSG-14": "the card message of the loading-failure rule above; it cannot be brought up by hand",
     "S4-R9": "needs a clock record stored against a different work order from the line it was clocked on; clocking in on screen "
              "always records the line's own work order, so no screen can make one",
     "S4-E7": "needs a clock record or line assignment naming a staff member of another organization; the app has no screen that can make one",
