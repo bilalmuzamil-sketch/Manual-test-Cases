@@ -1,0 +1,37 @@
+{
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Rollout and Story 1",
+ "title": "Can the report be switched on for our second test shop on the QA site?",
+ "stem": "We have a second test shop on the QA site, \"Test-SV-13755 Org B\". It had the report before the update. Now its Reports menu does not list Technician Production, because the switch is on only for the main QA shop. One test checks the order of the Reports menu in a shop that has never used Internal Work Orders, and the main QA shop has used them. We can't turn the switch on ourselves. Can it be turned on for this one shop?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Yes, it is turned on for \"Test-SV-13755 Org B\" on the QA site.",
+   "rec": true,
+   "why": "the test can then be run; the main QA shop and all other shops stay as they are."
+  },
+  {
+   "k": "b",
+   "t": "No. Leave this test until every shop has the report.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "d",
+   "t": "Something else (please say).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "This is only about test data on the QA site. Whether every shop gets the report on release day is question 27. One test waits for this: the order of the Performance group in the Reports menu when Internal Work Orders is not listed.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v37) section 2 (Rollout) and Story 1; version v26.52.3-c7d8395 on the QA site",
+ "waiting": 1,
+ "n": 31,
+ "pictures": [],
+ "held_cases": [
+  "10006198"
+ ],
+ "held_keys": [
+  "S1-02"
+ ]
+}

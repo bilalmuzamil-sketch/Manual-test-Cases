@@ -217,3 +217,12 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
   (`p201_enrol2.mjs`) and the panel lists two, no search box (C10006297).
 - C10006378: run it signed in at Test-SV-13755 Location C (a day ahead); from South Dallas "This year" holds fewer rows and the file downloads.
 - **No test exists for:** the error screen and its Retry button, "Too many lines to show", "Too many reports are running at once", the switch being off (report hidden, My Timesheets as before). For the test-writing session.
+
+## 26 Dec 2026, 21:35 UTC: his yes to all three, done
+- **Question page** (https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci, section Technician Production): the test-writing session had already added 27 (does the switch stay, release day), 28 (the new messages in the requirements), 29 (speed of Expand all),
+  30 (technician deleted while the line is open) at 21:25 UTC and told Chris. Our drafted switch question was the same as 27, so it was NOT sent again (`questions/switch-slack.txt` is withdrawn). Added: **31**, switch on for shop "Test-SV-13755 Org B"
+  on the QA site (`questions/q31-page.json`, proof `questions/switch-evidence.txt`). Slack message sent with the QA lead's own key, not the connector (`questions/q31-slack.txt`, `build/slack-sent.jsonl`).
+- **Chris Ward, Slack, 21:30 UTC:** 27 will likely have to wait for Nikola; the others he should be able to answer.
+- C10006205 on hold (question 27), C10006198 on hold (question 31), proofs `build/hold-proofs/`. C10006351: set-up in the main QA shop, South Dallas, Sep 15 to 19, 2025, walked by hand (`probe/p203_fourfive_hand.mjs`), READY (`tms_switch_three.py`).
+  Run 90 on their newest versions, no result lost.
+- **Nine new tests by the test-writing session** (C10008146 to C10008154, "Not available on Build to test Yet"), run 90 now 338: not build-verified yet. Shop Org C stays switched off for C10008151 and C10008152.

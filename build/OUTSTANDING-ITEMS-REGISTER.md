@@ -7,10 +7,9 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-26, night: Technician Production, combined version checked; three things wait for the QA lead
-- Message to Chris Ward about the on/off switch: `build/technician-production-bv/questions/switch-slack.txt` (C10006205, C10006198). Not sent.
-- Yes needed: C10006205 and C10006198 on hold until Chris answers; C10006351 set-up moved to the QA shop. Details: end of `build/technician-production-bv/PROJECT-STATE.md`.
-- New tests for the error screen, the two "too many" messages and the switch: test-writing session.
+## 2026-12-26, night: Technician Production, waiting for Chris Ward
+- Questions 27 to 31 on his page (https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci). C10006205 waits for 27 (Chris: likely has to wait for Nikola), C10006320 for 29, C10006198 for 31 (switch on for shop Org B on the QA site).
+- Nine new tests C10008146 to C10008154 not build-verified yet (build verification session). Details: end of `build/technician-production-bv/PROJECT-STATE.md`.
 
 ## 2026-12-26 — Ship To: all 19 new tests are ready, nothing is with anyone
 - Notes: `build/ship-to-bv/STAGING-19-TESTS-2026-12-26.md`.

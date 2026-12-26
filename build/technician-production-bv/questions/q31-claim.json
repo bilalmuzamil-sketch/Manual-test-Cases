@@ -1,0 +1,83 @@
+{
+ "question": "Can the on/off switch be turned on for our second test shop on the QA site?",
+ "for": "product owner",
+ "facts": [
+  {
+   "fact": "Our second shop Org B no longer has the report in its Reports menu",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/switch-evidence.txt",
+   "words": "shop \"Test-SV-13755 Org B\": the Performance group does not list Technician Production"
+  }
+ ],
+ "not_on_the_site": "Who can set the switch was read in the code, not seen on a screen; the message only says that we cannot turn it on.",
+ "times_seen": 2,
+ "control": {
+  "what": "the main QA shop has the report on the same version",
+  "file": "build/technician-production-bv/questions/switch-evidence.txt",
+  "words": "the main QA shop lists Technician Production and the report opens with rows"
+ },
+ "requirement": {
+  "file": "build/technician-production-bv/questions/switch-evidence.txt",
+  "words": "Internal Work Orders is not listed."
+ },
+ "searched": {
+  "notes": "PROJECT-STATE.md and register: noted as a question to ask when the version arrives, never asked",
+  "requirements": "page version 37 line 66 says no feature flag; nothing about a switch",
+  "answered questions": "question page read live 26 Dec 21:28 UTC, 30 questions: 27 asks about release day, none asks to turn the switch on for a test shop",
+  "slack": "chat with Chris read to 26 Dec 21:25 UTC: his offer \"If you can't see the report, please tell Chris\"; nobody asked for Org B"
+ },
+ "without_the_feature": {
+  "does_the_same": false,
+  "how_checked": "before the update both extra shops had the report; staging does not have the feature",
+  "where": "switch-evidence.txt"
+ },
+ "deliberate": {
+  "is_deliberate": true,
+  "how_checked": "Chris wrote that the switch is on only for the QA shop; this asks for one more shop",
+  "where": "Slack, 26 Dec 20:03 UTC"
+ },
+ "why_this_person": "Chris wrote that he should be told when the report cannot be seen, and he had the switch turned on for the QA shop.",
+ "why_i_could_be_wrong": "The extra shops could miss the report for another reason, or he could already have said that the switch is for the rollout only.",
+ "how_ruled_out": "Both shops had it on the older version with the same user and role; his message and the whole recent chat were read again.",
+ "unblock": {
+  "only_they_can_give": "work on a system we cannot reach",
+  "routes": [
+   {
+    "kind": "on the screen",
+    "what_was_done": "signed in to both extra shops and opened Reports; read the list of Settings pages in the main shop",
+    "what_came_back": "no report and no switch to turn on",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   },
+   {
+    "kind": "behind the screen",
+    "what_was_done": "opened the report's own page directly in both shops",
+    "what_came_back": "page not found",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   },
+   {
+    "kind": "our own data",
+    "what_was_done": "looked for the same test set-up in the main QA shop",
+    "what_came_back": "Internal Work Orders stays listed there even with the setting off",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   },
+   {
+    "kind": "another test site",
+    "what_was_done": "checked whether staging has the feature",
+    "what_came_back": "it does not",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   },
+   {
+    "kind": "earlier notes or code",
+    "what_was_done": "read the code of this version for who can set the switch",
+    "what_came_back": "only ShopView's own staff portal",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   }
+  ]
+ },
+ "sealed_text": [
+  "20089930fedb6c7362e6d3b04fc432b6fc7385de04c83b64a12f0aaf7301ee8f",
+  "2a72891410cd1c697b739f0582cc4778de42be06ea9b1bc5061f3509e98b6708",
+  "7823e6b9c54a4495bdd93940712c00dce5d401890fec0f96d0619a182d4b0f8a",
+  "9ac432efe782702c84dbc96ceded4c4f3b03f8f784fbcffb792521dc19f75fd5"
+ ]
+}
