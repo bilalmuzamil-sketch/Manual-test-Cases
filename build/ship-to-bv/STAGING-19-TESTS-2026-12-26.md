@@ -8,7 +8,7 @@ again by this session. Only the last-checked line and the mark were written (`tm
 | C10008127, C10008128, C10008130 | READY | steps 1 to 5 walked by us; the QuickBooks step read on the running session's pictures in run 70 (same day, same build): $0.00/$100.00, $0.00/$100.00, $12.00/$112.00 |
 | C10008129 | READY | steps 1 to 5 walked by us; the running session's result of 14:19 UTC has the QuickBooks picture: tax $0.00, total $100.00 |
 | C10008131, C10008141, C10008142 | READY | corrected after the QA lead's yes ("Yes, make the three corrections and mark them ready"), walked again on staging's newer version v26.52.3-6122ad8 |
-| C10008139 | waits | step 9's new words were approved on 26 Dec 13:03 UTC in the running session but are not in the live test; same for C10006551 step 6. The site does what the requirement says (Story 1 Error Handling) |
+| C10008139 | READY | step 9's approved words saved ("Yes, save both and mark C10008139 ready", `tms_two_1226.py`), with C10006551 step 6. Walked on v26.52.3-96e24f7; the sign-in ended before the newer version could be walked, where the customer window's code is unchanged |
 
 ## Words changed (`tms_three_1226.py`)
 - C10008131, precondition: both taxes "each with Tax Labor, Tax Parts and Tax Shop Supplies all on" (New Tax opens with all three off).

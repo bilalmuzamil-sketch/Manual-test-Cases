@@ -7,9 +7,8 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-26 — Ship To: 18 of the 19 new tests are ready, 1 waits
-- **C10008139 step 9 and C10006551 step 6:** the QA lead approved new words in the running session on 26 Dec; the live tests still have the old ones. Whoever he names saves them, then C10008139 is
-  marked ready. Notes: `build/ship-to-bv/STAGING-19-TESTS-2026-12-26.md`.
+## 2026-12-26 — Ship To: all 19 new tests are ready, nothing is with anyone
+- Notes: `build/ship-to-bv/STAGING-19-TESTS-2026-12-26.md`.
 
 ## 2026-12-26 — Technician Production: nothing is with Chris Ward any more
 - **Question 27 was WITHDRAWN** (off his page, his Slack message edited to "please ignore"). C10006255, C10006269, C10006303 and C10006326 are unblocked by us (Rule 131):
