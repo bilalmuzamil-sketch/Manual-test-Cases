@@ -1,0 +1,11 @@
+Technician Production, 26 Dec 2026: proof behind the question about the on/off switch
+SEEN ON THE SITE (sv13755, version v26.52.3-c7d8395), probe p187, signed in as the administrator of each of our two extra shops, Reports opened:
+ - shop "Test-SV-13755 Org B": the Performance group does not list Technician Production; its page says "This page is more missing than your 10mm socket"
+ - shop "Test-SV-13755 Org C": the Performance group does not list Technician Production; its page says "404: The page went to get parts and never came back"
+SEEN BEFORE THE UPDATE (v26.50.1-9c5014a, 25 and 26 Dec): shop Org B, Reports menu, Performance: "Sales, Technician Efficiency, Technician Production, Technician Utilization, Advisor Analysis ..." (probe p109); shop Org C: the report opened and its Location panel was read (probe p177).
+CONTROL, same version, same day: the main QA shop lists Technician Production and the report opens with rows (probes p180 to p202).
+REQUIREMENTS, page version 37, line 66: "Available on release to every shop, for every user with 'Page Access → Reports', with no feature flag."
+CHRIS WARD'S MESSAGE, 26 Dec 20:03 UTC: "the feature now has one, and it was turned on for the QA shop before this update. When it is off, the report is hidden and My Timesheets looks as it did before."
+WHO CAN SET THE SWITCH: read in the code only, not seen on screen: ShopView's own staff portal. The list of Settings pages in the main shop has no entry for it (probe p180: the list was read, not every page opened).
+STAGING: does not have the feature, so it cannot answer this.
+SEARCHED: question pages of 24 to 26 Dec (26 questions), PROJECT-STATE.md, the register, the chat with Chris: nobody asked whether the switch stays.

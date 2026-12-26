@@ -1203,3 +1203,9 @@ Read 26 Dec 2026, build v26.52.3-96e24f7. (1) A new sign-in lands on the locatio
 
 ## L0103 — 2026-12-26 — A clash check against a coming version starts from what that version ADDS, not from a few subjects I thought of
 26 Dec 2026, Technician Production: I told the QA lead that the coming version clashed with no expected result. I had compared only rounding and error texts. The version adds an on/off switch per organization, while the requirements (version 37, line 66) say "with no feature flag" and C10006205 checks exactly that. Take every item of the developer's own list, and search the requirements AND all tests for the statement it would break, before saying there is no clash.
+
+## L0104 — 2026-12-26 — A new version can take a feature away from our extra shops: look at them first
+26 Dec 2026, Technician Production v26.52.3-c7d8395 brought an on/off switch per shop, on only for the main QA shop. Our extra shops Org B and Org C lost the report, and with it the set-up of C10006198, C10006205 and C10006351. After every new version open the feature in EACH shop our tests use before anything else. Set-ups that need a second shop get a way in the main shop when there is one.
+
+## L0105 — 2026-12-26 — At most two screen walks at once on a QA site; one after a location change
+26 Dec 2026, sv13755: four walks at once gave 'Settings not found' and 'the column no longer sorts', both false (seen right with one walk). A walk that was cut off at the time limit can leave a clock running or a setting off: read it back and put it right. Two at once at most; after a location change the first walk runs alone.

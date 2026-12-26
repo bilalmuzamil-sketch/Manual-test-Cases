@@ -1,0 +1,2 @@
+// One fresh open work order of ours with an approved line for Ana (for Start / Clock Out by hand on the new version).
+import { open } from './common.mjs'; import { S, wo, line, keep } from './fin.mjs'; const k = await open('p193', '/workorders'), { step, done, api } = k; await step('make', async () => { const w = await wo(api); await line(api, w, { name: 'Test-SV-13755 V2 Running Line', rate: S.rates['Rate 100'], tech: [S.staff.Ana.staff_id || S.staff.Ana.id] }); keep('v2open', w); }); await done();

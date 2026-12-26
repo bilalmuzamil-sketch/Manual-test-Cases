@@ -1,0 +1,77 @@
+{
+ "question": "Is the on/off switch only for the rollout, or does it stay so that a shop gets the report only when it is turned on?",
+ "for": "product owner",
+ "facts": [
+  {
+   "fact": "Our two extra shops no longer have the report in the Reports menu",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/switch-evidence.txt",
+   "words": "the Performance group does not list Technician Production"
+  }
+ ],
+ "not_on_the_site": "Who can set the switch was read in the code, not seen on a screen; the message only says that we cannot turn it on.",
+ "times_seen": 2,
+ "control": {
+  "what": "the main QA shop has the report on the same version",
+  "file": "build/technician-production-bv/questions/switch-evidence.txt",
+  "words": "the main QA shop lists Technician Production and the report opens with rows"
+ },
+ "requirement": {
+  "file": "build/technician-production-bv/questions/switch-evidence.txt",
+  "words": "with no feature flag"
+ },
+ "searched": {
+  "notes": "PROJECT-STATE.md and register: noted as a question to ask when the version arrives, never asked",
+  "requirements": "page version 37 line 66 says no feature flag; nothing about a switch",
+  "answered questions": "question pages of 24 to 26 Dec, 26 questions, none about a switch",
+  "slack": "chat with Chris read to 26 Dec 20:03 UTC: he says the switch exists, not whether it stays"
+ },
+ "without_the_feature": {
+  "does_the_same": false,
+  "how_checked": "before the update both extra shops had the report; staging does not have the feature",
+  "where": "switch-evidence.txt"
+ },
+ "deliberate": {
+  "is_deliberate": true,
+  "how_checked": "Chris wrote that the switch is new and on purpose; open is only whether it stays after release, because the requirements say the opposite",
+  "where": "Slack, 26 Dec 20:03 UTC"
+ },
+ "why_this_person": "Chris owns the feature and its requirements page, and only he decides whether every shop gets the report.",
+ "why_i_could_be_wrong": "The extra shops could miss the report for another reason, or he could already have said that the switch is for the rollout only.",
+ "how_ruled_out": "Both shops had it on the older version with the same user and role; his message and the whole recent chat were read again.",
+ "unblock": {
+  "only_they_can_give": "a decision about what the product should do",
+  "routes": [
+   {
+    "kind": "on the screen",
+    "what_was_done": "signed in to both extra shops and opened Reports; read the list of Settings pages in the main shop",
+    "what_came_back": "no report and no switch to turn on",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   },
+   {
+    "kind": "behind the screen",
+    "what_was_done": "opened the report's own page directly in both shops",
+    "what_came_back": "page not found",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   },
+   {
+    "kind": "our own data",
+    "what_was_done": "looked for the same test set-up in the main QA shop",
+    "what_came_back": "Internal Work Orders stays listed there even with the setting off",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   },
+   {
+    "kind": "another test site",
+    "what_was_done": "checked whether staging has the feature",
+    "what_came_back": "it does not",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   },
+   {
+    "kind": "earlier notes or code",
+    "what_was_done": "read the code of this version for who can set the switch",
+    "what_came_back": "only ShopView's own staff portal",
+    "file": "build/technician-production-bv/questions/switch-evidence.txt"
+   }
+  ]
+ }
+}

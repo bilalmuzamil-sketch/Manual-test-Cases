@@ -205,3 +205,15 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
   C10006320 (already on hold). No test exists for the error and Retry screens or the switch: new tests, for the test-writing session.
 - **CORRECTION, a clash was missed earlier today:** requirements version 37 say "with no feature flag" and C10006205 checks it; the hardening branch adds the switch "TechnicianProduction". When the combined version arrives: ask
   Chris whether the switch stays (then requirement and C10006205 change) or was only for the roll-out. Nothing changed in the tests.
+
+## 26 Dec 2026, night: whole suite checked again on the combined version v26.52.3-c7d8395 (Chris Ward, Slack, 26 Dec 20:03 UTC)
+- Requirements page still version 37. Build read at the start and at the end. Every kind of screen, label, route and set-up of the 329 tests walked again (`probe/p180` to `p202`, plus the older probes); test texts not changed by anybody.
+- **317 tests:** only the "Last checked" line now names v26.52.3-c7d8395 (`tms_restamp.py`, read back); run 90 brought to those versions, both results in it unchanged (`tms_results_guard.py`). C10006378 (already passed) left on the version it was run with.
+- **New on/off switch (clash):** our two extra shops lost the report. Requirements version 37, line 66: "with no feature flag". C10006205 will fail; C10006198 cannot be run until the switch is on for a shop without Internal Work Orders
+  (Org B). No way round in the QA shop: Internal Work Orders stays listed there even with the setting off. Question drafted, NOT sent: `questions/switch-slack.txt`, proof `questions/switch-evidence.txt`.
+- **C10006351:** its set-up (second organization) no longer works; other set-up seen working in the QA shop: South Dallas, custom range Sep 15 to Sep 19, 2025, Expand all, press Work Order (S2-99xx above S2-100xx). Test not changed, needs the QA lead's yes.
+- **C10006320** (on hold): lines are now fetched when asked for; Expand all on last year at South Dallas took about 2 seconds, the test says 1. Not a verdict.
+- **QA shop now has nine locations** (five added by hand, "Test-SV-13755 Location E" to "I", empty; `probe/p199_nineqa.mjs`) so C10006296 can be run there. Tests that need a user with two locations: our user "D Only" has Location D and Fort Worth
+  (`p201_enrol2.mjs`) and the panel lists two, no search box (C10006297).
+- C10006378: run it signed in at Test-SV-13755 Location C (a day ahead); from South Dallas "This year" holds fewer rows and the file downloads.
+- **No test exists for:** the error screen and its Retry button, "Too many lines to show", "Too many reports are running at once", the switch being off (report hidden, My Timesheets as before). For the test-writing session.

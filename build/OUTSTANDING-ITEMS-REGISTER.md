@@ -7,6 +7,11 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-26, night: Technician Production, combined version checked; three things wait for the QA lead
+- Message to Chris Ward about the on/off switch: `build/technician-production-bv/questions/switch-slack.txt` (C10006205, C10006198). Not sent.
+- Yes needed: C10006205 and C10006198 on hold until Chris answers; C10006351 set-up moved to the QA shop. Details: end of `build/technician-production-bv/PROJECT-STATE.md`.
+- New tests for the error screen, the two "too many" messages and the switch: test-writing session.
+
 ## 2026-12-26 — Ship To: all 19 new tests are ready, nothing is with anyone
 - Notes: `build/ship-to-bv/STAGING-19-TESTS-2026-12-26.md`.
 
