@@ -1,0 +1,57 @@
+[
+ {
+  "id": "90000198",
+  "item": "371073",
+  "title": "Records for the developer: paid work order S8-19",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S8-19 Shop\", with two saved Ship To addresses: \"ST-S8-19 Default Yard\" (819 Harvey Avenue, Kelowna, British Columbia V1Y 8C1), its default Ship To, and \"ST-S8-19 Job Site\" (919 Harvey Avenue, Kelowna, British Columbia V1Y 8D1).",
+   "Have a work order for \"ST-S8-19 Shop\" created for this test whose Ship To is \"ST-S8-19 Job Site\", invoiced and paid in full (work order ST-S8-19)."
+  ],
+  "steps": [
+   "Open work order ST-S8-19."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S8-19 opens."
+   ]
+  }
+ },
+ {
+  "id": "90000539",
+  "item": "667266",
+  "title": "Records for the developer: paid work order S8-27",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data', 'View History Logs' and 'App Settings' (to reach Settings → Taxes).",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-S8-27 Gone\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S8-27 Shop\", with Taxes on \"Default Tax Settings\", no default Ship To, and a saved Ship To address \"ST-S8-27 Job Site\" (927 Harvey Avenue, Kelowna, British Columbia V1Y 7E8) with Taxes \"ST-S8-27 Gone\".",
+   "Have a work order for \"ST-S8-27 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S8-27 Job Site\", invoiced and paid in full (work order ST-S8-27)."
+  ],
+  "steps": [
+   "Open work order ST-S8-27."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S8-27 opens."
+   ]
+  }
+ },
+ {
+  "id": "90000594",
+  "item": "371073",
+  "title": "Records for the developer: customer for the old address",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S3-94 Shop\", whose own address is 1375 Border Road, Ottawa, Ontario K1A 0B1, Canada, with a saved Ship To address \"ST-S3-94 Yard\" at 1377 Border Road, Ottawa, Ontario K1A 0B2."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-94 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ]
+  }
+ }
+]

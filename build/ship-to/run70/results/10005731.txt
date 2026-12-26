@@ -1,9 +1,9 @@
-Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:21 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 12:45 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: A legacy invoice adds Ship To in the middle without moving other blocks. → Passed
 - Step 1: The invoice shows. → Verified (Screenshot 1)
 - Step 2: The address row has the customer's block on the left and Remit Payment To on the right, with no Ship To. → Verified (Screenshot 2)
 - Step 3: The invoice shows. → Verified (Screenshot 3)
 - Step 4: A Ship To block with "ST-S11-5 Yard" sits in the middle of the row, its text centered. → Verified (Screenshot 4)
-- Step 4: The left and right blocks print in the same places, with the same headings and text as on work order ST-S11-5-2's invoice. Seen: Bill To is at the left and Remit Payment To at the right on both invoices, with the same headings, names and addresses. With Ship To between them, the city lines are broken over two lines because each block is narrower. → Verified (Screenshot 4)
-- Names on the screenshots carry "x9636" after the number, because every run makes its own records.
+- Step 4: The left and right blocks print in the same places, with the same headings and text as on work order ST-S11-5-2's invoice. Seen: Bill To stays on the left and Remit Payment To on the right, at the same places, with the same headings and text as on the first invoice. Only the customer's city line now breaks after "Kelowna,", because its column is narrower. → Verified (Screenshot 4)
+- Names on the screenshots carry "x2731" after the number, because every run makes its own records.
 - Note: "Legacy invoice layout" was switched on for this test and off again right after it.
