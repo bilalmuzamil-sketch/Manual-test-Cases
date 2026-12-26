@@ -20,7 +20,7 @@ Production v26.52.3-937bb3e (no Ship To) against Staging v26.52.3-6122ad8 (Ship 
 | M | Sales Tax Collected: numbers same; new Ship To column after Customer on screen and in the file, later columns move one place right | wanted |
 | N | QuickBooks (Staging only) | run 70: 10007841-846 passed; new: invoice then reverse at Heavy Duty, no entry in the Unexported list, reversal 200. Las Goku refused the invoice itself (its default HST is not mapped in QuickBooks, a known set-up gap). Not opened inside QuickBooks: sign-in ended |
 
-## Found on both sites (not caused by Ship To, not filed)
+## Found on both sites (not caused by Ship To; 1 filed as Bug SV-15043)
 1. Edit Customer: picking an address suggestion empties the Website field; Save then loses it. Production: website example.com -> empty (us location, W2h, W2i).
 2. Edit Customer: Save pressed about half a second after the window opens does nothing (Production 551 ms; Staging up to ~1.2 s).
 

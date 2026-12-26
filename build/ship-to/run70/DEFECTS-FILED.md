@@ -40,3 +40,11 @@ Correction 24 Dec 14:38 UTC: the two red messages in Edit Asset ARE filed (SV-14
 ## Staging, 26 Dec 2026
 | [SV-15020](https://shopview.atlassian.net/browse/SV-15020) | SV-13637 | The phone number in the invoice's Ship To banner breaks across two lines (modern with a long address, legacy with an ordinary one) | 10005730, 10005732 Failed |
 It was already in my picture of 23 Dec for 10005730 and was overlooked (Rule 178).
+
+## Ordinary Bugs found on the way (not Ship To, on Production too)
+
+| Bug | Area | What | Proof |
+|---|---|---|---|
+| [SV-15043](https://shopview.atlassian.net/browse/SV-15043) | Customers | Picking an address suggestion in Edit Customer empties the Website field, Save deletes it (Edit Vendor empties it too) | `tickets/website-lost/`, tests/143, 144; requirement SV-1467 |
+
+**Checked and NOT filed (26 Dec 2026):** a Name suggestion in Edit Customer replaces a phone number already filled in (SV-1467 says not to, but picking another business may be meant to bring its phone) · Save pressed within ~0.5 s of opening Edit Customer does nothing · Create Invoice pressed while Bill To is saving does nothing (written into the code on purpose) · slow customer save on Staging (Staging itself).

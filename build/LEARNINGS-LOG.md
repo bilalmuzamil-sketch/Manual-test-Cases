@@ -751,3 +751,12 @@
 - **"Require Review" is on in Production:** `tests/133-reg-prod-setup.spec.ts` MODE=on / back switches it off and back.
 - #regression #production #staging #compare #release #ship-to #sentry → L0898, L0979, Rules 121, 143
 
+
+## L0986 — 2026-12-26 — An old fault found on the way: prove it is a bug from the first requirement and the developers' own tests, then file an ordinary Bug (SV-15043)
+- His order: "First verify if the defect is really the defect ... then file the defect for any issue you verify to be a real defect".
+- **Where the rule for an old screen is written:** the 2023 tickets that built it (`SV-1467` New/Edit Customer, `SV-1493` address search), and the names of the app's own automated tests (`git show <commit>:app/src/utils/tests/autocomplete.spec.ts`: "fills only the address fields when an address suggestion is picked").
+- **Proof set that answered every doubt:** hand-made record, prepared record, a control (address typed, not picked), the stored value read back, both sites, the sister window (Edit Vendor).
+- **Filing through his own key:** `ship-to/run70/tickets/website-lost/file_bug.py` (type Bug, Product Area `customfield_10153`, QA Assignee `customfield_10385`, pictures attached then put in the text, Chris mentioned at the top, refuses a second ticket with the same title).
+- **Not 100% sure means not filed:** the reasons stand in `run70/DEFECTS-FILED.md`.
+- #bug #production #customer #vendor #website #address-suggestion #genuine → L0809, L0985, Rule 140
+
