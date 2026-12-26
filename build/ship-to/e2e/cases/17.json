@@ -463,7 +463,7 @@
   "item": "396648",
   "title": "Invoices made before the release never print a Ship To",
   "pre": [
-   "Sign in on staging as \"ST-S-10005790 Tester\", whose role \"ST-S-10005790 Role\" has exactly 'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Sign in on staging as \"ST-S-10005790 Tester\", whose role \"ST-S-10005790 Role\" has exactly 'Customers → View', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'View and Manage AP/AR Data' (it shows the customer's Invoices tab).",
    "Work at Staging Heavy Duty - 9919 (its time zone setting is America/Edmonton, Mountain Time).",
    "Use staging, after the Ship To feature has reached it (the customer's Edit Customer window shows a \"Ship To\" field).",
    "Use the same user and the same location as the attached \"before\" pictures, with the app's time-zone setting and your computer's time zone the same as when they were taken (the picture names them). Open the attached picture beside the screen in the same sitting and take a screenshot of the screen you compare with it, so both sides are screenshotted.",
@@ -476,7 +476,8 @@
   "steps": [
    "Open the customer page of \"ST-S-10005790 Customer\".",
    "Open the Invoices tab.",
-   "Open the PDF of invoice INV-S2-48475."
+   "Click the invoice's number in the list.",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
   ],
   "exp": {
    "1": [
@@ -486,6 +487,9 @@
     "Invoice INV-S2-48475 is listed."
    ],
    "3": [
+    "The work order's Finance tab opens."
+   ],
+   "4": [
     "No Ship To block or banner prints.",
     "The PDF matches st-10005790-02-invoice-pdf-modern.png."
    ]

@@ -90,7 +90,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 786613,10008133,Add Address and Edit Address window,Staging - Save right after a Google pick in Edit Address never mixes addresses,Passed,A main,sv13430,,READY,SV-13629
 786614,10008134,Add Address and Edit Address window,Staging - A Quebec address picked from Google is saved with its province,Passed,A main,sv13430,,READY,SV-13629
 786615,10008135,Add Address and Edit Address window,A Quebec address typed by hand is saved with its province,Passed,A main,sv13430,,READY,SV-13629
-786616,10008139,Add Address and Edit Address window,Edit Customer shows a message when a deleted address was already gone,Passed,E waiting,sv13430,second tab,Not available on Build to test Yet - Not yet checked against a build,SV-13627
+786616,10008139,Add Address and Edit Address window,Edit Customer shows a message when a deleted address was already gone,Passed,A main,sv13430,second tab,READY,SV-13627
 370983,10005597,Tax on a Ship To address,"Taxes lists Default Tax Settings first, then the shop's taxes with rates",Passed,A main,sv13430,,READY,SV-13630
 370984,10005598,Tax on a Ship To address,An address used before with a tax brings that tax pre-selected,Passed,A main,sv13430,,READY,SV-13630
 370985,10005599,Tax on a Ship To address,A tax already picked is not replaced by the earlier tax,Passed,A main,sv13430,,READY,SV-13630
@@ -478,7 +478,7 @@ run_test,case,section,title,status,group,site,needs,marker,story
 371226,10005864,Design — how it looks,Design: Part sale credit prints Credit To and Ship To boxes,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
 371227,10005865,Design — how it looks,Design: Print Work Order shows a Ship To row after Company,Passed,B design,sv13430,phone + printed document,READY,SV-13637
 371228,10005866,Design — how it looks,Design: Long and special-character Ship To names stay inside printed blocks,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
-371229,10005867,Design — how it looks,Design: Finance tab estimate shows Ship To in the middle block,Passed,B design,sv13430,,READY,SV-13637
+371229,10005867,Design — how it looks,Design: Finance tab estimate shows Ship To in the middle block,Passed,B design,sv13430,legacy invoice,READY,SV-13637
 371230,10005868,Design — how it looks,Design: Sales Tax Collected shows a Ship To column after Customer,Passed,B design,sv13430,,READY,SV-13638
 371231,10005869,Design — how it looks,Design: Edit Customer with no saved addresses shows both fields on This customer,Passed,B design,sv13430,,READY,SV-13627
 371232,10005870,Design — how it looks,Design: Documents with no Ship To print as they did before,Passed,B design,sv13430,legacy invoice + printed document,READY,SV-13637
@@ -517,10 +517,10 @@ run_test,case,section,title,status,group,site,needs,marker,story
 712506,10007906,Not runnable by a manual tester,In the US a refunded credit's credit memo keeps the invoice's Ship To,Passed,G2 in my test browser (his yes 23 Dec),qb1,US address/location + second tab,HOLD - not manually testable (developer/automated check only); run for the tester in the test browser on 12/23/2026,SV-13639
 712515,10007912,Not runnable by a manual tester,"Continue shows the not-created message once, then creates the invoice",Passed,G cannot be done by hand,sv13430,,HOLD - not manually testable (developer/automated check only),SV-13631
 697895,10007840,To be Run On Staging,In Canada a This customer invoice still shows the customer's own shipping,Passed,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
-697896,10007841,To be Run On Staging,In Canada a credit with This customer reaches QuickBooks as before Ship To,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
-697897,10007842,To be Run On Staging,In the US a part sale and its credit reach QuickBooks as before Ship To,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
-697898,10007843,To be Run On Staging,In Canada a cash refund reaches QuickBooks as before Ship To,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
+697896,10007841,To be Run On Staging,In Canada a credit with This customer reaches QuickBooks as before Ship To,Passed,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
+697897,10007842,To be Run On Staging,In the US a part sale and its credit reach QuickBooks as before Ship To,Passed,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
+697898,10007843,To be Run On Staging,In Canada a cash refund reaches QuickBooks as before Ship To,Passed,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
 697899,10007844,To be Run On Staging,In the US a This customer invoice reaches QuickBooks as before Ship To,Passed,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
 697900,10007845,To be Run On Staging,In the US invoices made before the release are not sent to QuickBooks again,Passed,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
-697901,10007846,To be Run On Staging,In the US a cash refund reaches QuickBooks as before Ship To,Untested,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
+697901,10007846,To be Run On Staging,In the US a cash refund reaches QuickBooks as before Ship To,Passed,F after release,staging,,HOLD - runs on staging against records and pictures made there before Ship To reached staging,SV-13639
 786630,10008145,Stefan's check list,Pressing Enter in the Ship To list keeps the address already chosen,Passed,A main,sv13430,,READY,SV-14833

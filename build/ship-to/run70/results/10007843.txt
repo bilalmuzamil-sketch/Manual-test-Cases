@@ -1,0 +1,12 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026, 15:45 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: In Canada a cash refund reaches QuickBooks as before Ship To. → Passed
+- Step 1: The invoice shows as paid. → Verified (Screenshot 1)
+- Step 2: The "Issue Credit" window opens. → Verified (Screenshot 2)
+- Step 3: The window shows total $105.00. → Verified (Screenshot 3)
+- Step 4: "Cash" is selected. → Verified (Screenshot 4)
+- Step 5: The reason shows. → Verified (Screenshot 5)
+- Step 6: A green "Refund issued" message shows. → Verified (Screenshot 6)
+- Step 7: The refund added the same kinds of rows, with the same amounts, as in st-qb4-02-quickbooks-customer-list.png: a credit memo of -$105.00, a cheque of $105.00 and a payment of $0.00. Seen: The refund added the same three rows as before: credit memo CM-5013 (S2-54937) -$105.00, a cheque $105.00 and a payment $0.00. → Verified (Screenshot 7)
+- Step 8: Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb4-03-quickbooks-credit-memo.png: billing address only, no shipping address, tax $5.00, total $105.00. Seen: Every field was compared with CM-4926: the same, apart from the number and the date. No shipping address. → Verified (Screenshot 8)
+- Step 9: Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb4-04-quickbooks-refund-cheque.png: mailing address in Calgary, no tax, $105.00. Seen: Every field of the cheque was compared with the one for CM-4926: $105.00 and the same mailing address, no shipping address. → Verified (Screenshot 9)
+- Names on the screenshots carry "x7230" after the number, because every run makes its own records.

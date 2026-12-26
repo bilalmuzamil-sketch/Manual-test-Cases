@@ -318,9 +318,9 @@ STEPS:
  - Click the "Ship To" field.
  - Click "Add Address".
  - Type "ST-D-12 Vancouver Dock" in Name.
- - Type "422 Macaw Avenue" in Address 1.
+ - Type a street address in Address 1 (for example "437 Wharf Street").
  - Type "Vancouver" in City.
- - Type "V6B 1A1" in ZIP/Postal Code.
+ - Type a Vancouver postal code that no saved address uses yet in ZIP/Postal Code (for example "V6B 4K9").
  - Pick "British Columbia" in State/Province.
  - Click "Save" in the "Add Address" window.
  - Click the "Ship To" field of "Edit Customer".
@@ -338,7 +338,7 @@ Step 5:
 Step 6:
  - City is filled.
 Step 7:
- - ZIP/Postal Code reads "V6B 1A1".
+ - ZIP/Postal Code reads the code you typed.
 Step 8:
  - State/Province reads "British Columbia".
 Step 9:
@@ -1835,7 +1835,7 @@ st-p08-doc-legacy-estimate-1-before.png
 st-p08-doc-legacy-estimate-2-after.png
 [img]
 STEPS:
-- Open work order "ST-D-60-1"'s Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+- Open work order "ST-D-60-1"'s Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab). If a "New Line" window opens by itself, close it with its X, each time it opens.
  - Click the download icon ("Download") on the Finance tab, then open the downloaded PDF.
  - Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch "Legacy invoice layout" on and click "Switch To Legacy" in the window that opens.
  - Click the download icon ("Download") on the Finance tab again, then open the downloaded PDF.
@@ -2051,6 +2051,7 @@ AUTOMATION: READY
 PRE:
 - Sign in as a user whose role has 'Work orders → Create & Edit', 'Invoicing & payments → View' and 'See Financial Data', at the test location.
  - Use a desktop browser window 1440 pixels wide, at 100% zoom.
+ - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
  - Make sure the organization has the taxes "GST" at 5% and "HST BC" at 12%, and that the test location's own tax is "GST" (5%).
  - Have a customer created for this test, "ST-D-67 Marine", with a full Canadian address on file.
  - Give "ST-D-67 Marine" these saved Ship To addresses (Edit Customer → Ship To → Add Address, then Save): "ST-D-67 Calgary Yard" (7220 Fisher Street SE, Calgary, Alberta T2H 2H8, Taxes "GST (5%)").
@@ -2452,7 +2453,7 @@ st-p08-doc-modern-estimate-2-after.png
 st-p08-doc-legacy-estimate-2-after.png
 [img]
 STEPS:
-- Open work order "ST-D-80-1"'s Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+- Open work order "ST-D-80-1"'s Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab). If a "New Line" window opens by itself, close it with its X, each time it opens.
  - Click the download icon ("Download") on the Finance tab, then open the downloaded PDF.
  - Open Settings → Invoice tab (click your location name and initials at the top right, then Settings, then Settings in the left menu, then the Invoice tab): switch "Legacy invoice layout" on and click "Switch To Legacy" in the window that opens.
  - Click the download icon ("Download") on the Finance tab again, then open the downloaded PDF.

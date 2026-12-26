@@ -1,0 +1,19 @@
+{
+ "case": "10005790",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026. An invoice made before the release prints no Ship To.",
+  "- What the test checks holds: invoice INV-S2-48475, made before Ship To, was printed again and compared line by line with its printout from before the release. Nothing differs. → Passed",
+  "- Step 1: the customer page opens. → Passed (Screenshot 1)",
+  "- Step 2: the invoice is listed on the Invoices tab. → Passed (Screenshot 2)",
+  "- Step 3: the work order's Finance tab opens. → Passed (Screenshot 3)",
+  "- Step 4: no Ship To block and no Ship To banner print. → Passed (Screenshot 4)",
+  "- Step 4: the PDF matches the one from before the release. → Passed (Screenshot 4)"
+ ],
+ "pics": [
+  {"src": "/tmp/claude-0/shipto/rd/after/10005790-1.png", "title": "Step 1 · The customer page", "marks": []},
+  {"src": "/tmp/claude-0/shipto/rd/after/10005790-2.png", "title": "Step 2 · The Invoices tab", "marks": ["620,510,2360,90:good:Step 2: the invoice is listed"]},
+  {"src": "/tmp/claude-0/shipto/rd/after/10005790-3a.png", "title": "Step 3 · The Finance tab", "marks": ["860,170,150,60:good:Step 3: the Finance tab is open"]},
+  {"src": "/tmp/claude-0/shipto/rd/c/pair-90.png", "title": "Step 4 · The PDF before the release (left) and now (right)", "marks": ["1170,290,930,150:good:Now (right) the same Bill To and Remit Payment To as before (left), and no Ship To"]}
+ ]
+}

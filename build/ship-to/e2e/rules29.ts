@@ -9,3 +9,10 @@ custom['10008145'] = { pre: { 5: async () => {} },
   exp: { '5.1': async (x) => { const r = x.vars.rows as any[]; const k = r.find((y) => /Kelowna Yard/.test(y.t)); expect(k.on, 'Kelowna Yard is the highlighted row: ' + JSON.stringify(r)).toBe(true); expect(k.t).toMatch(/check/); return JSON.stringify(r); },
     '5.2': async (x) => { const r = x.vars.rows as any[]; expect(r.find((y) => /Calgary Yard/.test(y.t)).on).toBe(false); return 'Calgary Yard not highlighted'; },
     '6.2': async (x) => { const t = await toasts(x); expect(t.filter((y) => /tax changed/i.test(y.s))).toEqual([]); return 'messages: ' + JSON.stringify(t.map((y) => norm(y.s))) + ' · saved calls: ' + JSON.stringify(x.vars.put); } } };
+// 26 Dec 2026, the nine reworded tests (his order: no hard-coded values): typed values come from "(for example …)", results name what was typed
+import { first } from './engine.js';
+first.S.unshift([/^Type a [^"“]*? in (Address 1|ZIP\/Postal Code) \(for example ["“]([^"”]+)["”]\)\.$/, async (x: X, m: RegExpMatchArray) => { await H.type(x.page, m[1] === 'Address 1' ? 'a1' : 'pc', m[2]); x.vars['typed ' + m[1]] = m[2]; }] as any);
+first.E.unshift([/^ZIP\/Postal Code reads the code you typed\.$/, async (x: X) => { const v = await H.af(x.page, 'pc').inputValue(); expect(v).toBe(x.vars['typed ZIP/Postal Code']); return 'ZIP/Postal Code: ' + v; }] as any);
+// 10005867 looks at the estimate ON SCREEN: the older layout must be on before step 1 (rules11 switches it on only when a PDF is opened)
+import { legacyOn } from './rules11.js';
+first.P.unshift([/^Open the attached pictures st-p04-wo-pick-2-new\.png/, async (x: X) => { if (x.c.id === '10005867') await legacyOn(x); }] as any);

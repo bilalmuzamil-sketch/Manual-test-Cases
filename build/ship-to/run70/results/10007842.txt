@@ -1,0 +1,13 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026, 15:53 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: In the US a part sale and its credit reach QuickBooks as before Ship To. → Passed
+- Step 1: The Finance tab shows "Create Invoice". → Verified (Screenshot 1)
+- Step 2: The "New Customer Payment" window opens. Seen: The "New Customer Payment" window is open. → Verified (Screenshot 2)
+- Step 3: Payment Method is empty and the "Charge Account" button can be clicked. → Verified (Screenshot 3)
+- Step 4: The part sale reads Invoiced; note the invoice number. → Verified (Screenshot 4)
+- Step 5: Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb3-03-quickbooks-invoice.png: bill to address in San Pablo, no shipping address, sales tax $5.00, total $105.00. Seen: Every field of PGOKU-3224 was compared with PGOKU-3112: no shipping address, sales tax $5.00 and total $105.00 are the same. Only the number and the dates differ. The contact name in the address block is another contact of the same customer; the address is the same. → Verified (Screenshot 5)
+- Step 6: The "Issue Credit" window opens. → Verified (Screenshot 6)
+- Step 7: The window shows subtotal $100.00, tax $5.00 and total $105.00. → Verified (Screenshot 7)
+- Step 8: The reason shows. → Verified (Screenshot 8)
+- Step 9: A green "Credit issued" message shows. → Verified (Screenshot 9)
+- Step 10: Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb3-05-quickbooks-credit-memo.png: billing address only, no shipping address, tax $5.00, total $105.00. Seen: Every field was compared with CM-4927(PGOKU-3112): the same, apart from the number and the date. No shipping address. The contact name in the address block is another contact of the same customer; the address is the same. → Verified (Screenshot 10)
+- Names on the screenshots carry "x3999" after the number, because every run makes its own records.

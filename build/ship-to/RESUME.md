@@ -1,6 +1,8 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-## 26 Dec 2026, 15:45 UTC — NEWEST: Staging pass nearly closed
+## 26 Dec 2026, 16:00 UTC — NEWEST: nine wordings changed (edit_nine_1226.py), 8 run again and posted; only 10005790 waits (W59: 'Work orders → View' in its role line; the role on Staging already has it), then post hand/stg-10005790.json
+
+## 26 Dec 2026, 15:45 UTC: Staging pass nearly closed
 - 506 of 521 Passed on Staging, 2 Failed (10005730, 10005732 → SV-15020, Code Review 15:21 UTC). Reply to Stefan posted: SV-13430 comment 84915 (`run70/reply_stefan.py fix 84915` rewrites it).
 - Wait for his yes (W57): `run70/edit_nine_1226.py --apply`, remove the ids from `run70/hold.json` and `staging-waiting.json`, then post: 10005812/860/867/898 from the prop runs, 10007841/42/43/46 with `release_day_staging.py`, 10005790 by hand (pictures shipto/rd/after/10005790-*.png; give the role "ST-S-10005790 Role" the permission 'View and Manage AP/AR Data' first and open it once as that user).
 - Wait for a colleague of Dipesh (W58): 10005698, 10006539, 10005594, 10005906.

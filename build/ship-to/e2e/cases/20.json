@@ -59,7 +59,7 @@
    "Choose \"Issue Store Credit\" with the whole part returned.",
    "Type the reason \"ZZAUTOTEST part returned\".",
    "Confirm the window.",
-   "In QuickBooks, open the credit memo with that number."
+   "In QuickBooks, open the credit memo whose number ends with this work order's number in brackets."
   ],
   "exp": {
    "1": [
@@ -75,7 +75,7 @@
     "The reason shows."
    ],
    "5": [
-    "The credit is created; note its number."
+    "A green \"Credit issued\" message shows."
    ],
    "6": [
     "Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb2-03-quickbooks-credit-memo.png: billing address only, no shipping address, tax $5.00, total $105.00."
@@ -103,14 +103,14 @@
   "steps": [
    "Open the part sale's Finance tab.",
    "Click \"Create Invoice\".",
-   "In the \"New Customer Payment\" window, choose the Payment Method \"Charge Account\". Do not close the window with its X: that removes the invoice.",
+   "In the \"New Customer Payment\" window, leave Payment Method empty. Do not close the window with its X: that removes the invoice.",
    "Click \"Charge Account\".",
    "In QuickBooks, open the invoice with that number.",
    "On staging, click \"Issue Credit\" in the part sale's ⋮ menu.",
    "Choose \"Parts are being returned\" and \"Issue Store Credit\" for the whole part.",
    "Type the reason \"ZZAUTOTEST part returned\".",
    "Click \"Issue Credit\".",
-   "In QuickBooks, open the credit memo with that number."
+   "In QuickBooks, open the credit memo whose number ends with this part sale's number in brackets."
   ],
   "exp": {
    "1": [
@@ -120,7 +120,7 @@
     "The \"New Customer Payment\" window opens."
    ],
    "3": [
-    "\"Charge Account\" is selected."
+    "Payment Method is empty and the \"Charge Account\" button can be clicked."
    ],
    "4": [
     "The part sale reads Invoiced; note the invoice number."
@@ -138,7 +138,7 @@
     "The reason shows."
    ],
    "9": [
-    "The credit is created; note its number."
+    "A green \"Credit issued\" message shows."
    ],
    "10": [
     "Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb3-05-quickbooks-credit-memo.png: billing address only, no shipping address, tax $5.00, total $105.00."
@@ -171,7 +171,7 @@
    "Type the reason \"ZZAUTOTEST part returned, cash refund\".",
    "Confirm the window.",
    "In QuickBooks, open the \"ST-QB-4 Customer\" Transaction List.",
-   "Open the credit memo with that number.",
+   "Open the credit memo whose number ends with this work order's number in brackets.",
    "Open the cheque for the same refund."
   ],
   "exp": {
@@ -191,7 +191,7 @@
     "The reason shows."
    ],
    "6": [
-    "The credit is created and refunded; note its number."
+    "A green \"Refund issued\" message shows."
    ],
    "7": [
     "The refund added the same kinds of rows, with the same amounts, as in st-qb4-02-quickbooks-customer-list.png: a credit memo of -$105.00, a cheque of $105.00 and a payment of $0.00."
@@ -297,7 +297,7 @@
    "Type the reason \"ZZAUTOTEST part returned, cash refund\".",
    "Confirm the window.",
    "In QuickBooks, open the \"ST-QB-6 Customer\" Transaction List.",
-   "Open the credit memo with that number.",
+   "Open the credit memo whose number ends with this work order's number in brackets.",
    "Open the check for the same refund."
   ],
   "exp": {
@@ -317,7 +317,7 @@
     "The reason shows."
    ],
    "6": [
-    "The credit is created and refunded; note its number."
+    "A green \"Refund issued\" message shows."
    ],
    "7": [
     "The refund added the same kinds of rows, with the same amounts, as in st-qb6-02-quickbooks-customer-list.png: a credit memo of -$105.00, a check of $105.00 and a payment of $0.00."
