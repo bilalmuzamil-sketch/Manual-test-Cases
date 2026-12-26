@@ -1,8 +1,8 @@
-Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:26 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 12:42 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: A Ship To banner prints a long city and the phone whole, as typed. → Passed
 - Step 1: The invoice shows. → Verified (Screenshot 1)
 - Step 2: The address row prints Customer, Bill To and Remit Payment To, and the Ship To banner prints under it. → Verified (Screenshot 2)
-- Step 2: The banner wraps onto a second line, and "Lake Country & Oyama Okanagan Centre" is never split across the two lines. Seen: The banner runs over two lines; it breaks after "11027 Okanagan Valley Industrial Park", and "Lake Country & Oyama Okanagan Centre" is whole on the second line. → Verified (Screenshot 2)
+- Step 2: The banner wraps onto a second line, and "Lake Country & Oyama Okanagan Centre" is never split across the two lines. Seen: The banner runs over two lines; it breaks after "Industrial Park", and "Lake Country & Oyama Okanagan Centre" is whole on the second line. → Verified (Screenshot 2)
 - Step 2: The phone number "(250) 555-0127" prints whole on one line; it is never split across the two lines. Seen: "(250) 555 - 0127" is whole at the end of the second line. → Verified (Screenshot 2)
-- Step 2: The city prints exactly as typed, with "&" (not "&"). Seen: The city reads "Lake Country & Oyama Okanagan Centre", with a plain "&". → Verified (Screenshot 2)
-- Names on the screenshots carry "x9636" after the number, because every run makes its own records.
+- Step 2: The city prints exactly as typed, with "&" (not "&amp;"). Seen: The city reads "Lake Country & Oyama Okanagan Centre", with a plain "&". → Verified (Screenshot 2)
+- Names on the screenshots carry "x2149" after the number, because every run makes its own records.

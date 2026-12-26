@@ -1,4 +1,4 @@
-Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 19:30 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 12:11 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: Deleting a saved address does not move an invoiced work order's API update time. → Passed
 - Step 1: The response is 200; write down the work order's last-updated time (the "updated_at" value). → Verified (Screenshot 1)
 - Step 2: The customer page opens. → Verified (Screenshot 2)
@@ -9,4 +9,4 @@ Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23
 - Step 7: "ST-API-6 Yard" is no longer listed (held until Save). → Verified (Screenshot 7)
 - Step 8: The window closes: the address is deleted. → Verified (Screenshot 8)
 - Step 9: The response is 200 and the last-updated time is exactly the one written down in step 1: deleting the address did not touch the invoiced work order. → Verified (Screenshot 9)
-- Names on the screenshots carry "x9202" after the number, because every run makes its own records.
+- Names on the screenshots carry "x1951" after the number, because every run makes its own records.

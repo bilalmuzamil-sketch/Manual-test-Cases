@@ -91,7 +91,7 @@ def one(d):
     import fcntl  # two posting jobs at once lost nine lines of this record on 26 Dec: lock, read again, add, write
     with open(LED + '.lock', 'w') as lk: fcntl.flock(lk, fcntl.LOCK_EX); now = json.load(open(LED)) if os.path.exists(LED) else {}; now[cid] = posted[cid]; posted.update(now); json.dump(now, open(LED, 'w'), indent=1)
     return ('posted', cid, [len(att), posted[cid]['missing_att']])
-ds = [os.path.dirname(f) for f in glob.glob(f'/tmp/claude-0/out/st-{"g" if STG else "s"}{sec}*/*/result.json')]; best = {}
+SECT_IDS = {str(k['id']) for k in json.load(open(f'{ROOT}/build/ship-to/e2e/cases/{sec}.json'))}; ds = [os.path.dirname(f) for f in glob.glob(f'/tmp/claude-0/out/st-{"g*" if STG else "s" + sec + "*"}/*/result.json') if not STG or (lambda m: m and m.group(1) in SECT_IDS)(re.search(r'/run-(\d+)-', f))]; best = {}   # Staging: every run folder counts (reruns are not named after the section)
 for d in ds:
     i = json.load(open(f'{d}/result.json'))['id']; best[i] = max([best.get(i, d), d], key=lambda q: os.path.getmtime(f'{q}/result.json'))
 with ThreadPoolExecutor(3) as ex: out = [o for o in ex.map(one, best.values()) if o]

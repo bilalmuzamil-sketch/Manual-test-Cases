@@ -693,3 +693,9 @@
 - **A sentence part in brackets between an address and "with Taxes" was not read**, so the 0% tax was missing and the test failed by my own set-up: `SECT=all … tests/105-parse.spec.ts` lists every address tax my reader misses; run it whenever tests are added.
 - #audit #passed #false-pass #planted-mistakes #posting #ship-to → L0934, L0974
 
+
+## L0980 — 2026-12-26 — Ship To on Staging, second half: four traps when a big batch is posted from pictures
+- **A page can show a key nobody pasted.** ShopView's API Documentation page remembers the last key and shows it in "Token" and in the example, also in a test that sends no request. A key of the (now gone) test site got into one posted picture (10005781, 23 Dec). `e2e/rules16.ts` hides anything that looks like a key from the moment the page opens (a timer, not a MutationObserver: that one loops for ever with the page). Look at every contact sheet at reading size for keys before posting.
+- **Pictures of another site's label:** `rules19.ts` wrote "Ship To test site" on the request table; it now names the site it runs on.
+- **QuickBooks US invoices are taller than Canadian ones:** the totals lie at 1260-1400 px, so `TALL=1560 node full.mjs …`, or the mark is drawn below the picture. Tax labels differ per company ("some name @ 5% on", "Select tax rate", "See the math"): `run70/qb_fill_staging.py` reads and compares every number and refuses when one is missing.
+- **A $0.00 invoice is Paid at once:** New Customer Payment then lists nothing and "Make Payment" stays greyed out. A long name in a test's own data matters for wrapping: `ST_STAMP=none` runs a test with its names exactly as written.

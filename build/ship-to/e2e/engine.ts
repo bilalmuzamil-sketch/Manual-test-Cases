@@ -11,7 +11,7 @@ import * as A from '../../bill-to/e2e/fixtures/api.js';
 import fs from 'fs';
 import path from 'path';
 export type Case = { id: string; item: string; title: string; pre: string[]; steps: string[]; exp: Record<string, string[]> };
-export const T3 = process.env.ST_STAMP || String(Date.now() % 9000 + 1000);
+const PLAIN = process.env.ST_STAMP === 'none'; /* ST_STAMP=none: names exactly as the test writes them, for tests about text length */ export const T3 = (PLAIN ? '' : process.env.ST_STAMP) || String(Date.now() % 9000 + 1000);
 /** The made-up words of the name-suggestion tests get two letters of this run ("Plovric" → "Pqkvric"; typed "plovric" the same), because only five suggestions show and other runs' customers with the same words would push ours out. */
 const L2 = 'bcdfghjklmnpqrstvwxz'; const V1 = L2[+T3 % 20], V2 = L2[Math.floor(+T3 / 20) % 20];
 const ROOT = /\b(zor|lumt|pirok|trimo|venix|kestil|fennor|bradso|pelvar|vextro|quilma|plovri|trelv|brovan|abvo|calver|drav|ostrel|ruvel|quenm|halvo|kemra|pimso|velmo|nozar|zelvan|wexmor|gravil|quorva|strelv|quill|abbeyf|zephyrv)/gi;
@@ -21,7 +21,7 @@ const vins = (t: string) => t.replace(/\b2FMDK3GC4ABA(\d{5})\b/g, (_a, n) => '2F
 /** Tests about "Used before in <postal code>" look at every document ever made at that postal code, so those tests get a postal area of this run (V1Y → e.g. V7K); the last three characters stay as written. */
 export const pc = { on: false }; const FSA = 'V' + (2 + (+T3 % 8)) + L2[Math.floor(+T3 / 8) % 20].toUpperCase();
 const codes = (t: string) => (pc.on ? t.replace(/\bV1[YZ](?= ?\d[A-Z]\d\b)/gi, (a) => (a[0] === 'v' ? FSA.toLowerCase() : FSA)) : t);
-export const stampText = (t: string) => codes(vins(words(t))).replace(/\b(ST-(?:[A-Z]+\d*-\d+|T\d+|US\d+))(?=[- "'’.,;:)]|$)/gi, `$1x${T3}`);
+export const stampText = (t: string) => codes(vins(words(t))).replace(/\b(ST-(?:[A-Z]+\d*-\d+|T\d+|US\d+))(?=[- "'’.,;:)]|$)/gi, `$1${PLAIN ? '' : 'x' + T3}`);
 const Q = '["“]([^"”]+)["”]';
 export type Job = { id: string; number: string; ps: boolean; co: string };
 export class X {
@@ -227,7 +227,7 @@ export const FID: Record<string, [string, string]> = { Name: ['input_ship_to_nam
 export async function box(x: X, f: string) { const adr = /Address$/.test(await tTitle(x)) || (await x.page.locator('[data-test-id=input_ship_to_name]').count()) > 0; return x.page.locator(`[data-test-id=${FID[f][adr ? 0 : 1]}]`).last(); }
 const F = '(Name|Address 1|Address 2|City|ZIP/Postal Code|Contact Phone|Phone)';
 export async function typeIn(x: X, f: string, v: string) { const b = await box(x, f); await H.closePlaces(x.page); await b.click(); if (f === 'Name') { await b.fill(''); await b.pressSequentially(v, { delay: 25 }); } else await b.fill(v); await x.page.waitForTimeout(300); }
-const settleField = async (x: X, f: string) => { if (/Name|Address 1|City/.test(f)) { await x.page.waitForTimeout(900); if (f === 'Address 1') await H.closePlaces(x.page); if ((await x.page.locator('.q-menu:visible, [data-test-id=list_ship_to_suggestions]').count())) { await x.page.keyboard.press('Tab'); await x.page.waitForTimeout(500); } } };
+const settleField = async (x: X, f: string) => { if (f === 'Name' && /^Suggestions (?:open|show) under Name/m.test((x.c.exp[String(x.vars.step)] || []).join('\n'))) { await x.page.waitForTimeout(1500); return; } /* 26 Dec 2026: the suggestions are what this step is about, so they are left open */ if (/Name|Address 1|City/.test(f)) { await x.page.waitForTimeout(900); if (f === 'Address 1') await H.closePlaces(x.page); if ((await x.page.locator('.q-menu:visible, [data-test-id=list_ship_to_suggestions]').count())) { await x.page.keyboard.press('Tab'); await x.page.waitForTimeout(500); } } };
 act(new RegExp(`^(?:Type|Straight away,.*type) ${Q} in (?:the )?(?:customer )?${F.replace('Name', 'Name|name|customer name')}(?: field)?(, with two spaces after ${Q})?( and wait a moment)?\\.?$`), async (x, m) => { const f = /name/i.test(m[2]) ? 'Name' : m[2]; let v = m[1]; if (m[3]) v = v.replace(m[4] + ' ', m[4] + '  '); await typeIn(x, f, v); if (m[5]) await x.page.waitForTimeout(2200); else await settleField(x, f); });
 act(new RegExp(`^(?:Change|Replace|Set) ${F} (?:to|with) ${Q}( and wait a moment)?\\.?$`), async (x, m) => { await typeIn(x, m[1], m[2]); if (m[3]) await x.page.waitForTimeout(2200); else await settleField(x, m[1]); });
 act(new RegExp(`^(?:Pick ${Q} in|Change) (State/Province|Country|Taxes)(?: to ${Q})?\\.?$`), async (x, m) => { const v = m[1] || m[3]; const adr = (await x.page.locator('[data-test-id=input_ship_to_name]').count()) > 0; const k = { 'State/Province': 'state_or_province', Country: 'country', Taxes: 'tax' }[m[2]] as any;

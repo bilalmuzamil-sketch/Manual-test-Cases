@@ -1,0 +1,17 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 12:19 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Staging - Save right after a Google pick in Edit Address never mixes addresses. → Passed
+- Step 1: The customer page opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2)
+- Step 3: The Ship To list opens. → Verified (Screenshot 3)
+- Step 4: The "Edit Address" window opens with City "Kelowna", State/Province "British Columbia" and ZIP/Postal Code "V1Y 6S7". → Verified (Screenshot 4)
+- Step 5: Address suggestions open under Address 1. → Verified (Screenshot 5)
+- Step 6: The suggestion is picked. → Verified (Screenshot 6)
+- Step 7: The window closes once the address has loaded. → Verified (Screenshot 7)
+- Step 7: If the window stays open instead, nothing was saved yet: check that City, State/Province and ZIP/Postal Code are Toronto's, then click "Save" again. → Verified (Screenshot 7)
+- Step 8: The Edit Customer window closes. → Verified (Screenshot 8)
+- Step 9: The Edit Customer window opens. → Verified (Screenshot 9)
+- Step 10: City reads "Toronto", State/Province "Ontario" and ZIP/Postal Code a Toronto code (it starts with M5). → Verified (Screenshot 10)
+- Step 10: The new street is never saved with "Kelowna", "British Columbia" or "V1Y 6S7". → Verified (Screenshot 10)
+- Names on the screenshots carry "x8476" after the number, because every run makes its own records.
+- To see the short moment while the change is saving, the save was slowed by a few seconds in the test browser only.
+- To see the short moment while the change is saving, the save was slowed by a few seconds in the test browser only.

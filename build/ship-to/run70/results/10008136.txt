@@ -1,0 +1,16 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 12:13 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A pre-selected tax stays when Save follows a postal code in small letters. → Passed
+- Step 1: The customer page opens. → Verified (Screenshot 1)
+- Step 2: The Edit Customer window opens. → Verified (Screenshot 2)
+- Step 3: The Ship To list opens. → Verified (Screenshot 3)
+- Step 4: The "Add Address" window opens. → Verified (Screenshot 4)
+- Step 5: Name shows "ST-SM-10 Yard". → Verified (Screenshot 5)
+- Step 6: Address 1 shows "5310 Main Street". → Verified (Screenshot 5)
+- Step 7: City shows "Penticton". → Verified (Screenshot 5)
+- Step 8: State/Province shows "British Columbia". → Verified (Screenshot 5)
+- Step 9: ZIP/Postal Code shows "v2a3c3" and Taxes reads "ST-SM-10 HST (12%)". → Verified (Screenshot 5)
+- Step 10: The window closes. → Verified (Screenshot 6)
+- Step 11: ZIP/Postal Code reads "V2A 3C3". → Verified (Screenshot 7)
+- Step 11: Taxes still reads "ST-SM-10 HST (12%)", not "Default Tax Settings". → Verified (Screenshot 7)
+- Names on the screenshots carry "x6374" after the number, because every run makes its own records.
+- To see the short moment while the change is saving, the save was slowed by a few seconds in the test browser only.

@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 12:19 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Splitting a part sale gives the new one the Ship To's tax too. → Passed
+- Step 1: Part sale ST-SM-18 opens. → Verified (Screenshot 1)
+- Step 2: A new part sale is created (part sale ST-SM-18-2). → Verified (Screenshot 2)
+- Step 3: The tax is "ST-SM-18 HST": $12.00 on $100.00, total $112.00. → Verified (Screenshot 3)
+- Step 4: The "Ship To" field reads "ST-SM-18 Drop Site". → Verified (Screenshot 4)
+- Step 5: The first part sale also has tax $12.00 on $100.00, total $112.00. → Verified (Screenshot 5)
+- Names on the screenshots carry "x8802" after the number, because every run makes its own records.
