@@ -34,7 +34,7 @@ import * as J from './jobs.js';
 // ---- section 11: AccountingHub's Invoices list, tick two, Print → one PDF
 const ah = async (x: X) => { const p = x.page; await p.goto(`${H.APP}/customers`, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(3500); await p.locator('[data-test-id=module_selector_trigger]').click(); await p.waitForTimeout(900); await p.locator('.q-menu:visible').getByText(/^AccountingHub/).first().click(); await p.waitForTimeout(4500); await p.getByText('Invoices', { exact: true }).first().click(); await p.waitForTimeout(5000); };
 export const ahOpen = ah;
-export const nums = (x: X) => Object.values(x.jobs).map((j) => j.number.replace(/^S13430/, 'S'));
+export const nums = (x: X) => Object.values(x.jobs).map((j) => j.number.replace(/^([SP])\w*-/, '$1-'));
 act(/^Open AccountingHub's Invoices list/, async (x) => { await ah(x); for (let i = 0; i < 8; i++) { const t = await x.page.locator('main, body').first().innerText(); if (nums(x).every((n) => t.includes(n))) break; await x.page.waitForTimeout(6000); await x.page.reload(); await x.page.waitForTimeout(5000); } });
 export const rowOf = (x: X, n: string) => x.page.locator('tbody tr').filter({ hasText: n }).first();
 see(/^(?:Both invoices are listed|The invoices list opens)\.$/, async (x) => { for (const n of nums(x)) await expect(rowOf(x, n)).toBeVisible({ timeout: 15000 }); return nums(x).join(', '); });

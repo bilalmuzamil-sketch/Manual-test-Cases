@@ -16,7 +16,7 @@ import './rules13.js';
 import './rules22.js';
 import './rules24.js';
 import './rules25.js';
-import './rules23.js'; import './rules26.js';
+import './rules23.js'; import './rules27.js'; import './rules26.js';
 import './rules09.js';
 import './rules23.js'; import './rules26.js';
 import { X, stampText, see, act, pre, custom, box, typeIn, tTitle, clickText, custId, makeJob, makeCustomer, makeAsset, type Custom } from './engine.js';

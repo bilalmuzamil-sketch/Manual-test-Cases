@@ -7,7 +7,7 @@ const { expect } = H; const Q = '["“]([^"”]+)["”]'; const norm = H.norm;
 const rowsOf = async (x: X) => { if (!(await x.page.locator('.q-menu:visible .ship-to-select__option').count())) await H.openList(x.page); return H.rows(x.page); };
 const win = async (x: X) => norm(await H.dlg(x.page).innerText()); const NOTE = "(you can't edit it, so it keeps the old address)";
 /** The documents the update question lists, in order: { kind, number, note }. */
-export const docs = async (x: X) => { const t = await H.dlg(x.page).innerText(); return [...t.replace(/\n/g, ' ').matchAll(/(Work order|Estimate|Part sale)\s+([SP]\d*-\d+)(\s*\(you can't edit it, so it keeps the old address\))?/g)].map((m) => ({ kind: m[1], n: m[2], cant: !!m[3] })); };
+export const docs = async (x: X) => { const t = await H.dlg(x.page).innerText(); return [...t.replace(/\n/g, ' ').matchAll(/(Work order|Estimate|Part sale)\s+([A-Z]+\d*-\d+)(\s*\(you can't edit it, so it keeps the old address\))?/g)].map((m) => ({ kind: m[1], n: m[2], cant: !!m[3] })); };
 const numOf = (x: X, a: string) => x.jobs[a]?.number ?? a;
 see(new RegExp(`^The (?:window|question) reads ["“](.+?\\?)["”](?:; work order (\\S+) is not listed)?\\.?$`), async (x, m) => { await expect.poll(() => win(x), { timeout: 20000 }).toContain(m[1]); if (m[2]) expect(await win(x)).not.toContain(m[2]); return m[1]; });
 see(/^The update question shows\.$/, async (x) => { await expect.poll(() => win(x), { timeout: 20000 }).toMatch(/Update (it|them) too\?/); return (await win(x)).slice(0, 200); });

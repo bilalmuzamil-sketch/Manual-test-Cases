@@ -7,7 +7,7 @@ for k,v in json.load(open(sys.argv[2]+'/qb-prepared-staging.json')).items():
     if v['location']!=sys.argv[1] or v.get('notSent'): continue
     a=[(v['workOrder'],'Invoice')]+([(v['credit'],'Credit Memo')] if v.get('credit') else [])
     for n,t in a:
-        f=f"/tmp/claude-0/qbo/out/{k}-{t.replace(' ','')}.json"; ok=os.path.exists(f) and n.split('-')[-1] in open(f).read()
+        f=f"/tmp/claude-0/qbo/out/{k}-{t.replace(' ','')}.json"; ok=os.path.exists(f) and n.split('-')[-1] in open(f).read() and '"ERR"' not in open(f).read()
         if not ok: print(f"{k}|{n}|{t}|{v['customer']}")
 P
 while IFS= read -r r; do timeout 150 node read.mjs "$r" < /dev/null 2>&1 | tail -1 | cut -c1-300; done < /tmp/claude-0/shipto/qb-todo.txt
