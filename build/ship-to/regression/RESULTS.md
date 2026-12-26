@@ -28,4 +28,4 @@ Production v26.52.3-937bb3e (no Ship To) against Staging v26.52.3-6122ad8 (Ship 
 Saving a customer: Production 1.0 s, sv15020 (same Ship To code) 0.3 s, Staging 5.5-7 s at every location, so it is Staging, not Ship To. Open work order 0.23 / 0.58 s; part sale list 0.19 / 0.28 s.
 
 ## Not possible to compare
-Internal and No Charge work orders: the setting is off on both sites. Public API side by side: no Production key; the change touches no /api/v1 file and 10005780, 10005781, 10007824 passed today.
+Internal and No Charge work orders: the setting is off on both sites. Public API: published description identical on both sites (134 addresses), a customer has the same 25 fields on both (kept key), Ship To touches no /api/v1 file, 10005780, 10005781, 10007824 passed today. Jobs not read on Production: the kept key covers customers only, and a wider key was not made.

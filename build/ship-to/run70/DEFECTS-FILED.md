@@ -45,6 +45,6 @@ It was already in my picture of 23 Dec for 10005730 and was overlooked (Rule 178
 
 | Bug | Area | What | Proof |
 |---|---|---|---|
-| [SV-15043](https://shopview.atlassian.net/browse/SV-15043) | Customers | Picking an address suggestion in Edit Customer empties the Website field, Save deletes it (Edit Vendor empties it too) | `tickets/website-lost/`, tests/143, 144; requirement SV-1467 |
+| [SV-15043](https://shopview.atlassian.net/browse/SV-15043) | Customers | Picking an address suggestion in Edit Customer empties the Website field, Save deletes it (Edit Vendor empties it too) | `tickets/website-lost/`, tests/143, 144; requirement SV-1467. Chris Ward 26 Dec 19:15 UTC: "will get this assigned in bug squad". Ship To PRD v42 says nothing about the website; S3-R13 (Add Address) fills only address fields, so no conflict |
 
 **Checked and NOT filed (26 Dec 2026):** a Name suggestion in Edit Customer replaces a phone number already filled in (SV-1467 says not to, but picking another business may be meant to bring its phone) · Save pressed within ~0.5 s of opening Edit Customer does nothing · Create Invoice pressed while Bill To is saving does nothing (written into the code on purpose) · slow customer save on Staging (Staging itself).
