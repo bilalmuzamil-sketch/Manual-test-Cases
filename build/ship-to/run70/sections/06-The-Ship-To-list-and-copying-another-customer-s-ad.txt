@@ -12,7 +12,7 @@ st-p02-customer-change-2-new-2026-12-17.png
 st-p02-customer-list-1-new.png
 [img]
 STEPS:
-- Open work order ST-S6-1 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
+- Open work order ST-S6-1 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
 EXPECTED:
@@ -25,14 +25,14 @@ Step 3:
  - "ST-S6-1 Lake Yard" reads "Kelowna, BC · ST-S6-1 HST (12%)" under its name and has a check mark.
  - "ST-S6-1 Spokane Yard" reads "Spokane, WA · ST-S6-1 HST (12%)" under its name.
  - A divider, then "Add Address" is the last row.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371020 · case 10005637 · A long saved address name ends in dots and its tax still shows
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
  - Have a tax created for this test, "ST-S6-2 HST" at 12%.
- - Have a customer created for this test, "ST-S6-2 Shop", with two saved Ship To addresses with Taxes "ST-S6-2 HST": "ST-S6-2 Okanagan Lakeshore Heavy Equipment Marshalling Yard North Gate" at 602 Pandosy Street, Kelowna, British Columbia V1Y 1C2, and "ST-S6-2_OKANAGANLAKESHOREHEAVYEQUIPMENTMARSHALLINGYARD&'"#" (its last four characters are &, ', " and #) at 702 Pandosy Street, Kelowna, British Columbia V1Y 1C3 (no spaces, with special characters).
+ - Have a customer created for this test, "ST-S6-2 Shop", with two saved Ship To addresses with Taxes "ST-S6-2 HST": "ST-S6-2 Okanagan Lakeshore Heavy Equipment Marshalling Yard North Gate" at 602 Pandosy Street, Kelowna, British Columbia V1Y 1C2, and "ST-S6-2_OKANAGANLAKESHOREHEAVYEQUIPMENTMARSHALLINGYARD&'"# at 702 Pandosy Street, Kelowna, British Columbia V1Y 1C3 (no spaces, with special characters).
  - Have an Estimate work order for "ST-S6-2 Shop" created for this test (work order ST-S6-2).
 Attached pictures
 st-p02-customer-change-1-new-2026-12-17.png
@@ -42,7 +42,7 @@ st-p02-customer-change-2-new-2026-12-17.png
 st-p02-customer-list-1-new.png
 [img]
 STEPS:
-- Open work order ST-S6-2 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
+- Open work order ST-S6-2 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
 EXPECTED:
@@ -54,7 +54,7 @@ Step 3:
  - Each long name stays on one line and ends in "…".
  - The line under each name wraps if needed, so "ST-S6-2 HST (12%)" shows in full on both rows.
  - No row overlaps the next one and the list does not scroll sideways.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371021 · case 10005638 · Typing three letters in Name lists other customers' addresses
@@ -71,7 +71,7 @@ st-p04-wo-other-1-new.png
 st-p04-wo-other-2-new.png
 [img]
 STEPS:
-- Open work order ST-S6-3 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
+- Open work order ST-S6-3 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
  - Click "Add Address".
@@ -89,7 +89,7 @@ Step 5:
  - Suggestions open under Name, headed "From other customers".
  - "ST-S6-3 Zorvane Haulage" is suggested.
  - No other field of the window changed.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371022 · case 10005639 · Fewer than three letters show no suggestions
@@ -128,7 +128,7 @@ Step 7:
  - No suggestions show: "zo r" matches no word start.
 Step 8:
  - "ST-S6-4 Zorvix Freight" is suggested under "From other customers".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371023 · case 10005640 · Name suggestions match the start of a word in a customer's name
@@ -174,7 +174,7 @@ Step 11:
  - Nothing is suggested: "sonix" is inside the word "Bradsonix", not at its start.
 Step 12:
  - "ST-S6-5 Bradsonix" is suggested.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371024 · case 10005641 · Name suggestions never search streets or cities, or this customer
@@ -206,7 +206,7 @@ Step 6:
 Step 7:
  - "ST-S6-6 Pelvarno Fleet" is suggested.
  - "ST-S6-6 Pelvarno Shop", the customer being edited, is not suggested.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371025 · case 10005642 · At most five suggestions, customers A to Z, main address first
@@ -238,7 +238,7 @@ Step 4:
 Step 5:
  - Exactly 5 suggestions show, in this order: "ST-S6-7 Plovric Alpha", "ST-S6-7 Plovric Alpha · A Yard", "ST-S6-7 Plovric Alpha · B Yard", "ST-S6-7 Plovric Beta", "ST-S6-7 Plovric Beta · C Yard".
  - "ST-S6-7 Plovric Gamma", the sixth match, is not shown.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371026 · case 10005643 · Each suggestion shows the customer in bold and the address in gray
@@ -272,7 +272,7 @@ Step 4:
 Step 5:
  - The first suggestion's line 1 reads "ST-S6-8 Trelvigo Marine" in bold; its line 2, in gray, reads "608 Pandosy Street, Kelowna, BC" with no tax.
  - The second suggestion's line 1 reads "ST-S6-8 Trelvigo Marine · Drop Ship Location"; its line 2, in gray, reads "422 Macaw Avenue, Vancouver, BC · Tax: ST-S6-8 HST (12%)".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371027 · case 10005644 · A long suggestion cuts line 1 with dots and wraps line 2
@@ -305,7 +305,7 @@ Step 4:
 Step 5:
  - Line 1 stays on one line and ends in "…".
  - Line 2 wraps onto more lines and shows the whole address, ending in "Kelowna, BC".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
 
 ### item 371028 · case 10005645 · Picking a saved-address suggestion fills every field and its tax
@@ -347,7 +347,7 @@ Step 6:
  - A gray line under Name reads "Copied from ST-S6-10 Abvorne Harvesting. Edit anything; ST-S6-10 Abvorne Harvesting won't change."
 Step 7:
  - City reads "Burnaby": the fields stay editable. The "Copied from" line still shows.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371029 · case 10005646 · Picking a customer's main address uses its name and brings no tax
@@ -387,7 +387,7 @@ Step 6:
  - Taxes reads "Default Tax Settings": a main address brings no tax.
 Step 7:
  - The "Copied from ST-S6-11 Calverdo Logistics" line goes away.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371030 · case 10005647 · A copied address on a work order is a one-off and takes its tax
@@ -442,7 +442,7 @@ Step 11:
  - The Edit Customer window opens.
 Step 12:
  - "Grain Yard" is still listed at 612 Pandosy Street with its tax: the other customer did not change.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371031 · case 10005648 · A copied address with the box ticked is saved to this customer
@@ -452,7 +452,7 @@ PRE:
  - Have another customer created for this test, "ST-S6-13 Ostrelli Timber", with a saved Ship To address "Mill Gate" at 613 Pandosy Street, Kelowna, British Columbia V1Y 2K3.
  - Have an Estimate work order for "ST-S6-13 Shop" created for this test (work order ST-S6-13).
 STEPS:
-- Open work order ST-S6-13 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
+- Open work order ST-S6-13 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
  - Click "Add Address".
@@ -483,7 +483,7 @@ Step 9:
  - The Edit Customer window opens.
 Step 10:
  - "Mill Gate" is listed as a saved address of "ST-S6-13 Shop".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371032 · case 10005649 · A copy in Edit Customer is held and dropped when the window is closed unsaved
@@ -529,7 +529,7 @@ Step 10:
  - The Edit Customer window opens.
 Step 11:
  - "Silo Road" is not listed: nothing was saved.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371033 · case 10005650 · Editing a copied address never changes the other customer
@@ -578,7 +578,7 @@ Step 12:
  - The Edit Customer window opens.
 Step 13:
  - "Pier 2" is listed, still at 615 Pandosy Street: the other customer did not change.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371034 · case 10005651 · Enter or Tab keeps the typed Name and closes the suggestions
@@ -617,7 +617,7 @@ Step 7:
  - The suggestions open again.
 Step 8:
  - The suggestions close, Name still reads "halvor" and the cursor moves to the next field.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371035 · case 10005652 · Arrow keys highlight a suggestion and Enter picks it
@@ -653,7 +653,7 @@ Step 6:
  - "ST-S6-17 Kemrado Trucking" is highlighted.
 Step 7:
  - The suggestion is picked: Name reads "ST-S6-17 Kemrado Trucking" and Address 1 reads "617 Pandosy Street".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371036 · case 10005653 · Escape closes the suggestions, not the Add Address window
@@ -687,7 +687,7 @@ Step 5:
 Step 6:
  - The suggestions close.
  - The Add Address window stays open with Name reading "pimso".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371037 · case 10005654 · Another customer's address at this customer's own place is not suggested
@@ -713,7 +713,7 @@ Step 4:
 Step 5:
  - "ST-S6-19 Velmora Freight · Other Yard" is suggested.
  - "ST-S6-19 Velmora Freight · Same Yard" is not suggested: it is at the same street, city and ZIP/Postal as "ST-S6-19 Yard", which this customer already has.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371038 · case 10005655 · A customer whose main address has no postal code is not suggested
@@ -739,7 +739,7 @@ Step 4:
 Step 5:
  - "ST-S6-20 Nozarel Yards" is suggested.
  - "ST-S6-20 Nozarel Fleet" is not suggested: its main address has no postal code.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371039 · case 10005657 · Without Work orders Create & Edit a copied address brings no tax
@@ -769,7 +769,7 @@ Step 5:
 Step 6:
  - Name, Address 1, City, State/Province and ZIP/Postal Code are filled in.
  - Taxes stays on "Default Tax Settings", disabled: the copy brought no tax.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371245 · case 10005659 · Another organization's customers are never suggested
@@ -812,7 +812,7 @@ st-p02-customer-change-2-new-2026-12-17.png
 st-p02-customer-list-1-new.png
 [img]
 STEPS:
-- Open work order ST-S6-25 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
+- Open work order ST-S6-25 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
 EXPECTED:
@@ -823,7 +823,7 @@ Step 2:
 Step 3:
  - "ST-S6-25 Lake Yard" shows "Kelowna, BC · ST-S6-25 HST (12%)" under its name.
  - "ST-S6-25 Yard" shows "Kelowna, BC" alone under its name, with no " · " and no tax after it.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371247 · case 10005800 · A deleted customer's saved addresses are never suggested
@@ -858,7 +858,7 @@ Step 5:
 Step 6:
  - "ST-S6-26 Gravillon Yards" is suggested.
  - "ST-S6-26 Gravillon Fleet · Old Yard" of the deleted customer is not suggested.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371248 · case 10005656 · A main address with a region outside its country's list is not suggested
@@ -885,7 +885,7 @@ Step 4:
 Step 5:
  - "ST-S6-21 Quorvane Yards" is suggested.
  - "ST-S6-21 Quorvane Fleet" is not suggested: its State/Province is not one of its country's.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371249 · case 10005886 · The walk-in Counter Sale customer is never suggested
@@ -912,7 +912,7 @@ Step 4:
 Step 5:
  - "ST-S6-27 Counterpoint Haulage" is suggested.
  - The Counter Sale customer is not suggested.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371250 · case 10005887 · A customer whose main address has no street is not suggested
@@ -938,7 +938,7 @@ Step 4:
 Step 5:
  - "ST-S6-28 Strelvano Yards" is suggested.
  - "ST-S6-28 Strelvano Fleet" is not suggested: its main address has no street.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371251 · case 10005888 · Left-out addresses do not use up the five suggestions
@@ -964,7 +964,7 @@ Step 4:
 Step 5:
  - Five suggestions show: "ST-S6-29 Brovander B", "C", "D", "E" and "F", in that order.
  - "ST-S6-29 Brovander A" is not suggested: its main address has no postal code.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 383936 · case 10005921 · A copied address whose Name this customer already uses is refused
@@ -974,7 +974,7 @@ PRE:
  - Have another customer created for this test, "ST-S6-30 Dravelle Farms", with a saved Ship To address with the same Name, "ST-S6-30 Grain Yard", at 730 Pandosy Street, Kelowna, British Columbia V1Y 2K3.
  - Have an Estimate work order for "ST-S6-30 Shop" created for this test (work order ST-S6-30).
 STEPS:
-- Open work order ST-S6-30 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
+- Open work order ST-S6-30 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
  - Click "Add Address".
@@ -1003,7 +1003,7 @@ Step 8:
  - Name shows "ST-S6-30 Pandosy Yard".
 Step 9:
  - The window closes and the "Ship To" field reads "ST-S6-30 Pandosy Yard" with "730 Pandosy Street, Kelowna" under it.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 712482 · case 10007882 · A tax that comes with a picked suggestion is not replaced by an earlier tax
@@ -1049,7 +1049,7 @@ Step 10:
  - Taxes reads "ST-TP11-2 HST (12%)", the tax saved on the picked address.
 Step 11:
  - Taxes still reads "ST-TP11-2 HST (12%)". It does not change to "ST-TP11-2 PST (7%)".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 712497 · case 10007892 · Another customer's address in a different suite is still suggested
@@ -1075,5 +1075,5 @@ Step 4:
 Step 5:
  - "ST-V37-4 Quillon Freight · Other Suite" is suggested.
  - "ST-V37-4 Quillon Freight · Same Suite" is not suggested: this customer already has that suite.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY

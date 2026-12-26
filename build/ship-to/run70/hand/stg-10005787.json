@@ -1,0 +1,21 @@
+{
+ "case": "10005787",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. An old work order reads \"This customer\", and nothing else on its card changed.",
+  "- What the test checks holds: work orders made before Ship To read \"This customer\". → Passed",
+  "- Step 1: work order S2-48472 opens. → Passed (Screenshot 1)",
+  "- Step 2: a \"Ship To\" field under Bill To reads \"This customer\". → Passed (Screenshot 1)",
+  "- Step 2: every other field of the card is the same as in the picture taken before Ship To. → Passed (Screenshot 1)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/rd/c/10005787.png",
+   "title": "Step 2 · Customer card of S2-48472, before and now",
+   "marks": [
+    "25,580,262,262:good:Before: contact, phone, authorizer and Bill To",
+    "1648,525,262,405:good:Now: the same fields, and under them Ship To \"This customer\""
+   ]
+  }
+ ]
+}

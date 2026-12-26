@@ -89,9 +89,9 @@ export async function openJob(page: Page, id: string, partSale = false) {
   // so it covered the Authorizer field for 60 s. The handler now closes it every time until stopAutoNewLine(page).
   // 18 Dec 2026 (hand-over Run 4, 10005940): the close click landed ~0.1 s after the window appeared, while it was still sliding in; the app
   // ignored it and the window stayed for 20 s. closeNewLine() lets it finish opening, clicks, and checks it really went (up to 4 tries).
-  await page.addLocatorHandler(nl, async (d) => { await closeNewLine(d); }); autoNewLine.set(page, nl);
+  await page.addLocatorHandler(nl, async (d) => { (globalThis as any).__nlClosed = ((globalThis as any).__nlClosed || 0) + 1; await closeNewLine(d); }); autoNewLine.set(page, nl);
   await page.locator('.q-dialog:visible').first().waitFor({ state: 'visible', timeout: 2500 }).catch(() => {});
-  for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible'); if (await d.count()) { await d.locator('i, button').filter({ hasText: /^close$/ }).first().click({ timeout: 3_000 }).catch(() => {}); await page.waitForTimeout(600); } }   // 23 Dec 2026: 3 s, not the page's 60 s — the handler above may already have closed the window
+  for (let i = 0; i < 2; i++) { const d = page.locator('.q-dialog:visible'); if (await d.count()) { if (/New Line/.test(await d.last().innerText().catch(() => ''))) (globalThis as any).__nlClosed = ((globalThis as any).__nlClosed || 0) + 1; await d.locator('i, button').filter({ hasText: /^close$/ }).first().click({ timeout: 3_000 }).catch(() => {}); await page.waitForTimeout(600); } }   // 23 Dec 2026: 3 s, not the page's 60 s — the handler above may already have closed the window
 }
 export const dlg = (page: Page) => page.locator('.q-dialog:visible').last();
 export const menuItems = (page: Page) => page.locator('.q-menu:visible .q-item').evaluateAll((es) => es.map((e) => (e as HTMLElement).innerText.replace(/\s+/g, ' ').trim()));

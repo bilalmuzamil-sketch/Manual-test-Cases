@@ -1,0 +1,27 @@
+{
+ "case": "10005788",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. An old customer has no saved Ship To address.",
+  "- What the test checks holds: on release day no saved address was made for the customer. → Passed",
+  "- Step 1: the left card shows no \"Ship To\" line. → Passed (Screenshot 1)",
+  "- Step 2: the \"Ship To\" field reads \"This customer\". → Passed (Screenshot 2)",
+  "- Step 3: the list shows only \"ST-S-10005788 Customer\" (\"This customer\") and \"Add Address\". → Passed (Screenshot 2)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/rd/after/10005788-1.png",
+   "title": "Step 1 · The customer page",
+   "marks": [
+    "60,155,458,1215:good:The left card has no Ship To line"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/rd/after/10005788-3.png",
+   "title": "Steps 2 and 3 · Edit Customer, the Ship To list open",
+   "marks": [
+    "880,480,1115,300:good:Ship To reads \"This customer\"; the list holds only this customer and Add Address"
+   ]
+  }
+ ]
+}

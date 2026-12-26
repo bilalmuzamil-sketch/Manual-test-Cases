@@ -18,7 +18,7 @@ Step 1:
 Step 2:
  - A "Ship To" field reads "This customer".
  - Under it the help line reads "New work orders and part sales with this asset ship to this address. Existing ones don't change."
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371041 · case 10005662 · New Asset shows Ship To reading This customer with its help line
@@ -40,7 +40,7 @@ Step 1:
  - The customer page opens.
 Step 2:
  - A "Ship To" field reads "This customer" with the help line "New work orders and part sales with this asset ship to this address. Existing ones don't change."
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371042 · case 10005663 · The asset list names the customer's default beside This customer
@@ -67,7 +67,7 @@ Step 3:
  - The first row reads "ST-S7-3 Shop" with "This customer · ST-S7-3 Penticton Site" under it.
  - "ST-S7-3 Penticton Site" and "ST-S7-3 Vernon Yard" follow, with no edit icon on either.
  - "Add Address" is the last row.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371043 · case 10005664 · Saving an asset's Ship To shows it on the asset page after Drivetrain
@@ -96,7 +96,7 @@ Step 3:
 Step 4:
  - The window closes.
  - The asset details show "Ship To: ST-S7-4 Vernon Home Yard" right after Drivetrain.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371044 · case 10005665 · Add Address in Edit Asset is saved to the customer with the asset's Save
@@ -154,7 +154,7 @@ Step 13:
  - The Edit Customer window opens.
 Step 14:
  - "ST-S7-5 Fort Smith Job Site" is a saved address of the customer.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371045 · case 10005666 · Add Address in Edit Asset is dropped when the asset is not saved
@@ -215,7 +215,7 @@ Step 14:
  - The Edit Customer window opens.
 Step 15:
  - "ST-S7-6 Site" is not a saved address: nothing was saved.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371046 · case 10005667 · A held address in Edit Asset opens Edit Address with Delete from its edit icon
@@ -267,7 +267,7 @@ Step 11:
  - "ST-S7-7 Site" is listed with a check mark and an edit icon.
 Step 12:
  - The "Edit Address" window opens with a red "Delete" at the bottom left.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371047 · case 10005668 · A copied address in Edit Asset becomes the asset's Ship To
@@ -308,7 +308,7 @@ Step 7:
  - The field reads "Bear Creek Yard".
 Step 8:
  - The asset details show "Ship To: Bear Creek Yard".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371048 · case 10005669 · Without Customers Create & Edit an asset's Ship To can only be picked
@@ -335,7 +335,7 @@ Step 4:
  - The field reads "ST-S7-9 Yard".
 Step 5:
  - The asset details show "Ship To: ST-S7-9 Yard".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371049 · case 10005670 · The asset's Ship To field is hidden when there is nothing to pick
@@ -353,7 +353,7 @@ Step 1:
  - The asset page opens.
 Step 2:
  - The Edit Asset window shows no "Ship To" field.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371050 · case 10005671 · An asset moved to another customer has no Ship To for the new customer
@@ -363,7 +363,7 @@ PRE:
  - "ST-S7-11 Old" has an asset "ST-S7-11 Unit" whose Ship To is "ST-S7-11 Old Yard".
  - Have an Estimate work order for "ST-S7-11 Old" on "ST-S7-11 Unit" created for this test (work order ST-S7-11).
 STEPS:
-- Open work order ST-S7-11 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
+- Open work order ST-S7-11 (type its number in the search box at the top of the page and click its row in the results).
  - Click "Change Customer" (the two arrows at the top right of the Customer card).
  - Pick "ST-S7-11 New" in the Customer field of the "Change Customer" window.
  - Click "Update Customer".
@@ -382,7 +382,7 @@ Step 5:
  - The asset details show no "Ship To:" line.
 Step 6:
  - The "Ship To" field reads "This customer".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371051 · case 10005672 · Changing an asset's Ship To never changes an existing work order
@@ -396,7 +396,7 @@ STEPS:
  - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
  - Pick "ST-S7-12 Depot" in the "Ship To" field.
  - Click "Save".
- - Open work order ST-S7-12 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X, each time it opens.
+ - Open work order ST-S7-12 (type its number in the search box at the top of the page and click its row in the results).
  - Look at the Customer card at the left of the page (on a computer it is already open).
 EXPECTED:
 Step 1:
@@ -411,7 +411,7 @@ Step 5:
  - Work order ST-S7-12 opens.
 Step 6:
  - The "Ship To" field still reads "ST-S7-12 Yard".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371052 · case 10005673 · Deleting a saved address puts its assets back on This customer
@@ -453,7 +453,7 @@ Step 10:
  - The window closes.
 Step 11:
  - The asset details show no "Ship To:" line.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371053 · case 10005674 · The asset page offers no Merge
@@ -474,7 +474,7 @@ Step 2:
  - It has no "Merge" button either.
 Step 3:
  - The window closes and both assets are still there.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371054 · case 10005675 · A VIN merge gives the kept asset the edited asset's Ship To when it has none
@@ -502,7 +502,7 @@ Step 5:
  - The two assets become one asset.
 Step 6:
  - The asset details show "Ship To: ST-S7-15 Yard": the kept asset had no Ship To, so it took the edited asset's.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371252 · case 10005679 · Changing an asset's VIN keeps its Ship To
@@ -524,7 +524,7 @@ Step 3:
  - The VIN reads "1HGBH41JXMN109186".
 Step 4:
  - The asset details still show "Ship To: ST-S7-19 Yard".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371253 · case 10005889 · Editing an asset's VIN to another asset's VIN keeps the Ship To
@@ -549,7 +549,7 @@ Step 4:
  - The two assets become one asset.
 Step 5:
  - The asset details show "Ship To: ST-S7-20 Yard": the Ship To was not cleared.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 371254 · case 10005890 · Changing the VIN on a work order to another asset's VIN keeps the Ship To
@@ -599,7 +599,7 @@ Step 4:
 Step 5:
  - The asset page of "ST-S7-22 Unit B", the asset that already had VIN 2FMDK3GC4ABA72202, opens: it is the asset kept.
  - Its details show "Ship To: ST-S7-22 Yard B": the kept asset kept its own Ship To, not "ST-S7-22 Yard A".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
 
 ### item 396624 · case 10005932 · An address added and then edited in Edit Asset is saved once, as edited
@@ -665,7 +665,7 @@ Step 18:
  - The list shows "ST-S7-23 Site" once.
 Step 19:
  - The Edit Address window opens and Address 1 shows "823 Main Street", not "723 Main Street".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 396625 · case 10005933 · An address added and then deleted in Edit Asset is not saved
@@ -728,7 +728,7 @@ Step 17:
  - The Edit Customer window opens.
 Step 18:
  - "ST-S7-24 Site" is not listed: the customer has no saved Ship To address.
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 697863 · case 10007811 · Edit Asset is refused when Edit Customer saved the same new Name first
@@ -808,7 +808,7 @@ Step 22:
 Step 23:
  - The asset's details show no "Ship To:" line: the asset was not pointed at a second "ST-TP-9 Yard".
 Based on Ship To PRD version 41, S3-N6 (story SV-13629): "If another user saves the same Name first, the later save is refused at the window's Save with the app's standard error toast "Name already used" and the window stays open; renaming the address and saving again works." Chris Ward, 24 Dec 2026: "the refused save should show one error pop-up, not two".
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
 
 ### item 712498 · case 10007903 · Completing a work order with another asset's VIN does not merge the two assets
@@ -881,7 +881,7 @@ Step 9:
  - "ST-V38-6 Unit B" is listed and "ST-V38-6 Unit A" is not: "When the VIN belongs to another customer's asset and the user picks "Add To Customer" while completing a work order, the two assets merge, the same as in Edit Asset."
 Step 10:
  - The asset details show "Ship To: ST-V38-6 Yard": "The kept asset keeps its Ship To; it takes the merged asset's only when it has none."
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
 
 ### item 712513 · case 10007908 · Add To Customer in Edit Asset keeps the edited asset's Ship To
@@ -1054,7 +1054,7 @@ Step 26:
 Step 27:
  - The list shows both "ST-TR-1 Yard" and "ST-TR-1 Yard Two".
 Based on Ship To PRD version 41, S3-N6 (story SV-13629): "If another user saves the same Name first, the later save is refused at the window's Save with the app's standard error toast "Name already used" and the window stays open; renaming the address and saving again works."
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
 
 ### item 727159 · case 10007918 · After "Already saved as", correcting the street in Edit Customer and saving again works
@@ -1147,5 +1147,5 @@ Step 26:
 Step 27:
  - The list shows both "ST-TS-1 Mine" and "ST-TS-1 Theirs".
 Based on Ship To PRD version 41, story SV-13629. S3-N3: "An address whose street (Address 1), Address 2, city and ZIP/Postal all match another saved address of this customer shows "Already saved as [name]" under Address 1 and is not saved." S3-N6: "renaming the address and saving again works" (written for the Name; the QA lead asked on 24 Dec 2026 to test the street the same way, SV-14861).
-Last checked against build v26.52.3-b97a067 (QA site sv13430) on 12/25/2026.
+Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY

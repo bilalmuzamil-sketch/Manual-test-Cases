@@ -1,6 +1,7 @@
 // st.ts — Ship To screen + data helpers used by every section spec. Records are named "<test's own name> <run stamp>".
 import type { Page } from 'playwright/test';
 import { expect, stepShot } from '../../bill-to/e2e/fixtures/test.js';
+import * as A from '../../bill-to/e2e/fixtures/api.js';
 import { call, customer, workOrder, partSale, asset, workOrderOn, STAMP, nm } from '../../bill-to/e2e/fixtures/api.js';
 import { openCustomer, dlg, norm, openJob } from '../../bill-to/e2e/fixtures/ui.js';
 import { APP, type Session } from '../../bill-to/e2e/fixtures/boot.js';
@@ -26,7 +27,8 @@ export async function tax(s: Session, base: string, pct: number, flags = { labor
   if (r.status >= 300) throw new Error('tax ' + r.status + JSON.stringify(r.j).slice(0, 200));
   const l = (await call(s, '/api/taxes?pagination%5BrowsPerPage%5D=1000')).j?.data; const a: any[] = Array.isArray(l) ? l : l?.collection ?? []; const t = a.find((x) => x.name === name); return { id: (r.j?.data?.id ?? t?.id) as string, name, pct };
 }
-export const shipJob = (s: Session, job: string, body: Record<string, unknown>) => call(s, `/api/work-orders/${job}/ship-to`, body);
+/** From v26.52.3-96e24f7 (Staging, 26 Dec 2026) the app's own call for a one-off address must name the customer (company_id), as the screen does; on sv13430 v26.52.3-b97a067 it did not have to. */
+export const shipJob = async (s: Session, job: string, body: Record<string, unknown>) => { let r = await call(s, `/api/work-orders/${job}/ship-to`, body); if (r.status === 400 && /company_id/.test(JSON.stringify(r.j))) { const v = await A.view(s, job); r = await call(s, `/api/work-orders/${job}/ship-to`, { ...body, company_id: v.company?.id ?? v.company_id ?? v.customer?.company_id }); } return r; };
 
 /** One numbered step: do it, check it, picture it. The picture is taken even when a check fails. */
 export async function step(page: Page, n: number, fn: () => Promise<unknown>) { try { await fn(); } catch (e) { await stepShot(page, n); throw new Error(`STEP ${n}: ${String(e)}`); } await page.waitForTimeout(250); await stepShot(page, n); }
@@ -90,3 +92,6 @@ export async function overCard(p: Page) { const n = p.locator('[data-test-id=lin
 /** A vendor in Canada with an address (the app's own address for it: parts-catalogue/add-vendor); its id is found by name because the answer may be empty. */
 export async function vendor(s: Session, name: string) { const T = (await call(s, '/api/taxes?pagination%5BrowsPerPage%5D=1000')).j?.data; const ta: any[] = Array.isArray(T) ? T : T?.collection ?? []; const b = { name, address_1: '8 Vendor Road', address_2: null, city: 'Kelowna', state_or_province: 'British Columbia', postal_code: 'V1Y 1A8', country: 'CA', country_code: 'CA', tax_id: (ta.find((t) => t.name === 'GST') || ta[0]).id, telephone: null, credit_term: 'Net 30', credit_limit: 0 }; let r = await call(s, '/api/parts-catalogue/add-vendor', b); if (r.status >= 300) throw new Error('vendor ' + r.status + JSON.stringify(r.j).slice(0, 300));
   const L = (await call(s, '/api/parts-catalogue/vendors?search=' + encodeURIComponent(name))).j?.data; const a: any[] = Array.isArray(L) ? L : L?.collection ?? []; const v = a.find((y) => y.name === name); const id = r.j?.data?.vendor_id || v?.id; if (!id) throw new Error('vendor made but not found: ' + JSON.stringify(a.slice(0, 2)).slice(0, 200)); return id as string; }
+
+/** Staging has Google's address suggestions: the list opens over City, State and ZIP a moment after the street is typed. A person presses Tab to go to the next box; the list closes and nothing is picked. */
+export async function closePlaces(p: Page) { for (let i = 0; i < 3 && (await p.locator('.sv-places-dropdown__item:visible').count()); i++) { await p.keyboard.press('Tab'); await p.waitForTimeout(500); } }

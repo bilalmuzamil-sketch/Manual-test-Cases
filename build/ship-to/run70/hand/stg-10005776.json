@@ -1,0 +1,27 @@
+{
+ "case": "10005776",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. A new invoice without a Ship To reaches AccountingHub exactly as one did before.",
+  "- What the test checks holds: with \"This customer\" the invoice in AccountingHub is the same as before Ship To. → Passed",
+  "- Step 1: the invoice is created (S-49085, $116.03). → Passed (Screenshot 1)",
+  "- Step 2: apart from the number and the dates it shows the same fields in the same places, with the same customer, lines, tax ($5.53) and total ($116.03). → Passed (Screenshot 2)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/rd/after/10005776-1.png",
+   "title": "Step 1 · The invoice in AccountingHub",
+   "marks": [
+    "495,565,2325,95:good:The new invoice, $116.03, Posted"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/rd/c/10005776.png",
+   "title": "Step 2 · The invoice, before and now",
+   "marks": [
+    "245,335,1325,460:good:Before: S-48476, made before Ship To",
+    "1890,250,1300,510:good:Now: S-49085, the same lines, tax and total"
+   ]
+  }
+ ]
+}

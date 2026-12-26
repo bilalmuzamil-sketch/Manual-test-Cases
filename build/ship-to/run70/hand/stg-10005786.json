@@ -1,0 +1,20 @@
+{
+ "case": "10005786",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. An old estimate keeps its tax and its total after Ship To arrived.",
+  "- What the test checks holds: without a Ship To the tax and the total stay as they were. → Passed",
+  "- Step 1: work order S2-48477, made before Ship To, opens. → Passed (Screenshot 1)",
+  "- Step 2: GST (5%) $5.00 and total $105.00 are the same as in the picture taken before Ship To. → Passed (Screenshot 1)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/rd/c/10005786.png",
+   "title": "Steps 1 and 2 · Finance tab of S2-48477, before and now",
+   "marks": [
+    "975,295,335,190:good:Before: GST (5%) $5.00, total $105.00",
+    "2595,500,380,200:good:Now: GST (5%) $5.00, total $105.00"
+   ]
+  }
+ ]
+}

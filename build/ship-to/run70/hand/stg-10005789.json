@@ -1,0 +1,22 @@
+{
+ "case": "10005789",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. The new Ship To column of the Sales Tax report is blank on old invoices, and the other columns did not change.",
+  "- What the test checks holds: old invoices show an empty Ship To in the report. → Passed",
+  "- Step 1: the Sales Tax Collected report opens. → Passed (Screenshot 1)",
+  "- Step 2: it lists the invoices of 12/01/2026 to 12/22/2026. → Passed (Screenshot 1)",
+  "- Step 3: a \"Ship To\" column sits right after Customer and is blank on both invoices, S2-48474 and S2-48473. → Passed (Screenshot 1)",
+  "- Step 3: every other column of the two rows reads as before Ship To ($100.00, $10.50, $110.50, GST 5% $5.53, $116.03); the picture says \"Today\" for Dec 22, 2026. → Passed (Screenshot 1)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/rd/c/10005789.png",
+   "title": "Step 3 · Sales Tax Collected, before and now",
+   "marks": [
+    "275,305,1200,140:good:Before: no Ship To column",
+    "2600,265,100,150:good:Now: Ship To, blank on both"
+   ]
+  }
+ ]
+}

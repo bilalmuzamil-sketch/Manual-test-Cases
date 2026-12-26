@@ -85,7 +85,8 @@ export async function ensureRoleUser(s: Session, key: RoleKey): Promise<any> {
   const roles = async () => coll((await call(s, `/api/organizations/${org}/roles?pagination[rowsPerPage]=200`)).j?.data);
   let role = (await roles()).find((x: any) => (x.name ?? x.label) === u.role);
   if (!role) { const same = await createRole(s.page, u.role, [...u.off]); role = (await roles()).find((x: any) => (x.name ?? x.label) === u.role) || (same ? (await roles()).find((x: any) => (x.name ?? x.label) === same) : undefined); }
-  if (!role) throw new Error(`could not make the role ${u.role}`);
+  if (!role && !u.off.length) role = (await roles()).find((x: any) => /^admin$/i.test(x.name ?? x.label ?? ''));   // full permissions wanted: the site's own Admin role (Staging refuses a second role with the same permissions)
+  if (!role) throw new Error(`could not make the role ${u.role}: the site has ${(await roles()).map((x: any) => x.name ?? x.label).join(', ').slice(0, 300)}`);
   const deps = coll((await call(s, '/api/departments')).j?.data); const svc = deps.find((d: any) => (d.name ?? d.label) === 'Service') ?? deps[0];
   const wp = process.env.BT_WORKPLACE_ID;
   await call(s, '/api/iam/create', { email: u.email, first_name: 'ZZAUTOTEST BT', last_name: key, role_id: role.id, departments: [svc?.id].filter(Boolean), workPlaceId: wp, workplace_id: wp });

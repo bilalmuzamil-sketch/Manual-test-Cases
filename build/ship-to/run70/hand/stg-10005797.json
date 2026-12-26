@@ -1,0 +1,29 @@
+{
+ "case": "10005797",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. A window outside Ship To still closes the way it did.",
+  "- What the test checks holds: Edit Asset closes as it did before Ship To. → Passed",
+  "- Step 1: the page of \"ST-S-10005797 Unit\" opens. → Passed",
+  "- Step 2: the Edit Asset window opens. → Passed (Screenshot 1)",
+  "- Step 3: Notes shows \"ST-S-10005797 change\". → Passed (Screenshot 1)",
+  "- Step 4: the X closes the window without a question, the same as before Ship To. → Passed (Screenshot 2)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/rd/after/10005797-3.png",
+   "title": "Steps 2 and 3 · Edit Asset with the typed note",
+   "marks": [
+    "880,1215,1115,245:good:The note is typed"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/rd/c/10005797.png",
+   "title": "Step 4 · After the X, before and now",
+   "marks": [
+    "25,250,270,345:good:Before: the window closed, nothing was asked",
+    "1652,145,262,385:good:Now: the same"
+   ]
+  }
+ ]
+}
