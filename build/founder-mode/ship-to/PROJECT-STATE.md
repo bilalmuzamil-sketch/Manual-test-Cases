@@ -253,4 +253,4 @@ Change list and drafts: `answers-50-51-2026-12-23/CHANGE-LIST.md`, `DRAFTS-V38.j
 - 18 tests created (C10008127 to C10008144) and added to run 70 (506 -> 524); no existing test changed; Rule 142: 534 entries and 807 results unchanged. Coverage: `stefan-comment-2026-12-26/COVERAGE.md`; evidence `tms-2026-12-26-stefan/`.
 - None of the 18 has been run on a build. C10008132, C10008133 and C10008134 need staging (Google suggestions).
 - QA lead, 26 Dec: the 18 tests are in their own folder "Stefan's check list" (section 10000265, inside Ship To 10000170); still in run 70, all untested. A later test for a point on Stefan's list goes there too.
-- Tickets swept 26 Dec: 16 defects from our own tests (SV-14833 to SV-14863), all QA Complete. Offered: one test that Enter keeps the chosen address (SV-14833).
+- Tickets swept 26 Dec: 15 defects from our own tests (SV-14833 to SV-14863), all QA Complete. Offered: one test that Enter keeps the chosen address (SV-14833).
