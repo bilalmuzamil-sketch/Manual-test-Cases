@@ -1,6 +1,11 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-## 25 Dec 10:20 UTC (newest)
+## 26 Dec 10:52 UTC (newest) - STAGING RUN IS ON
+- Site https://app.staging.shopview.com v26.52.3-96e24f7. RUN PLAN in STAGING-READY.md. Step 1 done (8 release-day checks as before; not posted yet). Step 2 running: `lanes_new_tester.sh main` 6 lanes, log /tmp/claude-0/shipto/main-lanes.log, results /tmp/claude-0/out/st-g*, end line "LANES main DONE". To resume after a restart: the same command with the ids that have no result yet.
+- Snapshot before: run70/snap-70-staging-start.json. The test site sv13430 no longer answers.
+- Sign-in ends about 15:00 UTC. QuickBooks sign-in asked.
+
+## 25 Dec 10:20 UTC
 - SV-14859 (comment 84820), SV-14861 (84823), SV-14862 (84821), SV-14863 (84822): retested on v26.52.3-b97a067, all QA Complete + label. 15 of 15 Ship To defects are QA Complete. Posted Passed: 10006555, 10007811, 10007917, 10007918. **10005833 NOT posted (still Failed):** the fix works, but step 4 ("the card looks as it did in step 1") is not literally true right after Escape: the name stays highlighted until a click elsewhere. `hand/10005833.json` is ready; post after his yes to the wording (W38).
 - Requirements are version 42 (24 Dec 15:35 UTC, S5-E3: every Create Invoice click while waiting for a connection shows the message again). Built and seen on work order and part sale (`tests/74-offline-every-click.spec.ts`); no test covers it yet.
 - **Asked (W38), his yes needed:** (1) 10005833 + 10005873 step 4: "Press Escape, then click an empty place on the page."; (2) 10007827 + 10007898: a second Create Invoice click while still offline, PRD v42 quoted; (3) "If a "New Line" window opens by itself, close it with its X." in the open-work-order step of the 80 tests whose work order has no line (list `run70/new-line-tests.txt`; wording as in 10007807); (4) the "Last checked against build" line of tests re-run on the new version.

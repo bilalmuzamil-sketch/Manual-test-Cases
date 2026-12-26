@@ -1,6 +1,6 @@
 # Ship To on Staging — ready list (24 Dec 2026)
 **25 Dec 2026, QA lead: check every hour, start by itself and unattended when Ship To is there, stop the hourly check then.** (scheduled task "Is Ship To on Staging yet? (hourly)", trig_01PBi2dwoCKqLwCeuXUCFWEX)
-**26 Dec, QA lead: "Stop hourly check until monday 12pm": hourly check OFF; a one-time task (trig_01NuNMNWJ4diV2G9edoCaVQP) turns it on again on Monday 28 Dec 12:00 his time. The Staging sign-in ends 26 Dec ~15:00 UTC: a fresh one is needed then.**
+**26 Dec 10:38 UTC: SHIP TO IS ON STAGING (v26.52.3-96e24f7, seen on screen). Testing started 10:42 UTC; hourly check tasks deleted. Release day 8 of 8 as before (10005776/10005785 need BT_CANNED_LINE, see spec 82). Main lanes running from 10:52 UTC.**
 
 **Is it there yet?** `bash build/ship-to/stg/shipto_on_staging.sh` (20 s, last line SHIP TO: YES|NO). 24 Dec 14:42 UTC, v26.52.3-236367c: **0 of 1,117 files, not there**.
 
