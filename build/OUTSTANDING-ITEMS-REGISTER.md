@@ -11,8 +11,8 @@
 - Notes: `build/ship-to-bv/STAGING-19-TESTS-2026-12-26.md`.
 
 ## 2026-12-26 — Technician Production: run 90 starts now, repeated when the newer version arrives (QA lead)
-- **On Chris Ward:** asked by Slack message on 26 Dec whether to test the older version now and the newer one later, or only the newer one (`build/technician-production-bv/questions/newversion-slack.txt`).
-  We start with the older version; if he prefers only the newer one, the run stops.
+- **Chris Ward answered (26 Dec):** go on with the version on the QA site; he will say when the combined version is there. Seven tests wait for it: C10006205, C10006222, C10006261, C10006275, C10006320, C10006377, C10006453.
+- **Then ask him:** the requirements say the report has no on/off switch, the new version adds one; which one holds (C10006205)? Not asked yet, on purpose.
 - **When the newer version is on the QA site:** switch "TechnicianProduction" on for the organization, check the labels again, repeat the whole run without losing the first results (Rule 125).
 
 ## 2026-12-26 — Technician Production: nothing is with Chris Ward any more

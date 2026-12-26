@@ -194,3 +194,14 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
   among them the empty-export message, the location-link line, Tech Hrs, the header and footer of the files, Clock Status, and the Forgotten tooltip on the report (C10006267, our S13755-19865 finished for it).
 - **Not seen:** C10006296 "Search locations" (needs more than 8 locations, the site has 4; the search box of technicians and labor rates was seen) and C10006372 (customer name with spaces around it).
 - Proven per KIND of set-up, not per test: each test's own names and figures are first built when the test is run.
+
+## 26 Dec 2026, evening: the last two gaps closed; Chris Ward's answer about the versions
+- **C10006296 seen:** our second organization "Org C" now has nine locations (`probe/p177_nineloc.mjs`): with 8 the Location panel has no search box, with 9 it reads "Search locations". South Dallas organization not touched.
+- **C10006372 seen:** customer saved as "  Test-SV-13755 Spaced Customer  " in the New Customer window (kept with its spaces), work order S13755-19921; screen and CSV show the name without them (`probe/p178_spaced.mjs`).
+  Every quoted screen text of the READY tests has now been seen. Both tests unchanged. Build v26.50.1-9c5014a at the end.
+- **Chris Ward, Slack, 26 Dec 17:17 UTC:** go on with the version on the QA site now; focus on the answers of his question page, figures, filters, exports, links, permissions; skip for now speed, very large date ranges,
+  leftover cents, the error and Retry screens and the on/off switch; write the version in every bug; he will say when the combined version (his and Nikola's) is on the QA site.
+- **Leave until the combined version** (his list matched with the tests): C10006205 (no setting to turn on), C10006222 (a year within 5 seconds), C10006261 (leftover cent), C10006275 (366 days), C10006377 and C10006453 (last year's PDF),
+  C10006320 (already on hold). No test exists for the error and Retry screens or the switch: new tests, for the test-writing session.
+- **CORRECTION, a clash was missed earlier today:** requirements version 37 say "with no feature flag" and C10006205 checks it; the hardening branch adds the switch "TechnicianProduction". When the combined version arrives: ask
+  Chris whether the switch stays (then requirement and C10006205 change) or was only for the roll-out. Nothing changed in the tests.
