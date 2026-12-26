@@ -23,6 +23,7 @@ def one(d):
     if ONLY and cid not in ONLY: return
     if cid in HOLD: return ('held', cid, [HOLD[cid]])
     if j.get('stopped') or cid in posted and '--force' not in sys.argv: return
+    if STG and any('a New Line window opened by itself' in n for n in j.get('notes', [])) and not os.path.exists(f'{H}/newline-ok-staging.json'): return ('waits for his word on the New Line window', cid, [])   # Rules 171, 176: the text does not say to close it; his answer is asked once for all
     J = judged.get(cid, {}); L = j['lines']; bad = [f"{l['step']}.{l['k']}" for l in L if l['st'] != 'ok' and f"{l['step']}.{l['k']}" not in J]
     if bad: return ('open', cid, bad)
     case = json.load(open(glob.glob(f'{ROOT}/build/ship-to/e2e/cases/{sec}.json')[0])); cs = next(k for k in case if k['id'] == cid); want = sum(len(v) for v in cs['exp'].values())

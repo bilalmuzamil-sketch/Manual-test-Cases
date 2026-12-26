@@ -15,7 +15,7 @@ BAD_SETUP = re.compile(r'^(?!step \d)[^:]{2,60}: (4\d\d|5\d\d)\b')
 def approved(): return json.load(open(LED)) if os.path.exists(LED) else {}
 def check(cid, text, notes=()):
     """list of reasons a Passed result may not be posted (empty = fine). A refused set-up request is never waived by an approval: the test did not run."""
-    hard = [f'the set-up was refused by the site: {str(n)[:120]}' for n in notes if BAD_SETUP.search(str(n))]; why = []
+    hard = [f"the set-up was refused by the site: {str(n)[:120]}" for n in notes if BAD_SETUP.search(re.sub(r"\b4\d\d (?=[A-Z][a-z]+ (?:Lane|Road|Street|Avenue|Drive|Way|Court|Boulevard))", "", str(n)))]; why = []
     if not re.match(r'\s*\**Passed', text): return hard and []
     for l in text.split('\n'):
         if OK_NOTE.search(l): continue

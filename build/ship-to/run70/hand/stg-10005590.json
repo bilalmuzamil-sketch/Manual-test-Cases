@@ -1,0 +1,31 @@
+{
+ "case": "10005590",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. A Name that was typed stays when a suggestion is picked.",
+  "- What the test checks holds: the suggestion fills the address and leaves the typed Name alone. → Passed",
+  "- Steps 1 to 4: the customer page, Edit Customer, the Ship To list and Add Address open. → Passed (Screenshot 1)",
+  "- Step 5: Name reads the typed name. → Passed (Screenshot 1)",
+  "- Step 6: suggestions open under Address 1. → Passed (Screenshot 1)",
+  "- Step 7: Address 1, City (Kelowna), State/Province (British Columbia), ZIP/Postal Code (V1Y 4R1) and Country (Canada) are filled. → Passed (Screenshot 2)",
+  "- Step 7: Name still reads the typed name. → Passed (Screenshot 2)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/addr/10005590-6.png",
+   "title": "Steps 5 and 6 · Name typed, suggestions under Address 1",
+   "marks": [
+    "1040,660,1100,95:good:Step 5: the typed Name",
+    "1068,862,998,150:good:Step 6: address suggestions open"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/addr/10005590-7.png",
+   "title": "Step 7 · The first suggestion picked",
+   "marks": [
+    "1040,660,1100,95:good:Step 7: Name is still the typed one",
+    "1040,772,1100,320:good:Step 7: the address is filled"
+   ]
+  }
+ ]
+}

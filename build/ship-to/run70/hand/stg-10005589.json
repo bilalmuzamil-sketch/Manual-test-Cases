@@ -1,0 +1,29 @@
+{
+ "case": "10005589",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. Picking an address suggestion fills the address and the empty Name.",
+  "- What the test checks holds: a suggestion under Address 1 fills the address, and Name when it is empty. → Passed",
+  "- Steps 1 to 4: the customer page, Edit Customer, the Ship To list and Add Address open. → Passed (Screenshot 1)",
+  "- Step 5: suggestions open under Address 1 for \"1960 Spall Road\". → Passed (Screenshot 1)",
+  "- Step 6: Address 1, City (Kelowna), State/Province (British Columbia), ZIP/Postal Code (V1Y 4R1) and Country (Canada) are filled from the suggestion. → Passed (Screenshot 2)",
+  "- Step 6: Name, which was empty, now reads \"1960 Spall Rd\". → Passed (Screenshot 2)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/addr/10005589-5.png",
+   "title": "Steps 4 and 5 · Suggestions under Address 1",
+   "marks": [
+    "1068,862,998,150:good:Step 5: address suggestions open"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/addr/10005589-6.png",
+   "title": "Step 6 · The first suggestion picked",
+   "marks": [
+    "1040,660,1100,95:good:Step 6: Name was empty and is filled in",
+    "1040,772,1100,320:good:Step 6: Address 1, City, ZIP/Postal Code, State/Province and Country are filled"
+   ]
+  }
+ ]
+}

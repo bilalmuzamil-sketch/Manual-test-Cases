@@ -1,5 +1,11 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+## 26 Dec 11:36 UTC (newest) - STAGING RUN + STEFAN'S LIST (release Tue 29 Dec)
+- **Stefan Mitrovic, SV-13430 comment 84906 (26 Dec):** Ship To goes out Tuesday 29 Dec, test this weekend, QuickBooks first; his list = `stg/STEFAN-LIST.md` (each point -> our tests / extra checks spec 100).
+- Both sign-ins fresh (Staging and QuickBooks, 11:23 UTC). QuickBooks browser kept on port 9333; `testing-tools/qbo/alive.sh`. 12% tax "ST Ship To 12%" added in STAGING Canada.
+- **PUT BACK AFTER THE US TESTS (Las Goku):** four matches (`MODE=empty ST_WORKPLACE="Las Goku" ./run.sh staging usmap2 tests/101-qb-us-map.spec.ts`) and the location's own tax, GST for the tests, HST before (`MODE=back ST_WORKPLACE="Las Goku" ./run.sh staging loctax3 tests/102-location-tax.spec.ts`; earlier record /tmp/claude-0/shipto/loc-tax-<id>.json, HST id 0c45fe63-6d8b-4540-9d81-2b4ccad68b8d).
+- Lanes: `main` (6), `qbca` (Heavy Duty), `qbus` (Las Goku); then after_main.sh, after_design.sh. Prepared QuickBooks records: stg/qb-prepared-staging.json; read them with qbo/read.mjs.
+
 ## 26 Dec 10:52 UTC (newest) - STAGING RUN IS ON
 - Site https://app.staging.shopview.com v26.52.3-96e24f7. RUN PLAN in STAGING-READY.md. Step 1 done (8 release-day checks as before; not posted yet). Step 2 running: `lanes_new_tester.sh main` 6 lanes, log /tmp/claude-0/shipto/main-lanes.log, results /tmp/claude-0/out/st-g*, end line "LANES main DONE". To resume after a restart: the same command with the ids that have no result yet.
 - Snapshot before: run70/snap-70-staging-start.json. The test site sv13430 no longer answers.

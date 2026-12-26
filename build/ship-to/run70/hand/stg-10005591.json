@@ -1,0 +1,27 @@
+{
+ "case": "10005591",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. In Edit Address the Name field offers addresses, not other customers.",
+  "- What the test checks holds: typing in Name while editing an address offers address suggestions only. → Passed",
+  "- Steps 1 to 4: the customer page, Edit Customer, the Ship To list and Edit Address open. → Passed (Screenshot 1)",
+  "- Step 5: address suggestions open under Name for \"1960 Spall\". → Passed (Screenshot 2)",
+  "- Step 5: no \"From other customers\" heading shows, and the customer \"Spall Fleet\" is not offered. → Passed (Screenshot 2)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/addr/10005591-4.png",
+   "title": "Step 4 · Edit Address of the saved address",
+   "marks": [
+    "1035,510,440,70:good:Step 4: the Edit Address window"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/addr/10005591-5.png",
+   "title": "Step 5 · \"1960 Spall\" typed in Name",
+   "marks": [
+    "1068,750,1064,370:good:Step 5: only addresses are offered; no other customers"
+   ]
+  }
+ ]
+}
