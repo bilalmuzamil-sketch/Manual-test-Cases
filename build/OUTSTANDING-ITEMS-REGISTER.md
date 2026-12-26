@@ -11,6 +11,9 @@
 - **Question 27 was WITHDRAWN** (off his page, his Slack message edited to "please ignore"). C10006255, C10006269, C10006303 and C10006326 are unblocked by us (Rule 131):
   walks `build/technician-production-bv/probe/p144_fee.mjs` to `p148_read.mjs`, written, not run yet.
 - **On the QA lead:** a fresh sign-in for the Technician Production QA site; the saved one has expired. It also releases C10006378 (`p142_bulk.mjs`, `p143_export.mjs`).
+  26 Dec, second message: two of the three values came; the main one (`sv_sso_session`, 64 characters) is missing, and the two alone open neither the QA site nor staging (tried twice, with a control).
+- **Seen 26 Dec: Ship To IS on staging** (build v26.52.3-96e24f7, merged that morning); Technician Production is not in its Reports menu and not in its code. Due now: the Ship To staging tests
+  and the walk of C293 to C299; before them, agree with the QA lead, who wrote that he started testing on staging himself.
 
 ## 2026-12-25 — Technician Production: question 27 is with Chris Ward (SUPERSEDED by the entry above)
 - **On Chris Ward (product owner):** question 27 on his page: may four rules whose records nobody can make on screen be covered by
