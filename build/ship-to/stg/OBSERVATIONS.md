@@ -3,3 +3,4 @@
 - A work order made on the Schedule in Lindsay Perez's row has Lead Technician "Debra Garcia" (S2-52689, S2-54892). Not Ship To; not compared with production.
 - A printed credit names its invoice "INV-S-53840" while the invoice itself is "INV-S2-53840" (location letter missing). Not Ship To; not compared with production.
 - QA 2 US (QuickBooks): the custom rate "California" is filed under Alabama Department of Revenue; "California Dept rate" (8%, California) was added 26 Dec for test 10007902.
+- "Quebec" without the accent finds nothing in State/Province; the customer's own address field does the same (26 Dec 15:15 UTC), so it is not Ship To.

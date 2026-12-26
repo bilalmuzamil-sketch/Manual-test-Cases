@@ -1,0 +1,52 @@
+[
+ {
+  "id": "10008145",
+  "item": "786630",
+  "title": "Pressing Enter in the Ship To list keeps the address already chosen",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have two taxes created for this test, each with Tax Labor, Tax Parts and Tax Shop Supplies all on: \"ST-SM-19 HST\" at 12% and \"ST-SM-19 Other\" at 9%.",
+   "Have a customer created for this test, \"ST-SM-19 Shop\", with Taxes on \"Default Tax Settings\" and three saved Ship To addresses: \"ST-SM-19 Calgary Yard\" (7319 Fisher Street SE, Calgary, Alberta T2H 2H8) with Taxes \"ST-SM-19 Other\", \"ST-SM-19 Kelowna Yard\" (5319 Water Street, Kelowna, British Columbia V1Y 5T1) with Taxes \"ST-SM-19 HST\", and \"ST-SM-19 Vernon Yard\" (6319 30 Avenue, Vernon, British Columbia V1T 6T1) with Taxes \"ST-SM-19 Other\".",
+   "Have an Estimate work order for \"ST-SM-19 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-SM-19 Kelowna Yard\" (work order ST-SM-19).",
+   "The chosen address must not be the first one in the list: the fault this test looks for does not show then."
+  ],
+  "steps": [
+   "Open work order ST-SM-19's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Reload the page.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Wait until all three addresses are listed.",
+   "Press Enter on the keyboard, without clicking or using the arrow keys.",
+   "Reload the page.",
+   "Click the Finance tab."
+  ],
+  "exp": {
+   "1": [
+    "The tax is $12.00 and the total is $112.00."
+   ],
+   "2": [
+    "The work order opens again."
+   ],
+   "3": [
+    "The \"Ship To\" field reads \"ST-SM-19 Kelowna Yard\"."
+   ],
+   "4": [
+    "The Ship To list opens."
+   ],
+   "5": [
+    "\"ST-SM-19 Kelowna Yard\" has the check mark and is the highlighted row.",
+    "\"ST-SM-19 Calgary Yard\", the first address in the list, is not highlighted."
+   ],
+   "6": [
+    "The \"Ship To\" field still reads \"ST-SM-19 Kelowna Yard\".",
+    "No \"Tax changed\" message shows."
+   ],
+   "7": [
+    "The \"Ship To\" field still reads \"ST-SM-19 Kelowna Yard\"."
+   ],
+   "8": [
+    "The tax is still $12.00 and the total is still $112.00."
+   ]
+  }
+ }
+]

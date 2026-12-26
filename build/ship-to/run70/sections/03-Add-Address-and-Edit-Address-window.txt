@@ -1947,7 +1947,8 @@ Step 9:
  - Address 1 reads "100 Queen Street West" (Google may shorten the words), City "Toronto", State/Province "Ontario" and Country "Canada".
  - ZIP/Postal Code is filled with a Toronto code (it starts with M5).
  - No field is empty and Address 1 is not the text you typed with "Toronto" in it.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-96e24f7 (staging) on 12/26/2026.
+AUTOMATION: READY
 
 ### item 786613 · case 10008133 · Staging - Save right after a Google pick in Edit Address never mixes addresses
 PRE:
@@ -1989,7 +1990,8 @@ Step 9:
 Step 10:
  - City reads "Toronto", State/Province "Ontario" and ZIP/Postal Code a Toronto code (it starts with M5).
  - The new street is never saved with "Kelowna", "British Columbia" or "V1Y 6S7".
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-96e24f7 (staging) on 12/26/2026.
+AUTOMATION: READY
 
 ### item 786614 · case 10008134 · Staging - A Quebec address picked from Google is saved with its province
 PRE:
@@ -1998,7 +2000,7 @@ PRE:
  - Have a customer created for this test, "ST-SM-8 Shop", in Canada, with no saved Ship To addresses, whose own address is not in Quebec.
  - Have an Estimate work order for "ST-SM-8 Shop" created for this test (work order ST-SM-8).
 STEPS:
-- Open work order ST-SM-8 (type its number in the search box at the top of the page and click its row in the results).
+- Open work order ST-SM-8 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X.
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
  - Click "Add Address".
@@ -2033,7 +2035,8 @@ Step 10:
  - The "Ship To" field still reads "ST-SM-8 Yard".
 Step 11:
  - State/Province still reads "Québec".
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-96e24f7 (staging) on 12/26/2026.
+AUTOMATION: READY
 
 ### item 786615 · case 10008135 · A Quebec address typed by hand is saved with its province
 PRE:
@@ -2041,7 +2044,7 @@ PRE:
  - Have a customer created for this test, "ST-SM-9 Shop", in Canada, with no saved Ship To addresses, whose own address is not in Quebec.
  - Have an Estimate work order for "ST-SM-9 Shop" created for this test (work order ST-SM-9).
 STEPS:
-- Open work order ST-SM-9 (type its number in the search box at the top of the page and click its row in the results).
+- Open work order ST-SM-9 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X.
  - Look at the Customer card at the left of the page (on a computer it is already open).
  - Click the "Ship To" field.
  - Click "Add Address".
@@ -2084,7 +2087,8 @@ Step 13:
  - The "Ship To" field still reads "ST-SM-9 Yard".
 Step 14:
  - State/Province reads "Québec" and ZIP/Postal Code reads "H7N 5S9".
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-96e24f7 (staging) on 12/26/2026.
+AUTOMATION: READY
 
 ### item 786616 · case 10008139 · Edit Customer shows a message when a deleted address was already gone
 PRE:

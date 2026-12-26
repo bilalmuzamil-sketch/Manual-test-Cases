@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026, 15:10 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A credit reversed today on an earlier invoice shows a blank Ship To row. → Passed
+- Step 1: A row for work order ST-S12-13's invoice number is listed: the row for the credit reversed today on that earlier invoice. → Verified (Screenshot 1)
+- Step 1: That credit row is blank under Ship To. → Verified (Screenshot 1)
+- Step 2: Work order ST-S12-13's invoice row reads "Kelowna, British Columbia" under Ship To, so the invoice itself has a Ship To. → Verified (Screenshot 2)
+- Step 2: It is the only row for that invoice, with its full tax, because the credit was given and reversed inside the same dates. Chris Ward, SV-11116, 5 Nov 2026: "When the payment and the credit or refund land in the same month, nothing changes from what is built today: one row, net GST, icon.". → Verified (Screenshot 2)
+- Names on the screenshots carry "x6802" after the number, because every run makes its own records.

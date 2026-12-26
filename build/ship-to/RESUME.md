@@ -1,5 +1,11 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+## 26 Dec 2026, 15:45 UTC — NEWEST: Staging pass nearly closed
+- 506 of 521 Passed on Staging, 2 Failed (10005730, 10005732 → SV-15020, Code Review 15:21 UTC). Reply to Stefan posted: SV-13430 comment 84915 (`run70/reply_stefan.py fix 84915` rewrites it).
+- Wait for his yes (W57): `run70/edit_nine_1226.py --apply`, remove the ids from `run70/hold.json` and `staging-waiting.json`, then post: 10005812/860/867/898 from the prop runs, 10007841/42/43/46 with `release_day_staging.py`, 10005790 by hand (pictures shipto/rd/after/10005790-*.png; give the role "ST-S-10005790 Role" the permission 'View and Manage AP/AR Data' first and open it once as that user).
+- Wait for a colleague of Dipesh (W58): 10005698, 10006539, 10005594, 10005906.
+- When all is posted: delete the hourly task trig_01MCN87AceRn4uh6SCwyT9pZ. Status page data: `report/make_staging_csv.py`, two assets, ArtifactData versions tests 7, tickets 3.
+
 ## 26 Dec 12:03 UTC (newest)
 - His answers: (1) the new tests are the 18 of section 10000265 "Stefan's check list" (10008127-10008144, all in run 70): run them with `ST_NEW18=1 SECT=93` (rules26.ts, cases/93.json); running as st-g93a..d. 10008127/28/30 (US, 0% tax) must run again: my reader had dropped the tax, fixed. 10008139 step 9 shows "Error creating/updating customer", the test wants words about the missing address, the PRD (Story 1 Error Handling) only "the app's standard error toast": repeat, then ask him about the test's words. (2) "Accept": 86 tests changed (edits-1226/, edit_newline_1226.py), `stg/nl_again.sh` repeats them after the solo lane, then post. (3) other feature later; audit of the Passed results done, nothing wrong (L0979).
 - 153 posted. QuickBooks: Canada read (all 7), US records made and all sent; next: `company.mjs "QA 2 US"`, `qb_read_all.sh "Las Goku"`, a Staging copy of qb_fill.py, then the report tests 10005767/68, 10007835, 10007902.

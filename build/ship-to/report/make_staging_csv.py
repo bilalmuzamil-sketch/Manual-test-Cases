@@ -1,7 +1,7 @@
 """make_staging_csv.py — Ship To run 70 on STAGING: snapshot for the page "Ship To testing on Staging". One row per test (Skipped left out) with its newest result whose comment names Staging
 ("Passed - Staging …", "Failed - Staging …"; a result from the test site never counts here). Writes staging-status.csv and staging-tickets.csv (defects found on Staging: ticket,summary,status,link, a NEW ticket's row is added by hand,
 status and summary read live from Jira). Refresh: python3 make_staging_csv.py → upload both as assets → ArtifactData update datasets/tests + datasets/tickets source.url and updated.at → delete the old blobs. ~30 s."""
-import collections, csv, json, os, re, subprocess, sys
+import time, collections, csv, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.dirname(os.path.abspath(__file__))); subprocess.run([sys.executable, '../run70/fetch_run70.py'], check=True, stdout=subprocess.DEVNULL)
 T = open('/tmp/tms/token').read().strip()
@@ -10,9 +10,14 @@ def get(u, h=()):
         try: return json.loads(subprocess.run(['curl', '-s', '-m', '40', '-H', 'Accept: application/json', *h, u], capture_output=True, text=True).stdout)
         except Exception: pass
     sys.exit('not read: ' + u)
-def res(r): d = get(f"https://tms.shopview.com/api/v1/run-items/{r['run_test']}/results", ('-H', f'Authorization: Bearer {T}')); return sorted(d.get('data', []), key=lambda x: x['created_at'], reverse=True)
+def res(r):   # "too many requests" answers have no "data": wait and ask again, never count them as "no result" (26 Dec 2026)
+    for k in range(8):
+        d = get(f"https://tms.shopview.com/api/v1/run-items/{r['run_test']}/results", ('-H', f'Authorization: Bearer {T}'))
+        if 'data' in d: return sorted(d['data'], key=lambda x: x['created_at'], reverse=True)
+        time.sleep(3 + 3 * k)
+    sys.exit(f"results of {r['case']} not read: {str(d)[:200]}")
 R = [r for r in csv.DictReader(open('../run70/PLAN.csv')) if r['status'] != 'Skipped']
-with ThreadPoolExecutor(12) as ex: L = list(ex.map(res, R))
+with ThreadPoolExecutor(6) as ex: L = list(ex.map(res, R))
 WAIT = json.load(open('../run70/staging-waiting.json')) if os.path.exists('../run70/staging-waiting.json') else {}   # {case: "Name: what is needed"}
 ST = {1: 'Passed', 5: 'Failed', 2: 'Blocked'}; rows = []
 for r, l in zip(R, L):

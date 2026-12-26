@@ -8,5 +8,6 @@ for i, f, old, new in E:
     d = case(i); n = d[f].count(old); print(i, d['title'][:70], 'author', d['created_by'], 'automation', d['automation_status'], 'found', n)
     if n != 1: print(re.findall(r'.{0,80}New Customer Payment.{0,260}|.{0,20}red error.{0,160}', d[f])); continue
     if A and d['created_by'] != 2 and d['automation_status'] != 3:
+        case_edit_guard.require(i, 'the wording shown to him')   # Rule 176
         json.dump({x: d.get(x) for x in ('id', 'title', 'section_id', 'preconditions', 'steps', 'expected', 'version_no')}, open(f'{O}/{i}-before.json', 'w'), indent=1); nv = d[f].replace(old, new)
         c('PATCH', f'/cases/{i}', {f: nv}); c('POST', '/runs/70/items/update-version', {'case_ids': [int(i)]}); z = case(i); print('done' if html.unescape(z[f]) == html.unescape(nv) and all(z[x] == d[x] for x in ('title', 'preconditions', 'steps', 'expected') if x != f) else 'READ BACK DIFFERS')

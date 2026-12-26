@@ -1,15 +1,18 @@
 """fetch_run70.py — Ship To, TMS run 70: read the whole run live (items + case text, in parallel) and write items.json, one plain-text sheet per
 section (sections/NN-name.txt) and PLAN.csv (which site / group each test runs in and what it needs). Reads only; safe to repeat. ~20 s.
 Usage: python3 build/ship-to/run70/fetch_run70.py   (raw case bodies stay in /tmp/claude-0/shipto/bodies)"""
-import csv, collections, concurrent.futures as cf, html, json, os, re, subprocess
+import csv, collections, time, concurrent.futures as cf, html, json, os, re, subprocess
 os.chdir(os.path.dirname(os.path.abspath(__file__))); T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'
 RAW = '/tmp/claude-0/shipto/bodies'; os.makedirs(RAW, exist_ok=True)
 ST = {1: 'Passed', 2: 'Blocked', 3: 'Untested', 4: 'Retest', 5: 'Failed', 6: 'Skipped'}
-def g(p):
-    for _ in range(3):
+def g(p):   # "too many requests" has no "data": wait and ask again (26 Dec 2026)
+    for k in range(9):
         r = subprocess.run(['curl', '-s', '--max-time', '40', '-H', f'Authorization: Bearer {T}', '-H', 'Accept: application/json', B + p], capture_output=True, text=True)
-        try: return json.loads(r.stdout)
+        try:
+            d = json.loads(r.stdout)
+            if 'data' in d or 'id' in d: return d
         except Exception: pass
+        time.sleep(2 + 3 * k)
     raise SystemExit('TMS did not answer ' + p)
 items, n = [], 1
 while True:

@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026, 14:54 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: An earlier invoice's credit row on the Sales Tax report has a blank Ship To. → Passed
+- Step 1: A row for work order ST-S12-11's invoice number is listed: the row for the credit applied today to that earlier invoice. → Verified (Screenshot 1)
+- Step 1: That credit row is blank under Ship To. → Verified (Screenshot 1)
+- Step 2: Work order ST-S12-11's invoice row reads "Kelowna, British Columbia" under Ship To, so the invoice itself has a Ship To. → Verified (Screenshot 2)
+- Step 2: It is the only row for that invoice, with the tax already reduced by the credit. Chris Ward, SV-11116, 5 Nov 2026: "When the payment and the credit or refund land in the same month, nothing changes from what is built today: one row, net GST, icon.". → Verified (Screenshot 2)
+- Names on the screenshots carry "x7989" after the number, because every run makes its own records.

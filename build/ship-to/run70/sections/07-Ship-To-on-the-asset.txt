@@ -1153,7 +1153,7 @@ AUTOMATION: READY
 ### item 786621 · case 10008141 · Counter Sale's New Asset and Edit Asset show no Ship To field
 PRE:
 - Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
- - Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as "Bowline Energy Services").
+ - Know which customer is the organization's Counter Sale customer (on staging it is listed as "Gennadiy's Mobile Truck Repair", on the QA site sv13430 as "Bowline Energy Services"; a customer simply named "Counter Sale" is not it).
  - Have an asset "ST-SM-15 Unit" created for this test under the Counter Sale customer.
 STEPS:
 - Open the customer page of the Counter Sale customer (Customers in the top menu, then click the name).
@@ -1178,7 +1178,8 @@ Step 6:
  - The "Edit Asset" window opens.
 Step 7:
  - No "Ship To" field shows anywhere in the window.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-6122ad8 (staging) on 12/26/2026.
+AUTOMATION: READY
 
 ### item 786622 · case 10008142 · Giving a shared asset its own VIN keeps each customer's Ship To
 PRE:
@@ -1193,7 +1194,7 @@ STEPS:
  - Change the VIN to "2FMDK3GC4ABA76316".
  - Click "Save".
  - Click "New asset file".
- - Open the asset with VIN 2FMDK3GC4ABA76316 from the customer page of "ST-SM-16 Shop" (Assets tab, then the asset's row).
+ - Open the asset with VIN 2FMDK3GC4ABA76316 from the customer page of "ST-SM-16 Shop" (reload the page, Assets tab, then the asset's row).
  - Open asset "ST-SM-16 Unit" from the customer page of "ST-SM-16 Owner" (Assets tab, then the asset's row).
 EXPECTED:
 Step 1:
@@ -1211,4 +1212,5 @@ Step 6:
 Step 7:
  - Its VIN is still 2FMDK3GC4ABA75316.
  - The asset details still show "Ship To: ST-SM-16 Owner Yard".
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-6122ad8 (staging) on 12/26/2026.
+AUTOMATION: READY

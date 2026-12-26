@@ -60,7 +60,7 @@ st-p05-tax-hand-1-new.png
 [img]
 STEPS:
 - In API Documentation open Work Orders → "Create work order", replace the text in the Body box with { "location_id": "...", "company_id": "...", "vehicle_id": "..." } holding the ids of your location (send Locations → "List locations" to get it), of "ST-API-4 Shop" and of "ST-API-4 Unit", and click "Send API Request".
- - In the app, open work order ST-API-4.
+ - In the app, open work order ST-API-4. If a "New Line" window opens by itself, close it with its X.
  - Expand the Customer card.
  - Add a line with one part sold at $100.00 and no labor.
  - On the Customer card, click "Contact" and pick the customer's contact (a work order made through the Public API has none, and without a contact the Finance tab stays grey). Click "Yes" if it asks to change the asset's contact too.
@@ -88,7 +88,7 @@ PRE:
  - Have a customer created for this test, "ST-API-5 Shop", with two saved Ship To addresses, "ST-API-5 Default Yard" (4450 Quorlan Way, Kelowna, British Columbia V1Y 9K5), its default Ship To, and "ST-API-5 Asset Yard" (4550 Quorlan Way, Kelowna, British Columbia V1Y 9L5), and an asset "ST-API-5 Unit" whose Ship To is "ST-API-5 Asset Yard"; note both ids.
 STEPS:
 - In API Documentation open Work Orders → "Create work order", replace the text in the Body box with { "location_id": "...", "company_id": "...", "vehicle_id": "..." } holding the ids of your location (send Locations → "List locations" to get it), of "ST-API-5 Shop" and of "ST-API-5 Unit", and click "Send API Request".
- - In the app, open work order ST-API-5 (type its number in the search box at the top of the page and click its row in the results).
+ - In the app, open work order ST-API-5 (type its number in the search box at the top of the page and click its row in the results). If a "New Line" window opens by itself, close it with its X.
  - Look at the Customer card at the left of the page (on a computer it is already open).
 EXPECTED:
 Step 1:

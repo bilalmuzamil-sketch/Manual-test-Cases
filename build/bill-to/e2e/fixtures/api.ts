@@ -89,7 +89,7 @@ export async function approve(s: Session, id: string) { await addLine(s, id); re
 /** Canned line → story → line Complete → work order Complete. */
 export async function makeComplete(s: Session, id: string) {
   const lid = await addLine(s, id);
-  await call(s, '/api/work-orders/lines/change-story', { line_id: lid, tech_story: 'ZZAUTOTEST', work_order_id: id });
+  await call(s, '/api/work-orders/lines/change-story', { line_id: lid, tech_story: process.env.BT_STORY || 'ZZAUTOTEST', work_order_id: id });
   await call(s, '/api/work-orders/lines/change-status', { line_id: lid, work_order_id: id, status: 'complete' });
   // 15 Dec 2026: a work order can already carry another line (e.g. one the asset brings) — every line must be complete first
   // ("Cannot complete work order with incomplete lines."), so the rest are completed too
@@ -121,7 +121,7 @@ export async function fixedLine(s: Session, id: string, amt: string, status = 'a
 }
 export async function completeLines(s: Session, id: string) {
   const L: any[] = (await call(s, '/api/work-orders/lines/' + id)).j?.data?.collection || [];
-  for (const l of L) { await call(s, '/api/work-orders/lines/change-story', { line_id: l.line_id, tech_story: 'ZZAUTOTEST', work_order_id: id }); await call(s, '/api/work-orders/lines/change-status', { line_id: l.line_id, work_order_id: id, status: 'complete' }); }
+  for (const l of L) { await call(s, '/api/work-orders/lines/change-story', { line_id: l.line_id, tech_story: process.env.BT_STORY || 'ZZAUTOTEST', work_order_id: id }); await call(s, '/api/work-orders/lines/change-status', { line_id: l.line_id, work_order_id: id, status: 'complete' }); }
   // 18 Dec 2026 (hand-over proof headed2-07, 10000734): the connection was reset while this answer was on its way (HTTP 502 "read
   // ECONNRESET" from the cloud relay; without a relay the same reset is thrown as a network error). A status change can be read back,
   // so after a reset or a 502/503/504 the work order is read: Complete ⇒ it landed; otherwise the change is asked once more.

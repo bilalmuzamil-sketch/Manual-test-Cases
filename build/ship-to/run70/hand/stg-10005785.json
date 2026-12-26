@@ -1,0 +1,44 @@
+{
+ "case": "10005785",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026. An invoice without a Ship To prints exactly as it did before Ship To arrived, in both layouts.",
+  "- What the test checks holds: new invoice INV-S2-54919 was compared with INV-S2-48471, made before Ship To, line by line. Only the numbers and the dates differ. → Passed",
+  "- Step 1: in the modern layout the same blocks print in the same places with the same text. → Passed (Screenshot 1)",
+  "- Step 1: no Ship To block and no Ship To banner print. → Passed (Screenshot 1)",
+  "- Step 2: \"Legacy invoice layout\" is switched on, and it is still on after the page is loaded again. → Passed (Screenshot 2)",
+  "- Step 3: in the legacy layout the new invoice matches the old one. → Passed (Screenshot 3)",
+  "- Step 3: no \"Ship To\" heading prints. → Passed (Screenshot 3)",
+  "- Step 4: \"Legacy invoice layout\" is switched off again, so the layout is modern. → Passed (Screenshot 4)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/rd/c/pair-85-modern.png",
+   "title": "Step 1 · Modern layout: before Ship To (left) and now (right)",
+   "marks": [
+    "1170,290,930,150:good:Now (right) the same Bill To and Remit Payment To as before Ship To (left), and no Ship To"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/rd/after/10005785-switch-on.png",
+   "title": "Step 2 · Settings, Invoice tab: Legacy invoice layout is on",
+   "marks": [
+    "2964,1657,112,80:good:Step 2: the switch is on"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/rd/c/pair-85-legacy.png",
+   "title": "Step 3 · Legacy layout: before Ship To (left) and now (right)",
+   "marks": [
+    "1195,270,870,140:good:Now (right) the same Bill To and Remit Payment To as before Ship To (left), and no Ship To"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/rd/after/10005785-switch-off.png",
+   "title": "Step 4 · Settings, Invoice tab: Legacy invoice layout is off again",
+   "marks": [
+    "2964,1657,112,80:good:Step 4: the switch is off, the layout is modern"
+   ]
+  }
+ ]
+}

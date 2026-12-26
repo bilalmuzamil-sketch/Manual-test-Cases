@@ -200,7 +200,7 @@ PRE:
  - Have a customer created for this test, "ST-S8-10 Shop", with a saved Ship To address "ST-S8-10 Yard" (810 Harvey Avenue, Kelowna, British Columbia V1Y 7C1), its default Ship To, and an asset "ST-S8-10 Unit" with no Ship To.
  - Have a technician on the Schedule with an empty time today.
 STEPS:
-- Click Schedule in the top menu, click an empty time beside a technician, then "New Work Order"; pick "ST-S8-10 Shop" and "ST-S8-10 Unit", click "Save", then click the new appointment and the work order number in it, which opens in a new tab (work order ST-S8-10).
+- Click Schedule in the top menu, click an empty time beside a technician, then "New Work Order"; pick "ST-S8-10 Shop" and "ST-S8-10 Unit", click "Save", then click the new appointment and the work order number in it, which opens in a new tab (work order ST-S8-10). If a "New Line" window opens by itself, close it with its X.
  - Expand the Customer card.
 EXPECTED:
 Step 1:
@@ -216,7 +216,7 @@ PRE:
  - Have a customer created for this test, "ST-S8-11 Shop", with two saved Ship To addresses, "ST-S8-11 Default Yard" (811 Harvey Avenue, Kelowna, British Columbia V1Y 7C2), its default Ship To, and "ST-S8-11 Asset Yard" (911 Harvey Avenue, Kelowna, British Columbia V1Y 7D2).
  - "ST-S8-11 Shop" has an asset "ST-S8-11 Unit" whose Ship To is "ST-S8-11 Asset Yard", with a maintenance service that is due.
 STEPS:
-- Open asset "ST-S8-11 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row), click the Maintenance tab, then the three dots on the due service and "Create work order" (work order ST-S8-11).
+- Open asset "ST-S8-11 Unit" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row), click the Maintenance tab, then the three dots on the due service and "Create work order" (work order ST-S8-11). If a "New Line" window opens by itself, close it with its X.
  - Look at the Customer card at the left of the page (on a computer it is already open).
 EXPECTED:
 Step 1:
@@ -631,7 +631,7 @@ AUTOMATION: READY
 PRE:
 - Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
  - Work at a location whose own tax rate is 5%; below it is called the location's tax.
- - Have two taxes created for this test: "ST-SM-5 HST" at 12% and "ST-SM-5 Gone" at 9%.
+ - Have two taxes created for this test, each with Tax Labor, Tax Parts and Tax Shop Supplies all on: "ST-SM-5 HST" at 12% and "ST-SM-5 Gone" at 9%.
  - Have two customers created for this test, both with Taxes on "Default Tax Settings": "ST-SM-5 Old", with a saved Ship To address "ST-SM-5 Old Yard" (5205 Harvey Avenue, Kelowna, British Columbia V1Y 5S5) with Taxes "ST-SM-5 HST", and "ST-SM-5 New", with a contact and a saved Ship To address "ST-SM-5 New Yard" (6205 Harvey Avenue, Kelowna, British Columbia V1Y 6S5) with Taxes "ST-SM-5 Gone", set as its default Ship To.
  - After both addresses are saved, delete the tax "ST-SM-5 Gone" in Settings → Taxes (this needs the 'App Settings' permission).
  - Have an Estimate work order for "ST-SM-5 Old" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is "ST-SM-5 Old Yard" (work order ST-SM-5).
@@ -657,7 +657,8 @@ Step 5:
 Step 6:
  - The tax is the location's tax at 5%: $5.00 on $100.00, total $105.00.
  - It is neither the deleted tax "ST-SM-5 Gone" (9%) nor the earlier "ST-SM-5 HST" (12%).
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-6122ad8 (staging) on 12/26/2026.
+AUTOMATION: READY
 
 ### item 786624 · case 10008144 · Splitting a part sale gives the new one the Ship To's tax too
 PRE:
@@ -683,4 +684,5 @@ Step 4:
  - The "Ship To" field reads "ST-SM-18 Drop Site".
 Step 5:
  - The first part sale also has tax $12.00 on $100.00, total $112.00.
-AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+Last checked against build v26.52.3-96e24f7 (staging) on 12/26/2026.
+AUTOMATION: READY

@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §J. TestRail API · playbook "§W — WRITING A PASS'S RESULTS INTO A TESTRAIL RUN" · build/skills/09-TEST-EXECUTION.md · build/testing-tools/push_results_to_run.py · Rules 113, 122, 123, 130, 132, 133, 135, 148, 158
 
-## Facts (74)
+## Facts (75)
 
+- "You quickly marked 100s of tests as Passed, is that a mistake?" — how to prove a big batch of Passed results in ten minutes · Planted mistakes are the best proof: copies of passed tests with 2-3 wrong expected words each (cases/91.json, never posted) must come back not ok, and only on those lines: 9 of 9 were caught. (L0979 · 2026-12-26)
 - The test library keeps every version: put any number of tests back to any moment; and do not reword hundreds of passed tests in one go · Next time: one test per kind of gap by hand first, show him that, then the others, and only where a tester is really stopped. (L0975 · 2026-12-25)
 - Prepare the retest while the fix is in Code Review; and the "QA env is sleeping" message when the connection is cut · Running all of them on the old build first (spec 67, refusal made in the test browser with page.route) gave the "before" and proved the check can see two messages; after the fix the same table must read 1 everywhere. (L0964 · 2026-12-25)
 - After an answer from the product owner or a new ticket: sweep ALL tests for old notes, and look for another session's check · Sweep the run's tests for question \d+ is, released when, does not fail this test; every ticket needs a test that FAILS until it is fixed. (L0962 · 2026-12-24)

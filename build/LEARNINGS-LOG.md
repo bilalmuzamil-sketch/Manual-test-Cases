@@ -699,3 +699,14 @@
 - **Pictures of another site's label:** `rules19.ts` wrote "Ship To test site" on the request table; it now names the site it runs on.
 - **QuickBooks US invoices are taller than Canadian ones:** the totals lie at 1260-1400 px, so `TALL=1560 node full.mjs …`, or the mark is drawn below the picture. Tax labels differ per company ("some name @ 5% on", "Select tax rate", "See the math"): `run70/qb_fill_staging.py` reads and compares every number and refuses when one is missing.
 - **A $0.00 invoice is Paid at once:** New Customer Payment then lists nothing and "Make Payment" stays greyed out. A long name in a test's own data matters for wrapping: `ST_STAMP=none` runs a test with its names exactly as written.
+
+
+## L0981 — 2026-12-26 — Ship To on Staging, the end: reply to Stefan, a new Staging build during the run, and five traps
+- **Staging got a new build in the middle of the run** (v26.52.3-96e24f7 → 6122ad8, ~14:12 UTC). A result must name the build ITS OWN run saw (`app-version` in the run's log), never the one read at posting time. Read the commits between the two builds and repeat only what they touch; sections 21 tests need `ST_NEW18=1`, design tests their own runner.
+- **A real reply under a Jira comment:** POST …/issue/<KEY>/comment with `"parentId": "<comment id>"` works with his key (`ship-to/run70/reply_stefan.py`). Pictures for a comment: caption lines ABOVE the picture in 27 px with a number on the box (`reply_stefan_pics.py`); annotate_v2's gutter text is unreadable on 3000 px sources.
+- **"This section could not load" on New Payment** was `net::ERR_TOO_MANY_RETRIES` on one style file of MY connection (six downloads by hand were fine): the page is loaded again and the tick is lost, so tick again; `NETLOG=1` in spec 41 prints it. Not a product fault.
+- **The test system answers "too many requests" without "data"**; read as "no results" the status page fell from 506 to 449 Passed. `make_staging_csv.py` and `fetch_run70.py` now wait and ask again.
+- **"An invoice of an earlier day" in one sitting:** `e2e/tests/111-earlier-day-seeds.spec.ts` (Invoice Date typed on the Finance tab, payment with the same date), then spec 41 FLOW=refund / apply CDAY=… / reverse, then run.spec with ST_CREDIT_DONE=1. The Payment Date field takes "Dec 24, 2026", not 12/24/2026.
+- **"Quebec" typed without the accent finds nothing** in State/Province, in the customer's own address too (older field): existing behaviour, not Ship To (`114-quebec-typed.spec.ts`).
+- **An oddity explained away is a missed defect:** the broken phone number was in my own QA picture of 23 Dec, waved through as "this run's name is longer" (Rule 178).
+- #staging #new-build #jira-reply #annotated-pictures #payment-window #rate-limit #sales-tax-report #ship-to → L0980, L0946

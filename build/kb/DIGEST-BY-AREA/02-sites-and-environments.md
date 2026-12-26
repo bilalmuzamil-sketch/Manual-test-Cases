@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (41)
+## Facts (42)
 
+- Ship To on Staging, the end: reply to Stefan, a new Staging build during the run, and five traps · A result must name the build ITS OWN run saw (app-version in the run's log), never the one read at posting time. (L0981 · 2026-12-26)
 - Wording from newcomers: one proposal script per round on a frozen base; Staging has no old "Complete with a Paid invoice" work order · ship-to/run70/edit_1225c.py reads the texts from edits-1225/base-c (a frozen copy), never from e2e/cases: once the proposed text is loaded there, a second run no longer finds the old words. (L0972 · 2026-12-25)
 - Before a big run: does a run that is already planned prove the same thing? (the QA lead had to tell me) · Fold a new need into the planned run; now do only what must be ready before it. (L0971 · 2026-12-25)
 - Prepare a Staging run before the feature is there: rehearse the set-ups, save "before" as text, and one location can stand for several · "Before" as TEXT, not only pictures: tests/82-release-day.spec.ts MODE=save reads the release-day screens and PDFs into stg/release-day-before.json; MODE=check compares after the deploy (SAME / DIFF lines). (L0970 · 2026-12-25)

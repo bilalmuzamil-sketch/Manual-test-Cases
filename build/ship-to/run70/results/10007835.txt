@@ -1,10 +1,9 @@
-Passed - Ship To test site (qb1.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026, 03:51 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026, 14:32 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: In the US an invoice with This customer keeps ShopView's tax total. → Passed
-- Step 1: The report opens; note the total for each state's tax agency. Seen: Before: California $589.69, Arizona $38.40, No Tax Agency $44.25. → Verified (Screenshot 1)
+- Step 1: The report opens; note the total for each state's tax agency. Seen: Before: Alabama $539.93, California -$92.66, No Tax Agency $24.00. → Verified (Screenshot 1)
 - Step 2: The estimate shows tax $5.00 and total $105.00. → Verified (Screenshot 2)
 - Step 3: The invoice is created; note its number. → Verified (Screenshot 3)
 - Step 4: It shows no "Ship to" address. Seen: There is no "Ship to" box on the invoice, only "Bill to". QuickBooks offers "Add shipping info" instead. → Verified (Screenshot 4)
-- Step 4: Its sales tax is $5.00 and its total $105.00, the same as ShopView's. Seen: Invoice S13430-26000: sales tax $5.00, total $105.00, as in ShopView. → Verified (Screenshot 4)
-- Step 5: The total for California's tax agency is $5.00 more than in step 1, and every other agency's total is unchanged: no shipping address was sent, so QuickBooks picked the address itself, and both the customer and the QuickBooks company are in California. Seen: After: California $594.69, which is $5.00 more. Arizona $38.40 and No Tax Agency $44.25 did not change. → Verified (Screenshot 5)
-- Names on the screenshots carry "x2080" after the number, because every run makes its own records.
-- Note: the location's tax was set to a 5% tax for this test and put back to its own right after.
+- Step 4: Its sales tax is $5.00 and its total $105.00, the same as ShopView's. Seen: Invoice SGOKU-54909: sales tax $5.00, total $105.00, as in ShopView. → Verified (Screenshot 4)
+- Step 5: The total for California's tax agency is $5.00 more than in step 1, and every other agency's total is unchanged: no shipping address was sent, so QuickBooks picked the address itself, and both the customer and the QuickBooks company are in California. Seen: After: Alabama $539.93, California -$87.66, No Tax Agency $24.00. California is $5.00 more, every other total is unchanged. → Verified (Screenshot 5)
+- Names on the screenshots carry "x3693" after the number, because every run makes its own records.
