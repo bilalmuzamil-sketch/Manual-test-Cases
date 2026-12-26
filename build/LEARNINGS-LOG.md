@@ -1191,3 +1191,9 @@ Read 26 Dec 2026, build v26.52.3-96e24f7. (1) A new sign-in lands on the locatio
 
 ## L0099 — 2026-12-26 — QuickBooks step without signing in: read the pictures attached to the running session's result
 26 Dec 2026, C10008127, C10008128 and C10008130: signing in to QuickBooks signs the other session out. Its Passed results in run 70 carry a picture of every step; the QuickBooks ones show the credit's tax and total. Same day, same build, so they are proof for build verification. `GET /run-items/<item>/results` gives the attachments, each with its own address. Look at the pictures, not only at the word Passed, and say in the report whose pictures they are.
+
+## L0100 — 2026-12-26 — No Admin button and a 302 on a QA site can mean the site is ASLEEP, not that the sign-in ended
+26 Dec 2026, sv13755: the page still answered 200 with its version, but every data request went 302 to sleep.qa.shopview.com and the quick sign-in buttons never appeared. The sleep page has a "Wake Up" button; the same request can be sent by hand: POST to the address in APP-ACTIONS-PLAYBOOK.md (toggleQaEnv) with {"action":"wake","env":"<branch>"}, then poll https://<branch>api.qa.shopview.com/ until 200 (102 seconds this time, 503 on the way). The data was all there afterwards. Tell whoever takes over a run how to wake it.
+
+## L0101 — 2026-12-26 — Before handing a run over, look for a second branch or draft change of the same feature
+26 Dec 2026, Technician Production: the site had not moved and the requirements had not moved, but a developer had a second branch ("...-hardening", draft change 5336, named only in a comment on SV-13755) that replaces how the report loads and calculates and puts it behind an organization switch. Look at `git branch -r | grep <ticket>`, the newest comments of the stories, and tell the QA lead what a later version means for the results: which tests to repeat. Never take labels or expected results from such a branch (Rule 117).

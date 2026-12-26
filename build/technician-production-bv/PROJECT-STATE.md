@@ -178,3 +178,12 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
   C10006445, C10006387, C10006298, C10008073, C10006275, C10006276, C10008085, C10008094, C10008095, C10008100, C10006341.
 - Site still on build v26.50.1-9c5014a. Run 90: 329 tests, no test changed by anybody else since this morning, no test on an old version. In the folder but not in the run, on purpose
   (Chris Ward, answers 14 and 19, covered by automated tests): C10006237, C10006263, C10008058, C10008064.
+
+## 26 Dec 2026, 16:45 UTC: readiness check before the QA lead hands run 90 to the running session
+- Read live: 329 tests in run 90, all at their newest version; 327 READY (320 for the QA site, 7 for staging after the feature arrives), 1 on hold (C10006320, one second), 1 retired (C10008098, skipped).
+  C10006378 already passed. Nobody changed a test since 12:46 UTC. Wording check passes on all 329, 82 pictures open, steps and expected results match in number, no two tests with one title.
+- Requirements page still version 37. QA site still v26.50.1-9c5014a. It was ASLEEP; woken (L0100), all prepared data still there: Location D (both tabs), large data (every location, This year, settles in about 9 s).
+- **A new version is coming:** branch SV-13755-technician-production-hardening (draft change 5336, comment on SV-13755, 25 Dec), last changed 26 Dec 16:29 UTC. It replaces how the report, its files and the
+  My Timesheets card load and calculate, turns the automatic retry into a Retry button, and puts the feature behind the organization switch "TechnicianProduction" (off = no report in the menu).
+  Not on the QA site. When it gets there: switch on, check labels again, run everything again. The expected results read against it: no clash found (C10006261 says "one of the three", fine).
+- The staging sign-in ended about 15:00 UTC; the seven staging tests need a fresh "before" comparison right before the feature arrives (L0084).
