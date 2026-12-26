@@ -134,3 +134,9 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - Drafts `source-check-2026-12-25d/CHANGE-LIST.json`: S4-34, S11-26 (folder To be Run On Staging), S6-37, S6-38, S8-29, S8-30. Readiness and timing checks pass. Run 90 would go 320 -> 326, suite 327 -> 333.
 - Written 25 Dec 2026 with the QA lead's yes (`tms-2026-12-25d/`): S4-34 C10008099, S11-26 C10008100 (both in "To be Run On Staging"), S6-37 C10008101, S6-38 C10008102, S8-29 C10008103, S8-30 C10008104. Run 90 is 326 tests, 0 results, assigned to user 6; suite 333; library `authoring/FINAL-DRAFTS.json` = 333.
 - **PRD is at version 37 and the tech plan at version 3 (both 25 Dec 15:50 UTC, saved in `sources/`).** Both say it is a wording pass with no change in behaviour. All differences read (57 PRD sentences) and the 54 tests on the reworded rules compared: no test is wrong. One clearer sentence has no test yet: S7-R7 now says only labor, parts and Subtotal columns are pinned at the right, so Billed Labor Rate never is.
+
+## 26 Dec 2026: source check after Chris Ward's message about v26.52.3-c7d8395 - DRAFTED, NOTHING WRITTEN TO TMS
+- PRD v37, plan v3, design, tickets and question page unchanged. What is new comes from his Slack message (the version merges Nikola Mitrovic's rebuild).
+- `source-check-2026-12-27/`: `SOURCE-CHECK.md` (every point against the tests), `CHANGE-LIST.json` (9 new: S4-35, S4-36, S6-39 to S6-42, S9-11, S9-12, S11-27; S6-42 and S9-11 for staging), `QUESTIONS-27-30-DRAFT.md`. Readiness exit 0.
+- Waiting for the QA lead: write the 9, add the switch to the set-up of C10006198 and C10006351 (edited by the build verification session on 25 Dec), put questions 27-30 on Chris's page. C10006205 waits for question 27.
+- `authoring/FINAL-DRAFTS.json` is behind the live wording (the build verification session changed set-ups on 25 and 26 Dec): base any update of an existing test on the live text.

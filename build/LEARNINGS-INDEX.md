@@ -13,6 +13,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - A message or sign-ins outside test case creation: do nothing with them, ask who they were for (L-31, Rule 159).
 
 ## Before writing or changing test cases
+- Before changing an existing test, start from its LIVE text: the build verification session corrects set-ups in TMS, so our saved library can be behind (Technician Production, 26 Dec 2026) → `build/technician-production/PROJECT-STATE.md`.
 - A PowerTools link (powertools.shopview.com/md-viewer/…) opens only with a ShopView Google sign-in: ask the QA lead for the .md file at once.
 - Set-up belongs to the case and to nothing else; no case leans on another (L-11). Nothing is held for what a tester can obtain (L-10).
 - One action per step (L-08); split independent checks (L-09); a changed case is changed top to bottom (L-06).
@@ -62,6 +63,8 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Editing a description can drop pictures: list them before, compare after (L-03) → `build/APP-ACTIONS-PLAYBOOK.md` "Jira description edits that keep images".
 
 ## The app, for steps and set-up
+- On a QA site a lost internet connection shows "QA env is sleeping" and leaves the page, so a "cannot load" or Retry test runs on staging (code, app/src/boot/axios.ts, 26 Dec 2026) → `build/technician-production/source-check-2026-12-27/SOURCE-CHECK.md`.
+- A feature with an on/off switch is on per organization: a new organization made with /register does not have it, so a test that makes one must say the switch is on there → same file.
 - A forgotten clock-out (open 24 hours or more): how to make one that keeps its "Forgotten" mark; editing its times clears it → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
 - A long clock entry that must NOT carry "Forgotten": type it with New on Reports → Timesheet Activities, or correct a forgotten one with Edit timesheet; a test that edits a record to 23.5 hours can never fail, use a real clock-in and out → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
 - Old clock entries without the "Forgotten" mark (two on staging, never edited), and how to list clock entries by script → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
