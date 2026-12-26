@@ -1028,3 +1028,45 @@ Step 17:
  - The Ship To hint line reads "6713 Richter Street, Kelowna".
 Last checked against build v26.52.0-4188232 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
+
+### item 786625 · case 10008140 · Update All brings the new tax when the address's old tax was deleted
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Work at a location whose own tax rate is 5%; below it is called the location's tax.
+ - Have two taxes created for this test, each with Tax Labor, Tax Parts and Tax Shop Supplies all on: "ST-SM-14 Gone" at 12% and "ST-SM-14 New" at 15%.
+ - Have a customer created for this test, "ST-SM-14 Shop", with Taxes on "Default Tax Settings" and a saved Ship To address "ST-SM-14 Yard" at 5314 Richter Street, Kelowna, British Columbia V1Y 5S4 with Taxes "ST-SM-14 Gone".
+ - Have a work order (ST-SM-14-1) with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale (ST-SM-14-2) with one part sold at $100.00 and no fees or discounts, both for "ST-SM-14 Shop", created for this test and shipping to "ST-SM-14 Yard".
+ - Set them up in this order: invoice both, with no payment left on them; delete the tax "ST-SM-14 Gone" in Settings → Taxes; then reverse both invoices (Finance tab, the three dots beside "New Payment", "Reverse"). Both are open again and still ship to "ST-SM-14 Yard". Deleting the tax needs 'App Settings'; reversing needs 'Work orders → Delete' and 'Part sales → Delete'.
+STEPS:
+- Open work order ST-SM-14-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Open the customer page of "ST-SM-14 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field, then the edit icon of "ST-SM-14 Yard".
+ - Pick "ST-SM-14 New (15%)" in Taxes.
+ - Click "Save" in the Edit Address window.
+ - Click "Update All".
+ - Click "Save" in the Edit Customer window.
+ - Open work order ST-SM-14-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Open part sale ST-SM-14-2's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+EXPECTED:
+Step 1:
+ - The tax is the location's tax: $5.00 on $100.00, total $105.00.
+Step 2:
+ - The customer page opens.
+Step 3:
+ - The Edit Customer window opens.
+Step 4:
+ - The "Edit Address" window opens and Taxes reads "Default Tax Settings", because its tax was deleted.
+Step 5:
+ - Taxes reads "ST-SM-14 New (15%)".
+Step 6:
+ - The question "1 open work order and 1 part sale use ST-SM-14 Yard. Update them too?" shows.
+Step 7:
+ - The Edit Address window closes.
+Step 8:
+ - The window closes with no error.
+Step 9:
+ - The tax is "ST-SM-14 New": $15.00 on $100.00, total $115.00.
+Step 10:
+ - The tax is "ST-SM-14 New": $15.00 on $100.00, total $115.00.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build

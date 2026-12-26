@@ -757,3 +757,96 @@ Step 6:
  - A gray line under Taxes now reads "Used before in V1Z 4A9: ST-V38-9 HST (12%)".
 Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
+
+### item 786617 · case 10008136 · A pre-selected tax stays when Save follows a postal code in small letters
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a tax created for this test, "ST-SM-10 HST" at 12%.
+ - Have a customer created for this test, "ST-SM-10 Owner", with an Estimate work order whose one-off Ship To is 5310 Main Street, Penticton, British Columbia V2A 3C3 with Taxes "ST-SM-10 HST"; no other document ships to that street.
+ - Have another customer created for this test, "ST-SM-10 Shop", in Canada, with no saved Ship To addresses.
+ - This test needs quick hands: do the step marked "straight away" without pausing, within about a second.
+STEPS:
+- Open the customer page of "ST-SM-10 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-SM-10 Yard" in Name.
+ - Type "5310 Main Street" in Address 1.
+ - Type "Penticton" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "v2a3c3" in ZIP/Postal Code, in small letters with no space, and stay in the field.
+ - Straight away, without clicking anywhere else first, click "Save" in the Add Address window.
+ - Click the "Ship To" field, then the edit icon of "ST-SM-10 Yard".
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-SM-10 Yard".
+Step 6:
+ - Address 1 shows "5310 Main Street".
+Step 7:
+ - City shows "Penticton".
+Step 8:
+ - State/Province shows "British Columbia".
+Step 9:
+ - ZIP/Postal Code shows "v2a3c3" and Taxes reads "ST-SM-10 HST (12%)".
+Step 10:
+ - The window closes.
+Step 11:
+ - ZIP/Postal Code reads "V2A 3C3".
+ - Taxes still reads "ST-SM-10 HST (12%)", not "Default Tax Settings".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786618 · case 10008137 · A tax picked by hand stays when Save follows a postal code in small letters
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have two taxes created for this test: "ST-SM-11 HST" at 12% and "ST-SM-11 Other" at 7%.
+ - Have a customer created for this test, "ST-SM-11 Owner", with an Estimate work order whose one-off Ship To is 5311 Main Street, Penticton, British Columbia V2A 3C4 with Taxes "ST-SM-11 HST"; no other document ships to that street.
+ - Have another customer created for this test, "ST-SM-11 Shop", in Canada, with no saved Ship To addresses.
+ - This test needs quick hands: do the step marked "straight away" without pausing, within about a second.
+STEPS:
+- Open the customer page of "ST-SM-11 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Pick "ST-SM-11 Other (7%)" in Taxes.
+ - Type "ST-SM-11 Yard" in Name.
+ - Type "5311 Main Street" in Address 1.
+ - Type "Penticton" in City.
+ - Pick "British Columbia" in State/Province.
+ - Type "v2a3c4" in ZIP/Postal Code, in small letters with no space, and stay in the field.
+ - Straight away, without clicking anywhere else first, click "Save" in the Add Address window.
+ - Click the "Ship To" field, then the edit icon of "ST-SM-11 Yard".
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Taxes reads "ST-SM-11 Other (7%)".
+Step 6:
+ - Name shows "ST-SM-11 Yard".
+Step 7:
+ - Address 1 shows "5311 Main Street".
+Step 8:
+ - City shows "Penticton".
+Step 9:
+ - State/Province shows "British Columbia".
+Step 10:
+ - ZIP/Postal Code shows "v2a3c4" and Taxes reads "ST-SM-11 Other (7%)".
+Step 11:
+ - The window closes.
+Step 12:
+ - ZIP/Postal Code reads "V2A 3C4".
+ - Taxes still reads "ST-SM-11 Other (7%)", not "Default Tax Settings" and not "ST-SM-11 HST (12%)".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build

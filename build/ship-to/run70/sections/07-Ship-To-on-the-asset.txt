@@ -1149,3 +1149,66 @@ Step 27:
 Based on Ship To PRD version 41, story SV-13629. S3-N3: "An address whose street (Address 1), Address 2, city and ZIP/Postal all match another saved address of this customer shows "Already saved as [name]" under Address 1 and is not saved." S3-N6: "renaming the address and saving again works" (written for the Name; the QA lead asked on 24 Dec 2026 to test the street the same way, SV-14861).
 Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
+
+### item 786621 · case 10008141 · Counter Sale's New Asset and Edit Asset show no Ship To field
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.
+ - Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as "Bowline Energy Services").
+ - Have an asset "ST-SM-15 Unit" created for this test under the Counter Sale customer.
+STEPS:
+- Open the customer page of the Counter Sale customer (Customers in the top menu, then click the name).
+ - Click the Assets tab, then "New Asset".
+ - Wait until the window has finished loading, then scroll through all of it.
+ - Close the window with its X.
+ - Click the row of "ST-SM-15 Unit".
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Wait until the window has finished loading, then scroll through all of it.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The "New Asset" window opens.
+Step 3:
+ - No "Ship To" field shows anywhere in the window, neither greyed out nor reading "This customer".
+Step 4:
+ - The Assets tab shows.
+Step 5:
+ - The asset page opens; its details show no "Ship To:" line.
+Step 6:
+ - The "Edit Asset" window opens.
+Step 7:
+ - No "Ship To" field shows anywhere in the window.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786622 · case 10008142 · Giving a shared asset its own VIN keeps each customer's Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.
+ - Have two customers created for this test: "ST-SM-16 Shop", with a saved Ship To address "ST-SM-16 Yard" (5316 Main Street, Vernon, British Columbia V1T 5S6), and "ST-SM-16 Owner", with a saved Ship To address "ST-SM-16 Owner Yard" (6316 Main Street, Vernon, British Columbia V1T 6S6).
+ - Have an asset "ST-SM-16 Unit" with VIN 2FMDK3GC4ABA75316 that belongs to both customers. To make it: create it for "ST-SM-16 Owner"; create another asset for "ST-SM-16 Shop"; in that one's Edit Asset change the VIN to 2FMDK3GC4ABA75316, click "Save", then "Add To Customer", then "Are You Sure?".
+ - Opened from "ST-SM-16 Shop", its Ship To is "ST-SM-16 Yard"; opened from "ST-SM-16 Owner", its Ship To is "ST-SM-16 Owner Yard".
+ - Make sure no asset in the organization has the VIN 2FMDK3GC4ABA76316.
+STEPS:
+- Open asset "ST-SM-16 Unit" from the customer page of "ST-SM-16 Shop" (Customers in the top menu, open its customer page, click the Assets tab, then click the asset's row).
+ - Click the edit icon beside the asset's name (the "Edit Asset" window opens).
+ - Change the VIN to "2FMDK3GC4ABA76316".
+ - Click "Save".
+ - Click "New asset file".
+ - Open the asset with VIN 2FMDK3GC4ABA76316 from the customer page of "ST-SM-16 Shop" (Assets tab, then the asset's row).
+ - Open asset "ST-SM-16 Unit" from the customer page of "ST-SM-16 Owner" (Assets tab, then the asset's row).
+EXPECTED:
+Step 1:
+ - The asset details show "Ship To: ST-SM-16 Yard".
+Step 2:
+ - The Edit Asset window opens.
+Step 3:
+ - The VIN reads "2FMDK3GC4ABA76316".
+Step 4:
+ - A "Warning!" window says the current VIN/Serial # is assigned to multiple customers, with "Update all customers" and "New asset file".
+Step 5:
+ - The change is saved and the windows close.
+Step 6:
+ - The asset details show "Ship To: ST-SM-16 Yard".
+Step 7:
+ - Its VIN is still 2FMDK3GC4ABA75316.
+ - The asset details still show "Ship To: ST-SM-16 Owner Yard".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build

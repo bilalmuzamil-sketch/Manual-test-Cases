@@ -1908,3 +1908,219 @@ Step 8:
  - The window closes with no "Already saved as" message.
 Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
+
+### item 786612 · case 10008132 · Staging - Save clicked right after picking a Google address saves all of it
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Use staging: Google address suggestions do not open on the QA sites.
+ - Have a customer created for this test, "ST-SM-6 Shop", in Canada, with no saved Ship To addresses.
+ - This test needs quick hands: do the step marked "straight away" without pausing, within about a second.
+STEPS:
+- Open the customer page of "ST-SM-6 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-SM-6 Yard" in Name.
+ - Type "100 Queen Street West, Toronto" in Address 1.
+ - Pick the first suggestion in Toronto.
+ - Straight away, before the fields fill, click "Save" in the Add Address window.
+ - Click the "Ship To" field, then the edit icon of "ST-SM-6 Yard".
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-SM-6 Yard".
+Step 6:
+ - Address suggestions open under Address 1.
+Step 7:
+ - The suggestion is picked.
+Step 8:
+ - The window closes once the address has loaded.
+ - If the window stays open instead, nothing was saved yet: check that Address 1, City, State/Province and ZIP/Postal Code are all filled, then click "Save" again.
+Step 9:
+ - Address 1 reads "100 Queen Street West" (Google may shorten the words), City "Toronto", State/Province "Ontario" and Country "Canada".
+ - ZIP/Postal Code is filled with a Toronto code (it starts with M5).
+ - No field is empty and Address 1 is not the text you typed with "Toronto" in it.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786613 · case 10008133 · Staging - Save right after a Google pick in Edit Address never mixes addresses
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Use staging: Google address suggestions do not open on the QA sites.
+ - Have a customer created for this test, "ST-SM-7 Shop", in Canada, with a saved Ship To address "ST-SM-7 Yard" at 5307 Bernard Avenue, Kelowna, British Columbia V1Y 6S7, used by no work order or part sale.
+ - This test needs quick hands: do the step marked "straight away" without pausing, within about a second.
+STEPS:
+- Open the customer page of "ST-SM-7 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-SM-7 Yard".
+ - Replace Address 1 with "100 Queen Street West, Toronto".
+ - Pick the first suggestion in Toronto.
+ - Straight away, before the other fields change, click "Save" in the Edit Address window.
+ - Click "Save" in the Edit Customer window.
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field, then the edit icon of "ST-SM-7 Yard".
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Edit Address" window opens with City "Kelowna", State/Province "British Columbia" and ZIP/Postal Code "V1Y 6S7".
+Step 5:
+ - Address suggestions open under Address 1.
+Step 6:
+ - The suggestion is picked.
+Step 7:
+ - The window closes once the address has loaded.
+ - If the window stays open instead, nothing was saved yet: check that City, State/Province and ZIP/Postal Code are Toronto's, then click "Save" again.
+Step 8:
+ - The Edit Customer window closes.
+Step 9:
+ - The Edit Customer window opens.
+Step 10:
+ - City reads "Toronto", State/Province "Ontario" and ZIP/Postal Code a Toronto code (it starts with M5).
+ - The new street is never saved with "Kelowna", "British Columbia" or "V1Y 6S7".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786614 · case 10008134 · Staging - A Quebec address picked from Google is saved with its province
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Use staging: Google address suggestions do not open on the QA sites.
+ - Have a customer created for this test, "ST-SM-8 Shop", in Canada, with no saved Ship To addresses, whose own address is not in Quebec.
+ - Have an Estimate work order for "ST-SM-8 Shop" created for this test (work order ST-SM-8).
+STEPS:
+- Open work order ST-SM-8 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-SM-8 Yard" in Name.
+ - Type "1 Place Ville Marie, Montreal" in Address 1.
+ - Pick the first suggestion in Montreal.
+ - Make sure "Save to this customer's Ship To addresses" is ticked.
+ - Click "Save".
+ - Reload the page.
+ - Click the "Ship To" field, then the edit icon of "ST-SM-8 Yard".
+EXPECTED:
+Step 1:
+ - Work order ST-SM-8 opens.
+Step 2:
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-SM-8 Yard".
+Step 6:
+ - Address suggestions open under Address 1.
+Step 7:
+ - State/Province reads "Québec"; it is not empty and not another province.
+ - Address 1, City and ZIP/Postal Code are filled and Country reads "Canada".
+Step 8:
+ - The box is ticked.
+Step 9:
+ - The window closes with no error and the "Ship To" field reads "ST-SM-8 Yard".
+Step 10:
+ - The "Ship To" field still reads "ST-SM-8 Yard".
+Step 11:
+ - State/Province still reads "Québec".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786615 · case 10008135 · A Quebec address typed by hand is saved with its province
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-SM-9 Shop", in Canada, with no saved Ship To addresses, whose own address is not in Quebec.
+ - Have an Estimate work order for "ST-SM-9 Shop" created for this test (work order ST-SM-9).
+STEPS:
+- Open work order ST-SM-9 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click the "Ship To" field.
+ - Click "Add Address".
+ - Type "ST-SM-9 Yard" in Name.
+ - Type "5309 Rue Saint-Denis" in Address 1.
+ - Type "Laval" in City.
+ - Type "Qu" in State/Province.
+ - Pick "Québec".
+ - Type "h7n5s9" in ZIP/Postal Code.
+ - Make sure "Save to this customer's Ship To addresses" is ticked.
+ - Click "Save".
+ - Reload the page.
+ - Click the "Ship To" field, then the edit icon of "ST-SM-9 Yard".
+EXPECTED:
+Step 1:
+ - Work order ST-SM-9 opens.
+Step 2:
+ - The "Ship To" field reads "This customer".
+Step 3:
+ - The Ship To list opens.
+Step 4:
+ - The "Add Address" window opens.
+Step 5:
+ - Name shows "ST-SM-9 Yard".
+Step 6:
+ - Address 1 shows "5309 Rue Saint-Denis".
+Step 7:
+ - City shows "Laval".
+Step 8:
+ - The list shows "Québec".
+Step 9:
+ - State/Province reads "Québec".
+Step 10:
+ - ZIP/Postal Code shows "h7n5s9".
+Step 11:
+ - The box is ticked.
+Step 12:
+ - The window closes with no error and the "Ship To" field reads "ST-SM-9 Yard".
+Step 13:
+ - The "Ship To" field still reads "ST-SM-9 Yard".
+Step 14:
+ - State/Province reads "Québec" and ZIP/Postal Code reads "H7N 5S9".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786616 · case 10008139 · Edit Customer shows a message when a deleted address was already gone
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.
+ - Have a customer created for this test, "ST-SM-13 Shop", with two saved Ship To addresses used by no work order or part sale: "ST-SM-13 Yard" (5313 Orchard Road, Kelowna, British Columbia V1Y 5S3) and "ST-SM-13 Depot" (6313 Orchard Road, Kelowna, British Columbia V1Y 6S3).
+ - The second browser tab plays the other user.
+STEPS:
+- Open the customer page of "ST-SM-13 Shop" (Customers in the top menu, then click the name; type it in Search if it is not listed).
+ - Click the edit icon at the top right of the customer card (the "Edit Customer" window opens).
+ - Click the "Ship To" field, then the edit icon of "ST-SM-13 Depot".
+ - Click "Delete", then "Delete" in the Delete Address window.
+ - In a second browser tab, open the customer page of "ST-SM-13 Shop" and click the edit icon at the top right of the customer card.
+ - In the second tab, click the "Ship To" field, then the edit icon of "ST-SM-13 Depot".
+ - In the second tab, click "Delete", then "Delete" in the Delete Address window.
+ - In the second tab, click "Save" in the Edit Customer window.
+ - Back in the first tab, without reloading, click "Save" in the Edit Customer window.
+ - Reload the customer page, open Edit Customer again and click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - The customer page opens.
+Step 2:
+ - The Edit Customer window opens.
+Step 3:
+ - The "Edit Address" window opens.
+Step 4:
+ - "ST-SM-13 Depot" is no longer in the list; nothing is saved yet.
+Step 5:
+ - The Edit Customer window opens in the second tab.
+Step 6:
+ - The "Edit Address" window opens.
+Step 7:
+ - "ST-SM-13 Depot" is no longer in the list.
+Step 8:
+ - The window closes: the address is deleted.
+Step 9:
+ - A red error message shows, saying the address was not found or is already gone; the click is never answered with nothing.
+Step 10:
+ - The list shows "ST-SM-13 Yard" only.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build

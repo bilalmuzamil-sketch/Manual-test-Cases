@@ -1611,3 +1611,71 @@ Step 11:
 Based on Ship To PRD version 41, S5-E3 (story SV-13631): "While a change waits for a connection, the field keeps showing the earlier Ship To in grey with a loading ring; when the connection is back it switches to the new Ship To and saves."
 Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
+
+### item 786619 · case 10008138 · Deleting an address another user already deleted shows a message
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-SM-12 Shop", with two saved Ship To addresses: "ST-SM-12 Yard" (5312 Ellis Street, Kelowna, British Columbia V1Y 5S2) and "ST-SM-12 Depot" (6312 Ellis Street, Kelowna, British Columbia V1Y 6S2), which no document uses.
+ - Have an Estimate work order for "ST-SM-12 Shop" created for this test whose Ship To is "ST-SM-12 Yard" (work order ST-SM-12).
+ - The second browser tab plays the other user.
+STEPS:
+- Open work order ST-SM-12 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-SM-12 Depot".
+ - In a second browser tab, open work order ST-SM-12 (type its number in the search box at the top of the page and click its row in the results).
+ - In the second tab, click the "Ship To" field, then the edit icon of "ST-SM-12 Depot".
+ - In the second tab, click "Delete", then "Delete" in the Delete Address window.
+ - Back in the first tab, without reloading, click "Delete" in the Edit Address window.
+ - Click "Delete" in the Delete Address window.
+ - Close the Edit Address window if it is still open, then click the "Ship To" field.
+EXPECTED:
+Step 1:
+ - Work order ST-SM-12 opens.
+Step 2:
+ - The list shows "ST-SM-12 Yard" and "ST-SM-12 Depot".
+Step 3:
+ - The "Edit Address" window opens with a red "Delete".
+Step 4:
+ - Work order ST-SM-12 opens in the second tab.
+Step 5:
+ - The "Edit Address" window opens.
+Step 6:
+ - "ST-SM-12 Depot" is deleted and the window closes.
+Step 7:
+ - The Delete Address window opens.
+Step 8:
+ - A red error message shows, saying the address was not found or is already gone; the click is never answered with nothing.
+ - The Delete Address window does not stay stuck loading.
+Step 9:
+ - The list shows "ST-SM-12 Yard" and no longer shows "ST-SM-12 Depot".
+ - The work order's Ship To is still "ST-SM-12 Yard".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786620 · case 10008143 · A reversed part sale keeps its Ship To and prints it when invoiced again
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Part sales → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Have a tax created for this test, "ST-SM-17 HST" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.
+ - Have a customer created for this test, "ST-SM-17 Shop", whose own address is 5300 Ellis Street, Kelowna, British Columbia V1Y 5S7, with Taxes on "Default Tax Settings" and two saved Ship To addresses: "ST-SM-17 Default Yard" (5317 Water Street, Kelowna, British Columbia V1Y 5S8), its default Ship To, and "ST-SM-17 Drop Site" (6317 Water Street, Kelowna, British Columbia V1Y 6S8) with Taxes "ST-SM-17 HST".
+ - Have a part sale for "ST-SM-17 Shop" created for this test with one part sold at $100.00, no fees or discounts, whose Ship To is "ST-SM-17 Drop Site", invoiced, with no payment, deposit or credit applied (so Reverse is allowed) (part sale ST-SM-17).
+STEPS:
+- Open part sale ST-SM-17's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).
+ - Click the three dots beside "New Payment" on the Finance tab, then "Reverse", then "Reverse" in the Warning window.
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click the Finance tab.
+ - Click "Create Invoice"; in the "New Customer Payment" window that opens, pick "Cash" in Payment Method and click "Make Payment" (closing that window with its X removes the invoice).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows tax $12.00 and total $112.00.
+Step 2:
+ - The invoice is reversed and the part sale is open again.
+Step 3:
+ - The "Ship To" field still reads "ST-SM-17 Drop Site" and can be opened; it did not go back to "ST-SM-17 Default Yard".
+Step 4:
+ - The tax is still "ST-SM-17 HST": $12.00, total $112.00.
+Step 5:
+ - A new invoice is created with tax $12.00 and total $112.00.
+Step 6:
+ - The Ship To box prints "ST-SM-17 Drop Site" and "6317 Water Street".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
