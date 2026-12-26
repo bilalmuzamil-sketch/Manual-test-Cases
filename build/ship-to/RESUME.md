@@ -1,6 +1,6 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
-## 26 Dec 2026, 16:50 UTC: the four "developer" tests done without a developer (rules30.ts ST_OLDWAY=1, tests/117-120); 3 posted, 10005594 prepared: run70/hand/stg-10005594.json, waits for his yes (W61, new words in the chat of 26 Dec and in run70/words-10005594.md)
+## 26 Dec 2026, 16:50 UTC: the four "developer" tests done without a developer (rules30.ts ST_OLDWAY=1, tests/117-120); all 4 posted; 10005594 reworded with his yes (edit_5594.py), run again from its new text, result 122960. Open: only SV-15020 (10005730, 10005732)
 
 ## 26 Dec 2026, 16:00 UTC — NEWEST: nine wordings changed (edit_nine_1226.py), 8 run again and posted; 10005790 too (his yes to 'Work orders → View', posted 26 Dec): all nine done
 

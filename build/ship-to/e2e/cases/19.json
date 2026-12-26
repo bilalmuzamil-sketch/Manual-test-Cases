@@ -62,11 +62,11 @@
   "title": "An address saved before the checks opens with State/Province empty",
   "pre": [
    "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
-   "On the QA site sv13430, customer \"Test-SV-13430 Shop A\" has the saved Ship To address \"Old Canada Texas\": 1375 Border Road, Ottawa, K1A 0B1, stored with Country Canada and State/Province Texas. A developer put it there, because only older data can hold such an address.",
+   "Have a customer with a saved Ship To address named \"Old Canada Texas\" whose Country is Canada and whose State/Province is Texas. A developer must put it there, because ShopView refuses to save such an address.",
    "Do not save this address with a new State/Province: it cannot be made again on the screen."
   ],
   "steps": [
-   "Open the customer page of \"Test-SV-13430 Shop A\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Open that customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed).",
    "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
    "Click the \"Ship To\" field.",
    "Click the edit icon of \"Old Canada Texas\", then click \"Save\" in the Edit Address window without picking a State/Province."

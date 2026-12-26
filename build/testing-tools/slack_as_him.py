@@ -3,6 +3,7 @@
   slack_as_him.py check                                   does the key work, whose is it (exit 1 = not available: only then the connector may be used, and say so)
   slack_as_him.py send <channel or user id> --file msg.txt [--thread <ts>] [--dry]     send exactly this text (*bold*, <https://link|words>) as him; prints the link
   slack_as_him.py edit <channel id> <ts> --file msg.txt [--dry]     change one message of his: prints the old text, writes the new one, reads it back (Rule 157.11: a part nobody needs to do any more is taken out)
+  slack_as_him.py delete <channel id> <ts> --begins "<its first words>"     delete one message of his, only on his order for that message; refuses when the text begins differently; checks that it is gone
   slack_as_him.py read <channel id> [--limit 10] | thread <channel id> <ts> | search "<words>" [--limit 10]
 Sending still needs his order for that message (Rules 62, 178). User ids: `users <name>`."""
 import json, subprocess, sys, datetime
@@ -30,6 +31,10 @@ def main(a):
         m = one(); assert m and m.get('user') == need(api('auth.test'))['user_id'], 'not found, or not his own message'; print('--- old\n' + m['text'])
         if '--dry' in a: print('--- new (not written)\n' + t); return 0
         need(api('chat.update', channel=a[1], ts=a[2], text=t, blocks='[]')); m = one(); print('--- now\n' + m['text'], '\nedited:', 'edited' in m); return 0
+    if a[0] == 'delete':
+        one = lambda: next((m for m in need(api('conversations.history', channel=a[1], latest=a[2], oldest=a[2], inclusive='true', limit='1'))['messages'] if m['ts'] == a[2]), None)
+        m = one(); assert m and m.get('user') == need(api('auth.test'))['user_id'] and g('--begins') and m['text'].startswith(g('--begins')), 'not found, not his own message, or other words'
+        print('--- deleting\n' + m['text']); need(api('chat.delete', channel=a[1], ts=a[2])); print('gone:', one() is None); return 0
     if a[0] == 'read': show(reversed(need(api('conversations.history', channel=a[1], limit=g('--limit', '10')))['messages'])); return 0
     if a[0] == 'thread': show(need(api('conversations.replies', channel=a[1], ts=a[2], limit='100'))['messages']); return 0
     if a[0] == 'search': show(need(api('search.messages', query=a[1], count=g('--limit', '10'), sort='timestamp'))['messages']['matches']); return 0
