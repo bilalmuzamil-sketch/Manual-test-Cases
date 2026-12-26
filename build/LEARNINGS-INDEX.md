@@ -67,6 +67,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - A feature with an on/off switch is on per organization: a new organization made with /register does not have it, so a test that makes one must say the switch is on there → same file.
 - A forgotten clock-out (open 24 hours or more): how to make one that keeps its "Forgotten" mark; editing its times clears it → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
 - A long clock entry that must NOT carry "Forgotten": type it with New on Reports → Timesheet Activities, or correct a forgotten one with Edit timesheet; a test that edits a record to 23.5 hours can never fail, use a real clock-in and out → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
+- A line's "lead technician" is the first technician put on it; a technician with clock entries cannot be deleted on the screens (code, 26 Dec 2026) → `build/technician-production/source-check-2026-12-26b/SOURCE-CHECK.md`.
 - Old clock entries without the "Forgotten" mark (two on staging, never edited), and how to list clock entries by script → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".
 - Making work orders, POs, receipts, returns, roles and test users on staging by script, and taking the pictures → `build/APP-ACTIONS-PLAYBOOK.md` "Making PO and Receiving records on staging by script".
 - Several vendor invoices with the same number, and the browser error ERR_PROXY_CONNECTION_FAILED → `build/APP-ACTIONS-PLAYBOOK.md` "Two or more vendor invoices with the same number".

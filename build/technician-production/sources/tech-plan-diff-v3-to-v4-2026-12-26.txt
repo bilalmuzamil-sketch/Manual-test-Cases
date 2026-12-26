@@ -1,0 +1,604 @@
+--- v3
++++ v4
+@@ -1,2 +1,2 @@
+-**Date:** 2026-12-25  
+-**PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 37  
++**Date:** 2026-12-26  
++**PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 38  
+@@ -10,2 +10,2 @@
+-- **Status:** Phases 1 to 5 are built. Phase 6 has its menu, page and tests; the develop merge, the pull request with its permission review, CI, repeat speed measurements, code review and QA remain.
+-- **Branch:** `SV-13755-technician-production`, head `9c5014ab0ca6`. One branch for the API and the app.
++- **Status:** Phases 1 to 6 are built and develop is merged in. Two changes from PRD version 38 are not on the branch yet: Expand all above 10,000 lines (FR-131b) and the lead technician of a deleted staff member (FR-069a). The pull request with its permission review, CI, the Expand all timing on the screen, code review and QA remain.
++- **Branch:** `SV-13755-technician-production`, head `c7d83950b47e`. One branch for the API and the app.
+@@ -13 +13 @@
+-- **Not done yet:** no pull request is open, so CI has not run on the branch. Develop must be merged in first; six files conflict (Phase 6, step 1).
++- **Not done yet:** this branch has no pull request yet, so CI has not run on it. Develop was merged in on 2026-12-26.
+@@ -20,3 +20,3 @@
+-| **PRD version this plan is built on** | Confluence page version **37**, published 2026-12-25 |
+-| **Exact baseline text** | [Page version 37](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=37) |
+-| **Last audited against** | Page version 37, 2026-12-25. Every numbered rule is listed in Section 1 and mapped in Section 10. |
++| **PRD version this plan is built on** | Confluence page version **38**, published 2026-12-26 |
++| **Exact baseline text** | [Page version 38](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=38) |
++| **Last audited against** | Page version 38, 2026-12-26. Every numbered rule is listed in Section 1 and mapped in Section 10. |
+@@ -35,0 +36 @@
++| 7 | 2026-12-26 | Brought to PRD version 38 and to the merged code. New rules: Expand all timing and loading (S6-R2a, S6-R2b, S6-R18 to S6-R18b), lines of a deleted technician (S4-E5 to S4-E5b), the limit on requests running at once (S9-N3), and the load messages. New in the build: lines load after the report (D27), work is read in batches (D28), row limits on lines (D29), a request limit of its own (D30), a deleted technician keeps finished lines (D31), and one migration (Section 4). Class, file and API names now say Technician Production. |
+@@ -43 +44 @@
+-The 230 numbered rules of PRD version 37 and its 3 unnumbered error-handling rules are listed below as FR-001 to FR-233; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
++The 237 numbered rules of PRD version 38 and its unnumbered error-handling rules are listed below as FR-001 to FR-233, with a letter on the ones added in version 38; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
+@@ -124,2 +125,4 @@
+-- **FR-069 (SV-13757; S4-E5):** A line nobody clocked that is assigned to a deleted technician goes to "Deleted technician", not Unassigned.
+-- **FR-070 (SV-13757; S4-E6):** In an even split, each deleted technician counts as one technician, and their shares then add up on the "Deleted technician" row. A 3.00-hour line nobody clocked, assigned to Ana and two deleted technicians, gives Ana 1.00 and Deleted technician 2.00.
++- **FR-069 (SV-13757; S4-E5):** A line nobody clocked that is assigned to a technician deleted after the line was finished goes to "Deleted technician", not Unassigned.
++- **FR-069a (SV-13757; S4-E5a):** Deleting a technician takes them off every line that is not finished. If nobody clocks such a line, the technicians still assigned share it evenly; with nobody left, it goes to Unassigned.
++- **FR-069b (SV-13757; S4-E5b):** FR-069a applies to technicians deleted once the report is released. An unclocked line still assigned to a technician deleted before then keeps that technician as one share, on the Deleted technician row.
++- **FR-070 (SV-13757; S4-E6):** In an even split, each deleted technician counts as one technician, and their shares then add up on the "Deleted technician" row. A 3.00-hour line nobody clocked, assigned to Ana and two technicians deleted after it was finished, gives Ana 1.00 and Deleted technician 2.00.
+@@ -173,0 +177,2 @@
++- **FR-112a (SV-13759; S6-R2a):** Opening one technician loads their first 500 lines; scrolling to the end loads the next 500.
++- **FR-112b (SV-13759; S6-R2b):** Up to 10,000 lines in all, Expand all loads every line together. Above that, it loads the technicians at the top of the report first and the others as they come on screen, with no message. A line shared by two technicians counts twice.
+@@ -192 +197,4 @@
+-- **FR-131 (SV-13759; S6-R18):** Expand all on a year at one location (about 8,600 rows) shows the table within 1 second.
++- **FR-131 (SV-13759; S6-R18):** Expand all on a year at one location opens every technician within 1 second of the click, with a loading indicator under each until its lines arrive.
++- **FR-131a (SV-13759; S6-R18a):** With up to 10,000 lines in all, every line is loaded within 10 seconds of the click.
++- **FR-131b (SV-13759; S6-R18b):** Above 10,000 lines, each technician row on screen right after the click shows its first 500 lines, or all of them if fewer, within 10 seconds.
++- **FR-131c (SV-13759; Story 6 error handling):** A technician with more than 50,000 lines shows the too-many-lines message with Retry; any other failure shows the lines message with Retry and keeps the lines already loaded.
+@@ -257 +265 @@
+-- **FR-190 (SV-13761; S8 error handling):** If an export fails for any other reason, a toast shows the reports' shared wording "This report is too large to export. Narrow the date range or filters, then try again." and fades after 5 seconds.
++- **FR-190 (SV-13761; S8 error handling):** If an export fails for any other reason, a toast shows the reports' shared wording "This report is too large to export. Narrow the date range or filters, then try again." and fades after 5 seconds. A refusal under S9-N3 is the exception: the toast shows that message instead.
+@@ -269,0 +278 @@
++- **FR-199a (SV-13762; S9-N3):** One user can have 4 requests of this report running at once, and one organization 8. The report, each load of lines and each export count as one. A request over either limit is refused with the too-many-reports message.
+@@ -272 +281 @@
+-- **FR-202 (SV-13762; S9 error handling):** If the report cannot load because of a server error, the app's standard error toast shows "Ooooops! An error occurred" with "Contact support for more information".
++- **FR-202 (SV-13762; S9 error handling):** If the report cannot load because of a server error, the app's standard error toast shows "Ooooops! An error occurred" with "Contact support for more information". Above the table, the load message shows with Retry. A request refused under S9-N3 also shows its message as a warning toast that fades after 10 seconds.
+@@ -314 +323 @@
+-- **NFR-002 (S6-R18):** Expand all on about 8,600 rows shows the table within 1 second.
++- **NFR-002 (S6-R18, S6-R18a, S6-R18b):** Expand all opens every technician within 1 second. Lines follow within 10 seconds: all of them up to 10,000, or the first 500 of each technician on screen above that.
+@@ -319 +328 @@
+-- **NFR-007 (PRD section 2, Rollout):** no feature flag, no migration, read only, nothing sent to AccountingHub or QuickBooks.
++- **NFR-007 (PRD section 2, Rollout):** no feature flag, read only, nothing sent to AccountingHub or QuickBooks.
+@@ -330,2 +339,4 @@
+-Report screen -> GET /api/reporting/technician-pay-grouped/{dateRange}
+-Export menu   -> GET /api/reporting/export/technician-pay/{dateRange}
++Report screen -> GET /api/reporting/technician-production-grouped/{dateRange}
++One technician -> GET /api/reporting/technician-production-grouped/{dateRange}/technicians/{technician}/lines
++Expand all    -> GET /api/reporting/technician-production-grouped/{dateRange}/lines
++Export menu   -> GET /api/reporting/export/technician-production/{dateRange}
+@@ -334,2 +345,2 @@
+-   TechnicianPayReportReader  (one read-only snapshot)
+-     -> DbalTechnicianPayReportQueryRepository     lines, clock records, invoices, labor rates
++   TechnicianProductionReportReader  (one read-only snapshot, 500 work orders at a time)
++     -> DbalTechnicianProductionReportQueryRepository     lines, clock records, invoices, labor rates
+@@ -340 +351 @@
+-   TechnicianPayReportAssembler  -> split, round, total -> TechnicianPayRowSorter
++   TechnicianProductionReportAssembler  -> split, round, total -> TechnicianProductionRowSorter
+@@ -350 +361 @@
+-Report classes and the app route name say `TechnicianPay`, the API paths say `technician-pay`, and the public page is `/reports/technician-production`.
++Classes, API paths and files all say `TechnicianProduction` or `technician-production`. The public page is `/reports/technician-production`.
+@@ -381,0 +393,5 @@
++| D27 | The report returns technician rows with a line count and no lines. Lines load when a technician opens: 500 at a time for one technician, or all technicians in one request when they hold 10,000 lines or fewer. Above that, Expand all sends that same request for the technicians at the top that fit (at most 50, up to 10,000 lines); the others load their own pages as they come on screen. | Engineering, for S6-R18 to S6-R18b. |
++| D28 | Work orders are read, priced and credited 500 at a time, then summed and dropped. | Engineering: memory does not grow with the date range. Rounding is local to a work order, so the batch size never changes a figure. |
++| D29 | Lines are counted before any is priced: over 10,000 in one Expand all request, or over 50,000 for one technician, is refused with the code `reportLinesTooLarge`. | Engineering: a refused read costs little. After an Expand all refusal the screen loads each technician on its own. |
++| D30 | The report, its lines and its exports share a request limit of their own: 4 per user and 8 per organization. The My Timesheets hours have a separate one. A running request renews its place, so a stopped one frees its place within 90 seconds. | Product for the numbers, S9-N3. Engineering: another long report cannot block this one. |
++| D31 | A deleted technician stays assigned on finished lines and is taken off open ones, in the same transaction as the delete. Being the lead technician of an open line is cleared too. | Product, S4-E5 to S4-E5b. |
+@@ -387 +403 @@
+-None. No table, column, index or migration.
++One migration, `Version20261225182059`: it drops the foreign key `work_order_line_technician__staff_id_fk`, which deleted a technician from every line, finished ones included, when their staff record was deleted. No table, column or index changes, and no data is rewritten. The previous release runs without the key, so a rollback does not need the migration reversed.
+@@ -393,2 +409,4 @@
+-| New `GET /api/reporting/technician-pay-grouped/{dateRange}` | Filters below. Returns technicians with their lines, totals, technician options, labor rate options and the window that was read. | `ROLE_REPORT::VIEW`. 400 for a malformed, unknown or foreign value; 403 for Tech time without Full View; 429 from the Reports concurrency limit. |
+-| New `GET /api/reporting/export/technician-pay/{dateRange}` | Same filters plus `format` (`csv`, `pdf`), `variant` (`summary`, `expanded`) and `columns` (absent = all, blank = none). Returns a file. | Same as above. Over the row limit: 400 with the code `reportExportTooLarge`. |
++| New `GET /api/reporting/technician-production-grouped/{dateRange}` | Filters below. Returns technicians with their figures and line count (no lines), totals, technician options, labor rate options and the window that was read. | `ROLE_REPORT::VIEW`. 400 for a malformed, unknown or foreign value; 403 for Tech time without Full View; 429 when too many of these reports are running (D30). |
++| New `GET /api/reporting/technician-production-grouped/{dateRange}/technicians/{technician}/lines` | Same filters plus `page` and `rowsPerPage` (at most 500). `technician` is a staff id, `unassigned` or `deleted`. Returns one page of lines and the total. | Same as above. Over 50,000 lines: 400 with the code `reportLinesTooLarge`. |
++| New `GET /api/reporting/technician-production-grouped/{dateRange}/lines` | Same filters. Returns every listed technician with all their lines. | Same as above. Over 10,000 lines: 400 with the code `reportLinesTooLarge`. |
++| New `GET /api/reporting/export/technician-production/{dateRange}` | Same filters plus `format` (`csv`, `pdf`), `variant` (`summary`, `expanded`) and `columns` (absent = all, blank = none). Returns a file. | Same as above. Over the row limit: 400 with the code `reportExportTooLarge`. |
+@@ -420 +438 @@
+-**Implements:** what counts (the server side of FR-023 to FR-042), FR-043 to FR-075 (how a line is credited), the figures of Story 2, S9-E1 and S9-E2; NFR-001, NFR-005.  
++**Implements:** FR-069a, FR-069b, what counts (the server side of FR-023 to FR-042), FR-043 to FR-075 (how a line is credited), the figures of Story 2, S9-E1 and S9-E2; NFR-001, NFR-005.  
+@@ -422 +440 @@
+-**Database:** None.
++**Database:** Section 4.
+@@ -426,4 +444,4 @@
+-| `Reporting/Reports/Infrastructure/Persistence/Query/Dbal/DbalTechnicianPayReportQueryRepository.php` | Create | Reads clocked and unclocked lines, invoices, clock time and labor rates. Work order lines are limited to accessible locations; clock records count from any location of the organization |
+-| `Reporting/Reports/Application/Service/TechnicianPayReportReader.php` | Create | The one read sequence the report and export share |
+-| `Reporting/Reports/Application/Service/TechnicianPayReportAssembler.php` | Create | Splits, rounds and totals hours, labor and parts; marks lines with a forgotten clock-out |
+-| `Reporting/Reports/Application/Service/TechnicianPayMetricsCalculator.php` | Create | Shared figure rules |
++| `Reporting/Reports/Infrastructure/Persistence/Query/Dbal/DbalTechnicianProductionReportQueryRepository.php` | Create | Reads clocked and unclocked lines, invoices, clock time and labor rates. Work order lines are limited to accessible locations; clock records count from any location of the organization |
++| `Reporting/Reports/Application/Service/TechnicianProductionReportReader.php` | Create | The one read sequence the report and export share |
++| `Reporting/Reports/Application/Service/TechnicianProductionReportAssembler.php` | Create | Splits, rounds and totals hours, labor and parts; marks lines with a forgotten clock-out |
++| `Reporting/Reports/Application/Service/TechnicianProductionMetricsCalculator.php` | Create | Shared figure rules |
+@@ -433,2 +451,5 @@
+-
+-**Tests:** the Scenario 1 to 4 rules, shared, unclocked, unassigned and deleted-technician lines, no-charge lines, other-organization staff and customers, late lines and invoices with odd or missing rows. `TechnicianProductionParityTest` compares the report with Sales By Customer and Technician Efficiency on one data set. `TechnicianProductionInvoiceSharesInvariantTest` checks, over constructed invoices, that the shares add up to the invoice.
++| `Reporting/Reports/Application/Service/TechnicianProductionSummaryAccumulator.php`, `Reporting/Reports/Application/Service/TechnicianProductionLineCollector.php` | Create | Sum the credited lines batch by batch, or keep the ones a view lists |
++| `VehicleService/WorkOrders/Application/EventListener/RemoveTechnicianFromOpenLinesOnStaffDeletedSubscriber.php`, `VehicleService/WorkOrders/Infrastructure/Doctrine/Line/LineTechnicianRepository.php` | Create, Modify | Take a deleted staff member off open lines, lead technician included |
++| `api/migrations/Version20261225182059.php` | Create | Section 4 |
++
++**Tests:** the Scenario 1 to 4 rules, shared, unclocked, unassigned and deleted-technician lines, no-charge lines, other-organization staff and customers, late lines and invoices with odd or missing rows. `TechnicianProductionParityTest` compares the report with Sales By Customer and Technician Efficiency on one data set. `TechnicianProductionInvoiceSharesInvariantTest` checks, over constructed invoices, that the shares add up to the invoice. `TechnicianProductionChunkInvarianceTest` checks that the batch size changes no figure. `DeletedTechnicianRosterTest` and `LineTechnicianRepositoryRemoveStaffFromOpenLinesTest` cover a deleted technician on open and finished lines.
+@@ -444,4 +465,6 @@
+-| `Reporting/Reports/UI/HTTP/TechnicianPayGroupedReportController.php` | Create | The report route |
+-| `Reporting/Reports/UI/HTTP/DTO/TechnicianPayReportRequestDto.php`, `Reporting/Reports/UI/HTTP/DTO/TechnicianPayReportFilters.php` | Create | Request shape and mapping |
+-| `Reporting/Reports/UI/HTTP/TechnicianPayRequestRules.php` | Create | 366-day limit, one list per filter, path and range match |
+-| `Reporting/Reports/UI/HTTP/TechnicianPayHoursBasisGate.php` | Create | Tech time refusal |
++| `Reporting/Reports/UI/HTTP/TechnicianProductionGroupedReportController.php` | Create | The report route |
++| `Reporting/Reports/UI/HTTP/TechnicianProduction/TechnicianProductionLinesController.php`, `Reporting/Reports/UI/HTTP/TechnicianProduction/TechnicianProductionAllLinesController.php` and their query handlers | Create | The two line routes, with their row limits |
++| `api/config/packages/concurrency_limit.yaml`, `Shared/Infrastructure/Security/Throttling/Concurrency/` | Modify | Request limits for the report and the My Timesheets hours; a running request renews its place |
++| `Reporting/Reports/UI/HTTP/DTO/TechnicianProductionReportRequestDto.php`, `Reporting/Reports/UI/HTTP/DTO/TechnicianProductionReportFilters.php` | Create | Request shape and mapping |
++| `Reporting/Reports/UI/HTTP/TechnicianProductionRequestRules.php` | Create | 366-day limit, one list per filter, path and range match |
++| `Reporting/Reports/UI/HTTP/TechnicianProductionHoursBasisGate.php` | Create | Tech time refusal |
+@@ -449,2 +472,2 @@
+-| `Reporting/Reports/Application/Service/TechnicianPayLaborRateFilter.php` | Create | Options, same-name grouping, deleted and hidden rates, rates with no location only while used |
+-| `Reporting/Reports/Application/Service/TechnicianPayRowSorter.php` | Create | Sort order, empty values last, stable ties |
++| `Reporting/Reports/Application/Service/TechnicianProductionLaborRateFilter.php` | Create | Options, same-name grouping, deleted and hidden rates, rates with no location only while used |
++| `Reporting/Reports/Application/Service/TechnicianProductionRowSorter.php` | Create | Sort order, empty values last, stable ties |
+@@ -462,4 +485,4 @@
+-| `Reporting/Reports/UI/HTTP/TechnicianPayReportExportController.php` | Create | The export route |
+-| `Reporting/Reports/Application/Handler/TechnicianPay/TechnicianPayExportQueryHandler.php` | Create | Fetch the lines, check the row limit, then price and build the table |
+-| `Reporting/Reports/Application/TechnicianPay/Export/` | Create | Columns, formats, file names and table rows, with Clock Status and repeated names in the Expanded CSV |
+-| `api/templates/reporting/technician-pay/technician-pay.html.twig` | Create | PDF layout |
++| `Reporting/Reports/UI/HTTP/TechnicianProductionReportExportController.php` | Create | The export route |
++| `Reporting/Reports/Application/Handler/TechnicianProduction/TechnicianProductionExportQueryHandler.php` | Create | Fetch the lines, check the row limit, then price and build the table |
++| `Reporting/Reports/Application/TechnicianProduction/Export/` | Create | Columns, formats, file names and table rows, with Clock Status and repeated names in the Expanded CSV |
++| `api/templates/reporting/technician-production/technician-production.html.twig` | Create | PDF layout |
+@@ -467 +490 @@
+-| `technician-pay/useTechnicianPayExport.ts` | Create | Four downloads, spinners, toasts |
++| `technician-production/useTechnicianProductionExport.ts` | Create | Four downloads, spinners, toasts |
+@@ -479,6 +502,7 @@
+-| `technician-pay/TechnicianPayReport.vue` | Create | Page, table, empty and error states |
+-| `technician-pay/TechnicianPayFilterBand.vue`, `technician-pay/useFilterBandWrap.ts` | Create | Tabs left, chips right, wrapping under the tabs |
+-| `technician-pay/useTechnicianPayFilters.ts`, `technician-pay/useTechnicianPaySelections.ts`, `technician-pay/technicianPayFilterDefs.ts` | Create | Filters, link values, technician and labor rate selections |
+-| `technician-pay/TechnicianPayHeaderRow.vue`, `technician-pay/TechnicianPayTechnicianRow.vue`, `technician-pay/TechnicianPayLineRow.vue`, `technician-pay/TechnicianPayTotalsRow.vue` | Create | Table rows |
+-| `technician-pay/useTechnicianPayColumns.ts`, `technician-pay/technicianPayColumns.ts`, `technician-pay/useTpTableAreaWidth.ts` | Create | Column Selection, widths, pinned column |
+-| `technician-pay/useTechnicianPayExpansion.ts` | Create | Expand and collapse |
++| `technician-production/TechnicianProductionReport.vue` | Create | Page, table, empty and error states |
++| `technician-production/TechnicianProductionFilterBand.vue`, `technician-production/useFilterBandWrap.ts` | Create | Tabs left, chips right, wrapping under the tabs |
++| `technician-production/useTechnicianProductionFilters.ts`, `technician-production/useTechnicianProductionSelections.ts`, `technician-production/technicianProductionFilterDefs.ts` | Create | Filters, link values, technician and labor rate selections |
++| `technician-production/TechnicianProductionHeaderRow.vue`, `technician-production/TechnicianProductionTechnicianRow.vue`, `technician-production/TechnicianProductionLineRow.vue`, `technician-production/TechnicianProductionTotalsRow.vue` | Create | Table rows |
++| `technician-production/useTechnicianProductionColumns.ts`, `technician-production/technicianProductionColumns.ts`, `technician-production/useTpTableAreaWidth.ts` | Create | Column Selection, widths, pinned column |
++| `technician-production/useTechnicianProductionExpansion.ts` | Create | Expand and collapse; which technicians Expand all loads first |
++| `technician-production/useTechnicianProductionLines.ts`, `technician-production/TechnicianProductionLinesStatusRow.vue` | Create | Load lines by page or all together; the loading, error and Retry row under a technician |
+@@ -520 +544 @@
+-1. Merge develop and resolve its six conflicts, keeping both sides: `app/src/boot/axios.ts`, `AdjustmentRepository.php` (use develop's `PRICING_ORDER`), `DoctrinePartSaleListPricingPreloader.php`, `PartSaleListPricingPreload.php`, and the tests `DoctrinePartSaleListPricingPreloaderTest.php` and `MakeInternalDataAccessTenantIsolationTest.php`.
++1. Add the two changes PRD version 38 asks for (FR-069a for a lead technician, FR-131b), with their tests, and merge the latest develop.
+@@ -522 +546 @@
+-3. Repeat the speed measurements in Section 9 on the merged code.
++3. Time Expand all on the screen, below and above 10,000 lines, and repeat the report load measurement (Section 9).
+@@ -528 +552 @@
+-- **Functional:** the reads and all three routes against real data, including permissions and other-organization data. Parity with Sales By Customer and Technician Efficiency.
++- **Functional:** the reads and all five routes against real data, including permissions and other-organization data. Parity with Sales By Customer and Technician Efficiency.
+@@ -546 +570 @@
+-1. Redeploy the previous release of the API and the app together. There is no data to undo.
++1. Redeploy the previous release of the API and the app together. There is no data to undo, and the migration stays in place (Section 4).
+@@ -558 +582,3 @@
+-| Expand all within 1 s (NFR-002) | About 0.2 s | Measured 2026-12-09 on a local copy; repeat on the merged code |
++| Expand all opens within 1 s (S6-R18) | Not measured since lines load after the click | Measure on the screen |
++| Up to 10,000 lines within 10 s (S6-R18a) | 5.5 to 7.3 s for 8,700 to 9,600 lines | Measured 2026-12-26 on the QA site, all lines in one request |
++| Above 10,000 lines, technicians on screen within 10 s (S6-R18b) | 5.0 and 6.3 s for 21 technicians with 9,995 lines | Measured 2026-12-26: the request only, on the QA site. Repeat on the screen once the change is there |
+@@ -562 +588 @@
+-- All three routes share the Reports concurrency limit.
++- The report, its lines and its exports share a request limit of their own; the My Timesheets hours have another (D30).
+@@ -568 +594 @@
+-- The new My Timesheets route is open to any signed-in user and returns only their own hours. The pull request needs a permission review for the three new routes.
++- The new My Timesheets route is open to any signed-in user and returns only their own hours. The pull request needs a permission review for the five new routes.
+@@ -592,50 +618,50 @@
+-| FR-005 | S1-R5 | Phase 4 | App | `TechnicianPayReport.vue` | `TechnicianPayReport.spec.ts` | Built |
+-| FR-006 | S1-N1 | Phase 2 | API | `PermissionEnum::ROLE_REPORT_VIEW` on both report routes | `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-007 | S2-R1 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-008 | S2-R2 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `TechnicianPayTechnicianRow.vue` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `TechnicianPayTechnicianRow.spec.ts` | Built |
+-| FR-009 | S2-R3 | Phase 1; Phase 2 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-010 | S2-R4 | Phase 1; Phase 2 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-011 | S2-R5 | Phase 1; Phase 2 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-012 | S2-R6 | Phase 4 | App | `TechnicianPayTechnicianRow.vue` | `TechnicianPayTechnicianRow.spec.ts` | Built |
+-| FR-013 | S2-R7 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-014 | S2-R8 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `technicianPayCells.ts`, `technicianPayFormat.ts` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `technicianPayCells.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-015 | S2-R9 | Phase 4 | App | `TechnicianPayTotalsRow.vue`, `technicianPayFormat.ts` | `TechnicianPayTotalsRow.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-016 | S2-R10 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `useTechnicianPaySelections.ts`; `TechnicianPayTotalsRow.vue`, `technicianPayFormat.ts` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `useTechnicianPaySelections.spec.ts`; `TechnicianPayTotalsRow.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-017 | S2-R11 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `useTechnicianPaySelections.ts`; `TechnicianPayTotalsRow.vue`, `technicianPayFormat.ts` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `useTechnicianPaySelections.spec.ts`; `TechnicianPayTotalsRow.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-018 | S2-R12 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `useTechnicianPaySelections.ts`; `TechnicianPayTotalsRow.vue`, `technicianPayFormat.ts` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `useTechnicianPaySelections.spec.ts`; `TechnicianPayTotalsRow.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-019 | S2-R13 | Phases 1, 4 | API, App | `TechnicianPayReportReader`, `TechnicianPayReport.vue` | Measurement (Section 9) | Built |
+-| FR-020 | S2-N1 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-021 | S2-N2 | Phase 4 | App | `TechnicianPayReport.vue` | `TechnicianPayReport.spec.ts` | Built |
+-| FR-022 | S2-E1 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `technicianPayCells.ts`, `technicianPayFormat.ts` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `technicianPayCells.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-023 | S3-R1 | Phase 4 | App | `TechnicianPayFilterBand.vue`, `useFilterBandWrap.ts`; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `TechnicianPayFilterBand.spec.ts`, `useFilterBandWrap.spec.ts`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-024 | S3-R2 | Phase 4 | App | `TechnicianPayFilterBand.vue`, `useFilterBandWrap.ts` | `TechnicianPayFilterBand.spec.ts`, `useFilterBandWrap.spec.ts` | Built |
+-| FR-025 | S3-R3 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-026 | S3-R4 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-027 | S3-R5 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-028 | S3-R6 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-029 | S3-R7 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts` | Built |
+-| FR-030 | S3-R8 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts` | Built |
+-| FR-031 | S3-R9 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-032 | S3-R9a | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-033 | S3-R10 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-034 | S3-R11 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-035 | S3-R12 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-036 | S3-N1 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-037 | S3-N2 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-038 | S3-N3 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-039 | S3-N4 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-040 | S3-N5 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-041 | S3-N6 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-042 | S3-E1 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-043 | S4-R1 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-044 | S4-R2 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-045 | S4-R3 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-046 | S4-R4 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-047 | S4-R5 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-048 | S4-R6 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-049 | S4-R7 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-050 | S4-R8 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-051 | S4-R9 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-052 | S4-R10 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianPayReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
+-| FR-053 | S4-R11 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianPayReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
+-| FR-054 | S4-R12 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianPayReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
++| FR-005 | S1-R5 | Phase 4 | App | `TechnicianProductionReport.vue` | `TechnicianProductionReport.spec.ts` | Built |
++| FR-006 | S1-N1 | Phase 2 | API | `PermissionEnum::ROLE_REPORT_VIEW` on both report routes | `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-007 | S2-R1 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-008 | S2-R2 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `TechnicianProductionTechnicianRow.vue` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `TechnicianProductionTechnicianRow.spec.ts` | Built |
++| FR-009 | S2-R3 | Phase 1; Phase 2 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-010 | S2-R4 | Phase 1; Phase 2 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-011 | S2-R5 | Phase 1; Phase 2 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-012 | S2-R6 | Phase 4 | App | `TechnicianProductionTechnicianRow.vue` | `TechnicianProductionTechnicianRow.spec.ts` | Built |
++| FR-013 | S2-R7 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-014 | S2-R8 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `technicianProductionCells.ts`, `technicianProductionFormat.ts` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `technicianProductionCells.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-015 | S2-R9 | Phase 4 | App | `TechnicianProductionTotalsRow.vue`, `technicianProductionFormat.ts` | `TechnicianProductionTotalsRow.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-016 | S2-R10 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `useTechnicianProductionSelections.ts`; `TechnicianProductionTotalsRow.vue`, `technicianProductionFormat.ts` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `useTechnicianProductionSelections.spec.ts`; `TechnicianProductionTotalsRow.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-017 | S2-R11 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `useTechnicianProductionSelections.ts`; `TechnicianProductionTotalsRow.vue`, `technicianProductionFormat.ts` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `useTechnicianProductionSelections.spec.ts`; `TechnicianProductionTotalsRow.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-018 | S2-R12 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `useTechnicianProductionSelections.ts`; `TechnicianProductionTotalsRow.vue`, `technicianProductionFormat.ts` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `useTechnicianProductionSelections.spec.ts`; `TechnicianProductionTotalsRow.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-019 | S2-R13 | Phases 1, 4 | API, App | `TechnicianProductionReportReader`, `TechnicianProductionReport.vue` | Measurement (Section 9) | Built |
++| FR-020 | S2-N1 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-021 | S2-N2 | Phase 4 | App | `TechnicianProductionReport.vue` | `TechnicianProductionReport.spec.ts` | Built |
++| FR-022 | S2-E1 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `technicianProductionCells.ts`, `technicianProductionFormat.ts` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `technicianProductionCells.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-023 | S3-R1 | Phase 4 | App | `TechnicianProductionFilterBand.vue`, `useFilterBandWrap.ts`; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `TechnicianProductionFilterBand.spec.ts`, `useFilterBandWrap.spec.ts`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-024 | S3-R2 | Phase 4 | App | `TechnicianProductionFilterBand.vue`, `useFilterBandWrap.ts` | `TechnicianProductionFilterBand.spec.ts`, `useFilterBandWrap.spec.ts` | Built |
++| FR-025 | S3-R3 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-026 | S3-R4 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-027 | S3-R5 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-028 | S3-R6 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-029 | S3-R7 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts` | Built |
++| FR-030 | S3-R8 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts` | Built |
++| FR-031 | S3-R9 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-032 | S3-R9a | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-033 | S3-R10 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-034 | S3-R11 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-035 | S3-R12 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-036 | S3-N1 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-037 | S3-N2 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-038 | S3-N3 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-039 | S3-N4 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-040 | S3-N5 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-041 | S3-N6 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-042 | S3-E1 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-043 | S4-R1 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-044 | S4-R2 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-045 | S4-R3 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-046 | S4-R4 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-047 | S4-R5 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-048 | S4-R6 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-049 | S4-R7 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-050 | S4-R8 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-051 | S4-R9 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-052 | S4-R10 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianProductionReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
++| FR-053 | S4-R11 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianProductionReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
++| FR-054 | S4-R12 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianProductionReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
+@@ -643,2 +669,2 @@
+-| FR-056 | S4-R14 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-057 | S4-R15 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianPayReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
++| FR-056 | S4-R14 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-057 | S4-R15 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianProductionReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
+@@ -647,53 +673,57 @@
+-| FR-060 | S4-R18 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-061 | S4-R19 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-062 | S4-R20 | Phase 1 | API | `TechnicianPayReportAssembler` | `TechnicianProductionParityTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
+-| FR-063 | S4-R21 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-064 | S4-N1 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-065 | S4-E1 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-066 | S4-E2 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-067 | S4-E3 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-068 | S4-E4 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-069 | S4-E5 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-070 | S4-E6 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-071 | S4-E7 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-072 | S4-E8 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-073 | S4-E9 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianPayReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
+-| FR-074 | S4-E10 | Phase 1 | API | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-075 | S4-E11 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-076 | S5-R1 | Phase 4 | App | `TechnicianPayFilterBand.vue`, `useFilterBandWrap.ts`; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `TechnicianPayFilterBand.spec.ts`, `useFilterBandWrap.spec.ts`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-077 | S5-R2 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-078 | S5-R2a | Phase 4 | App | `DateRangePanel.vue`; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `DateRangePanel.spec.ts`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-079 | S5-R3 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-080 | S5-R4 | Phase 2; Phase 4 | API; App | `TechnicianPayRequestRules`, request DTOs; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `TechnicianPayRequestRulesTest`, `TechnicianPayGroupedReportControllerTest`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-081 | S5-R5 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-082 | S5-R6 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-083 | S5-R7 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-084 | S5-R8 | Phase 4 | App | `useTechnicianPaySelections.ts`; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPaySelections.spec.ts`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-085 | S5-R8a | Phase 4 | App | `useTechnicianPaySelections.ts` | `useTechnicianPaySelections.spec.ts` | Built |
+-| FR-086 | S5-R9 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-087 | S5-R10 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-088 | S5-R11 | Phase 4 | App | `useTechnicianPaySelections.ts` | `useTechnicianPaySelections.spec.ts` | Built |
+-| FR-089 | S5-R12 | Phase 2; Phase 4 | API; App | `TechnicianPayLaborRateFilter`, `IsTechnicianPayLaborRateValidator`; `useTechnicianPaySelections.ts` | `TechnicianPayLaborRateFilterTest`, `IsTechnicianPayLaborRateValidatorTest`; `useTechnicianPaySelections.spec.ts` | Built |
+-| FR-090 | S5-R13 | Phase 2 | API | `TechnicianPayLaborRateFilter`, `IsTechnicianPayLaborRateValidator` | `TechnicianPayLaborRateFilterTest`, `IsTechnicianPayLaborRateValidatorTest` | Built |
+-| FR-091 | S5-R14 | Phase 2; Phase 1 | API | `TechnicianPayLaborRateFilter`, `IsTechnicianPayLaborRateValidator`; `DbalTechnicianPayReportQueryRepository` | `TechnicianPayLaborRateFilterTest`, `IsTechnicianPayLaborRateValidatorTest`; `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-092 | S5-R14a | Phase 2; Phase 1 | API | `TechnicianPayLaborRateFilter`, `IsTechnicianPayLaborRateValidator`; `DbalTechnicianPayReportQueryRepository` | `TechnicianPayLaborRateFilterTest`, `IsTechnicianPayLaborRateValidatorTest`; `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-093 | S5-R15 | Phase 2; Phase 1 | API | `TechnicianPayLaborRateFilter`, `IsTechnicianPayLaborRateValidator`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayLaborRateFilterTest`, `IsTechnicianPayLaborRateValidatorTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-094 | S5-R16 | Phase 2; Phase 1 | API | `TechnicianPayLaborRateFilter`, `IsTechnicianPayLaborRateValidator`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayLaborRateFilterTest`, `IsTechnicianPayLaborRateValidatorTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-095 | S5-R17 | Phase 2; Phase 1 | API | `TechnicianPayLaborRateFilter`, `IsTechnicianPayLaborRateValidator`; `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator` | `TechnicianPayLaborRateFilterTest`, `IsTechnicianPayLaborRateValidatorTest`; `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest` | Built |
+-| FR-096 | S5-R18 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-097 | S5-R19 | Phase 2 | API | `ValidReportScope`, `DbalTechnicianPayReportQueryRepository` | `ValidReportScopeValidatorTest`, `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-098 | S5-R20 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-099 | S5-R21 | Phase 4 | App | `useFilterUrlSync.ts`, `useReportFilters.ts`; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `useFilterUrlSync.spec.ts`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-100 | S5-N1 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-101 | S5-N2 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-102 | S5-N3 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-103 | S5-N4 | Phase 4 | App | `DateRangePanel.vue`; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `DateRangePanel.spec.ts`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-104 | S5-N5 | Phase 4 | App | `useTechnicianPaySelections.ts`; `TechnicianPayReport.vue` | `useTechnicianPaySelections.spec.ts`; `TechnicianPayReport.spec.ts` | Built |
+-| FR-105 | S5-N6 | Phase 4 | App | `useFilterUrlSync.ts`, `useReportFilters.ts`; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `useFilterUrlSync.spec.ts`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-106 | S5-E1 | Phase 4 | App | `useTechnicianPaySelections.ts` | `useTechnicianPaySelections.spec.ts` | Built |
+-| FR-107 | S5-E2 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts`; `useTechnicianPaySelections.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts`; `useTechnicianPaySelections.spec.ts` | Built |
+-| FR-108 | S5-E3 | Phase 4 | App | `TechnicianPayFilterBand.vue`, `useFilterBandWrap.ts` | `TechnicianPayFilterBand.spec.ts`, `useFilterBandWrap.spec.ts` | Built |
+-| FR-109 | S5-E4 | Phase 2 | API | `TechnicianPayLaborRateFilter`, `IsTechnicianPayLaborRateValidator` | `TechnicianPayLaborRateFilterTest`, `IsTechnicianPayLaborRateValidatorTest` | Built |
+-| FR-110 | S5-E5 | Phase 2 | API | `TechnicianPayLaborRateFilter`, `IsTechnicianPayLaborRateValidator` | `TechnicianPayLaborRateFilterTest`, `IsTechnicianPayLaborRateValidatorTest` | Built |
+-| FR-111 | S6-R1 | Phase 4 | App | `TechnicianPayTechnicianRow.vue`; `useTechnicianPayExpansion.ts` | `TechnicianPayTechnicianRow.spec.ts`; `useTechnicianPayExpansion.spec.ts` | Built |
+-| FR-112 | S6-R2 | Phase 4 | App | `TechnicianPayHeaderRow.vue`; `useTechnicianPayExpansion.ts` | `TechnicianPayHeaderRow.spec.ts`; `useTechnicianPayExpansion.spec.ts` | Built |
++| FR-060 | S4-R18 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-061 | S4-R19 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-062 | S4-R20 | Phase 1 | API | `TechnicianProductionReportAssembler` | `TechnicianProductionParityTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
++| FR-063 | S4-R21 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-064 | S4-N1 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-065 | S4-E1 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-066 | S4-E2 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-067 | S4-E3 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-068 | S4-E4 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-069 | S4-E5 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-069a | S4-E5a | Phase 1 | API | `RemoveTechnicianFromOpenLinesOnStaffDeletedSubscriber`, `LineTechnicianRepository` | `DeletedTechnicianRosterTest`, `LineTechnicianRepositoryRemoveStaffFromOpenLinesTest` | Built, except for a lead technician |
++| FR-069b | S4-E5b | Phase 1 | API | `TechnicianProductionReportAssembler` | `TechnicianProductionDeletedRosterShareTest` | Built |
++| FR-070 | S4-E6 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-071 | S4-E7 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-072 | S4-E8 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-073 | S4-E9 | Phase 1 | API | `DbalInvoiceLineLaborAdjustmentQueryRepository`, `TechnicianProductionReportAssembler` | `DbalInvoiceLineLaborAdjustmentQueryRepositoryTest`, `TechnicianProductionInvoiceSharesInvariantTest` | Built |
++| FR-074 | S4-E10 | Phase 1 | API | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-075 | S4-E11 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-076 | S5-R1 | Phase 4 | App | `TechnicianProductionFilterBand.vue`, `useFilterBandWrap.ts`; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `TechnicianProductionFilterBand.spec.ts`, `useFilterBandWrap.spec.ts`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-077 | S5-R2 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-078 | S5-R2a | Phase 4 | App | `DateRangePanel.vue`; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `DateRangePanel.spec.ts`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-079 | S5-R3 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-080 | S5-R4 | Phase 2; Phase 4 | API; App | `TechnicianProductionRequestRules`, request DTOs; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `TechnicianProductionRequestRulesTest`, `TechnicianProductionGroupedReportControllerTest`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-081 | S5-R5 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-082 | S5-R6 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-083 | S5-R7 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-084 | S5-R8 | Phase 4 | App | `useTechnicianProductionSelections.ts`; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionSelections.spec.ts`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-085 | S5-R8a | Phase 4 | App | `useTechnicianProductionSelections.ts` | `useTechnicianProductionSelections.spec.ts` | Built |
++| FR-086 | S5-R9 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-087 | S5-R10 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-088 | S5-R11 | Phase 4 | App | `useTechnicianProductionSelections.ts` | `useTechnicianProductionSelections.spec.ts` | Built |
++| FR-089 | S5-R12 | Phase 2; Phase 4 | API; App | `TechnicianProductionLaborRateFilter`, `IsTechnicianProductionLaborRateValidator`; `useTechnicianProductionSelections.ts` | `TechnicianProductionLaborRateFilterTest`, `IsTechnicianProductionLaborRateValidatorTest`; `useTechnicianProductionSelections.spec.ts` | Built |
++| FR-090 | S5-R13 | Phase 2 | API | `TechnicianProductionLaborRateFilter`, `IsTechnicianProductionLaborRateValidator` | `TechnicianProductionLaborRateFilterTest`, `IsTechnicianProductionLaborRateValidatorTest` | Built |
++| FR-091 | S5-R14 | Phase 2; Phase 1 | API | `TechnicianProductionLaborRateFilter`, `IsTechnicianProductionLaborRateValidator`; `DbalTechnicianProductionReportQueryRepository` | `TechnicianProductionLaborRateFilterTest`, `IsTechnicianProductionLaborRateValidatorTest`; `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-092 | S5-R14a | Phase 2; Phase 1 | API | `TechnicianProductionLaborRateFilter`, `IsTechnicianProductionLaborRateValidator`; `DbalTechnicianProductionReportQueryRepository` | `TechnicianProductionLaborRateFilterTest`, `IsTechnicianProductionLaborRateValidatorTest`; `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-093 | S5-R15 | Phase 2; Phase 1 | API | `TechnicianProductionLaborRateFilter`, `IsTechnicianProductionLaborRateValidator`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionLaborRateFilterTest`, `IsTechnicianProductionLaborRateValidatorTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-094 | S5-R16 | Phase 2; Phase 1 | API | `TechnicianProductionLaborRateFilter`, `IsTechnicianProductionLaborRateValidator`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionLaborRateFilterTest`, `IsTechnicianProductionLaborRateValidatorTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-095 | S5-R17 | Phase 2; Phase 1 | API | `TechnicianProductionLaborRateFilter`, `IsTechnicianProductionLaborRateValidator`; `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator` | `TechnicianProductionLaborRateFilterTest`, `IsTechnicianProductionLaborRateValidatorTest`; `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest` | Built |
++| FR-096 | S5-R18 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-097 | S5-R19 | Phase 2 | API | `ValidReportScope`, `DbalTechnicianProductionReportQueryRepository` | `ValidReportScopeValidatorTest`, `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-098 | S5-R20 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-099 | S5-R21 | Phase 4 | App | `useFilterUrlSync.ts`, `useReportFilters.ts`; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `useFilterUrlSync.spec.ts`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-100 | S5-N1 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-101 | S5-N2 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-102 | S5-N3 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-103 | S5-N4 | Phase 4 | App | `DateRangePanel.vue`; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `DateRangePanel.spec.ts`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-104 | S5-N5 | Phase 4 | App | `useTechnicianProductionSelections.ts`; `TechnicianProductionReport.vue` | `useTechnicianProductionSelections.spec.ts`; `TechnicianProductionReport.spec.ts` | Built |
++| FR-105 | S5-N6 | Phase 4 | App | `useFilterUrlSync.ts`, `useReportFilters.ts`; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `useFilterUrlSync.spec.ts`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-106 | S5-E1 | Phase 4 | App | `useTechnicianProductionSelections.ts` | `useTechnicianProductionSelections.spec.ts` | Built |
++| FR-107 | S5-E2 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts`; `useTechnicianProductionSelections.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts`; `useTechnicianProductionSelections.spec.ts` | Built |
++| FR-108 | S5-E3 | Phase 4 | App | `TechnicianProductionFilterBand.vue`, `useFilterBandWrap.ts` | `TechnicianProductionFilterBand.spec.ts`, `useFilterBandWrap.spec.ts` | Built |
++| FR-109 | S5-E4 | Phase 2 | API | `TechnicianProductionLaborRateFilter`, `IsTechnicianProductionLaborRateValidator` | `TechnicianProductionLaborRateFilterTest`, `IsTechnicianProductionLaborRateValidatorTest` | Built |
++| FR-110 | S5-E5 | Phase 2 | API | `TechnicianProductionLaborRateFilter`, `IsTechnicianProductionLaborRateValidator` | `TechnicianProductionLaborRateFilterTest`, `IsTechnicianProductionLaborRateValidatorTest` | Built |
++| FR-111 | S6-R1 | Phase 4 | App | `TechnicianProductionTechnicianRow.vue`; `useTechnicianProductionExpansion.ts` | `TechnicianProductionTechnicianRow.spec.ts`; `useTechnicianProductionExpansion.spec.ts` | Built |
++| FR-112 | S6-R2 | Phase 4 | App | `TechnicianProductionHeaderRow.vue`; `useTechnicianProductionExpansion.ts` | `TechnicianProductionHeaderRow.spec.ts`; `useTechnicianProductionExpansion.spec.ts` | Built |
++| FR-112a | S6-R2a | Phases 2, 4 | API, App | `TechnicianProductionLinesQueryHandler`; `useTechnicianProductionLines.ts` | `TechnicianProductionLinesControllerTest`; `useTechnicianProductionLines.spec.ts` | Built |
++| FR-112b | S6-R2b | Phases 2, 4 | API, App | `TechnicianProductionAllLinesQueryHandler`; `useTechnicianProductionExpansion.ts` | `TechnicianProductionLinesControllerTest`; `useTechnicianProductionExpansion.spec.ts` | Built up to 10,000 lines; above that, not on the branch yet |
+@@ -703,94 +733,98 @@
+-| FR-116 | S6-R6 | Phase 2 | API | `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-117 | S6-R7 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-118 | S6-R8 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-119 | S6-R9 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-120 | S6-R9a | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-121 | S6-R10 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `technicianPayCells.ts`, `technicianPayFormat.ts` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `technicianPayCells.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-122 | S6-R11 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `technicianPayCells.ts`, `technicianPayFormat.ts` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `technicianPayCells.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-123 | S6-R12 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `technicianPayCells.ts`, `technicianPayFormat.ts` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `technicianPayCells.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-124 | S6-R13 | Phase 4 | App | `TechnicianPayTechnicianRow.vue`; `TechnicianPayLineRow.vue` | `TechnicianPayTechnicianRow.spec.ts`; `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-125 | S6-R14 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-126 | S6-R14a | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `TechnicianPayLineRow.vue` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-127 | S6-R15 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-128 | S6-R15a | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-129 | S6-R16 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-130 | S6-R17 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-131 | S6-R18 | Phases 1, 4 | API, App | `TechnicianPayReportReader`, `TechnicianPayReport.vue` | Measurement (Section 9) | Built |
+-| FR-132 | S6-N1a | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-133 | S6-N2 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-134 | S6-N3 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-135 | S6-N3a | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-136 | S6-N4 | Phase 4 | App | `TechnicianPayLineRow.vue` | `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-137 | S6-N5 | Phase 1; Phase 4 | API; App | `TechnicianPayReportAssembler`, `TechnicianPayMetricsCalculator`; `technicianPayCells.ts`, `technicianPayFormat.ts`; `TechnicianPayLineRow.vue` | `TechnicianPayGroupedReportQueryHandlerTest`, `TechnicianPayMetricsCalculatorTest`; `technicianPayCells.spec.ts`, `technicianPayFormat.spec.ts`; `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-138 | S6-N6 | Phase 1; Phase 4 | API; App | `DbalTechnicianPayReportQueryRepository`; `TechnicianPayLineRow.vue` | `DbalTechnicianPayReportQueryRepositoryTest`; `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-139 | S6-E1 | Phase 4 | App | `useTechnicianPayExpansion.ts` | `useTechnicianPayExpansion.spec.ts` | Built |
+-| FR-140 | S7-R1 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts` | Built |
+-| FR-141 | S7-R2 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts` | Built |
+-| FR-142 | S7-R3 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts` | Built |
+-| FR-143 | S7-R4 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts` | Built |
+-| FR-144 | S7-R5 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts` | Built |
+-| FR-145 | S7-R6 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts` | Built |
+-| FR-146 | S7-R7 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts`; `TechnicianPayReport.vue` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts`; `TechnicianPayReport.spec.ts` | Built |
+-| FR-147 | S7-R8 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts`; `TechnicianPayReport.vue` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts`; `TechnicianPayReport.spec.ts` | Built |
+-| FR-148 | S7-R9 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts`; `TechnicianPayReport.vue` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts`; `TechnicianPayReport.spec.ts` | Built |
+-| FR-149 | S7-R10 | Phase 4 | App | `technicianPayColumns.ts`, `useTpTableAreaWidth.ts` | `technicianPayColumns.spec.ts`, `useTpTableAreaWidth.spec.ts` | Built |
+-| FR-150 | S7-R11 | Phase 4 | App | `technicianPayColumns.ts`, `useTpTableAreaWidth.ts` | `technicianPayColumns.spec.ts`, `useTpTableAreaWidth.spec.ts` | Built |
+-| FR-151 | S7-R12 | Phase 4 | App | `technicianPayColumns.ts`, `useTpTableAreaWidth.ts` | `technicianPayColumns.spec.ts`, `useTpTableAreaWidth.spec.ts` | Built |
+-| FR-152 | S7-R13 | Phase 4; Phase 2 | App; API | `TechnicianPayHeaderRow.vue`; `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayHeaderRow.spec.ts`; `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-153 | S7-R14 | Phase 2 | API | `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-154 | S7-R15 | Phase 2 | API | `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-155 | S7-R16 | Phase 2 | API | `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-156 | S7-R17 | Phase 2 | API | `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-157 | S7-R18 | Phase 2 | API | `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-158 | S7-R19 | Phase 2 | API | `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-159 | S7-R20 | Phase 2 | API | `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-160 | S7-R21 | Phase 2 | API | `TechnicianPayRowSorter`, `TechnicianPaySortColumn`, `ReportNameOrder` | `TechnicianPayRowSorterTest`, `ReportNameOrderTest` | Built |
+-| FR-161 | S7-R22 | Phase 4 | App | `useTechnicianPayColumns.ts`, `technicianPayColumns.ts`; `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayColumns.spec.ts`, `technicianPayColumns.spec.ts`; `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-162 | S7-R23 | Phase 4 | App | `technicianPayColumns.ts`, `useTpTableAreaWidth.ts`; `useTechnicianPayColumns.ts` | `technicianPayColumns.spec.ts`, `useTpTableAreaWidth.spec.ts`; `useTechnicianPayColumns.spec.ts` | Built |
+-| FR-163 | S7-R24 | Phase 4 | App | `technicianPayColumns.ts`, `useTpTableAreaWidth.ts`; `useTechnicianPayColumns.ts` | `technicianPayColumns.spec.ts`, `useTpTableAreaWidth.spec.ts`; `useTechnicianPayColumns.spec.ts` | Built |
+-| FR-164 | S7-R25 | Phase 4 | App | `technicianPayColumns.ts`, `useTpTableAreaWidth.ts`; `useTechnicianPayColumns.ts` | `technicianPayColumns.spec.ts`, `useTpTableAreaWidth.spec.ts`; `useTechnicianPayColumns.spec.ts` | Built |
+-| FR-165 | S7-N1 | Phase 4 | App | `technicianPayColumns.ts`, `useTpTableAreaWidth.ts` | `technicianPayColumns.spec.ts`, `useTpTableAreaWidth.spec.ts` | Built |
+-| FR-166 | S8-R1 | Phase 3 | App | `useTechnicianPayExport.ts` | `useTechnicianPayExport.spec.ts` | Built |
+-| FR-167 | S8-R2 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-168 | S8-R3 | Phase 3 | App; API | `useTechnicianPayExport.ts`; `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `useTechnicianPayExport.spec.ts`; `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-169 | S8-R4 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-170 | S8-R4a | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-171 | S8-R5 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-172 | S8-R6 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-173 | S8-R7 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-174 | S8-R8 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-175 | S8-R9 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-176 | S8-R10 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-177 | S8-R11 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-178 | S8-R12 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-179 | S8-R13 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-180 | S8-R14 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig`; `ReportPdfPageSize` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest`; `ReportPdfPageSizeTest` | Built |
+-| FR-181 | S8-R15 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-182 | S8-R16 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-183 | S8-R17 | Phase 3 | API | `TechnicianPayExportQueryHandler`, `TechnicianPayExportTableBuilder`, `technician-pay.html.twig` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-184 | S8-R18 | Phase 3 | API, App; App | `TechnicianPayExportFormat`, `technicianPayFormat.ts`; `useTechnicianPayExport.ts` | `TechnicianPayExportFormatTest`, `technicianPayFormat.spec.ts`; `useTechnicianPayExport.spec.ts` | Built |
+-| FR-185 | S8-R19 | Phase 3 | App | `useTechnicianPayExport.ts` | `useTechnicianPayExport.spec.ts` | Built |
+-| FR-186 | S8-R20 | Phase 3 | App | `useTechnicianPayExport.ts` | `useTechnicianPayExport.spec.ts` | Built |
+-| FR-187 | S8-N1 | Phase 3 | App | `useTechnicianPayExport.ts` | `useTechnicianPayExport.spec.ts` | Built |
+-| FR-188 | S8-N2 | Phase 3 | API; App | `TechnicianPayExportQueryHandler`, `ReportExportTooLargeError`; `useTechnicianPayExport.ts` | `TechnicianPayExportQueryHandlerTest`, `ReportExportTooLargeErrorTest`; `useTechnicianPayExport.spec.ts` | Built |
+-| FR-189 | S8-N3 | Phase 3 | API; App | `TechnicianPayExportQueryHandler`, `ReportExportTooLargeError`; `useTechnicianPayExport.ts` | `TechnicianPayExportQueryHandlerTest`, `ReportExportTooLargeErrorTest`; `useTechnicianPayExport.spec.ts` | Built |
+-| FR-190 | S8 error handling | Phase 3 | App | `useTechnicianPayExport.ts` | `useTechnicianPayExport.spec.ts` | Built |
+-| FR-191 | S9-R1 | Phase 4 | App | `TechnicianPayReport.vue` | `TechnicianPayReport.spec.ts` | Built |
+-| FR-192 | S9-R2 | Phase 4 | App | `TechnicianPayReport.vue` | `TechnicianPayReport.spec.ts` | Built |
+-| FR-193 | S9-R3 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-194 | S9-R4 | Phase 2 | API | `ValidReportScope`, `DbalTechnicianPayReportQueryRepository` | `ValidReportScopeValidatorTest`, `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-195 | S9-R5 | Phase 4 | App | `useTechnicianPayFilters.ts`, `technicianPayFilterDefs.ts` | `useTechnicianPayFilters.spec.ts`, `technicianPayFilterDefs.spec.ts` | Built |
+-| FR-196 | S9-R6 | Phase 4 | App | `useTechnicianPaySelections.ts` | `useTechnicianPaySelections.spec.ts` | Built |
+-| FR-197 | S9-R7 | Phase 4 | App | `queries.ts`; `TechnicianPayReport.vue` | `TechnicianPayReport.spec.ts` | Built |
+-| FR-198 | S9-N1 | Phase 2 | API | `TechnicianPayHoursBasisGate` | `TechnicianPayHoursBasisGateTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-199 | S9-N2 | Phase 2 | API | `TechnicianPayRequestRules`, request DTOs | `TechnicianPayRequestRulesTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| FR-200 | S9-E1 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-201 | S9-E2 | Phase 1 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| FR-202 | S9 error handling | Phase 4 | App | `axios.ts`, `TechnicianPayReport.vue` | `TechnicianPayReport.spec.ts` | Built |
+-| FR-203 | S10-R1 | Phase 4 | App | `app.scss`; `TechnicianPayReport.vue` styles, `Reporting.vue` | Manual check, light and dark | Built |
+-| FR-204 | S10-R2 | Phase 4 | App | `app.scss`; `TechnicianPayReport.vue` styles, `Reporting.vue` | Manual check, light and dark | Built |
+-| FR-205 | S10-R3 | Phase 4 | App | `app.scss`; `TechnicianPayFilterBand.vue`, `useFilterBandWrap.ts` | Manual check, light and dark; `TechnicianPayFilterBand.spec.ts`, `useFilterBandWrap.spec.ts` | Built |
+-| FR-206 | S10-R4 | Phase 4 | App | `app.scss`; `TechnicianPayReport.vue` styles, `Reporting.vue` | Manual check, light and dark | Built |
+-| FR-207 | S10-R5 | Phase 4 | App | `technicianPayCells.ts`, `technicianPayFormat.ts` | `technicianPayCells.spec.ts`, `technicianPayFormat.spec.ts` | Built |
+-| FR-208 | S10-R6 | Phase 4 | App | `TechnicianPayTechnicianRow.vue`; `TechnicianPayLineRow.vue` | `TechnicianPayTechnicianRow.spec.ts`; `TechnicianPayLineRow.spec.ts` | Built |
+-| FR-209 | S10-N1 | Phase 4 | App | `TechnicianPayFilterBand.vue`, `useFilterBandWrap.ts` | `TechnicianPayFilterBand.spec.ts`, `useFilterBandWrap.spec.ts` | Built |
++| FR-116 | S6-R6 | Phase 2 | API | `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-117 | S6-R7 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-118 | S6-R8 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-119 | S6-R9 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-120 | S6-R9a | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-121 | S6-R10 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `technicianProductionCells.ts`, `technicianProductionFormat.ts` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `technicianProductionCells.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-122 | S6-R11 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `technicianProductionCells.ts`, `technicianProductionFormat.ts` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `technicianProductionCells.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-123 | S6-R12 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `technicianProductionCells.ts`, `technicianProductionFormat.ts` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `technicianProductionCells.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-124 | S6-R13 | Phase 4 | App | `TechnicianProductionTechnicianRow.vue`; `TechnicianProductionLineRow.vue` | `TechnicianProductionTechnicianRow.spec.ts`; `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-125 | S6-R14 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-126 | S6-R14a | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `TechnicianProductionLineRow.vue` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-127 | S6-R15 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-128 | S6-R15a | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-129 | S6-R16 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-130 | S6-R17 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-131 | S6-R18 | Phases 1, 4 | API, App | `TechnicianProductionReportReader`, `TechnicianProductionReport.vue` | Measurement (Section 9) | Built |
++| FR-131a | S6-R18a | Phases 2, 4 | API, App | `TechnicianProductionAllLinesQueryHandler` | Measurement (Section 9) | Built |
++| FR-131b | S6-R18b | Phase 4 | App | `useTechnicianProductionExpansion.ts`, `useTechnicianProductionLines.ts` | `useTechnicianProductionExpansion.spec.ts`, Measurement (Section 9) | Not on the branch yet |
++| FR-131c | Story 6 error handling | Phase 4 | App | `TechnicianProductionLinesStatusRow.vue` | `TechnicianProductionLinesStatusRow.spec.ts` | Built |
++| FR-132 | S6-N1a | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-133 | S6-N2 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-134 | S6-N3 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-135 | S6-N3a | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-136 | S6-N4 | Phase 4 | App | `TechnicianProductionLineRow.vue` | `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-137 | S6-N5 | Phase 1; Phase 4 | API; App | `TechnicianProductionReportAssembler`, `TechnicianProductionMetricsCalculator`; `technicianProductionCells.ts`, `technicianProductionFormat.ts`; `TechnicianProductionLineRow.vue` | `TechnicianProductionGroupedReportQueryHandlerTest`, `TechnicianProductionMetricsCalculatorTest`; `technicianProductionCells.spec.ts`, `technicianProductionFormat.spec.ts`; `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-138 | S6-N6 | Phase 1; Phase 4 | API; App | `DbalTechnicianProductionReportQueryRepository`; `TechnicianProductionLineRow.vue` | `DbalTechnicianProductionReportQueryRepositoryTest`; `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-139 | S6-E1 | Phase 4 | App | `useTechnicianProductionExpansion.ts` | `useTechnicianProductionExpansion.spec.ts` | Built |
++| FR-140 | S7-R1 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts` | Built |
++| FR-141 | S7-R2 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts` | Built |
++| FR-142 | S7-R3 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts` | Built |
++| FR-143 | S7-R4 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts` | Built |
++| FR-144 | S7-R5 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts` | Built |
++| FR-145 | S7-R6 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts` | Built |
++| FR-146 | S7-R7 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts`; `TechnicianProductionReport.vue` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts`; `TechnicianProductionReport.spec.ts` | Built |
++| FR-147 | S7-R8 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts`; `TechnicianProductionReport.vue` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts`; `TechnicianProductionReport.spec.ts` | Built |
++| FR-148 | S7-R9 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts`; `TechnicianProductionReport.vue` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts`; `TechnicianProductionReport.spec.ts` | Built |
++| FR-149 | S7-R10 | Phase 4 | App | `technicianProductionColumns.ts`, `useTpTableAreaWidth.ts` | `technicianProductionColumns.spec.ts`, `useTpTableAreaWidth.spec.ts` | Built |
++| FR-150 | S7-R11 | Phase 4 | App | `technicianProductionColumns.ts`, `useTpTableAreaWidth.ts` | `technicianProductionColumns.spec.ts`, `useTpTableAreaWidth.spec.ts` | Built |
++| FR-151 | S7-R12 | Phase 4 | App | `technicianProductionColumns.ts`, `useTpTableAreaWidth.ts` | `technicianProductionColumns.spec.ts`, `useTpTableAreaWidth.spec.ts` | Built |
++| FR-152 | S7-R13 | Phase 4; Phase 2 | App; API | `TechnicianProductionHeaderRow.vue`; `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionHeaderRow.spec.ts`; `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-153 | S7-R14 | Phase 2 | API | `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-154 | S7-R15 | Phase 2 | API | `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-155 | S7-R16 | Phase 2 | API | `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-156 | S7-R17 | Phase 2 | API | `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-157 | S7-R18 | Phase 2 | API | `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-158 | S7-R19 | Phase 2 | API | `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-159 | S7-R20 | Phase 2 | API | `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-160 | S7-R21 | Phase 2 | API | `TechnicianProductionRowSorter`, `TechnicianProductionSortColumn`, `ReportNameOrder` | `TechnicianProductionRowSorterTest`, `ReportNameOrderTest` | Built |
++| FR-161 | S7-R22 | Phase 4 | App | `useTechnicianProductionColumns.ts`, `technicianProductionColumns.ts`; `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionColumns.spec.ts`, `technicianProductionColumns.spec.ts`; `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-162 | S7-R23 | Phase 4 | App | `technicianProductionColumns.ts`, `useTpTableAreaWidth.ts`; `useTechnicianProductionColumns.ts` | `technicianProductionColumns.spec.ts`, `useTpTableAreaWidth.spec.ts`; `useTechnicianProductionColumns.spec.ts` | Built |
++| FR-163 | S7-R24 | Phase 4 | App | `technicianProductionColumns.ts`, `useTpTableAreaWidth.ts`; `useTechnicianProductionColumns.ts` | `technicianProductionColumns.spec.ts`, `useTpTableAreaWidth.spec.ts`; `useTechnicianProductionColumns.spec.ts` | Built |
++| FR-164 | S7-R25 | Phase 4 | App | `technicianProductionColumns.ts`, `useTpTableAreaWidth.ts`; `useTechnicianProductionColumns.ts` | `technicianProductionColumns.spec.ts`, `useTpTableAreaWidth.spec.ts`; `useTechnicianProductionColumns.spec.ts` | Built |
++| FR-165 | S7-N1 | Phase 4 | App | `technicianProductionColumns.ts`, `useTpTableAreaWidth.ts` | `technicianProductionColumns.spec.ts`, `useTpTableAreaWidth.spec.ts` | Built |
++| FR-166 | S8-R1 | Phase 3 | App | `useTechnicianProductionExport.ts` | `useTechnicianProductionExport.spec.ts` | Built |
++| FR-167 | S8-R2 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-168 | S8-R3 | Phase 3 | App; API | `useTechnicianProductionExport.ts`; `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `useTechnicianProductionExport.spec.ts`; `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-169 | S8-R4 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-170 | S8-R4a | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-171 | S8-R5 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-172 | S8-R6 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-173 | S8-R7 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-174 | S8-R8 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-175 | S8-R9 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-176 | S8-R10 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-177 | S8-R11 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-178 | S8-R12 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-179 | S8-R13 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-180 | S8-R14 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig`; `ReportPdfPageSize` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest`; `ReportPdfPageSizeTest` | Built |
++| FR-181 | S8-R15 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-182 | S8-R16 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-183 | S8-R17 | Phase 3 | API | `TechnicianProductionExportQueryHandler`, `TechnicianProductionExportTableBuilder`, `technician-production.html.twig` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-184 | S8-R18 | Phase 3 | API, App; App | `TechnicianProductionExportFormat`, `technicianProductionFormat.ts`; `useTechnicianProductionExport.ts` | `TechnicianProductionExportFormatTest`, `technicianProductionFormat.spec.ts`; `useTechnicianProductionExport.spec.ts` | Built |
++| FR-185 | S8-R19 | Phase 3 | App | `useTechnicianProductionExport.ts` | `useTechnicianProductionExport.spec.ts` | Built |
++| FR-186 | S8-R20 | Phase 3 | App | `useTechnicianProductionExport.ts` | `useTechnicianProductionExport.spec.ts` | Built |
++| FR-187 | S8-N1 | Phase 3 | App | `useTechnicianProductionExport.ts` | `useTechnicianProductionExport.spec.ts` | Built |
++| FR-188 | S8-N2 | Phase 3 | API; App | `TechnicianProductionExportQueryHandler`, `ReportExportTooLargeError`; `useTechnicianProductionExport.ts` | `TechnicianProductionExportQueryHandlerTest`, `ReportExportTooLargeErrorTest`; `useTechnicianProductionExport.spec.ts` | Built |
++| FR-189 | S8-N3 | Phase 3 | API; App | `TechnicianProductionExportQueryHandler`, `ReportExportTooLargeError`; `useTechnicianProductionExport.ts` | `TechnicianProductionExportQueryHandlerTest`, `ReportExportTooLargeErrorTest`; `useTechnicianProductionExport.spec.ts` | Built |
++| FR-190 | S8 error handling | Phase 3 | App | `useTechnicianProductionExport.ts` | `useTechnicianProductionExport.spec.ts` | Built |
++| FR-191 | S9-R1 | Phase 4 | App | `TechnicianProductionReport.vue` | `TechnicianProductionReport.spec.ts` | Built |
++| FR-192 | S9-R2 | Phase 4 | App | `TechnicianProductionReport.vue` | `TechnicianProductionReport.spec.ts` | Built |
++| FR-193 | S9-R3 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-194 | S9-R4 | Phase 2 | API | `ValidReportScope`, `DbalTechnicianProductionReportQueryRepository` | `ValidReportScopeValidatorTest`, `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-195 | S9-R5 | Phase 4 | App | `useTechnicianProductionFilters.ts`, `technicianProductionFilterDefs.ts` | `useTechnicianProductionFilters.spec.ts`, `technicianProductionFilterDefs.spec.ts` | Built |
++| FR-196 | S9-R6 | Phase 4 | App | `useTechnicianProductionSelections.ts` | `useTechnicianProductionSelections.spec.ts` | Built |
++| FR-197 | S9-R7 | Phase 4 | App | `queries.ts`; `TechnicianProductionReport.vue` | `TechnicianProductionReport.spec.ts` | Built |
++| FR-198 | S9-N1 | Phase 2 | API | `TechnicianProductionHoursBasisGate` | `TechnicianProductionHoursBasisGateTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-199 | S9-N2 | Phase 2 | API | `TechnicianProductionRequestRules`, request DTOs | `TechnicianProductionRequestRulesTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| FR-199a | S9-N3 | Phase 2 | API | `concurrency_limit.yaml`, `ConcurrencyLimitSubscriber` | `TechnicianProductionConcurrencyGroupsTest` | Built |
++| FR-200 | S9-E1 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-201 | S9-E2 | Phase 1 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| FR-202 | S9 error handling | Phase 4 | App | `axios.ts`, `TechnicianProductionReport.vue` | `TechnicianProductionReport.spec.ts` | Built |
++| FR-203 | S10-R1 | Phase 4 | App | `app.scss`; `TechnicianProductionReport.vue` styles, `Reporting.vue` | Manual check, light and dark | Built |
++| FR-204 | S10-R2 | Phase 4 | App | `app.scss`; `TechnicianProductionReport.vue` styles, `Reporting.vue` | Manual check, light and dark | Built |
++| FR-205 | S10-R3 | Phase 4 | App | `app.scss`; `TechnicianProductionFilterBand.vue`, `useFilterBandWrap.ts` | Manual check, light and dark; `TechnicianProductionFilterBand.spec.ts`, `useFilterBandWrap.spec.ts` | Built |
++| FR-206 | S10-R4 | Phase 4 | App | `app.scss`; `TechnicianProductionReport.vue` styles, `Reporting.vue` | Manual check, light and dark | Built |
++| FR-207 | S10-R5 | Phase 4 | App | `technicianProductionCells.ts`, `technicianProductionFormat.ts` | `technicianProductionCells.spec.ts`, `technicianProductionFormat.spec.ts` | Built |
++| FR-208 | S10-R6 | Phase 4 | App | `TechnicianProductionTechnicianRow.vue`; `TechnicianProductionLineRow.vue` | `TechnicianProductionTechnicianRow.spec.ts`; `TechnicianProductionLineRow.spec.ts` | Built |
++| FR-209 | S10-N1 | Phase 4 | App | `TechnicianProductionFilterBand.vue`, `useFilterBandWrap.ts` | `TechnicianProductionFilterBand.spec.ts`, `useFilterBandWrap.spec.ts` | Built |
+@@ -821,7 +855,7 @@
+-| NFR-001 | S2-R13 | Phases 1, 6 | API, App | `DbalTechnicianPayReportQueryRepository`, `ListLineBillableAmountsQueryHandler` | Measurement (Section 9) | Built; repeat after merge |
+-| NFR-002 | S6-R18 | Phases 4, 6 | App | `TechnicianPayReport.vue` | Measurement (Section 9) | Built; repeat after merge |
+-| NFR-003 | S8-N2, S8-N3 | Phase 3 | API | `TechnicianPayExportFormat`, `TechnicianPayExportQueryHandler` | `TechnicianPayExportQueryHandlerTest`, `TechnicianPayGroupedReportControllerTest` | Built |
+-| NFR-004 | S5-R4, S9-N2 | Phase 2 | API | `TechnicianPayRequestRules` | `TechnicianPayRequestRulesTest` | Built |
+-| NFR-005 | S9-R4, S4-E7, S9-E2 | Phases 1, 2, 5 | API | `DbalTechnicianPayReportQueryRepository` | `DbalTechnicianPayReportQueryRepositoryTest` | Built |
+-| NFR-006 | S1-N1, S9-N1 | Phase 2 | API | Route permission, `TechnicianPayHoursBasisGate` | `TechnicianPayGroupedReportControllerTest` | Built |
+-| NFR-007 | PRD section 2 | Phase 6 | All | No migration on the branch | File check | Built |
++| NFR-001 | S2-R13 | Phases 1, 6 | API, App | `DbalTechnicianProductionReportQueryRepository`, `ListLineBillableAmountsQueryHandler` | Measurement (Section 9) | Built; repeat after merge |
++| NFR-002 | S6-R18 | Phases 4, 6 | App | `TechnicianProductionReport.vue` | Measurement (Section 9) | Built; repeat after merge |
++| NFR-003 | S8-N2, S8-N3 | Phase 3 | API | `TechnicianProductionExportFormat`, `TechnicianProductionExportQueryHandler` | `TechnicianProductionExportQueryHandlerTest`, `TechnicianProductionGroupedReportControllerTest` | Built |
++| NFR-004 | S5-R4, S9-N2 | Phase 2 | API | `TechnicianProductionRequestRules` | `TechnicianProductionRequestRulesTest` | Built |
++| NFR-005 | S9-R4, S4-E7, S9-E2 | Phases 1, 2, 5 | API | `DbalTechnicianProductionReportQueryRepository` | `DbalTechnicianProductionReportQueryRepositoryTest` | Built |
++| NFR-006 | S1-N1, S9-N1 | Phase 2 | API | Route permission, `TechnicianProductionHoursBasisGate` | `TechnicianProductionGroupedReportControllerTest` | Built |
++| NFR-007 | PRD section 2 | Phase 6 | All | Report routes are read only | File check | Built |

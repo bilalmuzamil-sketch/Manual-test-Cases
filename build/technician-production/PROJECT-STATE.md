@@ -141,3 +141,7 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - QA lead's yes 26 Dec 2026. Written: S6-39 C10008146, S6-40 C10008147, S6-41 C10008148, S6-42 C10008149, S9-11 C10008150, S9-12 C10008151, S11-27 C10008152, S4-35 C10008153, S4-36 C10008154; run 90 now 338, all nine assigned to user 6; C10006198 and C10006351 got one set-up line (switch on for the new organization), run on their latest version; folder note 12/26/2026; photographs compared, nothing lost (`tms-2026-12-26-switch/`).
 - Questions 27-30 on Chris's page, read back equal (`questions-2026-12-26/`); Chris told by Slack direct message the same day on the QA lead's order. C10006205 waits for 27, C10006320 for 29 (both stay in the run).
 - `authoring/FINAL-DRAFTS.json` is behind the live wording (the build verification session changed set-ups on 25 and 26 Dec): base any update of an existing test on the live text.
+
+## 26 Dec 2026, evening: Chris answered 28-30 (27 open); PRD v38, plan v4 - DRAFTS READY, WAITING FOR THE QA LEAD'S YES
+- Answers `po-answers-2026-12-26/`, check and drafts `source-check-2026-12-26b/` (3 changed, 6 new, 3 of the new held until Chris says the build has the change). `authoring/tp_lib.py` reads PRD v38.
+- The hourly check trig_01NwuUJz974nHUmkTpdiBpqA stays until question 27 is answered; watch also for Chris saying the two build changes are on QA.
