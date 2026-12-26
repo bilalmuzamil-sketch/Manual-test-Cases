@@ -188,3 +188,9 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
   Not on the QA site. When it gets there: switch on, check labels again, run everything again. The expected results read against it: no clash found (C10006261 says "one of the three", fine).
 - The staging sign-in ended about 15:00 UTC; the seven staging tests need a fresh "before" comparison right before the feature arrives (L0084).
 - QA lead, 26 Dec: "Start now, repeat the run when the new version arrives". Chris Ward asked in his chat (`questions/newversion-slack.txt`, proof `questions/newversion-evidence.txt`, log `build/slack-sent.jsonl`).
+
+## 26 Dec 2026: "is it fully build verified?" evidence compared with the tests (v26.50.1-9c5014a, read again at the end)
+- `build/testing-tools/seen_on_site.py`: 122 quoted screen texts in the READY tests; 30 (37 tests) were in no recording. Looked at on the site the same day (`probe/p172_texts.mjs` to `p176_lines.mjs`): all as written,
+  among them the empty-export message, the location-link line, Tech Hrs, the header and footer of the files, Clock Status, and the Forgotten tooltip on the report (C10006267, our S13755-19865 finished for it).
+- **Not seen:** C10006296 "Search locations" (needs more than 8 locations, the site has 4; the search box of technicians and labor rates was seen) and C10006372 (customer name with spaces around it).
+- Proven per KIND of set-up, not per test: each test's own names and figures are first built when the test is run.
