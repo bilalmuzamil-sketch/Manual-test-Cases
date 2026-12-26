@@ -1,0 +1,24 @@
+{
+ "case": "10005732",
+ "status": 5,
+ "defects": "SV-15020",
+ "lines": [
+  "**Failed at step 2 (Screenshot 1)** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. The phone number in the Ship To banner is cut in half.",
+  "- Fails against: Ship To PRD v42, S11-R5: \"Ship To prints as a full-width banner under the row: name · street · city line · phone, on both designs, on one line unless it is too long, then wrapping onto a second.\"",
+  "- What to set up: the older invoice design switched on, an invoice with another customer in Bill To and a Ship To with a phone number (invoice INV-S2-52713).",
+  "- **Step 2: print the invoice and look at the Ship To banner. The first line ends with \"(250) 555 -\" and \"0111\" stands on the next line. → Failed (Screenshot 1)**",
+  "- What changed: on the QA branch the same banner fitted on one line on 23 December. The banner has its box since then, so there is less room for the text.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-15020",
+  "- What to do: when the ticket is fixed, print the same invoice again. The phone number must stay in one piece."
+ ],
+ "pics": [
+  {
+   "src": "/home/user/Manual-test-Cases/build/ship-to/run70/tickets/phone-breaks-in-banner/10005732-print.png",
+   "title": "Step 2 · Staging, older invoice design: the phone number is cut in half",
+   "marks": [
+    "1654,940,214,54:bad:The number starts here",
+    "252,992,112,52:bad:Its last four digits are on the next line"
+   ]
+  }
+ ]
+}

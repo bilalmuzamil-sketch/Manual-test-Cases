@@ -1,0 +1,9 @@
+{
+ "id": 10005896,
+ "title": "A new work order that starts on the default Ship To logs no Ship To change",
+ "section_id": 10000182,
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039;, &#039;Work orders \u2192 Create &amp; Edit&#039; and access to the Work Order Log (the Roles screen shows no separate switch for it).</li><li>Have a customer created for this test, &#34;ST-S12-12 Shop&#34;, with a saved Ship To address &#34;ST-S12-12 Yard&#34; at 1212 Cawston Avenue, Kelowna, British Columbia V1Y 7E3 with no tax, set as its default Ship To, and an asset &#34;ST-S12-12 Unit&#34; with no Ship To of its own.</li></ul>",
+ "steps": "<ol><li>Create a new work order for &#34;ST-S12-12 Shop&#34; on asset &#34;ST-S12-12 Unit&#34; (work order ST-S12-12): click Work Orders in the top menu, then &#34;Create Work Order&#34;, pick the customer and the asset, then &#34;Save&#34;.</li><li>Expand the Customer card.</li><li>Open the Work Order Log from the work order&#039;s menu.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-S12-12 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The &#34;Ship To&#34; field reads &#34;ST-S12-12 Yard&#34;.</li></ul><p><strong>Step 3:</strong></p><ul><li>The log lists the work order&#039;s creation.</li><li>There is no &#34;Ship To changed&#34; entry: the starting Ship To is not a change.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 6
+}

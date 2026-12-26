@@ -36,3 +36,7 @@ Correction 24 Dec 14:38 UTC: the two red messages in Edit Asset ARE filed (SV-14
 
 24 Dec 15:28 UTC: SV-14861 widened (title, steps, second picture): the same STREET ("Already saved as …") is refused again after correcting it too, seen twice (ST-TS-7550, ST-TS-21942; `e2e/tests/65-street-after-refusal.spec.ts`), control saves, Edit Asset right. Reported by the QA lead. No test covers the street case yet.
 24 Dec 15:35 UTC: test 10007918 (same street) added to run 70, Failed with SV-14861; SV-14859 now also says that resting the mouse on the name shows nothing (second picture).
+
+## Staging, 26 Dec 2026
+| [SV-15020](https://shopview.atlassian.net/browse/SV-15020) | SV-13637 | The phone number in the invoice's Ship To banner breaks across two lines (modern with a long address, legacy with an ordinary one) | 10005730, 10005732 Failed |
+It was already in my picture of 23 Dec for 10005730 and was overlooked (Rule 178).

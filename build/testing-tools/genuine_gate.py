@@ -3,7 +3,7 @@
 
 Why (QA lead, 10 Dec 2026): "make sure that the defects you file should be real defects and not your mistakes ... create a strategy around
 them to protect repeating the same mistakes ... such mistakes can cost me my Job." 163 of our tickets since 1 Aug 2026 ended OBSOLETE; the 78
-with a stated reason fall into eleven causes C1–C11 (build/obsolete-review-2026-12-10/README.md). Each cause is one check below. Rule 140's six
+with a stated reason fall into eleven causes C1–C11 (build/obsolete-review-2026-12-10/README.md); C12 is Rule 178 (a fault in a test already passed on the QA branch). Each cause is one check below. Rule 140's six
 checks and Rule 143's comparison gate are folded in; finding_gate.py (instrument) and comparison_gate.py (two sides) are run when their files exist.
 
 Usage:  python3 genuine_gate.py --check <folder>      reads <folder>/GENUINE.json; exit 0 = may file, 1 = refused (every reason printed)
@@ -31,6 +31,8 @@ TEMPLATE = {
   "C8_not_a_test_gap": {"is_product_fault": None, "explain": "why this is the product misbehaving, not missing test data or route"},
   "C9_user_reachable": {"through_screen": None, "evidence": ""},
   "C11_feature_in_build": {"in_build": None, "evidence": "commit / build marker / code line showing the feature is in the build tested"},
+  "C12_passed_on_qa_before": {"passed_before": None, "which_result": "test number, date and build of my Passed result, or how I know there is none", "why_not_caught": "what its pictures show: overlooked / could not show there (why) / the test did not ask / changed since (what)",
+                              "checked_again_how": "fresh records, control, requirement read again", "reported_to_him": "when and where", "his_yes": "his words, only for a fault in a test I had passed before (Rule 178)"},
 }
 def need_text(x, n=15): return isinstance(x, str) and len(x.strip()) >= n and 'YYYY' not in x
 def check(folder):
@@ -107,6 +109,11 @@ def check(folder):
   if c.get('through_screen') is not True or not need_text(c.get('evidence', ''), 10): R.append('C9: show it happening through the screen (SV-11276 needed a direct request)')
   c = g.get('C11_feature_in_build') or {}
   if c.get('in_build') is not True or not need_text(c.get('evidence', ''), 15) or 'commit / build marker' in c.get('evidence', ''): R.append('C11: prove the build tested contains the feature (portal build without the Bill To stories)')
+  c = g.get('C12_passed_on_qa_before') or {}   # Rule 178 (QA lead 26 Dec 2026)
+  if c.get('passed_before') not in (True, False) or not need_text(c.get('which_result', ''), 8) or 'test number, date' in c.get('which_result', ''): R.append('C12: say whether this test was already passed on the QA branch, and which result (Rule 178)')
+  elif c['passed_before']:
+    for k, t in (('why_not_caught', 'why it was not caught there (open that result\'s pictures)'), ('checked_again_how', 'how it was checked again that it is real'), ('reported_to_him', 'when this was reported to the QA lead'), ('his_yes', 'his permission in his own words')):
+      if not need_text(c.get(k, ''), 3 if k == 'his_yes' else 12) or 'what its pictures show' in c.get(k, '') or 'only for a fault' in c.get(k, ''): R.append(f'C12: missing {t} (Rule 178)')
   return R
 def selftest():
   import tempfile, copy
@@ -123,11 +130,12 @@ def selftest():
     "C7_ticket_shape": {"issuetype": "Story Defect", "parent": "SV-12310", "priority": "Medium"},
     "C8_not_a_test_gap": {"is_product_fault": True, "explain": "a user sees the wrong name on a printed invoice"},
     "C9_user_reachable": {"through_screen": True, "evidence": "Print button on the Finance tab"},
-    "C11_feature_in_build": {"in_build": True, "evidence": "build eb29626 contains the Bill To print code (BillToBlock.vue)"}}
+    "C11_feature_in_build": {"in_build": True, "evidence": "build eb29626 contains the Bill To print code (BillToBlock.vue)"},
+    "C12_passed_on_qa_before": {"passed_before": True, "which_result": "10005301, 5 Dec 2026", "why_not_caught": "the old picture shows a customer without a payer, so it could not show", "checked_again_how": "two new records and a control without a payer", "reported_to_him": "chat 10 Dec 2026", "his_yes": "yes file it"}}
   bad = {"C1 behind screen": ("C1_own_setup", "state_made_through_screen", False), "C2 same": ("C2_production", "result", "same"),
          "C3 decided": ("C3_already_decided", "decided_already", True), "C4 standard": ("C4_app_standard", "build_matches_app_standard", True),
          "C5 once": ("C5_reproduced", "times", 1), "C6 dup": ("C6_duplicate", "duplicate_of", "SV-1"), "C7 task": ("C7_ticket_shape", "issuetype", "Task"),
-         "C8 gap": ("C8_not_a_test_gap", "is_product_fault", False), "C9 api": ("C9_user_reachable", "through_screen", False), "C11 not in build": ("C11_feature_in_build", "in_build", False)}
+         "C8 gap": ("C8_not_a_test_gap", "is_product_fault", False), "C9 api": ("C9_user_reachable", "through_screen", False), "C11 not in build": ("C11_feature_in_build", "in_build", False), "C12 no yes": ("C12_passed_on_qa_before", "his_yes", ""), "C12 no reason": ("C12_passed_on_qa_before", "why_not_caught", ""), "C12 not said": ("C12_passed_on_qa_before", "passed_before", None)}
   ok = True
   with tempfile.TemporaryDirectory() as d:
     json.dump(good, open(os.path.join(d, 'GENUINE.json'), 'w')); r = check(d)

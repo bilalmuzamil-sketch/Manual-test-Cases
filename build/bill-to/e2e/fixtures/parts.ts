@@ -10,6 +10,8 @@ const used = new Set<string>();
 /** id of the part request addPart made last (16 Dec: a part sale's part is picked only after it is authorized on screen). */
 export let lastPartRequestId = '';
 async function stockPart(s: Session) {
+  const own = (globalThis as any).__part as string | undefined;   // 26 Dec 2026: a test that names its part gets exactly that part
+  if (own) { const o = await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=25&search=' + encodeURIComponent(own)); const y = (o.j?.data?.collection || []).find((z: any) => z.part_type === 'inventory_part' && z.part_number === own && z.binLocations?.some((b: any) => b.quantity >= 1)); if (!y) throw new Error('part ' + own + ' is not in stock at this location'); return y; }
   const r = await call(s, '/api/work-orders/part/request/inventory-parts-as-options-with-remaining-catalogue-parts?pagination%5BrowsPerPage%5D=200&search=filter');
   const L = (r.j?.data?.collection || []).filter((x: any) => x.part_type === 'inventory_part' && Number(x.quantity) >= 1 && x.binLocations?.some((b: any) => b.quantity >= 1) && !used.has(x.value));
   // 15 Dec 2026: a part with only one or two left can already be promised to another job and refuses to be picked — take the best-stocked one

@@ -1,0 +1,9 @@
+{
+ "id": 10005690,
+ "title": "A work order made from a due maintenance service starts on the asset's Ship To",
+ "section_id": 10000178,
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Work orders \u2192 Create &amp; Edit&#039;, and can create work orders from Maintenance.</li><li>Have a customer created for this test, &#34;ST-S8-11 Shop&#34;, with two saved Ship To addresses, &#34;ST-S8-11 Default Yard&#34; (811 Harvey Avenue, Kelowna, British Columbia V1Y 7C2), its default Ship To, and &#34;ST-S8-11 Asset Yard&#34; (911 Harvey Avenue, Kelowna, British Columbia V1Y 7D2).</li><li>&#34;ST-S8-11 Shop&#34; has an asset &#34;ST-S8-11 Unit&#34; whose Ship To is &#34;ST-S8-11 Asset Yard&#34;, with a maintenance service that is due.</li></ul>",
+ "steps": "<ol><li>Open asset &#34;ST-S8-11 Unit&#34; (Customers in the top menu, open its owner&#039;s customer page, click the Assets tab, then click the asset&#039;s row), click the Maintenance tab, then the three dots on the due service and &#34;Create work order&#34; (work order ST-S8-11).</li><li>Look at the Customer card at the left of the page (on a computer it is already open).</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-S8-11 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The &#34;Ship To&#34; field reads &#34;ST-S8-11 Asset Yard&#34;.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 6
+}

@@ -1,0 +1,9 @@
+{
+ "id": 10005689,
+ "title": "A work order made from an appointment starts on the default",
+ "section_id": 10000178,
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039;, &#039;Work orders \u2192 Create &amp; Edit&#039;, &#039;Schedule \u2192 View&#039; and &#039;Schedule \u2192 Create &amp; Edit&#039;.</li><li>Have a customer created for this test, &#34;ST-S8-10 Shop&#34;, with a saved Ship To address &#34;ST-S8-10 Yard&#34; (810 Harvey Avenue, Kelowna, British Columbia V1Y 7C1), its default Ship To, and an asset &#34;ST-S8-10 Unit&#34; with no Ship To.</li><li>Have a technician on the Schedule with an empty time today.</li></ul>",
+ "steps": "<ol><li>Click Schedule in the top menu, click an empty time beside a technician, then &#34;New Work Order&#34;; pick &#34;ST-S8-10 Shop&#34; and &#34;ST-S8-10 Unit&#34;, click &#34;Save&#34;, then click the new appointment and the work order number in it, which opens in a new tab (work order ST-S8-10).</li><li>Expand the Customer card.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-S8-10 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The &#34;Ship To&#34; field reads &#34;ST-S8-10 Yard&#34;.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 7
+}

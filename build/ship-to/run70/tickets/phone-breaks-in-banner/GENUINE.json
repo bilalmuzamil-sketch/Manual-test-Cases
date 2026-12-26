@@ -1,0 +1,90 @@
+{
+ "claim": "The phone number in the printed Ship To banner breaks across two lines: \"(250) 555 -\" ends one line and \"0114\" starts the next.",
+ "title": "Design - Ship To – Phone Number in the Invoice Banner Breaks Across Two Lines",
+ "C1_own_setup": {
+  "state_made_through_screen": true,
+  "settings_checked": [
+   {
+    "setting": "names used by the test script",
+    "value": "the test was run again with its names exactly as written (work order S2-52704): the number still breaks",
+    "why_it_could_cause_this": "the script's extra letters make the line longer"
+   },
+   {
+    "setting": "Legacy invoice layout",
+    "value": "seen with the switch off (S2-52651, S2-52704) and on (S2-52713)",
+    "why_it_could_cause_this": "each layout has its own banner"
+   }
+  ],
+  "what_would_make_this_my_fault": "a name or a phone number longer than a real one, or a picture of the preview instead of the printed page",
+  "how_ruled_out": "an ordinary short address breaks too on the legacy invoice; the phone is a normal ten digit number in the app's own format; all three are the printed PDF",
+  "finding_gate": "n/a: read on the printed PDF"
+ },
+ "C2_production": {
+  "observed_on": "2026-12-26",
+  "result": "not_on_production",
+  "evidence": "",
+  "not_on_production_reason": "Ship To is new: it goes to production with the release of 29 Dec 2026, so production has no Ship To banner."
+ },
+ "C3_already_decided": {
+  "source": {
+   "document": "Ship To PRD (Confluence 1044676610)",
+   "version": "42",
+   "section": "S11-R5",
+   "read_on": "2026-12-26",
+   "quote": "When a fourth block would be needed (Customer, Bill To, Ship To and Remit Payment To), Ship To prints as a full-width banner under the row: name · street · city line · phone, on both designs, on one line unless it is too long, then wrapping onto a second."
+  },
+  "whole_section_notes_and_comments_read": true,
+  "slack_search": "#fs-bill-to-ship-to newest messages to 26 Dec: nothing about the phone in the banner",
+  "jira_search": "parent in (SV-13637, SV-13430) and text ~ phone or banner: 9 tickets; project SV text ~ \"phone number\" and wrap / two lines / split, 120 days: 15 tickets, none about this",
+  "newest_po_statements": "none found on the phone in the banner. QA lead 26 Dec 2026, after I told him the PRD does not mention the phone breaking: \"yes, accept the wording changes and file the phone number defect\"",
+  "decided_already": false
+ },
+ "C4_app_standard": {
+  "compared_screens": [
+   "Ship To, Bill To and Remit Payment To blocks on the same invoices: the phone is whole on its own line",
+   "invoice template code: the spaces of the banner's phone are made non-breaking on purpose, only the hyphen was missed"
+  ],
+  "build_matches_app_standard": false,
+  "only_styling_differs": false
+ },
+ "C5_reproduced": {
+  "times": 3,
+  "build": "v26.52.3-96e24f7",
+  "last_reproduced_at": "2026-12-26T12:42:00+00:00",
+  "evidence": "S2-52651, S2-52704 (modern), S2-52713 (legacy); phone-number-breaks.png"
+ },
+ "C6_duplicate": {
+  "jql": "parent in (SV-13637, SV-13430) AND (text ~ \"phone\" OR text ~ \"banner\") ; project = SV AND text ~ \"phone number\" AND (text ~ wrap OR text ~ \"two lines\" OR text ~ split)",
+  "results_read": 24,
+  "duplicate_of": null
+ },
+ "C7_ticket_shape": {
+  "issuetype": "Story Defect",
+  "parent": "SV-13637",
+  "priority": "Medium"
+ },
+ "C8_not_a_test_gap": {
+  "is_product_fault": true,
+  "explain": "the printed invoice cuts the phone number in half"
+ },
+ "C9_user_reachable": {
+  "through_screen": true,
+  "evidence": "print any invoice with another customer in Bill To, a Remit To location and a Ship To whose line ends near the edge"
+ },
+ "C11_feature_in_build": {
+  "in_build": true,
+  "evidence": "the banner prints on Staging v26.52.3-96e24f7"
+ },
+ "C10_tolerance": {
+  "agreed_tolerance": "none found",
+  "inside_it": false
+ },
+ "C12_passed_on_qa_before": {
+  "passed_before": true,
+  "which_result": "10005730 and 10005732, both Passed on the QA branch 23 Dec 2026 (v26.52.0-4188232)",
+  "why_not_caught": "10005730: it was already in my posted picture; I wrote that the third line came from this run's longer name and did not see that the number itself was cut. 10005732: could not show there, the number fitted on one line; since then the banner got its box (SV-14837) and has less room.",
+  "checked_again_how": "run again with the names exactly as the test writes them, a second layout, the template code, PRD v42 read again; the short modern banner (10005729) as the control is right",
+  "reported_to_him": "chat 26 Dec 2026, 17:52 and 18:15 his time",
+  "his_yes": "yes, accept the wording changes and file the phone number defect"
+ }
+}
