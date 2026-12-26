@@ -1,0 +1,7 @@
+Technician Production, 26 Dec 2026: proof behind the question "older version now, or only the newer one?"
+SEEN ON THE SITE (sv13755): version v26.50.1-9c5014a read on the report's own page at 16:43 UTC (probe p170, Location D, Invoiced tab with S-19910 and S-19920) and again from the site at the time of writing; the report is in the Reports menu and shows rows (probe p161, p170, p171).
+SEEN ON THE TICKET SV-13755, comment 84901, 25 Dec 19:20 -0500, Nikola Mitrovic: "Draft PR: https://github.com/ShopView/shopview/pull/5336 — Chris's Technician Production branch hardened after the load review, behind the TechnicianProduction feature flag. Leaves draft after self-review and the E2E coverage pass."
+READ IN THE CODE (branch SV-13755-technician-production-hardening): 19 changes, all by Nikola Mitrovic, 25 and 26 Dec, last one 26 Dec 16:29 UTC; it holds the site's version plus these changes. His notes: "The report, its export and the My Timesheets card now run on the batched engine, and the old all-in-memory path is gone"; "The report gets a Retry button instead"; "Put Technician Production behind the TechnicianProduction flag".
+STAGING: version v26.52.3-6122ad8 does not hold the feature (its commits are not in it).
+CHAT WITH THE PRODUCT OWNER, read 26 Dec: on 25 Dec he wrote that it is unclear whether a change to staging or production will be approved yet; nothing about this newer version, and nobody asked him about it.
+RUN 90: 329 tests, 327 ready, checked 26 Dec 16:45 UTC.

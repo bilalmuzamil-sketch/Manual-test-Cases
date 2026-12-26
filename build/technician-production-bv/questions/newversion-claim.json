@@ -1,0 +1,80 @@
+{
+ "question": "Test the older version now and the newer one again when it is on the QA site, or wait and test only the newer version?",
+ "for": "product owner",
+ "facts": [
+  {
+   "fact": "The QA site still has the older version and the report works there",
+   "how": "seen on the site",
+   "file": "build/technician-production-bv/questions/newversion-evidence.txt",
+   "words": "version v26.50.1-9c5014a read on the report's own page"
+  }
+ ],
+ "not_on_the_site": "That a newer version is being prepared was read on the ticket and in the code, not on the site; the message says so and links both. It cannot be seen on a site yet.",
+ "times_seen": 2,
+ "control": {
+  "what": "the report on the QA site opens and shows rows",
+  "file": "build/technician-production-bv/questions/newversion-evidence.txt",
+  "words": "the report is in the Reports menu and shows rows"
+ },
+ "requirement": {
+  "file": "build/technician-production-bv/questions/newversion-evidence.txt",
+  "words": "Leaves draft after self-review and the E2E coverage pass"
+ },
+ "searched": {
+  "notes": "PROJECT-STATE.md and register: no earlier question about a newer version",
+  "requirements": "page version 37 says nothing about which version is tested",
+  "answered questions": "question pages of 24 to 26 Dec: 26 questions, none about this",
+  "slack": "chat with Chris read to 26 Dec 14:56 UTC, search for 5336 and Technician Production: not raised"
+ },
+ "without_the_feature": {
+  "does_the_same": false,
+  "how_checked": "not a behaviour question; staging does not have the feature",
+  "where": "newversion-evidence.txt"
+ },
+ "deliberate": {
+  "is_deliberate": true,
+  "how_checked": "the newer version is planned work, the ticket says so",
+  "where": "SV-13755 comment 84901"
+ },
+ "why_this_person": "Chris owns the feature and decides what the testing time is spent on; the QA lead ordered this message to him.",
+ "why_i_could_be_wrong": "The newer version could already be on the QA site, or Chris could already have said what he wants.",
+ "how_ruled_out": "Read the site's version again just before writing and read the whole recent chat.",
+ "unblock": {
+  "only_they_can_give": "a decision about what the product should do",
+  "routes": [
+   {
+    "kind": "on the screen",
+    "what_was_done": "opened the report on the QA site and read its version",
+    "what_came_back": "still v26.50.1-9c5014a, the older version",
+    "file": "build/technician-production-bv/questions/newversion-evidence.txt"
+   },
+   {
+    "kind": "behind the screen",
+    "what_was_done": "asked the site itself for its version again before writing",
+    "what_came_back": "same version, nothing newer there",
+    "file": "build/technician-production-bv/questions/newversion-evidence.txt"
+   },
+   {
+    "kind": "another test site",
+    "what_was_done": "read staging's version and looked for the feature in it",
+    "what_came_back": "the feature is not on staging",
+    "file": "build/technician-production-bv/questions/newversion-evidence.txt"
+   },
+   {
+    "kind": "earlier notes or code",
+    "what_was_done": "read the ticket's comment and the newer branch",
+    "what_came_back": "draft, no date for the QA site",
+    "file": "build/technician-production-bv/questions/newversion-evidence.txt"
+   },
+   {
+    "kind": "our own data",
+    "what_was_done": "checked run 90 and its prepared records",
+    "what_came_back": "ready, so the older version can be tested now",
+    "file": "build/technician-production-bv/questions/newversion-evidence.txt"
+   }
+  ]
+ },
+ "sealed_text": [
+  "cf40a4c7f40bd3e688f87a039757b2681b1ee53221d8695a40e5ab7e8c80c681"
+ ]
+}

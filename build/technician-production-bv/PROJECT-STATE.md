@@ -187,3 +187,4 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
   My Timesheets card load and calculate, turns the automatic retry into a Retry button, and puts the feature behind the organization switch "TechnicianProduction" (off = no report in the menu).
   Not on the QA site. When it gets there: switch on, check labels again, run everything again. The expected results read against it: no clash found (C10006261 says "one of the three", fine).
 - The staging sign-in ended about 15:00 UTC; the seven staging tests need a fresh "before" comparison right before the feature arrives (L0084).
+- QA lead, 26 Dec: "Start now, repeat the run when the new version arrives". Chris Ward asked in his chat (`questions/newversion-slack.txt`, proof `questions/newversion-evidence.txt`, log `build/slack-sent.jsonl`).
