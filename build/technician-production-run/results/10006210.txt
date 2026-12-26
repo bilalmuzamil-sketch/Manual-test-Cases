@@ -1,0 +1,11 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-c7d8395, 26 Dec 2026, 23:08 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Unassigned stays first whatever the sort. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: Unassigned is the first row. Seen: first row: Unassigned, bold, not a link; Unassigned $1,000.00; TP-S2-10 Ana $300.00; TP-S2-10 Ben $200.00. → Verified (Screenshot 2)
+- Step 3: The rows sort by Subtotal, high to low. Seen: Subtotal: 2234.56, 2234.56, 2234.56, 900, 900, 900, 900, 900. → Verified (Screenshot 3)
+- Step 3: Unassigned is still the first row, although its Subtotal ($50.00) is lower than TP-S2-5k Ana's ($900.00). Seen: first row: Unassigned, bold, not a link; Unassigned $1,000.00; TP-S2-11 Ana $2,234.56; TP-S2-11b Ana $2,234.56. → Verified (Screenshot 3)
+- Step 4: The rows sort by Subtotal, low to high. Seen: Subtotal: -45, -45, -45, -17.61, -17.61, 100, 100, 100. → Verified (Screenshot 4)
+- Step 4: Unassigned is still the first row. Seen: first row: Unassigned, bold, not a link; Unassigned $1,000.00; TP-S2-12b Ana (-$45.00); TP-S2-12c Ana (-$45.00). → Verified (Screenshot 4)
+- Step 5: The technicians sort by name. Seen: TP-S2-10 Ana, TP-S2-10 Ben, TP-S2-10b Ana, TP-S2-10b Ben, TP-S2-10c Ana. → Verified (Screenshot 5)
+- Step 5: Unassigned is still the first row. Seen: first row: Unassigned, bold, not a link; Unassigned $1,000.00; TP-S2-10 Ana $300.00; TP-S2-10 Ben $200.00. → Verified (Screenshot 5)
+- The records of this run carry the letter "k" after the number in their names (every run makes its own records). They are at the location "TP Main", work orders STM-20064, STM-20065.

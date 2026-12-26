@@ -1,0 +1,4 @@
+// 01-parse — no site: how many tests' preconditions are fully understood by data.ts, and which sentences are not.
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import { read } from '../data.js'; import fs from 'fs';
+test('parse', () => { const C = JSON.parse(fs.readFileSync(__dirname + '/../../cases.json', 'utf8').replace(/TP-S\d+-\d+ Location-([ABC])/g, 'TP Location-$1')); const by: any = {}; for (const c of C) { const S = (by[c.section] ||= [0, 0, []]); S[0]++; let d: any; try { d = read(c, 'TP Main'); } catch (e) { S[2].push(c.id + ' ERROR ' + String(e).slice(0, 200)); continue; } if (!d.open.length) S[1]++; else S[2].push(c.id + ' ' + d.open.map((x: string) => x.slice(0, 110)).join(' || ')); }
+  for (const k of Object.keys(by).sort()) { console.log(k, by[k][0], 'ok', by[k][1]); if (!process.env.SHORT && Number(k) < 13) by[k][2].forEach((x: string) => console.log('   ', x)); } });
