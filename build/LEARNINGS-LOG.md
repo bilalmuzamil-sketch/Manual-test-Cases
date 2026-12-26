@@ -684,3 +684,12 @@
 - "--looked" is only for lines I have seen fulfilled on the picture; 10005829 step 2 was covered by the New Line window and was taken back.
 #planning #piggyback #staging #rule-79
 
+## L0979 — 2026-12-26 — "You quickly marked 100s of tests as Passed, is that a mistake?" — how to prove a big batch of Passed results in ten minutes
+- **`ship-to/run70/audit_passed.py`**: every posted result is live, Passed, names the build, has all pictures; the run behind it has one judged line per expected line, all ok, with today's library text; every quoted word and amount is searched in what the screen gave back. Lines left over are read by eye (they were all "X is not listed" kinds).
+- **`e2e/tests/103-audit-rules.spec.ts`** (no browser): the rules that said "ok" without keeping text, and whether their code holds a real check.
+- **Planted mistakes are the best proof:** copies of passed tests with 2-3 wrong expected words each (`cases/91.json`, never posted) must come back not ok, and only on those lines: 9 of 9 were caught. Say this result to the QA lead in plain words.
+- **Look at 16 random screenshots in full size**, not only at small contact sheets.
+- **Two posting jobs at once lost nine lines of the record** (`posted-staging.json`), and a job cut off by a time limit left one result with 3 of 7 pictures and later a second result: post in the background with `run70/post_all.sh`, the record is now written under a lock.
+- **A sentence part in brackets between an address and "with Taxes" was not read**, so the 0% tax was missing and the test failed by my own set-up: `SECT=all … tests/105-parse.spec.ts` lists every address tax my reader misses; run it whenever tests are added.
+- #audit #passed #false-pass #planted-mistakes #posting #ship-to → L0934, L0974
+

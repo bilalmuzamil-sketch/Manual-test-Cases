@@ -1,0 +1,3 @@
+// 104-peek.spec.ts — read only: a customer's saved addresses and a document's Ship To, tax and totals. CO=<customer id> JOB=<work order id>
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import * as H from '../st.js'; import * as A from '../../../bill-to/e2e/fixtures/api.js';
+test('peek', async ({ s }) => { test.setTimeout(60000); if (process.env.CO) console.log('ADDR', JSON.stringify(await H.addrs(s, process.env.CO))); if (process.env.JOB) { const v: any = await A.view(s, process.env.JOB); console.log('JOB', v.display_number, v.status, JSON.stringify(v.ship_to ?? v.shipTo), JSON.stringify(v.tax), v.total); } });

@@ -1,0 +1,9 @@
+{
+ "id": 10005691,
+ "title": "A work order made from an inspection starts on the default",
+ "section_id": 10000178,
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039;, &#039;Work orders \u2192 Create &amp; Edit&#039; and &#039;Work order lines \u2192 Create &amp; Edit&#039;.</li><li>Have a customer created for this test, &#34;ST-S8-12 Shop&#34;, with a saved Ship To address &#34;ST-S8-12 Yard&#34; (812 Harvey Avenue, Kelowna, British Columbia V1Y 7C3), its default Ship To, and an asset &#34;ST-S8-12 Unit&#34; with no Ship To and a completed inspection with one item marked &#34;Not OK&#34;.</li></ul>",
+ "steps": "<ol><li>Open the asset &#34;ST-S8-12 Unit&#34; (on the customer page, &#34;Assets&#34; tab), open its &#34;Inspections&#34; tab, click &#34;Build lines&#34; on the completed inspection, then &#34;A new work order&#34; (work order ST-S8-12).</li><li>Expand the Customer card.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-S8-12 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The &#34;Ship To&#34; field reads &#34;ST-S8-12 Yard&#34;.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 7
+}

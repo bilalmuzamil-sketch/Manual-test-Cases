@@ -917,7 +917,7 @@
    "Have an Estimate work order for \"ST-S3-21 Shop\" created for this test whose Ship To is \"ST-S3-21 Yard\" (work order ST-S3-21)."
   ],
   "steps": [
-   "Open work order ST-S3-21 (type its number in the search box at the top of the page and click its row in the results).",
+   "Open work order ST-S3-21 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X.",
    "Look at the Customer card at the left of the page (on a computer it is already open).",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
@@ -1256,7 +1256,7 @@
    "Have an Estimate work order for \"ST-S3-29 Shop\" created for this test (work order ST-S3-29)."
   ],
   "steps": [
-   "Open work order ST-S3-29 (type its number in the search box at the top of the page and click its row in the results).",
+   "Open work order ST-S3-29 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X.",
    "Look at the Customer card at the left of the page (on a computer it is already open).",
    "Tap the \"Ship To\" field.",
    "Tap \"Add Address\"."
@@ -1554,11 +1554,11 @@
    "Have an Estimate work order for \"ST-S3-38 Shop\" created for this test (work order ST-S3-38)."
   ],
   "steps": [
-   "Open work order ST-S3-38 (type its number in the search box at the top of the page and click its row in the results).",
+   "Open work order ST-S3-38 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X.",
    "Look at the Customer card at the left of the page (on a computer it is already open).",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
-   "Type \"st-s3-38  YARD\" in Name, with two spaces after \"st-s3-38\".",
+   "Type \"st-s3-38 YARD\" in Name, with two spaces after \"st-s3-38\".",
    "Type \"4338 Lakeshore Road\" in Address 1.",
    "Type \"Kelowna\" in City.",
    "Type \"V1W 1X4\" in ZIP/Postal Code.",
@@ -1617,7 +1617,7 @@
    "Have an Estimate work order for \"ST-S3-39 Shop\" created for this test whose Ship To reads \"This customer\", so no open work order uses either address and an edit saves without asking (work order ST-S3-39)."
   ],
   "steps": [
-   "Open work order ST-S3-39 (type its number in the search box at the top of the page and click its row in the results).",
+   "Open work order ST-S3-39 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X.",
    "Look at the Customer card at the left of the page (on a computer it is already open).",
    "Click the \"Ship To\" field.",
    "Click the edit icon of \"ST-S3-39 South Yard\".",
@@ -1833,7 +1833,7 @@
    "Have an Estimate work order for \"ST-S3-42 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-S3-42)."
   ],
   "steps": [
-   "Open work order ST-S3-42 (type its number in the search box at the top of the page and click its row in the results).",
+   "Open work order ST-S3-42 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X.",
    "Look at the Customer card at the left of the page (on a computer it is already open).",
    "Click the \"Ship To\" field.",
    "Click \"Add Address\".",
@@ -2437,6 +2437,301 @@
    ],
    "8": [
     "The window closes with no \"Already saved as\" message."
+   ]
+  }
+ },
+ {
+  "id": "10008132",
+  "item": "786612",
+  "title": "Staging - Save clicked right after picking a Google address saves all of it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Use staging: Google address suggestions do not open on the QA sites.",
+   "Have a customer created for this test, \"ST-SM-6 Shop\", in Canada, with no saved Ship To addresses.",
+   "This test needs quick hands: do the step marked \"straight away\" without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-6 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-SM-6 Yard\" in Name.",
+   "Type \"100 Queen Street West, Toronto\" in Address 1.",
+   "Pick the first suggestion in Toronto.",
+   "Straight away, before the fields fill, click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-6 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-SM-6 Yard\"."
+   ],
+   "6": [
+    "Address suggestions open under Address 1."
+   ],
+   "7": [
+    "The suggestion is picked."
+   ],
+   "8": [
+    "The window closes once the address has loaded.",
+    "If the window stays open instead, nothing was saved yet: check that Address 1, City, State/Province and ZIP/Postal Code are all filled, then click \"Save\" again."
+   ],
+   "9": [
+    "Address 1 reads \"100 Queen Street West\" (Google may shorten the words), City \"Toronto\", State/Province \"Ontario\" and Country \"Canada\".",
+    "ZIP/Postal Code is filled with a Toronto code (it starts with M5).",
+    "No field is empty and Address 1 is not the text you typed with \"Toronto\" in it."
+   ]
+  }
+ },
+ {
+  "id": "10008133",
+  "item": "786613",
+  "title": "Staging - Save right after a Google pick in Edit Address never mixes addresses",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Use staging: Google address suggestions do not open on the QA sites.",
+   "Have a customer created for this test, \"ST-SM-7 Shop\", in Canada, with a saved Ship To address \"ST-SM-7 Yard\" at 5307 Bernard Avenue, Kelowna, British Columbia V1Y 6S7, used by no work order or part sale.",
+   "This test needs quick hands: do the step marked \"straight away\" without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-SM-7 Yard\".",
+   "Replace Address 1 with \"100 Queen Street West, Toronto\".",
+   "Pick the first suggestion in Toronto.",
+   "Straight away, before the other fields change, click \"Save\" in the Edit Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-7 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 6S7\"."
+   ],
+   "5": [
+    "Address suggestions open under Address 1."
+   ],
+   "6": [
+    "The suggestion is picked."
+   ],
+   "7": [
+    "The window closes once the address has loaded.",
+    "If the window stays open instead, nothing was saved yet: check that City, State/Province and ZIP/Postal Code are Toronto's, then click \"Save\" again."
+   ],
+   "8": [
+    "The Edit Customer window closes."
+   ],
+   "9": [
+    "The Edit Customer window opens."
+   ],
+   "10": [
+    "City reads \"Toronto\", State/Province \"Ontario\" and ZIP/Postal Code a Toronto code (it starts with M5).",
+    "The new street is never saved with \"Kelowna\", \"British Columbia\" or \"V1Y 6S7\"."
+   ]
+  }
+ },
+ {
+  "id": "10008134",
+  "item": "786614",
+  "title": "Staging - A Quebec address picked from Google is saved with its province",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Use staging: Google address suggestions do not open on the QA sites.",
+   "Have a customer created for this test, \"ST-SM-8 Shop\", in Canada, with no saved Ship To addresses, whose own address is not in Quebec.",
+   "Have an Estimate work order for \"ST-SM-8 Shop\" created for this test (work order ST-SM-8)."
+  ],
+  "steps": [
+   "Open work order ST-SM-8 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-SM-8 Yard\" in Name.",
+   "Type \"1 Place Ville Marie, Montreal\" in Address 1.",
+   "Pick the first suggestion in Montreal.",
+   "Make sure \"Save to this customer's Ship To addresses\" is ticked.",
+   "Click \"Save\".",
+   "Reload the page.",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-8 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-SM-8 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-SM-8 Yard\"."
+   ],
+   "6": [
+    "Address suggestions open under Address 1."
+   ],
+   "7": [
+    "State/Province reads \"Québec\"; it is not empty and not another province.",
+    "Address 1, City and ZIP/Postal Code are filled and Country reads \"Canada\"."
+   ],
+   "8": [
+    "The box is ticked."
+   ],
+   "9": [
+    "The window closes with no error and the \"Ship To\" field reads \"ST-SM-8 Yard\"."
+   ],
+   "10": [
+    "The \"Ship To\" field still reads \"ST-SM-8 Yard\"."
+   ],
+   "11": [
+    "State/Province still reads \"Québec\"."
+   ]
+  }
+ },
+ {
+  "id": "10008135",
+  "item": "786615",
+  "title": "A Quebec address typed by hand is saved with its province",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-SM-9 Shop\", in Canada, with no saved Ship To addresses, whose own address is not in Quebec.",
+   "Have an Estimate work order for \"ST-SM-9 Shop\" created for this test (work order ST-SM-9)."
+  ],
+  "steps": [
+   "Open work order ST-SM-9 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-SM-9 Yard\" in Name.",
+   "Type \"5309 Rue Saint-Denis\" in Address 1.",
+   "Type \"Laval\" in City.",
+   "Type \"Qu\" in State/Province.",
+   "Pick \"Québec\".",
+   "Type \"h7n5s9\" in ZIP/Postal Code.",
+   "Make sure \"Save to this customer's Ship To addresses\" is ticked.",
+   "Click \"Save\".",
+   "Reload the page.",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-9 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-SM-9 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-SM-9 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"5309 Rue Saint-Denis\"."
+   ],
+   "7": [
+    "City shows \"Laval\"."
+   ],
+   "8": [
+    "The list shows \"Québec\"."
+   ],
+   "9": [
+    "State/Province reads \"Québec\"."
+   ],
+   "10": [
+    "ZIP/Postal Code shows \"h7n5s9\"."
+   ],
+   "11": [
+    "The box is ticked."
+   ],
+   "12": [
+    "The window closes with no error and the \"Ship To\" field reads \"ST-SM-9 Yard\"."
+   ],
+   "13": [
+    "The \"Ship To\" field still reads \"ST-SM-9 Yard\"."
+   ],
+   "14": [
+    "State/Province reads \"Québec\" and ZIP/Postal Code reads \"H7N 5S9\"."
+   ]
+  }
+ },
+ {
+  "id": "10008139",
+  "item": "786616",
+  "title": "Edit Customer shows a message when a deleted address was already gone",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-SM-13 Shop\", with two saved Ship To addresses used by no work order or part sale: \"ST-SM-13 Yard\" (5313 Orchard Road, Kelowna, British Columbia V1Y 5S3) and \"ST-SM-13 Depot\" (6313 Orchard Road, Kelowna, British Columbia V1Y 6S3).",
+   "The second browser tab plays the other user."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-13 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-13 Depot\".",
+   "Click \"Delete\", then \"Delete\" in the Delete Address window.",
+   "In a second browser tab, open the customer page of \"ST-SM-13 Shop\" and click the edit icon at the top right of the customer card.",
+   "In the second tab, click the \"Ship To\" field, then the edit icon of \"ST-SM-13 Depot\".",
+   "In the second tab, click \"Delete\", then \"Delete\" in the Delete Address window.",
+   "In the second tab, click \"Save\" in the Edit Customer window.",
+   "Back in the first tab, without reloading, click \"Save\" in the Edit Customer window.",
+   "Reload the customer page, open Edit Customer again and click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The \"Edit Address\" window opens."
+   ],
+   "4": [
+    "\"ST-SM-13 Depot\" is no longer in the list; nothing is saved yet."
+   ],
+   "5": [
+    "The Edit Customer window opens in the second tab."
+   ],
+   "6": [
+    "The \"Edit Address\" window opens."
+   ],
+   "7": [
+    "\"ST-SM-13 Depot\" is no longer in the list."
+   ],
+   "8": [
+    "The window closes: the address is deleted."
+   ],
+   "9": [
+    "A red error message shows, saying the address was not found or is already gone; the click is never answered with nothing."
+   ],
+   "10": [
+    "The list shows \"ST-SM-13 Yard\" only."
    ]
   }
  }

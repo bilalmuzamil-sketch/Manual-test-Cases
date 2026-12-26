@@ -1,0 +1,9 @@
+{
+ "id": 10005631,
+ "title": "A Declined work order's Ship To can still be changed",
+ "section_id": 10000175,
+ "preconditions": "<ul><li>Sign in as a user whose role has &#039;Customers \u2192 View&#039; and &#039;Work orders \u2192 Create &amp; Edit&#039;.</li><li>Have a customer created for this test, &#34;ST-S5-25 Shop&#34;, with a saved Ship To address &#34;ST-S5-25 Yard&#34; at 525 Ellis Street, Kelowna, British Columbia V1Y 8E2.</li><li>Have a work order for &#34;ST-S5-25 Shop&#34; created for this test in Declined status, whose Ship To reads &#34;This customer&#34; (work order ST-S5-25).</li></ul><p><strong>Attached pictures</strong></p><p>st-p04-wo-list-1-new.png</p><p><img src=\"/api/v1/attachments/6269\" alt=\"st-p04-wo-list-1-new.png\" /></p><p>st-p04-wo-pick-1-new.png</p><p><img src=\"/api/v1/attachments/6276\" alt=\"st-p04-wo-pick-1-new.png\" /></p><p>st-p06-ps-card-2-after.png</p><p><img src=\"/api/v1/attachments/6286\" alt=\"st-p06-ps-card-2-after.png\" /></p>",
+ "steps": "<ol><li>Open work order ST-S5-25 (type its number in the search box at the top of the page and click its row in the results).</li><li>Look at the Customer card at the left of the page (on a computer it is already open).</li><li>Pick &#34;ST-S5-25 Yard&#34; in the &#34;Ship To&#34; field.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>Work order ST-S5-25 opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>The Customer card&#039;s expanded section shows.</li></ul><p><strong>Step 3:</strong></p><ul><li>The field reads &#34;ST-S5-25 Yard&#34;: a Declined work order is Open.</li></ul><p></p><p>Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 7
+}

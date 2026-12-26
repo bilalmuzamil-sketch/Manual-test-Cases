@@ -665,5 +665,175 @@
     "The total for California's tax agency is $12.00 more than in step 1, and every other agency's total is unchanged: the whole tax stays on the matched rate, whatever the Ship To."
    ]
   }
+ },
+ {
+  "id": "10008127",
+  "item": "786626",
+  "title": "In the US a $0 tax credit with a Ship To gets no tax in QuickBooks",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
+   "That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on \"Overview\" with the sales tax due (a \"Fix now\" message about missing agency information may show there).",
+   "Have a tax created for this test, \"ST-SM-1 Zero\" at 0%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to QuickBooks' automatic tax, \"TAX\", under \"ShopView Taxes\" on Settings → QuickBooks.",
+   "Have a customer created for this test, \"ST-SM-1 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-SM-1 Yard\" at 11 Frank H Ogawa Plaza, Oakland, California 94612, United States (a state where that QuickBooks company collects tax), with Taxes \"ST-SM-1 Zero\".",
+   "Have a work order for \"ST-SM-1 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-SM-1 Yard\", invoiced and sent to QuickBooks, with that part free to be credited (work order ST-SM-1).",
+   "QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts."
+  ],
+  "steps": [
+   "Open work order ST-SM-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-SM-1 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows tax $0.00 and total $100.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $100.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its sales tax is $0.00: QuickBooks added no tax of its own.",
+    "Its total is $100.00, the same as ShopView's."
+   ]
+  }
+ },
+ {
+  "id": "10008128",
+  "item": "786627",
+  "title": "In the US a $0 tax part sale credit with a Ship To gets no QuickBooks tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
+   "That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on \"Overview\" with the sales tax due (a \"Fix now\" message about missing agency information may show there).",
+   "Have a tax created for this test, \"ST-SM-2 Zero\" at 0%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to QuickBooks' automatic tax, \"TAX\", under \"ShopView Taxes\" on Settings → QuickBooks.",
+   "Have a customer created for this test, \"ST-SM-2 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-SM-2 Yard\" at 12 Frank H Ogawa Plaza, Oakland, California 94612, United States (a state where that QuickBooks company collects tax), with Taxes \"ST-SM-2 Zero\".",
+   "Have a part sale for \"ST-SM-2 Shop\" created for this test with one part sold at $100.00, no fees or discounts, whose Ship To is \"ST-SM-2 Yard\", invoiced and sent to QuickBooks (part sale ST-SM-2).",
+   "QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts."
+  ],
+  "steps": [
+   "Open part sale ST-SM-2's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-SM-2 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The part sale shows tax $0.00 and total $100.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $100.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its sales tax is $0.00: QuickBooks added no tax of its own.",
+    "Its total is $100.00, the same as ShopView's."
+   ]
+  }
+ },
+ {
+  "id": "10008129",
+  "item": "786628",
+  "title": "In Canada a $0 tax credit with a Ship To gets no tax in QuickBooks",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
+   "Have a tax created for this test, \"ST-SM-3 Zero\" at 0%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a 0% tax of that QuickBooks company under \"ShopView Taxes\" on Settings → QuickBooks.",
+   "Have a customer created for this test, \"ST-SM-3 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-SM-3 Yard\" at 423 Macaw Avenue, Vancouver, British Columbia V5K 8F5, Canada, with Taxes \"ST-SM-3 Zero\".",
+   "Have a work order for \"ST-SM-3 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-SM-3 Yard\", invoiced and sent to QuickBooks, with that part free to be credited (work order ST-SM-3).",
+   "QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts."
+  ],
+  "steps": [
+   "Open work order ST-SM-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-SM-3 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows tax $0.00 and total $100.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $100.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its tax is $0.00.",
+    "Its total is $100.00, the same as ShopView's."
+   ]
+  }
+ },
+ {
+  "id": "10008130",
+  "item": "786629",
+  "title": "In the US a part sale credit without a Ship To keeps ShopView's tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
+   "That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on \"Overview\" with the sales tax due (a \"Fix now\" message about missing agency information may show there).",
+   "Have a tax created for this test, \"ST-SM-4 Tax\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to QuickBooks' automatic tax, \"TAX\", under \"ShopView Taxes\" on Settings → QuickBooks. 12% is not a real sales tax rate there, so a tax QuickBooks worked out by itself would differ.",
+   "Have a customer created for this test, \"ST-SM-4 Shop\", whose own address is 13 Frank H Ogawa Plaza, Oakland, California 94612, United States, with Taxes \"ST-SM-4 Tax\" and no saved Ship To addresses.",
+   "Have a part sale for \"ST-SM-4 Shop\" created for this test with one part sold at $100.00, no fees or discounts, whose Ship To reads \"This customer\", invoiced and sent to QuickBooks (part sale ST-SM-4)."
+  ],
+  "steps": [
+   "Open part sale ST-SM-4's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-SM-4 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The part sale shows tax $12.00 and total $112.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $112.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its sales tax is $12.00, the same as ShopView's.",
+    "Its total is $112.00, the same as ShopView's."
+   ]
+  }
  }
 ]

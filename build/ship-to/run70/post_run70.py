@@ -87,7 +87,10 @@ def one(d):
     r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': 1, 'comment': txt, 'version': BUILD}), f"{B}/run-items/{j['item']}/results"])
     if 'id' not in r: return ('POST FAILED', cid, [str(r)[:200]])
     att = [c(['-X', 'POST', '-F', f'file=@{o};type=image/png', f"{B}/results/{r['id']}/attachments"]).get('id') for _, o, _, _ in jobs]
-    posted[cid] = {'item': j['item'], 'result': r['id'], 'pictures': len(att), 'missing_att': sum(1 for a in att if not a), 'at': when}; json.dump(posted, open(LED, 'w'), indent=1); return ('posted', cid, [len(att), posted[cid]['missing_att']])
+    posted[cid] = {'item': j['item'], 'result': r['id'], 'pictures': len(att), 'missing_att': sum(1 for a in att if not a), 'at': when}
+    import fcntl  # two posting jobs at once lost nine lines of this record on 26 Dec: lock, read again, add, write
+    with open(LED + '.lock', 'w') as lk: fcntl.flock(lk, fcntl.LOCK_EX); now = json.load(open(LED)) if os.path.exists(LED) else {}; now[cid] = posted[cid]; posted.update(now); json.dump(now, open(LED, 'w'), indent=1)
+    return ('posted', cid, [len(att), posted[cid]['missing_att']])
 ds = [os.path.dirname(f) for f in glob.glob(f'/tmp/claude-0/out/st-{"g" if STG else "s"}{sec}*/*/result.json')]; best = {}
 for d in ds:
     i = json.load(open(f'{d}/result.json'))['id']; best[i] = max([best.get(i, d), d], key=lambda q: os.path.getmtime(f'{q}/result.json'))

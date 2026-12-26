@@ -1,0 +1,909 @@
+[
+ {
+  "id": "10008132",
+  "item": "786612",
+  "title": "Staging - Save clicked right after picking a Google address saves all of it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Use staging: Google address suggestions do not open on the QA sites.",
+   "Have a customer created for this test, \"ST-SM-6 Shop\", in Canada, with no saved Ship To addresses.",
+   "This test needs quick hands: do the step marked \"straight away\" without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-6 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-SM-6 Yard\" in Name.",
+   "Type \"100 Queen Street West, Toronto\" in Address 1.",
+   "Pick the first suggestion in Toronto.",
+   "Straight away, before the fields fill, click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-6 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-SM-6 Yard\"."
+   ],
+   "6": [
+    "Address suggestions open under Address 1."
+   ],
+   "7": [
+    "The suggestion is picked."
+   ],
+   "8": [
+    "The window closes once the address has loaded.",
+    "If the window stays open instead, nothing was saved yet: check that Address 1, City, State/Province and ZIP/Postal Code are all filled, then click \"Save\" again."
+   ],
+   "9": [
+    "Address 1 reads \"100 Queen Street West\" (Google may shorten the words), City \"Toronto\", State/Province \"Ontario\" and Country \"Canada\".",
+    "ZIP/Postal Code is filled with a Toronto code (it starts with M5).",
+    "No field is empty and Address 1 is not the text you typed with \"Toronto\" in it."
+   ]
+  }
+ },
+ {
+  "id": "10008133",
+  "item": "786613",
+  "title": "Staging - Save right after a Google pick in Edit Address never mixes addresses",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Use staging: Google address suggestions do not open on the QA sites.",
+   "Have a customer created for this test, \"ST-SM-7 Shop\", in Canada, with a saved Ship To address \"ST-SM-7 Yard\" at 5307 Bernard Avenue, Kelowna, British Columbia V1Y 6S7, used by no work order or part sale.",
+   "This test needs quick hands: do the step marked \"straight away\" without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-SM-7 Yard\".",
+   "Replace Address 1 with \"100 Queen Street West, Toronto\".",
+   "Pick the first suggestion in Toronto.",
+   "Straight away, before the other fields change, click \"Save\" in the Edit Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-7 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 6S7\"."
+   ],
+   "5": [
+    "Address suggestions open under Address 1."
+   ],
+   "6": [
+    "The suggestion is picked."
+   ],
+   "7": [
+    "The window closes once the address has loaded.",
+    "If the window stays open instead, nothing was saved yet: check that City, State/Province and ZIP/Postal Code are Toronto's, then click \"Save\" again."
+   ],
+   "8": [
+    "The Edit Customer window closes."
+   ],
+   "9": [
+    "The Edit Customer window opens."
+   ],
+   "10": [
+    "City reads \"Toronto\", State/Province \"Ontario\" and ZIP/Postal Code a Toronto code (it starts with M5).",
+    "The new street is never saved with \"Kelowna\", \"British Columbia\" or \"V1Y 6S7\"."
+   ]
+  }
+ },
+ {
+  "id": "10008134",
+  "item": "786614",
+  "title": "Staging - A Quebec address picked from Google is saved with its province",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Use staging: Google address suggestions do not open on the QA sites.",
+   "Have a customer created for this test, \"ST-SM-8 Shop\", in Canada, with no saved Ship To addresses, whose own address is not in Quebec.",
+   "Have an Estimate work order for \"ST-SM-8 Shop\" created for this test (work order ST-SM-8)."
+  ],
+  "steps": [
+   "Open work order ST-SM-8 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-SM-8 Yard\" in Name.",
+   "Type \"1 Place Ville Marie, Montreal\" in Address 1.",
+   "Pick the first suggestion in Montreal.",
+   "Make sure \"Save to this customer's Ship To addresses\" is ticked.",
+   "Click \"Save\".",
+   "Reload the page.",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-8 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-SM-8 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-SM-8 Yard\"."
+   ],
+   "6": [
+    "Address suggestions open under Address 1."
+   ],
+   "7": [
+    "State/Province reads \"Québec\"; it is not empty and not another province.",
+    "Address 1, City and ZIP/Postal Code are filled and Country reads \"Canada\"."
+   ],
+   "8": [
+    "The box is ticked."
+   ],
+   "9": [
+    "The window closes with no error and the \"Ship To\" field reads \"ST-SM-8 Yard\"."
+   ],
+   "10": [
+    "The \"Ship To\" field still reads \"ST-SM-8 Yard\"."
+   ],
+   "11": [
+    "State/Province still reads \"Québec\"."
+   ]
+  }
+ },
+ {
+  "id": "10008135",
+  "item": "786615",
+  "title": "A Quebec address typed by hand is saved with its province",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-SM-9 Shop\", in Canada, with no saved Ship To addresses, whose own address is not in Quebec.",
+   "Have an Estimate work order for \"ST-SM-9 Shop\" created for this test (work order ST-SM-9)."
+  ],
+  "steps": [
+   "Open work order ST-SM-9 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-SM-9 Yard\" in Name.",
+   "Type \"5309 Rue Saint-Denis\" in Address 1.",
+   "Type \"Laval\" in City.",
+   "Type \"Qu\" in State/Province.",
+   "Pick \"Québec\".",
+   "Type \"h7n5s9\" in ZIP/Postal Code.",
+   "Make sure \"Save to this customer's Ship To addresses\" is ticked.",
+   "Click \"Save\".",
+   "Reload the page.",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-9 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-SM-9 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-SM-9 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"5309 Rue Saint-Denis\"."
+   ],
+   "7": [
+    "City shows \"Laval\"."
+   ],
+   "8": [
+    "The list shows \"Québec\"."
+   ],
+   "9": [
+    "State/Province reads \"Québec\"."
+   ],
+   "10": [
+    "ZIP/Postal Code shows \"h7n5s9\"."
+   ],
+   "11": [
+    "The box is ticked."
+   ],
+   "12": [
+    "The window closes with no error and the \"Ship To\" field reads \"ST-SM-9 Yard\"."
+   ],
+   "13": [
+    "The \"Ship To\" field still reads \"ST-SM-9 Yard\"."
+   ],
+   "14": [
+    "State/Province reads \"Québec\" and ZIP/Postal Code reads \"H7N 5S9\"."
+   ]
+  }
+ },
+ {
+  "id": "10008139",
+  "item": "786616",
+  "title": "Edit Customer shows a message when a deleted address was already gone",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-SM-13 Shop\", with two saved Ship To addresses used by no work order or part sale: \"ST-SM-13 Yard\" (5313 Orchard Road, Kelowna, British Columbia V1Y 5S3) and \"ST-SM-13 Depot\" (6313 Orchard Road, Kelowna, British Columbia V1Y 6S3).",
+   "The second browser tab plays the other user."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-13 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-13 Depot\".",
+   "Click \"Delete\", then \"Delete\" in the Delete Address window.",
+   "In a second browser tab, open the customer page of \"ST-SM-13 Shop\" and click the edit icon at the top right of the customer card.",
+   "In the second tab, click the \"Ship To\" field, then the edit icon of \"ST-SM-13 Depot\".",
+   "In the second tab, click \"Delete\", then \"Delete\" in the Delete Address window.",
+   "In the second tab, click \"Save\" in the Edit Customer window.",
+   "Back in the first tab, without reloading, click \"Save\" in the Edit Customer window.",
+   "Reload the customer page, open Edit Customer again and click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The \"Edit Address\" window opens."
+   ],
+   "4": [
+    "\"ST-SM-13 Depot\" is no longer in the list; nothing is saved yet."
+   ],
+   "5": [
+    "The Edit Customer window opens in the second tab."
+   ],
+   "6": [
+    "The \"Edit Address\" window opens."
+   ],
+   "7": [
+    "\"ST-SM-13 Depot\" is no longer in the list."
+   ],
+   "8": [
+    "The window closes: the address is deleted."
+   ],
+   "9": [
+    "A red error message shows, saying the address was not found or is already gone; the click is never answered with nothing."
+   ],
+   "10": [
+    "The list shows \"ST-SM-13 Yard\" only."
+   ]
+  }
+ },
+ {
+  "id": "10008136",
+  "item": "786617",
+  "title": "A pre-selected tax stays when Save follows a postal code in small letters",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-SM-10 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-SM-10 Owner\", with an Estimate work order whose one-off Ship To is 5310 Main Street, Penticton, British Columbia V2A 3C3 with Taxes \"ST-SM-10 HST\"; no other document ships to that street.",
+   "Have another customer created for this test, \"ST-SM-10 Shop\", in Canada, with no saved Ship To addresses.",
+   "This test needs quick hands: do the step marked \"straight away\" without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-10 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-SM-10 Yard\" in Name.",
+   "Type \"5310 Main Street\" in Address 1.",
+   "Type \"Penticton\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"v2a3c3\" in ZIP/Postal Code, in small letters with no space, and stay in the field.",
+   "Straight away, without clicking anywhere else first, click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-10 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-SM-10 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"5310 Main Street\"."
+   ],
+   "7": [
+    "City shows \"Penticton\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"v2a3c3\" and Taxes reads \"ST-SM-10 HST (12%)\"."
+   ],
+   "10": [
+    "The window closes."
+   ],
+   "11": [
+    "ZIP/Postal Code reads \"V2A 3C3\".",
+    "Taxes still reads \"ST-SM-10 HST (12%)\", not \"Default Tax Settings\"."
+   ]
+  }
+ },
+ {
+  "id": "10008137",
+  "item": "786618",
+  "title": "A tax picked by hand stays when Save follows a postal code in small letters",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have two taxes created for this test: \"ST-SM-11 HST\" at 12% and \"ST-SM-11 Other\" at 7%.",
+   "Have a customer created for this test, \"ST-SM-11 Owner\", with an Estimate work order whose one-off Ship To is 5311 Main Street, Penticton, British Columbia V2A 3C4 with Taxes \"ST-SM-11 HST\"; no other document ships to that street.",
+   "Have another customer created for this test, \"ST-SM-11 Shop\", in Canada, with no saved Ship To addresses.",
+   "This test needs quick hands: do the step marked \"straight away\" without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-11 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Pick \"ST-SM-11 Other (7%)\" in Taxes.",
+   "Type \"ST-SM-11 Yard\" in Name.",
+   "Type \"5311 Main Street\" in Address 1.",
+   "Type \"Penticton\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"v2a3c4\" in ZIP/Postal Code, in small letters with no space, and stay in the field.",
+   "Straight away, without clicking anywhere else first, click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-11 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Taxes reads \"ST-SM-11 Other (7%)\"."
+   ],
+   "6": [
+    "Name shows \"ST-SM-11 Yard\"."
+   ],
+   "7": [
+    "Address 1 shows \"5311 Main Street\"."
+   ],
+   "8": [
+    "City shows \"Penticton\"."
+   ],
+   "9": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "10": [
+    "ZIP/Postal Code shows \"v2a3c4\" and Taxes reads \"ST-SM-11 Other (7%)\"."
+   ],
+   "11": [
+    "The window closes."
+   ],
+   "12": [
+    "ZIP/Postal Code reads \"V2A 3C4\".",
+    "Taxes still reads \"ST-SM-11 Other (7%)\", not \"Default Tax Settings\" and not \"ST-SM-11 HST (12%)\"."
+   ]
+  }
+ },
+ {
+  "id": "10008138",
+  "item": "786619",
+  "title": "Deleting an address another user already deleted shows a message",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-SM-12 Shop\", with two saved Ship To addresses: \"ST-SM-12 Yard\" (5312 Ellis Street, Kelowna, British Columbia V1Y 5S2) and \"ST-SM-12 Depot\" (6312 Ellis Street, Kelowna, British Columbia V1Y 6S2), which no document uses.",
+   "Have an Estimate work order for \"ST-SM-12 Shop\" created for this test whose Ship To is \"ST-SM-12 Yard\" (work order ST-SM-12).",
+   "The second browser tab plays the other user."
+  ],
+  "steps": [
+   "Open work order ST-SM-12 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-SM-12 Depot\".",
+   "In a second browser tab, open work order ST-SM-12 (type its number in the search box at the top of the page and click its row in the results).",
+   "In the second tab, click the \"Ship To\" field, then the edit icon of \"ST-SM-12 Depot\".",
+   "In the second tab, click \"Delete\", then \"Delete\" in the Delete Address window.",
+   "Back in the first tab, without reloading, click \"Delete\" in the Edit Address window.",
+   "Click \"Delete\" in the Delete Address window.",
+   "Close the Edit Address window if it is still open, then click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-SM-12 opens."
+   ],
+   "2": [
+    "The list shows \"ST-SM-12 Yard\" and \"ST-SM-12 Depot\"."
+   ],
+   "3": [
+    "The \"Edit Address\" window opens with a red \"Delete\"."
+   ],
+   "4": [
+    "Work order ST-SM-12 opens in the second tab."
+   ],
+   "5": [
+    "The \"Edit Address\" window opens."
+   ],
+   "6": [
+    "\"ST-SM-12 Depot\" is deleted and the window closes."
+   ],
+   "7": [
+    "The Delete Address window opens."
+   ],
+   "8": [
+    "A red error message shows, saying the address was not found or is already gone; the click is never answered with nothing.",
+    "The Delete Address window does not stay stuck loading."
+   ],
+   "9": [
+    "The list shows \"ST-SM-12 Yard\" and no longer shows \"ST-SM-12 Depot\".",
+    "The work order's Ship To is still \"ST-SM-12 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10008143",
+  "item": "786620",
+  "title": "A reversed part sale keeps its Ship To and prints it when invoiced again",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Part sales → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a tax created for this test, \"ST-SM-17 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-SM-17 Shop\", whose own address is 5300 Ellis Street, Kelowna, British Columbia V1Y 5S7, with Taxes on \"Default Tax Settings\" and two saved Ship To addresses: \"ST-SM-17 Default Yard\" (5317 Water Street, Kelowna, British Columbia V1Y 5S8), its default Ship To, and \"ST-SM-17 Drop Site\" (6317 Water Street, Kelowna, British Columbia V1Y 6S8) with Taxes \"ST-SM-17 HST\".",
+   "Have a part sale for \"ST-SM-17 Shop\" created for this test with one part sold at $100.00, no fees or discounts, whose Ship To is \"ST-SM-17 Drop Site\", invoiced, with no payment, deposit or credit applied (so Reverse is allowed) (part sale ST-SM-17)."
+  ],
+  "steps": [
+   "Open part sale ST-SM-17's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Reverse\", then \"Reverse\" in the Warning window.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the Finance tab.",
+   "Click \"Create Invoice\"; in the \"New Customer Payment\" window that opens, pick \"Cash\" in Payment Method and click \"Make Payment\" (closing that window with its X removes the invoice).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows tax $12.00 and total $112.00."
+   ],
+   "2": [
+    "The invoice is reversed and the part sale is open again."
+   ],
+   "3": [
+    "The \"Ship To\" field still reads \"ST-SM-17 Drop Site\" and can be opened; it did not go back to \"ST-SM-17 Default Yard\"."
+   ],
+   "4": [
+    "The tax is still \"ST-SM-17 HST\": $12.00, total $112.00."
+   ],
+   "5": [
+    "A new invoice is created with tax $12.00 and total $112.00."
+   ],
+   "6": [
+    "The Ship To box prints \"ST-SM-17 Drop Site\" and \"6317 Water Street\"."
+   ]
+  }
+ },
+ {
+  "id": "10008141",
+  "item": "786621",
+  "title": "Counter Sale's New Asset and Edit Asset show no Ship To field",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
+   "Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as \"Bowline Energy Services\").",
+   "Have an asset \"ST-SM-15 Unit\" created for this test under the Counter Sale customer."
+  ],
+  "steps": [
+   "Open the customer page of the Counter Sale customer (Customers in the top menu, then click the name).",
+   "Click the Assets tab, then \"New Asset\".",
+   "Wait until the window has finished loading, then scroll through all of it.",
+   "Close the window with its X.",
+   "Click the row of \"ST-SM-15 Unit\".",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Wait until the window has finished loading, then scroll through all of it."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The \"New Asset\" window opens."
+   ],
+   "3": [
+    "No \"Ship To\" field shows anywhere in the window, neither greyed out nor reading \"This customer\"."
+   ],
+   "4": [
+    "The Assets tab shows."
+   ],
+   "5": [
+    "The asset page opens; its details show no \"Ship To:\" line."
+   ],
+   "6": [
+    "The \"Edit Asset\" window opens."
+   ],
+   "7": [
+    "No \"Ship To\" field shows anywhere in the window."
+   ]
+  }
+ },
+ {
+  "id": "10008142",
+  "item": "786622",
+  "title": "Giving a shared asset its own VIN keeps each customer's Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.",
+   "Have two customers created for this test: \"ST-SM-16 Shop\", with a saved Ship To address \"ST-SM-16 Yard\" (5316 Main Street, Vernon, British Columbia V1T 5S6), and \"ST-SM-16 Owner\", with a saved Ship To address \"ST-SM-16 Owner Yard\" (6316 Main Street, Vernon, British Columbia V1T 6S6).",
+   "Have an asset \"ST-SM-16 Unit\" with VIN 2FMDK3GC4ABA75316 that belongs to both customers. To make it: create it for \"ST-SM-16 Owner\"; create another asset for \"ST-SM-16 Shop\"; in that one's Edit Asset change the VIN to 2FMDK3GC4ABA75316, click \"Save\", then \"Add To Customer\", then \"Are You Sure?\".",
+   "Opened from \"ST-SM-16 Shop\", its Ship To is \"ST-SM-16 Yard\"; opened from \"ST-SM-16 Owner\", its Ship To is \"ST-SM-16 Owner Yard\".",
+   "Make sure no asset in the organization has the VIN 2FMDK3GC4ABA76316."
+  ],
+  "steps": [
+   "Open asset \"ST-SM-16 Unit\" from the customer page of \"ST-SM-16 Shop\" (Customers in the top menu, open its customer page, click the Assets tab, then click the asset's row).",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Change the VIN to \"2FMDK3GC4ABA76316\".",
+   "Click \"Save\".",
+   "Click \"New asset file\".",
+   "Open the asset with VIN 2FMDK3GC4ABA76316 from the customer page of \"ST-SM-16 Shop\" (Assets tab, then the asset's row).",
+   "Open asset \"ST-SM-16 Unit\" from the customer page of \"ST-SM-16 Owner\" (Assets tab, then the asset's row)."
+  ],
+  "exp": {
+   "1": [
+    "The asset details show \"Ship To: ST-SM-16 Yard\"."
+   ],
+   "2": [
+    "The Edit Asset window opens."
+   ],
+   "3": [
+    "The VIN reads \"2FMDK3GC4ABA76316\"."
+   ],
+   "4": [
+    "A \"Warning!\" window says the current VIN/Serial # is assigned to multiple customers, with \"Update all customers\" and \"New asset file\"."
+   ],
+   "5": [
+    "The change is saved and the windows close."
+   ],
+   "6": [
+    "The asset details show \"Ship To: ST-SM-16 Yard\"."
+   ],
+   "7": [
+    "Its VIN is still 2FMDK3GC4ABA75316.",
+    "The asset details still show \"Ship To: ST-SM-16 Owner Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10008131",
+  "item": "786623",
+  "title": "Change Customer to a default Ship To whose tax was deleted uses the usual tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have two taxes created for this test: \"ST-SM-5 HST\" at 12% and \"ST-SM-5 Gone\" at 9%.",
+   "Have two customers created for this test, both with Taxes on \"Default Tax Settings\": \"ST-SM-5 Old\", with a saved Ship To address \"ST-SM-5 Old Yard\" (5205 Harvey Avenue, Kelowna, British Columbia V1Y 5S5) with Taxes \"ST-SM-5 HST\", and \"ST-SM-5 New\", with a contact and a saved Ship To address \"ST-SM-5 New Yard\" (6205 Harvey Avenue, Kelowna, British Columbia V1Y 6S5) with Taxes \"ST-SM-5 Gone\", set as its default Ship To.",
+   "After both addresses are saved, delete the tax \"ST-SM-5 Gone\" in Settings → Taxes (this needs the 'App Settings' permission).",
+   "Have an Estimate work order for \"ST-SM-5 Old\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-SM-5 Old Yard\" (work order ST-SM-5)."
+  ],
+  "steps": [
+   "Open work order ST-SM-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+   "Pick \"ST-SM-5 New\" in the Customer field of the \"Change Customer\" window.",
+   "Click \"Update Customer\".",
+   "Click the Finance tab."
+  ],
+  "exp": {
+   "1": [
+    "The tax is $12.00 and the total is $112.00."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-SM-5 Old Yard\"."
+   ],
+   "3": [
+    "The \"Change Customer\" window opens."
+   ],
+   "4": [
+    "\"ST-SM-5 New\" is picked."
+   ],
+   "5": [
+    "The customer reads \"ST-SM-5 New\" and the \"Ship To\" field reads \"ST-SM-5 New Yard\".",
+    "No error message and no \"Tax changed\" toast shows."
+   ],
+   "6": [
+    "The tax is the location's tax at 5%: $5.00 on $100.00, total $105.00.",
+    "It is neither the deleted tax \"ST-SM-5 Gone\" (9%) nor the earlier \"ST-SM-5 HST\" (12%)."
+   ]
+  }
+ },
+ {
+  "id": "10008144",
+  "item": "786624",
+  "title": "Splitting a part sale gives the new one the Ship To's tax too",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-SM-18 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-SM-18 Shop\", with Taxes on \"Default Tax Settings\" and two saved Ship To addresses: \"ST-SM-18 Default Yard\" (5318 Harvey Avenue, Kelowna, British Columbia V1Y 5S9), its default Ship To, and \"ST-SM-18 Drop Site\" (6318 Harvey Avenue, Kelowna, British Columbia V1Y 6S9) with Taxes \"ST-SM-18 HST\".",
+   "Have an open part sale for \"ST-SM-18 Shop\" created for this test with two parts, \"ST-SM-18 Part One\" and \"ST-SM-18 Part Two\", each sold at $100.00, no fees or discounts, whose Ship To is \"ST-SM-18 Drop Site\" (part sale ST-SM-18)."
+  ],
+  "steps": [
+   "Open part sale ST-SM-18 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Split part sale ST-SM-18, moving only \"ST-SM-18 Part Two\" to the new part sale: on the Parts tab tick that part, click the three dots above the list, then \"Split Part Sale\".",
+   "Open part sale ST-SM-18-2's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Open part sale ST-SM-18's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab)."
+  ],
+  "exp": {
+   "1": [
+    "Part sale ST-SM-18 opens."
+   ],
+   "2": [
+    "A new part sale is created (part sale ST-SM-18-2)."
+   ],
+   "3": [
+    "The tax is \"ST-SM-18 HST\": $12.00 on $100.00, total $112.00."
+   ],
+   "4": [
+    "The \"Ship To\" field reads \"ST-SM-18 Drop Site\"."
+   ],
+   "5": [
+    "The first part sale also has tax $12.00 on $100.00, total $112.00."
+   ]
+  }
+ },
+ {
+  "id": "10008140",
+  "item": "786625",
+  "title": "Update All brings the new tax when the address's old tax was deleted",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have two taxes created for this test, each with Tax Labor, Tax Parts and Tax Shop Supplies all on: \"ST-SM-14 Gone\" at 12% and \"ST-SM-14 New\" at 15%.",
+   "Have a customer created for this test, \"ST-SM-14 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-SM-14 Yard\" at 5314 Richter Street, Kelowna, British Columbia V1Y 5S4 with Taxes \"ST-SM-14 Gone\".",
+   "Have a work order (ST-SM-14-1) with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, and a part sale (ST-SM-14-2) with one part sold at $100.00 and no fees or discounts, both for \"ST-SM-14 Shop\", created for this test and shipping to \"ST-SM-14 Yard\".",
+   "Set them up in this order: invoice both, with no payment left on them; delete the tax \"ST-SM-14 Gone\" in Settings → Taxes; then reverse both invoices (Finance tab, the three dots beside \"New Payment\", \"Reverse\"). Both are open again and still ship to \"ST-SM-14 Yard\". Deleting the tax needs 'App Settings'; reversing needs 'Work orders → Delete' and 'Part sales → Delete'."
+  ],
+  "steps": [
+   "Open work order ST-SM-14-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Open the customer page of \"ST-SM-14 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-14 Yard\".",
+   "Pick \"ST-SM-14 New (15%)\" in Taxes.",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-SM-14-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Open part sale ST-SM-14-2's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab)."
+  ],
+  "exp": {
+   "1": [
+    "The tax is the location's tax: $5.00 on $100.00, total $105.00."
+   ],
+   "2": [
+    "The customer page opens."
+   ],
+   "3": [
+    "The Edit Customer window opens."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens and Taxes reads \"Default Tax Settings\", because its tax was deleted."
+   ],
+   "5": [
+    "Taxes reads \"ST-SM-14 New (15%)\"."
+   ],
+   "6": [
+    "The question \"1 open work order and 1 part sale use ST-SM-14 Yard. Update them too?\" shows."
+   ],
+   "7": [
+    "The Edit Address window closes."
+   ],
+   "8": [
+    "The window closes with no error."
+   ],
+   "9": [
+    "The tax is \"ST-SM-14 New\": $15.00 on $100.00, total $115.00."
+   ],
+   "10": [
+    "The tax is \"ST-SM-14 New\": $15.00 on $100.00, total $115.00."
+   ]
+  }
+ },
+ {
+  "id": "10008127",
+  "item": "786626",
+  "title": "In the US a $0 tax credit with a Ship To gets no tax in QuickBooks",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
+   "That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on \"Overview\" with the sales tax due (a \"Fix now\" message about missing agency information may show there).",
+   "Have a tax created for this test, \"ST-SM-1 Zero\" at 0%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to QuickBooks' automatic tax, \"TAX\", under \"ShopView Taxes\" on Settings → QuickBooks.",
+   "Have a customer created for this test, \"ST-SM-1 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-SM-1 Yard\" at 11 Frank H Ogawa Plaza, Oakland, California 94612, United States (a state where that QuickBooks company collects tax), with Taxes \"ST-SM-1 Zero\".",
+   "Have a work order for \"ST-SM-1 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-SM-1 Yard\", invoiced and sent to QuickBooks, with that part free to be credited (work order ST-SM-1).",
+   "QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts."
+  ],
+  "steps": [
+   "Open work order ST-SM-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-SM-1 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows tax $0.00 and total $100.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $100.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its sales tax is $0.00: QuickBooks added no tax of its own.",
+    "Its total is $100.00, the same as ShopView's."
+   ]
+  }
+ },
+ {
+  "id": "10008128",
+  "item": "786627",
+  "title": "In the US a $0 tax part sale credit with a Ship To gets no QuickBooks tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
+   "That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on \"Overview\" with the sales tax due (a \"Fix now\" message about missing agency information may show there).",
+   "Have a tax created for this test, \"ST-SM-2 Zero\" at 0%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to QuickBooks' automatic tax, \"TAX\", under \"ShopView Taxes\" on Settings → QuickBooks.",
+   "Have a customer created for this test, \"ST-SM-2 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-SM-2 Yard\" at 12 Frank H Ogawa Plaza, Oakland, California 94612, United States (a state where that QuickBooks company collects tax), with Taxes \"ST-SM-2 Zero\".",
+   "Have a part sale for \"ST-SM-2 Shop\" created for this test with one part sold at $100.00, no fees or discounts, whose Ship To is \"ST-SM-2 Yard\", invoiced and sent to QuickBooks (part sale ST-SM-2).",
+   "QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts."
+  ],
+  "steps": [
+   "Open part sale ST-SM-2's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-SM-2 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The part sale shows tax $0.00 and total $100.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $100.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its sales tax is $0.00: QuickBooks added no tax of its own.",
+    "Its total is $100.00, the same as ShopView's."
+   ]
+  }
+ },
+ {
+  "id": "10008129",
+  "item": "786628",
+  "title": "In Canada a $0 tax credit with a Ship To gets no tax in QuickBooks",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in Canada that is connected to a Canadian QuickBooks Online company you can open in a second tab.",
+   "Have a tax created for this test, \"ST-SM-3 Zero\" at 0%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to a 0% tax of that QuickBooks company under \"ShopView Taxes\" on Settings → QuickBooks.",
+   "Have a customer created for this test, \"ST-SM-3 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-SM-3 Yard\" at 423 Macaw Avenue, Vancouver, British Columbia V5K 8F5, Canada, with Taxes \"ST-SM-3 Zero\".",
+   "Have a work order for \"ST-SM-3 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-SM-3 Yard\", invoiced and sent to QuickBooks, with that part free to be credited (work order ST-SM-3).",
+   "QuickBooks does not show a shipping address on a credit memo, so this test checks only its amounts."
+  ],
+  "steps": [
+   "Open work order ST-SM-3's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-SM-3 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows tax $0.00 and total $100.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $100.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its tax is $0.00.",
+    "Its total is $100.00, the same as ShopView's."
+   ]
+  }
+ },
+ {
+  "id": "10008130",
+  "item": "786629",
+  "title": "In the US a part sale credit without a Ship To keeps ShopView's tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location in the United States that is connected to a US QuickBooks Online company you can open in a second tab.",
+   "That QuickBooks company has Automated Sales Tax on: its Sales Tax page opens on \"Overview\" with the sales tax due (a \"Fix now\" message about missing agency information may show there).",
+   "Have a tax created for this test, \"ST-SM-4 Tax\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on, matched to QuickBooks' automatic tax, \"TAX\", under \"ShopView Taxes\" on Settings → QuickBooks. 12% is not a real sales tax rate there, so a tax QuickBooks worked out by itself would differ.",
+   "Have a customer created for this test, \"ST-SM-4 Shop\", whose own address is 13 Frank H Ogawa Plaza, Oakland, California 94612, United States, with Taxes \"ST-SM-4 Tax\" and no saved Ship To addresses.",
+   "Have a part sale for \"ST-SM-4 Shop\" created for this test with one part sold at $100.00, no fees or discounts, whose Ship To reads \"This customer\", invoiced and sent to QuickBooks (part sale ST-SM-4)."
+  ],
+  "steps": [
+   "Open part sale ST-SM-4's Finance tab (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed; click it, then the Finance tab).",
+   "Click the three dots beside \"New Payment\" on the Finance tab, then \"Issue Credit\".",
+   "Keep the part ticked with its whole quantity and pick \"Issue Store Credit\" under Outcome.",
+   "Type \"ST-SM-4 part returned\" in Reason.",
+   "Click \"Issue Credit\".",
+   "In QuickBooks, open the credit memo with that number: ShopView shows it on the customer's Invoices tab as \"CM…-\" and some digits. Type only the digits after the dash in QuickBooks' search box and click the Credit Memo row with your customer's name."
+  ],
+  "exp": {
+   "1": [
+    "The part sale shows tax $12.00 and total $112.00."
+   ],
+   "2": [
+    "The \"Issue Credit\" window opens."
+   ],
+   "3": [
+    "The window shows total $112.00."
+   ],
+   "4": [
+    "The reason shows."
+   ],
+   "5": [
+    "The credit is created; note its number."
+   ],
+   "6": [
+    "Its sales tax is $12.00, the same as ShopView's.",
+    "Its total is $112.00, the same as ShopView's."
+   ]
+  }
+ }
+]

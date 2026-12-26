@@ -413,7 +413,7 @@
    "Have an Estimate work order for \"ST-S7-11 Old\" on \"ST-S7-11 Unit\" created for this test (work order ST-S7-11)."
   ],
   "steps": [
-   "Open work order ST-S7-11 (type its number in the search box at the top of the page and click its row in the results).",
+   "Open work order ST-S7-11 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X.",
    "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
    "Pick \"ST-S7-11 New\" in the Customer field of the \"Change Customer\" window.",
    "Click \"Update Customer\".",
@@ -456,7 +456,7 @@
    "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
    "Pick \"ST-S7-12 Depot\" in the \"Ship To\" field.",
    "Click \"Save\".",
-   "Open work order ST-S7-12 (type its number in the search box at the top of the page and click its row in the results).",
+   "Open work order ST-S7-12 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X.",
    "Look at the Customer card at the left of the page (on a computer it is already open)."
   ],
   "exp": {
@@ -1462,6 +1462,93 @@
    ],
    "27": [
     "The list shows both \"ST-TS-1 Mine\" and \"ST-TS-1 Theirs\"."
+   ]
+  }
+ },
+ {
+  "id": "10008141",
+  "item": "786621",
+  "title": "Counter Sale's New Asset and Edit Asset show no Ship To field",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
+   "Know which customer is the organization's Counter Sale customer (on the QA site sv13430 it is listed as \"Bowline Energy Services\").",
+   "Have an asset \"ST-SM-15 Unit\" created for this test under the Counter Sale customer."
+  ],
+  "steps": [
+   "Open the customer page of the Counter Sale customer (Customers in the top menu, then click the name).",
+   "Click the Assets tab, then \"New Asset\".",
+   "Wait until the window has finished loading, then scroll through all of it.",
+   "Close the window with its X.",
+   "Click the row of \"ST-SM-15 Unit\".",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Wait until the window has finished loading, then scroll through all of it."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The \"New Asset\" window opens."
+   ],
+   "3": [
+    "No \"Ship To\" field shows anywhere in the window, neither greyed out nor reading \"This customer\"."
+   ],
+   "4": [
+    "The Assets tab shows."
+   ],
+   "5": [
+    "The asset page opens; its details show no \"Ship To:\" line."
+   ],
+   "6": [
+    "The \"Edit Asset\" window opens."
+   ],
+   "7": [
+    "No \"Ship To\" field shows anywhere in the window."
+   ]
+  }
+ },
+ {
+  "id": "10008142",
+  "item": "786622",
+  "title": "Giving a shared asset its own VIN keeps each customer's Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open Edit Asset.",
+   "Have two customers created for this test: \"ST-SM-16 Shop\", with a saved Ship To address \"ST-SM-16 Yard\" (5316 Main Street, Vernon, British Columbia V1T 5S6), and \"ST-SM-16 Owner\", with a saved Ship To address \"ST-SM-16 Owner Yard\" (6316 Main Street, Vernon, British Columbia V1T 6S6).",
+   "Have an asset \"ST-SM-16 Unit\" with VIN 2FMDK3GC4ABA75316 that belongs to both customers. To make it: create it for \"ST-SM-16 Owner\"; create another asset for \"ST-SM-16 Shop\"; in that one's Edit Asset change the VIN to 2FMDK3GC4ABA75316, click \"Save\", then \"Add To Customer\", then \"Are You Sure?\".",
+   "Opened from \"ST-SM-16 Shop\", its Ship To is \"ST-SM-16 Yard\"; opened from \"ST-SM-16 Owner\", its Ship To is \"ST-SM-16 Owner Yard\".",
+   "Make sure no asset in the organization has the VIN 2FMDK3GC4ABA76316."
+  ],
+  "steps": [
+   "Open asset \"ST-SM-16 Unit\" from the customer page of \"ST-SM-16 Shop\" (Customers in the top menu, open its customer page, click the Assets tab, then click the asset's row).",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Change the VIN to \"2FMDK3GC4ABA76316\".",
+   "Click \"Save\".",
+   "Click \"New asset file\".",
+   "Open the asset with VIN 2FMDK3GC4ABA76316 from the customer page of \"ST-SM-16 Shop\" (Assets tab, then the asset's row).",
+   "Open asset \"ST-SM-16 Unit\" from the customer page of \"ST-SM-16 Owner\" (Assets tab, then the asset's row)."
+  ],
+  "exp": {
+   "1": [
+    "The asset details show \"Ship To: ST-SM-16 Yard\"."
+   ],
+   "2": [
+    "The Edit Asset window opens."
+   ],
+   "3": [
+    "The VIN reads \"2FMDK3GC4ABA76316\"."
+   ],
+   "4": [
+    "A \"Warning!\" window says the current VIN/Serial # is assigned to multiple customers, with \"Update all customers\" and \"New asset file\"."
+   ],
+   "5": [
+    "The change is saved and the windows close."
+   ],
+   "6": [
+    "The asset details show \"Ship To: ST-SM-16 Yard\"."
+   ],
+   "7": [
+    "Its VIN is still 2FMDK3GC4ABA75316.",
+    "The asset details still show \"Ship To: ST-SM-16 Owner Yard\"."
    ]
   }
  }

@@ -1,5 +1,9 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+## 26 Dec 12:03 UTC (newest)
+- His answers: (1) the new tests are the 18 of section 10000265 "Stefan's check list" (10008127-10008144, all in run 70): run them with `ST_NEW18=1 SECT=93` (rules26.ts, cases/93.json); running as st-g93a..d. 10008127/28/30 (US, 0% tax) must run again: my reader had dropped the tax, fixed. 10008139 step 9 shows "Error creating/updating customer", the test wants words about the missing address, the PRD (Story 1 Error Handling) only "the app's standard error toast": repeat, then ask him about the test's words. (2) "Accept": 86 tests changed (edits-1226/, edit_newline_1226.py), `stg/nl_again.sh` repeats them after the solo lane, then post. (3) other feature later; audit of the Passed results done, nothing wrong (L0979).
+- 153 posted. QuickBooks: Canada read (all 7), US records made and all sent; next: `company.mjs "QA 2 US"`, `qb_read_all.sh "Las Goku"`, a Staging copy of qb_fill.py, then the report tests 10005767/68, 10007835, 10007902.
+
 ## 26 Dec 11:36 UTC (newest) - STAGING RUN + STEFAN'S LIST (release Tue 29 Dec)
 - **Stefan Mitrovic, SV-13430 comment 84906 (26 Dec):** Ship To goes out Tuesday 29 Dec, test this weekend, QuickBooks first; his list = `stg/STEFAN-LIST.md` (each point -> our tests / extra checks spec 100).
 - Both sign-ins fresh (Staging and QuickBooks, 11:23 UTC). QuickBooks browser kept on port 9333; `testing-tools/qbo/alive.sh`. 12% tax "ST Ship To 12%" added in STAGING Canada.
