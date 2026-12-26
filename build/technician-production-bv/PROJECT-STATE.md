@@ -226,3 +226,14 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
 - C10006205 on hold (question 27), C10006198 on hold (question 31), proofs `build/hold-proofs/`. C10006351: set-up in the main QA shop, South Dallas, Sep 15 to 19, 2025, walked by hand (`probe/p203_fourfive_hand.mjs`), READY (`tms_switch_three.py`).
   Run 90 on their newest versions, no result lost.
 - **Nine new tests by the test-writing session** (C10008146 to C10008154, "Not available on Build to test Yet"), run 90 now 338: not build-verified yet. Shop Org C stays switched off for C10008151 and C10008152.
+
+## 26 Dec 2026, 22:30 UTC: the nine new tests, and C10006198 released (v26.52.3-c7d8395, read at start and end)
+- The test-writing session's message was used as a reference only (Rule 132); every point was checked here.
+- **READY, walked with our own set-up (`probe/p204` to `p209`, written with `tms_seven_new.py`):** C10008146, C10008147, C10008148 (South Dallas, Last year: one technician has more than 500 Jobs, 687, with 1,322 lines; last line on screen = last line of the
+  file; highest Subtotal first), C10008151 and C10008152 (shop Org C, switch off; source: Chris Ward, Slack, 26 Dec 20:03 UTC "When it is off, the report is hidden and My Timesheets looks as it did before"), C10008153 and C10008154 (Test-SV-13755 Location E,
+  technicians "S435 ..." and "S436 ...").
+- **Corrected:** C10008153 button label "Save & Close"; C10008152 set-up: "0 Department" -> Enroll, Location is required in the staff window, and saving your own record signs you out.
+- **C10008149 and C10008150 stay for staging, checked on screen (`p208`):** losing the connection on the QA site shows "QA env is sleeping" and leaves the report after about 3 seconds.
+- **C10006198 READY:** Chris switched the report on for shop Org B (Slack, 21:34 UTC); the Performance group lists the nine reports in the test's order, no Internal Work Orders (`p187`). A tester's own new shop still needs the switch: ask a developer. Question 31 is done.
+- Seen once, not looked into: the lines sorted before they had loaded, then "Download Expanded View (CSV)" gave no file within 30 seconds; with the lines loaded first the file came.
+- **Suite:** 338 tests: 333 READY; on hold C10006205 (question 27), C10006320 (how to measure one second, question 29), C10008098 (retired); for staging C10008149, C10008150. Run 90 on the newest versions of the changed tests, both results kept.

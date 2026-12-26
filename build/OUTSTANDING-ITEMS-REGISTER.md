@@ -8,8 +8,8 @@
 > is not written yet.
 
 ## 2026-12-26, night: Technician Production, waiting for Chris Ward
-- Questions 27 to 31 on his page (https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci). C10006205 waits for 27 (Chris: likely has to wait for Nikola), C10006320 for 29, C10006198 for 31 (switch on for shop Org B on the QA site).
-- Nine new tests C10008146 to C10008154 not build-verified yet (build verification session). Details: end of `build/technician-production-bv/PROJECT-STATE.md`.
+- Questions 27 to 30 on his page (https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci). C10006205 waits for 27 (Chris: likely has to wait for Nikola), C10006320 for 29. Question 31 is done: the switch is on for shop Org B, C10006198 is ready.
+- The nine new tests are build-verified: seven ready, C10008149 and C10008150 wait until the report is on staging. Details: end of `build/technician-production-bv/PROJECT-STATE.md`.
 
 ## 2026-12-26 — Ship To: all 19 new tests are ready, nothing is with anyone
 - Notes: `build/ship-to-bv/STAGING-19-TESTS-2026-12-26.md`.
