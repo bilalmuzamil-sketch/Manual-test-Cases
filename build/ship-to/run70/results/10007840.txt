@@ -1,0 +1,7 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 14:10 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: In Canada a This customer invoice still shows the customer's own shipping. → Passed
+- Step 1: Its billing and shipping addresses are the ones in st-qb1-02-quickbooks-customer-addresses.png. Seen: The billing address in Calgary and the shipping address 101 Shipping Lane NW, Edmonton are the same as before. → Verified (Screenshot 1)
+- Step 2: The Finance tab shows "Create Invoice" and total $105.00. → Verified (Screenshot 2)
+- Step 3: The invoice is created; note its number. → Verified (Screenshot 3)
+- Step 4: Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb1-04-quickbooks-invoice.png: billing address in Calgary, "Shipping to" 101 Shipping Lane NW, Edmonton, tax $5.00, total $105.00. Seen: Every field of S2-54899 was compared with S2-48488: the billing address in Calgary, "Shipping to" 101 Shipping Lane NW, Edmonton, tax $5.00 and total $105.00 are the same. Only the number, the dates, the unit's mileage and the words typed as the technician's story differ. → Verified (Screenshot 4)
+- Names on the screenshots carry "x2911" after the number, because every run makes its own records.

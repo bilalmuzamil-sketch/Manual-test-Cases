@@ -1,4 +1,4 @@
-Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026, 02:42 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 12:43 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: Completing a work order with another customer's VIN merges the two assets. → Passed
 - Step 1: Work order ST-V38-6 opens on "ST-V38-6 Unit A". → Verified (Screenshot 1)
 - Step 2: The "Missing Details" window opens. → Verified (Screenshot 2)
@@ -8,8 +8,6 @@ Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 24
 - Step 6: The button now reads "Are You Sure?". → Verified (Screenshot 6)
 - Step 7: The work order moves to "ST-V38-6 Unit B". → Verified (Screenshot 7)
 - Step 8: The customer page opens. → Verified (Screenshot 8)
-- Step 9: "ST-V38-6 Unit B" is listed and "ST-V38-6 Unit A" is not: "When the VIN belongs to another customer's asset and the user picks "Add To Customer" while completing a work order, the two assets merge, the same as in Edit Asset." (S7-R10, version 40). → Verified (Screenshot 9)
-- Step 10: The asset details show "Ship To: ST-V38-6 Yard": "The kept asset keeps its Ship To; it takes the merged asset's only when it has none." (S7-R10). → Verified (Screenshot 10)
-- Names on the screenshots carry "x1878" after the number, because every run makes its own records.
-- Note: "Require Review Before Completion" was switched off for this test and switched on again right after it.
-- Note: the other unit has no mileage yet, so the "Missing Details" window then asks for it; a number was typed and "Finish Work Order" clicked again (the steps do not say it).
+- Step 9: "ST-V38-6 Unit B" is listed and "ST-V38-6 Unit A" is not: "When the VIN belongs to another customer's asset and the user picks "Add To Customer" while completing a work order, the two assets merge, the same as in Edit Asset.". → Verified (Screenshot 9)
+- Step 10: The asset details show "Ship To: ST-V38-6 Yard": "The kept asset keeps its Ship To; it takes the merged asset's only when it has none.". → Verified (Screenshot 10)
+- Names on the screenshots carry "x3763" after the number, because every run makes its own records.

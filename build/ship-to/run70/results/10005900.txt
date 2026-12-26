@@ -1,7 +1,7 @@
-Passed - Ship To test site (sv13430.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 20:24 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 13:19 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: Design: A long Ship To city line on a credit memo keeps the postal code whole. → Passed
 - Step 1: The Finance tab shows the invoice. → Verified (Screenshot 1)
 - Step 2: A credit memo is created. → Verified (Screenshot 2)
 - Step 3: The "SHIP TO" box prints "ST-D-82 Richelieu Yard", "82 Rue Champlain", then the city line. Seen: The "SHIP TO" box prints "ST-D-82 Richelieu Yard", "82 Rue Champlain", then the city line. → Verified (Screenshot 3)
 - Step 3: The city line either fits on one line as "Saint-Jean-sur-Richelieu, Quebec J3B 6V4" or breaks after "Saint-Jean-sur-Richelieu,"; "Quebec J3B 6V4" always stays together on one line and "J3B 6V4" is never split across two lines. Seen: The city line fits on one line: "Saint-Jean-sur-Richelieu, Québec J3B 6V4" (the app writes "Québec" with its accent). "J3B 6V4" is not split. → Verified (Screenshot 3)
-- Names on the screenshots carry "x5657" after the number, because every run makes its own records.
+- Names on the screenshots carry "x8612" after the number, because every run makes its own records.

@@ -5,7 +5,7 @@
 import type { Page } from 'playwright/test';
 import type { Session } from '../../bill-to/e2e/fixtures/boot.js';
 import * as H from './st.js';
-import { asUser, type RoleKey } from '../../bill-to/e2e/fixtures/roles.js';
+import { asUser, ROLE_USERS, type RoleKey } from '../../bill-to/e2e/fixtures/roles.js';
 import { counterSale, closeNewLine, stopAutoNewLine } from '../../bill-to/e2e/fixtures/ui.js';
 import * as A from '../../bill-to/e2e/fixtures/api.js';
 import fs from 'fs';
@@ -82,7 +82,8 @@ export async function runCase(s: Session, page: Page, c: Case, outDir: string) {
   const full = { ...c, pre: c.pre.filter((l) => !/^Automated check only, not for a manual tester/.test(l)) }; c = plain(full); // that first line (24 Dec 2026) is for people; the rules count the preconditions without it
  
   pc.on = /Used before in|most recently updated document|has been used with a tax before|one-off Ship To is \d+ Quarry Lane|only document with a Ship To/.test(JSON.stringify(c)); const u = custom[c.id] || {}; const lines: any[] = []; try { const save = (extra = {}) => fs.writeFileSync(path.join(outDir, 'result.json'), JSON.stringify({ id: c.id, item: c.item, title: c.title, text: { pre: full.pre, steps: full.steps, exp: full.exp }, literal: !!process.env.ST_LITERAL, stamp: T3, jobs: x.jobs, notes: x.notes, lines, ...extra }, null, 1));
-  const x = new X(s, page, c); cur = x; const role: RoleKey | undefined = u.role || roleOf(c.pre);
+  const x = new X(s, page, c); cur = x; let role: RoleKey | undefined = u.role || roleOf(c.pre);
+  const tester = c.pre.map((l) => l.match(/^Sign in on staging as "([^"]+)"/)?.[1]).find(Boolean); if (tester) { /* 26 Dec 2026: the same user who made the records before the release; the staff member must exist, it is never made here */ const key = tester.replace(/ Tester$/, ''); const L = (await H.call(s, '/api/staff?limit=200&search=' + encodeURIComponent(key))).j?.data; const a: any[] = L?.collection ?? L?.staff ?? L ?? []; const w = a.filter((y) => `${y.firstName ?? y.first_name} ${y.lastName ?? y.last_name}`.replace(/\s+/g, ' ').trim() === tester); if (w.length !== 1) throw new Error(`staff member "${tester}": ${w.length} found`); (ROLE_USERS as any).rel = { role: tester, off: [], email: String(w[0].email).toLowerCase() }; role = 'rel' as RoleKey; x.notes.push('signed in as ' + tester); }
   if (pc.on) x.notes.push('postal area ' + FSA); const phone = u.phone ?? c.pre.some((t) => /Use a phone|390 pixels/.test(t));
   for (let i = 0; i < c.pre.length; i++) { const t = stampText(c.pre[i]); const h = u.pre?.[i + 1]; if (h) { await h(x); continue; } const f = find(P, t); if (!f) throw new Error(`PRE ${i + 1} no rule: ${t}`); try { await f.f(x, f.m, i + 1); } catch (e) { save({ stopped: `PRE ${i + 1}: ${String(e).slice(0, 600)}` }); throw new Error(`PRE ${i + 1} ${t.slice(0, 200)} → ${String(e)}`); } }
   if (process.env.ST_PREONLY) { save({ preonly: true }); return; }   // rehearsal (25 Dec 2026): are all preconditions possible on this site? with ST_NOSHIP=1 on a site that has no Ship To yet

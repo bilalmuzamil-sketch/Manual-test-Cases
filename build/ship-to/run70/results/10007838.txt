@@ -1,7 +1,7 @@
-Passed - Ship To test site (qb1.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026, 03:28 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 12:36 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: In Canada QuickBooks stores the invoice's Ship To on its credit memos. → Passed
-- Step 1: The credit reaches QuickBooks as a credit memo. Seen: Credit memo CM-4452 (work order S13430-25992) is in QuickBooks. → Verified (Screenshot 1)
-- Step 2: The credit reaches QuickBooks as a credit memo. Seen: Credit memo CM-4453 (part sale P13430-517) is in QuickBooks. → Verified (Screenshot 2)
+- Step 1: The credit reaches QuickBooks as a credit memo. Seen: Credit memo CM2-4985 (work order S2-52692) is in QuickBooks. → Verified (Screenshot 1)
+- Step 2: The credit reaches QuickBooks as a credit memo. Seen: Credit memo CM2-4986 (part sale P2-3199) is in QuickBooks. → Verified (Screenshot 2)
 - Step 3: Both hold their invoice's Ship To: street "1316 Ellis Street", Address 2 "Unit 5", city "Kelowna", "British Columbia" by full name, "V1Y 8F6" and the country Canada. QuickBooks does not show the country of a Canadian address. Seen: Both credit memos hold "1316 Ellis Street", "Unit 5", "Kelowna British Columbia", "V1Y 8F6". For a Canadian address QuickBooks leaves the country out, as this test says. → Verified (Screenshot 3)
-- Names on the screenshots carry "x2745" after the number, because every run makes its own records.
+- Names on the screenshots carry "x2701" after the number, because every run makes its own records.
 - Note: QuickBooks shows a credit memo's shipping address on no screen, so it was read from the record's own data in QuickBooks and is written under the screenshot.

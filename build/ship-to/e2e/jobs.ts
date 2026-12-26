@@ -13,7 +13,7 @@ export async function partLine(x: X, id: string, price: number, name = 'Part lin
   const n0 = ((await H.call(x.s, '/api/work-orders/lines/' + id)).j?.data?.collection || []).map((l: any) => l.line_id);
   const body: any = { assigned_techs: [], description: '', line_name: name, tech_assigned_id: null, is_diagnosis: false, is_authorized_to_repair: true, is_parts_required_are_authorized: false, logged_techs: [], deletable: false, time_estimate: '0', tech_time: '0', work_order_id: id, status: o.status || 'authorized', another: false, labour_type_id: await lt(x.s) };
   if (o.labor) Object.assign(body, { fixed_line_total: (o.labor + price).toFixed(2), fixed_line_labor_price: o.labor.toFixed(2), fixed_line_parts_price: price.toFixed(2) });
-  const r = ok(await H.call(x.s, '/api/work-orders/lines/create', body), 'line'); const line = r.j?.data?.line_id || ((await H.call(x.s, '/api/work-orders/lines/' + id)).j?.data?.collection || []).map((l: any) => l.line_id).find((l: string) => !n0.includes(l));
+  if (x.vars.relLine) Object.assign(body, { line_name: x.vars.relLine, description: 'ZZAUTOTEST part only, no labor', fixed_line_total: price.toFixed(2), fixed_line_labor_price: '0.00', fixed_line_parts_price: price.toFixed(2) }); const r = ok(await H.call(x.s, '/api/work-orders/lines/create', body), 'line'); const line = r.j?.data?.line_id || ((await H.call(x.s, '/api/work-orders/lines/' + id)).j?.data?.collection || []).map((l: any) => l.line_id).find((l: string) => !n0.includes(l));
   if (price) await addPart(x.s, id, line, price); return line as string; }
 export async function complete(x: X, id: string) { await A.completeLines(x.s, id); }
 /** Create Invoice on the Finance tab as the admin, left unpaid (the payment window is never closed: that would remove the invoice). */
@@ -21,7 +21,7 @@ export async function invoiceUI(x: X, j: { id: string; ps: boolean }) { const p 
 export async function buildJob(x: X, t: string, co: string, alias: string, ps: boolean) {
   const unit = t.match(new RegExp(` on (?:asset )?${Q}`))?.[1]; const price = +(t.match(/part (?:is )?sold at \$([\d.]+)/)?.[1] || 0); const labor = +(t.match(/\$([\d.]+) of labor/)?.[1] || 0);
   const inv = /\binvoiced\b/.test(t) && !/not invoiced/.test(t), comp = /Complete and ready to invoice|ready to invoice|the work order itself was set to Complete/.test(t) || inv;
-  const w = ps ? await A.partSale(x.s, co) : unit && x.assets[unit] ? await A.workOrderOn(x.s, co, { vehicle_id: x.assets[unit].id, contact_id: x.assets[unit].contact }) : await A.workOrder(x.s, co, 'U' + (Date.now() % 1e6));
+  const w = ps ? await A.partSale(x.s, co, x.vars.relContact) : unit && x.assets[unit] ? await A.workOrderOn(x.s, co, { vehicle_id: x.assets[unit].id, contact_id: x.assets[unit].contact }) : await A.workOrder(x.s, co, 'U' + (Date.now() % 1e6));
   const j = (x.jobs[alias] = { ...w, ps, co }); const bt = t.match(new RegExp(`(?:billed to|with Bill To) ${Q}`)); if (bt) await A.billTo(x.s, w.id, await custId(x, bt[1])); else if (/bills itself/.test(t)) await A.billTo(x.s, w.id, co);
   await shipOn(x, w.id, t.replace(/, invoiced[^(]*/, ' ')); const two = t.match(new RegExp(`two (?:lines|parts), ${Q} and ${Q}`)); if (/set to Complete after the Ship To/.test(t)) await new Promise((f) => setTimeout(f, 1500));
   if (ps && (price || comp || two)) { const pr: string[] = []; for (let i = 0; i < (two ? 2 : 1); i++) pr.push(await partSalePart(x, w.id, price || 100)); if (comp) ok(await H.call(x.s, `/api/work-orders/${w.id}/pick-inventory-parts`, { partRequestIds: pr }), 'pick'); }

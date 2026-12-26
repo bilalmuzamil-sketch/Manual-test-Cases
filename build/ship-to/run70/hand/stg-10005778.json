@@ -1,0 +1,33 @@
+{
+ "case": "10005778",
+ "status": 1,
+ "lines": [
+  "Passed - Staging (app.staging.shopview.com) with its customer portal (staging.portal.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026, 14:34 UTC. The steps were followed on the screen and every expected result was checked.",
+  "- What the test checks holds: a portal user cannot set or change a Ship To. → Passed",
+  "- Step 1: the portal opens after signing in as the contact. → Verified (Screenshot 1)",
+  "- Step 2: Approvals lists work order S2-54907 under \"Review Needed\" (Screenshot 2). Its page shows the estimate, the Approve / Decline choice and the prices, and no Ship To field, list or button. The only things to click are View estimate, Approve, Decline, Cancel, Approve All, Submit and the printer. → Verified (Screenshot 3)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/portal/run-2-1.png",
+   "title": "Step 1 · The portal is open, signed in as the contact",
+   "marks": [
+    "40,1655,470,85:good:Signed in as the portal contact"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/portal/run-2-list.png",
+   "title": "Step 2 · Approvals lists the work order",
+   "marks": [
+    "540,370,2300,75:good:Work order S2-54907 under Review Needed"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/portal/run-2-2-clean.png",
+   "title": "Step 2 · The estimate: nothing to set or change a Ship To",
+   "marks": [
+    "2255,1655,590,95:good:Only Cancel, Approve All and Submit. No Ship To to set or change anywhere on the page"
+   ]
+  }
+ ]
+}

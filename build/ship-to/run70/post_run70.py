@@ -57,8 +57,9 @@ def one(d):
         if os.path.exists(out): os.remove(out)
         r = subprocess.run(['/usr/bin/python3', f'{ROOT}/build/testing-tools/annotate_v2.py', f, out, '--title', ttl, '--scale', '2'] + marks, capture_output=True, text=True)
         if not os.path.exists(out): return ('annotate failed', cid, [r.stderr[-200:]])
+    lg = '/tmp/claude-0/' + d.split('/')[4] + '.log'; vs = re.findall(r'app-version=(v[0-9.]+-[0-9a-f]+)', open(lg, errors='replace').read()) if STG and os.path.exists(lg) else []; bld = vs[-1] if vs else BUILD   # 26 Dec 2026: Staging got a new build in the middle of the run: each result names the build its own run opened
     when = datetime.fromtimestamp(os.path.getmtime(f'{d}/result.json'), timezone.utc).strftime('%d %b %Y, %H:%M UTC'); title = re.sub(r'^SV-\d+ - ', '', cs['title'])
-    site = 'sv13430' if cid == '10005769' else plan.get(cid, {}).get('site', 'sv13430'); body = [f'Passed - {"Staging (app.staging.shopview.com)" if STG else f"Ship To test site ({site}.qa.shopview.com)"}, build {BUILD}, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
+    site = 'sv13430' if cid == '10005769' else plan.get(cid, {}).get('site', 'sv13430'); body = [f'Passed - {"Staging (app.staging.shopview.com)" if STG else f"Ship To test site ({site}.qa.shopview.com)"}, build {bld}, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
     for l in L:
         o = J.get(f"{l['step']}.{l['k']}") or l.get('seen'); body.append(f"- Step {l['step']}: {l['exp'].rstrip('.')}. {('Seen: ' + o + ' ') if o else ''}→ Verified (Screenshot {pic[share[l['step']]]})")
     sx = 'x' + j['stamp']; body.append(f'- Names on the screenshots carry "{sx}" after the number, because every run makes its own records.')
@@ -77,14 +78,14 @@ def one(d):
         if any(n.startswith(k0) for n in j.get('notes', [])): body.append('- Note: ' + v0)
     PREP = {'10005698': 'the work order a developer prepared for this test was used: S13430-20950 of "Test-SV-13430 Shop A". The new work order is S13430-25954; its Ship To is "Test-SV-13430 Hint", as on the paid one, and not the customer\'s default "Test-SV-13430 Yard".', '10006539': 'the work order a developer prepared for this test was used: S13430-21557 of "Test-SV-13430 S27 Shop", with the Ship To "Test-SV-13430 S27 Job Site" and the deleted tax "Test-SV-13430 S27 Gone". The new work order is S13430-25955. Its tax line reads "GST (5%)"; the new line costs nothing, so the amount is $0.00.'}
     if cid in PREP: body = [b for b in body if not b.startswith('- Names on the screenshots')] + ['- Note: ' + PREP[cid]]
-    XN = f'{H}/extra_notes.json'; body += ['- Note: ' + n for n in json.load(open(XN)).get(cid, [])] if os.path.exists(XN) else []  # notes true for one test only
+    XN = f'{H}/extra_notes{"-staging" if STG else ""}.json'; body += ['- Note: ' + n for n in json.load(open(XN)).get(cid, [])] if os.path.exists(XN) else []  # notes true for one test only
     txt = '\n'.join(body); open(f'{RES}/{cid}.txt', 'w').write(txt + '\n')
     sys.path.insert(0, f'{ROOT}/build/testing-tools'); import new_qa_gate; why = new_qa_gate.check(cid, txt, j.get('notes', []))  # Rule 171: a new tester must pass it too
     if why: return ('ask the QA lead first (Rule 171)', cid, why)
     if DRY: return ('DRY', cid, [k])
     if '--retext' in sys.argv:
         r = c(['-X', 'PATCH', '-H', 'Content-Type: application/json', '--data', json.dumps({'comment': txt}), f"{B}/results/{posted[cid]['result']}"]); return ('retext', cid, [str(r)[:160]])
-    r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': 1, 'comment': txt, 'version': BUILD}), f"{B}/run-items/{j['item']}/results"])
+    r = c(['-X', 'POST', '-H', 'Content-Type: application/json', '--data', json.dumps({'status': 1, 'comment': txt, 'version': bld}), f"{B}/run-items/{j['item']}/results"])
     if 'id' not in r: return ('POST FAILED', cid, [str(r)[:200]])
     att = [c(['-X', 'POST', '-F', f'file=@{o};type=image/png', f"{B}/results/{r['id']}/attachments"]).get('id') for _, o, _, _ in jobs]
     posted[cid] = {'item': j['item'], 'result': r['id'], 'pictures': len(att), 'missing_att': sum(1 for a in att if not a), 'at': when}

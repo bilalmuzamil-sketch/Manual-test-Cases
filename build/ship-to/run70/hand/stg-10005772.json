@@ -1,0 +1,27 @@
+{
+ "case": "10005772",
+ "status": 1,
+ "lines": [
+  "Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 11:26 UTC. The steps were followed on the screen and every expected result was checked.",
+  "- What the test checks holds: Invoices made before the release are not sent to QuickBooks again. → Passed",
+  "- Step 1: It is the same single invoice as in the picture from before the release, with no shipping address added and no second copy. Seen: invoice S2-48482, $116.03, dated 22/12/2026, has only \"Billing address\"; every field reads the same as the values kept from before. → Verified (Screenshot 1)",
+  "- Step 1, no second copy: the customer's Transaction List has one row, invoice S2-48482. → Verified (Screenshot 2)"
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/rd/10005772-invoice.png",
+   "title": "Step 1 · Invoice S2-48482 in QuickBooks after the release",
+   "marks": [
+    "56,590,440,216:good:Step 1: only the billing address, no shipping address",
+    "2280,1800,530,100:good:Step 1: $116.03, as before"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/rd/10005772-customer.png",
+   "title": "Step 1 · All documents of this customer",
+   "marks": [
+    "1270,1400,1540,108:good:Step 1: one invoice, no second copy"
+   ]
+  }
+ ]
+}

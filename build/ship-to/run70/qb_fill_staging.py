@@ -66,19 +66,37 @@ def us(c, first, must, tax, tot): put(c, 3, pic(full(inv(c)), 1420), us_inv(c, f
 def t65(c): cred(c, 7, None, '105.00'); im, l = chq(c, 'Cheque', '105.00', CR(c)); put(c, 8, im, l)
 def t34(c): cred(c, 7, None, '105.00'); im, l = chq(c, 'Check', '105.00', CR(c)); put(c, 8, im, l)
 def t36(c): us(c, '^7 Frank', ['7 Frank H Ogawa Plaza', 'Oakland, California', '94612'], '5.00', '105.00'); J[c]['1.1'] = RDY
+def docs(c, C):   # 26 Dec: a rerun makes new records: the credits read must belong to the documents of the result they are written into
+    have = {v['number'] for v in json.load(open(best(c)))['jobs'].values()}; [need(v['doc'] in have, f'credit {v["credit"]} belongs to {v["doc"]}, the newest result has {sorted(have)}') for v in C.values()]
 def two(c, words, tail):   # credits of a work order and of a part sale: number a / b in qb-credits-staging.json
-    C = json.load(open(f'{H}/../stg/qb-credits-staging.json')).get(c); need(C, 'credit numbers not listed yet'); R = []
+    C = json.load(open(f'{H}/../stg/qb-credits-staging.json')).get(c); need(C, 'credit numbers not listed yet'); docs(c, C); R = []
     for i, k in enumerate('ab'):
         s = f'{c}{k}-CreditMemo'; rd(s, C[k]['credit'].split('-')[-1]); a = raw(s); u = ' '.join(' '.join(a).split()); [need(w in u, f'{s}: "{w}" not in {u}') for w in words]; put(c, i + 1, pic(full(s), 640, a), {1: (f'Credit memo {C[k]["credit"]} ({C[k]["what"]} {C[k]["doc"]}) is in QuickBooks.', None)}); R.append(a)
     need(R[0] == R[1], f'the two differ {R}'); ia, _ = pic(full(f'{c}a-CreditMemo'), 640, R[0]); ib, _ = pic(full(f'{c}b-CreditMemo'), 640, R[1]); n = Image.new('RGB', (ia.width, ia.height + ib.height)); n.paste(ia, (0, 0)); n.paste(ib, (0, ia.height)); put(c, 3, (n, [36, (ia.height // 2) - 34 * len(R[0]) - 20, 900, 34 * len(R[0]) + 12]), {1: (f'Both credit memos hold {q(R[0])}.{tail}', 'panel')})
 def cash(c, kind, tot, words, tail):
-    C = json.load(open(f'{H}/../stg/qb-credits-staging.json')).get(c); need(C, 'credit number not listed yet'); n = C['a']['credit']; s = f'{c}-CreditMemo'; rd(s, n.split('-')[-1]); a = raw(s); u = ' '.join(' '.join(a).split()); [need(w in u, f'{s}: "{w}" not in {u}') for w in words]; im, l = chq(c, kind, tot, n); w = kind.lower()
+    C = json.load(open(f'{H}/../stg/qb-credits-staging.json')).get(c); need(C, 'credit number not listed yet'); docs(c, C); n = C['a']['credit']; s = f'{c}-CreditMemo'; rd(s, n.split('-')[-1]); a = raw(s); u = ' '.join(' '.join(a).split()); [need(w in u, f'{s}: "{w}" not in {u}') for w in words]; im, l = chq(c, kind, tot, n); w = kind.lower()
     put(c, 5, pic(full(s), 1000), {1: (f'Credit memo {n} for {N(c)} is in QuickBooks, and the {w} for ${tot} is there too (it is on the last screenshot).', box(s, '^Total$'))}); put(c, 6, pic(full(s), 640, a), {1: (f'Credit memo {n} holds {q(a)}.{tail}', 'panel')}); put(c, 7, im, {1: l[2]})
 NOCA = ' For a Canadian address QuickBooks leaves the country out, as this test says.'
 T = {'10005761': t61, '10005762': t62, '10005763': lambda c: cred(c, 6, '5.00', '105.00'), '10005764': lambda c: cred(c, 6, '5.00', '105.00'), '10005765': t65, '10005766': t66, '10005770': t70,
      '10007831': lambda c: us(c, '^2 Frank', ['2 Frank H Ogawa Plaza', 'Suite 300', 'Oakland, California', '94612'], '5.00', '105.00'), '10007832': lambda c: cred(c, 6, '12.00', '112.00'), '10007833': lambda c: cred(c, 6, None, '105.00'), '10007834': t34, '10007836': t36, '10007837': lambda c: us(c, '^1307 Ellis', ['1307 Ellis Street', 'Kelowna', 'British Columbia'], '12.00', '112.00'),
      '10007838': lambda c: two(c, ['1316 Ellis Street', 'Unit 5', 'Kelowna', 'British Columbia', 'V1Y 8F6'], NOCA), '10007839': lambda c: two(c, ['Oakland', 'California', '94612'], ''), '10007905': lambda c: cash(c, 'Cheque', '105.00', ['3717 Ellis Street', 'Unit 7', 'Kelowna', 'British Columbia'], NOCA), '10007906': lambda c: cash(c, 'Check', '105.00', ['10 Frank H Ogawa Plaza', 'Unit 7', 'Oakland', 'California', '94612'], ''),
      '10008127': lambda c: cred(c, 6, '0.00', '100.00', True), '10008128': lambda c: cred(c, 6, '0.00', '100.00', True), '10008129': lambda c: cred(c, 6, '0.00', '100.00', True), '10008130': lambda c: cred(c, 6, '12.00', '112.00', True)}
+# the report tests (US): the agency totals before and after one invoice; REP = which earlier report is the "before" (26 Dec order: base, 05767, 05768, 07835 first run, 07902, 07835)
+REP = {'10005767': ('base', '10005767', 1, '12.00'), '10005768': ('10005767', '10005768', 2, '12.00'), '10007902': ('7902prev', '10007902', 1, '12.00'), '10007835': ('7835prev', '10007835', 1, '5.00')}
+AG = ['Alabama Department of Revenue', 'California Department of Tax and Fee Administration', 'No Tax Agency']
+def report(c, tax, tot, first=None, must=(), noship=False):
+    prev, cur, up, by = REP[c]; f = lambda k: json.load(open(f'{O}rep-sg-{k}.json')); a, b = f(prev), f(cur); m = lambda v: round(float(v.replace('$', '').replace(',', '')), 2)
+    need(os.path.getmtime(f'{O}rep-sg-{cur}.png') > os.path.getmtime(f'{O}{c}-Invoice-full.png') - 1, 'the after report is older than the invoice'); d = [round(m(b[k]) - m(a[k]), 2) for k in AG]; need(d == [float(by) if i == up else 0.0 for i in range(3)], f'{c}: the agencies moved by {d}')
+    sh = lambda x: ', '.join(f'{k.split(" ")[0] if i < 2 else k} {x[k]}' for i, k in enumerate(AG)); put(c, 1, pic(f'rep-sg-{prev}.png', 1100), {1: (f'Before: {sh(a)}.', None)}); rd(inv(c), N(c)); L = {}
+    if noship: need('Ship to' not in [x[0] for x in boxes(inv(c))], 'a Ship to box is there'); L[1] = ('There is no "Ship to" box on the invoice, only "Bill to". QuickBooks offers "Add shipping info" instead.', box(inv(c), '^Add shipping info$'))
+    elif first: t, bx = ship(c, first, must); L[1] = (f'"Ship to" reads {t}.', bx)
+    k = max(int(q['k']) for q in json.load(open(best(c)))['lines'] if q['step'] == 4); u = us_inv(c, None, [], tax, tot, ktot=k); L.update(u)
+    if c == '10007902': need(os.path.getmtime(f'{O}10007902-Invoice-math.png') > os.path.getmtime(f'{O}{c}-Invoice.json'), 'open See the math first (math.mjs)'); L[2] = ('"See the math" on the invoice shows the sales tax rate "California Dept rate (8%)", the rate the test\'s tax was matched to. (In this QuickBooks company the rate named only "California" is filed under Alabama\'s tax agency, so a rate filed under California\'s own agency was added for this test.)', None)
+    put(c, 4, pic(full(inv(c)), 1420), L)
+    if c == '10007902':
+        f4 = f'{os.path.dirname(best(c))}/step-4.png'; im = Image.open(f4); m = Image.open(f'{O}10007902-Invoice-math.png').convert('RGB').crop((860, 0, 1440, 250)).resize((1160, 500), Image.LANCZOS); n = Image.new('RGB', (im.width, im.height + 590), 'white'); n.paste(im, (0, 0)); ImageDraw.Draw(n).text((40, im.height + 24), 'The same invoice after "See the math" was clicked:', font=F(38, True), fill='#111'); n.paste(m, (40, im.height + 90)); n.save(f4); B0 = best(c); r = json.load(open(B0)); l = next(l for l in r['lines'] if l['step'] == 4 and l['k'] == 2); l['box'] = [40 + 84, im.height + 90 + 238, 1000, 80]; mt = os.path.getmtime(B0); json.dump(r, open(B0, 'w'), indent=1, ensure_ascii=False); os.utime(B0, (mt, mt))
+    same = [k for i, k in enumerate(AG) if i != up]; put(c, 5, pic(f'rep-sg-{cur}.png', 1100), {1: (f'After: {sh(b)}. {"California" if up == 1 else "No Tax Agency"} is ${by} more, every other total is unchanged.', None)})
+T.update({'10005767': lambda c: report(c, '12.00', '112.00'), '10005768': lambda c: report(c, '12.00', '112.00'), '10007902': lambda c: report(c, '12.00', '112.00', '^1500 Mar', ['1500 Marilla Street', 'Dallas, Texas']), '10007835': lambda c: report(c, '5.00', '105.00', noship=True)})
 for c, f in T.items():
     if sys.argv[1:] and c not in sys.argv[1:]: continue
     try: f(c); print(c, 'filled', ' | '.join(f'{k}: {v}' for k, v in J[c].items())[:420])

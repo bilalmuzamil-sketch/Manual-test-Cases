@@ -1,0 +1,6 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 13:50 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: In the US a This customer invoice reaches QuickBooks as before Ship To. → Passed
+- Step 1: The Finance tab shows "Create Invoice" and total $105.00. → Verified (Screenshot 1)
+- Step 2: The invoice is created; note its number. → Verified (Screenshot 2)
+- Step 3: Apart from the number, dates and unit details, it shows the same fields with the same values as in st-qb5-03-quickbooks-invoice.png: bill to address in San Pablo, no shipping address, sales tax $5.00 (ShopView's), total $105.00. Seen: Every field of SGOKU-54889 was compared with SGOKU-48491: bill to in San Pablo, no shipping address, sales tax $5.00 and total $105.00 are the same. Only the number, the dates, the unit's mileage and the words typed as the technician's story differ. → Verified (Screenshot 3)
+- Names on the screenshots carry "x9204" after the number, because every run makes its own records.

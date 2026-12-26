@@ -1,0 +1,9 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 14:03 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Design: Long and special-character names stay inside the Ship To list and card. → Passed
+- Step 1: The card's Ship To value stays inside the card: it ends in "…", never running past the card's right edge or over the hint line "200 Main Street, Fort Saskatchewan". → Verified (Screenshot 1)
+- Step 2: The full name "ST-D-33 NorthernPlainsHeavyTruckAndTrailerServiceYardNumberThree" shows in a small box by the field, as it does for a long Bill To name. → Verified (Screenshot 2)
+- Step 3: Each long name shows on one line ending in "…"; no name runs over the row below or past the list's right edge. Seen: Each long name shows on one line ending in "…"; no name runs over the row below or past the list's right edge. → Verified (Screenshot 3)
+- Step 3: Line 2 of each row wraps if needed, and "GST (5%)" is fully visible on every row. Seen: "GST (5%)" is fully visible on every row. → Verified (Screenshot 3)
+- Step 3: The special-character name shows &, ', [less-than sign], [greater-than sign] and the double quote exactly as typed. Seen: The special-character name shows &, ', the less-than sign, the greater-than sign and the double quote exactly as typed. → Verified (Screenshot 3)
+- Step 4: The list closes and the card looks as it did in step 1. → Verified (Screenshot 4)
+- Names on the screenshots carry "x9940" after the number, because every run makes its own records.

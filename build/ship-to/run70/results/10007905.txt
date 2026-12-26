@@ -1,11 +1,11 @@
-Passed - Ship To test site (qb1.qa.shopview.com), build v26.52.0-4188232, 23 Dec 2026, 21:15 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 12:37 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: In Canada a refunded credit's credit memo keeps the invoice's Ship To. → Passed
 - Step 1: The "Issue Credit" window opens. → Verified (Screenshot 1)
 - Step 2: The window shows the credit's total. → Verified (Screenshot 2)
 - Step 3: "Cash" is selected. → Verified (Screenshot 3)
 - Step 4: The reason shows. → Verified (Screenshot 4)
-- Step 5: The credit reaches QuickBooks as a credit memo plus a cheque. Seen: Credit memo CM-4448 for S13430-25982 is in QuickBooks, marked paid by a refund, and the cheque for $105.00 is there too (it is on the last screenshot). → Verified (Screenshot 5)
-- Step 6: It holds the invoice's Ship To: street "3717 Ellis Street", Address 2 "Unit 7", city "Kelowna", "British Columbia" by full name, "V1Z 3C7" and the country Canada. QuickBooks does not show the country of a Canadian address. Seen: Credit memo CM-4448 holds "3717 Ellis Street", "Unit 7", "Kelowna British Columbia", "V1Z 3C7". For a Canadian address QuickBooks leaves the country out, as this test says. → Verified (Screenshot 6)
+- Step 5: The credit reaches QuickBooks as a credit memo plus a cheque. Seen: Credit memo CM2-4987 for S2-52699 is in QuickBooks, and the cheque for $105.00 is there too (it is on the last screenshot). → Verified (Screenshot 5)
+- Step 6: It holds the invoice's Ship To: street "3717 Ellis Street", Address 2 "Unit 7", city "Kelowna", "British Columbia" by full name, "V1Z 3C7" and the country Canada. QuickBooks does not show the country of a Canadian address. Seen: Credit memo CM2-4987 holds "3717 Ellis Street", "Unit 7", "Kelowna British Columbia", "V1Z 3C7". For a Canadian address QuickBooks leaves the country out, as this test says. → Verified (Screenshot 6)
 - Step 7: The cheque holds no Ship To address. Seen: The cheque has only "Mailing address", the customer's own one. There is no Ship To or shipping address on it. → Verified (Screenshot 7)
-- Names on the screenshots carry "x1354" after the number, because every run makes its own records.
+- Names on the screenshots carry "x2701" after the number, because every run makes its own records.
 - Note: QuickBooks shows a credit memo's shipping address on no screen, so it was read from the record's own data in QuickBooks and is written under the screenshot.

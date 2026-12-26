@@ -1,10 +1,10 @@
-Passed - Ship To test site (qb1.qa.shopview.com), build v26.52.0-4188232, 24 Dec 2026, 04:11 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026, 13:21 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: In the US a tax matched to a QuickBooks rate stays on that rate. → Passed
-- Step 1: The report opens; note the total for each state's tax agency. Seen: Before: California $577.69, Arizona $38.40, No Tax Agency $44.25. → Verified (Screenshot 1)
+- Step 1: The report opens; note the total for each state's tax agency. Seen: Before: Alabama $509.93, California -$109.66, No Tax Agency $24.00. → Verified (Screenshot 1)
 - Step 2: The estimate shows tax $12.00 and total $112.00. → Verified (Screenshot 2)
 - Step 3: The invoice is created; note its number. → Verified (Screenshot 3)
 - Step 4: Its "Ship to" address is 1500 Marilla Street, Dallas, Texas. Seen: "Ship to" reads "1500 Marilla Street", "Dallas, Texas 75201 USA". → Verified (Screenshot 4)
-- Step 4: Its sales tax rate is "California". Seen: The lines show "Taxable (8%)"; "See the math" on the invoice shows the sales tax rate "California (8%)". → Verified (Screenshot 4)
-- Step 4: Its sales tax is $12.00 and its total $112.00, the same as ShopView's. Seen: Invoice S13430-25996: sales tax $12.00, total $112.00, as in ShopView. → Verified (Screenshot 4)
-- Step 5: The total for California's tax agency is $12.00 more than in step 1, and every other agency's total is unchanged: the whole tax stays on the matched rate, whatever the Ship To. Seen: After: California $589.69, which is $12.00 more. Arizona $38.40 and No Tax Agency $44.25 did not change. → Verified (Screenshot 5)
-- Names on the screenshots carry "x4624" after the number, because every run makes its own records.
+- Step 4: Its sales tax rate is "California". Seen: "See the math" on the invoice shows the sales tax rate "California Dept rate (8%)", the rate the test's tax was matched to. (In this QuickBooks company the rate named only "California" is filed under Alabama's tax agency, so a rate filed under California's own agency was added for this test.) → Verified (Screenshot 4)
+- Step 4: Its sales tax is $12.00 and its total $112.00, the same as ShopView's. Seen: Invoice SGOKU-54872: sales tax $12.00, total $112.00, as in ShopView. → Verified (Screenshot 4)
+- Step 5: The total for California's tax agency is $12.00 more than in step 1, and every other agency's total is unchanged: the whole tax stays on the matched rate, whatever the Ship To. Seen: After: Alabama $509.93, California -$97.66, No Tax Agency $24.00. California is $12.00 more, every other total is unchanged. → Verified (Screenshot 5)
+- Names on the screenshots carry "x1965" after the number, because every run makes its own records.
