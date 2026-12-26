@@ -78,6 +78,7 @@ How the stores divide (each fact lives in ONE place; this map and `recall.py` fi
 | Google Analytics events / reports | L0314, L0375 (keep every uid; day 2 = later Pakistan-time day; ga_calc.py <folder>); playbook "GOOGLE ANALYTICS CHECKS WITHOUT GOOGLE ANALYTICS"; `ga-week.mts` + `ga_calc.py`; by hand: `ruling-rewrites-2026-10-12/HOWTO.html` (F12 → Network → filter `collect`) |
 | report filters (Sales By Customer, Parts Velocity, Inventory Value) | `run498-2026-10-08/medium-batch.mts`, `prod-filters.mjs` (same clicks on production) |
 | Parts pages keeping a filter (Purchase Orders, Vendors, Vendor Invoices) | `parts-filter2.mts`; the filter is the Search box at the right of the page header |
+| check a feature for regressions before its release (same steps on Production and Staging, words compared by script) | L0985; `build/ship-to/regression/` (PLAN, RESULTS, regdiff.py) and `build/ship-to/e2e/reg.ts` + `tests/130..142-reg-*` |
 | whether something is a regression | Rule 121 (same on production ⇒ not a regression); `build/PROD-VS-STAGING-COMPARE-METHOD.md`; `run498-2026-10-08/prod-*.mjs` |
 | sign-out / session changes in another tab | L0311 (pause and read the stack); `freeze-diag*.mts` |
 

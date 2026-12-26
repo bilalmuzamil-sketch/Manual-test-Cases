@@ -1,5 +1,7 @@
 # Ship To — PROJECT-STATE (canonical live document)
 
+**26 Dec 2026, regression check Production against Staging: no regression found.** Plan, results and compare tool: `regression/PLAN.md`, `regression/RESULTS.md`, `regression/regdiff.py`; steps `e2e/tests/130..142-reg-*.spec.ts`; answers on the watch list page (https://claude.ai/code/artifact/3a1f5f6f-29b5-4337-9c76-86c008a27050).
+
 **Status 23 Dec 2026: TESTING since 15:40 UTC (his go in chat); live state in RESUME.md.**
 
 ## Inputs (all read live 23 Dec 2026, ~10:15 UTC)

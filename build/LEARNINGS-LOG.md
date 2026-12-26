@@ -739,3 +739,15 @@
 - **An added stamp changes text-length tests:** with names 5 characters longer the address took a third line, with the exact names two. `ST_STAMP=none` plus `ST_SWAP` (one digit changed) keeps the length and avoids "name already exists".
 - **Read what the fix touches and test every document it changed** (five templates here: extra cases in `e2e/cases/98.json`, batch print `tests/123-batch-pdf.spec.ts`). Pictures before/now: `run70/pics_15020.py`; comment: `run70/comment_15020.py`.
 - #retest #ready-for-qa #qa-site #sign-in #banner #pdf #ship-to → L0939, L0978, L0983
+
+
+## L0985 — 2026-12-26 — Regression check before a release: do the same steps on Production and Staging and let a script compare the words
+- **How (reusable for every feature):** one spec per area writes what each screen and print says into `<site>/<key>.txt` with numbers, dates and stamps blanked (`ship-to/e2e/reg.ts`: `rec`, `put`, `money`), the same `BT_STAMP` on both sites, then `ship-to/regression/regdiff.py <prefix>` lists only what differs. Ten areas, 100+ screens, 50 minutes. `run.sh prod` signs in on Production (one lane only: a second sign-in ends the first; shop "Truck Hill 1").
+- **What always differs and is no fault:** shop name and address, disclaimer, Production's automatic $50 fee, pricing tiers, payment link, AccountingHub (Staging greys Reverse out). `regdiff.py` drops most of it.
+- **Own risk list from the exact code change** (`git diff <before the merge> <the merge>`), two readers (server, screens) told that `/home/user/shopview` on disk is older: read with `git show <commit>:<file>`.
+- **A slow or lost click is first checked on the other sites:** Edit Customer saves in 5-7 s on Staging, 1.0 s on Production, 0.3 s on sv15020 with the SAME Ship To code, so Staging itself is slow. Save pressed within ~0.5 s of opening Edit Customer does nothing, on Production too.
+- **Old faults found on the way** (Production too, so no Ship To defect): picking an address suggestion in Edit Customer empties the Website field.
+- **Sentry (monitoring) lists server errors per version:** `search_errors` with `release:<commit>-develop` shows in one call what is new since a deploy.
+- **"Require Review" is on in Production:** `tests/133-reg-prod-setup.spec.ts` MODE=on / back switches it off and back.
+- #regression #production #staging #compare #release #ship-to #sentry → L0898, L0979, Rules 121, 143
+
