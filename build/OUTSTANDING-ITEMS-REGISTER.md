@@ -13,8 +13,7 @@
 - **When he answers:** (a) mark the four "Covered by automated tests" and take them out of the run; (b) ask the developers for the records.
 - **If nothing is said:** four tests stay on hold; the other tests of the run are not affected.
 - **On the developers:** the feature on staging (7 tests are ready for that day; compare the November figures again just before).
-- **On the QA lead, before the end of the run:** C10006378 needs about 29,000 more finished lines within one year on the test site (who adds
-  them?), and C10006320 needs an agreed way to measure one second. Whoever runs them asks him first. If nothing is said, both stay on hold.
+- **On the QA lead, before the end of the run:** C10006378 needs a fresh sign-in for the QA site; then this session adds the data itself (about 3,050 lines) and runs it, before 31 Dec 2026, and C10006320 needs an agreed way to measure one second. Whoever runs them asks him first. If nothing is said, both stay on hold.
 - Reference: C10006255, C10006269, C10006303, C10006326; staging C10006416 to C10006420, C10008099, C10008100;
   `build/technician-production-bv/PROJECT-STATE.md`.
 

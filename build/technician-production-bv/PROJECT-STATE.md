@@ -133,3 +133,11 @@ Walks: `probe/p116_scan.mjs` to `probe/p130_delline.mjs`. The site was put back 
   21,050 and 20,377 there, Completed tab, all locations); C10006320 needs a way to measure one second, which the running session decides.
 - Not in the run any more: only the four Chris gave to automated tests (C10006237, C10006263, C10008058, C10008064).
 - Run 90: 329 tests, all on their latest version, no result lost. Writes: `tms/apply4.py`, `tms/write-log-4.jsonl`.
+
+## 26 Dec 2026: C10006378, the QA lead wants it run (existing data, or data added in at most 30 minutes)
+- With the existing data it cannot be run: about 20,400 rows this year, over 50,000 needed.
+- **Smaller than first said:** one finished line gives one row per technician assigned to it (read in the report's code, still to be seen on
+  screen in the pilot). 10 technicians on about 3,050 lines are enough, not 29,000 lines. 0 hours each, at a location other than South Dallas.
+- Ready to start: `probe/p142_bulk.mjs` (look, setup, pilot, fill) and `probe/p143_export.mjs` (the test itself with `press`).
+- **Blocked on:** the saved sign-in for the QA site has expired (tried twice; the site goes to the company Google sign-in with and without it).
+  Do it before 31 Dec 2026: lines count on the day they are completed, so from 1 Jan 2027 they would land in a new, empty year.
