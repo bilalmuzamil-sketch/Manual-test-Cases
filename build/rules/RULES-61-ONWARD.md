@@ -4420,6 +4420,9 @@ Index: CLAUDE.md (rule index table). Other rule files: build/rules/RULES-01-20.m
     **AMENDMENT (QA lead, 2026-12-26): BUILD VERIFICATION IS DONE ONCE, ON THE QA BRANCH.** Verbatim: *"NO, if the build verification of Ship To has
     been done on the QAQ branch then we do not need to do it on staging for the same feature"*. When the feature reaches staging, this session does not
     verify it again there and does not ask to. The release-day tests above are RUN on staging by whoever executes the run; that is not this lane's work.
+    **EXCEPTION, ONLY BY HIS ORDER FOR NAMED TESTS (QA lead, 2026-12-26, later the same day):** *"can you have a separate worker/s or sub adgents to
+    build verify them on staging these are the new check lst given by steffan"* (the 19 tests of folder 10000265, written after the QA branch check was
+    done). New tests that no QA site ever saw may be verified on staging when he names them; this session still does not propose it.
 
 122. **EVERY RECORD WE CREATE IS NAMED WITH THE TEST TAG AND THE QA BRANCH CODE — "ZZAUTOTEST <QA branch code> <what it is>", e.g.
     "ZZAUTOTEST SV-11638 Customer A" (all projects, every suite going forward; permanent; QA lead 2026-12-03).**

@@ -1,0 +1,2 @@
+// Staging, look only: top bar and the location this sign-in lands on, three times.
+import { boot2 } from '/home/user/Manual-test-Cases/build/testing-tools/staging-boot2.mjs'; for (let i = 0; i < 2; i++) { const { page, browser, user } = await boot2('admin', { route: '/customers' }); await page.waitForTimeout(2500); console.log(new Date().toISOString().slice(11, 19), JSON.stringify((await page.locator('header, .q-header').first().innerText()).split('\n').slice(-7))); if (!i) await page.screenshot({ path: process.env.OUT + '/head.png' }); await browser.close(); }

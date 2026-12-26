@@ -171,3 +171,10 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
   Both leftovers of that kind were deleted.
 - Made by `probe/p160_locD.mjs` (Location D), `p142_bulk.mjs` + `p158_dep.mjs` (large data), read by `p161_readD.mjs`, `p163_nc.mjs`, `p168_donly.mjs`, `p143_export.mjs press`; tests written by `tms_ready_five.py`.
 - Run 90 read back live: 329 tests, 327 ready, 1 retired (C10008098), 1 to be timed by the running session (C10006320); no result lost.
+
+## 26 Dec 2026, afternoon: requirements page version 37 compared, nothing to change
+- Page moved 35 to 37 (Chris Ward, 25 Dec 15:50 UTC). Copy: `build/technician-production-bv/PRD-v37.md`. Compared line by line with version 35: 43 lines made more exact, no new rule.
+- Read against it, all still right: C10008062, C10006382, C10008054, C10006380, C10006381, C10006457, C10006362, C10006363, C10006379, C10008080, C10008082, C10008093, C10006475, C10006427,
+  C10006445, C10006387, C10006298, C10008073, C10006275, C10006276, C10008085, C10008094, C10008095, C10008100, C10006341.
+- Site still on build v26.50.1-9c5014a. Run 90: 329 tests, no test changed by anybody else since this morning, no test on an old version. In the folder but not in the run, on purpose
+  (Chris Ward, answers 14 and 19, covered by automated tests): C10006237, C10006263, C10008058, C10008064.

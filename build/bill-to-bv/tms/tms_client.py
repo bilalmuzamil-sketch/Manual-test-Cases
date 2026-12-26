@@ -69,7 +69,12 @@ def case_payload(allow_automated=False, **f):
 # QA lead, 24 Dec 2026: another session is finalizing the Ship To tests; existing ones are not changed, moved or deleted from here,
 # unless a test WILL FAIL BECAUSE IT IS WRONG. New Ship To tests, run entries and results are not touched by this stop.
 # The one way through, per named test: SHIPTO_WRONG="10005674: <why the test itself is wrong>".
-SHIP_TO_SECTIONS = set(range(10000170, 10000190)) | {10000258, 10000259, 10000260}
+# QA lead, 26 Dec 2026: build-verify the 19 tests of folder 10000265 (Stefan's check list) on staging. For them only the ending
+# (last-checked line and AUTOMATION mark) may be written; every other word stays, and is checked here against the live text.
+SHIP_TO_SECTIONS = set(range(10000170, 10000190)) | {10000258, 10000259, 10000260, 10000265}
+SHIP_TO_ENDING_ONLY = 10000265
+def no_ending(html):
+    return re.sub(r"(<p>\s*</p>)*(<p>Last checked against build[^<]*</p>)?(<p>\s*</p>)*<p>AUTOMATION:[^<]*</p>\s*$", "", html or "").rstrip()
 
 class TMS:
     def __init__(self, log_path=None):
@@ -87,12 +92,17 @@ class TMS:
             fh.write(json.dumps({"at": datetime.datetime.utcnow().isoformat() + "Z", "op": op,
                                  "target": target, "http": status, "verification": verification}) + "\n")
 
-    def ship_to_stop(self, method, path):
+    def ship_to_stop(self, method, path, body=None):
         m = re.match(r"/(cases|sections)/(\d+)(/move|/restore)?(\?|$)", path)
         if method == "GET" or not m:
             return
         n = int(m.group(2))
-        if (n if m.group(1) == "sections" else self.case(n)["section_id"]) not in SHIP_TO_SECTIONS:
+        live = None if m.group(1) == "sections" else self.case(n)
+        sec = n if live is None else live["section_id"]
+        if sec not in SHIP_TO_SECTIONS:
+            return
+        if live and sec == SHIP_TO_ENDING_ONLY and not m.group(3) and method in ("PATCH", "PUT") and set(body or {}) == {"expected"} \
+                and no_ending(body["expected"]) == no_ending(live["expected"]):
             return
         if m.group(1) == "cases" and re.search(r"(^|;)\s*C?%d\s*:\s*\S.{14,}" % n, os.environ.get("SHIPTO_WRONG", "")):
             return
@@ -100,7 +110,7 @@ class TMS:
                            "only a test that will fail because it is wrong may be corrected: SHIPTO_WRONG=\"%d: <why>\"" % (n, n))
 
     def call(self, method, path, body=None, params=None, retries=6):
-        self.ship_to_stop(method, path)
+        self.ship_to_stop(method, path, body)
         if self.dry and method != "GET":
             print("DRY-RUN", method, path, json.dumps(body)[:300])
             return 0, None
