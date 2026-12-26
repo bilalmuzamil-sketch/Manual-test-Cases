@@ -3,6 +3,7 @@
 others, for), so every message to him can end with "Still waiting on you". --check-draft <file> refuses a draft to him that does not carry a
 "Still waiting on you" section covering every OPEN row IN WORDS (or, with no OPEN row, the words "not waiting on you"), and refuses the
 register's own numbers (W17, C6) anywhere in it: QA lead 2026-12-23, "What is W17 ? never say anthing like this without the context". --selftest proves both.
+Since 26 Dec 2026 it also refuses "waiting for a colleague" for a test (a case link with no ticket on that line) whose every way of unblocking is not written down (Rule 157, unblock_gate.py).
 Usage: python3 build/testing-tools/waiting_on_you.py [--project "Bill To"] | --check-draft <draft.md> | --selftest"""
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -20,12 +21,17 @@ def rows(text):
 def open_rows(text, project=None):
     return [r for r in rows(text) if r['status'].upper() == 'OPEN' and (not project or r['project'] == project)]
 
-def check(draft, reg_text):
+def check(draft, reg_text, ladder=None):
     o = open_rows(reg_text); low = draft.lower(); bad = []
     if 'still waiting on you' not in low: bad.append('no "Still waiting on you" section (Rule 166)')
     if not o and 'not waiting on you' not in low and 'nothing' not in low: bad.append('no OPEN rows: say "Nothing — I am not waiting on you for anything."')
     mine = [l for l in draft.splitlines() if not l.lstrip().startswith('>')]   # a quote of his own words is exempt
     for m in sorted(set(re.findall(r'\b[WC]\d{1,3}\b', '\n'.join(mine)))): bad.append(f'"{m}" is my own list number — he cannot know it; say in words what it is (QA lead 23 Dec 2026)')
+    sec = re.split(r'(?i)waiting for (?:colleagues|others|dipesh|a colleague)', draft, maxsplit=1)
+    if len(sec) > 1:   # Rule 157, 26 Dec 2026: a test waits for a person only after every way was tried and written down
+        import unblock_gate
+        ids = [i for l in sec[1].splitlines() if '/browse/' not in l for i in re.findall(r'tms\.shopview\.com/cases/(\d+)', l)]
+        bad += unblock_gate.check(ids, unblock_gate.load() if ladder is None else ladder)
     have = set(words(draft))
     for r in o:   # present = the row's opening words, or at least 60 % of the words of its first sentence
         w = set(words(re.split(r'(?<=[.?!])\s', r['what'])[0]))
@@ -46,6 +52,9 @@ def selftest():
         got = not check(d, reg); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
     e = '| C1 | 2026-12-11 | Bill To | QA lead | CLOSED | old | chat | done |'
     g = not check('Still waiting on you: Nothing — I am not waiting on you for anything.', e); print(('PASS ' if g else 'FAIL ') + 'accept nothing-open'); ok &= g
+    N = 'Still waiting on you: Nothing — I am not waiting on you for anything.\n**Waiting for colleagues**\n- Dipesh: '
+    for n, d, want in [('refuse a test waiting for a colleague with nothing tried (Rule 157)', N + '[one](https://tms.shopview.com/cases/1)', False), ('accept a test waiting for the fix of a ticket', N + 'https://x/browse/SV-1 for [one](https://tms.shopview.com/cases/1)', True)]:
+        got = not check(d, e, {}); print(('PASS ' if got == want else 'FAIL ') + n); ok &= got == want
     return 0 if ok else 1
 
 if __name__ == '__main__':

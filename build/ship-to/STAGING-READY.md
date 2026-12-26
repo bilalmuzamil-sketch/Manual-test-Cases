@@ -24,7 +24,7 @@ All commands from `build/ship-to/e2e` unless said. Result folders on Staging sta
 
 **Texts (QA lead 25 Dec, 14:16 and 14:25 UTC):** the tests run exactly as they are in the library (put back to 25 Dec 10:53 UTC). **No test is edited, on Staging either, without his yes to the exact words (Rule 176), and only after the check against the writing and build sessions' live rules (Rule 177).** A test that cannot be passed as written: result with what happened, proposed words to him.
 
-**Rehearsed on Staging 25 Dec (without Ship To):** 135 tests that between them use every kind of set-up sentence were run up to their first step (`ST_NOSHIP=1 ST_PREONLY=1`); see the result at the end of this file. **Known to need a person or another way on Staging:** 10005906 (a location without a tax: a developer made one on the test site) · 10005698 and 10006539 (work orders a developer prepared) · 10005659 (second organization; the test-site one is not on Staging).
+**Rehearsed on Staging 25 Dec (without Ship To):** 135 tests that between them use every kind of set-up sentence were run up to their first step (`ST_NOSHIP=1 ST_PREONLY=1`); see the result at the end of this file. **(26 Dec 2026: none of these needs a person any more, L0983.)** **Known to need a person or another way on Staging:** 10005906 (a location without a tax: a developer made one on the test site) · 10005698 and 10006539 (work orders a developer prepared) · 10005659 (second organization; the test-site one is not on Staging).
 
 ## The 19 tests that only run on Staging
 - 3 address suggestions while typing a street: 10005589, 10005590, 10005591.

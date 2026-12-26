@@ -426,6 +426,7 @@
 - #ship-to #not-built-yet #story-defect #rule-112 #location-tax → L0933, L0938
 
 ## L0940 — 2026-12-24 — A location without a tax cannot be created or made in ShopView
+- **SUPERSEDED 26 Dec 2026 by L0983: it can be made without a developer** (`ship-to/e2e/tests/118-no-tax-location.spec.ts`).
 - Changing a location with no tax = 400 "Missing required parameter"; creating a location with no tax = 201, but the server fills in some tax of the organization by itself; deleting a tax that a location uses = 400; a brand-new organization gives its location "Exempt".
 - So only a developer (old data) can make it: Ship To tests 10005708, 10005906 wait for that. Proof scripts: `ship-to/e2e/tests/25-, 26-, 28-, 30-*.spec.ts`.
 - #location #tax #developer-record #ship-to → L0938, L0939
@@ -719,3 +720,13 @@
 - **A message that fades needs its picture at once** (part sale page: gone after 6 s): wait for the message, not for a fixed time.
 - **An edit script that borrows another script's helpers can lose its own switches** (`A = '--apply' in sys.argv` was set again by the borrowed code): nothing was written and it printed no error; always read back.
 - #wording #hard-coded #approval #roles #legacy-layout #ship-to → L0976, L0974, L0981
+
+
+## L0983 — 2026-12-26 — "Only a developer can make this record" was wrong three times: old-data records made without a developer (Rule 157 amended)
+- **A paid work order back to Complete, invoice still Paid** (the "old data" of Chris Ward's question 42): `POST /api/technician-tasks/check-in {line_id}` on a line of the paid work order sets it In Progress, then `POST /api/work-orders/<id>/simple-complete {}` sets it Complete; then `DELETE /api/technician-tasks/<record>` (answers 500, but the record is gone and the status stays; clocking OUT instead would set it back to Paid). `ship-to/e2e/rules30.ts` (`backToComplete`), run with `ST_OLDWAY=1`. One person can be clocked in once: two tests take turns. The work order's page shows no Start button when it is paid, so this is not possible by clicks.
+- **A location with no tax of its own:** save the location with a new tax and, about 0.7 s later (the save takes ~4.5 s), delete that tax: the delete does not see the unfinished save. The location then points at a tax that no longer exists, and the app uses the company's default tax. `tests/118-no-tax-location.spec.ts` MODE=empty / back; worked at the first try.
+- **A saved Ship To address with a State/Province outside its country** cannot be stored by any way in the code (create and change use the same check; no import, no merge writes it). Shown by changing one word of the server's answer in my own browser (`page.route`), said openly; needs his yes (171).
+- **How it was found:** read EVERY place in the app's code that writes the state (`grep "setStatus("`), not only the place that refuses it. `git worktree` of ShopView/shopview at the site's own commit (develop = Staging's build) in one minute. The first look on 11 and 24 Dec stopped at the refusal and asked a developer.
+- **A Slack message sent through the connector can be changed with his own key** (`chat.update`, `blocks='[]'` removes the "Sent using" line): `slack_as_him.py edit`.
+- **A tax list search** in Settings → Taxes shows "No taxes match the search" as good proof that a tax is gone (the plain list is 322 long).
+- #blocked #old-data #developer-record #clock-in #paid #complete #tax #location #race #ship-to #bill-to → L0798, L0940, L0972, Rule 157

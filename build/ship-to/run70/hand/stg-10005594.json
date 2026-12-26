@@ -1,0 +1,51 @@
+{
+ "case": "10005594",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026. An address whose State/Province does not belong to its country opens with State/Province empty and cannot be saved like that.",
+  "- What the test checks holds: \"Old Canada Texas\" (country Canada, State/Province Texas) opens with State/Province empty, and Save asks for it. → Passed",
+  "- Step 1: the customer page opens. → Passed (Screenshot 1)",
+  "- Step 2: the Edit Customer window opens. → Passed (Screenshot 2)",
+  "- Step 3: \"Old Canada Texas\" is listed, with \"Ottawa, Texas\". → Passed (Screenshot 3)",
+  "- Step 4: State/Province is empty. → Passed (Screenshot 4)",
+  "- Step 4: Save shows \"Required\" and the window stays open. → Passed (Screenshot 5)",
+  "- Note: Staging holds no such old address, and ShopView refuses to save a new one (\"Choose a State/Province in the chosen country.\"). The address was saved as Ottawa, Ontario, and my browser was made to receive Texas instead of Ontario. The page, the window and the check on Save are the real ones on Staging."
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-g97d/run-10005594-·-An-address--0d117-th-State-Province-c10005594/step-1.png",
+   "title": "Step 1 · The customer page",
+   "marks": [
+    "85,185,445,65:good:Step 1: the customer page opens"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97d/run-10005594-·-An-address--0d117-th-State-Province-c10005594/step-2.png",
+   "title": "Step 2 · Edit Customer",
+   "marks": [
+    "1035,140,280,65:good:Step 2: the Edit Customer window opens"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97d/run-10005594-·-An-address--0d117-th-State-Province-c10005594/step-3.png",
+   "title": "Step 3 · The Ship To list",
+   "marks": [
+    "1035,1280,1120,100:good:Step 3: the old address is listed, Ottawa, Texas"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97d/run-10005594-·-An-address--0d117-th-State-Province-c10005594/step-4.png",
+   "title": "Step 4 · Edit Address, as it opens",
+   "marks": [
+    "1040,1000,550,85:good:Step 4: State/Province is empty"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97d/run-10005594-·-An-address--0d117-th-State-Province-c10005594/step-4b.png",
+   "title": "Step 4 · After Save",
+   "marks": [
+    "1040,975,550,140:good:Step 4: it must be picked before saving"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "case": "10005698",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026. A paid work order that is opened again keeps its Ship To on the new work order.",
+  "- What the test checks holds: a line added to the paid work order S2-54947 made a new work order, S2-54949, with the same Ship To, \"ST-S8-19x5692 Job Site\", not the customer's default \"Default Yard\". → Passed",
+  "- Step 1: the work order opens as Complete. → Passed (Screenshot 1)",
+  "- Step 1: its invoice is paid. → Passed (Screenshot 2)",
+  "- Step 2: the added line is on a new work order, S2-54949. → Passed (Screenshots 3 and 4)",
+  "- Step 3: Ship To reads \"ST-S8-19x5692 Job Site\". → Passed (Screenshot 5)",
+  "- Preparation: the work order was made on Staging without a developer. It was invoiced and paid in full, someone clocked in on its line, and the work order was completed again. It then read Complete while its invoice stayed Paid."
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-g97a/run-10005698-·-Reopening-a-fef50--To-to-the-new-wo-c10005698/step-1.png",
+   "title": "Step 1 · The paid work order opens as Complete",
+   "marks": [
+    "370,190,185,72:good:Step 1: Complete",
+    "75,1330,420,135:good:Its Ship To is the Job Site"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/paid-S2-54947.png",
+   "title": "Step 1 · Its invoice (picture taken after the test)",
+   "marks": [
+    "2200,525,410,90:good:The invoice is paid"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97a/run-10005698-·-Reopening-a-fef50--To-to-the-new-wo-c10005698/step-2.png",
+   "title": "Step 2 · New Line with a title",
+   "marks": [
+    "1035,685,1130,85:good:Step 2: the title is typed"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97a/run-10005698-·-Reopening-a-fef50--To-to-the-new-wo-c10005698/step-2e.png",
+   "title": "Step 2 · The new work order",
+   "marks": [
+    "75,190,225,78:good:Step 2: a new work order",
+    "845,385,265,65:good:It holds the added line"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97a/run-10005698-·-Reopening-a-fef50--To-to-the-new-wo-c10005698/step-3.png",
+   "title": "Step 3 · The Customer card of the new work order",
+   "marks": [
+    "75,1320,430,135:good:Step 3: the same Ship To as on the paid work order"
+   ]
+  }
+ ]
+}

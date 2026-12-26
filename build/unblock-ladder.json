@@ -1,0 +1,17 @@
+{
+ "10005594": {
+  "blocked_on": "an address stored with a State/Province outside its country (old data)",
+  "date": "2026-12-26",
+  "ways": {
+   "known": "recall.py, L0940, L0972 and STAGING-READY: on the test site a developer had put it there; no other way was written down",
+   "code": "read at 6122ad8: only the create and the change of a saved address write it, both through ShipToAddressFieldRules; no import, merge or QuickBooks path writes saved addresses",
+   "data": "Canada + Texas through the app's own call: 400 'Choose a State/Province in the chosen country.'; no customer on Staging has such a saved address",
+   "own_browser": "WORKS: the saved address is real, Ontario is changed to Texas in the answer my browser receives; State/Province opens empty and Save shows Required",
+   "site_setting": "no setting or permission is read by the address rules in the code, so none can switch the check off",
+   "other_surface": "the Public API and the customer import have no saved Ship To addresses in this build's code; the screen lists only the country's own provinces",
+   "second_login": "the check is the same for every user in the code; a second sign-in changes nothing",
+   "timing": "country and province are checked together inside one request, so no second action can come in between",
+   "instrument": "the control address (Ontario) was saved and listed, and the list showed 'Ottawa, Texas' only after the change"
+  }
+ }
+}

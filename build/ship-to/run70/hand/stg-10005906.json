@@ -1,0 +1,45 @@
+{
+ "case": "10005906",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026. With no tax on the Ship To, the customer or the location, the company's default tax applies.",
+  "- What the test checks holds: after Ship To was set to \"This customer\", the tax became the company's default \"ST-S9-15x4739 GST\": $5.00 on $100.00. → Passed",
+  "- Step 1: work order S-54954 opens. → Passed (Screenshot 1)",
+  "- Step 2: the Customer card shows and Ship To reads \"ST-S9-15x4739 Yard\". → Passed (Screenshot 2)",
+  "- Step 3: Ship To reads \"This customer\". → Passed (Screenshot 3)",
+  "- Step 3: the green message \"Tax changed back to your usual tax.\" shows, and it was gone before step 4. → Passed (Screenshots 3 and 4)",
+  "- Step 4: the tax is the company's default at 5%, $5.00, and the total is $105.00. → Passed (Screenshot 4)",
+  "- Preparation: a spare location was made to have no tax, without a developer: the tax it used was deleted at the moment it was being saved. The company's default tax was changed for the test and put back after it."
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-g97c/run-10005906-·-With-no-cus-e4bd6-ization-s-default-c10005906/step-1.png",
+   "title": "Step 1 · The work order",
+   "marks": [
+    "75,195,235,70:good:Step 1: the work order opens"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97c/run-10005906-·-With-no-cus-e4bd6-ization-s-default-c10005906/step-2.png",
+   "title": "Step 2 · The Customer card",
+   "marks": [
+    "75,1315,340,130:good:Step 2: Ship To is the Yard, with its own 12% tax"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97c/run-10005906-·-With-no-cus-e4bd6-ization-s-default-c10005906/step-3.png",
+   "title": "Step 3 · Ship To set to This customer",
+   "marks": [
+    "75,1315,290,100:good:Step 3: This customer",
+    "2195,1880,810,100:good:Step 3: the message"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97c/run-10005906-·-With-no-cus-e4bd6-ization-s-default-c10005906/step-4.png",
+   "title": "Step 4 · The Finance tab",
+   "marks": [
+    "1960,1790,650,205:good:Step 4: the company's default tax, $5.00, total $105.00"
+   ]
+  }
+ ]
+}

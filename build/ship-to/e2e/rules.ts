@@ -18,7 +18,7 @@ import './rules24.js';
 import './rules25.js';
 import './rules23.js'; import './rules27.js'; import './rules26.js';
 import './rules09.js';
-import './rules23.js'; import './rules26.js'; import './rules28.js'; import './rules29.js';
+import './rules23.js'; import './rules26.js'; import './rules28.js'; import './rules29.js'; import './rules30.js';
 import { X, stampText, see, act, pre, custom, box, typeIn, tTitle, clickText, custId, makeJob, makeCustomer, makeAsset, type Custom } from './engine.js';
 import { APP } from '../../bill-to/e2e/fixtures/boot.js';
 import * as A from '../../bill-to/e2e/fixtures/api.js';

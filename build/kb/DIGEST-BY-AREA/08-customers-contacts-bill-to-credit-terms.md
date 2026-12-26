@@ -10,8 +10,9 @@ tables in that script, never this file.
 **Bill To (TMS run 62, L0767–L0882):** the full write-up is `build/bill-to/LESSONS-BILL-TO.md` (written by the main session); the bullets below
 only state each entry's fact so nothing is lost — read the write-up before any Bill To test.
 
-## Facts (129)
+## Facts (130)
 
+- "Only a developer can make this record" was wrong three times: old-data records made without a developer (Rule 157 amended) · How it was found: read EVERY place in the app's code that writes the state (grep "setStatus("), not only the place that refuses it. git worktree of ShopView/shopview at the site's own commit (develop = Staging's build) in one minute. (L0983 · 2026-12-26)
 - Read the product owner's own message to the developer too: two error messages for one refused save became a defect · So after any answer from a product owner, read all three before judging: the page, the PRD change, and the message in the channel. (L0958 · 2026-12-24)
 - "Name already used" when two people save at once: what each window does, and how to test it quickly · When a defect's cause is "the window sends the refused change again", try EVERY refusal of that window before filing, not only the one in the question. (L0957 · 2026-12-24)
 - "The change was lost" was my script reloading the page while the save was still running (10006555) (L0956 · 2026-12-24)

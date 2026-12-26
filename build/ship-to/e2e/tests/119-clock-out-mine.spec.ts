@@ -1,0 +1,3 @@
+// 119-clock-out-mine.spec.ts — 26 Dec 2026: is the shared admin clocked in on a work order of ours, and the removal of that time record (REC=<id> given: only that one). Run: ./run.sh staging clk tests/119-clock-out-mine.spec.ts
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import * as H from '../st.js';
+test('clock', async ({ s }) => { const cur = async () => JSON.stringify((await H.call(s, '/api/technician-tasks/my-current-task')).j?.data?.technician_task).slice(0, 500); console.log('NOW', await cur()); if (process.env.REC) { const r = await H.call(s, '/api/technician-tasks/' + process.env.REC, undefined, 'DELETE'); console.log('REMOVE', r.status, JSON.stringify(r.j).slice(0, 200)); console.log('THEN', await cur()); } });

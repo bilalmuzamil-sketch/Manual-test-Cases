@@ -237,10 +237,10 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 371070,10005695,Which Ship To a new document starts with,Change Customer on a part sale moved to Counter Sale resets to This customer,Passed,,,2026-12-26 12:22
 371071,10005696,Which Ship To a new document starts with,Splitting a work order copies its Ship To and tax to the new one,Passed,,,2026-12-26 12:22
 371072,10005697,Which Ship To a new document starts with,Splitting a part sale copies its Ship To to the new part sale,Passed,,,2026-12-26 13:30
-371073,10005698,Which Ship To a new document starts with,Reopening a paid work order copies its Ship To to the new work order,Waiting for a colleague,A colleague with database access: run the prepared records,,
+371073,10005698,Which Ship To a new document starts with,Reopening a paid work order copies its Ship To to the new work order,Passed,,,2026-12-26 16:49
 371074,10005699,Which Ship To a new document starts with,An invoiced work order has no Change Customer until its invoice is reversed,Passed,,,2026-12-26 12:22
 371075,10005700,Which Ship To a new document starts with,A default whose tax was deleted brings no tax,Passed,,,2026-12-26 13:30
-667266,10006539,Which Ship To a new document starts with,Reopening a paid work order whose Ship To tax was deleted falls back quietly,Waiting for a colleague,A colleague with database access: run the prepared records,,
+667266,10006539,Which Ship To a new document starts with,Reopening a paid work order whose Ship To tax was deleted falls back quietly,Passed,,,2026-12-26 16:49
 667288,10006554,Which Ship To a new document starts with,Change Customer right after a Ship To change resets the Ship To,Passed,,,2026-12-26 12:22
 667291,10006560,Which Ship To a new document starts with,Splitting a work order with a hand-picked tax gives the new one the Ship To tax,Passed,,,2026-12-26 12:22
 712499,10007904,Which Ship To a new document starts with,An invoiced part sale has no Change Customer,Passed,,,2026-12-26 12:22
@@ -259,7 +259,7 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 371087,10005712,Ship To and the document's tax,A Ship To tax rounds to the cent the same way as a hand-set tax,Passed,,,2026-12-26 12:22
 371255,10005713,Ship To and the document's tax,Switching to a Ship To with no tax brings back the location tax,Passed,,,2026-12-26 12:22
 371256,10005892,Ship To and the document's tax,Switching to a Ship To with no tax brings back the customer's own tax,Passed,,,2026-12-26 12:22
-371276,10005906,Ship To and the document's tax,With no customer or location tax the organization's default tax applies,Waiting for a colleague,A colleague with database access: run the prepared records,,
+371276,10005906,Ship To and the document's tax,With no customer or location tax the organization's default tax applies,Passed,,,2026-12-26 16:49
 383937,10005907,Ship To and the document's tax,Picking a Ship To with no tax when the tax does not move shows no toast,Passed,,,2026-12-26 12:22
 383938,10005916,Ship To and the document's tax,Picking a Ship To with the document's own tax shows no tax toast,Passed,,,2026-12-26 12:22
 383939,10005917,Ship To and the document's tax,Going back to This customer from a Ship To with no tax shows no toast,Passed,,,2026-12-26 12:23
@@ -493,7 +493,7 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 396649,10005550,Not runnable by a manual tester,Saving a Ship To address on Counter Sale is refused,Passed,,,2026-12-26 12:33
 396650,10005551,Not runnable by a manual tester,If saving a customer fails its new addresses are not kept,Passed,,,2026-12-26 12:30
 396651,10005564,Not runnable by a manual tester,If saving the Ship To window fails an error toast shows,Passed,,,2026-12-26 12:30
-396652,10005594,Not runnable by a manual tester,An address saved before the checks opens with State/Province empty,Waiting for a colleague,A colleague with database access: run the prepared records,,
+396652,10005594,Not runnable by a manual tester,An address saved before the checks opens with State/Province empty,Waiting for a colleague,Shown on Staging; asks the QA lead for a change of its preconditions,,
 396653,10005595,Not runnable by a manual tester,An address saved without a country opens in Canada or United States,Passed,,,2026-12-26 12:30
 396654,10005596,Not runnable by a manual tester,The server refuses an incomplete address with its own messages,Passed,,,2026-12-26 12:33
 396655,10005605,Not runnable by a manual tester,Setting a Ship To tax without the permission is refused,Passed,,,2026-12-26 12:33

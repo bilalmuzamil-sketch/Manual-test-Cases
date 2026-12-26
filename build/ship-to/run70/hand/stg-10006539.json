@@ -1,0 +1,70 @@
+{
+ "case": "10006539",
+ "status": 1,
+ "lines": [
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-6122ad8, 26 Dec 2026. A paid work order whose Ship To tax was deleted opens again quietly with the location's tax.",
+  "- What the test checks holds: a line added to the paid work order S2-54951 made a new work order, S2-54953. It shows no message about the deleted tax and uses the location's 5% tax. → Passed",
+  "- Step 1: the deleted tax \"ST-S8-27x8150 Gone\" is not listed. → Passed (Screenshot 1)",
+  "- Step 2: the work order opens as Complete. → Passed (Screenshot 2)",
+  "- Step 2: its invoice is paid. → Passed (Screenshot 3)",
+  "- Step 3: the added line is on a new work order, S2-54953. → Passed (Screenshot 4)",
+  "- Step 3: no message about the tax shows. → Passed (Screenshot 4)",
+  "- Step 4: Ship To reads \"ST-S8-27x8150 Job Site\". → Passed (Screenshot 5)",
+  "- Step 5: the tax is GST (5%), the location's tax. The new line has no price yet, so subtotal and tax are both $0.00. → Passed (Screenshot 6)",
+  "- Step 6: the log has only \"Line created\". → Passed (Screenshot 7)",
+  "- Preparation: the work order was made on Staging without a developer. It was invoiced and paid in full, the tax was deleted, someone clocked in on its line, and the work order was completed again. It then read Complete while its invoice stayed Paid."
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/out/st-g97b/run-10006539-·-Reopening-a-26cde-ax-was-deleted-fa-c10006539/step-1.png",
+   "title": "Step 1 · Settings → Taxes",
+   "marks": [
+    "1575,690,570,115:good:Step 1: the deleted tax is not found"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97b/run-10006539-·-Reopening-a-26cde-ax-was-deleted-fa-c10006539/step-2.png",
+   "title": "Step 2 · The paid work order opens as Complete",
+   "marks": [
+    "375,190,175,70:good:Step 2: Complete",
+    "75,1325,410,145:good:Its Ship To is the Job Site"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/paid-S2-54951.png",
+   "title": "Step 2 · Its invoice (picture taken after the test)",
+   "marks": [
+    "2200,525,410,90:good:The invoice is paid"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97b/run-10006539-·-Reopening-a-26cde-ax-was-deleted-fa-c10006539/step-3e.png",
+   "title": "Step 3 · The new work order",
+   "marks": [
+    "75,190,225,78:good:Step 3: a new work order, no message",
+    "845,385,270,68:good:It holds the added line"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97b/run-10006539-·-Reopening-a-26cde-ax-was-deleted-fa-c10006539/step-4.png",
+   "title": "Step 4 · The Customer card of the new work order",
+   "marks": [
+    "75,1320,430,145:good:Step 4: Ship To copied from the paid work order"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97b/run-10006539-·-Reopening-a-26cde-ax-was-deleted-fa-c10006539/step-5.png",
+   "title": "Step 5 · The Finance tab",
+   "marks": [
+    "1955,1800,660,140:good:Step 5: the location's tax, GST (5%)"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/out/st-g97b/run-10006539-·-Reopening-a-26cde-ax-was-deleted-fa-c10006539/step-6.png",
+   "title": "Step 6 · The Work Order Log",
+   "marks": [
+    "410,1010,2390,125:good:Step 6: only the added line"
+   ]
+  }
+ ]
+}
