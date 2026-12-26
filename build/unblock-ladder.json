@@ -1,7 +1,8 @@
 {
  "10005594": {
   "blocked_on": "an address stored with a State/Province outside its country (old data)",
-  "date": "2026-12-26", "result": "posted Passed 122960 with his yes",
+  "date": "2026-12-26",
+  "result": "posted Passed 122960 with his yes",
   "ways": {
    "known": "recall.py, L0940, L0972 and STAGING-READY: on the test site a developer had put it there; no other way was written down",
    "code": "read at 6122ad8: only the create and the change of a saved address write it, both through ShipToAddressFieldRules; no import, merge or QuickBooks path writes saved addresses",
@@ -12,6 +13,38 @@
    "second_login": "the check is the same for every user in the code; a second sign-in changes nothing",
    "timing": "country and province are checked together inside one request, so no second action can come in between",
    "instrument": "the control address (Ontario) was saved and listed, and the list showed 'Ottawa, Texas' only after the change"
+  }
+ },
+ "10005730": {
+  "blocked_on": "the fix of SV-15020 reaching Staging (merge and deploy by the developers)",
+  "date": "2026-12-26",
+  "result": "waiting; fix proved on its test site",
+  "ways": {
+   "known": "L0984: a fix marked Ready for QA is tested on its own test site; done on 26 Dec, all six checks passed (comment 84916 on SV-15020)",
+   "code": "read at 19:30 UTC: the fix is commit 6583bf618 on branch SV-15020-keep-ship-to-phone-together, not in develop; Staging runs 6122ad8, whose invoice templates still allow the phone number to break",
+   "data": "on Staging the number breaks for any address that reaches that place in the line; a shorter address avoids the break but would not prove the fix",
+   "own_browser": "the invoice is printed by the server, so nothing in my own browser changes the printed line",
+   "site_setting": "no setting controls how the line breaks; both invoice designs were tried on Staging and both break",
+   "other_surface": "the same tests pass on the ticket's own test site https://sv15020.qa.shopview.com; the run asks for the result on Staging",
+   "second_login": "the printed invoice is the same for every user, it is made by the server from the same template",
+   "timing": "no timing in it: the template on Staging is fixed until a new version is put there; checked every hour (trig_012xRHxRpCNJcN6Yeaufvzv4)",
+   "instrument": "the same script shows the broken number on Staging and the whole number on the test site, so it reads the print correctly"
+  }
+ },
+ "10005732": {
+  "blocked_on": "the fix of SV-15020 reaching Staging (merge and deploy by the developers)",
+  "date": "2026-12-26",
+  "result": "waiting; fix proved on its test site",
+  "ways": {
+   "known": "L0984: a fix marked Ready for QA is tested on its own test site; done on 26 Dec, all six checks passed (comment 84916 on SV-15020)",
+   "code": "read at 19:30 UTC: the fix is commit 6583bf618 on branch SV-15020-keep-ship-to-phone-together, not in develop; Staging runs 6122ad8, whose invoice templates still allow the phone number to break",
+   "data": "on Staging the number breaks for any address that reaches that place in the line; a shorter address avoids the break but would not prove the fix",
+   "own_browser": "the invoice is printed by the server, so nothing in my own browser changes the printed line",
+   "site_setting": "no setting controls how the line breaks; both invoice designs were tried on Staging and both break",
+   "other_surface": "the same tests pass on the ticket's own test site https://sv15020.qa.shopview.com; the run asks for the result on Staging",
+   "second_login": "the printed invoice is the same for every user, it is made by the server from the same template",
+   "timing": "no timing in it: the template on Staging is fixed until a new version is put there; checked every hour (trig_012xRHxRpCNJcN6Yeaufvzv4)",
+   "instrument": "the same script shows the broken number on Staging and the whole number on the test site, so it reads the print correctly"
   }
  }
 }
