@@ -16,4 +16,5 @@ Checked against the live rules of the writing and build sessions with `case_edit
 | Q11 | 10006395 | Steps | "Click Reports in the top menu." | "Open the menu with the three-line icon at the top left and click Reports, then click the small list icon beside the page title." | no top menu at 900 px |
 | Q12 | 10008096 | Preconditions | "Have two customers whose names differ only in the accent …" and the four work orders | names the records that stand on the test site | the site refuses the second name |
 | Q13 | 10008090 | Expected 7 and 11 | "the entry reads 2.00 hours" / "reads Clocked Hrs 2.00" | "the entry reads 1.99 or 2.00 hours" / "reads Clocked Hrs 1.99 or 2.00" | the window shows minutes only, the seconds of the first clock-in stay |
+| Q11b | 10006199 | Steps | "Open Reports in the phone menu." | "Open Reports in the phone menu, then click the small list icon beside the page title." | on a phone Reports opens Timesheet Activities; the list of reports is behind that icon (order right, seen 27 Dec 01:28 UTC) |
 For Chris: F11 (10008084), F12 (10008079). 10006229: see FINDINGS.

@@ -760,3 +760,24 @@
 - **Not 100% sure means not filed:** the reasons stand in `run70/DEFECTS-FILED.md`.
 - #bug #production #customer #vendor #website #address-suggestion #genuine → L0809, L0985, Rule 140
 
+
+## L0987 — 2026-12-27 — sv13755: every new version sets the Shop Id of all locations to 13755, and other facts of the Technician Production test site
+**Tags:** #shopview-app #test-execution #sv13755 #technician-production
+- Every new version put on sv13755 sets the Shop Id of ALL locations to 13755; set them back with `e2e/tests/21-shopids`. The report may keep an answer for 30 seconds. Messages at the bottom go away about 7 seconds after they come. The clock-out window's button reads "Clock out", not "Clock Out". A clock-in keeps its seconds although Edit Timesheet shows minutes only, so "exactly 2 hours" can read 1.99.
+- Phone width: Reports in the phone menu opens Timesheet Activities; the list of reports is behind the small list icon beside the title. At 900 px there is no top menu either.
+- Far-apart time zones (Kiritimati, Pago Pago): the dates differ by one day from 12:00 to 09:00 UTC; make the data and run in one stretch, browser on the first location's zone.
+**Lives in:** `build/technician-production-run/` (RESUME, FINDINGS, QUESTIONS) · `build/SITE-FACTS.md` (sv13755).
+
+## L0988 — 2026-12-27 — Playwright: a browser tab in the background makes every click slow (bringToFront), and the location button in the name menu has its name cut ("Service Cent..", use select_location)
+**Tags:** #playwright #test-execution #mistake-corrected
+- Extra browser tabs: a tab in the background almost stops, each click took about a minute. `page.bringToFront()` before every step and after opening other tabs.
+- Switch location by script: the location button in the name menu cuts a long name ("South Dallas Service Cent.."), so never find it by its words; use the field `data-test-id=select_location` (`switchLoc` in `build/technician-production-run/e2e/steps.ts`). The admin's present location is shared by every browser signed in as admin, so another lane can change what the menu shows.
+- Read a page only when its content is there: the Finance page shows "Total Hours" at once while the invoice is still loading; wait for a dollar amount and no spinner.
+- A set-up step that is refused must stop the test. One result was posted although the credit of its set-up was never issued; it was corrected with a new run and a new result (10006236).
+**Lives in:** `build/technician-production-run/e2e/`.
+
+## L0989 — 2026-12-27 — An invoiced work order with a line never marked Complete, and a labor fee that belongs to no line: states the app refuses to make today; look in the old records
+**Tags:** #shopview-app #old-data #unblock #technician-production
+- Invoiced work order with a line never marked Complete: every path takes the job's lock (create invoice, change line status, add a line), so doing two actions at once does not help either. The site's old records are searched for them with `e2e/tests/27-old-open-lines`.
+- Labor fee that belongs to no line: the app deletes the fee with its line, and a fee on a declined line is not billed (`e2e/tests/25-declined-fee`).
+**Lives in:** `build/technician-production-run/FINDINGS.md`.

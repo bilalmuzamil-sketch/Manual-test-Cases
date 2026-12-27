@@ -7,8 +7,10 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (42)
+## Facts (44)
 
+- sv13755: every new version sets the Shop Id of all locations to 13755, and other facts of the Technician Production test site · A clock-in keeps its seconds although Edit Timesheet shows minutes only, so "exactly 2 hours" can read 1.99. (L0987 · 2026-12-27)
+- Regression check before a release: do the same steps on Production and Staging and let a script compare the words · Ten areas, 100+ screens, 50 minutes. run.sh prod signs in on Production (one lane only: a second sign-in ends the first; shop "Truck Hill 1"). (L0985 · 2026-12-26)
 - Ship To on Staging, the end: reply to Stefan, a new Staging build during the run, and five traps · A result must name the build ITS OWN run saw (app-version in the run's log), never the one read at posting time. (L0981 · 2026-12-26)
 - Wording from newcomers: one proposal script per round on a frozen base; Staging has no old "Complete with a Paid invoice" work order · ship-to/run70/edit_1225c.py reads the texts from edits-1225/base-c (a frozen copy), never from e2e/cases: once the proposed text is loaded there, a second run no longer finds the old words. (L0972 · 2026-12-25)
 - Before a big run: does a run that is already planned prove the same thing? (the QA lead had to tell me) · Fold a new need into the planned run; now do only what must be ready before it. (L0971 · 2026-12-25)

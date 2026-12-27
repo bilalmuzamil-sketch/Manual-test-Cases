@@ -1,0 +1,3 @@
+// 26-locmenu — what the menu under the name (top right) and its location list show. Picture /tmp/claude-0/tp/menu.png
+import { test } from '../../../bill-to/e2e/fixtures/test.js'; import { APP } from '../../../bill-to/e2e/fixtures/boot.js';
+test('menu', async ({ s }) => { const p = await s.page.context().newPage(); p.setDefaultTimeout(9000); await p.goto(APP + '/customers', { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(4000); await p.locator('[data-test-id=profile_menu_button]').filter({ visible: true }).first().click(); await p.waitForTimeout(1200); console.log('HTML', (await p.locator('.q-menu:visible').first().innerHTML()).replace(/<!--.*?-->/g, '').slice(0, 3500)); await p.screenshot({ path: '/tmp/claude-0/tp/menu.png' }); });

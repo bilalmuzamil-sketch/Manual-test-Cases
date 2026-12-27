@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §C. Work Orders · playbook §D. WO Lines · playbook "§Y — WORK ORDER LINES: EVERY STATUS AND EVERY OPERATION" · playbook "CREATE INVOICE IS GATED ON THE WORK ORDER BEING COMPLETE" · playbook "PROVEN: UI-driven WO seeding"
 
-## Facts (29)
+## Facts (30)
 
+- An invoiced work order with a line never marked Complete, and a labor fee that belongs to no line: states the app refuses to make today; look in the old records · Invoiced work order with a line never marked Complete: every path takes the job's lock (create invoice, change line status, add a line), so doing two actions at once does not help either. (L0989 · 2026-12-27)
 - The New Line window opens AGAIN after it is closed quickly; run a corrected text literally before writing it · ST_LITERAL=1 makes the Ship To runner do only what the steps say; the notes name a window "no step so far mentions". (L0969 · 2026-12-25)
 - Hover box missing because the New Line window opens by itself, and other things that looked like a fault on a new version and were not · Not a fault, but a test step "looks as before" must say "then click an empty place on the page". (L0965 · 2026-12-25)
 - How to make a real No Charge work order, and the first switch-on of Internal Work Orders (L0951 · 2026-12-24)
