@@ -434,5 +434,136 @@
    "td_completed.png",
    "td_invoiced.png"
   ]
+ },
+ {
+  "id": "10006254",
+  "item": "587411",
+  "title": "A labor fee not tied to a line spreads by labor price",
+  "section": "04",
+  "refs": "SV-13757, S4-R11",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports'.",
+   "Work at the location \"TP S4\": click the name at the top right → the button under \"Change Location:\" → TP S4.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.",
+   "Technician \"TP-S4-11 Ana\".",
+   "One invoiced work order for \"TP-S4-11 Customer\" with two lines, \"TP-S4-11 Line A\" (Estimated time 1.00 hours, labor $300.00) and \"TP-S4-11 Line B\" (Estimated time 1.00 hours, labor $100.00), no parts, 1.00 hour clocked into each by TP-S4-11 Ana, both marked Complete. A $40.00 labor fee is on the work order's labor as a whole, not on one line.",
+   "All of them are dated Dec 26, 2026. The report opens on This month. If you run this test after December 2026, first click the Date chip and pick the choice that covers that day (Last month in January 2027, Last year later in 2027)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Invoiced tab.",
+   "Click the chevron on the TP-S4-11 Ana row."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "The Invoiced tab shows."
+   ],
+   "4": [
+    "\"TP-S4-11 Line A\" reads Labor Invoiced $330.00 (300 + 3/4 of 40) and \"TP-S4-11 Line B\" reads $110.00 (100 + 1/4 of 40)."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10008057",
+  "item": "742102",
+  "title": "Daily reports can add up to a few cents away from the report for both days",
+  "section": "04",
+  "refs": "SV-13757, S4-E10, S4-R19",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports'.",
+   "Work at the location \"TP S4\": click the name at the top right → the button under \"Change Location:\" → TP S4.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.",
+   "Technician \"TP-S4-30a Ana\".",
+   "One invoiced work order for \"TP-S4-30a Customer\" with two lines, \"TP-S4-30a Line A\" and \"TP-S4-30a Line B\": each Estimated time 1.00 hours, labor $100.00, no parts, assigned to TP-S4-30a Ana, nobody clocked into them. A $25.01 labor fee is on the work order's labor as a whole, not on one line.",
+   "\"TP-S4-30a Line A\" was marked Complete on December 26, 2026 and \"TP-S4-30a Line B\" on December 27, 2026."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Technician chip.",
+   "Click \"Select all\" to untick every technician.",
+   "Tick \"TP-S4-30a Ana\".",
+   "Press Escape to close the panel.",
+   "Click the Date chip.",
+   "Click December 26, 2026 in the calendar.",
+   "Click December 26, 2026 again.",
+   "Click \"Apply\".",
+   "Click the Date chip.",
+   "Click December 27, 2026 in the calendar.",
+   "Click December 27, 2026 again.",
+   "Click \"Apply\".",
+   "Click the Date chip.",
+   "Click December 26, 2026 in the calendar.",
+   "Click December 27, 2026 in the calendar.",
+   "Click \"Apply\"."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "The Technician panel opens."
+   ],
+   "4": [
+    "No technician is selected."
+   ],
+   "5": [
+    "Only TP-S4-30a Ana is selected."
+   ],
+   "6": [
+    "Only the TP-S4-30a Ana row and Totals show."
+   ],
+   "7": [
+    "The Date panel opens."
+   ],
+   "8": [
+    "The start date is set."
+   ],
+   "9": [
+    "The end date is set."
+   ],
+   "10": [
+    "TP-S4-30a Ana reads Labor Earned $112.50 or $112.51. Note it."
+   ],
+   "11": [
+    "The Date panel opens."
+   ],
+   "12": [
+    "The start date is set."
+   ],
+   "13": [
+    "The end date is set."
+   ],
+   "14": [
+    "TP-S4-30a Ana reads Labor Earned $112.50 or $112.51. Note it."
+   ],
+   "15": [
+    "The Date panel opens."
+   ],
+   "16": [
+    "The start date is set."
+   ],
+   "17": [
+    "The end date is set."
+   ],
+   "18": [
+    "TP-S4-30a Ana reads Labor Earned $225.01, exactly the two lines plus the whole fee ($200.00 + $25.01).",
+    "The two amounts you noted add up to $225.00, $225.01 or $225.02: at most one cent away."
+   ]
+  },
+  "pics": []
  }
 ]
