@@ -819,3 +819,11 @@
 - `python3 build/testing-tools/where_tested.py <run> <site word…>` reads the newest result of every test (about 30 s for 500) and lists: not Passed, naming another site or none, no picture. Run 70: 519 of 519 on Staging. Run 90: one Passed (10006378) came from another session, older build, no site address, no picture; run again by me the same hour.
 - Skipped = retired tests: their only comment names the QA lead's decision; count them apart, not as "not tested". Run it before saying a suite is done.
 - A test done outside the runner is posted by a hand-made `/tmp/claude-0/out/tp-hand0-*/<name>/result.json` (id, item = run item number, build, lines with step/k/exp/st/seen/boxes, one step-N.png per step), then `post_run90.py`.
+
+## L0996 — 2026-12-27 — Technician Utilization is empty: it lists only staff with Billable = Yes (New Staff starts at No), and its Date chip has no "Yesterday"; clocking out from the running time leaves you on the work order
+**Tags:** #technician-utilization #staff #timesheets #test-wording
+- Reports > Technician Utilization joins staff on `billable = 1` (`DbalTechnicianUtilizationFetcher`). A technician made with Time Clock only never appears ("No record matches these filters"). Set Billable to Yes in the staff window; in my scripts `D.staff[name] = { billable: true }`.
+- Its Date chip offers This week, Last week, This month, Last month and so on, plus Today and the calendar: for one other day click the day twice, then Apply. Technician Production does have "Yesterday".
+- The first click on the running time in the top bar opens the work order, the second opens the clock-out window; after Clock Out you stay on the work order, so "Reload the page" never brings My Timesheets back.
+- A clock-in over midnight: running = one row with yesterday's date and the whole time, also with Date Range Today (Totals count only today's part); after the clock-out one row per day inside the chosen range (6:00 PM to 11:59 PM reads 6.00).
+- Proposing words: the writing session wants ONE action per step with one result each. Check `case_edit_guard.py lanes "one action per step"` before drafting, not after.

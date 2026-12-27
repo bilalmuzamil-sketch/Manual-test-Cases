@@ -393,3 +393,93 @@ Step 3:
  - Every technician in the screenshot shows its lines.
  - None of them still has a loading indicator.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+##### 10008165 [Untested] A technician deleted before the release keeps their share of a shared line   (SV-13757, S4-E5b)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging and switched on for that shop.
+ - Switch to the location "Staging Heavy Duty - 9919".
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Work order S2-54998 is already on staging. Do not make it again: it had to be made before the release. It has one approved line, "TP-S4-40 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - "TP-S4-40 Line 1" was assigned to TP-S4-40 Ana first and then TP-S4-40 Dan. The staff record of TP-S4-40 Dan was deleted on 12/27/2026, before the release (see the two attached pictures, before and after the delete).
+ - Do not edit the line or clock into it before you start: nobody may clock this line.
+ - The test uses the work order up. To run it once more, use work order S2-54999 with "TP-S4-40 Spare Line 1" and read that name in the steps below.
+Attached pictures
+before-S2-54998-work-order.png
+[img]
+after-S2-54998-work-order.png
+[img]
+STEPS:
+- In Work Orders, open work order S2-54998.
+ - Click Complete on "TP-S4-40 Line 1".
+ - Type a short text in Tech Story.
+ - Click Complete Line.
+ - Wait 30 seconds.
+ - Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S4-40 Ana row.
+ - Click the chevron on the "Deleted technician" row.
+EXPECTED:
+Step 1:
+ - The work order of "TP-S4-40 Customer" opens with one line, "TP-S4-40 Line 1".
+Step 2:
+ - The "Tech stories" window opens.
+Step 3:
+ - The text shows.
+Step 4:
+ - The window closes and the line reads Complete.
+Step 5:
+ - 30 seconds have passed.
+Step 6:
+ - The Reports menu opens.
+Step 7:
+ - There is a TP-S4-40 Ana row and a "Deleted technician" row.
+Step 8:
+ - "TP-S4-40 Line 1" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the "Not clocked" tag.
+Step 9:
+ - "TP-S4-40 Line 1" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the "Not clocked" tag.
+AUTOMATION: HOLD - waiting for Chris Ward's answer to question 34 (27 Dec 2026)
+
+##### 10008166 [Untested] A line only a technician deleted before the release had stays with them   (SV-13757, S4-E5b)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging and switched on for that shop.
+ - Switch to the location "Staging Heavy Duty - 9919".
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Work order S2-55000 is already on staging. Do not make it again: it had to be made before the release. It has one approved line, "TP-S4-41 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - "TP-S4-41 Line 1" was assigned to TP-S4-41 Dan only. The staff record of TP-S4-41 Dan was deleted on 12/27/2026, before the release (see the two attached pictures, before and after the delete).
+ - Do not edit the line or clock into it before you start: nobody may clock this line.
+ - The test uses the work order up. To run it once more, use work order S2-55001 with "TP-S4-41 Spare Line 1" and read that name in the steps below.
+Attached pictures
+before-S2-55000-work-order.png
+[img]
+after-S2-55000-work-order.png
+[img]
+STEPS:
+- In Work Orders, open work order S2-55000.
+ - Click Complete on "TP-S4-41 Line 1".
+ - Type a short text in Tech Story.
+ - Click Complete Line.
+ - Wait 30 seconds.
+ - Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the "Deleted technician" row.
+ - If there is an "Unassigned" row, click its chevron.
+EXPECTED:
+Step 1:
+ - The work order of "TP-S4-41 Customer" opens with one line, "TP-S4-41 Line 1".
+Step 2:
+ - The "Tech stories" window opens.
+Step 3:
+ - The text shows.
+Step 4:
+ - The window closes and the line reads Complete.
+Step 5:
+ - 30 seconds have passed.
+Step 6:
+ - The Reports menu opens.
+Step 7:
+ - There is a "Deleted technician" row.
+Step 8:
+ - "TP-S4-41 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+Step 9:
+ - "TP-S4-41 Line 1" is not listed under it.
+AUTOMATION: HOLD - waiting for Chris Ward's answer to question 34 (27 Dec 2026)

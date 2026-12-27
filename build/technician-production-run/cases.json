@@ -2946,30 +2946,32 @@
 "section": "04",
 "refs": "SV-13757, S4-E10, S4-R19",
 "pre": [
-"Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+"Sign in as a user whose role has 'Page Access → Reports'.",
+"Work at the location \"TP S4\": click the name at the top right → the button under \"Change Location:\" → TP S4.",
 "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
-"Prepare this case over two days.",
-"Make each Complete mark named below at about midday (12:00) test location time.",
-"Have a technician \"TP-S4-30 Ana\": active staff member at this location with Time Clock on.",
-"Have a customer named \"TP-S4-30 Customer\".",
-"Have work order 1 for \"TP-S4-30 Customer\" at this location with two approved lines, \"TP-S4-30 Line A\" and \"TP-S4-30 Line B\": each Estimated time 1.00 hours, labor $100.00 and no parts, each assigned to TP-S4-30 Ana, nobody clocked into them.",
-"A $25.01 labor fee is put on work order 1's labor as a whole, not on one line (the work order's three-dot menu → Add Work Order Fee / Discount, Calculation Type \"% of Labor Total\", Percent 12.505).",
-"\"TP-S4-30 Line A\" was marked Complete yesterday and \"TP-S4-30 Line B\" is marked Complete today. Work order 1 is not invoiced."
+"The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.",
+"Technician \"TP-S4-30a Ana\".",
+"One invoiced work order for \"TP-S4-30a Customer\" with two lines, \"TP-S4-30a Line A\" and \"TP-S4-30a Line B\": each Estimated time 1.00 hours, labor $100.00, no parts, assigned to TP-S4-30a Ana, nobody clocked into them. A $25.01 labor fee is on the work order's labor as a whole, not on one line.",
+"\"TP-S4-30a Line A\" was marked Complete on December 26, 2026 and \"TP-S4-30a Line B\" on December 27, 2026."
 ],
 "steps": [
 "Click Reports in the top menu.",
 "Click Technician Production in the Performance group.",
 "Click the Technician chip.",
 "Click \"Select all\" to untick every technician.",
-"Tick \"TP-S4-30 Ana\".",
+"Tick \"TP-S4-30a Ana\".",
 "Press Escape to close the panel.",
 "Click the Date chip.",
-"Click \"Yesterday\".",
+"Click December 26, 2026 in the calendar.",
+"Click December 26, 2026 again.",
+"Click \"Apply\".",
 "Click the Date chip.",
-"Click \"Today\".",
+"Click December 27, 2026 in the calendar.",
+"Click December 27, 2026 again.",
+"Click \"Apply\".",
 "Click the Date chip.",
-"Click yesterday's date in the calendar.",
-"Click today's date in the calendar.",
+"Click December 26, 2026 in the calendar.",
+"Click December 27, 2026 in the calendar.",
 "Click \"Apply\"."
 ],
 "exp": {
@@ -2986,22 +2988,22 @@
 "No technician is selected."
 ],
 "5": [
-"Only TP-S4-30 Ana is selected."
+"Only TP-S4-30a Ana is selected."
 ],
 "6": [
-"Only the TP-S4-30 Ana row and Totals show."
+"Only the TP-S4-30a Ana row and Totals show."
 ],
 "7": [
 "The Date panel opens."
 ],
 "8": [
-"TP-S4-30 Ana reads Labor Earned $112.50 or $112.51. Note it."
+"The start date is set."
 ],
 "9": [
-"The Date panel opens."
+"The end date is set."
 ],
 "10": [
-"TP-S4-30 Ana reads Labor Earned $112.50 or $112.51. Note it."
+"TP-S4-30a Ana reads Labor Earned $112.50 or $112.51. Note it."
 ],
 "11": [
 "The Date panel opens."
@@ -3013,7 +3015,19 @@
 "The end date is set."
 ],
 "14": [
-"TP-S4-30 Ana reads Labor Earned $225.01, exactly the two lines plus the whole fee ($200.00 + $25.01).",
+"TP-S4-30a Ana reads Labor Earned $112.50 or $112.51. Note it."
+],
+"15": [
+"The Date panel opens."
+],
+"16": [
+"The start date is set."
+],
+"17": [
+"The end date is set."
+],
+"18": [
+"TP-S4-30a Ana reads Labor Earned $225.01, exactly the two lines plus the whole fee ($200.00 + $25.01).",
 "The two amounts you noted add up to $225.00, $225.01 or $225.02: at most one cent away."
 ]
 },
@@ -11674,7 +11688,9 @@
 "Click your name at the top right.",
 "Click My Timesheets.",
 "Click the running time in the top bar (again if it opens the work order first), then Clock Out.",
-"Reload the page."
+"Reload the page.",
+"Click the Date Range chip.",
+"Click \"This month\"."
 ],
 "exp": {
 "1": [
@@ -11688,6 +11704,12 @@
 "TP-S11-28 Ana is clocked out."
 ],
 "4": [
+"My Timesheets shows again."
+],
+"5": [
+"The Date Range panel opens."
+],
+"6": [
 "The clock-in now shows as two rows, one for yesterday and one for today.",
 "The row for today starts at 12:00 AM.",
 "The Total Hours of the two rows add up to the whole time from clock-in to clock-out."
@@ -15123,6 +15145,126 @@
 "pics": []
 },
 {
+"id": "10008165",
+"item": "786650",
+"title": "A technician deleted before the release keeps their share of a shared line",
+"section": "14",
+"refs": "SV-13757, S4-E5b",
+"pre": [
+"Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging and switched on for that shop.",
+"Switch to the location \"Staging Heavy Duty - 9919\".",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Work order S2-54998 is already on staging. Do not make it again: it had to be made before the release. It has one approved line, \"TP-S4-40 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+"\"TP-S4-40 Line 1\" was assigned to TP-S4-40 Ana first and then TP-S4-40 Dan. The staff record of TP-S4-40 Dan was deleted on 12/27/2026, before the release (see the two attached pictures, before and after the delete).",
+"Do not edit the line or clock into it before you start: nobody may clock this line.",
+"The test uses the work order up. To run it once more, use work order S2-54999 with \"TP-S4-40 Spare Line 1\" and read that name in the steps below."
+],
+"steps": [
+"In Work Orders, open work order S2-54998.",
+"Click Complete on \"TP-S4-40 Line 1\".",
+"Type a short text in Tech Story.",
+"Click Complete Line.",
+"Wait 30 seconds.",
+"Click Reports in the top menu.",
+"Click Technician Production in the Performance group.",
+"Click the chevron on the TP-S4-40 Ana row.",
+"Click the chevron on the \"Deleted technician\" row."
+],
+"exp": {
+"1": [
+"The work order of \"TP-S4-40 Customer\" opens with one line, \"TP-S4-40 Line 1\"."
+],
+"2": [
+"The \"Tech stories\" window opens."
+],
+"3": [
+"The text shows."
+],
+"4": [
+"The window closes and the line reads Complete."
+],
+"5": [
+"30 seconds have passed."
+],
+"6": [
+"The Reports menu opens."
+],
+"7": [
+"There is a TP-S4-40 Ana row and a \"Deleted technician\" row."
+],
+"8": [
+"\"TP-S4-40 Line 1\" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the \"Not clocked\" tag."
+],
+"9": [
+"\"TP-S4-40 Line 1\" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the \"Not clocked\" tag."
+]
+},
+"pics": [
+"before-S2-54998-work-order.png",
+"after-S2-54998-work-order.png"
+]
+},
+{
+"id": "10008166",
+"item": "786651",
+"title": "A line only a technician deleted before the release had stays with them",
+"section": "14",
+"refs": "SV-13757, S4-E5b",
+"pre": [
+"Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging and switched on for that shop.",
+"Switch to the location \"Staging Heavy Duty - 9919\".",
+"Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+"Work order S2-55000 is already on staging. Do not make it again: it had to be made before the release. It has one approved line, \"TP-S4-41 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+"\"TP-S4-41 Line 1\" was assigned to TP-S4-41 Dan only. The staff record of TP-S4-41 Dan was deleted on 12/27/2026, before the release (see the two attached pictures, before and after the delete).",
+"Do not edit the line or clock into it before you start: nobody may clock this line.",
+"The test uses the work order up. To run it once more, use work order S2-55001 with \"TP-S4-41 Spare Line 1\" and read that name in the steps below."
+],
+"steps": [
+"In Work Orders, open work order S2-55000.",
+"Click Complete on \"TP-S4-41 Line 1\".",
+"Type a short text in Tech Story.",
+"Click Complete Line.",
+"Wait 30 seconds.",
+"Click Reports in the top menu.",
+"Click Technician Production in the Performance group.",
+"Click the chevron on the \"Deleted technician\" row.",
+"If there is an \"Unassigned\" row, click its chevron."
+],
+"exp": {
+"1": [
+"The work order of \"TP-S4-41 Customer\" opens with one line, \"TP-S4-41 Line 1\"."
+],
+"2": [
+"The \"Tech stories\" window opens."
+],
+"3": [
+"The text shows."
+],
+"4": [
+"The window closes and the line reads Complete."
+],
+"5": [
+"30 seconds have passed."
+],
+"6": [
+"The Reports menu opens."
+],
+"7": [
+"There is a \"Deleted technician\" row."
+],
+"8": [
+"\"TP-S4-41 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+],
+"9": [
+"\"TP-S4-41 Line 1\" is not listed under it."
+]
+},
+"pics": [
+"before-S2-55000-work-order.png",
+"after-S2-55000-work-order.png"
+]
+},
+{
 "id": "10006378",
 "item": "786610",
 "title": "A CSV over 50,000 rows is refused",
@@ -15169,21 +15311,17 @@
 "section": "15",
 "refs": "SV-13759, S6-R18",
 "pre": [
-"RUN THIS TEST AT THE END. Before you run it, discuss with Bilal what is needed to run it.",
+"Automated check only, not for a manual tester: one second is too short to judge by eye or with a stopwatch.",
 "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
 "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
-"Use a location with about a year of work (about 8,600 lines). On the QA site, South Dallas Service Center has 12,326 lines last year.",
-"What is needed for this test",
-"No data has to be made: the location above already has enough lines.",
-"A way to measure the time from the click in step 5 until every technician is open. One second is too short to judge by eye or with a stopwatch.",
-"Whoever runs the test decides how to measure it, after discussing it with Bilal."
+"Use a location with about a year of work (about 8,600 lines). On the QA site, South Dallas Service Center has 12,326 lines last year."
 ],
 "steps": [
 "Click Reports in the top menu.",
 "Click Technician Production in the Performance group.",
 "Click the Date chip.",
 "Click \"Last year\".",
-"Click the chevron in the column header row."
+"Click the double chevron in the column header row."
 ],
 "exp": {
 "1": [

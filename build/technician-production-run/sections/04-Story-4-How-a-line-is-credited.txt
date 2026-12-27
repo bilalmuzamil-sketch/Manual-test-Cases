@@ -873,31 +873,33 @@ Step 12:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10008057 [Untested] Daily reports can add up to a few cents away from the report for both days   (SV-13757, S4-E10, S4-R19)
+##### 10008057 [Passed] Daily reports can add up to a few cents away from the report for both days   (SV-13757, S4-E10, S4-R19)
 PRE:
-- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+- Sign in as a user whose role has 'Page Access → Reports'.
+ - Work at the location "TP S4": click the name at the top right → the button under "Change Location:" → TP S4.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
- - Prepare this case over two days.
- - Make each Complete mark named below at about midday (12:00) test location time.
- - Have a technician "TP-S4-30 Ana": active staff member at this location with Time Clock on.
- - Have a customer named "TP-S4-30 Customer".
- - Have work order 1 for "TP-S4-30 Customer" at this location with two approved lines, "TP-S4-30 Line A" and "TP-S4-30 Line B": each Estimated time 1.00 hours, labor $100.00 and no parts, each assigned to TP-S4-30 Ana, nobody clocked into them.
- - A $25.01 labor fee is put on work order 1's labor as a whole, not on one line (the work order's three-dot menu → Add Work Order Fee / Discount, Calculation Type "% of Labor Total", Percent 12.505).
- - "TP-S4-30 Line A" was marked Complete yesterday and "TP-S4-30 Line B" is marked Complete today. Work order 1 is not invoiced.
+ - The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.
+ - Technician "TP-S4-30a Ana".
+ - One invoiced work order for "TP-S4-30a Customer" with two lines, "TP-S4-30a Line A" and "TP-S4-30a Line B": each Estimated time 1.00 hours, labor $100.00, no parts, assigned to TP-S4-30a Ana, nobody clocked into them. A $25.01 labor fee is on the work order's labor as a whole, not on one line.
+ - "TP-S4-30a Line A" was marked Complete on December 26, 2026 and "TP-S4-30a Line B" on December 27, 2026.
 STEPS:
 - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
  - Click the Technician chip.
  - Click "Select all" to untick every technician.
- - Tick "TP-S4-30 Ana".
+ - Tick "TP-S4-30a Ana".
  - Press Escape to close the panel.
  - Click the Date chip.
- - Click "Yesterday".
+ - Click December 26, 2026 in the calendar.
+ - Click December 26, 2026 again.
+ - Click "Apply".
  - Click the Date chip.
- - Click "Today".
+ - Click December 27, 2026 in the calendar.
+ - Click December 27, 2026 again.
+ - Click "Apply".
  - Click the Date chip.
- - Click yesterday's date in the calendar.
- - Click today's date in the calendar.
+ - Click December 26, 2026 in the calendar.
+ - Click December 27, 2026 in the calendar.
  - Click "Apply".
 EXPECTED:
 Step 1:
@@ -909,17 +911,17 @@ Step 3:
 Step 4:
  - No technician is selected.
 Step 5:
- - Only TP-S4-30 Ana is selected.
+ - Only TP-S4-30a Ana is selected.
 Step 6:
- - Only the TP-S4-30 Ana row and Totals show.
+ - Only the TP-S4-30a Ana row and Totals show.
 Step 7:
  - The Date panel opens.
 Step 8:
- - TP-S4-30 Ana reads Labor Earned $112.50 or $112.51. Note it.
+ - The start date is set.
 Step 9:
- - The Date panel opens.
+ - The end date is set.
 Step 10:
- - TP-S4-30 Ana reads Labor Earned $112.50 or $112.51. Note it.
+ - TP-S4-30a Ana reads Labor Earned $112.50 or $112.51. Note it.
 Step 11:
  - The Date panel opens.
 Step 12:
@@ -927,7 +929,15 @@ Step 12:
 Step 13:
  - The end date is set.
 Step 14:
- - TP-S4-30 Ana reads Labor Earned $225.01, exactly the two lines plus the whole fee ($200.00 + $25.01).
+ - TP-S4-30a Ana reads Labor Earned $112.50 or $112.51. Note it.
+Step 15:
+ - The Date panel opens.
+Step 16:
+ - The start date is set.
+Step 17:
+ - The end date is set.
+Step 18:
+ - TP-S4-30a Ana reads Labor Earned $225.01, exactly the two lines plus the whole fee ($200.00 + $25.01).
  - The two amounts you noted add up to $225.00, $225.01 or $225.02: at most one cent away.
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
@@ -1063,7 +1073,7 @@ Step 9:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10008155 [Untested] A technician deleted before the line is finished leaves it to the others   (SV-13757, S4-E5a)
+##### 10008155 [Passed] A technician deleted before the line is finished leaves it to the others   (SV-13757, S4-E5a)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -1087,9 +1097,10 @@ Step 3:
  - "TP-S4-37 Line 1" is listed with Estimated Hrs 2.00 and the "Not clocked" tag.
 Step 4:
  - "TP-S4-37 Line 1" is not listed under it.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+Last checked against build v26.52.3-5a5b6fa (QA site sv13755) on 12/27/2026.
+AUTOMATION: READY
 
-##### 10008156 [Untested] When the first technician on an unfinished line is deleted, the others get it   (SV-13757, S4-E5a)
+##### 10008156 [Passed] When the first technician on an unfinished line is deleted, the others get it   (SV-13757, S4-E5a)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -1113,9 +1124,10 @@ Step 3:
  - "TP-S4-38 Line 1" is listed with Estimated Hrs 2.00 and the "Not clocked" tag.
 Step 4:
  - "TP-S4-38 Line 1" is not listed under it.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+Last checked against build v26.52.3-5a5b6fa (QA site sv13755) on 12/27/2026.
+AUTOMATION: READY
 
-##### 10008157 [Untested] When the only technician on an unfinished line is deleted, it goes to Unassigned   (SV-13757, S4-E5a, S4-R3)
+##### 10008157 [Passed] When the only technician on an unfinished line is deleted, it goes to Unassigned   (SV-13757, S4-E5a, S4-R3)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -1139,4 +1151,5 @@ Step 3:
  - "TP-S4-39 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
 Step 4:
  - "TP-S4-39 Line 1" is not listed under it.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+Last checked against build v26.52.3-5a5b6fa (QA site sv13755) on 12/27/2026.
+AUTOMATION: READY

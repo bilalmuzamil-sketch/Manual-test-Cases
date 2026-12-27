@@ -677,6 +677,8 @@ STEPS:
  - Click My Timesheets.
  - Click the running time in the top bar (again if it opens the work order first), then Clock Out.
  - Reload the page.
+ - Click the Date Range chip.
+ - Click "This month".
 EXPECTED:
 Step 1:
  - The profile menu opens.
@@ -686,7 +688,12 @@ Step 2:
 Step 3:
  - TP-S11-28 Ana is clocked out.
 Step 4:
+ - My Timesheets shows again.
+Step 5:
+ - The Date Range panel opens.
+Step 6:
  - The clock-in now shows as two rows, one for yesterday and one for today.
  - The row for today starts at 12:00 AM.
  - The Total Hours of the two rows add up to the whole time from clock-in to clock-out.
-AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+Last checked against build v26.52.3-5a5b6fa (QA site sv13755) on 12/27/2026.
+AUTOMATION: READY
