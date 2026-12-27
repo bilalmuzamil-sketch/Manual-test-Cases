@@ -7,9 +7,10 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-27: Technician Production, waiting for Chris Ward and staging
-- **Chris Ward:** question 27 (waits for Nikola) holds C10006205; question 34 (a technician deleted before the release) holds C10008165 and C10008166; his word that the Technician filter change is on the QA site holds C10008079, C10008162, C10008163.
-- **The report reaching staging:** C10008149, C10008150, C10008158, C10008160, C10008164, and also C10008165, C10008166. Details: end of `build/technician-production-bv/PROJECT-STATE.md`.
+## 2026-12-27, 16:05 UTC: Technician Production, waiting for the QA lead, Chris Ward and staging
+- **QA lead:** a new sign-in for the QA site sv13755 (the old one has ended). It holds C10008169, the last lines of C10008079, C10008162, C10008163, and a look at 16 tests on the new version. List: end of `build/technician-production-bv/PROJECT-STATE.md`.
+- **Chris Ward:** question 27 (waits for Nikola) holds C10006205. Question 34 is answered.
+- **The report reaching staging:** C10008149, C10008150, C10008158, C10008160, C10008164, C10008165, C10008166, C10008167, C10008168.
 - **Ship To:** nothing is with anyone.
 
 ## 2026-12-26, night: Technician Production, waiting for Chris Ward
