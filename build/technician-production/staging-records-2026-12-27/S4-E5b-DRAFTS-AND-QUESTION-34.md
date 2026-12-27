@@ -1,3 +1,5 @@
+**27 Dec 2026: approved and done (C10008165, C10008166, question 34 is on the page). The final wording is in `source-check-2026-12-27d/CHANGE-LIST.json`.**
+
 # S4-E5b: technicians deleted before the release (27 Dec 2026). NOT in TMS, question 34 NOT on Chris's page: waits for the QA lead's yes.
 
 Made on staging v26.52.3-752692a (feature not on it), Staging Heavy Duty - 9919. Every line: Approved, Estimated time 2.00 hours, labor $200, no parts, nobody clocks. Pictures before-/after- in this folder.

@@ -1,0 +1,196 @@
+{
+ "update": [],
+ "create": [
+  {
+   "key": "S4-40",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+   "title": "A technician deleted before the release keeps their share of a shared line",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging and switched on for that shop.",
+    "Switch to the location \"Staging Heavy Duty - 9919\".",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Work order S2-54998 is already on staging. Do not make it again: it had to be made before the release. It has one approved line, \"TP-S4-40 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "\"TP-S4-40 Line 1\" was assigned to TP-S4-40 Ana first and then TP-S4-40 Dan. The staff record of TP-S4-40 Dan was deleted on 12/27/2026, before the release (see the two attached pictures, before and after the delete).",
+    "Do not edit the line or clock into it before you start: nobody may clock this line.",
+    "The test uses the work order up. To run it once more, use work order S2-54999 with \"TP-S4-40 Spare Line 1\" and read that name in the steps below."
+   ],
+   "steps": [
+    "In Work Orders, open work order S2-54998.",
+    "Click Complete on \"TP-S4-40 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-40 Ana row.",
+    "Click the chevron on the \"Deleted technician\" row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order of \"TP-S4-40 Customer\" opens with one line, \"TP-S4-40 Line 1\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Tech stories\" window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and the line reads Complete."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "30 seconds have passed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "There is a TP-S4-40 Ana row and a \"Deleted technician\" row."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"TP-S4-40 Line 1\" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the \"Not clocked\" tag."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"TP-S4-40 Line 1\" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the \"Not clocked\" tag."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for Chris Ward's answer to question 34 (27 Dec 2026)",
+   "refs": "SV-13757, S4-E5b",
+   "pictures": [
+    "build/technician-production/staging-records-2026-12-27/before-S2-54998-work-order.png",
+    "build/technician-production/staging-records-2026-12-27/after-S2-54998-work-order.png"
+   ],
+   "basis": [
+    "S4-E5b"
+   ],
+   "held": true
+  },
+  {
+   "key": "S4-41",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+   "title": "A line only a technician deleted before the release had stays with them",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging and switched on for that shop.",
+    "Switch to the location \"Staging Heavy Duty - 9919\".",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Work order S2-55000 is already on staging. Do not make it again: it had to be made before the release. It has one approved line, \"TP-S4-41 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "\"TP-S4-41 Line 1\" was assigned to TP-S4-41 Dan only. The staff record of TP-S4-41 Dan was deleted on 12/27/2026, before the release (see the two attached pictures, before and after the delete).",
+    "Do not edit the line or clock into it before you start: nobody may clock this line.",
+    "The test uses the work order up. To run it once more, use work order S2-55001 with \"TP-S4-41 Spare Line 1\" and read that name in the steps below."
+   ],
+   "steps": [
+    "In Work Orders, open work order S2-55000.",
+    "Click Complete on \"TP-S4-41 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Deleted technician\" row.",
+    "If there is an \"Unassigned\" row, click its chevron."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order of \"TP-S4-41 Customer\" opens with one line, \"TP-S4-41 Line 1\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Tech stories\" window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and the line reads Complete."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "30 seconds have passed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "There is a \"Deleted technician\" row."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"TP-S4-41 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"TP-S4-41 Line 1\" is not listed under it."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for Chris Ward's answer to question 34 (27 Dec 2026)",
+   "refs": "SV-13757, S4-E5b",
+   "pictures": [
+    "build/technician-production/staging-records-2026-12-27/before-S2-55000-work-order.png",
+    "build/technician-production/staging-records-2026-12-27/after-S2-55000-work-order.png"
+   ],
+   "basis": [
+    "S4-E5b"
+   ],
+   "held": true
+  }
+ ],
+ "remove": [],
+ "edit": {},
+ "staging_folder": [
+  "S4-40",
+  "S4-41"
+ ],
+ "why": {}
+}

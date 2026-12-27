@@ -1,0 +1,4 @@
+// VIN on the TP-S4-40 unit through its work order, as the Missing Details window does; the line is not touched.
+import fs from 'fs'; const {sess,call}=await import('/home/user/Manual-test-Cases/build/po-receiving/staging-seed-2026-12-25/tools/sv.mjs'); await sess();
+for(const [f,v] of [['RECORDS.json','TP-S4-40-VIN'],['RECORDS-S4-41.json','TP-S4-41-VIN']]) for(const [k,w] of Object.entries(JSON.parse(fs.readFileSync(f)).wo)) if(k!=='tryout'){ const r=await call('POST','/api/work-orders/change-required-data',{work_order_id:w.id,data:{vin:v}}); console.log(w.number,'vin',r.status); }
+for(const f of ['RECORDS.json','RECORDS-S4-41.json']) for(const w of Object.values(JSON.parse(fs.readFileSync(f)).wo)){ const v=(await call('GET','/api/work-orders/view/'+w.id)).body.data.work_order; console.log(w.number,JSON.stringify(v.vehicle||{}).match(/"vin[^,]*/i)?.[0]||v.vin, v.status); }
