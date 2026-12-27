@@ -810,5 +810,6 @@
 
 ## L0994 — 2026-12-27 — New Timesheet window crashes when a name is typed into Select Staff before the list is open; and what the X of New Customer Payment does
 **Tags:** #timesheets #crash #invoices #scripts
-- Reports > Timesheet Activities > New: type a name in Select Staff without opening the list first and the page says "Something went wrong loading this section", on Production and on the test site alike (old fault). Scripts: open the list first. Proof: `technician-production-run/e2e/tests/45-new-entry-type`.
+- Reports > Timesheet Activities > New > Select Staff: letters that match NO listed name crash the page ("Something went wrong loading this section"), list open or closed, on Production, Staging and the test site; letters of a listed name are fine. Already reported: SV-12503 (Ready to Fix). Proof: `technician-production-run/e2e/tests/48-no-match`.
+- My mistake: I told the QA lead "it crashes before the list is opened, no ticket found". The first search looked for the words "New Timesheet" and read the first 15 by date; the cause was guessed from one try. Before saying "no ticket" search by the screen (summary ~ timesheet, Bugs) AND by the message text; before naming a cause try the opposite case (a name that exists).
 - Finance: "Mark Reviewed" first, then "Create Invoice" opens New Customer Payment. Its X takes the invoice back; Escape or leaving it open keeps the invoice (`tests/46-payment-x`). A test that has the tester click "Create Invoice" must say: leave that window open.
