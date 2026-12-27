@@ -21850,5 +21850,430 @@
    "S8-R3"
   ],
   "held": false
+ },
+ {
+  "key": "S4-37",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "A technician deleted before the line is finished leaves it to the others",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have technicians \"TP-S4-37 Ana\", \"TP-S4-37 Ben\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-37 Customer\".",
+   "Have work order 1 for \"TP-S4-37 Customer\" at this location with one approved line, \"TP-S4-37 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+   "\"TP-S4-37 Line 1\" is assigned to TP-S4-37 Ana first and then TP-S4-37 Ben, and nobody clocks into it.",
+   "While \"TP-S4-37 Line 1\" is still not complete, the staff record of TP-S4-37 Ben is deleted (Settings → Staff, Delete).",
+   "After that, \"TP-S4-37 Line 1\" is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S4-37 Ana row.",
+   "If there is a \"Deleted technician\" row, click its chevron."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "TP-S4-37 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"TP-S4-37 Line 1\" is listed with Estimated Hrs 2.00 and the \"Not clocked\" tag."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"TP-S4-37 Line 1\" is not listed under it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+  "refs": "SV-13757, S4-E5a",
+  "pictures": [],
+  "basis": [
+   "S4-E5a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S4-38",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "When the first technician on an unfinished line is deleted, the others get it",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have technicians \"TP-S4-38 Ana\", \"TP-S4-38 Ben\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-38 Customer\".",
+   "Have work order 1 for \"TP-S4-38 Customer\" at this location with one approved line, \"TP-S4-38 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+   "\"TP-S4-38 Line 1\" is assigned to TP-S4-38 Ben first and then TP-S4-38 Ana, and nobody clocks into it.",
+   "While \"TP-S4-38 Line 1\" is still not complete, the staff record of TP-S4-38 Ben is deleted (Settings → Staff, Delete).",
+   "After that, \"TP-S4-38 Line 1\" is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S4-38 Ana row.",
+   "If there is a \"Deleted technician\" row, click its chevron."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "TP-S4-38 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"TP-S4-38 Line 1\" is listed with Estimated Hrs 2.00 and the \"Not clocked\" tag."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"TP-S4-38 Line 1\" is not listed under it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+  "refs": "SV-13757, S4-E5a",
+  "pictures": [],
+  "basis": [
+   "S4-E5a"
+  ],
+  "held": false
+ },
+ {
+  "key": "S4-39",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "When the only technician on an unfinished line is deleted, it goes to Unassigned",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S4-39 Ben\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-39 Customer\".",
+   "Have work order 1 for \"TP-S4-39 Customer\" at this location with one approved line, \"TP-S4-39 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+   "\"TP-S4-39 Line 1\" is assigned to TP-S4-39 Ben only, and nobody clocks into it.",
+   "While \"TP-S4-39 Line 1\" is still not complete, the staff record of TP-S4-39 Ben is deleted (Settings → Staff, Delete).",
+   "After that, \"TP-S4-39 Line 1\" is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the \"Unassigned\" row.",
+   "If there is a \"Deleted technician\" row, click its chevron."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The first row is \"Unassigned\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"TP-S4-39 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"TP-S4-39 Line 1\" is not listed under it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+  "refs": "SV-13757, S4-E5a, S4-R3",
+  "pictures": [],
+  "basis": [
+   "S4-E5a",
+   "S4-R3"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-43",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "Expand all shows every line within 10 seconds, up to 10,000 lines",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Pick a location and a range of dates of not more than one year with 8,000 to 10,000 lines in all. To check: \"Download Expanded View (CSV)\" for that range and count the line rows. If there are more than 10,000, pick an earlier end date.",
+   "Have a stopwatch or a clock with seconds."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "In the calendar, click the first day of your range.",
+   "In the calendar, click the last day of your range.",
+   "Click \"Apply\".",
+   "Click the double chevron in the column header row and start the stopwatch.",
+   "Scroll down to the last technician."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The day is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The range is picked."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The table shows that range."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Every technician opens, with a loading indicator under each one until its lines show.",
+     "Within 10 seconds every technician shows its lines."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "No loading indicator is left under any technician."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+  "refs": "SV-13759, S6-R18a, S6-R2b, S6-R18, S6-R18c",
+  "pictures": [],
+  "basis": [
+   "S6-R18a",
+   "S6-R2b",
+   "S6-R18",
+   "S6-R18c"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-44",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "Expand all above 10,000 lines loads the technicians on screen first",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Use a location with more than 10,000 lines last year (for example South Dallas Service Center, 12,326 lines last year).",
+   "How long the lines take is not part of this test: that is checked on staging, not on the QA site."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click \"Last year\".",
+   "Press Escape to close the panel.",
+   "Click the double chevron in the column header row.",
+   "Scroll down slowly to the last technician.",
+   "Wait until the lines of the last technician show."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Last year\" is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The table shows last year."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Every technician opens.",
+     "The technicians on screen right after the click have a loading indicator, then show their lines, without scrolling.",
+     "No message says that there are too many lines."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Each technician loads its lines as it comes on screen, with a loading indicator until they show."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The last technician shows its lines too."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+  "refs": "SV-13759, S6-R2b, S6-R18",
+  "pictures": [],
+  "basis": [
+   "S6-R2b",
+   "S6-R18"
+  ],
+  "held": false
+ },
+ {
+  "key": "S6-45",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+  "title": "When more lines cannot load while scrolling, the lines already shown stay",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Pick a location and a technician with more than 500 lines last year (turn on Jobs in Column Selection and pick a technician whose Jobs is above 500).",
+   "Be ready to turn off your computer's internet connection (for example the Wi-Fi switch)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click \"Last year\".",
+   "Press Escape to close the panel.",
+   "Click the chevron on the row of the technician you picked.",
+   "Turn off your internet connection.",
+   "Scroll down through the lines until no more come.",
+   "Turn the internet connection on again.",
+   "Click \"Retry\" under the technician."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Last year\" is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The table shows last year."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The first lines show."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The connection is off. The lines still show."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The lines that were already there stay.",
+     "After them, \"Something went wrong loading these lines.\" shows with a \"Retry\" button."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The connection is back."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The message goes away and the next lines show below the earlier ones."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+  "refs": "SV-13759, SV-13762, S6-R2a, S9",
+  "pictures": [],
+  "basis": [
+   "S6-R2a"
+  ],
+  "held": false
  }
 ]

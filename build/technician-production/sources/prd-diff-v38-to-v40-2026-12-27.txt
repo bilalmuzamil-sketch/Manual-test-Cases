@@ -1,0 +1,16 @@
+137c137
+< - **Expand all opens every technician at once, then loads the lines.** Opening takes 1 second. Within 10 seconds, every line is there up to 10,000 lines; above that, the first lines of each technician on screen (S6-R18 to S6-R18b). **Rationale:** a year of lines takes seconds to read, and the user sees the report respond right away. **Rejected:** all lines within 1 second or within 5 seconds. *Basis:* owning PM, 2026-12-26.
+---
+> - **Expand all opens every technician at once, then loads the lines.** Opening takes 1 second. Within 10 seconds, every line is there up to 10,000 lines; above that, the first lines of each technician on screen (S6-R18 to S6-R18c). **Rationale:** a year of lines takes seconds to read, and the user sees the report respond right away. The 10 seconds is checked on staging, the site closest to production in size. **Rejected:** all lines within 1 second or within 5 seconds. *Basis:* owning PM, 2026-12-26.
+400c400,401
+< - **S5-E1:** When a technician filter is narrowed, technicians who appear after a date, Location, tab, Hours or Lines change come in deselected.
+---
+> - **S5-E1:** When the Technician filter is narrowed, a technician who was not listed when the user last changed that filter comes in deselected after a date, Location, tab, Hours or Lines change, even if listed earlier. A technician the user left selected stays selected when listed again.
+> - **S5-E1a:** A link opened with a narrowed Technician filter treats the technicians listed when it opens as that last change, until the user changes the filter.
+446a448
+> - **S6-R18c:** The 10-second limits are checked on the staging site before release, not on the QA site. The 1 second in S6-R18 applies on both.
+649c651,652
+< - **S11-R5:** The table's Totals row shows the whole date range's WO Hours, Internal Hours and Total Hours (WO Hours plus Internal Hours), whatever rows have loaded so far. Only hours inside the date range count, while a row shows its whole clock-in.
+---
+> - **S11-R5:** The table's Totals row shows the whole date range's WO Hours, Internal Hours and Total Hours (WO Hours plus Internal Hours), whatever rows have loaded so far. Only hours inside the date range count.
+> - **S11-R5a:** A finished clock-in that reaches or passes midnight at the location has one row per day, for the days inside the date range, each with that day’s hours. Any other clock-in, one still running included, is one row with its whole time.

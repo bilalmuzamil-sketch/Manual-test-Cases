@@ -13,7 +13,7 @@ per-case record names ("TP-S4-1 Ana": write "§" in the source, C() puts the cas
 permissions in the PRD's words; numbered steps, one UI action each (Rule 135); one "Step N:" result block per step."""
 import os, re, html, json
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(D)
-PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v38-read-2026-12-26.md"   # v38 (read 26 Dec 2026); v21, v23, v29, v33, v35 and v37 copies kept beside it
+PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v40-read-2026-12-27.md"   # v40 (read 27 Dec 2026); v38; v21, v23, v29, v33, v35 and v37 copies kept beside it
 PRD_MD = open(PRD_FILE).read().split("## 9. Change Log")[0]
 EPIC = "SV-12778"
 TODAY = "12/14/2026"
@@ -46,7 +46,7 @@ CODE = {}
 for line in PRD_TXT.split("\n"):
     m = re.match(r"^\s*-\s*(S\d+-[RNE]\d+[a-z]?):\s*(.*)$", line)
     if m and m.group(1) not in CODE: CODE[m.group(1)] = m.group(2).strip()
-if len(CODE) != 237: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 237 (PRD v38, read 26 Dec 2026)")
+if len(CODE) != 240: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 240 (PRD v40, read 27 Dec 2026)")
 
 # ---- §8 messages (the table has no codes: MSG-1 .. MSG-14 in table order) ------------------------------------------------------
 MSGS = {}

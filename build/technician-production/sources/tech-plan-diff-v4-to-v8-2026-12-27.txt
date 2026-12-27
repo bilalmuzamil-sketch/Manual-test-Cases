@@ -1,0 +1,70 @@
+2c2
+< **PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 38  
+---
+> **PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 40  
+10,11c10,11
+< - **Status:** Phases 1 to 6 are built and develop is merged in. Two changes from PRD version 38 are not on the branch yet: Expand all above 10,000 lines (FR-131b) and the lead technician of a deleted staff member (FR-069a). The pull request with its permission review, CI, the Expand all timing on the screen, code review and QA remain.
+< - **Branch:** `SV-13755-technician-production`, head `c7d83950b47e`. One branch for the API and the app.
+---
+> - **Status:** Phases 1 to 6 are built and develop is merged in. The 10-second limits of Expand all are still to be checked on staging (FR-131c; Section 9). That check, the pull request with its permission review, CI, code review and QA remain.
+> - **Branch:** `SV-13755-technician-production`, head `5a5b6fa58cc8`. One branch for the API and the app.
+20,22c20,22
+< | **PRD version this plan is built on** | Confluence page version **38**, published 2026-12-26 |
+< | **Exact baseline text** | [Page version 38](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=38) |
+< | **Last audited against** | Page version 38, 2026-12-26. Every numbered rule is listed in Section 1 and mapped in Section 10. |
+---
+> | **PRD version this plan is built on** | Confluence page version **40**, published 2026-12-26 |
+> | **Exact baseline text** | [Page version 40](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=38) |
+> | **Last audited against** | Page version 40, 2026-12-26. Every numbered rule is listed in Section 1 and mapped in Section 10. |
+36a37,39
+> | 8 | 2026-12-26 | Expand all above 10,000 lines and the lead technician of a deleted staff member are on the branch. Expand all timings on the QA site added: the 10-second limits are missed in some runs, and speed work remains. |
+> | 9 | 2026-12-26 | Brought to PRD version 39. S5-E1 and S5-E1a: a technician who was not listed when the user last changed the Technician filter comes in deselected. Built, not on the branch yet. S11-R5 and S11-R5a: a finished clock-in past midnight keeps one row per day, as before; no code change. |
+> | 10 | 2026-12-26 | Brought to PRD version 40. S6-R18c: the 10-second limits of Expand all are checked on staging before release, not on the QA site. Local timing of the same read added to Section 9. |
+44c47
+< The 237 numbered rules of PRD version 38 and its unnumbered error-handling rules are listed below as FR-001 to FR-233, with a letter on the ones added in version 38; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
+---
+> The 240 numbered rules of PRD version 40 and its unnumbered error-handling rules are listed below as FR-001 to FR-233, with a letter on the ones added in versions 38 to 40; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
+167c170,171
+< - **FR-106 (SV-13758; S5-E1):** When a technician filter is narrowed, technicians who appear after a date, Location, tab, Hours or Lines change come in deselected.
+---
+> - **FR-106 (SV-13758; S5-E1):** When the Technician filter is narrowed, a technician who was not listed when the user last changed that filter comes in deselected after a date, Location, tab, Hours or Lines change, even if listed earlier. A technician the user left selected stays selected when listed again.
+> - **FR-106a (SV-13758; S5-E1a):** A link opened with a narrowed Technician filter treats the technicians listed when it opens as that last change, until the user changes the filter.
+199a204
+> - **FR-131c (SV-13759; S6-R18c):** The 10-second limits are checked on the staging site before release, not on the QA site. The 1 second in S6-R18 applies on both.
+299c304,305
+< - **FR-214 (SV-14146; S11-R5):** The table's Totals row shows the whole date range's WO Hours, Internal Hours and Total Hours (WO Hours plus Internal Hours), whatever rows have loaded so far. Only hours inside the date range count, while a row shows its whole clock-in.
+---
+> - **FR-214 (SV-14146; S11-R5):** The table's Totals row shows the whole date range's WO Hours, Internal Hours and Total Hours (WO Hours plus Internal Hours), whatever rows have loaded so far. Only hours inside the date range count.
+> - **FR-214a (SV-14146; S11-R5a):** A finished clock-in that reaches or passes midnight at the location has one row per day, for the days inside the date range, each with that day’s hours. Any other clock-in, one still running included, is one row with its whole time.
+544c550
+< 1. Add the two changes PRD version 38 asks for (FR-069a for a lead technician, FR-131b), with their tests, and merge the latest develop.
+---
+> 1. Put the Technician filter change (FR-106, FR-106a) and its tests on the branch, and merge the latest develop.
+546c552
+< 3. Time Expand all on the screen, below and above 10,000 lines, and repeat the report load measurement (Section 9).
+---
+> 3. On staging, time Expand all on the screen, below and above 10,000 lines, with a shop that has that many lines, and repeat the report load measurement (Section 9).
+582c588
+< | Expand all opens within 1 s (S6-R18) | Not measured since lines load after the click | Measure on the screen |
+---
+> | Expand all opens within 1 s (S6-R18) | 0.1 s for a full year | Measured 2026-12-26 on the QA screen, one run |
+584c590
+< | Above 10,000 lines, technicians on screen within 10 s (S6-R18b) | 5.0 and 6.3 s for 21 technicians with 9,995 lines | Measured 2026-12-26: the request only, on the QA site. Repeat on the screen once the change is there |
+---
+> | Above 10,000 lines, technicians on screen within 10 s (S6-R18b) | 14.9 s on the screen, one run. The request alone, 21 technicians with 9,995 lines: 5.0 and 6.3 s, later 7.7 to 17.1 s | Measured 2026-12-26 on the QA site. In the later runs the whole site was slow. 7 technicians with 3,158 lines took 11.5 s, so most of the time does not depend on the number of lines. The same read of 12,017 lines took 0.95 s on a local copy of the same data, 1.3 s with half a processor core, so the QA site is the likely cause |
+721c727,728
+< | FR-106 | S5-E1 | Phase 4 | App | `useTechnicianProductionSelections.ts` | `useTechnicianProductionSelections.spec.ts` | Built |
+---
+> | FR-106 | S5-E1 | Phase 4 | App | useTechnicianProductionSelections.ts | useTechnicianProductionSelections.spec.ts | Built; not on the branch yet |
+> | FR-106a | S5-E1a | Phase 4 | App | useTechnicianProductionSelections.ts | useTechnicianProductionSelections.spec.ts | Built; not on the branch yet |
+729c736
+< | FR-112b | S6-R2b | Phases 2, 4 | API, App | `TechnicianProductionAllLinesQueryHandler`; `useTechnicianProductionExpansion.ts` | `TechnicianProductionLinesControllerTest`; `useTechnicianProductionExpansion.spec.ts` | Built up to 10,000 lines; above that, not on the branch yet |
+---
+> | FR-112b | S6-R2b | Phases 2, 4 | API, App | `TechnicianProductionAllLinesQueryHandler`; `useTechnicianProductionExpansion.ts` | `TechnicianProductionLinesControllerTest`; `useTechnicianProductionExpansion.spec.ts` | Built |
+750c757,758
+< | FR-131b | S6-R18b | Phase 4 | App | `useTechnicianProductionExpansion.ts`, `useTechnicianProductionLines.ts` | `useTechnicianProductionExpansion.spec.ts`, Measurement (Section 9) | Not on the branch yet |
+---
+> | FR-131b | S6-R18b | Phase 4 | App | `useTechnicianProductionExpansion.ts`, `useTechnicianProductionLines.ts` | `useTechnicianProductionExpansion.spec.ts`, Measurement (Section 9) | Built; misses 10 seconds in some runs on the QA site; to be checked on staging |
+> | FR-131c | S6-R18c | Phase 4 | Timing check | None | Manual timing on staging (Section 9) | To do on staging |
+835a844
+> | FR-214a | S11-R5a | Phase 5 | API | TimesheetActivityDayRows | TimesheetActivityDayRowsTest | Existing behavior, unchanged |
