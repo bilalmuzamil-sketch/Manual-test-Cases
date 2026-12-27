@@ -1,0 +1,25 @@
+{
+ "key": "SV-15044",
+ "site": "https://sv13755.qa.shopview.com",
+ "build": "v26.52.3-bf6f0e9",
+ "date": "27 Dec 2026",
+ "intro": "The report now opens with only one labor rate ticked in a list of 142 and of 144 labor rates, and its link and a reload show the same view.",
+ "checks": [
+  "TP Location-A, 142 labor rates, only General Labor ticked: the report opens, without the error and without the \"QA env is sleeping\" message. General Labor has no lines this month, so \"No record matches these filters\" is right. (Picture 1)",
+  "South Dallas Service Center, This year, only \"Amrize shop and mobile rate\" ticked: it shows $447,296.25. All the other labor rates together show $4,695,880.38, and both add up to the $5,143,176.63 of all labor rates. After a reload the view is the same. (Picture 2)",
+  "The link of that view, opened in a second tab, shows the same filters and the same total. (Picture 3)",
+  "With one labor rate ticked, a technician's lines and \"Expand all\" load, and the lines add up to the technician's row. (Picture 4)",
+  "One labor rate and one technician ticked together: the report opens on the Completed and the Invoiced tab. On Completed a reload and the link in a second tab show the same view. (Picture 5)",
+  "The downloads \"Expanded View (CSV)\" and \"Summary (PDF)\" hold only the ticked labor rate, with the same total as the screen. (Picture 6)",
+  "Older links, which list the labor rates one by one, still open: tried with 3, 60 and 100 labor rates left out. (Picture 7)"
+ ],
+ "pictures": [
+  "/home/user/Manual-test-Cases/build/technician-production-run/tickets/long-labor-rate-list/passed-1227/1.png",
+  "/home/user/Manual-test-Cases/build/technician-production-run/tickets/long-labor-rate-list/passed-1227/2.png",
+  "/home/user/Manual-test-Cases/build/technician-production-run/tickets/long-labor-rate-list/passed-1227/3.png",
+  "/home/user/Manual-test-Cases/build/technician-production-run/tickets/long-labor-rate-list/passed-1227/4.png",
+  "/home/user/Manual-test-Cases/build/technician-production-run/tickets/long-labor-rate-list/passed-1227/5.png",
+  "/home/user/Manual-test-Cases/build/technician-production-run/tickets/long-labor-rate-list/passed-1227/6.png",
+  "/home/user/Manual-test-Cases/build/technician-production-run/tickets/long-labor-rate-list/passed-1227/7.png"
+ ]
+}
