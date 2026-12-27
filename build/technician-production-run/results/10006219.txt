@@ -1,0 +1,10 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-c7d8395, 26 Dec 2026, 23:10 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Totals ELR divides total labor by total clocked hours. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The Technician panel opens with every technician selected. Seen: 70 listed, 70 ticked. → Verified (Screenshot 3)
+- Step 4: Only TP-S2-14k Ana and TP-S2-14k Ben are selected. Seen: ticked: TP-S2-14k Ana, TP-S2-14k Ben. → Verified (Screenshot 4)
+- Step 5: TP-S2-14k Ana's ELR reads $300.00/hr and TP-S2-14k Ben's $33.33/hr. Seen: TP-S2-14k Ana ELR $300.00/hr; TP-S2-14k Ben ELR $33.33/hr. → Verified (Screenshot 5)
+- Step 5: Totals ELR reads $100.00/hr: total labor $400.00 ÷ total Clocked Hrs 4.00. It is not the average of the two rows ($166.67). Seen: Totals ELR $100.00/hr with $400.00 and 4.00 hours; the rows read $300.00/hr and $33.33/hr. → Verified (Screenshot 5)
+- Step 5: Totals Labor Delta reads 0.00: Totals Estimated Hrs 4.00 minus Totals Clocked Hrs 4.00. Seen: Totals Labor Delta 0.00. → Verified (Screenshot 5)
+- The records of this run carry the letter "k" after the number in their names (every run makes its own records). They are at the location "TP Main", work orders STM-20078, STM-20079.

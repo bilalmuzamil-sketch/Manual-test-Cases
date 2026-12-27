@@ -1,0 +1,10 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-5a5b6fa, 27 Dec 2026, 00:25 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: The Expanded CSV starts with Unassigned, then Deleted technician. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The menu opens. Seen: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 3)
+- Step 4: A CSV downloads. Seen: technician-production-expanded-this_month.csv. → Verified (Screenshot 4)
+- Step 5: Below the header lines, the first technician row reads "Unassigned", followed by "TP-S8-23k Line 2". Seen: Unassigned | ; Unassigned | TP-S8-23k Line 2. → Verified (Screenshot 5)
+- Step 5: The next technician row reads "Deleted technician", followed by "TP-S8-23k Line 3", then TP-S8-23k Ana's row and "TP-S8-23k Line 1". Seen: Deleted technician|; Deleted technician|TP-S8-23k Line 3; TP-S8-23k Ana|; TP-S8-23k Ana|TP-S8-23k Line 1. → Verified (Screenshot 5)
+- Step 5: Each line row carries the name of its own group in the Technician column: "Unassigned" on "TP-S8-23k Line 2", "Deleted technician" on "TP-S8-23k Line 3" and TP-S8-23k Ana on "TP-S8-23k Line 1". Seen: TP-S8-23k Line 1: TP-S8-23k Ana; TP-S8-23k Line 2: Unassigned; TP-S8-23k Line 3: Deleted technician. → Verified (Screenshot 5)
+- The records of this run carry the letter "k" after the number in their names (every run makes its own records). They are at the location "TP X5", work orders SX5-20390, SX5-20392, SX5-20394.
