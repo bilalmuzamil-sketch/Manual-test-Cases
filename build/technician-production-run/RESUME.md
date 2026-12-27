@@ -1,3 +1,9 @@
+# RESUME — Technician Production, TMS run 90, test site sv13755 (state 27 Dec 2026 00:52 UTC)
+- **Status page (Rule 167):** https://claude.ai/artifact/TmK1j8fM7MsaWmkDCwwogP (slug d8bd6e80-c3a5-43b4-b408-206c7ceed994, Dashboard type). Refresh: `report/make_status_csv.py` → upload both CSVs as assets → ArtifactData batch datasets/tests + datasets/tickets. Scheduled task trig_01KwnYyxMaLFwh8YstnePE7W (hourly, Mon-Fri 07-22 his time). Tests held on purpose with the plain reason: `report/waiting.json`.
+- **Resume the run:** `nohup e2e/sched.sh &` (reads /tmp/claude-0/tp/queue: name|location|ids|extra env), judge what is left (`looks.py`; a list of all: the script in this file's history, todo), write judged.json, `python3 post_run90.py`. Sign-in cookie ends ~11:20 UTC 27 Dec.
+- **Data that lives across days:** prep files for 10006388, 10006424 (work of 26 Dec at TP S3; run after 08:00 UTC 27 Dec with TP_NOW=0: 05-prep again with `TP_PREP=<id>:0`, copy to made/), 10006309 (TP Two Days, run on 28 Dec).
+- **Questions F1-F12 are in FINDINGS.md** (nothing posted for those tests, hold.json). No defect filed so far.
+
 # RESUME: Technician Production, TMS run 90, on https://sv13755.qa.shopview.com
 Way 1 (TMS evidence run). Order of the QA lead 27 Dec 03:19 (his time), "Continue unattended" 27 Dec. Tests stay assigned to Mudassir (user 6).
 Defects: genuineness gate, then Story Defect under the owning story, Chris Ward mentioned, link posted in the DM thread to Chris (slack_as_him.py).

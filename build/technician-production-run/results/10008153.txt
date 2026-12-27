@@ -1,0 +1,11 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-5a5b6fa, 27 Dec 2026, 00:31 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Saving a finished line again keeps a deleted technician's share. → Passed
+- Step 1: The work order opens with its two lines. Seen: TP-S4-35k Line 1, TP-S4-35k Line 2. → Verified (Screenshot 1)
+- Step 2: The Edit Line window opens. Under Technicians it lists TP-S4-35k Ana. Seen: Edit Line close Title Description Status Complete arrow_drop_down Technicians Deleted user close TP-S4-35k Ana close Add Technician arrow_drop_down Labor Rate Fixed Labor Total arrow_drop_down Estimat. → Verified (Screenshot 2)
+- Step 3: The text shows. Seen: Description reads "Checked again". → Verified (Screenshot 3)
+- Step 4: The window closes and the line stays Complete. Seen: the window is closed, the line reads Complete. → Verified (Screenshot 4)
+- Step 5: 30 seconds have passed. Seen: waited. → Verified (Screenshot 5)
+- Step 6: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 6)
+- Step 7: TP-S4-35k Ana reads Estimated Hrs 1.00 and Labor Earned $100.00, half of the line and not all of it. Seen: TP-S4-35k Ana Estimated Hrs 1.00; TP-S4-35k Ana Labor Earned $100.00. → Verified (Screenshot 7)
+- Step 7: The "Deleted technician" row reads Estimated Hrs 1.00 and Labor Earned $100.00. Seen: Deleted technician Estimated Hrs 1.00; Deleted technician Labor Earned $100.00. → Verified (Screenshot 7)
+- The records of this run carry the letter "k" after the number in their names (every run makes its own records). They are at the location "TP X4", work order SX4-20389.
