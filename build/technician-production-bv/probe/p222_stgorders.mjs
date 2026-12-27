@@ -1,0 +1,5 @@
+// Staging, looks only: the four work orders of C10008165 and C10008166 (made before the release; not to be edited or clocked), with a made-up number as control. LOC=ANY.
+import { start, A, T } from '../../ship-to-bv/probe/lib.mjs'; const k = await start('p222', '/workorders'), { page, log, step, api, OUT } = k;
+await step('orders', async () => { log('LOCATION', T(await page.locator('header').first().innerText()).slice(-90));
+  for (const n of ['S2-99999999', 'S2-54998', 'S2-54999', 'S2-55000', 'S2-55001']) { await page.goto(A + '/workorders'); await page.waitForTimeout(2500); await page.keyboard.press('Control+k'); await page.waitForTimeout(900); await page.locator('input:focus').fill(n).catch(() => {}); await page.waitForTimeout(2500); const r = page.locator('.q-dialog:visible, .q-menu:visible').getByText(n, { exact: false }).first(); if (!await r.count()) { log(n, 'NOT FOUND'); continue; } await r.click(); await page.waitForTimeout(4500); log(n, T(await page.locator('.q-page-container').innerText()).slice(0, 520)); await page.screenshot({ path: `${OUT}/${n}.png` }); } });
+await k.done();

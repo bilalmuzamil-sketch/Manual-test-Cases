@@ -1,0 +1,7 @@
+C10008079, looked at on 27 Dec 2026, QA site sv13755, v26.52.3-5a5b6fa. Looks only, nothing saved. Technicians: "TP-S5-45l Ana", "Ben" (clocked), "Cal" (not clocked), location "TP X5".
+1. On the screen, three walks (probe/p220_filter.mjs once, probe/p221_link.mjs a twice): Lines = Clocked lines only, only Ana left ticked, Lines = All lines. Result each time: "Technician: 4 technicians"; Cal, Unassigned and Deleted technician come back TICKED. The test expects Cal not selected.
+2. Behind the screen: the address of the page keeps the ids of the technicians that were unticked; Cal, not listed at that moment, is not among them, so Cal counts as ticked.
+3. Other route: the same filtered link opened fresh (same tab once, new tab twice, p221_link.mjs c): Cal comes in NOT ticked. So only the way without opening a link fails. This is what C10008163 checks.
+4. Control: Ana and Cal left ticked, Ben not (p221_link.mjs d, twice): after Clocked lines only and back, Ana and Cal are ticked, Ben is not. This is what C10008162 checks.
+5. Staging v26.52.3-752692a: the report is not in its Reports menu (seen 27 Dec 2026, with a control).
+6. Notes and code: Chris Ward, question 33, 27 Dec 2026: such a technician comes in unticked; the build change is still to come. The code compare c7d8395 to 5a5b6fa58c has no change to the Technician filter.

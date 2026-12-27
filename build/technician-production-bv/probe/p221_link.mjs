@@ -1,0 +1,16 @@
+// Proof for the hold of C10008079 (question 33): (1) behind the screen: the report's own link carries only the picked technicians or not; a new tab opened from it; (2) the same picks without opening the link. a = no link, c = link opened in a second tab. Looks only.
+import { open, T } from './common.mjs'; 
+const M = process.argv[2], k = await open('p221' + M, '/workorders'), { step, log, done, api } = k; let page = k.page; const H = `https://${process.env.BR}.qa.shopview.com/reports/technician-production`;
+const chip = n => page.locator('.q-page-container button:visible, .q-page-container .q-chip:visible').filter({ hasText: n }).first(), P = () => page.locator('.q-menu:visible, .q-dialog:visible').last();
+const rows = async () => (await page.locator('tbody tr:visible').allInnerTexts()).map(T).filter(x => /keyboard_arrow_right/.test(x)).map(x => x.replace('keyboard_arrow_right ', '').slice(0, 45));
+const lines = async t => { await chip(/^\S*\s*Lines/).click(); await page.waitForTimeout(900); await P().getByText(t, { exact: true }).click(); await page.waitForTimeout(600); await page.keyboard.press('Escape'); await page.waitForTimeout(3500); };
+const Q = () => new URL(page.url()).search.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, '<id>').slice(0, 300);
+if (M === 'd') { await step('8162', async () => { const L = (await api('GET', 'workplaces?limit=200')).d, id = (L.collection || L).find(x => x.name === 'TP X5').id; // C10008162: Ana and Cal left selected, Ben not
+  await page.goto(H + '?locationIds=' + id); await page.waitForTimeout(5000); await chip(/Technician/).click(); await page.waitForTimeout(1500); await P().getByText('Select all', { exact: true }).click(); await page.waitForTimeout(900); for (const w of ['TP-S5-45l Ana', 'TP-S5-45l Cal']) { await P().getByText(w, { exact: true }).click(); await page.waitForTimeout(900); } await page.keyboard.press('Escape'); await page.waitForTimeout(3000); log('STEP 5', await rows());
+  await lines('Clocked lines only'); log('STEP 8', await rows()); await lines('All lines'); log('STEP 11', await rows(), T(await chip(/Technician/).innerText())); }); await done(); }
+await step('walk', async () => { const L = (await api('GET', 'workplaces?limit=200')).d, id = (L.collection || L).find(x => x.name === 'TP X5').id, who = 'TP-S5-45l Ana';
+  await page.goto(H + '?locationIds=' + id); await page.waitForTimeout(5000); await lines('Clocked lines only'); log('CLOCKED ONLY', await rows());
+  await chip(/Technician/).click(); await page.waitForTimeout(1500); await P().getByText('Select all', { exact: true }).click(); await page.waitForTimeout(900); await P().getByText(who, { exact: true }).click(); await page.waitForTimeout(900); await page.keyboard.press('Escape'); await page.waitForTimeout(3000); log('PICKED', await rows(), Q());
+  if (M === 'c') { const u = page.url(); page = await page.context().newPage(); page.setDefaultTimeout(9000); await page.goto(u); await page.waitForTimeout(6000); log('LINK IN A NEW TAB', await rows(), Q()); }
+  await lines('All lines'); log('BACK TO ALL LINES', await rows(), T(await chip(/Technician/).innerText()), Q()); await page.screenshot({ path: `${process.env.OUT}/p221-${M}.png` }); });
+await done();

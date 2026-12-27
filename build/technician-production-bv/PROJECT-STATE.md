@@ -248,3 +248,10 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
 - **26 tests reworded by others after our check of 26 Dec:** compared line by line; new steps and records seen on the new version (`p215`, `p216`, `p217`): C10006199, C10006229, C10006254, C10006259, C10006351, C10006391, C10006395, C10008056, C10008096.
 - **What the new version changes in this report (code, finding aid):** Expand all above 10,000 lines, sorting while technicians are open (seen, `p217`), a deleted first technician. No label changed. The other READY tests stand on v26.52.3-c7d8395, 26 Dec.
 - **Staging (v26.52.3-752692a) does not have the report yet:** C10008149, C10008150, C10008158, C10008160, C10008164, and the after-release half of C10006416 to C10006420, C10008099, C10008100.
+
+## 27 Dec 2026, 08:00 UTC: "Yes to all three" (QA lead) done, and the test-writing session's second message checked
+- **C10008079 on hold** until Chris Ward's filter change is on the QA site (proof `build/hold-proofs/10008079.json`, `questions/filter-evidence.txt`). **C10006320** marked as checked by our tool with the result, "double chevron" in step 5; its start texts no longer ask the tester
+  to find a way to measure (`tms_hold_and_second.py`). Run 90: 350 tests, 327 results intact. The running session already passed C10006320 at 06:49 UTC.
+- **C10008162 and C10008163 already behave as written on v26.52.3-5a5b6fa** (`probe/p221_link.mjs` d twice, c twice, with the running session's technicians "TP-S5-45l"). Kept on hold: Chris's change touches exactly this, so they are run after it.
+- **C10008165, C10008166 (new):** work orders S2-54998, S2-54999, S2-55000, S2-55001 are on staging, Approved, 2.0 hours, right customers (`probe/p222_stgorders.mjs`, control number not found). Not to be edited or clocked. Not build-verified: the report is not on staging and question 34 is not answered
+  (his page: the requirements say a technician deleted before the release keeps an even share, S4-E5b; the code read by the test-writing session gives Ana everything; read only, not seen).

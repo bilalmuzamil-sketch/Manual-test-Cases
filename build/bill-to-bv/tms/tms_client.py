@@ -76,6 +76,10 @@ SHIP_TO_ENDING_ONLY = 10000265
 def no_ending(html):
     return re.sub(r"(<p>\s*</p>)*(<p>Last checked against build[^<]*</p>)?(<p>\s*</p>)*<p>AUTOMATION:[^<]*</p>\s*$", "", html or "").rstrip()
 
+# QA lead, 27 Dec 2026, "Yes to all three": the ending lines of these three may be written (seen on staging)
+SHIP_TO_ENDING_APPROVED = (10005589, 10005590, 10005591)
+
+
 class TMS:
     def __init__(self, log_path=None):
         self.base = tms_host() + "/api/v1"
@@ -101,7 +105,7 @@ class TMS:
         sec = n if live is None else live["section_id"]
         if sec not in SHIP_TO_SECTIONS:
             return
-        if live and sec == SHIP_TO_ENDING_ONLY and not m.group(3) and method in ("PATCH", "PUT") and set(body or {}) == {"expected"} \
+        if live and (sec == SHIP_TO_ENDING_ONLY or n in SHIP_TO_ENDING_APPROVED) and not m.group(3) and method in ("PATCH", "PUT") and set(body or {}) == {"expected"} \
                 and no_ending(body["expected"]) == no_ending(live["expected"]):
             return
         if m.group(1) == "cases" and re.search(r"(^|;)\s*C?%d\s*:\s*\S.{14,}" % n, os.environ.get("SHIPTO_WRONG", "")):

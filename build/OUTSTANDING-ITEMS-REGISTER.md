@@ -7,10 +7,10 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
-## 2026-12-27: Technician Production and Ship To, waiting for the QA lead and Chris Ward
-- **QA lead decides:** put C10008079 on hold until the Technician filter change arrives (it would fail today); how to mark C10006320 (measured by us: 0.1 second); mark C10005589, C10005590, C10005591 ready (seen on staging).
-- **Chris Ward:** question 27 (waits for Nikola) holds C10006205; his word that the Technician filter change is on the QA site holds C10008162, C10008163 and C10008079.
-- **The report reaching staging:** C10008149, C10008150, C10008158, C10008160, C10008164. Details: end of `build/technician-production-bv/PROJECT-STATE.md`.
+## 2026-12-27: Technician Production, waiting for Chris Ward and staging
+- **Chris Ward:** question 27 (waits for Nikola) holds C10006205; question 34 (a technician deleted before the release) holds C10008165 and C10008166; his word that the Technician filter change is on the QA site holds C10008079, C10008162, C10008163.
+- **The report reaching staging:** C10008149, C10008150, C10008158, C10008160, C10008164, and also C10008165, C10008166. Details: end of `build/technician-production-bv/PROJECT-STATE.md`.
+- **Ship To:** nothing is with anyone.
 
 ## 2026-12-26, night: Technician Production, waiting for Chris Ward
 - Questions 27 to 30 on his page (https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci). C10006205 waits for 27 (Chris: likely has to wait for Nikola), C10006320 for 29. Question 31 is done: the switch is on for shop Org B, C10006198 is ready.

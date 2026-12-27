@@ -29,3 +29,4 @@ Helpful, the tests run without them (not changed):
 - C10005589, C10005590, C10005591: seen on staging today, exactly as written, nothing saved (`probe/sB2_google.mjs`). Their mark still says HOLD.
 - 16 before/after-release tests: the customers they name are all on staging (`probe/sB1_look.mjs`); run and passed there by the running session on 26 Dec. Their mark still says HOLD. The QuickBooks side of 8 of them was not seen by us.
 - No Ship To test was changed.
+- **QA lead, 27 Dec 2026, "Yes to all three":** C10005589, C10005590 and C10005591 READY, last checked on staging v26.52.3-752692a (`tms_address_three.py`, ending lines only). The stop in `build/bill-to-bv/tms/tms_client.py` allows only the ending lines of these three. Run 70: 525 results intact.
