@@ -23,3 +23,9 @@ Helpful, the tests run without them (not changed):
 - C10008136: Save pressed at the very moment the last letter is typed (two tries by script) saved the address with "Default Tax Settings"; from 0.4 seconds on the tax was kept. A person cannot be that fast; the test's step 9 sees the tax first.
 - A trial save on QB Location's QuickBooks page went through although it was meant to be stopped: it held only our own tax's match and the switches as they stood. The match was used for C10008129, then removed and checked.
 - Everything was walked as Admin; the role lines were checked as names on the Create Role screen, not by signing in with such a role.
+
+## 27 Dec 2026: is every Ship To test build-verified? (run 70, 525 tests, read live; staging v26.52.3-752692a)
+- 484 READY + 18 checked with tools = 502 checked by us. 4 retired (C10005574, C10005682, C10005708, C10005890).
+- C10005589, C10005590, C10005591: seen on staging today, exactly as written, nothing saved (`probe/sB2_google.mjs`). Their mark still says HOLD.
+- 16 before/after-release tests: the customers they name are all on staging (`probe/sB1_look.mjs`); run and passed there by the running session on 26 Dec. Their mark still says HOLD. The QuickBooks side of 8 of them was not seen by us.
+- No Ship To test was changed.

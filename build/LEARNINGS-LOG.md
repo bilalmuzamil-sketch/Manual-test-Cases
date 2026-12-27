@@ -1218,3 +1218,6 @@ Read 26 Dec 2026, build v26.52.3-96e24f7. (1) A new sign-in lands on the locatio
 
 ## L0108 — 2026-12-26 — Losing the connection on a QA site leaves the page
 26 Dec 2026, sv13755: with the internet off, a QA site shows "QA env is sleeping" and goes to another page after about 3 seconds, so messages and Retry buttons for a lost connection can only be tested on staging. Seen on screen (p208_offline.mjs).
+
+## L0109 — 2026-12-27 — Midnight in a test: read the time in the location's own zone first
+27 Dec 2026: Alberta and British Columbia no longer change their clocks (America/Edmonton is 6 hours behind UTC in winter, America/Vancouver 7), so a clock started at 06:45 UTC in our Org B was already after midnight. Read TZ=<zone> date before planning a walk over midnight, and set the browser to the same zone (ZONE= in orgb.mjs). Our own shop can be moved to another time zone (p219_zone.mjs, ZSET=).

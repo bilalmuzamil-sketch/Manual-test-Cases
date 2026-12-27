@@ -237,3 +237,14 @@ All records are ours and stay on the QA site; do not change them. Four at "Test-
 - **C10006198 READY:** Chris switched the report on for shop Org B (Slack, 21:34 UTC); the Performance group lists the nine reports in the test's order, no Internal Work Orders (`p187`). A tester's own new shop still needs the switch: ask a developer. Question 31 is done.
 - Seen once, not looked into: the lines sorted before they had loaded, then "Download Expanded View (CSV)" gave no file within 30 seconds; with the lines loaded first the file came.
 - **Suite:** 338 tests: 333 READY; on hold C10006205 (question 27), C10006320 (how to measure one second, question 29), C10008098 (retired); for staging C10008149, C10008150. Run 90 on the newest versions of the changed tests, both results kept.
+
+## 27 Dec 2026, 07:10 UTC: Chris Ward's answers 28 to 33, the ten new tests, and the whole suite on v26.52.3-5a5b6fa (read at start and end)
+- **Answers read in his own answer log:** 28 a (keep), 29 d (every technician opens within 1 second; the lines get 10 seconds, checked on staging only), 30 b (unfinished line goes to those still on it, else Unassigned), 31 a (done), 32 a (one row per day once clocked out,
+  one row while running), 33 a (a technician not listed when the filter was last changed comes in unticked; build change not on the QA site). Question 27 waits for Nikola. All in the requirements v40 (`PRD-v40.md`).
+- **READY, walked with our own records in shop Org B or on existing data (`p212`, `p214`; written with `tms_deleted_and_expand.py`, run 90 guarded, 327 results intact):** C10008155, C10008156, C10008157, C10008159 (22 technicians, 7 seconds to the first lines, last technician loaded).
+- **C10008161:** own clock started 26 Dec 11:03 PM in Org B, whose time zone was changed to America/Los_Angeles for this; read after its midnight (08:00 UTC), `p213_run.mjs`.
+- **C10008079 cannot pass now (seen, `p220`):** Cal comes back ticked. Its mark still says READY; proposal to the QA lead: hold it like C10008162 and C10008163 until Chris says the change is there.
+- **C10006320 measured (`p218`):** all 22 technicians open 73 to 90 ms after the click, five times. Its step 5 says "chevron", the icon is a double chevron (12 other tests say so).
+- **26 tests reworded by others after our check of 26 Dec:** compared line by line; new steps and records seen on the new version (`p215`, `p216`, `p217`): C10006199, C10006229, C10006254, C10006259, C10006351, C10006391, C10006395, C10008056, C10008096.
+- **What the new version changes in this report (code, finding aid):** Expand all above 10,000 lines, sorting while technicians are open (seen, `p217`), a deleted first technician. No label changed. The other READY tests stand on v26.52.3-c7d8395, 26 Dec.
+- **Staging (v26.52.3-752692a) does not have the report yet:** C10008149, C10008150, C10008158, C10008160, C10008164, and the after-release half of C10006416 to C10006420, C10008099, C10008100.

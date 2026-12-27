@@ -88,7 +88,7 @@ def check(quiet=False):
     if not quiet: print(f'{len(ids)} learnings, all by their own title in the top 3' if not bad else '\n'.join('BAD ' + b for b in bad)); print(f'{len(T)} reminders tested, {len(cov)} learnings come up by themselves, {len(known - cov)} by search only')
     return bad
 def add(p):
-    n = json.load(open(p)); miss = [x for x in ('title', 'body', 'on', 'match', 'say', 'example') if not n.get(x)]
+    n = json.load(open(p)); n['on'] = ','.join(n['on']) if isinstance(n.get('on'), list) else n.get('on'); miss = [x for x in ('title', 'body', 'on', 'match', 'say', 'example') if not n.get(x)]
     if miss: sys.exit('missing: ' + ', '.join(miss))
     k = 'L%04d' % (1 + max(int(re.match(r'L(\d{4})', x).group(1)) for x, _ in entries() if re.match(r'L\d{4}', x)))
     old = open(LOG).read(), open(TRG).read(); T = json.loads(old[1]) + [{'ids': [k], 'on': n['on'], 'match': n['match'], 'say': n['say'], 'example': n['example']}]
