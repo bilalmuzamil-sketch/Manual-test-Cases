@@ -1,0 +1,37 @@
+{
+ "n": 33,
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 5 (Filters)",
+ "title": "You left only one technician ticked. May another one come back ticked after you change Lines or the tab?",
+ "stem": "Example: you open the report and see Ana, Ben and Cal. Nobody clocked Cal's line. You set Lines to \"Clocked lines only\", so Cal leaves the list. In the Technician filter you leave only Ana ticked. Then you set Lines back to \"All lines\". Cal comes back ticked: the chip says \"2 technicians\" and Cal's figures are in the Totals. Ben stays unticked. The same happens when you change between Invoiced and Completed. If Cal was never in the list since you opened the page, Cal comes in unticked. What should happen to Cal?",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Cal comes in unticked, as the PRD says. The build changes.",
+   "why": "you ticked one name only, so nobody else's figures should appear in the Totals without a click."
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "Keep it as it works now: a technician who was listed earlier keeps the tick they had then. Only a technician who is new to the list comes in unticked. The PRD will say so.",
+   "why": ""
+  },
+  {
+   "k": "d",
+   "rec": false,
+   "t": "Something else (please say).",
+   "why": ""
+  }
+ ],
+ "context": "PRD S5-E1: \"When a technician filter is narrowed, technicians who appear after a date, Location, tab, Hours or Lines change come in deselected.\" On 24 Dec 2026 you wrote on SV-14847, about the Technician Utilization report: \"Unticking genuinely new technicians when the filter is narrowed is on purpose (SV-9066); losing the picks after clearing Location is not.\" That could mean that only new names come in unticked, so we ask before we report it as a defect. Seen on the QA site on 27 Dec 2026. Production does not have this report yet.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v38) S5-E1; your comment on SV-14847 (24 Dec 2026); version v26.52.3-5a5b6fa on the QA site",
+ "held_cases": [
+  "10008079"
+ ],
+ "held_keys": [
+  "S5-45"
+ ],
+ "pictures": [],
+ "waiting": 1
+}

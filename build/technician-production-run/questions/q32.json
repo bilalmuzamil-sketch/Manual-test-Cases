@@ -1,0 +1,37 @@
+{
+ "n": 32,
+ "area": "Technician Production (Sales By Technician)",
+ "story": "Story 11 (My Timesheets)",
+ "title": "A clock-in that runs past midnight: one row, or one row per day?",
+ "stem": "Example: Ana clocks in at 11:00 PM and out at 1:00 AM, 2.00 hours in all. On My Timesheets with Date Range on Today, her row shows Clock In 12:00 AM, Clock Out 01:00 AM and Total Hours 1.00. The hour before midnight is a row of its own under the day before. The Totals row and the card also say 1.00, which is right. The PRD says the row itself should show the whole clock-in, so 2.00. Which do you want?",
+ "options": [
+  {
+   "k": "a",
+   "rec": true,
+   "t": "Keep one row per day, as it works now. The PRD sentence is corrected.",
+   "why": "production already works like this, and each row then adds up to the Totals row."
+  },
+  {
+   "k": "b",
+   "rec": false,
+   "t": "As the PRD says: one row with the whole clock-in (11:00 PM to 1:00 AM, 2.00 hours), and only the Totals count the part inside the range.",
+   "why": ""
+  },
+  {
+   "k": "d",
+   "rec": false,
+   "t": "Something else (please say).",
+   "why": ""
+  }
+ ],
+ "context": "PRD S11-R5: \"Only hours inside the date range count, while a row shows its whole clock-in.\" Seen on the QA site on 27 Dec 2026. Production, checked the same day, shows it the same way: one row per day.",
+ "where": "PRD \"Technician Production Report\" (Confluence, v38) S11-R5; version v26.52.3-5a5b6fa on the QA site; app.shopview.com, 27 Dec 2026",
+ "held_cases": [
+  "10008084"
+ ],
+ "held_keys": [
+  "S11-21"
+ ],
+ "pictures": [],
+ "waiting": 1
+}

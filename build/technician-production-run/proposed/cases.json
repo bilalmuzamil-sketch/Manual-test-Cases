@@ -1,0 +1,477 @@
+[
+ {
+  "id": "10006259",
+  "item": "587415",
+  "title": "Parts Earned does not change when the work order is invoiced",
+  "section": "04",
+  "refs": "SV-13757, S4-R16, S4-R17",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'See Financial Data' and 'Invoicing & payments → Create & Edit', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S4-16 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-16 Customer\".",
+   "Have work order 1 for \"TP-S4-16 Customer\" at this location with one approved line, \"TP-S4-16 Line 1\": Estimated time 1.00 hours, no labor, and 2 of one part at a sell price of $50.00 each.",
+   "A $10.00 part discount and a $5.00 part fee are put on that part.",
+   "TP-S4-16 Ana clocked into \"TP-S4-16 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "\"TP-S4-16 Line 1\" is marked Complete today.",
+   "Work order 1 is not invoiced yet.",
+   "Have work order 1 open in a second browser tab."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S4-16 Ana row.",
+   "Switch to the second tab.",
+   "Open the Finance tab.",
+   "Click \"Create Invoice\".",
+   "Wait 30 seconds.",
+   "Go back to the report tab.",
+   "Reload the page.",
+   "Click the chevron on the TP-S4-16 Ana row.",
+   "Click the Invoiced tab."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "\"TP-S4-16 Line 1\" reads Parts Earned $90.00 (2 × $50.00, plus 2 × $5.00, less 2 × $10.00)."
+   ],
+   "4": [
+    "Work order 1 shows."
+   ],
+   "5": [
+    "The Finance tab opens."
+   ],
+   "6": [
+    "Work order 1 is invoiced."
+   ],
+   "7": [
+    "30 seconds have passed."
+   ],
+   "8": [
+    "The report shows."
+   ],
+   "9": [
+    "The report shows on Completed."
+   ],
+   "10": [
+    "\"TP-S4-16 Line 1\" still reads Parts Earned $90.00 on Completed."
+   ],
+   "11": [
+    "On Invoiced, TP-S4-16 Ana's Parts Invoiced reads $90.00."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10006310",
+  "item": "587465",
+  "title": "A line on Completed shows Date, Work Order and every shown column",
+  "section": "06",
+  "refs": "SV-13759, S6-R7, S6-R8, S6-R9a, S6-R10, S6-R11, S6-R12",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S6-7 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S6-7 Customer\".",
+   "Have a labor rate named \"TP-S6-7 Rate-A\" at $100.00 per hour at this location.",
+   "Have work order 1 (for example S2-12305) for \"TP-S6-7 Customer\" at this location with one approved line, \"TP-S6-7 Line 1\", on labor rate TP-S6-7 Rate-A: Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
+   "TP-S6-7 Ana clocked into \"TP-S6-7 Line 1\" for exactly 1.60 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "\"TP-S6-7 Line 1\" is marked Complete today.",
+   "Make sure Billed Labor Rate is shown (Column Selection)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S6-7 Ana row."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "\"TP-S6-7 Line 1\" shows: Date (today, for example \"Oct 27 2025\"), Work Order (work order 1's number with its location prefix, for example \"S2-12305\"), Customer \"TP-S6-7 Customer\", WO Line \"TP-S6-7 Line 1\", Estimated Hrs 2.00, Clocked Hrs 1.60, Labor Delta +0.40, ELR $125.00/hr (200.00 ÷ 1.60), Billed Labor Rate $100.00, Labor Earned $200.00, Parts Earned $50.00 and Subtotal $250.00."
+   ]
+  },
+  "pics": [
+   "e_one.png",
+   "c_all_left.png"
+  ]
+ },
+ {
+  "id": "10006450",
+  "item": "587597",
+  "title": "Design: The Summary PDF reads like the screen",
+  "section": "13",
+  "refs": "SV-13761, S8-R8, S8-R9, S8-R12, S8-R14, S8-R19, MSG-2",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).",
+   "Have technicians \"TP-D-25 Ana\", \"TP-D-25 Ben\": active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-D-25 Customer\".",
+   "Have work order 1 for \"TP-D-25 Customer\" at this location with one approved line, \"TP-D-25 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
+   "TP-D-25 Ana clocked into \"TP-D-25 Line 1\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+   "\"TP-D-25 Line 1\" is marked Complete today.",
+   "Have work order 2 for \"TP-D-25 Customer\" at this location with one approved line, \"TP-D-25 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-D-25 Ben clocked into \"TP-D-25 Line 2\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+   "\"TP-D-25 Line 2\" is marked Complete today.",
+   "Have work order 3 for \"TP-D-25 Customer\" at this location with one approved line, \"TP-D-25 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.",
+   "\"TP-D-25 Line 3\" is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Summary (PDF)\".",
+   "Open the downloaded file."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "The menu opens."
+   ],
+   "4": [
+    "A toast shows \"Success\" with \"Data exported successfully.\""
+   ],
+   "5": [
+    "The PDF is landscape. \"Technician Production Report\" is the large bold title, with the shop's logo; the company name and the location name follow, then \"Date Range:\", \"Tab: Completed\", \"Hours: Estimated time\", \"Lines: All lines\" and \"Locations:\" with the labels bold and the values regular.",
+    "Rows alternate white and a very light blue-grey. Technician names and numbers are bold on technician rows; numbers are right-aligned.",
+    "Labor Delta is green for TP-D-25 Ana's +0.50 and red for TP-D-25 Ben's -0.50; ELR reads $133.33/hr, and a long dash (—) for Unassigned.",
+    "Subtotal is bold in the header, every row and Totals, as on the screen.",
+    "The footer reads \"Software Powered by ShopView\" and \"Page 1 of\" with the page count."
+   ]
+  },
+  "pics": [
+   "x_pdf_completed_summary-1.png",
+   "x_pdf_invoiced_summary-1.png"
+  ]
+ },
+ {
+  "id": "10006468",
+  "item": "587615",
+  "title": "Design: Long and special names stay on one line on the report",
+  "section": "13",
+  "refs": "SV-13759, SV-13760, S6-R17, S7-R11",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).",
+   "Have a technician whose name has spaces and is about 50 characters long, for example \"TP-D-41 Maximiliana Christobelle Montgomery-Featherstone\", and one whose name is about 40 characters with no spaces, for example \"TP-D-41-Bartholomewsonandersonvanderbilt\": both active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-D-41 R&D\" followed by a double quote, an apostrophe, a less-than sign, a greater-than sign and the words \"Fleet Services of the Northern Territories\" (about 60 characters).",
+   "Have work order 1 for that customer at this location with two approved lines, each Estimated time 1.00 hours and labor $100.00, one named with about 60 characters and no spaces, for example \"TP-D-41-ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide\".",
+   "Each long-named technician clocked into one of the lines for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart); both lines are marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the double chevron in the column header row.",
+   "Point at the long customer name on a line."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "Each long technician name stays on one line and covers no other text; it may use the empty cells beside it."
+   ],
+   "3": [
+    "The long customer name and the long WO Line with no spaces stay on one line, cut with three dots; every column is still visible and keeps its width."
+   ],
+   "4": [
+    "The dark box shows the full customer name, with the ampersand, double quote, apostrophe, less-than and greater-than signs exactly as typed."
+   ]
+  },
+  "pics": [
+   "e_one.png",
+   "e_shared_a.png"
+  ]
+ },
+ {
+  "id": "10006469",
+  "item": "587616",
+  "title": "Design: Long names stay inside the filter panels",
+  "section": "13",
+  "refs": "SV-13758, S5-R8, S5-R12",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician whose name has spaces and is about 50 characters long, for example \"TP-D-42 Maximiliana Christobelle Montgomery-Featherstone\", and one whose name is about 40 characters with no spaces, for example \"TP-D-42-Bartholomewsonandersonvanderbilt\": both active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-D-42 R&D\" followed by a double quote, an apostrophe, a less-than sign, a greater-than sign and the words \"Fleet Services of the Northern Territories\" (about 60 characters).",
+   "Have work order 1 for that customer at this location with two approved lines, each Estimated time 1.00 hours and labor $100.00, one named with about 60 characters and no spaces, for example \"TP-D-42-ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide\".",
+   "Each long-named technician clocked into one of the lines for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart); both lines are marked Complete today.",
+   "Have a labor rate named \"TP-D-42 Northern Territories heavy duty fleet rate long\" at $150.00 per hour at this location.",
+   "Make sure one of the two lines carries that labor rate."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Technician chip.",
+   "Press Escape to close the panel.",
+   "Click the Labor Rate chip."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "Each long technician name wraps inside its own row or is cut with three dots; no name runs past the panel edge or over the next row, and every checkbox is still visible."
+   ],
+   "4": [
+    "The panel closes."
+   ],
+   "5": [
+    "The long labor rate name wraps inside its own row or is cut with three dots, inside the panel."
+   ]
+  },
+  "pics": [
+   "fl_tech.png",
+   "fl_rate.png"
+  ]
+ },
+ {
+  "id": "10006382",
+  "item": "587535",
+  "title": "Clear all filters resets Lines, Technician, Labor Rate and Location only",
+  "section": "09",
+  "refs": "SV-13762, S9-R3",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S9-3 Location-A and TP-S9-3 Location-B.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S9-3 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S9-3 Customer\".",
+   "Have work order 1 for \"TP-S9-3 Customer\" at this location with one approved line, \"TP-S9-3 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S9-3 Ana clocked into \"TP-S9-3 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "\"TP-S9-3 Line 1\" is marked Complete today.",
+   "Work order 1 is invoiced, with a date in last month as the Invoice Date.",
+   "Have a labor rate named \"TP-S9-3 Rate-A\" at $100.00 per hour at this location."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Invoiced tab.",
+   "Click the Hours chip.",
+   "Click \"Tech time\".",
+   "Click the Date chip.",
+   "Click \"Last month\".",
+   "Click the Lines chip.",
+   "Click \"Clocked lines only\".",
+   "Click the Labor Rate chip.",
+   "In the Labor Rate list, leave only TP-S9-3 Rate-A selected.",
+   "Press Escape to close the panel.",
+   "Click the Location chip.",
+   "Click \"Select all\".",
+   "Press Escape to close the panel.",
+   "Click the Technician chip.",
+   "Click \"Select all\" to untick every technician.",
+   "Press Escape to close the panel.",
+   "Click \"Clear all filters\"."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "The Invoiced tab shows."
+   ],
+   "4": [
+    "The Hours panel opens."
+   ],
+   "5": [
+    "Hours reads Tech time."
+   ],
+   "6": [
+    "The Date panel opens."
+   ],
+   "7": [
+    "Date reads Last month."
+   ],
+   "8": [
+    "The Lines panel opens."
+   ],
+   "9": [
+    "Lines reads Clocked lines only."
+   ],
+   "10": [
+    "The Labor Rate panel opens."
+   ],
+   "11": [
+    "Only TP-S9-3 Rate-A is selected."
+   ],
+   "12": [
+    "The panel closes."
+   ],
+   "13": [
+    "The Location panel opens."
+   ],
+   "14": [
+    "Both locations are selected."
+   ],
+   "15": [
+    "The panel closes."
+   ],
+   "16": [
+    "The Technician panel opens."
+   ],
+   "17": [
+    "No technician is selected."
+   ],
+   "18": [
+    "The empty state shows with \"Clear all filters\"."
+   ],
+   "19": [
+    "Lines is back on \"All lines\", every technician and every labor rate is selected, and Location is back on the active location only.",
+    "The Invoiced tab, Tech time and Last month stay."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10006407",
+  "item": "587559",
+  "title": "On a phone the card sections stack with dividers",
+  "section": "11",
+  "refs": "SV-14146, S11-R14",
+  "pre": [
+   "Sign in as \"TP-S11-12 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+   "Use a phone, or a browser window about 390 px wide.",
+   "Have a customer named \"TP-S11-12 Customer\".",
+   "Have work order 1 for \"TP-S11-12 Customer\" at this location with one approved line, \"TP-S11-12 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+   "TP-S11-12 Ana clocked into \"TP-S11-12 Line 1\" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "\"TP-S11-12 Line 1\" is marked Complete today."
+  ],
+  "steps": [
+   "Open the menu with the three-line icon at the top left.",
+   "Click Timesheets."
+  ],
+  "exp": {
+   "1": [
+    "The menu opens."
+   ],
+   "2": [
+    "The three sections stack top to bottom with a divider line between them."
+   ]
+  },
+  "pics": [
+   "ts-phone-figure-58.png"
+  ]
+ },
+ {
+  "id": "10006465",
+  "item": "587612",
+  "title": "Design: At phone width the card's sections stack with dividers",
+  "section": "13",
+  "refs": "SV-14146, S11-R14",
+  "pre": [
+   "Sign in as \"TP-D-38 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+   "Use a phone-width browser window, 390 px wide, in light mode.",
+   "Have a customer named \"TP-D-38 Customer\".",
+   "Have work order 1 for \"TP-D-38 Customer\" at this location with one approved line, \"TP-D-38 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+   "TP-D-38 Ana clocked into \"TP-D-38 Line 1\" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "\"TP-D-38 Line 1\" is marked Complete today."
+  ],
+  "steps": [
+   "Open the menu with the three-line icon at the top left.",
+   "Click Timesheets."
+  ],
+  "exp": {
+   "1": [
+    "The menu opens."
+   ],
+   "2": [
+    "The card spans the full width; Clocked Hours, Completed Hours and Invoiced Hours stack top to bottom with a full-width divider line between them.",
+    "The table follows below the card and continues off the right edge."
+   ]
+  },
+  "pics": [
+   "ts-phone-figure-58.png"
+  ]
+ },
+ {
+  "id": "10008090",
+  "item": "771706",
+  "title": "Correcting a forgotten clock-out removes its Forgotten tag",
+  "section": "04",
+  "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports' and 'Timesheets → Create & Edit', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S4-33 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-33 Customer\".",
+   "Have work order 1 for \"TP-S4-33 Customer\" at this location with one approved line, \"TP-S4-33 Line 1\": Estimated time 3.00 hours, labor $300.00 and no parts.",
+   "Prepare this case over two days of the same month.",
+   "TP-S4-33 Ana clocked into \"TP-S4-33 Line 1\" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.",
+   "Nobody edited that record: in Reports → Timesheet Activities it carries the \"Forgotten\" tag.",
+   "\"TP-S4-33 Line 1\" is marked Complete today.",
+   "Have Reports → Timesheet Activities open in a second browser tab, on the dates yesterday to today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S4-33 Ana row.",
+   "Switch to the second tab.",
+   "Click the Edit timesheet icon on the TP-S4-33 Ana entry.",
+   "Change End to exactly 2 hours after Start.",
+   "Click Save.",
+   "Wait 30 seconds.",
+   "Go back to the report tab.",
+   "Reload the page.",
+   "Click the chevron on the TP-S4-33 Ana row."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "\"TP-S4-33 Line 1\" shows the \"Forgotten\" tag, and its Clocked Hrs are 24 or more."
+   ],
+   "4": [
+    "Timesheet Activities shows."
+   ],
+   "5": [
+    "The Edit Timesheet dialog opens."
+   ],
+   "6": [
+    "End reads the new time."
+   ],
+   "7": [
+    "The dialog closes and the entry reads 1.99 or 2.00 hours, with no \"Forgotten\" tag."
+   ],
+   "8": [
+    "30 seconds have passed."
+   ],
+   "9": [
+    "The report shows."
+   ],
+   "10": [
+    "The report shows on Completed."
+   ],
+   "11": [
+    "\"TP-S4-33 Line 1\" reads Clocked Hrs 1.99 or 2.00.",
+    "Its Technician cell shows no tag."
+   ]
+  },
+  "pics": []
+ }
+]

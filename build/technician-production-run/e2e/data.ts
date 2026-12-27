@@ -89,7 +89,7 @@ export function read(c: Case, loc: string): Data {
     if (/marked Complete/.test(p) && !/clocked/.test(p) && q.length) { for (const part of p.split(/(?<=today|yesterday) and /)) for (const nm of [...part.matchAll(/"([^"]+)"/g)].map((x) => x[1])) { const l = L(nm); if (l && !/never marked/.test(part)) { l.complete = /yesterday/.test(part) ? -1 : 0; hit = true; } } if (hit) { continue; } }
     if (/^(Both|All \w+) lines are marked Complete/.test(p)) { D.wos.forEach((w) => w.lines.forEach((l) => (l.complete = 0))); continue; }
     if ((m = p.match(/^Work order (\d+) (?:is|was) invoiced and paid in full today/))) { W(m[1]).invoice = W(m[1]).paid = true; continue; }
-    if ((m = p.match(/^Work order (\d+) is invoiced (today|just now)/))) { W(m[1]).invoice = true; continue; }
+    if ((m = p.match(/^Work order (\d+) is invoiced, with a date in last month as the Invoice Date/))) { W(m[1]).invoice = true; W(m[1]).lastMonth = true; continue; } if ((m = p.match(/^Work order (\d+) is invoiced (today|just now)/))) { W(m[1]).invoice = true; continue; }
     if ((m = p.match(/^Work order (\d+) was invoiced today and that invoice was then voided/))) { W(m[1]).invoice = W(m[1]).reverse = true; continue; }
     if ((m = p.match(/^Have a \$([\d.,]+\d) credit memo issued today.*work order (\d+)/))) { W(m[2]).credit = num(m[1]); continue; }
     if ((m = p.match(/^A \$([\d.,]+\d) labor (discount|fee) is put on "([^"]+)"/))) { const l = L(m[3]); if (m[2] === 'fee') l.labFee = num(m[1]); else l.labDisc = num(m[1]); continue; }
