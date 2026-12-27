@@ -1,0 +1,363 @@
+{
+ "update": [],
+ "create": [
+  {
+   "key": "S11-28",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 11: My Timesheets summary",
+   "title": "A clock still running past midnight stays one row until the clock-out",
+   "preconditions": [
+    "Sign in as \"TP-S11-28 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work Orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-28 Customer\".",
+    "Have work order 1 for \"TP-S11-28 Customer\" at this location with one approved line, \"TP-S11-28 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Prepare this case the evening before you run it, on two days of the same month.",
+    "TP-S11-28 Ana clocked into \"TP-S11-28 Line 1\" yesterday evening (for example at 6:00 PM) with Clock In in the top bar and has not clocked out. Run the test less than 24 hours after that.",
+    "TP-S11-28 Ana has no other clock record yesterday or today."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the running time in the top bar (again if it opens the work order first), then Clock Out.",
+    "Reload the page."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The profile menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The clock-in shows as one row: the Date and Clock In are yesterday's, and it has no clock-out time.",
+      "Its Total Hours are the whole time since the clock-in, for example about 15.00 at 9:00 AM. There is no second row for today."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "TP-S11-28 Ana is clocked out."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The clock-in now shows as two rows, one for yesterday and one for today.",
+      "The row for today starts at 12:00 AM.",
+      "The Total Hours of the two rows add up to the whole time from clock-in to clock-out."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+   "refs": "SV-14146, S11-R5a",
+   "pictures": [],
+   "basis": [
+    "S11-R5a"
+   ],
+   "held": false
+  },
+  {
+   "key": "S5-48",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 5: Filters",
+   "title": "A technician left selected is still selected after leaving the list",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S5-48 Ana\", \"TP-S5-48 Ben\", \"TP-S5-48 Cal\": active staff members at this location with Time Clock on.",
+    "TP-S5-48 Ana and TP-S5-48 Ben each clocked into a counted work order line finished this month.",
+    "TP-S5-48 Cal is assigned to one counted work order line finished this month that nobody clocked, and has no other counted line this month."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Technician chip.",
+    "In the Technician list, leave only TP-S5-48 Ana and TP-S5-48 Cal selected (clear every other technician).",
+    "Press Escape to close the panel.",
+    "Click the Lines chip.",
+    "Click \"Clocked lines only\".",
+    "Press Escape to close the panel.",
+    "Click the Lines chip.",
+    "Click \"All lines\".",
+    "Press Escape to close the panel.",
+    "Click the Technician chip."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Technician Production\" report opens on the Completed tab."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "TP-S5-48 Ana, TP-S5-48 Ben and TP-S5-48 Cal are in the list."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Only TP-S5-48 Ana and TP-S5-48 Cal are selected."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Only the TP-S5-48 Ana row, the TP-S5-48 Cal row and Totals show."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Lines panel opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The chip reads \"Lines: Clocked lines only\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The TP-S5-48 Cal row is gone. The TP-S5-48 Ana row still shows."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Lines panel opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The chip reads \"Lines: All lines\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The TP-S5-48 Ana row and the TP-S5-48 Cal row show. There is no TP-S5-48 Ben row."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "TP-S5-48 Ana and TP-S5-48 Cal are selected.",
+      "TP-S5-48 Ben is not selected."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 27 Dec 2026)",
+   "refs": "SV-13758, S5-E1",
+   "pictures": [],
+   "basis": [
+    "S5-E1"
+   ],
+   "held": true
+  },
+  {
+   "key": "S5-49",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 5: Filters",
+   "title": "After opening a filtered link, a technician new to the list comes in unselected",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S5-49 Ana\", \"TP-S5-49 Ben\", \"TP-S5-49 Cal\": active staff members at this location with Time Clock on.",
+    "TP-S5-49 Ana and TP-S5-49 Ben each clocked into a counted work order line finished this month.",
+    "TP-S5-49 Cal is assigned to one counted work order line finished this month that nobody clocked, and has no other counted line this month.",
+    "Use a second browser, signed in as this same user, to open the link."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Lines chip.",
+    "Click \"Clocked lines only\".",
+    "Press Escape to close the panel.",
+    "Click the Technician chip.",
+    "In the Technician list, leave only TP-S5-49 Ana selected (clear every other technician).",
+    "Press Escape to close the panel.",
+    "Copy the page link from the address bar.",
+    "In the second browser, paste the link.",
+    "Press Enter.",
+    "Click the Lines chip.",
+    "Click \"All lines\".",
+    "Press Escape to close the panel.",
+    "Click the Technician chip."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Technician Production\" report opens on the Completed tab."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Lines panel opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The chip reads \"Lines: Clocked lines only\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The panel closes."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "TP-S5-49 Ana and TP-S5-49 Ben are in the list. TP-S5-49 Cal is not."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Only TP-S5-49 Ana is selected."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The panel closes."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The link is copied."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The link is in the address bar."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The report opens with \"Lines: Clocked lines only\". Only the TP-S5-49 Ana row and Totals show."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Lines panel opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The chip reads \"Lines: All lines\"."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The panel closes."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "TP-S5-49 Cal is in the list but not selected.",
+      "TP-S5-49 Ana is still selected.",
+      "TP-S5-49 Ben is not selected."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 27 Dec 2026)",
+   "refs": "SV-13758, S5-E1a, S5-E1",
+   "pictures": [],
+   "basis": [
+    "S5-E1a",
+    "S5-E1"
+   ],
+   "held": true
+  },
+  {
+   "key": "S6-46",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 6: Technician lines",
+   "title": "Expand all above 10,000 lines shows the technicians on screen in 10 seconds",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Pick a range of dates of not more than one year, and one or more locations, with more than 10,000 lines in all. To check: \"Download Expanded View (CSV)\" and count the line rows.",
+    "Have that range and those locations picked in the report, with every technician closed and the list scrolled to the top.",
+    "Have a stopwatch or a clock with seconds, and be ready to take a screenshot."
+   ],
+   "steps": [
+    "Click the double chevron in the column header row and start the stopwatch.",
+    "Take a screenshot right away, before any lines show.",
+    "When the stopwatch reads 10 seconds, scroll down to the last technician in your screenshot."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Every technician opens, with a loading indicator under each one until its lines show."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The screenshot shows which technicians are on screen."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Every technician in the screenshot shows its lines.",
+      "None of them still has a loading indicator."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+   "refs": "SV-13759, S6-R18b, S6-R18c",
+   "pictures": [],
+   "basis": [
+    "S6-R18b",
+    "S6-R18c"
+   ],
+   "held": false
+  }
+ ],
+ "remove": [],
+ "edit": {},
+ "staging_folder": [
+  "S6-46"
+ ],
+ "why": {
+  "S11-28": "Answer 32 (Chris Ward, 27 Dec 2026), PRD v39 S11-R5a: \"only a finished clock-in is split by day. A clock that is still running past midnight stays one row with its whole time so far, until the clock-out.\"",
+  "S5-48": "Answer 33 (Chris Ward, 27 Dec 2026), PRD v39 S5-E1: \"A technician the user left selected stays selected when listed again.\" Holds with the filter change that is not on the QA site yet.",
+  "S5-49": "PRD v39 S5-E1a: \"A link opened with a narrowed Technician filter treats the technicians listed when it opens as that last change, until the user changes the filter.\"",
+  "S6-46": "Answer 29 as changed on 27 Dec 2026, PRD v40 S6-R18b and S6-R18c: the 10 seconds is checked on staging."
+ }
+}

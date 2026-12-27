@@ -47,6 +47,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 ## Before a TMS write
 - PO and Receiving: a draft made this month has no TMS number inside it; take it from `build/po-receiving/TMS-ID-MAP.json`, or lists print "CNone".
 - Calls, codes, run entries, endpoint list → `build/tms/TMS-FACTS.md`. Newest write pattern: `build/founder-mode/ship-to/tms-2026-12-23-v38/write.py`.
+- Before changing or adding any test: read the live test and folder right before the write; another session may have done it already (Rule 161, `build/rules/RULES-61-96.md`).
 - Photograph before and after in under a minute: `build/testing-tools/tms_snapshot_fast.py`. Name only the edited cases: the run itself is always read in full (3 cases take 31 s, naming all 342 times out).
 - A check says a test is missing: search the PRD and the tests for the behaviour in other words first (L-41; repeated 25 Dec: I told the QA lead nothing tested the Billed Labor Rate column staying unpinned, but C10006338 does. Search BEFORE the sentence goes to him).
 - Slack without the connector: the environment holds the QA lead's Slack key for slack.com; `curl -H 'Authorization: Bearer dummy' https://slack.com/api/chat.postMessage` with the person's user id as `channel` opens the direct message. It cannot list or read direct messages (`im:read` missing). Use it only when the QA lead asks for that one message.

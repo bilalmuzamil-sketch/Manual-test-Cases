@@ -4245,3 +4245,15 @@ His words: *"You have to make sure that you keep on learning and whatever you le
 6. **A learning is reusable or it is not finished:** a script written twice becomes a tool in `build/testing-tools/`.
 7. **If something is learned a second time, that is an incident:** I tell the QA lead, find out why the first one was not used, and fix that cause (L-34).
 8. Wrong learnings are corrected where they stand, with what was wrong and why (`build/LEARNING-DISCIPLINE.md`). Rules still need his yes (72); other sessions' notes stay facts only (118).
+
+## Rule 161 — BEFORE CHANGING ANY TEST CASE, CHECK WHETHER ANOTHER SESSION HAS ALREADY DONE IT (QA lead, 27 Dec 2026, PERMANENT)
+
+His words: *"correct the midnight test (but forst check 9f the other session has alreadybdone that - already check this before chsging/editing anybtest case)"* (read as: always check this before changing or editing any test case).
+
+1. **Read the live test right before the write**, every time: its text, version number, who changed it last and when. A yes given earlier never replaces this check.
+2. **Already corrected and right** against the source: leave it alone and say so. **Already changed but still wrong:** tell the QA lead what is wrong and ask; never write over it. **Not changed:** make the approved correction.
+3. **New tests too:** compare with the live tests in the feature's folders (also those outside the run), so nothing is added twice.
+4. The write scripts refuse when a test's version has moved since the photograph (142).
+5. The report says for each approved change: made by me, or already made by the other session.
+
+Why: on 27 Dec 2026 the other session had corrected the midnight test (C10008084) at 06:14 UTC, between my proposal and his yes.

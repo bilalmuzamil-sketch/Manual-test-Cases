@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–160** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–161** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -38,6 +38,9 @@ These are stated here **in full** because a session that gets only this far must
   same pass (lesson, fact or tool), add its line to the index, commit and push. `learn.py check` blocks a commit when a saved learning can no longer be
   reached; install the hook at the start of every container: `cp build/testing-tools/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit`.
   Learning the same thing twice is an incident. For this session only: never passed to another session. Read Rule 160 in `build/rules/RULES-61-96.md`.
+- **🔴 BEFORE CHANGING ANY TEST CASE, CHECK WHETHER ANOTHER SESSION HAS ALREADY DONE IT (161, 27 Dec 2026, PERMANENT).** Read the live test
+  right before the write (text, version, who changed it last). Already right: leave it and say so. Changed but wrong: ask, never write over it. New
+  tests: compare with the live folders first. Read Rule 161 in `build/rules/RULES-61-96.md`.
 - **🔴 EACH SESSION FOLLOWS ONLY ITS OWN RULE BOOK — FACTS MAY BE SHARED, RULES MAY NOT (118).** My rules are this
   copy's index, rule files and skills. I never take a rule, standard or procedure from another session's copy,
   even if it looks better or newer; I read other sessions' notes for facts only (how to reach a screen, a login

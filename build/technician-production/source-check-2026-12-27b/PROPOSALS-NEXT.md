@@ -7,3 +7,5 @@ Read: PRD v38 to v40 diff and plan v4 to v8 diff, every changed line (sources/*-
 5. NEW S6-46, To be Run On Staging: above 10,000 lines each technician on screen shows its first 500 lines within 10 seconds (S6-R18b, S6-R18c).
 6. NEW S4-40, To be Run On Staging: S4-40-STAGING-DRAFT.md in source-check-2026-12-26b. Waits for a staging sign-in.
 No wording change: C10008079 (already says what S5-E1 says) but it fails on v26.52.3-5a5b6fa until Chris says the change is there. C10006300, C10008077, C10008078: still right.
+
+Done 27 Dec 2026: 1 (by the other session), 2, 3, 4, 5. Open: 6.
