@@ -1,0 +1,13 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-5a5b6fa, 27 Dec 2026, 09:01 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A clock still running past midnight stays one row until the clock-out. → Passed
+- Step 1: The profile menu opens. Seen: the menu is open. → Verified (Screenshot 1)
+- Step 2: The clock-in shows as one row: the Date and Clock In are yesterday's, and it has no clock-out time. Seen: one row: Date Dec 26 2026, Clock In 06:00 PM, Clock Out reads Active. → Verified (Screenshot 2)
+- Step 2: Its Total Hours are the whole time since the clock-in, for example about 15.00 at 9:00 AM. There is no second row for today. Seen: Total Hours 7.01 at 1:01 AM on Dec 27, the whole time since 6:00 PM; no row for Dec 27. → Verified (Screenshot 2)
+- Step 3: TP-S11-28o Ana is clocked out. Seen: the top bar reads Clock In. → Verified (Screenshot 3)
+- Step 4: The profile menu opens. Seen: the menu is open. → Verified (Screenshot 4)
+- Step 5: My Timesheets shows again. Seen: the page reads Timesheets for TP-S11-28o Ana. → Verified (Screenshot 5)
+- Step 6: The Date Range panel opens. Seen: the panel is open. → Verified (Screenshot 6)
+- Step 7: The clock-in now shows as two rows, one for yesterday and one for today. Seen: two rows: Dec 27 2026 and Dec 26 2026. → Verified (Screenshot 7)
+- Step 7: The row for today starts at 12:00 AM. Seen: the Dec 27 row reads Clock In 12:00 AM, Clock Out 01:01 AM. → Verified (Screenshot 7)
+- Step 7: The Total Hours of the two rows add up to the whole time from clock-in to clock-out. Seen: 1.02 + 6.00 = 7.02 hours, the whole time from 6:00 PM to 1:01 AM. → Verified (Screenshot 7)
+- The records of this run carry the letter "o" after the number in their names (every run makes its own records). They are at the location "TP S3", work order S13755-20542.

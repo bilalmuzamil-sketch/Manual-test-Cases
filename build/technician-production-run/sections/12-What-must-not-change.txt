@@ -142,7 +142,7 @@ PRE:
  - Open both pages in one sitting, as this same user at this same location, with the same browser time zone and the same dates, and screenshot both.
  - Prepare this case over two days.
  - Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.
- - Have a technician "TP-INV-10 Ana": active staff member at this location with Time Clock on.
+ - Have a technician "TP-INV-10 Ana": active staff member at this location with Time Clock on and Billable set to Yes.
  - Have a customer named "TP-INV-10 Customer".
  - Have work order 1 for "TP-INV-10 Customer" at this location with one approved line, "TP-INV-10 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
  - TP-INV-10 Ana clocked into "TP-INV-10 Line 1" for exactly 2.00 hours yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart), and 1.00 hour of internal shop time yesterday.
@@ -150,19 +150,31 @@ PRE:
 STEPS:
 - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-INV-10 Ana row.
  - Click Reports in the top menu.
  - Click Technician Utilization.
- - Set its date to "Yesterday".
+ - Click the Date chip.
+ - Click yesterday's date in the calendar.
+ - Click yesterday's date again.
+ - Click "Apply".
 EXPECTED:
 Step 1:
  - The Reports menu opens.
 Step 2:
- - Technician Production opens and shows "TP-INV-10 Line 1" under TP-INV-10 Ana today (its completion date) with Clocked Hrs 2.00.
+ - The "Technician Production" report opens on the Completed tab.
 Step 3:
- - The Reports menu opens.
+ - "TP-INV-10 Line 1" is listed under TP-INV-10 Ana, dated today (its completion date), with Clocked Hrs 2.00.
 Step 4:
- - Technician Utilization opens.
+ - The Reports menu opens.
 Step 5:
+ - Technician Utilization opens.
+Step 6:
+ - The Date panel opens.
+Step 7:
+ - The start date is set.
+Step 8:
+ - The end date is set.
+Step 9:
  - Technician Utilization counts TP-INV-10 Ana's 3.00 clocked hours (line plus shop time) on yesterday.
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY

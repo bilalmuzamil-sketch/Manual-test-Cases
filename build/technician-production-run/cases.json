@@ -10346,7 +10346,7 @@
 "Status reads \"Authorized\"."
 ],
 "7": [
-"The dialog closes and \"TP-S9-9 Line 1\" is Authorized."
+"The dialog closes and \"TP-S9-9 Line 1\" reads Approved in the list."
 ],
 "8": [
 "The Edit Line dialog for \"TP-S9-9 Line 1\" opens."
@@ -11688,7 +11688,8 @@
 "Click your name at the top right.",
 "Click My Timesheets.",
 "Click the running time in the top bar (again if it opens the work order first), then Clock Out.",
-"Reload the page.",
+"Click your name at the top right.",
+"Click My Timesheets.",
 "Click the Date Range chip.",
 "Click \"This month\"."
 ],
@@ -11704,12 +11705,15 @@
 "TP-S11-28 Ana is clocked out."
 ],
 "4": [
-"My Timesheets shows again."
+"The profile menu opens."
 ],
 "5": [
-"The Date Range panel opens."
+"My Timesheets shows again."
 ],
 "6": [
+"The Date Range panel opens."
+],
+"7": [
 "The clock-in now shows as two rows, one for yesterday and one for today.",
 "The row for today starts at 12:00 AM.",
 "The Total Hours of the two rows add up to the whole time from clock-in to clock-out."
@@ -11918,7 +11922,7 @@
 "Open both pages in one sitting, as this same user at this same location, with the same browser time zone and the same dates, and screenshot both.",
 "Prepare this case over two days.",
 "Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.",
-"Have a technician \"TP-INV-10 Ana\": active staff member at this location with Time Clock on.",
+"Have a technician \"TP-INV-10 Ana\": active staff member at this location with Time Clock on and Billable set to Yes.",
 "Have a customer named \"TP-INV-10 Customer\".",
 "Have work order 1 for \"TP-INV-10 Customer\" at this location with one approved line, \"TP-INV-10 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
 "TP-INV-10 Ana clocked into \"TP-INV-10 Line 1\" for exactly 2.00 hours yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart), and 1.00 hour of internal shop time yesterday.",
@@ -11927,24 +11931,40 @@
 "steps": [
 "Click Reports in the top menu.",
 "Click Technician Production in the Performance group.",
+"Click the chevron on the TP-INV-10 Ana row.",
 "Click Reports in the top menu.",
 "Click Technician Utilization.",
-"Set its date to \"Yesterday\"."
+"Click the Date chip.",
+"Click yesterday's date in the calendar.",
+"Click yesterday's date again.",
+"Click \"Apply\"."
 ],
 "exp": {
 "1": [
 "The Reports menu opens."
 ],
 "2": [
-"Technician Production opens and shows \"TP-INV-10 Line 1\" under TP-INV-10 Ana today (its completion date) with Clocked Hrs 2.00."
+"The \"Technician Production\" report opens on the Completed tab."
 ],
 "3": [
-"The Reports menu opens."
+"\"TP-INV-10 Line 1\" is listed under TP-INV-10 Ana, dated today (its completion date), with Clocked Hrs 2.00."
 ],
 "4": [
-"Technician Utilization opens."
+"The Reports menu opens."
 ],
 "5": [
+"Technician Utilization opens."
+],
+"6": [
+"The Date panel opens."
+],
+"7": [
+"The start date is set."
+],
+"8": [
+"The end date is set."
+],
+"9": [
 "Technician Utilization counts TP-INV-10 Ana's 3.00 clocked hours (line plus shop time) on yesterday."
 ]
 },
