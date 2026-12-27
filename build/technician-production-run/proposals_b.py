@@ -29,4 +29,8 @@ K['10006469'] = P['10006469']; new('10006469', pre=[p.replace('at $150.00 per ho
 K['10006259'] = P['10006259']; o = old('10006259'); new('10006259', pre=rev([p for p in P['10006259']['pre']]), flow=o[:6] + [('Leave the "New Customer Payment" window open.', 'Work order 1 stays invoiced. Closing that window with the X would take the invoice back.')] + o[6:])
 PAY = ('Leave the "New Customer Payment" window open.', 'Work order 1 stays invoiced. Closing that window with the X would take the invoice back.')
 o = old('10008056'); new('10008056', pre=rev([p for p in K['10008056']['pre']]), flow=o[:6] + [PAY] + o[6:])
+# PRD v40 (27 Dec, Chris's answer 32, S11-R5a): a finished clock-in over midnight has one row per day
+o = old('10008084'); new('10008084', flow=o[:3] + [(o[3][0], ['Only today\'s part of the clock-in is listed: Clock In 12:00 AM, Total Hours 1.00 and WO Hours 1.00.'] + o[3][1][1:])])
+for c in out:
+    if c['id'] == '10008094': c['exp']['4'][0] = 'The "TP-S11-24 Line 1" entry is listed on two rows, one for each day, with no "Forgotten" tag. The hours of the two rows add up to 26.00. They are not struck through and there is no "Not counted".'
 json.dump(out, open(H + '/proposed/cases_b.json', 'w'), indent=1, ensure_ascii=False); print(len(out), [c['id'] for c in out])

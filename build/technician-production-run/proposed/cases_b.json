@@ -211,7 +211,7 @@
     "The Date Range panel opens."
    ],
    "4": [
-    "The \"TP-S11-24 Line 1\" entry is listed with no \"Forgotten\" tag. Its hours read 26.00, not struck through, with no \"Not counted\".",
+    "The \"TP-S11-24 Line 1\" entry is listed on two rows, one for each day, with no \"Forgotten\" tag. The hours of the two rows add up to 26.00. They are not struck through and there is no \"Not counted\".",
     "WO Hours on the card and in the Totals row read 26.00."
    ]
   },
@@ -753,6 +753,44 @@
    ],
    "12": [
     "\"TP-S4-29 Line A\" reads Parts Invoiced $325.00 and \"TP-S4-29 Line B\" reads $100.00."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10008084",
+  "item": "771698",
+  "title": "Totals count only the hours inside the range of a clock-in over midnight",
+  "section": "11",
+  "refs": "SV-14146, S11-R5, S11-R4",
+  "pre": [
+   "Sign in as \"TP-S11-21 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a customer named \"TP-S11-21 Customer\".",
+   "Have work order 1 for \"TP-S11-21 Customer\" at this location with one approved line, \"TP-S11-21 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S11-21 Ana has one clock record on \"TP-S11-21 Line 1\" that starts yesterday at 11:00 PM and ends today at 1:00 AM, 2.00 hours in all (Reports → Timesheet Activities → New, with this Start and End).",
+   "TP-S11-21 Ana has no other clock record yesterday or today."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets.",
+   "Click the Date Range chip.",
+   "Click \"Today\"."
+  ],
+  "exp": {
+   "1": [
+    "The profile menu opens."
+   ],
+   "2": [
+    "My Timesheets opens."
+   ],
+   "3": [
+    "The Date Range panel opens."
+   ],
+   "4": [
+    "Only today's part of the clock-in is listed: Clock In 12:00 AM, Total Hours 1.00 and WO Hours 1.00.",
+    "The Totals row reads WO Hours 1.00 and Total Hours 1.00: only the hour after midnight.",
+    "WO Hours on the card reads 1.00."
    ]
   },
   "pics": []
