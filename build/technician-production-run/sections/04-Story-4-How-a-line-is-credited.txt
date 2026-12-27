@@ -316,17 +316,15 @@ Step 4:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006254 [Untested] A labor fee not tied to a line spreads by labor price   (SV-13757, S4-R11)
+##### 10006254 [Passed] A labor fee not tied to a line spreads by labor price   (SV-13757, S4-R11)
 PRE:
-- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+- Sign in as a user whose role has 'Page Access → Reports'.
+ - Work at the location "TP S4": click the name at the top right → the button under "Change Location:" → TP S4.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
- - Have a technician "TP-S4-11 Ana": active staff member at this location with Time Clock on.
- - Have a customer named "TP-S4-11 Customer".
- - Have work order 1 for "TP-S4-11 Customer" at this location with two approved lines: "TP-S4-11 Line A" (Estimated time 1.00 hours, labor $300.00) and "TP-S4-11 Line B" (Estimated time 1.00 hours, labor $100.00), both with no parts.
- - TP-S4-11 Ana clocked into each line for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
- - "TP-S4-11 Line A" and "TP-S4-11 Line B" are marked Complete today.
- - A $40.00 labor fee is put on work order 1's labor as a whole, not on one line (the work order's three-dot menu → Add Work Order Fee / Discount, Calculation Type "% of Labor Total", Percent 10).
- - Work order 1 is invoiced today (status Invoiced).
+ - The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.
+ - Technician "TP-S4-11 Ana".
+ - One invoiced work order for "TP-S4-11 Customer" with two lines, "TP-S4-11 Line A" (Estimated time 1.00 hours, labor $300.00) and "TP-S4-11 Line B" (Estimated time 1.00 hours, labor $100.00), no parts, 1.00 hour clocked into each by TP-S4-11 Ana, both marked Complete. A $40.00 labor fee is on the work order's labor as a whole, not on one line.
+ - All of them are dated Dec 26, 2026. The report opens on This month. If you run this test after December 2026, first click the Date chip and pick the choice that covers that day (Last month in January 2027, Last year later in 2027).
 STEPS:
 - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
@@ -421,7 +419,7 @@ Step 3:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006259 [Untested] Parts Earned does not change when the work order is invoiced   (SV-13757, S4-R16, S4-R17)
+##### 10006259 [Passed] Parts Earned does not change when the work order is invoiced   (SV-13757, S4-R16, S4-R17)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', 'See Financial Data' and 'Invoicing & payments → Create & Edit', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -431,6 +429,7 @@ PRE:
  - A $10.00 part discount and a $5.00 part fee are put on that part.
  - TP-S4-16 Ana clocked into "TP-S4-16 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
  - "TP-S4-16 Line 1" is marked Complete today.
+ - Work order 1 is reviewed: on its Finance tab, "Mark Reviewed" has been clicked.
  - Work order 1 is not invoiced yet.
  - Have work order 1 open in a second browser tab.
 STEPS:
@@ -440,6 +439,7 @@ STEPS:
  - Switch to the second tab.
  - Open the Finance tab.
  - Click "Create Invoice".
+ - Leave the "New Customer Payment" window open.
  - Wait 30 seconds.
  - Go back to the report tab.
  - Reload the page.
@@ -451,7 +451,7 @@ Step 1:
 Step 2:
  - The "Technician Production" report opens on the Completed tab.
 Step 3:
- - "TP-S4-16 Line 1" reads Parts Earned $95.00 (2 × $50.00 plus $5.00 less $10.00).
+ - "TP-S4-16 Line 1" reads Parts Earned $90.00 (2 × $50.00, plus 2 × $5.00, less 2 × $10.00).
 Step 4:
  - Work order 1 shows.
 Step 5:
@@ -459,15 +459,17 @@ Step 5:
 Step 6:
  - Work order 1 is invoiced.
 Step 7:
- - 30 seconds have passed.
+ - Work order 1 stays invoiced. Closing that window with the X would take the invoice back.
 Step 8:
- - The report shows.
+ - 30 seconds have passed.
 Step 9:
- - The report shows on Completed.
+ - The report shows.
 Step 10:
- - "TP-S4-16 Line 1" still reads Parts Earned $95.00 on Completed.
+ - The report shows on Completed.
 Step 11:
- - On Invoiced, TP-S4-16 Ana's Parts Invoiced reads $95.00.
+ - "TP-S4-16 Line 1" still reads Parts Earned $90.00 on Completed.
+Step 12:
+ - On Invoiced, TP-S4-16 Ana's Parts Invoiced reads $90.00.
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
@@ -827,6 +829,7 @@ PRE:
  - TP-S4-29 Ana clocked into each line for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
  - "TP-S4-29 Line A" and "TP-S4-29 Line B" are marked Complete today.
  - A $25.00 part fee is put on "TP-S4-29 Line A"'s part.
+ - Work order 1 is reviewed: on its Finance tab, "Mark Reviewed" has been clicked.
  - Work order 1 is not invoiced yet.
  - Have work order 1 open in a second browser tab.
 STEPS:
@@ -836,6 +839,7 @@ STEPS:
  - Switch to the second tab.
  - Open the Finance tab.
  - Click "Create Invoice".
+ - Leave the "New Customer Payment" window open.
  - Wait 30 seconds.
  - Go back to the report tab.
  - Click the Invoiced tab.
@@ -855,14 +859,16 @@ Step 5:
 Step 6:
  - Work order 1 is invoiced.
 Step 7:
- - 30 seconds have passed.
+ - Work order 1 stays invoiced. Closing that window with the X would take the invoice back.
 Step 8:
- - The report shows.
+ - 30 seconds have passed.
 Step 9:
- - The Invoiced tab shows.
+ - The report shows.
 Step 10:
- - The Invoiced tab shows again with the new invoice.
+ - The Invoiced tab shows.
 Step 11:
+ - The Invoiced tab shows again with the new invoice.
+Step 12:
  - "TP-S4-29 Line A" reads Parts Invoiced $325.00 and "TP-S4-29 Line B" reads $100.00.
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
@@ -1056,3 +1062,81 @@ Step 9:
  - That technician reads Labor Earned 33.34.
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
+
+##### 10008155 [Untested] A technician deleted before the line is finished leaves it to the others   (SV-13757, S4-E5a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S4-37 Ana", "TP-S4-37 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S4-37 Customer".
+ - Have work order 1 for "TP-S4-37 Customer" at this location with one approved line, "TP-S4-37 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - "TP-S4-37 Line 1" is assigned to TP-S4-37 Ana first and then TP-S4-37 Ben, and nobody clocks into it.
+ - While "TP-S4-37 Line 1" is still not complete, the staff record of TP-S4-37 Ben is deleted (Settings → Staff, Delete).
+ - After that, "TP-S4-37 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S4-37 Ana row.
+ - If there is a "Deleted technician" row, click its chevron.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - TP-S4-37 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it.
+Step 3:
+ - "TP-S4-37 Line 1" is listed with Estimated Hrs 2.00 and the "Not clocked" tag.
+Step 4:
+ - "TP-S4-37 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+##### 10008156 [Untested] When the first technician on an unfinished line is deleted, the others get it   (SV-13757, S4-E5a)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have technicians "TP-S4-38 Ana", "TP-S4-38 Ben": active staff members at this location with Time Clock on.
+ - Have a customer named "TP-S4-38 Customer".
+ - Have work order 1 for "TP-S4-38 Customer" at this location with one approved line, "TP-S4-38 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - "TP-S4-38 Line 1" is assigned to TP-S4-38 Ben first and then TP-S4-38 Ana, and nobody clocks into it.
+ - While "TP-S4-38 Line 1" is still not complete, the staff record of TP-S4-38 Ben is deleted (Settings → Staff, Delete).
+ - After that, "TP-S4-38 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the TP-S4-38 Ana row.
+ - If there is a "Deleted technician" row, click its chevron.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - TP-S4-38 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it.
+Step 3:
+ - "TP-S4-38 Line 1" is listed with Estimated Hrs 2.00 and the "Not clocked" tag.
+Step 4:
+ - "TP-S4-38 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+##### 10008157 [Untested] When the only technician on an unfinished line is deleted, it goes to Unassigned   (SV-13757, S4-E5a, S4-R3)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S4-39 Ben": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S4-39 Customer".
+ - Have work order 1 for "TP-S4-39 Customer" at this location with one approved line, "TP-S4-39 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - "TP-S4-39 Line 1" is assigned to TP-S4-39 Ben only, and nobody clocks into it.
+ - While "TP-S4-39 Line 1" is still not complete, the staff record of TP-S4-39 Ben is deleted (Settings → Staff, Delete).
+ - After that, "TP-S4-39 Line 1" is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the chevron on the "Unassigned" row.
+ - If there is a "Deleted technician" row, click its chevron.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The first row is "Unassigned".
+Step 3:
+ - "TP-S4-39 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+Step 4:
+ - "TP-S4-39 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026

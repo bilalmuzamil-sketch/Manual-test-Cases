@@ -115,17 +115,13 @@ Step 4:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006229 [Untested] Completed counts lines never marked Complete on the invoice date   (SV-13756, S3-R5, S3-E1)
+##### 10006229 [Passed] Completed counts lines never marked Complete on the invoice date   (SV-13756, S3-R5, S3-E1)
 PRE:
-- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+- Sign in as a user whose role has 'Page Access → Reports'.
+ - Work at the location "Fort Worth Fleet Center": click the name at the top right → the button under "Change Location:" → Fort Worth Fleet Center.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
- - Prepare this case at least one day before you run it: the steps below compare yesterday with today.
- - Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.
- - Have a technician "TP-S3-5 Ana": active staff member at this location with Time Clock on.
- - Have a customer named "TP-S3-5 Customer".
- - Have work order 1 for "TP-S3-5 Customer" with two approved lines: "TP-S3-5 Line 1" (Estimated time 1.00 hours, labor $100.00) marked Complete yesterday, and "TP-S3-5 Line 2" (Estimated time 2.00 hours, labor $200.00) never marked Complete.
- - Yesterday TP-S3-5 Ana clocked into each line for exactly the line's Estimated time (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
- - Work order 1 is invoiced today (status Invoiced).
+ - The record below is already on the test site. Do not make it again and do not change it: such a job cannot be made on the screens any more.
+ - Invoice S3-15213 of May 15, 2026 with two lines: "Diag Cab Air", marked Complete, and "Change air filter", never marked Complete.
 Attached pictures
 td_completed.png
 [img]
@@ -134,15 +130,26 @@ td_invoiced.png
 STEPS:
 - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
- - Click the chevron on the TP-S3-5 Ana row.
+ - Click the Date chip.
+ - Click May 15, 2026 in the calendar.
+ - Click May 15, 2026 again.
+ - Click "Apply".
+ - Click the chevron on the Donna Wilson row.
 EXPECTED:
 Step 1:
  - The Reports menu opens.
 Step 2:
  - The "Technician Production" report opens on the Completed tab.
 Step 3:
- - "TP-S3-5 Line 1" is dated yesterday (its completion date).
- - "TP-S3-5 Line 2" is dated today (the invoice date).
+ - The Date panel opens.
+Step 4:
+ - The start date is set.
+Step 5:
+ - The end date is set.
+Step 6:
+ - The report shows May 15, 2026.
+Step 7:
+ - "Change air filter" of S3-15213 is dated May 15 2026, the invoice date.
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 

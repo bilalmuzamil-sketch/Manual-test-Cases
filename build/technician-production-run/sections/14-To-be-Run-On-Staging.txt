@@ -254,7 +254,7 @@ Step 5:
 Step 6:
  - The lines start to load.
 Step 7:
- - Under that technician a message says that the lines could not load, with a "Retry" button.
+ - Under that technician, "Something went wrong loading these lines." shows with a "Retry" button.
  - The technician rows and the Totals row still show their figures.
 Step 8:
  - The connection is back.
@@ -289,10 +289,107 @@ Step 4:
 Step 5:
  - The report starts to load last year.
 Step 6:
- - A message above the table says that the report could not load and asks you to try again, with a "Retry" button.
+ - Above the table, "Something went wrong loading this report. Please try again." shows with a "Retry" button.
  - The table does not say "No record matches these filters".
 Step 7:
  - The connection is back.
 Step 8:
  - The message goes away and the technicians and the Totals row of last year show.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026
+
+##### 10008158 [Untested] Expand all shows every line within 10 seconds, up to 10,000 lines   (SV-13759, S6-R18a, S6-R2b, S6-R18, S6-R18c)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Pick a location and a range of dates of not more than one year with 8,000 to 10,000 lines in all. To check: "Download Expanded View (CSV)" for that range and count the line rows. If there are more than 10,000, pick an earlier end date.
+ - Have a stopwatch or a clock with seconds.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - In the calendar, click the first day of your range.
+ - In the calendar, click the last day of your range.
+ - Click "Apply".
+ - Click the double chevron in the column header row and start the stopwatch.
+ - Scroll down to the last technician.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The day is picked.
+Step 5:
+ - The range is picked.
+Step 6:
+ - The table shows that range.
+Step 7:
+ - Every technician opens, with a loading indicator under each one until its lines show.
+ - Within 10 seconds every technician shows its lines.
+Step 8:
+ - No loading indicator is left under any technician.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+##### 10008160 [Untested] When more lines cannot load while scrolling, the lines already shown stay   (SV-13759, SV-13762, S6-R2a, S9)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Pick a location and a technician with more than 500 lines last year (turn on Jobs in Column Selection and pick a technician whose Jobs is above 500).
+ - Be ready to turn off your computer's internet connection (for example the Wi-Fi switch).
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - Click "Last year".
+ - Press Escape to close the panel.
+ - Click the chevron on the row of the technician you picked.
+ - Turn off your internet connection.
+ - Scroll down through the lines until no more come.
+ - Turn the internet connection on again.
+ - Click "Retry" under the technician.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - "Last year" is picked.
+Step 5:
+ - The table shows last year.
+Step 6:
+ - The first lines show.
+Step 7:
+ - The connection is off. The lines still show.
+Step 8:
+ - The lines that were already there stay.
+ - After them, "Something went wrong loading these lines." shows with a "Retry" button.
+Step 9:
+ - The connection is back.
+Step 10:
+ - The message goes away and the next lines show below the earlier ones.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+##### 10008164 [Untested] Expand all above 10,000 lines shows the technicians on screen in 10 seconds   (SV-13759, S6-R18b, S6-R18c)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Pick a range of dates of not more than one year, and one or more locations, with more than 10,000 lines in all. To check: "Download Expanded View (CSV)" and count the line rows.
+ - Have that range and those locations picked in the report, with every technician closed and the list scrolled to the top.
+ - Have a stopwatch or a clock with seconds, and be ready to take a screenshot.
+STEPS:
+- Click the double chevron in the column header row and start the stopwatch.
+ - Take a screenshot right away, before any lines show.
+ - When the stopwatch reads 10 seconds, scroll down to the last technician in your screenshot.
+EXPECTED:
+Step 1:
+ - Every technician opens, with a loading indicator under each one until its lines show.
+Step 2:
+ - The screenshot shows which technicians are on screen.
+Step 3:
+ - Every technician in the screenshot shows its lines.
+ - None of them still has a loading indicator.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026

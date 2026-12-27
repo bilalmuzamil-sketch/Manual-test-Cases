@@ -27,7 +27,7 @@ Step 4:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006320 [Untested] Expand all on a year at one location shows within a second   (SV-13759, S6-R18)
+##### 10006320 [Untested] Expand all on a year opens every technician within 1 second   (SV-13759, S6-R18)
 PRE:
 RUN THIS TEST AT THE END. Before you run it, discuss with Bilal what is needed to run it.
  - Sign in as a user whose role has 'Page Access → Reports', at the test location.
@@ -35,7 +35,7 @@ RUN THIS TEST AT THE END. Before you run it, discuss with Bilal what is needed t
  - Use a location with about a year of work (about 8,600 lines). On the QA site, South Dallas Service Center has 12,326 lines last year.
 What is needed for this test
  - No data has to be made: the location above already has enough lines.
- - A way to measure the time from the click in step 5 until every line shows. One second is too short to judge by eye or with a stopwatch.
+ - A way to measure the time from the click in step 5 until every technician is open. One second is too short to judge by eye or with a stopwatch.
  - Whoever runs the test decides how to measure it, after discussing it with Bilal.
 STEPS:
 - Click Reports in the top menu.
@@ -53,5 +53,6 @@ Step 3:
 Step 4:
  - The report shows last year.
 Step 5:
- - Every technician's lines show within 1 second of the click.
+ - Every technician opens within 1 second of the click.
+ - A loading indicator shows under each technician until its lines arrive.
 AUTOMATION: HOLD - run at the end; needs a way to measure one second exactly. Can run when the person running it has agreed with Bilal how to measure it

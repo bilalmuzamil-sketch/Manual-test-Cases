@@ -38,7 +38,7 @@ Step 1:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006199 [Untested] The phone menu lists the Performance reports in the same order   (SV-13754, S1-R1)
+##### 10006199 [Passed] The phone menu lists the Performance reports in the same order   (SV-13754, S1-R1)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a phone, or a browser window narrower than 600 px, so the app shows its phone menu.
@@ -46,10 +46,13 @@ PRE:
 STEPS:
 - Open the app's phone menu.
  - Open Reports in the phone menu.
+ - Click the small list icon beside the page title.
 EXPECTED:
 Step 1:
  - The phone menu opens.
 Step 2:
+ - The Timesheet Activities report opens.
+Step 3:
  - The Performance group lists, top to bottom: "Sales", "Technician Efficiency", "Technician Production", "Technician Utilization", "Advisor Analysis", "Shop Efficiency", "Work In Progress", "Sales By Customer", "Sales By Representative", "Internal Work Orders".
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY

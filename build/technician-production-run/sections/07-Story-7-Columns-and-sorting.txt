@@ -870,26 +870,19 @@ Step 6:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10008096 [Untested] Customers that differ only in an accent are not mixed when sorted   (SV-13760, S7-R19)
+##### 10008096 [Passed] Customers that differ only in an accent are not mixed when sorted   (SV-13760, S7-R19)
 PRE:
-- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+- Sign in as a user whose role has 'Page Access → Reports'.
+ - Work at the location "TP X1": click the name at the top right → the button under "Change Location:" → TP X1.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
- - Have a technician "TP-S7-28 Ana": active staff member at this location with Time Clock on.
- - Have two customers whose names differ only in the accent: "TP-S7-28 Jose Trucking" and "TP-S7-28 José Trucking".
- - Create the four work orders below in this order, so their numbers go up from 1 to 4.
- - Have work order 1 for "TP-S7-28 José Trucking" at this location with one approved line, "TP-S7-28 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
- - TP-S7-28 Ana clocked into "TP-S7-28 Line 1" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
- - Have work order 2 for "TP-S7-28 Jose Trucking" at this location with one approved line, "TP-S7-28 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
- - TP-S7-28 Ana clocked into "TP-S7-28 Line 2" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
- - Have work order 3 for "TP-S7-28 José Trucking" at this location with one approved line, "TP-S7-28 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
- - TP-S7-28 Ana clocked into "TP-S7-28 Line 3" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
- - Have work order 4 for "TP-S7-28 Jose Trucking" at this location with one approved line, "TP-S7-28 Line 4": Estimated time 1.00 hours, labor $100.00 and no parts.
- - TP-S7-28 Ana clocked into "TP-S7-28 Line 4" for exactly 1.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
- - All four lines are marked Complete today.
+ - The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens, because the site refuses a second customer whose name differs only in an accent.
+ - Technician "TP-S7-28n Ana".
+ - Customers "TP-S7-28n Jose Trucking" and "TP-S7-28n José Trucking", each with two finished work order lines clocked by TP-S7-28n Ana.
+ - All of them are dated Dec 26, 2026. The report opens on This month. If you run this test after December 2026, first click the Date chip and pick the choice that covers that day (Last month in January 2027, Last year later in 2027).
 STEPS:
 - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
- - Click the chevron on the TP-S7-28 Ana row.
+ - Click the chevron on the TP-S7-28n Ana row.
  - Click the Customer column header.
  - Click the Customer column header.
 EXPECTED:
@@ -900,9 +893,9 @@ Step 2:
 Step 3:
  - Four lines show under that name.
 Step 4:
- - A to Z: both TP-S7-28 Jose Trucking lines come first, then both TP-S7-28 José Trucking lines.
+ - A to Z: both TP-S7-28n Jose Trucking lines come first, then both TP-S7-28n José Trucking lines.
 Step 5:
- - Z to A: both TP-S7-28 José Trucking lines come first, then both TP-S7-28 Jose Trucking lines.
+ - Z to A: both TP-S7-28n José Trucking lines come first, then both TP-S7-28n Jose Trucking lines.
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 

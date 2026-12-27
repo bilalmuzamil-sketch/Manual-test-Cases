@@ -1,0 +1,9 @@
+{
+ "id": 10008084,
+ "title": "Totals count only the hours inside the range of a clock-in over midnight",
+ "section_id": 10000227,
+ "preconditions": "<ul><li>Sign in as &#34;TP-S11-21 Ana&#34;, a technician at this location whose staff record has Time Clock on, whose role has &#039;Work orders \u2192 View mode \u2192 Full View&#039;.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a customer named &#34;TP-S11-21 Customer&#34;.</li><li>Have work order 1 for &#34;TP-S11-21 Customer&#34; at this location with one approved line, &#34;TP-S11-21 Line 1&#34;: Estimated time 1.00 hours, labor $100.00 and no parts.</li><li>TP-S11-21 Ana has one clock record on &#34;TP-S11-21 Line 1&#34; that starts yesterday at 11:00 PM and ends today at 1:00 AM, 2.00 hours in all (Reports \u2192 Timesheet Activities \u2192 New, with this Start and End).</li><li>TP-S11-21 Ana has no other clock record yesterday or today.</li></ul>",
+ "steps": "<ol><li>Click your name at the top right.</li><li>Click My Timesheets.</li><li>Click the Date Range chip.</li><li>Click &#34;Today&#34;.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The profile menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>My Timesheets opens.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Date Range panel opens.</li></ul><p><strong>Step 4:</strong></p><ul><li>The clock-in is listed with its whole time, Total Hours 2.00 and WO Hours 2.00.</li><li>The Totals row reads WO Hours 1.00 and Total Hours 1.00: only the hour after midnight.</li><li>WO Hours on the card reads 1.00.</li></ul><p></p><p>Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 3
+}

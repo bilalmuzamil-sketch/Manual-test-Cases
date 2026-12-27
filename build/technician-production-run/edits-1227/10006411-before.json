@@ -1,0 +1,9 @@
+{
+ "id": 10006411,
+ "title": "With only one date picked the card and table keep the last range",
+ "section_id": 10000227,
+ "preconditions": "<ul><li>Sign in as &#34;TP-S11-16 Ana&#34;, a technician at this location whose staff record has Time Clock on, whose role has &#039;Work orders \u2192 View mode \u2192 Full View&#039;.</li><li>Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.</li><li>Have a customer named &#34;TP-S11-16 Customer&#34;.</li><li>Have work order 1 for &#34;TP-S11-16 Customer&#34; at this location with one approved line, &#34;TP-S11-16 Line 1&#34;: Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.</li><li>TP-S11-16 Ana clocked into &#34;TP-S11-16 Line 1&#34; for exactly 2.25 hours today (Reports \u2192 Timesheet Activities \u2192 New, with Start and End exactly that long apart).</li><li>&#34;TP-S11-16 Line 1&#34; is marked Complete today.</li><li>TP-S11-16 Ana has no other clocked work this month.</li></ul>",
+ "steps": "<ol><li>Click your name at the top right.</li><li>Click My Timesheets.</li><li>Click the Date Range chip.</li><li>Click one day of last month in the calendar.</li><li>Press Escape to close the panel.</li></ol>",
+ "expected": "<p><strong>Step 1:</strong></p><ul><li>The profile menu opens.</li></ul><p><strong>Step 2:</strong></p><ul><li>WO Hours on the card and in the Totals row read 2.25.</li></ul><p><strong>Step 3:</strong></p><ul><li>The Date Range panel opens.</li></ul><p><strong>Step 4:</strong></p><ul><li>Nothing is applied: the card and the table still show this month.</li></ul><p><strong>Step 5:</strong></p><ul><li>The Date Range chip still reads &#34;This month&#34;.</li><li>WO Hours on the card and in the Totals row still read 2.25.</li></ul><p></p><p>Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.</p><p>AUTOMATION: READY</p>",
+ "version_no": 5
+}

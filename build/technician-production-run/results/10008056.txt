@@ -1,14 +1,15 @@
-Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-5a5b6fa, 27 Dec 2026, 01:12 UTC. The steps were followed on the screen and every expected result was checked.
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-5a5b6fa, 27 Dec 2026, 06:25 UTC. The steps were followed on the screen and every expected result was checked.
 - What the test checks holds: A part fee on one line stays on that line once it is invoiced. → Passed
 - Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
 - Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
-- Step 3: "TP-S4-29l Line A" reads Parts Earned $325.00 ($300.00 plus its own $25.00 fee) and "TP-S4-29l Line B" reads $100.00. Seen: "TP-S4-29l Line A" Parts Earned $325.00; "TP-S4-29l Line B" Parts Earned $100.00. → Verified (Screenshot 3)
+- Step 3: "TP-S4-29m Line A" reads Parts Earned $325.00 ($300.00 plus its own $25.00 fee) and "TP-S4-29m Line B" reads $100.00. Seen: "TP-S4-29m Line A" Parts Earned $325.00; "TP-S4-29m Line B" Parts Earned $100.00. → Verified (Screenshot 3)
 - Step 4: Work order 1 shows. Seen: the work order. → Verified (Screenshot 4)
 - Step 5: The Finance tab opens. Seen: Finance. → Verified (Screenshot 5)
-- Step 6: Work order 1 is invoiced. Seen: the invoice SX7-20469 is made (New Customer Payment opens for it). → Verified (Screenshot 6)
-- Step 7: 30 seconds have passed. Seen: waited. → Verified (Screenshot 7)
-- Step 8: The report shows. Seen: Technician Production, Completed tab. → Verified (Screenshot 8)
-- Step 9: The Invoiced tab shows. Seen: Technician Production, Invoiced tab. → Verified (Screenshot 9)
-- Step 10: The Invoiced tab shows again with the new invoice. Seen: the Invoiced tab lists the work with invoice SX7-20469. → Verified (Screenshot 10)
-- Step 11: "TP-S4-29l Line A" reads Parts Invoiced $325.00 and "TP-S4-29l Line B" reads $100.00. Seen: "TP-S4-29l Line A" Parts Invoiced $325.00; "TP-S4-29l Line B" Parts Invoiced $100.00. → Verified (Screenshot 11)
-- The records of this run carry the letter "l" after the number in their names (every run makes its own records). They are at the location "TP X7", work order SX7-20469.
+- Step 6: Work order 1 is invoiced. Seen: the New Customer Payment window opens over the invoice; the work order is invoiced. → Verified (Screenshot 6)
+- Step 7: Work order 1 stays invoiced. Closing that window with the X would take the invoice back. Seen: the window stays open and the invoice stays. → Verified (Screenshot 7)
+- Step 8: 30 seconds have passed. Seen: waited. → Verified (Screenshot 8)
+- Step 9: The report shows. Seen: Technician Production, Completed tab. → Verified (Screenshot 9)
+- Step 10: The Invoiced tab shows. Seen: the Invoiced tab lists the work with invoice SX7-20469. → Verified (Screenshot 10)
+- Step 11: The Invoiced tab shows again with the new invoice. Seen: the Invoiced tab is open again and lists TP-S4-29m Ana with the new invoice, Parts Invoiced $425.00. → Verified (Screenshot 11)
+- Step 12: "TP-S4-29m Line A" reads Parts Invoiced $325.00 and "TP-S4-29m Line B" reads $100.00. Seen: "TP-S4-29m Line A" Parts Invoiced $325.00; "TP-S4-29m Line B" Parts Invoiced $100.00. → Verified (Screenshot 12)
+- The records of this run carry the letter "m" after the number in their names (every run makes its own records). They are at the location "TP S4", work order S13755-20533.
