@@ -1227,3 +1227,9 @@ Read 26 Dec 2026, build v26.52.3-96e24f7. (1) A new sign-in lands on the locatio
 
 ## L0111 — 2026-12-27 — My Timesheets opens on "Today": a test about two days needs Date Range, "This month"
 27 Dec 2026, C10008161: after a clock-out past midnight My Timesheets showed one row, because its Date Range opens on "Today". The second row shows only after Date Range, "This month" (the range is kept on reload). A test that expects rows of two days must say so in its steps.
+
+## L0112 — 2026-12-27 — Making a completed line behind the screen: mileage first, then the line, then the work order
+The line is refused with 'Add the mileage to the work order before completing it.' and the work order with 'Cannot complete work order with incomplete lines.' Order: change-mileage, story and line complete, work order complete.
+
+## L0113 — 2026-12-27 — The saved QA sign-in file already carries 'sv_sso_session=' in front
+sv13755-sso.txt holds the name and the value. A check that adds the name again always answers sso_required and looks like an ended sign-in. Take the prefix off first; the value alone is 64 characters.

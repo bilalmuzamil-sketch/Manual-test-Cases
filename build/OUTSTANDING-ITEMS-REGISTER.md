@@ -8,7 +8,7 @@
 > is not written yet.
 
 ## 2026-12-27, 16:05 UTC: Technician Production, waiting for the QA lead, Chris Ward and staging
-- **QA lead:** a new sign-in for the QA site sv13755 (the old one has ended). It holds C10008169, the last lines of C10008079, C10008162, C10008163, and a look at 16 tests on the new version. List: end of `build/technician-production-bv/PROJECT-STATE.md`.
+- **QA lead:** nothing. The sign-in arrived at 22:41 UTC; the tests it held are done.
 - **Chris Ward:** question 27 (waits for Nikola) holds C10006205. Question 34 is answered.
 - **The report reaching staging:** C10008149, C10008150, C10008158, C10008160, C10008164, C10008165, C10008166, C10008167, C10008168.
 - **Ship To:** nothing is with anyone.
