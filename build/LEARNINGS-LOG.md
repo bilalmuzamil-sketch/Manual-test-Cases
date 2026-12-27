@@ -813,3 +813,9 @@
 - Reports > Timesheet Activities > New > Select Staff: letters that match NO listed name crash the page ("Something went wrong loading this section"), list open or closed, on Production, Staging and the test site; letters of a listed name are fine. Already reported: SV-12503 (Ready to Fix). Proof: `technician-production-run/e2e/tests/48-no-match`.
 - My mistake: I told the QA lead "it crashes before the list is opened, no ticket found". The first search looked for the words "New Timesheet" and read the first 15 by date; the cause was guessed from one try. Before saying "no ticket" search by the screen (summary ~ timesheet, Bugs) AND by the message text; before naming a cause try the opposite case (a name that exists).
 - Finance: "Mark Reviewed" first, then "Create Invoice" opens New Customer Payment. Its X takes the invoice back; Escape or leaving it open keeps the invoice (`tests/46-payment-x`). A test that has the tester click "Create Invoice" must say: leave that window open.
+
+## L0995 — 2026-12-27 — "Has every test really been tested on <site>?" is answered from each newest result's own text, not from the Passed count
+**Tags:** #tms #reports #completeness #staging #qa-branch
+- `python3 build/testing-tools/where_tested.py <run> <site word…>` reads the newest result of every test (about 30 s for 500) and lists: not Passed, naming another site or none, no picture. Run 70: 519 of 519 on Staging. Run 90: one Passed (10006378) came from another session, older build, no site address, no picture; run again by me the same hour.
+- Skipped = retired tests: their only comment names the QA lead's decision; count them apart, not as "not tested". Run it before saying a suite is done.
+- A test done outside the runner is posted by a hand-made `/tmp/claude-0/out/tp-hand0-*/<name>/result.json` (id, item = run item number, build, lines with step/k/exp/st/seen/boxes, one step-N.png per step), then `post_run90.py`.

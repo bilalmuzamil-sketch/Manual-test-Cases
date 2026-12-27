@@ -35,6 +35,7 @@ How the stores divide (each fact lives in ONE place; this map and `recall.py` fi
 |---|---|
 | sign in to a QA branch | `node build/testing-tools/qa-branch-boot.mjs <branch> <route> admin`; playbook §A; WO Board harness `run498-2026-10-08/session.mts` (one sign-in reused) |
 | start on a new message while something is still running, or end a turn | Rule 172 · `build/IN-FLIGHT.md` (add the row first; read it at the end) |
+| say a run is finished / prove every test was tested on the right site (Staging, QA branch) | `testing-tools/where_tested.py <run> <site word>` · L0995 |
 | mark a test Passed in TMS (or check old Passed tests for a new tester) | Rule 171 · `testing-tools/new_qa_gate.py` · first audit `new-qa-audit-2026-12-24.md` · L0949 |
 | put tests back to an earlier text | `ship-to/run70/versions_all.py` + `revert_to.py <UTC time>` (TMS keeps every version) · L0975 |
 | correct or edit ANY test case (one word or many) | **Rule 177: first `testing-tools/case_edit_guard.py lanes "<words>"`, compare with the writing and build sessions' rules, conflict ⇒ ask him** · **Rule 176: his yes to the exact words first**, recorded with `testing-tools/case_edit_guard.py approve` · **Rule 173**: run the new text first, literally (Ship To: `ST_LITERAL=1`, `run70/proposed_cases.py`), a fresh reader, then write, then `testing-tools/corrected_case_gate.py --check <ids>` · L0969 |
