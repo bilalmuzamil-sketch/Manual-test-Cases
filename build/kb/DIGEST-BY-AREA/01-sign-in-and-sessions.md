@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** playbook §A. Auth & session · playbook "THE THREE-COOKIE LADDER ON A QA BRANCH API HOST" · playbook "CORRECTION 2026-09-17 — sv_sso_session DOES EXPIRE" · build/SITE-FACTS.md (sign-in per site) · build/skills/14-ACCESS-RESILIENCE.md · build/ENVIRONMENT-CREDENTIALS.md
 
-## Facts (98)
+## Facts (99)
 
+- A test site that answers "quick-login HTTP 403/302" is asleep, not signed out; and a wording change is checked against the writing session's step rules BEFORE it is shown · Read their step, set-up and title rules in full before showing him a wording (Rule 177), not only the words of the change. (L0992 · 2026-12-27)
 - A fix marked "Ready for QA" lives on its own test site: SV-15020 retested in half an hour with the Staging sign-in · Site address = sv<ticket number>; the version it shows can be the same as Staging's when only the server part changed (look at the branch: git fetch origin <branch>). (L0984 · 2026-12-26)
 - "Start unattended" needs live sign-ins: check BOTH before saying ready; a machine restart kills the kept QuickBooks browser · Asked to run by myself later ⇒ work out the end and ask for a fresh one from a private window at once (sso_required = ended, not_authenticated = alive). (L0977 · 2026-12-25; supersedes part of L0934)
 - "Hover shows nothing in my browser" was my mouse on the wrong spot: tooltips DO show headless · Always hover a control that must show one. (L0961 · 2026-12-24)

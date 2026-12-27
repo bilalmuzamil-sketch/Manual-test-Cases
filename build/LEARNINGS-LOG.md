@@ -781,5 +781,23 @@
 - Invoiced work order with a line never marked Complete: every path takes the job's lock (create invoice, change line status, add a line), so doing two actions at once does not help either. The site's old records are searched for them with `e2e/tests/27-old-open-lines`: of about 5,700 old invoiced jobs exactly one has it (S3-15213, Fort Worth Fleet Center, 15 May 2026, line "Change air filter").
 - A shop feature that only developers can switch on: in my own browser, add it to the answer of `/api/organization/feature-flags` (`e2e/tests/32-own-switch`); say so in the result and ask the QA lead whether it counts (Rule 171).
 - Test sites: when the connection is lost, the browser jumps to the "Environment Sleeping" page, so messages about a lost connection are tested on Staging (`e2e/tests/29-offline`).
-- Labor fee that belongs to no line: the app deletes the fee with its line, and a fee on a declined line is not billed (`e2e/tests/25-declined-fee`).
+- Labor fee that belongs to no line: the app deletes the fee with its line, and a fee on a declined line is not billed (`e2e/tests/25-declined-fee`). CORRECTED the same day: there is a way, see L0990.
 **Lives in:** `build/technician-production-run/FINDINGS.md`.
+
+## L0990 — 2026-12-27 — A labor fee that belongs to no line CAN be made (corrects L0989): fee on an extra $0.00 line, invoice the job, delete that line with "delete several lines"
+**Tags:** #shopview-app #old-data #unblock #technician-production
+- Way (first found by the build session for 10006255; `technician-production-run/e2e/tests/38-loose-fee`): flat labor fee on a third line of $0.00, all lines Complete, Create Invoice, then `POST /api/work-orders/lines/delete-lines` for that line: it does not ask whether the job is invoiced. The fee stays on the invoice and belongs to no line.
+- Seen: $300 + $100 with a loose $40.00 → $330.00 and $110.00 (S13755-20509, TP S4); $100 + $100 finished on two days with a loose $25.01 → $112.50 and $112.51 (S13755-19935, TP Two Days).
+- Before "cannot be made": search the OTHER sessions' branches for the same shape of record (`git grep` on origin/claude/build-verification-setup-aieu36); the answer stood there since 26 Dec.
+**Lives in:** `build/technician-production-run/FINDINGS.md`.
+
+## L0991 — 2026-12-27 — Chris Ward's question page for Technician Production, and how to add a question and tell him
+**Tags:** #po-questions #slack #technician-production
+- The page is https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci (titled "Work order and schedule questions", ours): documents `questions/qNN` (n, area, story, title, stem, options with rec/why, context, where, held_cases, held_keys, pictures, waiting), his answers under `answers/<his id>/log`. The older page "Technician Production Questions" (6HCMHCFFWkU4b55BPe3gmh, 6 questions) is answered and closed.
+- Look at Production first (Rule 146), write the question with ArtifactData `set`, read it back, then the Slack message in his DM with `slack_as_him.py send U0ATN28NV71`, with the link and HOW MANY questions wait. Questions 32 and 33 were added on 27 Dec; 27 waits for Nikola.
+
+## L0992 — 2026-12-27 — A test site that answers "quick-login HTTP 403/302" is asleep, not signed out; and a wording change is checked against the writing session's step rules BEFORE it is shown
+**Tags:** #access #qa-site #wording #mistake-corrected
+- `Could not sign in … HTTP 403` on a test site while Staging still answers 200 with the same sign-in = the site sleeps; `node build/testing-tools/wake_branch.mjs <branch>` and one to two minutes.
+- Production has one session per user: two scripts at once with the same account throw each other out (empty answers); run them one after the other (`technician-production-run/e2e/run_prod.sh`).
+- My wording table of 27 Dec held steps with two actions ("Click the Date Range chip and click This month"), a "For example:" in the set-up and a title that no longer fitted: all against the writing session's rules (one action per step with one result). Read their step, set-up and title rules in full before showing him a wording (Rule 177), not only the words of the change.

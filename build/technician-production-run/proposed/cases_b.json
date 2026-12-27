@@ -1,0 +1,438 @@
+[
+ {
+  "id": "10006399",
+  "item": "587551",
+  "title": "The Totals row covers the whole range before every row loads",
+  "section": "11",
+  "refs": "SV-14146, S11-R5, S11-R4, KD-MTS-TOTALS",
+  "pre": [
+   "Sign in as \"TP-S11-4 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "TP-S11-4 Ana has more clock records this month than fit on the first screen of the table (for example 60), some on work orders and some internal, (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping)."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets.",
+   "Click the Date Range chip.",
+   "Click \"This month\".",
+   "Before scrolling, read the Totals row.",
+   "Scroll to the bottom of the table so every row loads."
+  ],
+  "exp": {
+   "1": [
+    "The profile menu opens."
+   ],
+   "2": [
+    "My Timesheets opens."
+   ],
+   "3": [
+    "The Date Range panel opens."
+   ],
+   "4": [
+    "The Date Range chip reads \"This month\"."
+   ],
+   "5": [
+    "Totals shows WO Hours, Internal Hours and Total Hours for the whole month. Total Hours equals WO Hours plus Internal Hours. The card's WO Hours equals the Totals WO Hours."
+   ],
+   "6": [
+    "The Totals figures do not change as more rows load."
+   ]
+  },
+  "pics": [
+   "ts-full-light-figure-56.png"
+  ]
+ },
+ {
+  "id": "10006411",
+  "item": "587563",
+  "title": "With only one date picked the card and table keep the last range",
+  "section": "11",
+  "refs": "SV-14146, S11-N3",
+  "pre": [
+   "Sign in as \"TP-S11-16 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a customer named \"TP-S11-16 Customer\".",
+   "Have work order 1 for \"TP-S11-16 Customer\" at this location with one approved line, \"TP-S11-16 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+   "TP-S11-16 Ana clocked into \"TP-S11-16 Line 1\" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "\"TP-S11-16 Line 1\" is marked Complete today.",
+   "TP-S11-16 Ana has no other clocked work this month."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets.",
+   "Click the Date Range chip.",
+   "Click \"This month\".",
+   "Click the Date Range chip.",
+   "Click one day of last month in the calendar.",
+   "Press Escape to close the panel."
+  ],
+  "exp": {
+   "1": [
+    "The profile menu opens."
+   ],
+   "2": [
+    "My Timesheets opens."
+   ],
+   "3": [
+    "The Date Range panel opens."
+   ],
+   "4": [
+    "WO Hours on the card and in the Totals row read 2.25."
+   ],
+   "5": [
+    "The Date Range panel opens."
+   ],
+   "6": [
+    "Nothing is applied: the card and the table still show this month."
+   ],
+   "7": [
+    "The Date Range chip still reads \"This month\".",
+    "WO Hours on the card and in the Totals row still read 2.25."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10008085",
+  "item": "771699",
+  "title": "A forgotten clock-out is listed as Not counted and left out of the totals",
+  "section": "11",
+  "refs": "SV-14146, S11-E1, S11-E1a",
+  "pre": [
+   "Sign in as \"TP-S11-22 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a customer named \"TP-S11-22 Customer\".",
+   "Have work order 1 for \"TP-S11-22 Customer\" at this location with one approved line, \"TP-S11-22 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Have work order 2 for \"TP-S11-22 Customer\" at this location with one approved line, \"TP-S11-22 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Prepare this case over two days of the same month.",
+   "TP-S11-22 Ana clocked into \"TP-S11-22 Line 1\" yesterday with Clock In in the top bar, and clocked out herself today with Clock Out in the top bar, at least 24 hours after clocking in.",
+   "Nobody edited that record: in Reports → Timesheet Activities it carries the \"Forgotten\" tag. Note its hours there (for example 25.50).",
+   "TP-S11-22 Ana clocked into \"TP-S11-22 Line 2\" yesterday, before that, for exactly 2.25 hours (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "TP-S11-22 Ana has no other clocked work this month."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets.",
+   "Click the Date Range chip.",
+   "Click \"This month\".",
+   "Point at the \"Forgotten\" tag."
+  ],
+  "exp": {
+   "1": [
+    "The profile menu opens."
+   ],
+   "2": [
+    "My Timesheets opens."
+   ],
+   "3": [
+    "The Date Range panel opens."
+   ],
+   "4": [
+    "The \"TP-S11-22 Line 1\" clock-in is listed with the \"Forgotten\" tag. Its hours are struck through, with \"Not counted\" under them.",
+    "WO Hours on the card and in the Totals row read 2.25: the forgotten hours are left out."
+   ],
+   "5": [
+    "A tooltip reads \"Forgotten clock-out: open more than 24 hours, not counted.\""
+   ]
+  },
+  "pics": [
+   "ts_forgotten.png"
+  ]
+ },
+ {
+  "id": "10008086",
+  "item": "771700",
+  "title": "A clock still open after 24 hours is listed as Not counted",
+  "section": "11",
+  "refs": "SV-14146, S11-E1, S11-E1a",
+  "pre": [
+   "Sign in as \"TP-S11-23 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a customer named \"TP-S11-23 Customer\".",
+   "Have work order 1 for \"TP-S11-23 Customer\" at this location with one approved line, \"TP-S11-23 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Have work order 2 for \"TP-S11-23 Customer\" at this location with one approved line, \"TP-S11-23 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Prepare this case over two days of the same month.",
+   "TP-S11-23 Ana clocked into \"TP-S11-23 Line 2\" for exactly 2.25 hours yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "After that, TP-S11-23 Ana clocked into \"TP-S11-23 Line 1\" yesterday, more than 24 hours ago, and has not clocked out.",
+   "TP-S11-23 Ana has no other clocked work this month."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets.",
+   "Click the Date Range chip.",
+   "Click \"This month\"."
+  ],
+  "exp": {
+   "1": [
+    "The profile menu opens."
+   ],
+   "2": [
+    "My Timesheets opens."
+   ],
+   "3": [
+    "The Date Range panel opens."
+   ],
+   "4": [
+    "The \"TP-S11-23 Line 1\" clock-in is listed with the \"Forgotten\" tag. Its hours are struck through, with \"Not counted\" under them.",
+    "WO Hours on the card and in the Totals row read 2.25."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10008094",
+  "item": "771713",
+  "title": "My Timesheets counts a 26-hour entry typed in by hand, with no tag",
+  "section": "11",
+  "refs": "SV-13757, SV-14146, S4-E2, S11-E1",
+  "pre": [
+   "Sign in as \"TP-S11-24 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a customer named \"TP-S11-24 Customer\".",
+   "Have work order 1 for \"TP-S11-24 Customer\" at this location with one approved line, \"TP-S11-24 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Prepare this case on the 4th of the month or later, so every time below falls in the same month.",
+   "In Reports → Timesheet Activities, a manager clicked New and typed in one entry for TP-S11-24 Ana on \"TP-S11-24 Line 1\" that starts at 8:00 AM two days ago and ends at 10:00 AM yesterday, 26.00 hours in all.",
+   "TP-S11-24 Ana has no other clocked work this month."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets.",
+   "Click the Date Range chip.",
+   "Click \"This month\"."
+  ],
+  "exp": {
+   "1": [
+    "The profile menu opens."
+   ],
+   "2": [
+    "My Timesheets opens."
+   ],
+   "3": [
+    "The Date Range panel opens."
+   ],
+   "4": [
+    "The \"TP-S11-24 Line 1\" entry is listed with no \"Forgotten\" tag. Its hours read 26.00, not struck through, with no \"Not counted\".",
+    "WO Hours on the card and in the Totals row read 26.00."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10008095",
+  "item": "771714",
+  "title": "My Timesheets counts a forgotten clock-out again once it is corrected",
+  "section": "11",
+  "refs": "SV-13757, SV-14146, S4-E2, S11-E1",
+  "pre": [
+   "Sign in as \"TP-S11-25 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a customer named \"TP-S11-25 Customer\".",
+   "Have work order 1 for \"TP-S11-25 Customer\" at this location with one approved line, \"TP-S11-25 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "Prepare this case on the 4th of the month or later, so every time below falls in the same month.",
+   "TP-S11-25 Ana clocked into \"TP-S11-25 Line 1\" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.",
+   "After that, in Reports → Timesheet Activities, a manager opened that entry with Edit timesheet and moved its Start one hour earlier, so it is now longer than before. Note its new hours there (for example 26.50).",
+   "TP-S11-25 Ana has no other clocked work this month."
+  ],
+  "steps": [
+   "Click your name at the top right.",
+   "Click My Timesheets.",
+   "Click the Date Range chip.",
+   "Click \"This month\"."
+  ],
+  "exp": {
+   "1": [
+    "The profile menu opens."
+   ],
+   "2": [
+    "My Timesheets opens."
+   ],
+   "3": [
+    "The Date Range panel opens."
+   ],
+   "4": [
+    "The \"TP-S11-25 Line 1\" entry is listed with no \"Forgotten\" tag. Its hours are not struck through and there is no \"Not counted\".",
+    "WO Hours on the card and in the Totals row read the new hours you noted."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10006395",
+  "item": "587547",
+  "title": "Below 1,024 px the filters become the mobile chip row",
+  "section": "10",
+  "refs": "SV-13763, S10-N1, OOS-PHONE",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a browser window about 900 px wide, in light mode."
+  ],
+  "steps": [
+   "Open the menu with the three-line icon at the top left.",
+   "Click Reports.",
+   "Click the small list icon beside the page title.",
+   "Click Technician Production in the Performance group."
+  ],
+  "exp": {
+   "1": [
+    "The menu opens."
+   ],
+   "2": [
+    "The Timesheet Activities report opens."
+   ],
+   "3": [
+    "The list of reports opens."
+   ],
+   "4": [
+    "The filters show as the mobile chip row under the tabs. The rest of the page keeps the desktop layout."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10006199",
+  "item": "587358",
+  "title": "The phone menu lists the Performance reports in the same order",
+  "section": "01",
+  "refs": "SV-13754, S1-R1",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a phone, or a browser window narrower than 600 px, so the app shows its phone menu.",
+   "Use an organization whose Reports menu lists Internal Work Orders."
+  ],
+  "steps": [
+   "Open the app's phone menu.",
+   "Open Reports in the phone menu.",
+   "Click the small list icon beside the page title."
+  ],
+  "exp": {
+   "1": [
+    "The phone menu opens."
+   ],
+   "2": [
+    "The Timesheet Activities report opens."
+   ],
+   "3": [
+    "The Performance group lists, top to bottom: \"Sales\", \"Technician Efficiency\", \"Technician Production\", \"Technician Utilization\", \"Advisor Analysis\", \"Shop Efficiency\", \"Work In Progress\", \"Sales By Customer\", \"Sales By Representative\", \"Internal Work Orders\"."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10006391",
+  "item": "587543",
+  "title": "The gap above the column headers is 24 px",
+  "section": "10",
+  "refs": "SV-13763, S10-R3",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab.",
+    "The gap between the last row of tabs and filters and the column headers is 24 px."
+   ]
+  },
+  "pics": [
+   "o_default.png"
+  ]
+ },
+ {
+  "id": "10008096",
+  "item": "771710",
+  "title": "Customers that differ only in an accent are not mixed when sorted",
+  "section": "07",
+  "refs": "SV-13760, S7-R19",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports'.",
+   "Work at the location \"TP X1\": click the name at the top right → the button under \"Change Location:\" → TP X1.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens, because the site refuses a second customer whose name differs only in an accent.",
+   "Technician \"TP-S7-28n Ana\".",
+   "Customers \"TP-S7-28n Jose Trucking\" and \"TP-S7-28n José Trucking\", each with two finished work order lines clocked by TP-S7-28n Ana.",
+   "All of them are dated Dec 26, 2026. The report opens on This month. If you run this test after December 2026, first click the Date chip and pick the choice that covers that day (Last month in January 2027, Last year later in 2027)."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S7-28n Ana row.",
+   "Click the Customer column header.",
+   "Click the Customer column header."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "Four lines show under that name."
+   ],
+   "4": [
+    "A to Z: both TP-S7-28n Jose Trucking lines come first, then both TP-S7-28n José Trucking lines."
+   ],
+   "5": [
+    "Z to A: both TP-S7-28n José Trucking lines come first, then both TP-S7-28n Jose Trucking lines."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10006229",
+  "item": "587387",
+  "title": "Completed counts lines never marked Complete on the invoice date",
+  "section": "03",
+  "refs": "SV-13756, S3-R5, S3-E1",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports'.",
+   "Work at the location \"Fort Worth Fleet Center\": click the name at the top right → the button under \"Change Location:\" → Fort Worth Fleet Center.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "The record below is already on the test site. Do not make it again and do not change it: such a job cannot be made on the screens any more.",
+   "Invoice S3-15213 of May 15, 2026 with two lines: \"Diag Cab Air\", marked Complete, and \"Change air filter\", never marked Complete."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click May 15, 2026 in the calendar.",
+   "Click May 15, 2026 again.",
+   "Click \"Apply\".",
+   "Click the chevron on the Donna Wilson row."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "The Date panel opens."
+   ],
+   "4": [
+    "The start date is set."
+   ],
+   "5": [
+    "The end date is set."
+   ],
+   "6": [
+    "The report shows May 15, 2026."
+   ],
+   "7": [
+    "\"Change air filter\" of S3-15213 is dated May 15 2026, the invoice date."
+   ]
+  },
+  "pics": [
+   "td_completed.png",
+   "td_invoiced.png"
+  ]
+ }
+]

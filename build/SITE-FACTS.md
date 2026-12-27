@@ -72,5 +72,6 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 - Sign-in: borrowed session cookies from the QA lead (stg_session.mjs, L0809); feature-gated pages need localStorage organization_features (L0748).
 
 ## Production — https://app.shopview.com
+- **27 Dec 2026 (L0992):** the test account signs in as administrator at Trucks Hill 2 (13 locations), one session at a time. No Technician Production there. Create Invoice is grey while a line is unfinished (sent directly: "Work order is not complete."); after invoicing no line can be changed or added. My Timesheets cuts a clock-in over midnight into one row per day.
 - **16 Dec 2026 20:06 UTC: build v26.50.2-1311e90.** Truck Hill 1 remits to itself ("To this address"); a new button-made modern invoice there (S1-1787) prints NO Remit Payment To (prod/pr16_remit_tothis.mjs, L0898). Sign-in: /tmp/shopview/prod-user.txt + prod-pass.txt (API /api/login).
 - Dummy data, CRUD allowed, no cleanup (Rule 107). No Bill To. Used for "same on production?" checks (Rules 121, 143, 146).

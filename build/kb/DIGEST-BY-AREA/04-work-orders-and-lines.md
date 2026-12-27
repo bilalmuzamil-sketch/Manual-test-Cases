@@ -7,9 +7,10 @@ tables in that script, never this file.
 
 **See also:** playbook §C. Work Orders · playbook §D. WO Lines · playbook "§Y — WORK ORDER LINES: EVERY STATUS AND EVERY OPERATION" · playbook "CREATE INVOICE IS GATED ON THE WORK ORDER BEING COMPLETE" · playbook "PROVEN: UI-driven WO seeding"
 
-## Facts (30)
+## Facts (31)
 
-- An invoiced work order with a line never marked Complete, and a labor fee that belongs to no line: states the app refuses to make today; look in the old records · A shop feature that only developers can switch on: in my own browser, add it to the answer of /api/organization/feature-flags (e2e/tests/32-own-switch); say so in the result and ask the QA lead whether it counts (Rule 171). (L0989 · 2026-12-27)
+- A labor fee that belongs to no line CAN be made (corrects L0989): fee on an extra $0.00 line, invoice the job, delete that line with "delete several lines" · Seen: $300 + $100 with a loose $40.00 → $330.00 and $110.00 (S13755-20509, TP S4); $100 + $100 finished on two days with a loose $25.01 → $112.50 and $112.51 (S13755-19935, TP Two Days). (L0990 · 2026-12-27; supersedes part of L0989)
+- An invoiced work order with a line never marked Complete, and a labor fee that belongs to no line: states the app refuses to make today; look in the old records · A shop feature that only developers can switch on: in my own browser, add it to the answer of /api/organization/feature-flags (e2e/tests/32-own-switch); say so in the result and ask the QA lead whether it counts (Rule 171). (L0989 · 2026-12-27; partly superseded by L0990 — read that first)
 - The New Line window opens AGAIN after it is closed quickly; run a corrected text literally before writing it · ST_LITERAL=1 makes the Ship To runner do only what the steps say; the notes name a window "no step so far mentions". (L0969 · 2026-12-25)
 - Hover box missing because the New Line window opens by itself, and other things that looked like a fault on a new version and were not · Not a fault, but a test step "looks as before" must say "then click an empty place on the page". (L0965 · 2026-12-25)
 - How to make a real No Charge work order, and the first switch-on of Internal Work Orders (L0951 · 2026-12-24)

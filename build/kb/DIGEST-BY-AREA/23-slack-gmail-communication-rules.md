@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** Rules 98, 99, 103, 134, 141, 151, 161 · build/testing-tools/plain_check.py · build/skills/07-PO-QUESTIONS.md
 
-## Facts (11)
+## Facts (12)
 
+- Chris Ward's question page for Technician Production, and how to add a question and tell him · Look at Production first (Rule 146), write the question with ArtifactData set, read it back, then the Slack message in his DM with slack_as_him.py send U0ATN28NV71, with the link and HOW MANY questions wait. (L0991 · 2026-12-27)
 - Stretching fixed pauses can hide a pop-up message; a window that opens by itself must be waited for, not checked once (L0923 · 2026-12-18)
 - Slack: give the exact message permalink (Rule 141 amendment); read the thread before saying a message is or is not there · Permalink of a reply = /archives/<C>/p<ts without dot>?thread_ts=<parent ts>&cid=<C>. (L0863 · 2026-12-15)
 - Rule 134: a question he can't follow is not a question; a reminder repeats the whole question · Three questions were first sent with context but then REMINDED as one-line recaps ("Should C368233 pass on the behaviours it describes?"); he answered "I understand none of your questions … always make a rule". (L0523 · 2026-10-22)
