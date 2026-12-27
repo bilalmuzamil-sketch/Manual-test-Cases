@@ -8,7 +8,7 @@
   "pre": [
    "Sign in as \"TP-S11-4 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
-   "TP-S11-4 Ana has more clock records this month than fit on the first screen of the table (for example 60), some on work orders and some internal, (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping)."
+   "TP-S11-4 Ana has more clock records this month than fit on the first screen of the table (for example 60), some on work orders and some internal, (Reports → Timesheet Activities → New, any length, no two records of one person overlapping)."
   ],
   "steps": [
    "Click your name at the top right.",
@@ -337,7 +337,7 @@
    ],
    "2": [
     "The \"Technician Production\" report opens on the Completed tab.",
-    "The gap between the last row of tabs and filters and the column headers is 24 px."
+    "The gap from the bottom of the filter chips to the top edge of the column header row is 24 px."
    ]
   },
   "pics": [
@@ -562,6 +562,195 @@
    "18": [
     "TP-S4-30a Ana reads Labor Earned $225.01, exactly the two lines plus the whole fee ($200.00 + $25.01).",
     "The two amounts you noted add up to $225.00, $225.01 or $225.02: at most one cent away."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10006469",
+  "item": "587616",
+  "title": "Design: Long names stay inside the filter panels",
+  "section": "13",
+  "refs": "SV-13758, S5-R8, S5-R12",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician whose name has spaces and is about 50 characters long, for example \"TP-D-42 Maximiliana Christobelle Montgomery-Featherstone\", and one whose name is about 40 characters with no spaces, for example \"TP-D-42-Bartholomewsonandersonvanderbilt\": both active staff members at this location with Time Clock on.",
+   "Have a customer named \"TP-D-42 R&D\" followed by a double quote, an apostrophe, a less-than sign, a greater-than sign and the words \"Fleet Services of the Northern Territories\" (about 60 characters).",
+   "Have work order 1 for that customer at this location with two approved lines, each Estimated time 1.00 hours and labor $100.00, one named with about 60 characters and no spaces, for example \"TP-D-42-ReplaceUpperRadiatorHoseAndClampsAtTheEngineSide\".",
+   "Each long-named technician clocked into one of the lines for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart); both lines are marked Complete today.",
+   "Have a labor rate named \"TP-D-42 Northern Territories heavy duty fleet rate long\" at $100.00 per hour at this location.",
+   "Make sure one of the two lines carries that labor rate."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Technician chip.",
+   "Press Escape to close the panel.",
+   "Click the Labor Rate chip."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "Each long technician name wraps inside its own row or is cut with three dots; no name runs past the panel edge or over the next row, and every checkbox is still visible."
+   ],
+   "4": [
+    "The panel closes."
+   ],
+   "5": [
+    "The long labor rate name wraps inside its own row or is cut with three dots, inside the panel."
+   ]
+  },
+  "pics": [
+   "fl_tech.png",
+   "fl_rate.png"
+  ]
+ },
+ {
+  "id": "10006259",
+  "item": "587415",
+  "title": "Parts Earned does not change when the work order is invoiced",
+  "section": "04",
+  "refs": "SV-13757, S4-R16, S4-R17",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'See Financial Data' and 'Invoicing & payments → Create & Edit', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S4-16 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-16 Customer\".",
+   "Have work order 1 for \"TP-S4-16 Customer\" at this location with one approved line, \"TP-S4-16 Line 1\": Estimated time 1.00 hours, no labor, and 2 of one part at a sell price of $50.00 each.",
+   "A $10.00 part discount and a $5.00 part fee are put on that part.",
+   "TP-S4-16 Ana clocked into \"TP-S4-16 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "\"TP-S4-16 Line 1\" is marked Complete today.",
+   "If the Finance tab of work order 1 shows \"Mark Reviewed\", it is clicked. Work order 1 is not invoiced yet.",
+   "Have work order 1 open in a second browser tab."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S4-16 Ana row.",
+   "Switch to the second tab.",
+   "Open the Finance tab.",
+   "Click \"Create Invoice\".",
+   "If a \"New Customer Payment\" window opens, leave it open.",
+   "Wait 30 seconds.",
+   "Go back to the report tab.",
+   "Reload the page.",
+   "Click the chevron on the TP-S4-16 Ana row.",
+   "Click the Invoiced tab."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "\"TP-S4-16 Line 1\" reads Parts Earned $90.00 (2 × $50.00, plus 2 × $5.00, less 2 × $10.00)."
+   ],
+   "4": [
+    "Work order 1 shows."
+   ],
+   "5": [
+    "The Finance tab opens."
+   ],
+   "6": [
+    "Work order 1 is invoiced."
+   ],
+   "7": [
+    "Work order 1 stays invoiced. Closing that window with the X would take the invoice back."
+   ],
+   "8": [
+    "30 seconds have passed."
+   ],
+   "9": [
+    "The report shows."
+   ],
+   "10": [
+    "The report shows on Completed."
+   ],
+   "11": [
+    "\"TP-S4-16 Line 1\" still reads Parts Earned $90.00 on Completed."
+   ],
+   "12": [
+    "On Invoiced, TP-S4-16 Ana's Parts Invoiced reads $90.00."
+   ]
+  },
+  "pics": []
+ },
+ {
+  "id": "10008056",
+  "item": "742101",
+  "title": "A part fee on one line stays on that line once it is invoiced",
+  "section": "04",
+  "refs": "SV-13757, S4-R15, S4-R17, S4-E9",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'See Financial Data' and 'Invoicing & payments → Create & Edit', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S4-29 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-29 Customer\".",
+   "Have work order 1 for \"TP-S4-29 Customer\" at this location with two approved lines: \"TP-S4-29 Line A\" (Estimated time 1.00 hours, no labor, parts $300.00) and \"TP-S4-29 Line B\" (Estimated time 1.00 hours, no labor, parts $100.00).",
+   "TP-S4-29 Ana clocked into each line for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+   "\"TP-S4-29 Line A\" and \"TP-S4-29 Line B\" are marked Complete today.",
+   "A $25.00 part fee is put on \"TP-S4-29 Line A\"'s part.",
+   "If the Finance tab of work order 1 shows \"Mark Reviewed\", it is clicked. Work order 1 is not invoiced yet.",
+   "Have work order 1 open in a second browser tab."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S4-29 Ana row.",
+   "Switch to the second tab.",
+   "Open the Finance tab.",
+   "Click \"Create Invoice\".",
+   "If a \"New Customer Payment\" window opens, leave it open.",
+   "Wait 30 seconds.",
+   "Go back to the report tab.",
+   "Click the Invoiced tab.",
+   "Reload the page.",
+   "Click the chevron on the TP-S4-29 Ana row."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "\"TP-S4-29 Line A\" reads Parts Earned $325.00 ($300.00 plus its own $25.00 fee) and \"TP-S4-29 Line B\" reads $100.00."
+   ],
+   "4": [
+    "Work order 1 shows."
+   ],
+   "5": [
+    "The Finance tab opens."
+   ],
+   "6": [
+    "Work order 1 is invoiced."
+   ],
+   "7": [
+    "Work order 1 stays invoiced. Closing that window with the X would take the invoice back."
+   ],
+   "8": [
+    "30 seconds have passed."
+   ],
+   "9": [
+    "The report shows."
+   ],
+   "10": [
+    "The Invoiced tab shows."
+   ],
+   "11": [
+    "The Invoiced tab shows again with the new invoice."
+   ],
+   "12": [
+    "\"TP-S4-29 Line A\" reads Parts Invoiced $325.00 and \"TP-S4-29 Line B\" reads $100.00."
    ]
   },
   "pics": []

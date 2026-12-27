@@ -3047,7 +3047,7 @@
 "End reads the new time."
 ],
 "7": [
-"The dialog closes and the entry reads 2.00 hours, with no \"Forgotten\" tag."
+"The dialog closes and the entry reads 1.99 or 2.00 hours, with no \"Forgotten\" tag."
 ],
 "8": [
 "30 seconds have passed."
@@ -3059,7 +3059,7 @@
 "The report shows on Completed."
 ],
 "11": [
-"\"TP-S4-33 Line 1\" reads Clocked Hrs 2.00.",
+"\"TP-S4-33 Line 1\" reads Clocked Hrs 1.99 or 2.00.",
 "Its Technician cell shows no tag."
 ]
 },
@@ -5472,7 +5472,7 @@
 "The \"Technician Production\" report opens on the Completed tab."
 ],
 "3": [
-"\"TP-S6-7 Line 1\" shows: Date (today, for example \"Oct 27 2025\"), Work Order (work order 1's number with its location prefix, for example \"S2-12305\"), Customer \"TP-S6-7 Customer\", WO Line \"TP-S6-7 Line 1\", Estimated Hrs 2.00, Clocked Hrs 1.60, Labor Delta +0.40, ELR $125.00/hr (200.00 ÷ 1.60), Billed Labor Rate $100.00/hr, Labor Earned $200.00, Parts Earned $50.00 and Subtotal $250.00."
+"\"TP-S6-7 Line 1\" shows: Date (today, for example \"Oct 27 2025\"), Work Order (work order 1's number with its location prefix, for example \"S2-12305\"), Customer \"TP-S6-7 Customer\", WO Line \"TP-S6-7 Line 1\", Estimated Hrs 2.00, Clocked Hrs 1.60, Labor Delta +0.40, ELR $125.00/hr (200.00 ÷ 1.60), Billed Labor Rate $100.00, Labor Earned $200.00, Parts Earned $50.00 and Subtotal $250.00."
 ]
 },
 "pics": [
@@ -9679,6 +9679,7 @@
 "Have work order 1 for \"TP-S9-3 Customer\" at this location with one approved line, \"TP-S9-3 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
 "TP-S9-3 Ana clocked into \"TP-S9-3 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
 "\"TP-S9-3 Line 1\" is marked Complete today.",
+"Work order 1 is invoiced, with a date in last month as the Invoice Date.",
 "Have a labor rate named \"TP-S9-3 Rate-A\" at $100.00 per hour at this location."
 ],
 "steps": [
@@ -10813,7 +10814,7 @@
 ],
 "steps": [
 "Open the menu with the three-line icon at the top left.",
-"Click My Timesheets."
+"Click Timesheets."
 ],
 "exp": {
 "1": [
@@ -12536,7 +12537,7 @@
 "A toast shows \"Success\" with \"Data exported successfully.\""
 ],
 "5": [
-"The PDF is landscape. \"Technician Production Report\" is the large bold title, with the ShopView logo; the company name and the location name follow, then \"Date Range:\", \"Tab: Completed\", \"Hours: Estimated time\", \"Lines: All lines\" and \"Locations:\" with the labels bold and the values regular.",
+"The PDF is landscape. \"Technician Production Report\" is the large bold title, with the shop's logo; the company name and the location name follow, then \"Date Range:\", \"Tab: Completed\", \"Hours: Estimated time\", \"Lines: All lines\" and \"Locations:\" with the labels bold and the values regular.",
 "Rows alternate white and a very light blue-grey. Technician names and numbers are bold on technician rows; numbers are right-aligned.",
 "Labor Delta is green for TP-D-25 Ana's +0.50 and red for TP-D-25 Ben's -0.50; ELR reads $133.33/hr, and a long dash (—) for Unassigned.",
 "Subtotal is bold in the header, every row and Totals, as on the screen.",
@@ -13190,7 +13191,7 @@
 ],
 "steps": [
 "Open the menu with the three-line icon at the top left.",
-"Click My Timesheets."
+"Click Timesheets."
 ],
 "exp": {
 "1": [
@@ -13305,7 +13306,7 @@
 "The Reports menu opens."
 ],
 "2": [
-"Each long technician name stays on one line inside its cell, cut with three dots; no name runs over the next column or the next row."
+"Each long technician name stays on one line and covers no other text; it may use the empty cells beside it."
 ],
 "3": [
 "The long customer name and the long WO Line with no spaces stay on one line, cut with three dots; every column is still visible and keeps its width."

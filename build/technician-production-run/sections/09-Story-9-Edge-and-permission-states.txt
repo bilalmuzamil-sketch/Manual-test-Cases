@@ -1,4 +1,4 @@
-##### 10006380 [Untested] The empty state offers Clear all filters when a filter is narrowed   (SV-13762, S9-R1, S9-R2, MSG-1)
+##### 10006380 [Passed] The empty state offers Clear all filters when a filter is narrowed   (SV-13762, S9-R1, S9-R2, MSG-1)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -31,7 +31,7 @@ Step 5:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006381 [Untested] The empty state has no Clear all filters when only the date differs   (SV-13762, S9-R2)
+##### 10006381 [Passed] The empty state has no Clear all filters when only the date differs   (SV-13762, S9-R2)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -74,6 +74,7 @@ PRE:
  - Have work order 1 for "TP-S9-3 Customer" at this location with one approved line, "TP-S9-3 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
  - TP-S9-3 Ana clocked into "TP-S9-3 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
  - "TP-S9-3 Line 1" is marked Complete today.
+ - Work order 1 is invoiced, with a date in last month as the Invoice Date.
  - Have a labor rate named "TP-S9-3 Rate-A" at $100.00 per hour at this location.
 STEPS:
 - Click Reports in the top menu.
@@ -138,7 +139,7 @@ Step 19:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006383 [Untested] Work at a location the user cannot access never shows   (SV-13762, S9-R4)
+##### 10006383 [Passed] Work at a location the user cannot access never shows   (SV-13762, S9-R4)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at TP-S9-4 Location-A only.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -165,7 +166,7 @@ Step 5:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006384 [Untested] Switching location in the top bar keeps the tab and every filter   (SV-13762, S9-R5)
+##### 10006384 [Passed] Switching location in the top bar keeps the tab and every filter   (SV-13762, S9-R5)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S9-5 Location-A and TP-S9-5 Location-B.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -206,7 +207,7 @@ Step 9:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006385 [Untested] A deselected technician stays deselected after a location switch   (SV-13762, S9-R6)
+##### 10006385 [Passed] A deselected technician stays deselected after a location switch   (SV-13762, S9-R6)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S9-6 Location-A and TP-S9-6 Location-B.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -242,7 +243,7 @@ Step 8:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006386 [Untested] While the report loads the previous rows stay on screen   (SV-13762, S9-R7)
+##### 10006386 [Passed] While the report loads the previous rows stay on screen   (SV-13762, S9-R7)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -324,7 +325,7 @@ Step 14:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10006387 [Untested] A date range over one year sent in a link is refused   (SV-13762, S9-N2, MSG-8)
+##### 10006387 [Passed] A date range over one year sent in a link is refused   (SV-13762, S9-N2, MSG-8)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -363,7 +364,7 @@ Step 10:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10008065 [Untested] Clicking Invoiced then Completed quickly ends on the Completed rows   (SV-13762, SV-13756, S9-R7, S3-R4, S3-R3)
+##### 10008065 [Passed] Clicking Invoiced then Completed quickly ends on the Completed rows   (SV-13762, SV-13756, S9-R7, S3-R4, S3-R3)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -401,7 +402,7 @@ Step 7:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10008151 [Untested] With Technician Production switched off, the report cannot be found or opened   (SV-12778, SV-13754, S1-R1)
+##### 10008151 [Passed] With Technician Production switched off, the report cannot be found or opened   (SV-12778, SV-13754, S1-R1)
 PRE:
 - Sign in as the administrator of a second organization, made as below; its role Admin has 'Page Access → Reports'.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
