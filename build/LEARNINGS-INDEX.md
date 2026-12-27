@@ -64,6 +64,9 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Editing a description can drop pictures: list them before, compare after (L-03) → `build/APP-ACTIONS-PLAYBOOK.md` "Jira description edits that keep images".
 
 ## The app, for steps and set-up
+
+- Deleting a technician before Technician Production is released also removes them from every line's technician list (shared line: only the others stay stored; screen still shows "Deleted user"; a line only they had shows "Unassigned"). Making such lines by script, and what Complete asks (tech story, then VIN/Serial #) → `build/technician-production/staging-records-2026-12-27/S4-E5b-DRAFTS-AND-QUESTION-34.md` and `make1.mjs`, `make2.mjs`, `make3.mjs`, `del.mjs` there. Work order page address: `/workorders/<id>/lines`.
+- When a draft's expected result depends on something deleted or stored earlier, check in the code what the current version keeps before writing it → same file.
 - On a QA site a lost internet connection shows "QA env is sleeping" and leaves the page, so a "cannot load" or Retry test runs on staging (code, app/src/boot/axios.ts, 26 Dec 2026) → `build/technician-production/source-check-2026-12-27/SOURCE-CHECK.md`.
 - A feature with an on/off switch is on per organization: a new organization made with /register does not have it, so a test that makes one must say the switch is on there → same file.
 - A forgotten clock-out (open 24 hours or more): how to make one that keeps its "Forgotten" mark; editing its times clears it → `build/APP-ACTIONS-PLAYBOOK.md` "Forgotten clock-outs".

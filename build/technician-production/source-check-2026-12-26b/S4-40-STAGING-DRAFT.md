@@ -1,3 +1,5 @@
+**REPLACED 27 Dec 2026 by `staging-records-2026-12-27/S4-E5b-DRAFTS-AND-QUESTION-34.md` (records made; expected result waits for question 34).**
+
 # Draft S4-40 (staging, PRD v38 S4-E5b), NOT in TMS. Waits for the staging record: the staging sign-in expired (27 Dec 2026).
 
 Title: A technician deleted before the release keeps their share of an open line
