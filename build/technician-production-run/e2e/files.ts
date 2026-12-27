@@ -3,7 +3,7 @@ import type { Ctx } from './steps.js'; import * as E from './engine.js'; import 
 const V = (b: boolean, seen: string): Verdict => ({ st: b ? 'ok' : 'fail', seen }); const q = (s: string) => [...s.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 export const pdfText = (f: string) => execFileSync('pdftotext', ['-layout', f, '-']).toString();
 export function pdfShot(f: string, out: string, who = '') { let pg = '1'; if (who) { const T = execFileSync('pdftotext', ['-layout', f, '-']).toString().split('\f'); const k = T.findIndex((t) => t.includes(who)); if (k > 0) pg = String(k + 1); } const base = out.replace(/\.png$/, ''); execFileSync('pdftoppm', ['-png', '-r', '130', '-f', pg, '-l', pg, '-singlefile', f, base]); return out; }
-const land = (f: string) => { const o = execFileSync('pdftoppm', ['-r', '20', '-f', pg, '-l', pg, '-singlefile', f]); const [w, h] = o.toString('latin1').split('\n')[1].split(' ').map(Number); return w > h; };
+const land = (f: string) => { const o = execFileSync('pdftoppm', ['-r', '20', '-f', '1', '-l', '1', '-singlefile', f]); const [w, h] = o.toString('latin1').split('\n')[1].split(' ').map(Number); return w > h; };
 export type Csv = { head: string[][]; cols: string[]; rows: string[][]; at: (r: string[], c: string) => string };
 export function readCsv(f: string): Csv { const R = E.csv(f); const h = R.findIndex((r) => r[0] === 'Technician'); const cols = R[h] || []; return { head: R.slice(0, h).filter((r) => r.join('').trim()), cols, rows: R.slice(h + 1).filter((r) => r.join('').trim()), at: (r, c) => r[cols.indexOf(c)] }; }
 const plain = (v = '') => (v === '—' ? '' : v.replace(/[$,()]/g, '').replace(/\/hr$/, '')); const M = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec']; void M;

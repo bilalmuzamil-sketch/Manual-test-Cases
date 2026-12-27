@@ -1405,7 +1405,7 @@ Step 9:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10008079 [Untested] A technician who appears after a Lines change comes in unselected   (SV-13758, S5-E1)
+##### 10008079 [Passed] A technician who appears after a Lines change comes in unselected   (SV-13758, S5-E1)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -1478,7 +1478,7 @@ Step 3:
 Last checked against build v26.50.1-9c5014a (QA site sv13755) on 12/25/2026.
 AUTOMATION: HOLD - retired on 12/25/2026 (QA lead): no screen can make a labor rate for the whole organization, and C10006290 checks the same rule
 
-##### 10008162 [Untested] A technician left selected is still selected after leaving the list   (SV-13758, S5-E1)
+##### 10008162 [Passed] A technician left selected is still selected after leaving the list   (SV-13758, S5-E1)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -1526,7 +1526,7 @@ Step 12:
  - TP-S5-48 Ben is not selected.
 AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 27 Dec 2026)
 
-##### 10008163 [Untested] After opening a filtered link, a technician new to the list comes in unselected   (SV-13758, S5-E1a, S5-E1)
+##### 10008163 [Passed] After opening a filtered link, a technician new to the list comes in unselected   (SV-13758, S5-E1a, S5-E1)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -1584,3 +1584,71 @@ Step 15:
  - TP-S5-49 Ana is still selected.
  - TP-S5-49 Ben is not selected.
 AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 27 Dec 2026)
+
+##### 10008169 [Untested] The report loads with only one labor rate selected from a long list   (SV-13758, SV-15044, S5-R15, S5-R21)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Use a shop with at least 140 labor rates in the Labor Rate list of this report (for example the main test shop on the QA site, which had 141 on 12/27/2026).
+ - Have a technician "TP-S5-50 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S5-50 Customer".
+ - Have a labor rate named "TP-S5-50 Rate-A" at $100.00 per hour at this location.
+ - Have a labor rate named "TP-S5-50 Rate-B" at $150.00 per hour at this location.
+ - Have work order 1 for "TP-S5-50 Customer" at this location with one approved line, "TP-S5-50 Line 1", on labor rate TP-S5-50 Rate-A: Estimated time 1.00 hours, labor $100.00 and no parts. TP-S5-50 Ana is assigned to it, nobody clocks into it, and it is marked Complete today.
+ - Have work order 2 for "TP-S5-50 Customer" at this location with one approved line, "TP-S5-50 Line 2", on labor rate TP-S5-50 Rate-B: Estimated time 1.00 hours, labor $150.00 and no parts. TP-S5-50 Ana is assigned to it, nobody clocks into it, and it is marked Complete today.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Labor Rate chip.
+ - Click "Select all" to untick every labor rate.
+ - Type "TP-S5-50 Rate-A" in "Search labor rates".
+ - Tick TP-S5-50 Rate-A.
+ - Press Escape to close the panel.
+ - Click the chevron on the TP-S5-50 Ana row.
+ - Reload the page.
+ - Copy the page link from the address bar.
+ - Open a new browser tab.
+ - Paste the copied link into its address bar.
+ - Press Enter.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open the downloaded file.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+ - TP-S5-50 Ana reads Labor Earned $250.00.
+Step 3:
+ - The Labor Rate panel opens. Every labor rate is selected.
+Step 4:
+ - No labor rate is selected.
+Step 5:
+ - TP-S5-50 Rate-A is in the list.
+Step 6:
+ - Only TP-S5-50 Rate-A is selected.
+Step 7:
+ - The report loads: TP-S5-50 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00.
+ - No message says the report could not be loaded.
+Step 8:
+ - "TP-S5-50 Line 1" is listed. "TP-S5-50 Line 2" is not.
+Step 9:
+ - The report loads again, not an error page.
+ - Only TP-S5-50 Rate-A is selected in the Labor Rate filter. TP-S5-50 Ana reads Labor Earned $100.00.
+Step 10:
+ - The link is copied.
+Step 11:
+ - The new tab is empty.
+Step 12:
+ - The copied link is in the address bar.
+Step 13:
+ - The report loads, not an error page.
+ - Only TP-S5-50 Rate-A is selected in the Labor Rate filter. TP-S5-50 Ana reads Labor Earned $100.00.
+Step 14:
+ - The menu opens.
+Step 15:
+ - A CSV downloads.
+Step 16:
+ - The "Labor Rates:" line names TP-S5-50 Rate-A only.
+ - The TP-S5-50 Ana row has Labor Earned $100.00.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026

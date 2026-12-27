@@ -827,3 +827,10 @@
 - The first click on the running time in the top bar opens the work order, the second opens the clock-out window; after Clock Out you stay on the work order, so "Reload the page" never brings My Timesheets back.
 - A clock-in over midnight: running = one row with yesterday's date and the whole time, also with Date Range Today (Totals count only today's part); after the clock-out one row per day inside the chosen range (6:00 PM to 11:59 PM reads 6.00).
 - Proposing words: the writing session wants ONE action per step with one result each. Check `case_edit_guard.py lanes "one action per step"` before drafting, not after.
+
+## L0997 — 2026-12-27 — Retesting a fixed report filter: what to cover, and the location list that draws only 30 names
+**Tags:** #retest #reports #filters #scripts #locations
+- SV-15044 (one labor rate ticked in a long list) was fixed by packing the unticked ids into one short value, in the page address, the report's reads, the lines' reads and the downloads. A retest of such a change covers: the ticket's own steps; a value WITH lines (that one alone + all the others = everything, to the cent); reload; the link in a second tab; two long filters together; both tabs; one technician opened; the downloads; links of the old form; and the earlier filter and download tests once more (82, about 25 minutes in 5 lanes). Script `technician-production-run/e2e/tests/53-one-rate-fixed` (PART=steps, lines, both, old, expand).
+- Name at the top right, Change Location: the list draws 30 names at a time. With more locations a script must scroll the list (steps.ts `switchOnce`). With two sessions of the same user open, the field can show another location than the top bar, and picking the shown one changes nothing.
+- A name in a downloaded PDF can wrap ("TP-" / "S8-10m Rate-B"): join the lines before saying it is missing.
+- `testing-tools/qa_pass_ticket.py <spec.json>` passes a ticket in one go (comment with pictures, Testing QA, QA Complete, label, QA Assignee).

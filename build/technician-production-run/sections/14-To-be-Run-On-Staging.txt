@@ -394,7 +394,7 @@ Step 3:
  - None of them still has a loading indicator.
 AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
 
-##### 10008165 [Untested] A technician deleted before the release keeps their share of a shared line   (SV-13757, S4-E5b)
+##### 10008165 [Untested] A technician deleted before the release leaves a shared line to the others   (SV-13757, S4-E5b)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging and switched on for that shop.
  - Switch to the location "Staging Heavy Duty - 9919".
@@ -417,7 +417,7 @@ STEPS:
  - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
  - Click the chevron on the TP-S4-40 Ana row.
- - Click the chevron on the "Deleted technician" row.
+ - If there is a "Deleted technician" row, click its chevron.
 EXPECTED:
 Step 1:
  - The work order of "TP-S4-40 Customer" opens with one line, "TP-S4-40 Line 1".
@@ -432,12 +432,12 @@ Step 5:
 Step 6:
  - The Reports menu opens.
 Step 7:
- - There is a TP-S4-40 Ana row and a "Deleted technician" row.
+ - TP-S4-40 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it.
 Step 8:
- - "TP-S4-40 Line 1" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the "Not clocked" tag.
+ - "TP-S4-40 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
 Step 9:
- - "TP-S4-40 Line 1" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the "Not clocked" tag.
-AUTOMATION: HOLD - waiting for Chris Ward's answer to question 34 (27 Dec 2026)
+ - "TP-S4-40 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
 
 ##### 10008166 [Untested] A line only a technician deleted before the release had stays with them   (SV-13757, S4-E5b)
 PRE:
@@ -482,4 +482,94 @@ Step 8:
  - "TP-S4-41 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
 Step 9:
  - "TP-S4-41 Line 1" is not listed under it.
-AUTOMATION: HOLD - waiting for Chris Ward's answer to question 34 (27 Dec 2026)
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+##### 10008167 [Untested] A finished shared line goes to the others when one was deleted before release   (SV-13757, S4-E5b)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.
+ - Switch to the location "Staging Heavy Duty - 9919".
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Work order S2-55003 is already on staging. Do not make it again: it had to be made while staging did not have this feature. It has one approved line, "TP-S4-42 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - "TP-S4-42 Line 1" was assigned to TP-S4-42 Ana first and then TP-S4-42 Dan. Nobody clocked into it. It was marked Complete on 12/27/2026 (the date at this location, time zone America/Edmonton, Mountain Time).
+ - Later on 12/27/2026, when staging did not have this feature yet, the staff record of TP-S4-42 Dan was deleted. The two attached pictures show the work order with him and without him.
+ - Do not edit, reopen or invoice work order S2-55003, and do not clock into its line.
+Attached pictures
+before-S2-55003-work-order.png
+[img]
+after-S2-55003-work-order.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - With the arrows beside the month and the year, show December 2026 in the calendar.
+ - In the calendar, click December 26.
+ - In the calendar, click December 27.
+ - Click "Apply".
+ - Click the chevron on the TP-S4-42 Ana row.
+ - If there is a "Deleted technician" row, click its chevron.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The calendar shows December 2026.
+Step 5:
+ - The start date is set.
+Step 6:
+ - The end date is set.
+Step 7:
+ - TP-S4-42 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it.
+Step 8:
+ - "TP-S4-42 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+Step 9:
+ - "TP-S4-42 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+##### 10008168 [Untested] A finished line only a technician deleted before release had stays with them   (SV-13757, S4-E5b)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.
+ - Switch to the location "Staging Heavy Duty - 9919".
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Work order S2-55004 is already on staging. Do not make it again: it had to be made while staging did not have this feature. It has one approved line, "TP-S4-43 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+ - "TP-S4-43 Line 1" was assigned to TP-S4-43 Dan only. Nobody clocked into it. It was marked Complete on 12/27/2026 (the date at this location, time zone America/Edmonton, Mountain Time).
+ - Later on 12/27/2026, when staging did not have this feature yet, the staff record of TP-S4-43 Dan was deleted. The two attached pictures show the work order with him and without him.
+ - Do not edit, reopen or invoice work order S2-55004, and do not clock into its line.
+Attached pictures
+before-S2-55004-work-order.png
+[img]
+after-S2-55004-work-order.png
+[img]
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Click the Date chip.
+ - With the arrows beside the month and the year, show December 2026 in the calendar.
+ - In the calendar, click December 26.
+ - In the calendar, click December 27.
+ - Click "Apply".
+ - Click the chevron on the "Deleted technician" row.
+ - If there is an "Unassigned" row, click its chevron.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - The "Technician Production" report opens on the Completed tab.
+Step 3:
+ - The Date panel opens.
+Step 4:
+ - The calendar shows December 2026.
+Step 5:
+ - The start date is set.
+Step 6:
+ - The end date is set.
+Step 7:
+ - There is a "Deleted technician" row.
+Step 8:
+ - "TP-S4-43 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+Step 9:
+ - "TP-S4-43 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
