@@ -1,4 +1,4 @@
-# Sales by Technician: proposals after PRD v41, plan v9 and QA version bf6f0e9 (27 Dec 2026). NOT in TMS: waits for the QA lead's yes.
+# Sales by Technician: proposals after PRD v41, plan v9 and QA version bf6f0e9 (27 Dec 2026). Approved and written to TMS 27 Dec 2026, except item 3: the other session passed those three first, left as they are.
 Read: PRD v41 and plan v9 in full against v40 and v8 (sources/*-diff-*). Code 5a5b6fa -> bf6f0e9: 8cf771d1644 (Technician filter), c8476c31d6b, a4df9c9698b, 944061f555e (SV-15044). Staging 1bf66b8 does not have the feature yet.
 1. C10008165 (S4-40): expected becomes Ana 2.00 / $200.00 with "Not clocked"; the line is not under "Deleted technician"; new title; HOLD off.
 2. C10008166 (S4-41): expected stays; HOLD off.

@@ -22627,7 +22627,7 @@
   "key": "S4-40",
   "action": "create",
   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
-  "title": "A technician deleted before the release keeps their share of a shared line",
+  "title": "A technician deleted before the release leaves a shared line to the others",
   "preconditions": [
    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging and switched on for that shop.",
    "Switch to the location \"Staging Heavy Duty - 9919\".",
@@ -22646,7 +22646,7 @@
    "Click Reports in the top menu.",
    "Click Technician Production in the Performance group.",
    "Click the chevron on the TP-S4-40 Ana row.",
-   "Click the chevron on the \"Deleted technician\" row."
+   "If there is a \"Deleted technician\" row, click its chevron."
   ],
   "expected": [
    {
@@ -22688,23 +22688,23 @@
    {
     "step": 7,
     "results": [
-     "There is a TP-S4-40 Ana row and a \"Deleted technician\" row."
+     "TP-S4-40 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it."
     ]
    },
    {
     "step": 8,
     "results": [
-     "\"TP-S4-40 Line 1\" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the \"Not clocked\" tag."
+     "\"TP-S4-40 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
     ]
    },
    {
     "step": 9,
     "results": [
-     "\"TP-S4-40 Line 1\" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the \"Not clocked\" tag."
+     "\"TP-S4-40 Line 1\" is not listed under it."
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting for Chris Ward's answer to question 34 (27 Dec 2026)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
   "refs": "SV-13757, S4-E5b",
   "pictures": [
    "build/technician-production/staging-records-2026-12-27/before-S2-54998-work-order.png",
@@ -22713,7 +22713,7 @@
   "basis": [
    "S4-E5b"
   ],
-  "held": true
+  "held": false
  },
  {
   "key": "S4-41",
@@ -22796,7 +22796,7 @@
     ]
    }
   ],
-  "automation": "AUTOMATION: HOLD - waiting for Chris Ward's answer to question 34 (27 Dec 2026)",
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
   "refs": "SV-13757, S4-E5b",
   "pictures": [
    "build/technician-production/staging-records-2026-12-27/before-S2-55000-work-order.png",
@@ -22805,6 +22805,336 @@
   "basis": [
    "S4-E5b"
   ],
-  "held": true
+  "held": false
+ },
+ {
+  "key": "S4-42",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "A finished shared line goes to the others when one was deleted before release",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.",
+   "Switch to the location \"Staging Heavy Duty - 9919\".",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Work order S2-55003 is already on staging. Do not make it again: it had to be made while staging did not have this feature. It has one approved line, \"TP-S4-42 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+   "\"TP-S4-42 Line 1\" was assigned to TP-S4-42 Ana first and then TP-S4-42 Dan. Nobody clocked into it. It was marked Complete on 12/27/2026 (the date at this location, time zone America/Edmonton, Mountain Time).",
+   "Later on 12/27/2026, when staging did not have this feature yet, the staff record of TP-S4-42 Dan was deleted. The two attached pictures show the work order with him and without him.",
+   "Do not edit, reopen or invoice work order S2-55003, and do not clock into its line."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "With the arrows beside the month and the year, show December 2026 in the calendar.",
+   "In the calendar, click December 26.",
+   "In the calendar, click December 27.",
+   "Click \"Apply\".",
+   "Click the chevron on the TP-S4-42 Ana row.",
+   "If there is a \"Deleted technician\" row, click its chevron."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The calendar shows December 2026."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The start date is set."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The end date is set."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "TP-S4-42 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"TP-S4-42 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"TP-S4-42 Line 1\" is not listed under it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+  "refs": "SV-13757, S4-E5b",
+  "pictures": [
+   "build/technician-production/staging-records-2026-12-27/before-S2-55003-work-order.png",
+   "build/technician-production/staging-records-2026-12-27/after-S2-55003-work-order.png"
+  ],
+  "basis": [
+   "S4-E5b"
+  ],
+  "held": false
+ },
+ {
+  "key": "S4-43",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "A finished line only a technician deleted before release had stays with them",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging and switched on for that shop.",
+   "Switch to the location \"Staging Heavy Duty - 9919\".",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Work order S2-55004 is already on staging. Do not make it again: it had to be made while staging did not have this feature. It has one approved line, \"TP-S4-43 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+   "\"TP-S4-43 Line 1\" was assigned to TP-S4-43 Dan only. Nobody clocked into it. It was marked Complete on 12/27/2026 (the date at this location, time zone America/Edmonton, Mountain Time).",
+   "Later on 12/27/2026, when staging did not have this feature yet, the staff record of TP-S4-43 Dan was deleted. The two attached pictures show the work order with him and without him.",
+   "Do not edit, reopen or invoice work order S2-55004, and do not clock into its line."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "With the arrows beside the month and the year, show December 2026 in the calendar.",
+   "In the calendar, click December 26.",
+   "In the calendar, click December 27.",
+   "Click \"Apply\".",
+   "Click the chevron on the \"Deleted technician\" row.",
+   "If there is an \"Unassigned\" row, click its chevron."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The calendar shows December 2026."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The start date is set."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The end date is set."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "There is a \"Deleted technician\" row."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"TP-S4-43 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"TP-S4-43 Line 1\" is not listed under it."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+  "refs": "SV-13757, S4-E5b",
+  "pictures": [
+   "build/technician-production/staging-records-2026-12-27/before-S2-55004-work-order.png",
+   "build/technician-production/staging-records-2026-12-27/after-S2-55004-work-order.png"
+  ],
+  "basis": [
+   "S4-E5b"
+  ],
+  "held": false
+ },
+ {
+  "key": "S5-50",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 5: Filters",
+  "title": "The report loads with only one labor rate selected from a long list",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Use a shop with at least 140 labor rates in the Labor Rate list of this report (for example the main test shop on the QA site, which had 141 on 12/27/2026).",
+   "Have a technician \"TP-S5-50 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S5-50 Customer\".",
+   "Have a labor rate named \"TP-S5-50 Rate-A\" at $100.00 per hour at this location.",
+   "Have a labor rate named \"TP-S5-50 Rate-B\" at $150.00 per hour at this location.",
+   "Have work order 1 for \"TP-S5-50 Customer\" at this location with one approved line, \"TP-S5-50 Line 1\", on labor rate TP-S5-50 Rate-A: Estimated time 1.00 hours, labor $100.00 and no parts. TP-S5-50 Ana is assigned to it, nobody clocks into it, and it is marked Complete today.",
+   "Have work order 2 for \"TP-S5-50 Customer\" at this location with one approved line, \"TP-S5-50 Line 2\", on labor rate TP-S5-50 Rate-B: Estimated time 1.00 hours, labor $150.00 and no parts. TP-S5-50 Ana is assigned to it, nobody clocks into it, and it is marked Complete today."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Labor Rate chip.",
+   "Click \"Select all\" to untick every labor rate.",
+   "Type \"TP-S5-50 Rate-A\" in \"Search labor rates\".",
+   "Tick TP-S5-50 Rate-A.",
+   "Press Escape to close the panel.",
+   "Click the chevron on the TP-S5-50 Ana row.",
+   "Reload the page.",
+   "Copy the page link from the address bar.",
+   "Open a new browser tab.",
+   "Paste the copied link into its address bar.",
+   "Press Enter.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Summary (CSV)\".",
+   "Open the downloaded file."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab.",
+     "TP-S5-50 Ana reads Labor Earned $250.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Labor Rate panel opens. Every labor rate is selected."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "No labor rate is selected."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "TP-S5-50 Rate-A is in the list."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Only TP-S5-50 Rate-A is selected."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The report loads: TP-S5-50 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00.",
+     "No message says the report could not be loaded."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"TP-S5-50 Line 1\" is listed. \"TP-S5-50 Line 2\" is not."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The report loads again, not an error page.",
+     "Only TP-S5-50 Rate-A is selected in the Labor Rate filter. TP-S5-50 Ana reads Labor Earned $100.00."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The link is copied."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The new tab is empty."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The copied link is in the address bar."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The report loads, not an error page.",
+     "Only TP-S5-50 Rate-A is selected in the Labor Rate filter. TP-S5-50 Ana reads Labor Earned $100.00."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "A CSV downloads."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "The \"Labor Rates:\" line names TP-S5-50 Rate-A only.",
+     "The TP-S5-50 Ana row has Labor Earned $100.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026",
+  "refs": "SV-13758, SV-15044, S5-R15, S5-R21",
+  "pictures": [],
+  "basis": [
+   "S5-R15",
+   "S5-R21"
+  ],
+  "held": false
  }
 ]
