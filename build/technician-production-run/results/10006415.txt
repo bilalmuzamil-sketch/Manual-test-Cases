@@ -1,0 +1,9 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-5a5b6fa, 27 Dec 2026, 01:20 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: Opening and exporting the report changes no work order or timesheet. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: The "Technician Production" report opens on the Completed tab. Seen: Technician Production, Completed tab. → Verified (Screenshot 2)
+- Step 3: The menu opens. Seen: Download Summary (PDF) Download Expanded View (PDF) Download Summary (CSV) Download Expanded View (CSV). → Verified (Screenshot 3)
+- Step 4: A CSV downloads. Seen: technician-production-expanded-this_month.csv. → Verified (Screenshot 4)
+- Step 5: Work order 1's status, totals and invoice match the screenshot. Seen: the Finance page reads word for word as before: Invoiced, total $400.00. → Verified (Screenshot 5)
+- Step 6: TP-INV-1k Ana's clock record matches the screenshot. Seen: before: Dec 26 2026 TP-INV-1k Ana S13755-20222 TP-INV-1k Line 1 12:05 AM 02:05 AM 2.00 2.00 0.00 N/A Manual Entry By Admin ShopView edit_note · after: Dec 26 2026 TP-INV-1k Ana S13755-20222 TP-INV-1k Line 1 12:05 AM 02:05 AM 2.00 2.00 0.00 N/A Manual Entry By …. → Verified (Screenshot 6)
+- The records of this run carry the letter "k" after the number in their names (every run makes its own records). They are at the location "TP S3", work order S13755-20222.

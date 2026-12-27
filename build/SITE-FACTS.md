@@ -5,6 +5,12 @@ Short, current, one block per site. The session-start hook prints this file, so 
 Each line: the fact · since when · where it is written up. Keep a line short; the detail lives in the learning it points to.
 
 
+## sv13755 — https://sv13755.qa.shopview.com (Technician Production, epic SV-12778)
+- **27 Dec 2026 (L0987):** v26.52.3-5a5b6fa since 00:00 UTC 27 Dec (before: -c7d8395). Same organization copy as the other sites (Iron Ridge Truck & Trailer Repair); sign-in cookie is the Staging one, quick login works. API host sv13755api.qa.shopview.com.
+- **Every new version sets the Shop Id of ALL locations to 13755** (locations made later keep their own), so new work orders read S13755-nnnnn at every location. A test that needs two different prefixes: put them back first (`build/technician-production-run/e2e/tests/21-shopids.spec.ts` with FIX=…).
+- The report on/off switch is on for the organization, off for new organizations (question 27). Real records of a full year: South Dallas Service Center (12,326 lines last year), Fort Worth Fleet Center. Records made by the build session (do not touch): "Test-SV-13755 …".
+- A work order with an unfinished line cannot be invoiced on this build. Two customers that differ only in an accent are refused one after the other, but both are saved when created at the same moment.
+
 ## sv13430 — https://sv13430.qa.shopview.com (Ship To, epic SV-13430)
 - **23 Dec 2026 (L0929):** v26.50.4-8e20e02 (deployed 23 Dec 05:49 UTC); Ship To on; customer portal and Open API enabled (Dipesh, Slack 22–23 Dec); QuickBooks tests → qb1. PRD v34–v36 changes not on it yet (Dipesh deploys after his self-review, with a heads-up). API host sv13430api.qa.shopview.com. Signed in 23 Dec 10:41 UTC: admin, Fort Worth Fleet Center, 60 permissions (Staging admin 113); **QuickBooks is connected per location: South Dallas Service Center (QA 1 CA, Canada) and ZZAUTOTEST Ship To US (QA 1 US) yes, Fort Worth no** (read 23 Dec 10:46 UTC); test QuickBooks on qb1, everything else (portal, AccountingHub) here (QA lead). One shared QuickBooks login: a second sign-in signs the first out.
 - **23 Dec evening (L0931):** the site sleeps when idle (Wake Up button, `testing-tools/wake_branch.mjs`); the address API wants "Québec"; the Legacy invoice layout switch changes every lane's printouts; the customer portal was lent to sv14396 (check its accepted site before portal tests); South Dallas's own tax is GST 5%.

@@ -31,3 +31,17 @@ Seen 3 times with Lines (26 Dec 23:51 old build, 27 Dec 00:39 and 00:42 UTC on v
 Control: when the technician was never listed since the page was opened, they come in unticked (both ways). Scripts e2e/tests/17-lines-tick, 18-tab-tick; pictures tickets/lines-tick/.
 Requirement v38 S5-E1: "When a technician filter is narrowed, technicians who appear after a date, Location, tab, Hours or Lines change come in deselected." The code does it on purpose ("One listed before (in any earlier scope) keeps the choice the reader made then").
 Chris, 24 Dec, SV-14847 (Technician Utilization): "Unticking genuinely new technicians when the filter is narrowed is on purpose; losing the picks after clearing Location is not." So the newest word of the owner reads "new" as "never listed before". High risk of a ticket closed as expected: QUESTION, no ticket. A = keep and add "for the first time" to S5-E1 and change the test's set-up (open on Clocked lines only first); B = the requirement as written: file the defect. Recommendation: ask Chris; my own reading of S5-E1 is B, because the reader ticked one name only and gets others back.
+
+## F13 — 10008096 "Customers that differ only in an accent are not mixed when sorted": holds, but a tester cannot make the two customers
+The site refuses the second name ("Company with provided name already exists."). Both were saved when created at the same moment (27 Dec 00:53 UTC). Result with them: A to Z Jose, Jose, José, José; Z to A José, José, Jose, Jose (S7-R19 holds). Proposed: the test names the two customers that now stand on the test site ("TP-S7-28n Jose Trucking" and "TP-S7-28n José Trucking", location TP X1, technician TP-S7-28n Ana) instead of asking to create them.
+## F14 — 10006407, 10006465: phone menu entry
+At 390 px the three-line menu shows "Timesheets", not "My Timesheets"; it opens My Timesheets. Proposed: "Click Timesheets."
+
+## F8 — 10006382 "Clear all filters …": the set-up has no work last month
+With Date "Last month" and no work last month the Technician list is empty (only "Clear selection"), so step 17 "Click Select all to untick" cannot be done. Run 27 Dec 01:14 UTC with the work order invoiced with an invoice date of 24 Nov: every step holds.
+## F15 — 10008090: 1.99 instead of 2.00
+Edit Timesheet shows minutes only; the clock-in keeps its seconds. End set to 2 hours after the shown Start gives 1.99 on Timesheet Activities and on the report (both the same). Everything else holds. Proposed: "reads 1.99 or 2.00 hours" in steps 7 and 11.
+
+### F1, second look (27 Dec 01:23 UTC, e2e/tests/25-declined-fee)
+Can a tester make a LABOR-LINE fee that belongs to no line? No: when a line is deleted the app deletes its fee too, and a $40.00 labor fee on a DECLINED line is not billed (S13755-20496: job total labor $400.00, report $400.00). So S4-R11 and S4-E10 (the spread, and the cents between daily reports) have no route from the screen on this version.
+Proposal: 10006254 becomes the test of a "% of Labor Total" fee on the whole job staying out (S4-R14): "~Line A" reads $300.00 and "~Line B" $100.00. 10008057 is retired (or kept waiting) because nothing a tester can make shares a fee over two days.
