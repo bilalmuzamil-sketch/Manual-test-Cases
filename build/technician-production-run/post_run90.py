@@ -17,7 +17,7 @@ def c(a):
         if 'many requests' in str(j).lower(): __import__('time').sleep(8); continue
         return j
     return j
-OFF = []
+OFF = []; XP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra_pics.json')))
 def cut(t, n): return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + ' …'
 def one(d):
     j = json.load(open(f'{d}/result.json')); cid = j['id']; cs = CASES[cid]
@@ -47,6 +47,7 @@ def one(d):
         if os.path.exists(out): os.remove(out)
         r = subprocess.run(['/usr/bin/python3', f'{ROOT}/build/testing-tools/annotate_v2.py', f, out, '--title', ttl, '--scale', '2'] + marks, capture_output=True, text=True)
         if not os.path.exists(out): return ('annotate failed', cid, [r.stderr[-300:]])
+    for x in XP.get(cid, []): k += 1; o = f'{PICS}/{cid}-Screenshot-{k}.png'; __import__('shutil').copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), x), o); jobs.append((x, o, '', []))   # extra evidence pictures (extra_pics.json), named in extra_notes.json
     bld = j.get('build') or sys.exit(cid + ': no build in the result'); when = datetime.fromtimestamp(os.path.getmtime(f'{d}/result.json'), timezone.utc).strftime('%d %b %Y, %H:%M UTC'); title = re.sub(r'^SV-\d+ - ', '', cs['title'])
     body = [f'Passed - Technician Production test site (sv13755.qa.shopview.com), build {bld}, {when}. The steps were followed on the screen and every expected result was checked.', f'- What the test checks holds: {title}. → Passed']
     for l in L:
