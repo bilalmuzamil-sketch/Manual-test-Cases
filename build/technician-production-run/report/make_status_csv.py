@@ -16,7 +16,7 @@ for i in items:
     elif s == 'Failed': st, w = 'Failed', f'Developer fix ({tk})' if tk else 'Developer fix'
     elif s == 'Blocked': st, w = 'Blocked', W.get(c, 'See the comment in the test run')
     elif c in W: st, w = 'Waiting for a colleague', W[c]
-    elif re.search(r'on staging$', t) or c in ('10008099', '10008100', '10008149', '10008150', '10008158', '10008160', '10008164'): st, w = 'Waiting for Staging', 'Technician Production to reach Staging'
+    elif re.search(r'on staging', i['section_name'], re.I): st, w = 'Waiting for Staging', 'Technician Production to reach Staging'
     else: st = 'Not run yet'
     rows.append(dict(test=i['id'], case=c, area=re.sub(r' - discuss with.*|^(Story \d+: |\d+ )', '', i['section_name']), title=t, site='Test site', state=st, waiting_on=w, ticket=tk))
 with open('tp-status.csv', 'w', newline='') as f: w = csv.DictWriter(f, rows[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(rows)
