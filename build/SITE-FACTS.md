@@ -8,6 +8,7 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 ## sv13755 — https://sv13755.qa.shopview.com (Technician Production, epic SV-12778)
 - **27 Dec 2026 (L0987):** v26.52.3-5a5b6fa since 00:00 UTC 27 Dec (before: -c7d8395). Same organization copy as the other sites (Iron Ridge Truck & Trailer Repair); sign-in cookie is the Staging one, quick login works. API host sv13755api.qa.shopview.com.
 - **Every new version sets the Shop Id of ALL locations to 13755** (locations made later keep their own), so new work orders read S13755-nnnnn at every location. A test that needs two different prefixes: put them back first (`build/technician-production-run/e2e/tests/21-shopids.spec.ts` with FIX=…).
+- **Every test site (`*.qa.shopview.com`): when a request fails because the connection is lost, the browser jumps after ~3 s to the "Environment Sleeping" page (sleep.qa.shopview.com).** So "lost connection" messages cannot be tested there by hand; by script block that jump (27 Dec 2026, `technician-production-run/e2e/tests/29-offline`).
 - The report on/off switch is on for the organization, off for new organizations (question 27). Real records of a full year: South Dallas Service Center (12,326 lines last year), Fort Worth Fleet Center. Records made by the build session (do not touch): "Test-SV-13755 …".
 - A work order with an unfinished line cannot be invoiced on this build. Two customers that differ only in an accent are refused one after the other, but both are saved when created at the same moment.
 
