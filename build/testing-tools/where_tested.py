@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """where_tested.py <run> <site word> [<site word> …] [--json out.json] — for every test of a TMS run: is its newest result from the asked site? Reads each result's own comment (not the totals): newest status, the site its text names (app.staging.shopview.com / Staging, sv*.qa.shopview.com, app.shopview.com), build, date, number of pictures. Lists every test whose newest result is missing, not Passed, names another site, names no site or has no picture. Reads only.
 Example: where_tested.py 70 "app.staging.shopview.com" staging   ·   where_tested.py 90 sv13755"""
-import collections, concurrent.futures as cf, html, json, re, subprocess, sys, time
+import collections, concurrent.futures as cf, html, json, re, signal, subprocess, sys, time
+signal.signal(signal.SIGPIPE, signal.SIG_DFL)
 T = open('/tmp/tms/token').read().strip(); B = 'https://tms.shopview.com/api/v1'; ST = {1: 'Passed', 2: 'Blocked', 3: 'Untested', 4: 'Retest', 5: 'Failed', 6: 'Skipped'}
 def g(p):
     for k in range(7):

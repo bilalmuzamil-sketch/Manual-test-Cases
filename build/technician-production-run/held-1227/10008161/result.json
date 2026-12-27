@@ -1,0 +1,136 @@
+{
+ "id": "10008161",
+ "item": "786648",
+ "title": "A clock still running past midnight stays one row until the clock-out",
+ "loc": "TP S3",
+ "tag": "n",
+ "at": "2026-12-27T08:16:35.256Z",
+ "lines": [
+  {
+   "step": 1,
+   "k": 1,
+   "exp": "The profile menu opens.",
+   "st": "ok",
+   "seen": "the menu is open"
+  },
+  {
+   "step": 2,
+   "k": 1,
+   "exp": "The clock-in shows as one row: the Date and Clock In are yesterday's, and it has no clock-out time.",
+   "st": "look",
+   "seen": "Date arrow_drop_up Employee arrow_drop_up Work Order arrow_drop_up Clock In Activity arrow_drop_up Clock In arrow_drop_up Clock Out arrow_drop_up Total Hours arrow_drop_up WO Hours arrow_drop_up Internal Hours arrow_drop_up Modified By arrow_drop_up Modified Date/Time arrow_drop_up Comment arrow_drop_up ##  ## Dec 26 2026 TP-S11-28n Ana S13755-20541 TP-S11-28n Line 1 06:00 PM Active 6.29 6.29 0.00 N/A Manual Entry By Admin ShopView ##  ## Totals 0.29 0.29 0.00",
+   "boxes": [
+    [
+     60,
+     556,
+     3280,
+     288
+    ]
+   ]
+  },
+  {
+   "step": 2,
+   "k": 2,
+   "exp": "Its Total Hours are the whole time since the clock-in, for example about 15.00 at 9:00 AM. There is no second row for today.",
+   "st": "look",
+   "seen": "Date arrow_drop_up Employee arrow_drop_up Work Order arrow_drop_up Clock In Activity arrow_drop_up Clock In arrow_drop_up Clock Out arrow_drop_up Total Hours arrow_drop_up WO Hours arrow_drop_up Internal Hours arrow_drop_up Modified By arrow_drop_up Modified Date/Time arrow_drop_up Comment arrow_drop_up ##  ## Dec 26 2026 TP-S11-28n Ana S13755-20541 TP-S11-28n Line 1 06:00 PM Active 6.29 6.29 0.00 N/A Manual Entry By Admin ShopView ##  ## Totals 0.29 0.29 0.00",
+   "boxes": [
+    [
+     60,
+     556,
+     3280,
+     288
+    ]
+   ]
+  },
+  {
+   "step": 3,
+   "k": 1,
+   "exp": "TP-S11-28n Ana is clocked out.",
+   "st": "ok",
+   "seen": "the top bar reads Clock In"
+  },
+  {
+   "step": 4,
+   "k": 1,
+   "exp": "The profile menu opens.",
+   "st": "ok",
+   "seen": "the menu is open"
+  },
+  {
+   "step": 5,
+   "k": 1,
+   "exp": "My Timesheets shows again.",
+   "st": "ok",
+   "seen": "the page reads Timesheets for TP-S11-28n Ana calendar_t"
+  },
+  {
+   "step": 6,
+   "k": 1,
+   "exp": "The Date Range panel opens.",
+   "st": "ok",
+   "seen": "the panel is open"
+  },
+  {
+   "step": 7,
+   "k": 1,
+   "exp": "The clock-in now shows as two rows, one for yesterday and one for today.",
+   "st": "look",
+   "seen": "Date arrow_drop_up Employee arrow_drop_up Work Order arrow_drop_up Clock In Activity arrow_drop_up Clock In arrow_drop_up Clock Out arrow_drop_up Total Hours arrow_drop_up WO Hours arrow_drop_up Internal Hours arrow_drop_up Modified By arrow_drop_up Modified Date/Time arrow_drop_up Comment arrow_drop_up ##  ## Dec 27 2026 TP-S11-28n Ana S13755-20541 TP-S11-28n Line 1 12:00 AM 12:17 AM 0.30 0.30 0.00 N/A Done ## Dec 26 2026 TP-S11-28n Ana S13755-20541 TP-S11-28n Line 1 06:00 PM 11:59 PM 6.00 6.00 0.00 N/A Done ##  ## Totals 6.30 6.30 0.00",
+   "boxes": [
+    [
+     60,
+     556,
+     3280,
+     384
+    ]
+   ]
+  },
+  {
+   "step": 7,
+   "k": 2,
+   "exp": "The row for today starts at 12:00 AM.",
+   "st": "look",
+   "seen": "Date arrow_drop_up Employee arrow_drop_up Work Order arrow_drop_up Clock In Activity arrow_drop_up Clock In arrow_drop_up Clock Out arrow_drop_up Total Hours arrow_drop_up WO Hours arrow_drop_up Internal Hours arrow_drop_up Modified By arrow_drop_up Modified Date/Time arrow_drop_up Comment arrow_drop_up ##  ## Dec 27 2026 TP-S11-28n Ana S13755-20541 TP-S11-28n Line 1 12:00 AM 12:17 AM 0.30 0.30 0.00 N/A Done ## Dec 26 2026 TP-S11-28n Ana S13755-20541 TP-S11-28n Line 1 06:00 PM 11:59 PM 6.00 6.00 0.00 N/A Done ##  ## Totals 6.30 6.30 0.00",
+   "boxes": [
+    [
+     60,
+     556,
+     3280,
+     384
+    ]
+   ]
+  },
+  {
+   "step": 7,
+   "k": 3,
+   "exp": "The Total Hours of the two rows add up to the whole time from clock-in to clock-out.",
+   "st": "look",
+   "seen": "Date arrow_drop_up Employee arrow_drop_up Work Order arrow_drop_up Clock In Activity arrow_drop_up Clock In arrow_drop_up Clock Out arrow_drop_up Total Hours arrow_drop_up WO Hours arrow_drop_up Internal Hours arrow_drop_up Modified By arrow_drop_up Modified Date/Time arrow_drop_up Comment arrow_drop_up ##  ## Dec 27 2026 TP-S11-28n Ana S13755-20541 TP-S11-28n Line 1 12:00 AM 12:17 AM 0.30 0.30 0.00 N/A Done ## Dec 26 2026 TP-S11-28n Ana S13755-20541 TP-S11-28n Line 1 06:00 PM 11:59 PM 6.00 6.00 0.00 N/A Done ##  ## Totals 6.30 6.30 0.00",
+   "boxes": [
+    [
+     60,
+     556,
+     3280,
+     384
+    ]
+   ]
+  }
+ ],
+ "notes": [
+  "signed in as TP-S11-28n Ana"
+ ],
+ "grids": {},
+ "open": [],
+ "data": {
+  "wos": [
+   {
+    "n": 1,
+    "number": "S13755-20541",
+    "id": "2b0a06c9-5826-4447-bbd7-1983117b154c"
+   }
+  ],
+  "log": []
+ },
+ "build": "v26.52.3-5a5b6fa"
+}

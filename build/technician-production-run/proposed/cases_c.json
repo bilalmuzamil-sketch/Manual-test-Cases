@@ -111,5 +111,86 @@
    ]
   },
   "pics": []
+ },
+ {
+  "id": "10006388",
+  "item": "587540",
+  "title": "A line reopened and completed again moves to its new date",
+  "section": "09",
+  "refs": "SV-13762, S9-E1",
+  "pre": [
+   "Sign in as a user whose role has 'Page Access → Reports' and 'Work order lines → Create & Edit', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Prepare this case over two days.",
+   "Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.",
+   "Have a technician \"TP-S9-9 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S9-9 Customer\".",
+   "Have work order 1 for \"TP-S9-9 Customer\" at this location with one approved line, \"TP-S9-9 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+   "TP-S9-9 Ana clocked into \"TP-S9-9 Line 1\" for exactly 1.00 hour yesterday, before it was marked Complete (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+   "\"TP-S9-9 Line 1\" was marked Complete yesterday.",
+   "Work order 1 is not invoiced.",
+   "Have work order 1 open in a second browser tab."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S9-9 Ana row.",
+   "Switch to the second tab.",
+   "Click the \"TP-S9-9 Line 1\" row.",
+   "Set Status to \"Authorized\".",
+   "Click \"Save & Close\".",
+   "Click the \"TP-S9-9 Line 1\" row.",
+   "Set Status to \"Complete\".",
+   "Click \"Save & Close\".",
+   "Wait 30 seconds.",
+   "Go back to the report tab.",
+   "Reload the page.",
+   "Click the chevron on the TP-S9-9 Ana row."
+  ],
+  "exp": {
+   "1": [
+    "The Reports menu opens."
+   ],
+   "2": [
+    "The \"Technician Production\" report opens on the Completed tab."
+   ],
+   "3": [
+    "\"TP-S9-9 Line 1\" is dated yesterday."
+   ],
+   "4": [
+    "Work order 1 shows."
+   ],
+   "5": [
+    "The Edit Line dialog for \"TP-S9-9 Line 1\" opens."
+   ],
+   "6": [
+    "Status reads \"Authorized\"."
+   ],
+   "7": [
+    "The dialog closes and \"TP-S9-9 Line 1\" reads Approved in the list."
+   ],
+   "8": [
+    "The Edit Line dialog for \"TP-S9-9 Line 1\" opens."
+   ],
+   "9": [
+    "Status reads \"Complete\"."
+   ],
+   "10": [
+    "The dialog closes and \"TP-S9-9 Line 1\" is Complete again."
+   ],
+   "11": [
+    "30 seconds have passed."
+   ],
+   "12": [
+    "The report shows."
+   ],
+   "13": [
+    "The report shows."
+   ],
+   "14": [
+    "\"TP-S9-9 Line 1\" is now dated today, listed once."
+   ]
+  },
+  "pics": []
  }
 ]
