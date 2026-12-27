@@ -68,7 +68,7 @@ export async function act(x: Ctx, st: string, n: number): Promise<void> {
   if ((m = st.match(/^Click "(Download [^"]+)"\.?$/))) { const L = (x.c.exp[String(n)] || []).join(' '); return clickExport(x, m[1], /No file downloads/.test(L)); }
   if (/^Open (the downloaded|the second) file/.test(st)) { x.openedFile = x.dl[x.dl.length - 1]; return; }
   if (/^Open the Finance tab/.test(st)) { await p.getByRole('tab', { name: /^\s*Finance/ }).first().click(); await p.waitForTimeout(3000); return; }
-  if (/^If a "New Customer Payment" window opens, leave it open/.test(st)) return;
+  if (/^Leave the "New Customer Payment" window open/.test(st)) return;
   if (/^Click "Create Invoice"/.test(st)) return createInvoice(x, p);
   if (/^Point at the info icon beside the title/.test(st)) { await p.locator('[data-test-id=icon_tp_info]').hover(); await p.waitForTimeout(1200); return; }
   if (/^Point at the "Forgotten" tag/.test(st)) { await p.locator('[data-test-id^=tag_tp_forgotten], [data-test-id=badge_forgotten_clock_out]').first().hover(); await p.waitForTimeout(1200); return; }

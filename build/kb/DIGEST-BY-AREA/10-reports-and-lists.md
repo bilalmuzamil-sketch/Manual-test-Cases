@@ -9,6 +9,8 @@ tables in that script, never this file.
 
 ## Facts (113)
 
+- A report filter with many choices: leave ONE ticked out of 100+ with a user who sees all of them, then reload: every unticked choice goes into the page address and the X-Current-Page header, and the server refuses it at 8 KB (Technician Production, 27 Dec 2026). (L0993 · 2026-12-27)
+- New Timesheet window: typing a name into Select Staff before the list is open crashes the page, Production too; the X of New Customer Payment takes the invoice back, leaving it open keeps it. (L0994 · 2026-12-27)
 - Ship To on Staging, second half: four traps when a big batch is posted from pictures (L0980 · 2026-12-26)
 - 481 tests got words for a new tester; the report shows other sessions what to add and where; Staging's default tax is HST 13% · An approval question to the QA lead that says "once each passes" and his answer "do not run them on the QA branch this time, we do that part on staging" = write now, prove on Staging. (L0973 · 2026-12-25)
 - Sales Tax Collected credit row: only a GOODWILL credit (an amount) makes one; a returned-parts credit never does (SV-11116) · What makes the row: a credit with an amount, applied to or refunded on a taxed invoice, dated in the chosen range while the invoice was paid BEFORE the range: a separate row, tax only (−$0.95), Ship To blank. (L0942 · 2026-12-24)
