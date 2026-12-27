@@ -1224,3 +1224,6 @@ Read 26 Dec 2026, build v26.52.3-96e24f7. (1) A new sign-in lands on the locatio
 
 ## L0110 — 2026-12-27 — One hold reason for several tests: walk each test its own way first
 27 Dec 2026: C10008079, C10008162 and C10008163 shared one hold reason (a filter change still to come). Walked each its own way, only C10008079 fails on this version: through a freshly opened link the technician comes in unticked, and one left ticked stays ticked. One walk of one test says nothing about its neighbours; walk each before saying which ones fail.
+
+## L0111 — 2026-12-27 — My Timesheets opens on "Today": a test about two days needs Date Range, "This month"
+27 Dec 2026, C10008161: after a clock-out past midnight My Timesheets showed one row, because its Date Range opens on "Today". The second row shows only after Date Range, "This month" (the range is kept on reload). A test that expects rows of two days must say so in its steps.
