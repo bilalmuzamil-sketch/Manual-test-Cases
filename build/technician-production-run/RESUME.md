@@ -1,4 +1,7 @@
-# RESUME — Technician Production, TMS run 90, test site sv13755 (state 27 Dec 2026 00:52 UTC)
+# RESUME — Technician Production, TMS run 90, test site sv13755 (state 27 Dec 2026 02:15 UTC)
+- **State:** 298 Passed, 27 waiting (report/waiting.json, hold.json), 3 on another day, 9 for Staging. Report with five questions sent 27 Dec morning (W64-W69 in WAITING-ON-QA-LEAD.md; exact words in QUESTIONS-2026-12-27.md). After his yes: approve in case_edit_guard, change the tests, run each from its new text, post, refresh the page.
+- **Next by itself:** 27 Dec 08:06 UTC a scheduled message starts 10006388 + 10006424 at TP S3; 28 Dec after 00:00 UTC 10006309 at TP Two Days with TP_TZ=Europe/London (needs a new sign-in).
+- **Second look at all results:** `python3 audit90.py`. Snapshot: `python3 run90_snapshot.py out.json --compare snap-90-start.json`.
 - **Status page (Rule 167):** https://claude.ai/artifact/TmK1j8fM7MsaWmkDCwwogP (slug d8bd6e80-c3a5-43b4-b408-206c7ceed994, Dashboard type). Refresh: `report/make_status_csv.py` → upload both CSVs as assets → ArtifactData batch datasets/tests + datasets/tickets. Scheduled task trig_01KwnYyxMaLFwh8YstnePE7W (hourly, Mon-Fri 07-22 his time). Tests held on purpose with the plain reason: `report/waiting.json`.
 - **Resume the run:** `nohup e2e/sched.sh &` (reads /tmp/claude-0/tp/queue: name|location|ids|extra env), judge what is left (`looks.py`; a list of all: the script in this file's history, todo), write judged.json, `python3 post_run90.py`. Sign-in cookie ends ~11:20 UTC 27 Dec.
 - **Data that lives across days:** prep files for 10006388, 10006424 (work of 26 Dec at TP S3; run after 08:00 UTC 27 Dec with TP_NOW=0: 05-prep again with `TP_PREP=<id>:0`, copy to made/), 10006309 (TP Two Days, run on 28 Dec).

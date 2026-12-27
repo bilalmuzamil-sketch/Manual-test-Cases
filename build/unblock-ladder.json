@@ -46,5 +46,21 @@
    "timing": "no timing in it: the template on Staging is fixed until a new version is put there; checked every hour (trig_012xRHxRpCNJcN6Yeaufvzv4)",
    "instrument": "the same script shows the broken number on Staging and the whole number on the test site, so it reads the print correctly"
   }
+ },
+ "10006205": {
+  "blocked_on": "Chris Ward (question 27, asked by the writing session): will every shop have the report on release day? Only then can the test be judged",
+  "date": "2026-12-27",
+  "result": "waiting; the report shows in a shop only where the switch is on",
+  "ways": {
+   "known": "READY.md: held on question 27; the requirement (v38, Rollout) says 'Available on release to every shop ... with no feature flag', which speaks about release day, not about today's test site",
+   "code": "TechnicianProductionRolloutGate: 'ships dark behind one organization flag'; the flag is made per environment in the developers' admin tool, never by a migration; without it the report answers 404",
+   "data": "a new second shop was made on 26 Dec (tests/11-org, 12-orgc) and nothing changed in it: the report is not listed and its address shows an error page (10008151, Passed)",
+   "own_browser": "with the switch added in my own browser the entry shows in the list (tests/32-own-switch), but the test asks for a shop with NO setting changed, so that proves nothing here",
+   "site_setting": "no setting on the site's own screens turns it on; the switch lives in the developers' admin tool",
+   "other_surface": "the report's address opened directly gives the same error page; Staging does not have the feature yet",
+   "second_login": "the administrator of the new shop sees the same as every other user there, the switch belongs to the shop",
+   "timing": "no timing in it; it changes on release day when the switch is removed or turned on for all shops",
+   "instrument": "the same script lists the report in the main shop, where the switch is on"
+  }
  }
 }

@@ -9,7 +9,7 @@ tables in that script, never this file.
 
 ## Facts (30)
 
-- An invoiced work order with a line never marked Complete, and a labor fee that belongs to no line: states the app refuses to make today; look in the old records · Invoiced work order with a line never marked Complete: every path takes the job's lock (create invoice, change line status, add a line), so doing two actions at once does not help either. (L0989 · 2026-12-27)
+- An invoiced work order with a line never marked Complete, and a labor fee that belongs to no line: states the app refuses to make today; look in the old records · A shop feature that only developers can switch on: in my own browser, add it to the answer of /api/organization/feature-flags (e2e/tests/32-own-switch); say so in the result and ask the QA lead whether it counts (Rule 171). (L0989 · 2026-12-27)
 - The New Line window opens AGAIN after it is closed quickly; run a corrected text literally before writing it · ST_LITERAL=1 makes the Ship To runner do only what the steps say; the notes name a window "no step so far mentions". (L0969 · 2026-12-25)
 - Hover box missing because the New Line window opens by itself, and other things that looked like a fault on a new version and were not · Not a fault, but a test step "looks as before" must say "then click an empty place on the page". (L0965 · 2026-12-25)
 - How to make a real No Charge work order, and the first switch-on of Internal Work Orders (L0951 · 2026-12-24)

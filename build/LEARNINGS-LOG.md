@@ -778,6 +778,8 @@
 
 ## L0989 — 2026-12-27 — An invoiced work order with a line never marked Complete, and a labor fee that belongs to no line: states the app refuses to make today; look in the old records
 **Tags:** #shopview-app #old-data #unblock #technician-production
-- Invoiced work order with a line never marked Complete: every path takes the job's lock (create invoice, change line status, add a line), so doing two actions at once does not help either. The site's old records are searched for them with `e2e/tests/27-old-open-lines`.
+- Invoiced work order with a line never marked Complete: every path takes the job's lock (create invoice, change line status, add a line), so doing two actions at once does not help either. The site's old records are searched for them with `e2e/tests/27-old-open-lines`: of about 5,700 old invoiced jobs exactly one has it (S3-15213, Fort Worth Fleet Center, 15 May 2026, line "Change air filter").
+- A shop feature that only developers can switch on: in my own browser, add it to the answer of `/api/organization/feature-flags` (`e2e/tests/32-own-switch`); say so in the result and ask the QA lead whether it counts (Rule 171).
+- Test sites: when the connection is lost, the browser jumps to the "Environment Sleeping" page, so messages about a lost connection are tested on Staging (`e2e/tests/29-offline`).
 - Labor fee that belongs to no line: the app deletes the fee with its line, and a fee on a declined line is not billed (`e2e/tests/25-declined-fee`).
 **Lives in:** `build/technician-production-run/FINDINGS.md`.
