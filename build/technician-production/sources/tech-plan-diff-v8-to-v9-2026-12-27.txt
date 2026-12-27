@@ -1,0 +1,54 @@
+--- v8
++++ v9
+@@ -2 +2 @@
+-**PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 40  
++**PRD:** [Technician Production Report](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552), Confluence page version 41  
+@@ -11 +11 @@
+-- **Branch:** `SV-13755-technician-production`, head `5a5b6fa58cc8`. One branch for the API and the app.
++- **Branch:** `SV-13755-technician-production`, head `bf6f0e9150ef`. One branch for the API and the app.
+@@ -13 +13 @@
+-- **Not done yet:** this branch has no pull request yet, so CI has not run on it. Develop was merged in on 2026-12-26.
++- **Not done yet:** this branch has no pull request yet, so CI has not run on it. Develop was merged in on 2026-12-27.
+@@ -20,3 +20,3 @@
+-| **PRD version this plan is built on** | Confluence page version **40**, published 2026-12-26 |
+-| **Exact baseline text** | [Page version 40](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=38) |
+-| **Last audited against** | Page version 40, 2026-12-26. Every numbered rule is listed in Section 1 and mapped in Section 10. |
++| **PRD version this plan is built on** | Confluence page version **41**, published 2026-12-27 |
++| **Exact baseline text** | [Page version 41](https://shopview.atlassian.net/wiki/pages/viewpage.action?pageId=1042710552&pageVersion=41) |
++| **Last audited against** | Page version 41, 2026-12-27. Every numbered rule is listed in Section 1 and mapped in Section 10. |
+@@ -38 +38 @@
+-| 9 | 2026-12-26 | Brought to PRD version 39. S5-E1 and S5-E1a: a technician who was not listed when the user last changed the Technician filter comes in deselected. Built, not on the branch yet. S11-R5 and S11-R5a: a finished clock-in past midnight keeps one row per day, as before; no code change. |
++| 9 | 2026-12-26 | Brought to PRD version 39. S5-E1 and S5-E1a: a technician who was not listed when the user last changed the Technician filter comes in deselected. S11-R5 and S11-R5a: a finished clock-in past midnight keeps one row per day, as before; no code change. |
+@@ -39,0 +40 @@
++| 11 | 2026-12-27 | Brought to PRD version 41. S4-E5b: lines of technicians deleted before the release; no code change. SV-15044: long Technician and Labor Rate lists travel packed in the page link and in the report requests. The Technician filter change (FR-106, FR-106a) is on the branch. |
+@@ -47 +48 @@
+-The 240 numbered rules of PRD version 40 and its unnumbered error-handling rules are listed below as FR-001 to FR-233, with a letter on the ones added in versions 38 to 40; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
++The 240 numbered rules of PRD version 41 and its unnumbered error-handling rules are listed below as FR-001 to FR-233, with a letter on the ones added in versions 38 to 40; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
+@@ -130 +131 @@
+-- **FR-069b (SV-13757; S4-E5b):** FR-069a applies to technicians deleted once the report is released. An unclocked line still assigned to a technician deleted before then keeps that technician as one share, on the Deleted technician row.
++- **FR-069b (SV-13757; S4-E5b):** FR-069, FR-069a and FR-070 apply to technicians deleted once the report is released. For a technician deleted before then, an unclocked line, finished or not, goes to the technicians still assigned, shared evenly. If the deleted technician was the only one assigned, it goes to the Deleted technician row, through the lead technician saved on the line.
+@@ -433 +434 @@
+-| `laborRateIds[]` or `excludedLaborRateIds[]` | Labor rate ids, `none`; never both lists |
++| `laborRateIds[]` or `excludedLaborRateIds[]` | Labor rate ids, `none`; never both lists. In this list and the staff one, ids may arrive packed as one value: `~`, then the 16 bytes of each UUID as base64url without padding. The app always packs them, in the page link too (parameter `#[PackedIds]`, unpacked before validation), so 300 ids stay under the 8 KB limit on an address. Ids listed one by one are still read. |
+@@ -474,0 +476,2 @@
++| `Shared/UI/HTTP/ArgumentResolver/PackedIds.php` | Create | Marks an id list that may arrive packed, and unpacks it (SV-15044) |
++| `Shared/Infrastructure/Symfony/HttpKernel/RequestPayloadValueResolver.php` | Modify | Unpacks marked lists before their own validation runs; other requests are unchanged |
+@@ -515 +518,4 @@
+-| `app/src/composables/useFilterUrlSync.ts`, `app/src/composables/useReportFilters.ts` | Modify | An option to keep a filter in the link at its default value; reports that do not set it keep their behavior |
++| `app/src/composables/useFilterUrlSync.ts`, `app/src/composables/useReportFilters.ts` | Modify | Options to keep a filter in the link at its default value, and to pack a list of ids into one value; reports that do not set them keep their behavior |
++| `app/src/utils/packedIds.ts` | Create | Packs and unpacks id lists (SV-15044) |
++| `app/src/utils/currentPageHeader.ts` | Create | Leaves the query out of the `X-Current-Page` header when the page address is over 7,000 characters; used on every page |
++| `app/src/boot/axios.ts` | Modify | Uses the shortened header |
+@@ -550,4 +556,3 @@
+-1. Put the Technician filter change (FR-106, FR-106a) and its tests on the branch, and merge the latest develop.
+-2. Open the pull request with the permission review section, and pass CI.
+-3. On staging, time Expand all on the screen, below and above 10,000 lines, with a shop that has that many lines, and repeat the report load measurement (Section 9).
+-4. Code review, then QA.
++1. Open the pull request with the permission review section, and pass CI.
++2. On staging, time Expand all on the screen, below and above 10,000 lines, with a shop that has that many lines, and repeat the report load measurement (Section 9).
++3. Code review, then QA.
+@@ -727,2 +732,2 @@
+-| FR-106 | S5-E1 | Phase 4 | App | useTechnicianProductionSelections.ts | useTechnicianProductionSelections.spec.ts | Built; not on the branch yet |
+-| FR-106a | S5-E1a | Phase 4 | App | useTechnicianProductionSelections.ts | useTechnicianProductionSelections.spec.ts | Built; not on the branch yet |
++| FR-106 | S5-E1 | Phase 4 | App | useTechnicianProductionSelections.ts | useTechnicianProductionSelections.spec.ts | Built |
++| FR-106a | S5-E1a | Phase 4 | App | useTechnicianProductionSelections.ts | useTechnicianProductionSelections.spec.ts | Built |
