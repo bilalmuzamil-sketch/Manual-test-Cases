@@ -1,0 +1,536 @@
+[
+ {
+  "id": "C18",
+  "statement_in_force": "**Editing on PO detail (S6-R29, S14-R1).** Part number and quantity are edited on the row and saved with a row Save, with the same tooltips and \"Couldn't save.\" message as on Tasks. Only a stock line's quantity can be edited there, as today; a job part's is changed on the work order (item 19). A placed stock line's quantity locks once any of it is received, which is a change from today.",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 18",
+  "replaces": "PRD S14-R1 (quantity rules on PO detail) and today's behaviour, where a partly received line can still be edited",
+  "tests": [
+   "PR-A2-33",
+   "PR-S14-03",
+   "PR-F5-3-17",
+   "PR-F5-3-18",
+   "PR-F5-3-19",
+   "PR-F5-3-20"
+  ],
+  "verdict": "NEW",
+  "note": "The lock after the first receipt is tested by PR-A2-33."
+ },
+ {
+  "id": "C35",
+  "statement_in_force": "**Vendor in Receive Parts (S6-R37, S6-R25, S6-R2).** Changing it moves the parts only on a job's PO with one vendor. With several vendors, it switches to that vendor's parts. It is locked when the receipt includes a stock PO, except after a full credit for the wrong vendor (S13-R60). Who can change it follows S6-R2's list for a missing vendor; others see it read-only but can still switch between a PO's vendors.",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 35",
+  "replaces": "PRD S6-R37 (staff can change Vendor, and the parts move)",
+  "tests": [
+   "PR-S6-27",
+   "PR-S6-32",
+   "PR-S6-33",
+   "PR-S6-34",
+   "PR-S6-35",
+   "PR-S6-36",
+   "PR-S6-37",
+   "PR-S6-38",
+   "PR-F5-3-01",
+   "PR-F5-3-02",
+   "PR-F5-3-03",
+   "PR-F5-3-04",
+   "PR-F5-3-05",
+   "PR-F5-3-06",
+   "PR-F5-3-07",
+   "PR-S13-100"
+  ],
+  "verdict": "NEW",
+  "note": "The exception after a full credit is PR-S13-100 (group 4)."
+ },
+ {
+  "id": "C36",
+  "statement_in_force": "**The same part waiting for another job (S6-R3, S6-R6, S7-R10).** If the same part from the same vendor also waits for another job, or on more than one stock PO, Receive Parts shows a row for each match, with its Destination and PO. The design doesn't show this step. These rows start unticked, and staff tick one or more. If they leave them all unticked, the part counts as not arrived: it stays waiting, and the other ticked parts can still be saved. If nothing at all is ticked, the save button is off with \"Choose which order this part is for.\" The chosen vendor's other parts on the list start ticked, and parts ticked on Tasks count as picked. One job's order plus one stock order needs no pick: staff set Qty Received on each row. Receive Parts has no search or suggestion list, so S6-R6's first sentence doesn't apply: a requested part is ordered first, then received (S6-E7).",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 36",
+  "replaces": "PRD S6-R6, first sentence (suggestions while typing)",
+  "tests": [
+   "PR-S6-42",
+   "PR-S6-82",
+   "PR-TP-B-18",
+   "PR-S6-67",
+   "PR-F5-3-08",
+   "PR-F5-3-09",
+   "PR-F5-3-10",
+   "PR-F5-3-11"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C37",
+  "statement_in_force": "**Receive Parts and Quick Receive layout (S6-R26, S6-R43, S6-R46).** Destination and PO are two columns, as in the design. Quick Receive opens with one row: Destination Inventory, Qty 1, and Cost and Sell Price blank. A row left as it opened is ignored and doesn't block saving.",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 37",
+  "replaces": "PRD S6-R26 (\"There is no destination column.\") and S6-R43 (\"an empty receive window\")",
+  "tests": [
+   "PR-S6-22",
+   "PR-S6-39",
+   "PR-S6-69",
+   "PR-S6-71",
+   "PR-S6-72",
+   "PR-S6-73",
+   "PR-S6-74",
+   "PR-S6-75",
+   "PR-S6-76",
+   "PR-S6-77",
+   "PR-S6-79",
+   "PR-S6-80",
+   "PR-S6-81",
+   "PR-S6-84",
+   "PR-TP-B-04",
+   "PR-TP-B-05",
+   "PR-TP-B-06",
+   "PR-A2-19",
+   "PR-F5-3-16"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "C38",
+  "statement_in_force": "**Staff without See Financial Data (S6-R46, S6-R50, S2-R29, S16-R14).** In Quick Receive, New PO and Add Part on PO detail, these staff can choose only Inventory, because the rights to order for a job need See Financial Data in the role editor, as today. So the parts of S6-R46 and S6-R50 about job lines for them don't apply. On Tasks, Add Part still lets them add a part to a work order without a price, as today, if they have Work order lines › Create & Edit. Receive Later isn't offered to them, even if their role has that permission, because it sits with Receive on the work order, which needs Order parts. So the plan's Phase 7 check that a Quick Receive line saved by these staff is repriced at its first cost doesn't apply: for their Inventory lines, check only that the hold clears.",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 38",
+  "replaces": "PRD S6-R46 and S6-R50, the parts about job lines for these staff",
+  "tests": [
+   "PR-S6-77",
+   "PR-S6-53",
+   "PR-F5-3-21",
+   "PR-F5-3-22",
+   "PR-F5-3-23",
+   "PR-F5-3-24",
+   "PR-F5-3-25"
+  ],
+  "verdict": "NEW",
+  "note": "PR-S9-58, the job-line test he asked to remove, is no longer in the test system. \"For their Inventory lines, check only that the hold clears\" is PR-S6-77."
+ },
+ {
+  "id": "C39",
+  "statement_in_force": "**Where saving returns (S6-R10, S6-R25).** Vendor Invoices opens only after a PO's final receipt started from PO detail. Receive started on a Purchase Orders row returns to that list, after a partial or a final receipt.",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 39",
+  "replaces": "PRD S6-R10 (Vendor Invoices after any final receipt)",
+  "tests": [
+   "PR-S6-31",
+   "PR-S6-20",
+   "PR-S6-63",
+   "PR-S6-86",
+   "PR-F5-3-12"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C40",
+  "statement_in_force": "**Adding freight (S10-R1, S10-R6, S13-R4, S13-R5).** Cancel or X in Add Freight keeps freight already added, and a trash icon on the Freight row removes freight that isn't saved yet. Continue Receiving shows saved freight but can't change or remove it; staff use Edit Vendor Invoice. Freight typed in Continue Receiving is added and split only over the lines received now. S10-R6's \"no freight share\" for those lines applies only when no new freight is typed.",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 40",
+  "replaces": "PRD S10-R1 (Cancel or X removes the freight) and S10-R6 (lines added later carry no freight share)",
+  "tests": [
+   "PR-S10-05",
+   "PR-S10-07",
+   "PR-S10-16",
+   "PR-TP-C-01",
+   "PR-F5-3-26"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C41",
+  "statement_in_force": "**Splitting freight (S10-R6, S19-R2).** Each share rounds to the nearest cent, and the first line takes whatever is left. The first line is the part added first to the lowest PO, among the lines being received, not the top line on screen. A job whose share is $0.00 or less gets no Freight line.",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 41",
+  "replaces": "PRD S10-R6, which did not say which PO comes first",
+  "tests": [
+   "PR-S10-12",
+   "PR-S10-13",
+   "PR-S10-14",
+   "PR-S10-15",
+   "PR-S11-09",
+   "PR-F5-3-27",
+   "PR-F5-3-28"
+  ],
+  "verdict": "NEW",
+  "note": "A job share of $0.00 or less with no Freight line is PR-S11-09 (group 4)."
+ },
+ {
+  "id": "C53",
+  "statement_in_force": "**Default tax (S6-R19).** It keeps including core charges, as today, but not freight or vendor charges. The design differs.",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 53",
+  "replaces": "the design, which leaves cores out",
+  "tests": [
+   "PR-A2-28",
+   "PR-S6-65"
+  ],
+  "verdict": "COVERED",
+  "note": "PR-A2-28 checks Receive Parts and the bulk page. No separate country tests: this is a vendor tax rate on the receipt itself, before anything goes to QuickBooks."
+ },
+ {
+  "id": "C54",
+  "statement_in_force": "**Alternate part numbers (S14-R1).** Staff link them from the Inventory page, not the Part Library. The receipt list on a part's Part Library page ignores periods today. It must count them, for receipts from before release too, so a 33234 receipt no longer shows on 332.34 (S14-R12). Letter case, spaces, hyphens and asterisks are still ignored. Stock already combined isn't split.",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 54",
+  "replaces": "PRD S14-R1 (staff link numbers \"in the Part Library\") and today's receipt list, which ignores periods",
+  "tests": [
+   "PR-S14-21",
+   "PR-S14-28",
+   "PR-S14-44",
+   "PR-S14-42",
+   "PR-S14-01",
+   "PR-S14-35",
+   "PR-F5-3-29",
+   "PR-F5-3-30",
+   "PR-F5-3-31",
+   "PR-F5-3-32"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C58.6",
+  "statement_in_force": "Several matches: \"Choose which order this part is for.\" It shows on the disabled save button when nothing is ticked, in place of \"Tick the parts you received.\" (S6-R6, S6-R38)",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 58, line 6",
+  "replaces": "\"Tick the parts you received.\" in this one case",
+  "tests": [
+   "PR-S6-42",
+   "PR-F5-3-08"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "C58.7",
+  "statement_in_force": "Closing Receive Parts or Quick Receive after changing a field: \"Discard entered details?\", as today. Ticks alone, or only switching between a PO's vendors, don't count (S6-R25)",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 58, line 7",
+  "replaces": "nothing, PRD S6-R25 gave no list",
+  "tests": [
+   "PR-S6-32",
+   "PR-S10-26",
+   "PR-S6-59",
+   "PR-F5-3-13",
+   "PR-F5-3-14",
+   "PR-F5-3-07"
+  ],
+  "verdict": "NEW",
+  "note": "See the small question in the notes about carrier invoice details."
+ },
+ {
+  "id": "C58.10",
+  "statement_in_force": "Save Link fails: \"The change could not be saved. Your entries are kept.\" with Try Again (S14-R6)",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 58, line 10",
+  "replaces": "no exact words before",
+  "tests": [
+   "PR-S14-49"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "C58.16",
+  "statement_in_force": "Quick Receive's disabled button: the texts and their order are on QA's page \"PO and Receiving questions\", question 33 (S6-R46)",
+  "where": "PRD comment, 27 Dec 2026 21:59, item 58, line 16 (full list of words: question page Q33)",
+  "replaces": "PRD S6-R46, which gave no words",
+  "tests": [
+   "PR-S6-74",
+   "PR-S6-73",
+   "PR-S6-84",
+   "PR-F5-3-15"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q30",
+  "statement_in_force": "a. A Purchase Orders row counts as opened from a PO: the title is \"Purchase Order [number]\", with the Purchase Order Details card (S6-R25). This is only about the title and the card. After saving, staff return to the Purchase Orders list, after a partial receipt and after the final one, with the same search, filters and position.",
+  "where": "PO and Receiving questions page, question 30, saved 2026-12-27T00:26",
+  "replaces": "PRD S6-R10",
+  "tests": [
+   "PR-F5-3-12"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q31",
+  "statement_in_force": "a. After the final receipt from PO detail, Vendor Invoices opens, searched by the PO number. Staff who can't open Vendor Invoices return to PO detail. After a partial receipt from PO detail, staff return to PO detail. This is the exception in S6-R10 to S6-R25.\n\nVendor Invoices opens only after a final receipt started from PO detail:\n- From a Purchase Orders row, saving returns to the Purchase Orders list, after a partial or a final receipt, with the same search, filters and position.\n- From Tasks, saving returns to Tasks.",
+  "where": "PO and Receiving questions page, question 31, saved 2026-12-27T00:26",
+  "replaces": "PRD S6-R10 against S6-R25",
+  "tests": [
+   "PR-S6-31",
+   "PR-S6-20",
+   "PR-S6-63",
+   "PR-S6-86",
+   "PR-F5-3-12"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q33",
+  "statement_in_force": "b. The tooltip shows only the first thing missing (S6-R46, S6-R38), in this order:\n1. \"Choose a vendor from the list.\"\n2. \"Enter the vendor invoice number.\"\n3. \"Vendor invoice number can be at most 100 characters.\"\n4. \"Vendor invoice [number] from [vendor] can't take more parts. Correct the number.\" (S13-R72)\n5. \"Enter the invoice date as MM/DD/YYYY.\"\n6. \"Add at least one part.\"\n\nThen, for each part line:\n7. \"Part number is required.\"\n8. \"Description is required.\"\n9. \"Quantity must be above 0.\"\n10. \"Choose a destination from the list.\"\n11. Sell price, on a job's part only (words below).\n12. \"Cost and sell price must be numbers of 0 or more.\"\n\nOn a work order part, the messages are \"Part number is required for a part ordered for a work order.\", \"Description is required for a part ordered for a work order.\" and \"Sell price is required for a part ordered for a work order.\" On a part sale they end with \"for a part ordered for a part sale.\" Inventory lines never need a sell price.\n\nA row left as it opened doesn't count as a part and doesn't block saving. If it is the only row, \"Add at least one part.\" shows. Once anything is typed or chosen in a row, it must be complete. \"Tick the parts you received.\" isn't used, because Quick Receive has no tick boxes.",
+  "where": "PO and Receiving questions page, question 33, saved 2026-12-27T00:26",
+  "replaces": "PRD S6-R46, which gave no words",
+  "tests": [
+   "PR-S6-74",
+   "PR-S6-84",
+   "PR-S6-73",
+   "PR-F5-3-15"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q37",
+  "statement_in_force": "a. Switching location in another tab, or another user changing the PO's vendor, triggers the message (S6-E2). The message has no button of its own; Cancel and Receive Parts are the window's usual buttons. While the receipt doesn't match, Receive Parts saves nothing and the message stays. Staff choose Cancel and start again from the current location.",
+  "where": "PO and Receiving questions page, question 37, saved 2026-12-27T00:26",
+  "replaces": "PRD S6-E2, which did not say what follows the message",
+  "tests": [
+   "PR-A2-14",
+   "PR-S6-59"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q43",
+  "statement_in_force": "a. The S6-R2 rules for a missing vendor also apply to changing a vendor:\n- From PO detail, the Work Orders list or Tasks, anyone who can receive the line can change it.\n- From a work order, the Complete work order wizard, a part sale or the Purchase Orders list, it needs Vendor and order management › Create & Edit.\n\nFor the Vendor field, this applies instead of \"the same from every entry point\" in S6-R25 and S6-R37.\n\nStaff who can't change it see Vendor as read-only, with the tooltip \"Needs Vendor and order management › Create & Edit to set the vendor.\" On a PO with several vendors, they can still switch between those vendors, because that only changes which parts show.\n\nIf the receipt includes a stock PO, Vendor is locked for everyone, except after a full credit for the wrong vendor (S13-R60).",
+  "where": "PO and Receiving questions page, question 43, saved 2026-12-27T19:06",
+  "replaces": "PRD S6-R2, which named only a missing vendor",
+  "tests": [
+   "PR-F5-3-01",
+   "PR-F5-3-03",
+   "PR-F5-3-04",
+   "PR-F5-3-05",
+   "PR-F5-3-06",
+   "PR-F5-3-07"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q45",
+  "statement_in_force": "a. Round each share to the nearest cent, and half a cent rounds up (S6-R13). The first line takes whatever is left over or short, even if it is more than a cent (S10-R6). The first line is the part added first to the lowest PO among the lines being received, not the top line on screen (question 47). Lines that aren't being received get no share. For example, $20.00 over three lines is $6.66, $6.67 and $6.67. With a very small amount over many lines, the first share can be below zero: $0.05 over nine lines is -$0.03 and eight times $0.01. That is correct, because the shares must add up to the freight (S10-R7).",
+  "where": "PO and Receiving questions page, question 45, saved 2026-12-27T00:26",
+  "replaces": "PRD S10-R6",
+  "tests": [
+   "PR-S10-12",
+   "PR-S10-13",
+   "PR-S10-14",
+   "PR-S10-15",
+   "PR-F5-3-27",
+   "PR-F5-3-28"
+  ],
+  "verdict": "NEW",
+  "note": "The half cent is in the last step of the lowest PO test ($5.005 to $5.01)."
+ },
+ {
+  "id": "Q68",
+  "statement_in_force": "a. Staff edit in place on the row and save with the row's Save button, as on Tasks (S1-R21). This covers part number edits on PO detail (S14-R1), and quantity edits on stock lines only.\n\nIf the save fails, \"Couldn't save.\" shows with Try Again, and the typed values stay. A disabled Save shows the same tooltips as on Tasks. If staff leave PO detail with an unsaved row, there is no warning and the edit is dropped. The unsaved changes window is only on Tasks (S1-R52).",
+  "where": "PO and Receiving questions page, question 68, saved 2026-12-27T19:06",
+  "replaces": "PRD S6-R29, which did not say how PO detail saves",
+  "tests": [
+   "PR-F5-3-17",
+   "PR-F5-3-18",
+   "PR-F5-3-19",
+   "PR-F5-3-20",
+   "PR-A2-33"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q69",
+  "statement_in_force": "a. \"This part number already exists.\" would still show, with no tooltip naming the part. This is only a safeguard and doesn't need a test, because no such user can be set up in this release. Linking a number needs Part Library and Inventory › Create & Edit (S16-R12), and anyone who can link can see every part in the company's Part Library (S14-R7). For them, the tooltip always names the part: \"Already used by: [part].\"",
+  "where": "PO and Receiving questions page, question 69, saved 2026-12-27T00:26",
+  "replaces": "PRD S14-R8 and S14-R9 for a part the user may not see",
+  "tests": [
+   "PR-S14-29"
+  ],
+  "verdict": "COVERED",
+  "note": "PR-S14-31 is retired: he says it does not need a test. The normal message is PR-S14-29."
+ },
+ {
+  "id": "Q70",
+  "statement_in_force": "a. If Save Link fails, the confirmation stays open with a message and a Try Again button. The message is \"The change could not be saved. Your entries are kept.\" (the words S5-R10 already uses). Add Number is disabled while the field is empty. Removing an alternate number is out of this release. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "where": "PO and Receiving questions page, question 70, saved 2026-12-26T18:21",
+  "replaces": "no exact words before",
+  "tests": [
+   "PR-S14-49",
+   "PR-S14-21",
+   "PR-S14-22",
+   "PR-S14-24"
+  ],
+  "verdict": "CHANGED",
+  "note": "Removing an alternate number is out of this release, so it has no test."
+ },
+ {
+  "id": "Q71",
+  "statement_in_force": "b. The sign is the part's Part Library page. After the part is received, open that page and expand the location's row in the Parts table. The receipt is listed there with its date, vendor and invoice number.\n\nThis list must count periods (S14-R12), so the receipt shows only under the part whose number has the same periods. Letter case, spaces, hyphens and asterisks are still ignored (S14-R11). A receipt for 332.34 shows on 332.34, not on 33234. If it shows on both, it's a bug.\n\nReceipts from before release follow the same rule. In question 25's example on the PRD Review page, the ZZFP33234 receipt that shows on ZZFP332.34 today then shows only on ZZFP33234, if that part is in the Part Library. It always stays on its vendor invoice and PO. Stock already combined isn't split.",
+  "where": "PO and Receiving questions page, question 71, saved 2026-12-27T19:06",
+  "replaces": "today's receipt list, which ignores periods",
+  "tests": [
+   "PR-S14-44",
+   "PR-F5-3-29",
+   "PR-F5-3-30",
+   "PR-F5-3-31"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q116",
+  "statement_in_force": "a. The role editor stays as today. The rules for staff without See Financial Data cover those who receive with Vendor and order management › Create & Edit and don't have Order parts. They receive from Tasks, PO detail or the Purchase Orders list, not from the work order. Invoicing without See Financial Data isn't possible, as today.\n\nIn Quick Receive, New PO and Add Part on PO detail, these staff can choose only Inventory. A work order needs Order parts, a part sale needs Part sales › Create & Edit, and both need See Financial Data. So for them, S6-R46 and S6-R50 apply only to Inventory lines. Please remove the job-line tests. On Tasks, Add Part still lets them add a part to a work order without a price, as today, if they have Work order lines › Create & Edit.\n\nReceive Later isn't offered to them anywhere, even if their role has that permission. This is as today, not a change to S8-R4 or S16-R14: Receive Later sits with Receive on the work order, which needs Order parts, and Tasks doesn't have it (question 80). That is the expected result for the held test.",
+  "where": "PO and Receiving questions page, question 116, saved 2026-12-27T19:07",
+  "replaces": "PRD S6-R46 and S6-R50 for job lines",
+  "tests": [
+   "PR-F5-3-21",
+   "PR-F5-3-22",
+   "PR-F5-3-23",
+   "PR-F5-3-24",
+   "PR-F5-3-25",
+   "PR-S6-77"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q32",
+  "statement_in_force": "a. Staff search by part number on the Purchase Orders list (S6-R5) and choose Receive on a PO. Receive Parts has no search or suggestion list, so the first sentence of S6-R6 doesn't apply. A part that is only requested isn't listed; staff order it first, then receive it (S6-E7). If the same part from the same vendor is also waiting for another job, or on more than one stock PO, Receive Parts shows a row for each match, with its Destination and PO (S6-R6). These rows start unticked. Staff tick what arrived, one or more.\n\nIf staff leave them all unticked, the part counts as not arrived: it stays waiting, and staff can still save the other ticked parts. If nothing at all is ticked, the save button is off with the tooltip \"Choose which order this part is for.\" in place of \"Tick the parts you received.\" (S6-R38). The chosen vendor's other parts still start ticked. Parts with no vendor start unticked (question 24 on the PRD Review page).\n\nNo pick is needed when:\n- the part was ticked on Tasks, because that is already the pick;\n- the part is waiting for one job's order and one stock order. Both show as rows, each with its quantity filled in.",
+  "where": "PO and Receiving questions page, question 32, saved 2026-12-27T21:25",
+  "replaces": "PRD S6-R6, first sentence",
+  "tests": [
+   "PR-S6-42",
+   "PR-F5-3-08",
+   "PR-F5-3-09",
+   "PR-F5-3-10",
+   "PR-F5-3-11"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q47",
+  "statement_in_force": "b. The part added first to its PO takes the leftover cents (S10-R6). When Receive Parts has lines from several POs, the lowest PO comes first. The lowest PO is worked out by the number after the dash (S19-R2), so S2-1050 comes before I2-3001. Only lines being received count; the others get no share and are skipped. The order on screen doesn't matter, even when lines ticked in Tasks show first (S6-R1).",
+  "where": "PO and Receiving questions page, question 47, saved 2026-12-27T00:26",
+  "replaces": "PRD S10-R6",
+  "tests": [
+   "PR-S10-13",
+   "PR-F5-3-28"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q48",
+  "statement_in_force": "b, and c for the second part. Cancel or X closes the box and keeps the freight added before. This differs from S10-R1, which says Cancel or X removes it. A trash icon on the Freight row removes freight that isn't saved yet.\n\nContinue Receiving shows the saved freight, but staff can't change or remove it there (S13-R5). Its shares and the jobs' Freight lines don't change. Freight typed during Continue Receiving is added to the saved freight (S13-R4) and is split only over the lines received now. This changes S10-R6, which says lines added later by Continue Receiving carry no freight share. That stays true only when no new freight is typed. Staff correct saved freight with Edit Vendor Invoice.",
+  "where": "PO and Receiving questions page, question 48, saved 2026-12-27T19:07",
+  "replaces": "PRD S10-R1 and S10-R6",
+  "tests": [
+   "PR-S10-05",
+   "PR-S10-07",
+   "PR-S10-16",
+   "PR-TP-C-01",
+   "PR-F5-3-26"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R25",
+  "statement_in_force": "A. The Open API's period-free number stays as it is, so connected apps don't change how they read it. The API documentation will say that two different parts can now share it, and that part_number tells them apart. Periods still count in the duplicate check, in the Open API too (S14-R12). For the part's receipt list, see question 71 in the PO and Receiving questions.",
+  "where": "PRD Review page, question 25, saved 2026-12-27T19:06",
+  "replaces": "nothing: stays as today",
+  "tests": [
+   "PR-F5-3-32"
+  ],
+  "verdict": "NEW",
+  "note": "Not possible by hand (Open API), so it waits with the other Open API tests."
+ },
+ {
+  "id": "R42",
+  "statement_in_force": "A. On a PO with parts from several vendors, picking another vendor switches to that vendor's parts (S6-R25). Moving the parts to another vendor applies only on a job's PO with one vendor (S6-R37). In Receive Parts, a stock PO keeps its vendor, as today.\n\nThe Vendor field covers the whole receipt. If a receipt covers a job's PO and a stock PO, Vendor is locked. To change the vendor on the job's parts, staff receive them on their own.\n\nThe exception: after a full credit for the wrong vendor, the credited lines move to the right vendor (S13-R60).\n\nOn the Tasks Receive tab, staff change the vendor of one part, and only that part moves (S1-R43). A stock part moves to a new stock PO (question 80 on this page). A job's part stays on the job's PO, under the new vendor.",
+  "where": "PRD Review page, question 42, saved 2026-12-27T00:25",
+  "replaces": "PRD S6-R37",
+  "tests": [
+   "PR-S6-01",
+   "PR-S6-20",
+   "PR-S6-27",
+   "PR-F5-3-01",
+   "PR-F5-3-02"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R52",
+  "statement_in_force": "B. As today, the default Tax includes the core charge: the vendor's rate applies to parts and cores (S6-R19, S6-R28), not to freight or vendor charges typed on the receipt. In your example, the tax is $12.00 and the total is $132.00. The bulk receive page works the same way.",
+  "where": "PRD Review page, question 52, saved 2026-12-27T19:06",
+  "replaces": "the design, which leaves cores out",
+  "tests": [
+   "PR-A2-28"
+  ],
+  "verdict": "COVERED",
+  "note": ""
+ },
+ {
+  "id": "R68",
+  "statement_in_force": "A. Staff can change the quantity of a placed stock PO line on PO detail (S6-R29) until any of it is received, the same limit as for the part number (S14-R1). This needs Vendor and order management › Create & Edit. The limit is a change from today, when a partly received line can still be edited. On PO detail, only a stock line's quantity can be edited, as today. A job part's quantity is read-only there; staff change it on the work order (question 69).",
+  "where": "PRD Review page, question 68, saved 2026-12-27T19:06",
+  "replaces": "today's behaviour, where a partly received line can still be edited",
+  "tests": [
+   "PR-A2-33",
+   "PR-F5-3-17",
+   "PR-F5-3-18"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "RT5",
+  "statement_in_force": "OK. Staff can type the sell price on both pages. This is a change from today. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "where": "PRD Review page, question T5, saved 2026-12-26T01:50",
+  "replaces": "today's behaviour",
+  "tests": [
+   "PR-S6-19",
+   "PR-S6-66"
+  ],
+  "verdict": "COVERED",
+  "note": ""
+ },
+ {
+  "id": "RT6",
+  "statement_in_force": "OK. Choosing the bin on Receive Parts is a change from today. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "where": "PRD Review page, question T6, saved 2026-12-26T01:50",
+  "replaces": "today's behaviour",
+  "tests": [
+   "PR-S6-40",
+   "PR-S6-39"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "RT7",
+  "statement_in_force": "OK. Changing Tax needs the S6-R19 rights. This is a change from today. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "where": "PRD Review page, question T7, saved 2026-12-26T01:50",
+  "replaces": "today's behaviour",
+  "tests": [
+   "PR-S6-54",
+   "PR-S6-52"
+  ],
+  "verdict": "COVERED",
+  "note": ""
+ },
+ {
+  "id": "RT8",
+  "statement_in_force": "OK. Receive Parts handles one vendor at a time. This is a change from today. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "where": "PRD Review page, question T8, saved 2026-12-26T01:50",
+  "replaces": "today's behaviour",
+  "tests": [
+   "PR-S6-01",
+   "PR-S6-20",
+   "PR-S6-32",
+   "PR-F5-3-06"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ }
+]
