@@ -72,4 +72,7 @@ Recall: shopcoach live updates, change asset -> used playbook BY ("Live updates 
 **Filed: SV-15133** a plan made for one truck is added without warning after the asset is changed (S2-69698, 69697, 69696). Customer change: no message either, but the labor rate follows the new customer (HD Fleet Rate, same as New Line proposes).
 
 Passed: added line deleted, then the same job asked again (new draft, the "Show on the work order" link is gone); trailer and reefer jobs; small talk gets a polite refusal; "Max 1 hour" on a diagnosis is kept.
-Asked the QA lead, not filed: an hour limit on a repair is ignored without a word (S2-69677, 69695, 69696: 8.25, 7.5 and 6.5 h against 2, 2 and 1 h). The help document says to check the total yourself.
+Filed as **SV-15137** after the QA lead said yes (see below): an hour limit on a repair is ignored without a word (S2-69677, 69695, 69696: 8.25, 7.5 and 6.5 h against 2, 2 and 1 h). The help document says to check the total yourself.
+
+**SV-15137, hour limit (QA lead: "Yes, file the ignored hour limit as a bug").** Re-run before filing showed the diagnosis limit is broken too, so my earlier "it is kept for a diagnosis" was too wide: with "Customer approved 1 hour, no more" 3 of 3 came out at 1.25 h (S2-69841, 69848, 69850), because the older-truck +15% is added after the 1.0 h cap. Kept on S2-69697 ("Max 1 hour.") and S2-69847 (the guide's own QA-09 wording). Repairs: 4 of 4 over (69677, 69695, 69696, 69840). 
+Stefan's thread checked at the QA lead's request: links to SV-15096, 15104, 15105, 15106, 15107, 15108, 15124, 15133 were all there already; SV-15137 added.
