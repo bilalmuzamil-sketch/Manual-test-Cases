@@ -860,7 +860,7 @@
 - After a line was put in as set-up line 3 of 15 tests ("Remit To"), `P('10005936', 4, …)` in rules20.ts still meant "line 4" and stopped with "Cannot read properties of undefined (reading 'id')". Rule 169 check after any added or removed set-up line or step: `grep -n "'<case id>'" build/ship-to/e2e/rules*.ts` for `P('…', n` and `C('…').step = { n:` and move the number.
 - 10007830 (history version, no Ship To expected on the card) failed twice although the card was right: the check searched the whole page and found "SHIP TO" on the invoice preview beside the card. The rule now looks at the card's column only. A failed "not shown" check: look at the picture first.
 
-## L1002 — 2026-12-28 — A test that switches a site setting must put back what it FOUND, not a fixed value
+## L1002 — 2026-12-28 — "Internal customer" box missing from the Edit Customer window on Staging: a test that switches a site setting must put back what it FOUND, not a fixed value
 **Tags:** #staging #settings #script-fault #ship-to #release-day #internal-work-orders
 - The No Charge set-up in rules11.ts turned "Internal Work Orders" on and at the end always off, although it was on before; from then on the "Internal customer" box was missing from every Edit Customer window on Staging (it shows only while that setting is on). Found only because the before/after check 10005788 listed "Internal customer" as gone. Setting put back on, read back, only that key changed; the script now remembers what it found (`iwoWas`).
 - So: read the setting first, restore that value; and at the end of a repeat run compare the before/after checks line by line with the earlier run (`diff` of the "DIFF/SAME" lines), a new "gone" line is looked into before it is called anything.
