@@ -1,0 +1,1229 @@
+{
+ "update": [],
+ "create": [
+  {
+   "key": "S4-47",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+   "title": "Reopening a finished line does not take a deleted technician's share",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-47 Ana\", \"TP-S4-47 Dan\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-47 Customer\".",
+    "Have work order 1 for \"TP-S4-47 Customer\" at this location with two approved lines, \"TP-S4-47 Line 1\" and \"TP-S4-47 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-47 Line 1\" is assigned to TP-S4-47 Ana and TP-S4-47 Dan, and nobody clocks into it.",
+    "\"TP-S4-47 Line 1\" is marked Complete today. \"TP-S4-47 Line 2\" is not complete, so the work order stays open.",
+    "After that, the staff record of TP-S4-47 Dan is deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-47 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-47 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Deleted technician\" row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens with its two lines."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Line window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Status reads \"In Progress\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and \"TP-S4-47 Line 1\" is In Progress."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The \"Tech stories\" window opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The window closes and the line reads Complete."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "30 seconds have passed."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "TP-S4-47 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00: half of the line, not all of it."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"TP-S4-47 Line 1\" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the \"Not clocked\" tag."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)",
+   "refs": "SV-13757, S4-E5c, S4-E6",
+   "pictures": [],
+   "basis": [
+    "S4-E5c",
+    "S4-E6"
+   ],
+   "held": false
+  },
+  {
+   "key": "S4-48",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+   "title": "Taking a deleted technician off a reopened line gives the others all of it",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-48 Ana\", \"TP-S4-48 Dan\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-48 Customer\".",
+    "Have work order 1 for \"TP-S4-48 Customer\" at this location with two approved lines, \"TP-S4-48 Line 1\" and \"TP-S4-48 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-48 Line 1\" is assigned to TP-S4-48 Ana and TP-S4-48 Dan, and nobody clocks into it.",
+    "\"TP-S4-48 Line 1\" is marked Complete today. \"TP-S4-48 Line 2\" is not complete, so the work order stays open.",
+    "After that, the staff record of TP-S4-48 Dan is deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-48 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-48 Line 1\".",
+    "Click the X on \"Deleted technician\".",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-48 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-48 Ana row.",
+    "If there is a \"Deleted technician\" row, click its chevron."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens with its two lines."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Line window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Status reads \"In Progress\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and \"TP-S4-48 Line 1\" is In Progress."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Edit Line window opens. Under Technicians it shows TP-S4-48 Ana.",
+      "It shows \"Deleted technician\" with an X."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Deleted technician\" is no longer listed. TP-S4-48 Ana still is."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The window closes."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The \"Tech stories\" window opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The window closes and the line reads Complete."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "30 seconds have passed."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "TP-S4-48 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "\"TP-S4-48 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "\"TP-S4-48 Line 1\" is not listed under it."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)",
+   "refs": "SV-13757, S4-E5c",
+   "pictures": [],
+   "basis": [
+    "S4-E5c"
+   ],
+   "held": false
+  },
+  {
+   "key": "S4-49",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+   "title": "Taking the only, deleted technician off a reopened line makes it Unassigned",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-49 Dan\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-49 Customer\".",
+    "Have work order 1 for \"TP-S4-49 Customer\" at this location with two approved lines, \"TP-S4-49 Line 1\" and \"TP-S4-49 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-49 Line 1\" is assigned to TP-S4-49 Dan, and nobody clocks into it.",
+    "\"TP-S4-49 Line 1\" is marked Complete today. \"TP-S4-49 Line 2\" is not complete, so the work order stays open.",
+    "After that, the staff record of TP-S4-49 Dan is deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-49 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-49 Line 1\".",
+    "Click the X on \"Deleted technician\".",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-49 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Unassigned\" row.",
+    "If there is a \"Deleted technician\" row, click its chevron."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens with its two lines."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Line window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Status reads \"In Progress\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and \"TP-S4-49 Line 1\" is In Progress."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Edit Line window opens.",
+      "Under Technicians it shows \"Deleted technician\" with an X."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Nobody is listed under Technicians."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The window closes."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The \"Tech stories\" window opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The window closes and the line reads Complete."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "30 seconds have passed."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "There is an \"Unassigned\" row."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "\"TP-S4-49 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "\"TP-S4-49 Line 1\" is not listed under it."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)",
+   "refs": "SV-13757, S4-E5c, S4-R3",
+   "pictures": [],
+   "basis": [
+    "S4-E5c",
+    "S4-R3"
+   ],
+   "held": false
+  },
+  {
+   "key": "S4-50",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+   "title": "A technician added to a reopened line shares it with the deleted one",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-50 Carl\", \"TP-S4-50 Dan\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-50 Customer\".",
+    "Have work order 1 for \"TP-S4-50 Customer\" at this location with two approved lines, \"TP-S4-50 Line 1\" and \"TP-S4-50 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-50 Line 1\" is assigned to TP-S4-50 Dan, and nobody clocks into it.",
+    "\"TP-S4-50 Line 1\" is marked Complete today. \"TP-S4-50 Line 2\" is not complete, so the work order stays open.",
+    "After that, the staff record of TP-S4-50 Dan is deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-50 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-50 Line 1\".",
+    "In \"Add technician\", pick TP-S4-50 Carl.",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-50 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Deleted technician\" row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens with its two lines."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Line window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Status reads \"In Progress\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and \"TP-S4-50 Line 1\" is In Progress."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Edit Line window opens.",
+      "Under Technicians it shows \"Deleted technician\" with an X."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "TP-S4-50 Carl and \"Deleted technician\" are both listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The window closes."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The \"Tech stories\" window opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The window closes and the line reads Complete."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "30 seconds have passed."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "TP-S4-50 Carl reads Estimated Hrs 1.00 and Labor Earned $100.00: half of the line."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "\"TP-S4-50 Line 1\" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the \"Not clocked\" tag."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)",
+   "refs": "SV-13757, S4-E5c, S4-E6",
+   "pictures": [],
+   "basis": [
+    "S4-E5c",
+    "S4-E6"
+   ],
+   "held": false
+  },
+  {
+   "key": "S4-51",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+   "title": "A deleted technician stays on a reopened line when the X is not saved",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-51 Ana\", \"TP-S4-51 Dan\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-51 Customer\".",
+    "Have work order 1 for \"TP-S4-51 Customer\" at this location with two approved lines, \"TP-S4-51 Line 1\" and \"TP-S4-51 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-51 Line 1\" is assigned to TP-S4-51 Ana and TP-S4-51 Dan, and nobody clocks into it.",
+    "\"TP-S4-51 Line 1\" is marked Complete today. \"TP-S4-51 Line 2\" is not complete, so the work order stays open.",
+    "After that, the staff record of TP-S4-51 Dan is deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-51 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-51 Line 1\".",
+    "Click the X on \"Deleted technician\".",
+    "Close the window with the X in its top right corner. Do not save.",
+    "Click the title of \"TP-S4-51 Line 1\".",
+    "In Description, type \"Checked again\".",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-51 Line 1\".",
+    "Close the window with the X in its top right corner.",
+    "Click Complete on \"TP-S4-51 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Deleted technician\" row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens with its two lines."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Line window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Status reads \"In Progress\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and \"TP-S4-51 Line 1\" is In Progress."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Edit Line window opens. It shows \"Deleted technician\" with an X."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Deleted technician\" is no longer listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The window closes."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Edit Line window opens. It shows \"Deleted technician\" again."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The window closes."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Edit Line window opens. It still shows \"Deleted technician\"."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The window closes."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The \"Tech stories\" window opens."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The window closes and the line reads Complete."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "30 seconds have passed."
+     ]
+    },
+    {
+     "step": 17,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 18,
+     "results": [
+      "TP-S4-51 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00: half of the line."
+     ]
+    },
+    {
+     "step": 19,
+     "results": [
+      "\"TP-S4-51 Line 1\" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the \"Not clocked\" tag."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)",
+   "refs": "SV-13757, S4-E5c, S4-E6",
+   "pictures": [],
+   "basis": [
+    "S4-E5c",
+    "S4-E6"
+   ],
+   "held": false
+  },
+  {
+   "key": "S4-52",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+   "title": "Clocked hours of a deleted technician stay theirs after the line is reopened",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-52 Ana\", \"TP-S4-52 Dan\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-52 Customer\".",
+    "Have work order 1 for \"TP-S4-52 Customer\" at this location with two approved lines, \"TP-S4-52 Line 1\" and \"TP-S4-52 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-52 Line 1\" is assigned to TP-S4-52 Ana and TP-S4-52 Dan.",
+    "TP-S4-52 Dan clocked into \"TP-S4-52 Line 1\" for exactly 1.00 hour today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given). TP-S4-52 Ana did not clock into it.",
+    "\"TP-S4-52 Line 1\" is marked Complete today. \"TP-S4-52 Line 2\" is not complete, so the work order stays open.",
+    "After that, the staff record of TP-S4-52 Dan is deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-52 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-52 Line 1\".",
+    "If \"Deleted technician\" has an X, click it. If it has none, go on.",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-52 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Deleted technician\" row.",
+    "If there is a TP-S4-52 Ana row, click its chevron."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens with its two lines."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Edit Line window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Status reads \"In Progress\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The window closes and \"TP-S4-52 Line 1\" is In Progress."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Edit Line window opens. Under Technicians it shows TP-S4-52 Ana and \"Deleted technician\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The window stays open."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The window closes."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The \"Tech stories\" window opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The window closes and the line reads Complete."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "30 seconds have passed."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "There is a \"Deleted technician\" row."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "\"TP-S4-52 Line 1\" is listed with Clocked Hrs 1.00, Estimated Hrs 2.00 and Labor Earned $200.00: the whole line."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "\"TP-S4-52 Line 1\" is not listed under it."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)",
+   "refs": "SV-13757, S4-E5c, S4-R1, S4-E4",
+   "pictures": [],
+   "basis": [
+    "S4-E5c",
+    "S4-R1",
+    "S4-E4"
+   ],
+   "held": false
+  },
+  {
+   "key": "S4-46",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+   "title": "A line only a deleted technician had from the Schedule goes to Unassigned",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.",
+    "Switch to the location \"Staging Heavy Duty - 9919\".",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Work order S2-69830 is already on staging. Do not make it again: it had to be made while staging did not have this feature. It has one approved line, \"TP-S4-46 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "TP-S4-46 Dan was put on \"TP-S4-46 Line 1\" only by a shift on the Schedule, never in Edit Line. Nobody clocked into it. It was marked Complete on 12/28/2026 (the date at this location, time zone America/Edmonton, Mountain Time).",
+    "Later on 12/28/2026, when staging did not have this feature yet, the staff record of TP-S4-46 Dan was deleted. The two attached pictures show the work order before and after that.",
+    "Do not edit, reopen or invoice work order S2-69830, and do not clock into its line."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "With the arrows beside the month and the year, show December 2026 in the calendar.",
+    "In the calendar, click December 27.",
+    "In the calendar, click December 28.",
+    "Click \"Apply\".",
+    "Click the chevron on the \"Unassigned\" row.",
+    "If there is a \"Deleted technician\" row, click its chevron."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Technician Production\" report opens on the Completed tab."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Date panel opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The calendar shows December 2026."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The start date is set."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The end date is set."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "There is an \"Unassigned\" row."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"TP-S4-46 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"TP-S4-46 Line 1\" is not listed under it."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13757, S4-E5b, S4-R3",
+   "pictures": [
+    "build/technician-production/staging-records-2026-12-28/before-S2-69830-work-order.png",
+    "build/technician-production/staging-records-2026-12-28/after-S2-69830-work-order.png"
+   ],
+   "basis": [
+    "S4-E5b",
+    "S4-R3"
+   ],
+   "held": false
+  },
+  {
+   "key": "S5-51",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 5: Filters",
+   "title": "Unassigned comes in unselected when it appears in a narrowed Technician filter",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S5-51 Ana\", \"TP-S5-51 Ben\": active staff members at this location with Time Clock on.",
+    "TP-S5-51 Ana and TP-S5-51 Ben each clocked into a counted work order line finished this month.",
+    "Have one counted work order line, \"TP-S5-51 Line 1\", finished this month, that is assigned to nobody and that nobody clocked."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Lines chip.",
+    "Click \"Clocked lines only\".",
+    "Press Escape to close the panel.",
+    "Click the Technician chip.",
+    "In the Technician list, leave only TP-S5-51 Ana selected (clear every other technician).",
+    "Press Escape to close the panel.",
+    "Click the Lines chip.",
+    "Click \"All lines\".",
+    "Press Escape to close the panel.",
+    "Click the Technician chip."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Technician Production\" report opens on the Completed tab."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Lines panel opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The chip reads \"Lines: Clocked lines only\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The panel closes."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "TP-S5-51 Ana and TP-S5-51 Ben are in the list. \"Unassigned\" is not."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Only TP-S5-51 Ana is selected."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Only the TP-S5-51 Ana row and Totals show."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Lines panel opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The chip reads \"Lines: All lines\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The TP-S5-51 Ana row shows. There is no \"Unassigned\" row."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"Unassigned\" is in the list but not selected.",
+      "TP-S5-51 Ana is still selected."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13758, S5-E1",
+   "pictures": [],
+   "basis": [
+    "S5-E1"
+   ],
+   "held": false
+  },
+  {
+   "key": "S5-52",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 5: Filters",
+   "title": "Deleted technician comes in unselected when it appears in a narrowed filter",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Use a location where no deleted technician clocked into a line finished this month (a location made for this test, if yours has one).",
+    "Have technicians \"TP-S5-52 Ana\", \"TP-S5-52 Ben\", \"TP-S5-52 Dan\": active staff members at this location with Time Clock on.",
+    "TP-S5-52 Ana and TP-S5-52 Ben each clocked into a counted work order line finished this month.",
+    "Have one counted work order line, \"TP-S5-52 Line 1\", finished this month, that is assigned to TP-S5-52 Dan only and that nobody clocked.",
+    "After that line was finished, the staff record of TP-S5-52 Dan is deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Lines chip.",
+    "Click \"Clocked lines only\".",
+    "Press Escape to close the panel.",
+    "Click the Technician chip.",
+    "In the Technician list, leave only TP-S5-52 Ana selected (clear every other technician).",
+    "Press Escape to close the panel.",
+    "Click the Lines chip.",
+    "Click \"All lines\".",
+    "Press Escape to close the panel.",
+    "Click the Technician chip."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"Technician Production\" report opens on the Completed tab."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Lines panel opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The chip reads \"Lines: Clocked lines only\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The panel closes."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "TP-S5-52 Ana and TP-S5-52 Ben are in the list. \"Deleted technician\" is not."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Only TP-S5-52 Ana is selected."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Only the TP-S5-52 Ana row and Totals show."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Lines panel opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The chip reads \"Lines: All lines\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The TP-S5-52 Ana row shows. There is no \"Deleted technician\" row."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"Deleted technician\" is in the list but not selected.",
+      "TP-S5-52 Ana is still selected."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13758, S5-E1",
+   "pictures": [],
+   "basis": [
+    "S5-E1"
+   ],
+   "held": false
+  },
+  {
+   "key": "S8-31",
+   "action": "create",
+   "folder_path": "Sales By Technician (12/14/2026) > Story 8: Exports",
+   "title": "A download made after a change has the newer figures",
+   "preconditions": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S8-31 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-31 Customer\".",
+    "Have work order 1 for \"TP-S8-31 Customer\" at this location with one approved line, \"TP-S8-31 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts. It is assigned to TP-S8-31 Ana, nobody clocked it, and it is marked Complete today.",
+    "Have work order 2 for \"TP-S8-31 Customer\" at this location with one approved line, \"TP-S8-31 Line 2\": Estimated time 2.00 hours, labor $200.00 and no parts. It is assigned to TP-S8-31 Ana, nobody clocked it, and it is not complete. The vehicle on it has a VIN.",
+    "Have work order 2 open in a second browser tab."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Switch to the second tab.",
+    "Click Complete on \"TP-S8-31 Line 2\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Go back to the report tab. Do not reload it.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Open the downloaded file.",
+    "Reload the report page."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Reports menu opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "TP-S8-31 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Work order 2 shows."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The \"Tech stories\" window opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The text shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The window closes and the line reads Complete."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "30 seconds have passed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The report shows. The table may still show 1.00 and $100.00 for TP-S8-31 Ana: that is right."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The menu opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "A CSV downloads."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "TP-S8-31 Ana reads Estimated Hrs 3.00 and Labor Earned $300.00: both lines."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "TP-S8-31 Ana now reads Estimated Hrs 3.00 and Labor Earned $300.00 on screen, the same as in the file."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13761, S8-R3, S9-E1",
+   "pictures": [],
+   "basis": [
+    "S8-R3",
+    "S9-E1"
+   ],
+   "held": false
+  }
+ ],
+ "remove": [],
+ "edit": {},
+ "staging_folder": [
+  "S4-46"
+ ]
+}

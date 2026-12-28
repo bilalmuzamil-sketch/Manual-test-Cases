@@ -13,7 +13,7 @@ per-case record names ("TP-S4-1 Ana": write "§" in the source, C() puts the cas
 permissions in the PRD's words; numbered steps, one UI action each (Rule 135); one "Step N:" result block per step."""
 import os, re, html, json
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(D)
-PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v42-read-2026-12-28.md"   # v42 (read 28 Dec 2026); v41; v40; v38; v21, v23, v29, v33, v35 and v37 copies kept beside it
+PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v43-read-2026-12-28.md"   # v43 (read 28 Dec 2026); v42; v41; v40; v38; v21, v23, v29, v33, v35 and v37 copies kept beside it
 PRD_MD = open(PRD_FILE).read().split("## 9. Change Log")[0]
 EPIC = "SV-12778"
 TODAY = "12/14/2026"
@@ -46,14 +46,14 @@ CODE = {}
 for line in PRD_TXT.split("\n"):
     m = re.match(r"^\s*-\s*(S\d+-[RNE]\d+[a-z]?):\s*(.*)$", line)
     if m and m.group(1) not in CODE: CODE[m.group(1)] = m.group(2).strip()
-if len(CODE) != 240: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 240 (PRD v42, read 28 Dec 2026)")
+if len(CODE) != 242: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 242 (PRD v43, read 28 Dec 2026)")
 
 # ---- §8 messages (the table has no codes: MSG-1 .. MSG-14 in table order) ------------------------------------------------------
 MSGS = {}
 _rows = [l for l in PRD_MD.split("## 8. User Feedback Summary")[1].split("\n") if l.startswith("|")][2:]
 for i, line in enumerate(_rows, 1):
     MSGS[f"MSG-{i}"] = [ws(_plain(x)) for x in line.strip().strip("|").split("|")]   # trigger, message, behavior
-if len(MSGS) != 14: raise SystemExit(f"§8 has {len(MSGS)} messages; expected 14 (v38 added three loading messages)")
+if len(MSGS) != 15: raise SystemExit(f"§8 has {len(MSGS)} messages; expected 15 (v43 added the My Timesheets limit message)")
 
 # ---- named PRD items without a code (each covered by a case or listed in NOT_TESTABLE with the reason) --------------------------
 NAMED = {}; MISSING = []
@@ -107,6 +107,8 @@ NOT_TESTABLE = {
     "EH-S9": "needs the report to fail to load because of a server error; a tester cannot make the server fail by hand",
     "MSG-10": "the standard error toast of the server-error rule above; it cannot be brought up by hand",
     "MSG-11": "needs more requests at once than one person can start by hand (the limits are higher still on the QA site and staging)",
+    "S11-N5": "needs three loads of the My Timesheets card at the same moment by one person; each takes about a second, so it cannot be done by hand",
+    "MSG-15": "the message of S11-N5: see there",
     "S9-N3": "same as the too-many-reports message: a tester cannot start that many requests at once by hand",
     "MSG-12": "needs one technician with more than 50,000 lines; no test location has that many",
     "S4-R9": "needs a clock record stored against a different work order from the line it was clocked on; clocking in on screen "

@@ -1,0 +1,15 @@
+// S4-46 (PRD v43 S4-E5b "if nobody is, it goes to Unassigned"): a line whose only technician was put on it from the Schedule. node make.mjs make | delete. finish.mjs completes the line on screen in between.
+process.env.SEEDLOG=process.cwd()+'/seedlog.jsonl'; import fs from 'fs';
+const L=await import('/home/user/Manual-test-Cases/build/po-receiving/staging-seed-2026-12-25/tools/seedlib.mjs'); const {sess,call,must,HD}=L;
+const F='RECORDS-S4-46.json',R=fs.existsSync(F)?JSON.parse(fs.readFileSync(F)):{location:'Staging Heavy Duty - 9919',staff:{},wo:{}}; const save=()=>fs.writeFileSync(F,JSON.stringify(R,null,1)); console.log('session',(await sess()).loc);
+const step=process.argv[2],k='TP-S4-46',n='Dan',email='tp.s4.46.dan.zzautotest@staging.shopview.local', list=async()=>((await call('GET','/api/staff?limit=100&search='+k)).body?.data?.collection||[]);
+if(step==='make'){
+ if(!R.staff[k+' '+n]){ let h=(await list()).find(s=>s.email===email); if(!h){ must(await call('POST','/api/iam/create',{first_name:k,last_name:n,email,role_id:'af8d02b5-ecd1-4205-a82f-32a4d5bb1015',workplace_id:HD,billable:0,clockable:true,is_sales_rep:false,is_technician:false,departments:['277aefa7-f8ad-4a1e-9fc1-0c5eff1c979d']}),'staff'); h=(await list()).find(s=>s.email===email); } R.staff[k+' '+n]={staff_id:h.staff_id}; save(); }
+ if(!R.wo[k]){ const w=await L.workOrder(k+' Customer'); R.wo[k]={id:w.id,number:w.number,line:k+' Line 1'}; save(); }
+ const w=R.wo[k]; if(!w.line_id){ const b=must(await call('POST','/api/work-orders/lines/create',{work_order_id:w.id,line_name:w.line,description:'',status:'authorized',is_authorized_to_repair:true,is_diagnosis:false,is_parts_required_are_authorized:true,time_estimate:'120',tech_time:'0',fixed_price:'200',tech_assigned_id:null,assigned_techs:[]}),'line'); w.line_id=b.data.line_id; save(); must(await call('POST','/api/work-orders/change-required-data',{work_order_id:w.id,data:{vin:k+'-VIN'}}),'vin'); }
+ console.log('before schedule',JSON.stringify((await call('GET',`/api/work-orders/${w.id}/line-technicians`)).body.data.lineTechnicians));
+ if(!w.shift){ const s=must(await call('POST','/api/schedule/shifts',{workOrderId:w.id,lineIds:[w.line_id],staffId:R.staff[k+' '+n].staff_id,departmentId:null,startDate:'2026-12-28',startTime:'14:00',spreadMode:'single',totalMinutes:120,perDayMinutes:null,color:null,note:null}),'shift'); w.shift=s.data||s; save(); }
+}
+if(step==='delete'){ const D=R.staff[k+' '+n], h=(await list()).find(s=>s.staff_id===D.staff_id&&s.first_name===k&&s.last_name===n); if(h&&!D.deleted_utc){ const r=await call('DELETE','/api/staff/'+D.staff_id); console.log('delete',r.status); if(r.status<300){D.deleted_utc=new Date().toISOString(); save();} } }
+const w=R.wo[k]; console.log(w.number,w.line,JSON.stringify((await call('GET',`/api/work-orders/${w.id}/line-technicians`)).body.data.lineTechnicians));
+const v=(await call('GET','/api/work-orders/view/'+w.id)).body.data, l=(v.lines||v.work_order?.lines||[])[0]||{}; console.log(JSON.stringify(Object.fromEntries(Object.entries(l).filter(([a])=>/tech|assign|status|estimate|price/i.test(a)))).slice(0,900));

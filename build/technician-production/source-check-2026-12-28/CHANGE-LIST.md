@@ -15,7 +15,7 @@ Live run 90 read 28 Dec 2026 about 14:38 UTC: 353 tests, 335 passed, 17 untested
 - Retire 10008151 and 10008152 ("With Technician Production switched off ..."): the switch will not exist. Both passed 26 Dec, so ask first.
 - Run 10006205.
 
-## 3. When the PRD has the new text and the build change is on the QA site
+## 3. DONE for question 13 (C10008397 to C10008402) - When the PRD has the new text and the build change is on the QA site
 Question 13 (a finished line reopened after its technician was deleted), six new tests:
   1. Reopened and completed again with nothing else changed: the deleted technician keeps the share.
   2. Edit Line on the reopened line shows "Deleted technician" with an X; X and save with another technician on the line: that technician gets everything.
@@ -26,7 +26,9 @@ Question 13 (a finished line reopened after its technician was deleted), six new
 Question 14, one new test: the card says "Too many production hours are loading at once. Please try again in a moment." and Clocked Hours still shows. Setup is hard by hand (the limit is 2 loads per person and 6 per company, the QA site allows ten times more); find a runnable way when the PRD text is there.
 Existing tests: none becomes wrong. 10008153 (saving a finished line again keeps the share) and 10006388 (reopened line moves to its new date) still hold.
 
-## 4. PROPOSED after PRD v43 and T12 to T16 (28 Dec 2026, 15:40 UTC; nothing written, waits for the QA lead)
+## 4. PROPOSED after PRD v43 and T12 to T16 (28 Dec 2026, 15:40 UTC; DONE 28 Dec 2026: written as C10008397 to C10008406, see tms-2026-12-28b/result.json)
 Existing tests: none becomes wrong.
 New, ten: six for question 13 (section 3; PRD text S4-E5c now there, marked not available until the build change is on QA); two for S5-E1 (Unassigned, and Deleted technician, come in unselected after a Lines or tab change with a narrowed filter; runnable today); one for S8-R3 (a download made after a line changed has the newer figures, the screen after a reload; runnable today); one on staging for S4-E5b (technician only on the line from the Schedule, deleted before the release: Unassigned; record to be made on staging BEFORE the feature is deployed there).
 Question 14 message (S11-N5): still needs a way to do it by hand; not in the ten.
+Written on the QA lead's "Yes, do all of it for Sales by Technician". Run 90: 366 tests, no result or edit lost (tms-2026-12-28b/snap-before.json, snap-after.json).
+When the version with the change is on the QA site: take HOLD off C10008397 to C10008402 (ask first). S11-N5 (limit message of the My Timesheets card) stays without a hand test: three loads by one person at the same moment cannot be done by hand (tp_lib NOT_TESTABLE).

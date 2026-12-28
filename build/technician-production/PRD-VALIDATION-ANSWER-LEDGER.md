@@ -50,7 +50,8 @@ New test numbers, 25 Dec 2026: S4-33 = C10008090, S6-35 = C10008091, S6-36 = C10
 ## 28 Dec 2026, wording points T12 to T16 (all A)
 | Point | Tests |
 |---|---|
-| T12 | one new proposed | 
+| T12 | C10008406 |
 | T13, T15 | none needed |
-| T14 | one new proposed (staging) |
-| T16 | two new proposed |
+| T14 | C10008403 (staging, record S2-69830) |
+| T16 | C10008404, C10008405 |
+| 13 | C10008397 to C10008402 (HOLD until the change is on the QA site) |
