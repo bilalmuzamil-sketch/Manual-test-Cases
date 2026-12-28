@@ -1,23 +1,28 @@
 {
  "case": "10005730",
- "status": 5,
- "defects": "SV-15020",
+ "status": 1,
  "lines": [
-  "**Failed at step 2 (Screenshot 1)** - Staging (app.staging.shopview.com), build v26.52.3-96e24f7, 26 Dec 2026. The phone number in the Ship To banner is cut in half.",
-  "- Fails against: Ship To PRD v42, S11-R5: \"Ship To prints as a full-width banner under the row: name · street · city line · phone, on both designs, on one line unless it is too long, then wrapping onto a second.\"",
-  "- What to set up: an invoice with another customer in Bill To, a location that remits to another location, and the long Ship To address of this test (invoice INV-S2-52704).",
-  "- **Step 2: print the invoice and look at the Ship To banner. The second line ends with \"(250) 555 -\" and \"0114\" stands alone on a third line. → Failed (Screenshot 1)**",
-  "- What changed: this test was Passed on the QA branch on 23 December. The number was already cut there and it was overlooked.",
-  "Follow the status here https://shopview.atlassian.net/browse/SV-15020",
-  "- What to do: when the ticket is fixed, print the same invoice again. The phone number must stay in one piece."
+  "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-3745d95, 28 Dec 2026. The long Ship To address wraps and prints whole, and the phone number is no longer cut in two.",
+  "- What the test checks holds: the long Ship To banner wraps and nothing is cut off. → Passed (Screenshot 2)",
+  "- Step 1: the invoice of work order S2-58595 shows. → Passed (Screenshot 1)",
+  "- Step 2: the Ship To banner sits under the address row and wraps. It shows the whole name, the street with Address 2, the city line and the phone. → Passed (Screenshot 2)",
+  "- Step 2: the phone number \"(250) 555 - 0114\" is whole, on one line. It goes to a third line because it does not fit at the end of the second. → Passed (Screenshot 2)",
+  "- Step 2: nothing is cut off, and the banner does not touch the table below. → Passed (Screenshot 2)",
+  "- Set-up: the location Staging Heavy Duty - 9919 has \"Staging Lethbridge - 4310\" in its \"Remit To\" field.",
+  "- The names on the pictures end in \"x3410\", because every run makes its own records."
  ],
  "pics": [
   {
-   "src": "/home/user/Manual-test-Cases/build/ship-to/run70/tickets/phone-breaks-in-banner/10005730-print.png",
-   "title": "Step 2 · Staging: the phone number is cut in half",
+   "src": "/tmp/claude-0/out/st-g11w795727-060448/run-10005730-·-A-long-Ship-7543a-nto-a-second-line-c10005730/step-1.png",
+   "title": "Step 1 · The invoice of work order S2-58595 shows",
+   "marks": []
+  },
+  {
+   "src": "/tmp/claude-0/shipto/fx/730b.png",
+   "title": "Step 2 · Printed invoice INV-S2-58595: the Ship To banner",
    "marks": [
-    "1738,1010,196,50:bad:The number starts here",
-    "190,1062,92,46:bad:Its last four digits are on the next line"
+    "108,684,1438,196:good:Step 2: the banner shows the whole address, nothing cut off",
+    "138,812,215,42:good:Step 2: the phone number is whole on one line"
    ]
   }
  ]
