@@ -1,5 +1,6 @@
 # PO and Receiving (Fast, Flexible Purchase Orders and Receiving): project state
 
+- **28 Dec 2026, 22:00 UTC, eighth list DRAFTED, not in TMS:** Ammar's 31 answers of 21:17 UTC: 29 tests to change (2 of them, 10007431 and 10007789, move from "To be Run On Staging" to "Obtain and share the PO reference"), 119 new (3 API, not in the run), none removed. `eighth-list-2026-12-28/` (EIGHTH-LIST.json, CHANGE-LIST.md, merge.py, gate.py exit 0, Rule 141 gate 0 failing). Waits for the QA lead's yes. PR-F8-1-10 needs engineering to prepare one open work order with two POs on staging before the deployment there. Four small questions drafted in NEXT-QUESTIONS.md, not on the page. PR-F8-1-03 assumes completing a part sale does not order its open parts (S8-R17).
 - **28 Dec 2026, evening:** Ammar's points t9, t10, t11 are in TMS: 2 changed (10006789, 10007550), 7 new (10008653 to 10008660, without 10008656), run 99 = 1,679 tests, no result yet (`tms-2026-12-28d/`). 27 newer items on "Fast POs PRD Review" wait for Ammar.
 - **Named:** the QA lead said "Tech Review" on 21 Dec 2026, then said to use the PRD's name instead; squad name **PO and Receiving** (ticket prefix), full name "Fast, Flexible Purchase Orders and Receiving".
 - **Epic:** SV-13714. **PRD:** Confluence 943128585 v146 (Draft v1.3). **Design:** claude.ai artifact EGZySpWd8PyEb7DSxmiHsV v1797792174-b3a8.

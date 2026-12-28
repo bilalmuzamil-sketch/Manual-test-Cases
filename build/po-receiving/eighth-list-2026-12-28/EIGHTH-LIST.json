@@ -1,6 +1,4638 @@
 {
  "cases": [
   {
+   "key": "PR-S14-06",
+   "action": "update",
+   "tms_id": 10007315,
+   "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+   "title": "Part number locks once the work order is invoiced",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Have a vendor created for this test, \"PR-S14-06 Vendor\".",
+    "Have a work order created for this test for customer \"PR-S14-06 Customer\" with two approved lines: line 1 holds vendor part \"PR-S14-06-A\" (description \"PR-S14-06 Belt\"), quantity 1, cost $30.00, and line 2 holds vendor part \"PR-S14-06-B\" (description \"PR-S14-06 Hose\"), quantity 1, cost $20.00. Both are ordered from \"PR-S14-06 Vendor\" and not received.",
+    "Have the work order completed and invoiced. After that, have \"PR-S14-06-B\" taken off its PO with \"Remove Item\", so it is back on the Tasks \"Auth To Order\" tab."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-S14-06\" in Search.",
+    "Expand the work order group.",
+    "Hover over the part number on the row.",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-S14-06\" in Search.",
+    "Expand the work order group.",
+    "Hover over the part number on the row.",
+    "Hover over the description on the row.",
+    "Click the PO number on the row.",
+    "Hover over the line's part number."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The row shows part number \"PR-S14-06-B\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The part number is plain read-only text.",
+      "A tooltip reads \"The part number can’t be edited once the work order is invoiced or paid.\""
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The row shows part number \"PR-S14-06-A\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "A tooltip reads \"The part number can’t be edited once the work order is invoiced or paid.\""
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "A tooltip reads \"The description can’t be edited once the work order is invoiced or paid.\""
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "PO detail opens with the line \"PR-S14-06-A\"."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "A tooltip reads \"The part number can’t be edited once the work order is invoiced or paid.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13727 (S14-R1) SV-13718 (S5-R24) PRD Validation Q116",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow1-1-33-receive-tab-vendor-cost-and-sell-price-edit-in-place.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S14-R1",
+    "R98"
+   ],
+   "no_manual": false,
+   "_worker": "W6",
+   "was": "Precondition: \"line 2 holds vendor part \"PR-S14-06-B\" (description \"PR-S14-06 Hose\"), quantity 1, cost $20.00, not yet ordered.\" Steps 2 to 4 expected that never-ordered part on Auth To Order of an invoiced work order.",
+   "points": [
+    "R98"
+   ],
+   "source": "Question 98 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Any other part that isn't on order leaves Auth To Order once the job is invoiced, and Order is refused, as today. That covers a part that was never ordered, or that came off its PO before the job was Complete.\"",
+   "why": "A part that was never ordered no longer shows on Auth To Order after the invoice, so the part this test needs there must have come off its PO.",
+   "group": "1"
+  },
+  {
+   "key": "PR-S15-S17",
+   "action": "update",
+   "tms_id": 10007431,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "A part ordered on the work order goes on the job's most recent PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-S15-S17 Vendor\".",
+    "Have a work order created for this test for customer \"PR-S15-S17 Customer\" with one approved line holding \"PR-S15-S17-A\" (quantity 1, cost $30.00, vendor \"PR-S15-S17 Vendor\"), ordered and not received. Note its PO number: this is the older PO.",
+    "After that, have a newer PO made for the same work order: save a \"New PO\" with no parts as a Draft, choose \"PR-S15-S17 Vendor\" as its vendor, record a phone order on it with \"Order\", use \"Add Part\" on it to add \"PR-S15-S17-B\" (quantity 1) for this work order, and click \"Order Details Complete\". Note its number, which starts with \"I\".",
+    "After that, have \"PR-S15-S17-C\" (quantity 1, cost $15.00, sell price $30.00, vendor \"PR-S15-S17 Vendor\") on the same approved line, not ordered."
+   ],
+   "steps": [
+    "Open the work order for \"PR-S15-S17 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab.",
+    "Click \"Order\" in the \"PR-S15-S17-C\" row.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the newer PO number in the list's search.",
+    "Open it.",
+    "Type the older PO number in the global search box at the top of the page.",
+    "Click the PO in the search results."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-S15-S17-A\" shows the older PO number and \"PR-S15-S17-B\" shows the newer PO number.",
+      "\"PR-S15-S17-C\" has an \"Order\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-S15-S17-C\" shows \"Awaiting\" with the newer PO number."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The newer PO is listed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "It lists \"PR-S15-S17-B\" and \"PR-S15-S17-C\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The search results list the older PO."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "It lists only \"PR-S15-S17-A\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13728 (S15-R22) SV-6941 (S3-R17) PRD Validation Q119",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow9-9-2-po-detail-part-lines-history-is-a-panel-under-the-lines-9-3-.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S15-R22",
+    "S15-R15",
+    "R101",
+    "Q156"
+   ],
+   "no_manual": false,
+   "_worker": "W6",
+   "was": "Preconditions: \"Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.\" and \"Before the feature is deployed to staging, have a work order created for this test with two POs\".",
+   "points": [
+    "R101",
+    "Q156"
+   ],
+   "source": "Question 101 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"A new part goes on the job's most recently created PO, whether the job got its POs before or after release (S15-R22). It doesn't matter whether that PO has the job's own number.\" ... \"This is the same from the work order, Tasks and New PO.\" | Question 156 on the \"PO and Receiving questions\" page, answered by Ammar Mughamis on 28 Dec 2026: \"So you can test it in the new build without old data:\" ... \"Then run the three tests. Each part should go on the newer PO.\"",
+   "why": "The second PO can now be made in the new build, so nothing has to be prepared on staging before the feature is deployed.",
+   "group": "1"
+  },
+  {
+   "key": "PR-S15-S18",
+   "action": "update",
+   "tms_id": 10007789,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "A second vendor's part goes on the job's most recent PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have two vendors created for this test, \"PR-S15-S18 Napa\" and \"PR-S15-S18 Valley\".",
+    "Have a work order created for this test for customer \"PR-S15-S18 Customer\" with one approved line holding \"PR-S15-S18-A\" (quantity 1, cost $30.00, vendor \"PR-S15-S18 Napa\"), ordered and not received. Note its PO number: this is the older PO.",
+    "After that, have a newer PO made for the same work order: save a \"New PO\" with no parts as a Draft, choose \"PR-S15-S18 Napa\" as its vendor, record a phone order on it with \"Order\", use \"Add Part\" on it to add \"PR-S15-S18-B\" (quantity 1) for this work order, and click \"Order Details Complete\". Note its number, which starts with \"I\".",
+    "After that, have \"PR-S15-S18-C\" (quantity 1, cost $15.00, sell price $30.00, vendor \"PR-S15-S18 Valley\") on the same approved line, not ordered."
+   ],
+   "steps": [
+    "Open the work order for \"PR-S15-S18 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab.",
+    "Click \"Order\" in the \"PR-S15-S18-C\" row.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type \"PR-S15-S18 Valley\" in the list's search.",
+    "Open it.",
+    "Type the older PO number in the global search box at the top of the page.",
+    "Click the PO in the search results."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-S15-S18-C\" has an \"Order\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-S15-S18-C\" shows \"Awaiting\" with the newer PO number."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Only the newer PO is listed: no new PO was made for \"PR-S15-S18 Valley\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "It lists \"PR-S15-S18-B\" from \"PR-S15-S18 Napa\" and \"PR-S15-S18-C\" from \"PR-S15-S18 Valley\".",
+      "Its vendor line names both \"PR-S15-S18 Napa\" and \"PR-S15-S18 Valley\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The search results list the older PO."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "It lists only \"PR-S15-S18-A\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13728 (S15-R22) SV-6941 (S3-R11 S3-R17) PRD Validation Q119",
+   "pictures": [
+    "build/po-receiving/design-2026-12-21/shots/flow20-20-7-a-work-order-part-goes-on-that-work-order-s-po.png"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S15-R22",
+    "S15-R15",
+    "S3-R11",
+    "Design board 20.7 vendor line",
+    "R101",
+    "Q156"
+   ],
+   "no_manual": false,
+   "_worker": "W6",
+   "was": "Preconditions: \"Use the staging environment. Do the steps after the feature is deployed to staging; the deployment day plays the release day.\" and \"Before the feature is deployed to staging, have a work order created for this test with two POs\".",
+   "points": [
+    "R101",
+    "Q156"
+   ],
+   "source": "Question 101 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"A new part goes on the job's most recently created PO, whether the job got its POs before or after release (S15-R22). It doesn't matter whether that PO has the job's own number.\" ... \"This is the same from the work order, Tasks and New PO.\" | Question 156 on the \"PO and Receiving questions\" page, answered by Ammar Mughamis on 28 Dec 2026: \"So you can test it in the new build without old data:\" ... \"Then run the three tests. Each part should go on the newer PO.\"",
+   "why": "The second PO can now be made in the new build, so nothing has to be prepared on staging before the feature is deployed.",
+   "group": "1"
+  },
+  {
+   "key": "PR-F6-1-31",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "New PO for a job with two POs puts the part on its newest PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F6-1-31 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F6-1-31 Customer\" with one approved line holding \"PR-F6-1-31 Belt\" (quantity 1, cost $30.00, vendor \"PR-F6-1-31 Vendor\"), ordered and not received. Note its PO number: this is the older PO.",
+    "After that, have a newer PO made for the same work order: save a \"New PO\" with no parts as a Draft, choose \"PR-F6-1-31 Vendor\" as its vendor, record a phone order on it with \"Order\", use \"Add Part\" on it to add \"PR-F6-1-31 Filter\" (quantity 1) for this work order, and click \"Order Details Complete\". Note its number, which starts with \"I\"."
+   ],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"New PO\".",
+    "Choose \"PR-F6-1-31 Vendor\" in the Vendor box.",
+    "In the part line, type \"PR-F6-1-31 Hose\" in the part number box.",
+    "Type 1 in \"Quantity\".",
+    "In the Destination box, choose the work order for \"PR-F6-1-31 Customer\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Type the newer PO number in the list's search.",
+    "Open it.",
+    "Type the older PO number in the global search box at the top of the page.",
+    "Click the PO in the search results."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"New Purchase Order\" window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Vendor box shows \"PR-F6-1-31 Vendor\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The part line shows \"PR-F6-1-31 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The part line shows Quantity 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Destination box shows the work order."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F6-1-31 Hose\", quantity 1, moves into the parts table with the work order as its Destination."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The message \"Saved PO [number] as ordered with PR-F6-1-31 Vendor.\" shows with the newer PO number."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The newer PO is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "It lists \"PR-F6-1-31 Filter\" and \"PR-F6-1-31 Hose\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The search results list the older PO."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "It lists only \"PR-F6-1-31 Belt\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13728 (S15-R22) SV-6941 (S3-R11 S3-R17) PRD Validation Q119",
+   "points": [
+    "R101",
+    "Q156"
+   ],
+   "source": "Question 101 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"A new part goes on the job's most recently created PO, whether the job got its POs before or after release (S15-R22). It doesn't matter whether that PO has the job's own number.\" ... \"This is the same from the work order, Tasks and New PO.\" | Question 156 on the \"PO and Receiving questions\" page, answered by Ammar Mughamis on 28 Dec 2026: \"So you can test it in the new build without old data:\" ... \"Then run the three tests. Each part should go on the newer PO.\"",
+   "why": "New PO has no test yet for a job with two POs, and the second PO can now be made in the new build.",
+   "basis": [
+    "S15-R22",
+    "S3-R11",
+    "R101",
+    "Q156"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F6-4-25",
+   "action": "update",
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "A stock PO emptied after a full credit is listed again once a part is added",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have two vendors created for this test, \"PR-F6-4-25 Napa\" (the wrong one) and \"PR-F6-4-25 Fleet\" (the right one), each with no default tax.",
+    "Have an inventory PO for \"PR-F6-4-25 Napa\" with one line, \"PR-F6-4-25 Filter\" (part number PR-F6-4-25-FLT, quantity 2, cost $20.00), received on vendor invoice \"PR-F6-4-25-INV\", paid in full and then fully credited, so the 2 filters are back on the Receive tab. Then have the filters received from \"PR-F6-4-25 Fleet\" on another vendor invoice, so this PO has no lines. Note the PO number.",
+    "Have an inventory part created for this test, \"PR-F6-4-25 Belt\", with vendor \"PR-F6-4-25 Napa\" and cost $15.00."
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13726 (S13-R60) SV-6941 (S3-R25) SV-13728 (S15-R28) SV-13716 (S2-R4) PRD Validation Q120",
+   "pictures": [],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Type the noted PO number in the global search box at the top of the page.",
+    "Click the PO in the search results.",
+    "Click \"Add Part\".",
+    "Choose \"PR-F6-4-25 Belt\" as the part.",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The noted PO is not listed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The search results list the noted PO."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The PO opens with no part lines and the status \"Fulfilled\".",
+      "It shows \"Add Part\" and has no \"Receive\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Add Part window opens with \"Destination\" reading \"Inventory\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part fills in."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The PO shows the \"PR-F6-4-25 Belt\" line.",
+      "\"Receive\" shows on the PO."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The PO is listed again. It does not read \"Fulfilled\" or \"Parts Missing\"."
+     ]
+    }
+   ],
+   "held": false,
+   "tms_id": 10008567,
+   "was": "Step 4 said only \"The PO opens with no part lines and the status \"Fulfilled\".\" and step 9 only \"The PO shows the \"PR-F6-4-25 Belt\" line.\"",
+   "points": [
+    "R102"
+   ],
+   "source": "Question 102 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Add Part shows on a PO with no parts, even when it shows Fulfilled (questions 83 and 93).\" ... \"Receive doesn't show while a PO shows Fulfilled, as today. It shows again once a part is added.\"",
+   "why": "The test never checked \"Receive\" on this page, which must be missing while the PO reads \"Fulfilled\" and come back with the new part.",
+   "basis": [
+    "R102"
+   ],
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F6-4-27",
+   "action": "update",
+   "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+   "title": "Deleting a fully credited part from its job takes the empty PO off the lists",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-F6-4-27 Vendor\", with no default tax.",
+    "Have an open work order for customer \"PR-F6-4-27 Customer\" whose PO holds only \"PR-F6-4-27 Hose\" (quantity 1, cost $20.00, vendor \"PR-F6-4-27 Vendor\"), received on vendor invoice \"PR-F6-4-27-INV\", paid in full and then fully credited, so the hose is back on the Receive tab. Note the PO number."
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13726 (S13-R60) SV-13718 (S5-R20) SV-13728 (S15-R28) SV-13716 (S2-R29) PRD Validation Q120",
+   "pictures": [],
+   "steps": [
+    "Open the work order for \"PR-F6-4-27 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the delete icon on the \"PR-F6-4-27 Hose\" row.",
+    "Click \"Delete\" in the confirmation.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Receive\" tab.",
+    "Type the noted PO number in Search.",
+    "Type the noted PO number in the global search box at the top of the page.",
+    "Click the PO in the search results.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type \"PR-F6-4-27-INV\" in the search box."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens on its \"Lines\" tab with \"PR-F6-4-27 Hose\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "A confirmation opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F6-4-27 Hose\" is no longer on the work order."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The PO is not listed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"No parts match your search.\" shows."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The search results list the noted PO: it was not deleted."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The PO opens. It has no part lines.",
+      "Its status reads \"Fulfilled\", and \"Parts Missing\" does not show.",
+      "It shows \"Add Part\" and has no \"Receive\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F6-4-27-INV\" still reads Paid, $20.00."
+     ]
+    }
+   ],
+   "held": false,
+   "tms_id": 10008569,
+   "was": "Step 10 said only \"The PO opens. It has no part lines.\" and \"Its status reads \"Fulfilled\", and \"Parts Missing\" does not show.\"",
+   "points": [
+    "R102"
+   ],
+   "source": "Question 102 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Add Part shows on a PO with no parts, even when it shows Fulfilled (questions 83 and 93).\" ... \"Receive doesn't show while a PO shows Fulfilled, as today.\"",
+   "why": "The test never checked which buttons an open job's empty PO shows while it reads \"Fulfilled\".",
+   "basis": [
+    "R102"
+   ],
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-S1-89",
+   "action": "update",
+   "tms_id": 10006657,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "Ordering fewer than needed asks to save, then leaves the rest to order",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Every record below is at your active location.",
+    "Have a vendor named \"PR-S1-89 Vendor\".",
+    "Have a work order for customer \"PR-S1-89 Customer\" with one approved line holding part \"PR-S1-89-HOSE\" (description \"PR-S1-89 Hose\", quantity 3, vendor \"PR-S1-89 Vendor\", cost $25.00, sell price $40.00), not ordered.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-S1-89\" in Search.",
+    "Expand the work order group.",
+    "Click the Qty cell of \"PR-S1-89-HOSE\".",
+    "Type 2.",
+    "Click \"Order\" on the row.",
+    "Click \"Save Changes\".",
+    "Look at the work order group (open it again if it closed).",
+    "Open the work order from the group's number link.",
+    "Click the \"Parts\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The hose shows Qty 3."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The text is selected."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cell shows 2.",
+      "\"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A question says \"You have unsaved changes on 1 line.\" with \"Keep Editing\" and \"Save Changes\".",
+      "Nothing is ordered yet."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A message says 1 part was ordered and names the PO."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The hose is still listed with Qty 1 (3 needed − 2 ordered) and its own \"Order\" button."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The hose shows as two parts: quantity 2 with status Awaiting, and quantity 1 with a blue \"Order\" button."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716, SV-13715 (S2-R18 S1-R25 S1-R52) PRD Validation Q124",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S2-R18",
+    "S1-R25",
+    "R106"
+   ],
+   "no_manual": false,
+   "_worker": "W1",
+   "was": "Step 7: \"Click \"Order\" on the row.\" gave \"A message says 1 part was ordered and names the PO.\" straight away.",
+   "points": [
+    "R106"
+   ],
+   "source": "Question 106 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Order asks the same question as Receive (S1-R52): \"You have unsaved changes on [N] lines.\", with Keep Editing and Save Changes. With one line, it says \"You have unsaved changes on 1 line.\"\" ... \"In your example, Save Changes saves the 3 and then orders 3. The other 2 stay on Auth To Order.\"",
+   "why": "Clicking \"Order\" with a typed quantity that is not saved now asks a question first, so the old steps no longer fit.",
+   "group": "1"
+  },
+  {
+   "key": "PR-S2-09",
+   "action": "update",
+   "tms_id": 10006721,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "A failed Order saves nothing and keeps the ticks and entries",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Every record below is at your active location.",
+    "Use a computer where you can turn the network connection off and on (Wi-Fi switch or network cable).",
+    "Have a vendor named \"PR-S2-9 Vendor\".",
+    "Have a work order for customer \"PR-S2-9 Customer\" with one approved line holding part \"PR-S2-9-HOSE\" (description \"PR-S2-9 Hose\", quantity 3, vendor \"PR-S2-9 Vendor\", cost $25.00, sell price $40.00), not ordered.",
+    "Start on the Parts page (top menu \"Parts\")."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-S2-9\" in Search.",
+    "Expand the work order group.",
+    "Type 2 in the Qty cell of \"PR-S2-9-HOSE\".",
+    "Click \"Save\" on the row.",
+    "Tick \"PR-S2-9-HOSE\".",
+    "Turn off the computer's network connection.",
+    "Click \"Order\" on the bar.",
+    "Turn the network connection back on.",
+    "Click \"Try Again\".",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-S2-9\" in Search.",
+    "Expand the work order group."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-S2-9-HOSE\" shows with quantity 3."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell shows 2.",
+      "\"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The row saves: \"Unsaved\" goes away and the cell still shows 2."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The bar shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The computer shows it is offline."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The toast \"The purchase order could not be saved. Your entries are kept.\" shows with a \"Try Again\" button.",
+      "\"PR-S2-9-HOSE\" is still on the Auth To Order tab, still ticked, with quantity 2."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The computer is back online."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "A message says 1 part was ordered and names the PO."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "\"PR-S2-9-HOSE\" is listed once with quantity 2."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R10 S2-R16) SV-13715 (S1-R52) PRD Validation Q124",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S2-R10",
+    "S2-R16",
+    "R106"
+   ],
+   "no_manual": false,
+   "_worker": "W1",
+   "was": "Steps 5 to 8 typed 2 in Qty and clicked \"Order\" on the bar without saving, and expected the network error straight away.",
+   "points": [
+    "R106"
+   ],
+   "source": "Question 106 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Order asks the same question as Receive (S1-R52): \"You have unsaved changes on [N] lines.\", with Keep Editing and Save Changes. With one line, it says \"You have unsaved changes on 1 line.\"\"",
+   "why": "With an unsaved quantity, \"Order\" now asks a question before it tries to order, so the quantity is saved first.",
+   "group": "1"
+  },
+  {
+   "key": "PR-S2-61",
+   "action": "update",
+   "tms_id": 10008109,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Order on a part a teammate changed offers Refresh and keeps the entries",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Every record below is at your active location.",
+    "Have a vendor named \"PR-S2-61 Vendor\".",
+    "Have a work order for customer \"PR-S2-61 Customer\" with one approved line holding part \"PR-S2-61-HOSE\" (description \"PR-S2-61 Hose\", quantity 2, vendor \"PR-S2-61 Vendor\", cost $25.00, sell price $40.00), not ordered.",
+    "Have a second user \"PR-S2-61 Teammate\" whose role has 'Work orders → View' and 'Work order lines → Create & Edit', signed in in a second browser, on the work order's \"Parts\" tab with 3 typed as the hose's quantity and not yet saved.",
+    "In the first browser, start on the Parts page (top menu \"Parts\")."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-S2-61\" in Search.",
+    "Expand the work order group.",
+    "Type 1 in the Qty cell of \"PR-S2-61-HOSE\".",
+    "Click \"Save\" on the row.",
+    "Tick \"PR-S2-61-HOSE\".",
+    "In the second browser, save the hose's quantity of 3.",
+    "In the first browser, without reloading the page, click \"Order\" on the bar.",
+    "Click \"Refresh\".",
+    "Click \"Order\" on the bar.",
+    "Look at the work order group (open it again if it closed)."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-S2-61-HOSE\" shows with quantity 2."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell shows 1.",
+      "\"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The row saves: \"Unsaved\" goes away and the cell still shows 1."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The bar with \"Order\" shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The work order shows the hose with quantity 3."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "Nothing is ordered. \"This part changed. Refresh to see the latest details. Your entries will be kept.\" shows with \"Refresh\" beside \"Order\".",
+      "\"PR-S2-61-HOSE\" is still ticked, with 1 in its Qty cell."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-S2-61-HOSE\" is still ticked, with 1 in its Qty cell."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "A message says 1 part was ordered and names the PO."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-S2-61-HOSE\" is still listed with quantity 2 (3 needed − 1 ordered)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R10 S2-R18) SV-13715 (S1-R52) PRD Validation Q124",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S2-R10",
+    "S2-R18",
+    "R106"
+   ],
+   "no_manual": false,
+   "_worker": "WU",
+   "was": "Steps 5 to 8 typed 1 in Qty and clicked \"Order\" on the bar without saving, and expected the \"This part changed.\" message straight away.",
+   "points": [
+    "R106"
+   ],
+   "source": "Question 106 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Order asks the same question as Receive (S1-R52): \"You have unsaved changes on [N] lines.\", with Keep Editing and Save Changes. With one line, it says \"You have unsaved changes on 1 line.\"\"",
+   "why": "With an unsaved quantity, \"Order\" now asks a question first, so the quantity is saved before the teammate's change.",
+   "group": "1"
+  },
+  {
+   "key": "PR-S1-145",
+   "action": "update",
+   "tms_id": 10007784,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "title": "The rest left on Auth To Order after a smaller order still blocks completion",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data', and not 'Work orders → Receive later'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
+    "Have a vendor created for this test, \"PR-S1-145 Vendor\".",
+    "Have a work order for customer \"PR-S1-145 Customer\", with the customer's contact set and a unit that has a VIN/Serial #, with one approved line, its work done, holding part \"PR-S1-145-HOSE\" (description \"PR-S1-145 Hose\", quantity 3, vendor \"PR-S1-145 Vendor\", cost $25.00, sell price $40.00).",
+    "On Tasks › Auth To Order, 2 of the 3 hoses were ordered (Qty changed to 2, \"Save\" on the row, then \"Order\") and those 2 were received on vendor invoice \"PR-S1-145-INV\"; the third is still on Auth To Order."
+   ],
+   "steps": [
+    "Open the work order for \"PR-S1-145 Customer\".",
+    "Click the \"Parts\" tab.",
+    "Click the \"Lines\" tab.",
+    "Click \"Complete\" on the line.",
+    "If a \"Complete Line\" button shows, click it (skip this step if it does not show).",
+    "Reload the page."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-S1-145 Hose\" shows as two parts: 2 received, and 1 with a blue \"Order\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Lines tab shows the line with a \"Complete\" button."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A window about completing the line opens, or the line completes."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Nothing is received."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The work order's status at the top is not \"Complete\".",
+      "The hose with the \"Order\" button is still not received."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R18) SV-13721 (S8-R4) PRD Validation Q2 Q124",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S2-R18",
+    "S8-R4",
+    "S1-R39",
+    "PRD Validation page (PRD Review session), question 2, Ammar Mughamis, 21 Dec 2026: \"That row counts as not received for completion.\"",
+    "R106"
+   ],
+   "no_manual": false,
+   "_worker": "W1",
+   "was": "Precondition: \"(Qty changed to 2, then \"Order\")\", which left out saving the quantity.",
+   "points": [
+    "R106"
+   ],
+   "source": "Question 106 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Order asks the same question as Receive (S1-R52): \"You have unsaved changes on [N] lines.\", with Keep Editing and Save Changes. With one line, it says \"You have unsaved changes on 1 line.\"\"",
+   "why": "The setup orders 2 of 3 hoses, and \"Order\" now asks a question while the typed quantity is not saved.",
+   "group": "1"
+  },
+  {
+   "key": "PR-F5-1-10",
+   "action": "update",
+   "tms_id": 10008186,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "title": "Changing the part still to order leaves the ordered part's PO alone",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Work at one location for the whole test.",
+    "Have a vendor named \"PR-F5-1-10 Vendor\".",
+    "Have a work order for customer \"PR-F5-1-10 Customer\" with one approved line holding part \"PR-F5-1-10-HOSE\" (description \"PR-F5-1-10 Hose\", quantity 3, vendor \"PR-F5-1-10 Vendor\", cost $25.00, sell price $40.00), of which 2 were ordered on Auth To Order (Qty changed to 2, \"Save\" on the row, then \"Order\") and none received. Note the PO number."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F5-1-10 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab.",
+    "Change the quantity of the row that is Auth to order to 4.",
+    "Save the part.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted PO number in the list's search.",
+    "Open the PO."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F5-1-10-HOSE\" shows on two rows: quantity 2, Awaiting, and quantity 1, Auth to order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The quantity field shows 4."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "That row shows quantity 4, Auth to order.",
+      "The other row still shows quantity 2, Awaiting."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The PO is listed."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F5-1-10-HOSE\" still shows Ordered 2 and Outstanding 2."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R32 S2-R18) PRD Validation Q124",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S2-R32",
+    "S2-R18",
+    "R106"
+   ],
+   "no_manual": false,
+   "_worker": "F5-1",
+   "was": "Precondition: \"(Qty changed to 2, then \"Order\")\", which left out saving the quantity.",
+   "points": [
+    "R106"
+   ],
+   "source": "Question 106 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Order asks the same question as Receive (S1-R52): \"You have unsaved changes on [N] lines.\", with Keep Editing and Save Changes. With one line, it says \"You have unsaved changes on 1 line.\"\"",
+   "why": "The setup orders 2 of 3 hoses, and \"Order\" now asks a question while the typed quantity is not saved.",
+   "group": "1"
+  },
+  {
+   "key": "PR-F6-2-13",
+   "action": "update",
+   "tms_id": 10008459,
+   "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+   "title": "Giving the rest back to the first vendor on Receive moves the whole line",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit', 'Part Library and Inventory → View' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have two vendors created for this test, \"PR-F6-2-13 Napa\" and \"PR-F6-2-13 Kenworth\", each with tax rate 0%.",
+    "Have a work order created for this test for customer \"PR-F6-2-13 Customer\" with one approved line holding \"PR-F6-2-13 Hose\" (quantity 10, cost $25.00), ordered from \"PR-F6-2-13 Napa\". Then 6 were received on vendor invoice \"PR-F6-2-13-INV\" with \"Vendor\" changed to \"PR-F6-2-13 Kenworth\" in Receive Parts, total $150.00. No other part is on its PO."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Receive\" tab.",
+    "Open the group that holds this test's part, with the group's arrow.",
+    "Choose \"PR-F6-2-13 Napa\" in the Vendor of \"PR-F6-2-13 Hose\".",
+    "Click \"Save\" on the row.",
+    "Click the PO number on the row.",
+    "Click \"Download\" for \"PR-F6-2-13 Napa\".",
+    "Open the downloaded vendor copy.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type \"PR-F6-2-13-INV\" in the search box.",
+    "Open \"PR-F6-2-13-INV\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F6-2-13 Hose\" shows \"4 remaining\" with vendor \"PR-F6-2-13 Kenworth\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The new vendor shows."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The row shows \"4 remaining\" with vendor \"PR-F6-2-13 Napa\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "PO detail opens.",
+      "\"PR-F6-2-13 Hose\" is under \"PR-F6-2-13 Napa\": Ordered 10, Received 6 and Outstanding 4 (10 − 6).",
+      "\"PR-F6-2-13 Kenworth\" does not show on the PO."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A vendor copy downloads."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "It lists \"PR-F6-2-13 Hose\" with quantity 4."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F6-2-13-INV\" is still from \"PR-F6-2-13 Kenworth\", total $150.00 (6 × $25.00)."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "It shows \"PR-F6-2-13 Hose\" with 6 received from \"PR-F6-2-13 Kenworth\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13715 (S1-R43) SV-13719 (S6-R37) SV-6941 (S3-R7) PRD Validation Q135",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S1-R43",
+    "S6-R37",
+    "R117"
+   ],
+   "no_manual": false,
+   "_worker": "F6-2",
+   "was": "Title \"The rest of a part moved at receipt can be given back to its first vendor\": the answer moves the whole line, not only the rest, and no step opened the PO or the vendor copy.",
+   "points": [
+    "R117"
+   ],
+   "source": "Question 117 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"The whole line moves, as in question 137 on the PO and Receiving page. After staff change the vendor back and save the row, the hoses show under Napa: Ordered 10, Received 6 and Outstanding 4. The 4 show under Napa on the Receive tab and on Napa's vendor copy.\" ... \"The Kenworth vendor invoice doesn't change. It still shows the 6 hoses Kenworth delivered and billed, so that is where staff see who supplied them. Kenworth no longer shows on that PO if none of its other parts are there.\"",
+   "why": "The test never looked at the PO or the vendor copy, where the whole line must now stand under the first vendor.",
+   "group": "1"
+  },
+  {
+   "key": "PR-F6-1-29",
+   "action": "update",
+   "tms_id": 10008439,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "New PO saved as a Draft for a job with a PO goes on that PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-F6-1-29 Vendor\".",
+    "Have a work order for customer \"PR-F6-1-29 Customer\" with one approved line holding \"PR-F6-1-29 Radiator\" (quantity 1, vendor \"PR-F6-1-29 Vendor\"), ordered and not received, so it already has a PO with its own number. Note the number."
+   ],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"New PO\".",
+    "In the part line, type \"PR-F6-1-29 Hose\" in the part number box.",
+    "Type 2 in \"Quantity\".",
+    "In the Destination box, choose the noted work order.",
+    "Click \"Add\".",
+    "Click \"Save & Close\" without choosing a vendor.",
+    "Click \"Save as Draft\".",
+    "Search the Purchase Orders list for the noted number.",
+    "Open the PO."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"New Purchase Order\" window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The part line shows \"PR-F6-1-29 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The part line shows Quantity 2."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Destination box shows the work order."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-F6-1-29 Hose\", quantity 2, moves into the parts table with the work order as its Destination."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A confirmation opens with the title \"Save now and add the details later?\" and the buttons \"Cancel\" and \"Save as Draft\".",
+      "Its text reads \"PO [a PO number] is saved as a Draft. Each part goes on its job's own PO and stays Draft there until it has a vendor and is ordered.\"",
+      "The number in it starts with \"I\": it is the next inventory number, not the noted number."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The message \"Saved PO [number] as a Draft.\" shows with the noted number."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "One PO is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "It keeps the noted number and lists \"PR-F6-1-29 Radiator\", quantity 1, still ordered.",
+      "\"PR-F6-1-29 Hose\", quantity 2, is in its own vendor order, as a Draft with no vendor."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-6941 (S3-R2 S3-R11 S3-R14) PRD Validation Q44",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "basis": [
+    "S3-R2",
+    "S3-R11",
+    "S3-R14",
+    "t13"
+   ],
+   "no_manual": false,
+   "_worker": "F6-1",
+   "was": "Step 7 said only \"A question asks whether to save now and add the details later.\", without the text.",
+   "points": [
+    "t13"
+   ],
+   "source": "Wording point t13 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"The window, its title, its buttons and its number stay (item 16 of our PRD comment).\" ... \"Only when every part on the New PO is for a job that already has a placed PO, the text is:\" ... \"PO [PO number] is saved as a Draft. Each part goes on its job's own PO and stays Draft there until it has a vendor and is ordered.\" ... \"The message after saving doesn't change (question 39).\"",
+   "why": "The question before saving has its own text when every part is for a job that already has a placed PO.",
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-01",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Parts off their PO on a Complete job stay to order after the invoice",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Have a vendor created for this test, \"PR-F8-1-01 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-01 Customer\" with one approved line holding \"PR-F8-1-01 Hose\" and \"PR-F8-1-01 Clamp\" (each quantity 1, cost $10.00, sell price $20.00, vendor \"PR-F8-1-01 Vendor\"), both ordered and not received.",
+    "Have the work order marked Complete, not invoiced. After that, have the hose taken off its PO with \"Remove Item\", and the clamp cancelled on the PO with \"The job still needs this 1\" ticked."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-01\" in Search.",
+    "Expand the work order group.",
+    "Open the work order from the group's number link.",
+    "Create the customer invoice with \"Create invoice\".",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-01\" in Search.",
+    "Expand the work order group.",
+    "Tick \"PR-F8-1-01 Hose\".",
+    "Tick \"PR-F8-1-01 Clamp\".",
+    "Click \"Order\" on the bar.",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F8-1-01\" in Search.",
+    "Expand the work order group."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-1-01 Hose\" and \"PR-F8-1-01 Clamp\" are listed."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The work order opens as Complete."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The work order is invoiced."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F8-1-01 Hose\" and \"PR-F8-1-01 Clamp\" are still listed, although the job is invoiced."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The hose is ticked and the bar shows."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "Both parts are ticked."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "A message says 2 parts were ordered and names the PO."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "Both parts are listed, waiting to be received."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13718 (S5-R24 S5-R6 S5-R25) SV-13715 (S1-R29) PRD Validation Q116",
+   "points": [
+    "R98"
+   ],
+   "source": "Question 98 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"On an invoiced, paid or closed job, a part shows on Auth To Order and can be ordered only if it came off its PO, or was cancelled and is still needed, once the job was Complete or later.\" ... \"In your example, the hose came off while S2-1057 was Complete. It stays on Auth To Order after the job is invoiced, until someone orders and receives it.\"",
+   "why": "The other tests take the part off its PO after the invoice, and none does it between Complete and the invoice.",
+   "basis": [
+    "S5-R24",
+    "S1-R29",
+    "R98"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-02",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "With ordering off, a part off its PO on a Complete job stays on Receive",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is off.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Have a vendor created for this test, \"PR-F8-1-02 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-02 Customer\" with one approved line holding \"PR-F8-1-02 Hose\" (quantity 1, cost $10.00, sell price $20.00, vendor \"PR-F8-1-02 Vendor\"), on its PO and not received.",
+    "Have the work order marked Complete, not invoiced. After that, have the hose taken off its PO with \"Remove Item\". Then have the work order invoiced."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F8-1-02\" in Search.",
+    "Expand the work order group.",
+    "Tick \"PR-F8-1-02 Hose\".",
+    "Click \"Receive\" on the bar.",
+    "Type \"PR-F8-1-02-INV\" in \"Vendor Invoice #\".",
+    "Click \"Receive Parts (1)\".",
+    "Type \"PR-F8-1-02 Hose\" in Search."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-1-02 Hose\" is listed with a dash in \"PO\": it is on no PO.",
+      "It has no \"Order\" button."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The hose is ticked and the bar shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "Receive Parts opens with \"PR-F8-1-02 Hose\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Vendor Invoice #\" shows \"PR-F8-1-02-INV\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The receipt saves and Tasks shows again on the Receive tab."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"No parts match your search.\" shows."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13718 (S5-R24 S5-R25) SV-13715 (S1-R15 S1-R29) PRD Validation Q116",
+   "points": [
+    "R98"
+   ],
+   "source": "Question 98 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"In your example, the hose came off while S2-1057 was Complete. It stays on Auth To Order after the job is invoiced, until someone orders and receives it.\" ... \"With Require Ordering Parts off, it shows on Receive instead, with no Order button.\"",
+   "why": "With ordering off, such a part was only tested on a job that is not invoiced.",
+   "basis": [
+    "S5-R24",
+    "S1-R15",
+    "R98"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-03",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "After the invoice, a never-ordered part leaves Auth To Order",
+   "preconditions": [
+    "Sign in as a user whose role has 'Part sales → Create & Edit', 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Invoicing & payments → Create & Edit', 'Invoicing & payments → Delete' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-03 Vendor\".",
+    "Have an authorized part sale created for this test for customer \"PR-F8-1-03 Customer\" with three parts from \"PR-F8-1-03 Vendor\", each quantity 1, cost $10.00 and sell price $20.00: \"PR-F8-1-03 Hose\" (never ordered), \"PR-F8-1-03 Belt\" and \"PR-F8-1-03 Clamp\" (both ordered and not received).",
+    "Have the belt taken off its PO with \"Remove Item\". After that, have the part sale marked Complete. After that, have the clamp taken off its PO with \"Remove Item\"."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-03\" in Search.",
+    "Expand the part sale group.",
+    "Open the part sale from the group's number link.",
+    "Click \"Create Invoice\" in \"Finance\".",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-03\" in Search.",
+    "Expand the part sale group.",
+    "Open the part sale from the group's number link.",
+    "Click the \"⋮\" of the invoice in \"Finance\".",
+    "Click \"Reverse\".",
+    "Confirm.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-03\" in Search.",
+    "Expand the part sale group.",
+    "Click \"Order\" on the \"PR-F8-1-03 Hose\" row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The part sale group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The hose, the belt and the clamp are listed."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The part sale opens as Complete."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The customer invoice is created."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The part sale group is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "Only \"PR-F8-1-03 Clamp\" is listed: it came off its PO after the sale was Complete.",
+      "\"PR-F8-1-03 Hose\" (never ordered) and \"PR-F8-1-03 Belt\" (off its PO before Complete) are not listed."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"PR-F8-1-03 Hose\" and \"PR-F8-1-03 Belt\" have no \"Order\" button."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "A menu opens with \"Reverse\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "A confirmation opens."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The invoice is reversed."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 17,
+     "results": [
+      "The part sale group is listed."
+     ]
+    },
+    {
+     "step": 18,
+     "results": [
+      "The hose, the belt and the clamp are listed again."
+     ]
+    },
+    {
+     "step": 19,
+     "results": [
+      "A message says 1 part was ordered and names the PO."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13718 (S5-R24) SV-13715 (S1-R29) SV-13721 (S8-R17) PRD Validation Q116",
+   "points": [
+    "R98"
+   ],
+   "source": "Question 98 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"On an invoiced, paid or closed job, a part shows on Auth To Order and can be ordered only if it came off its PO, or was cancelled and is still needed, once the job was Complete or later.\" ... \"Any other part that isn't on order leaves Auth To Order once the job is invoiced, and Order is refused, as today. That covers a part that was never ordered, or that came off its PO before the job was Complete. To order it, staff first reverse the payment and the invoice, or reopen the closed job.\"",
+   "why": "No test shows which parts leave Auth To Order after the invoice, or that reversing the invoice brings them back.",
+   "basis": [
+    "S5-R24",
+    "S1-R29",
+    "S8-R17",
+    "R98"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-04",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Another job's part added on a phoned order is Ordered on that job's PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Run this test after 09:00 at the location's local time.",
+    "Have a vendor created for this test, \"PR-F8-1-04 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-04 First\" with one approved line and a Draft PO that has the work order's number, vendor \"PR-F8-1-04 Vendor\" and no parts (its only part was taken off with \"Remove Item\").",
+    "On that PO, have a phone order recorded with \"Order\", with \"Phoned in at\" set to 09:00 today, so the PO is ordered and shows \"Parts Missing\".",
+    "Have a second work order created for this test for customer \"PR-F8-1-04 Second\" with one approved line holding \"PR-F8-1-04 Belt\" (quantity 1, vendor \"PR-F8-1-04 Vendor\"), ordered and not received. Note its number, which is also its PO number.",
+    "Start on the detail page of the first work order's PO."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-F8-1-04 Second\".",
+    "Type \"PR-F8-1-04 Hose\" in \"Part Number\".",
+    "Type \"PR-F8-1-04 Hose\" in \"Description\".",
+    "Type 2 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted number in the list's search.",
+    "Open it.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"⋮\" on that PO's row.",
+    "Click \"History\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens with \"Destination\" reading \"Inventory\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Part Number\" reads \"PR-F8-1-04 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Description\" reads \"PR-F8-1-04 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Quantity\" reads 2."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A message reads \"Saved PO [number] as ordered with PR-F8-1-04 Vendor.\", with the number of the second work order.",
+      "The open PO still has no parts and still shows \"Parts Missing\". \"Order Details Complete\" is not offered."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "One PO is listed for the second work order."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F8-1-04 Belt\" is still in its own order from \"PR-F8-1-04 Vendor\".",
+      "\"PR-F8-1-04 Hose\", quantity 2, is in a separate order from \"PR-F8-1-04 Vendor\" and shows \"Ordered\".",
+      "No \"Order\", \"Parts Missing\" or \"Order Details Complete\" shows."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The menu opens with \"History\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The history opens. The order with \"PR-F8-1-04 Hose\" shows the phoned-in time, 09:00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R29) SV-13717 (S4-R13 S4-R14) SV-6941 (S3-R25) PRD Validation Q117",
+   "points": [
+    "R99"
+   ],
+   "source": "Question 99 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"The part shows as Ordered on S2-1060's own PO, because the vendor already has the order. It is saved there as its own order, with the phone order's vendor and phoned-in time, the same as stock in item 14 of our PRD comment. There is no Order step.\" ... \"S2-1060's PO doesn't get Parts Missing or Order Details Complete because of this part. If S2-1060 has no PO yet, it gets one. The message is \"Saved PO S2-1060 as ordered with [vendor].\"\" ... \"PO S2-1057 keeps Parts Missing, and Order Details Complete there still needs a part on that PO (S3-R25).\"",
+   "why": "Only stock added on a phoned order was tested, not a part for another job.",
+   "basis": [
+    "S2-R29",
+    "S4-R13",
+    "S4-R14",
+    "S3-R25",
+    "R99"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-05",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "A job with no PO gets one from another job's phoned order",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Have a vendor created for this test, \"PR-F8-1-05 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-05 First\" with one approved line and a Draft PO that has the work order's number, vendor \"PR-F8-1-05 Vendor\" and no parts (its only part was taken off with \"Remove Item\").",
+    "On that PO, have a phone order recorded with \"Order\", so the PO is ordered and shows \"Parts Missing\".",
+    "Have a second work order created for this test for customer \"PR-F8-1-05 Second\" with one approved line, no parts and no PO. Note its number.",
+    "Start on the detail page of the first work order's PO."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-F8-1-05 Second\".",
+    "Type \"PR-F8-1-05 Hose\" in \"Part Number\".",
+    "Type \"PR-F8-1-05 Hose\" in \"Description\".",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted number in the list's search.",
+    "Open it.",
+    "Open the work order for \"PR-F8-1-05 Second\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens with \"Destination\" reading \"Inventory\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Part Number\" reads \"PR-F8-1-05 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Description\" reads \"PR-F8-1-05 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A message reads \"Saved PO [number] as ordered with PR-F8-1-05 Vendor.\", with the number of the second work order."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "One PO with that number is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "It lists \"PR-F8-1-05 Hose\", quantity 1, as \"Ordered\" from \"PR-F8-1-05 Vendor\".",
+      "No \"Order\", \"Parts Missing\" or \"Order Details Complete\" shows."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F8-1-05 Hose\" shows \"Awaiting\" with the noted number as its PO."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R29) SV-13717 (S4-R13) SV-6941 (S3-R2) PRD Validation Q117",
+   "points": [
+    "R99"
+   ],
+   "source": "Question 99 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"S2-1060's PO doesn't get Parts Missing or Order Details Complete because of this part. If S2-1060 has no PO yet, it gets one. The message is \"Saved PO S2-1060 as ordered with [vendor].\"\"",
+   "why": "No test shows that a job without a PO gets one this way.",
+   "basis": [
+    "S2-R29",
+    "S4-R13",
+    "S3-R2",
+    "R99"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-06",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "After Order Details Complete, another job's part is a Draft on its PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Have a vendor created for this test, \"PR-F8-1-06 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-06 First\" with one approved line and a Draft PO that has the work order's number, vendor \"PR-F8-1-06 Vendor\" and no parts (its only part was taken off with \"Remove Item\").",
+    "On that PO, have a phone order recorded with \"Order\" and then \"PR-F8-1-06 Radiator\" (quantity 1) added for the same work order, so the PO still shows \"Parts Missing\".",
+    "Have a second work order created for this test for customer \"PR-F8-1-06 Second\" with one approved line, no parts and no PO. Note its number.",
+    "Start on the detail page of the first work order's PO."
+   ],
+   "steps": [
+    "Click \"Order Details Complete\".",
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-F8-1-06 Second\".",
+    "Type \"PR-F8-1-06 Hose\" in \"Part Number\".",
+    "Type \"PR-F8-1-06 Hose\" in \"Description\".",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the noted number in the list's search.",
+    "Open it.",
+    "Click \"Order\" beside the vendor order's name."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"Parts Missing\" no longer shows on the PO."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Add Part window opens with \"Destination\" reading \"Inventory\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Part Number\" reads \"PR-F8-1-06 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Description\" reads \"PR-F8-1-06 Hose\"."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Add Part window closes. The open PO still lists only \"PR-F8-1-06 Radiator\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "One PO with that number is listed."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"PR-F8-1-06 Hose\" shows \"Draft\".",
+      "\"Order\" shows beside the vendor order's name."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F8-1-06 Hose\" shows \"Ordered\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R29) SV-13717 (S4-R14) PRD Validation Q117",
+   "points": [
+    "R99"
+   ],
+   "source": "Question 99 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Once Order Details Complete is done on S2-1057, a part added from it for S2-1060 is Draft until staff order it.\"",
+   "why": "No test adds another job's part after the phoned order's details are complete.",
+   "basis": [
+    "S2-R29",
+    "S4-R14",
+    "R99"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-07",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "A part ordered on Tasks goes on the job's most recent PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-07 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-07 Customer\" with one approved line holding \"PR-F8-1-07 Belt\" (quantity 1, cost $30.00, vendor \"PR-F8-1-07 Vendor\"), ordered and not received. Note its PO number: this is the older PO.",
+    "After that, have a newer PO made for the same work order: save a \"New PO\" with no parts as a Draft, choose \"PR-F8-1-07 Vendor\" as its vendor, record a phone order on it with \"Order\", use \"Add Part\" on it to add \"PR-F8-1-07 Filter\" (quantity 1) for this work order, and click \"Order Details Complete\". Note its number, which starts with \"I\".",
+    "After that, have \"PR-F8-1-07 Hose\" (quantity 1, cost $15.00, sell price $30.00, vendor \"PR-F8-1-07 Vendor\") on the same approved line, not ordered."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-07\" in Search.",
+    "Expand the work order group.",
+    "Click \"Order\" on the row.",
+    "Click \"Open PO\" in the message.",
+    "Type the older PO number in the global search box at the top of the page.",
+    "Click the PO in the search results."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-1-07 Hose\" is listed."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A message says 1 part was ordered and names the newer PO."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The newer PO opens. It lists \"PR-F8-1-07 Filter\" and \"PR-F8-1-07 Hose\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The search results list the older PO."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "It lists only \"PR-F8-1-07 Belt\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13728 (S15-R22) SV-13716 (S2-R14) SV-6941 (S3-R17) PRD Validation Q119",
+   "points": [
+    "R101"
+   ],
+   "source": "Question 101 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"A new part goes on the job's most recently created PO, whether the job got its POs before or after release (S15-R22). It doesn't matter whether that PO has the job's own number.\" ... \"This is the same from the work order, Tasks and New PO.\"",
+   "why": "The rule was tested from the work order and New PO, not from Tasks.",
+   "basis": [
+    "S15-R22",
+    "S2-R14",
+    "R101"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-08",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Add Part on a job's older PO keeps the part on that PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-08 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-08 Customer\" with one approved line holding \"PR-F8-1-08 Belt\" (quantity 1, cost $30.00, vendor \"PR-F8-1-08 Vendor\"), ordered and not received. Note its PO number: this is the older PO.",
+    "After that, have a newer PO made for the same work order: save a \"New PO\" with no parts as a Draft, choose \"PR-F8-1-08 Vendor\" as its vendor, record a phone order on it with \"Order\", use \"Add Part\" on it to add \"PR-F8-1-08 Filter\" (quantity 1) for this work order, and click \"Order Details Complete\". Note its number, which starts with \"I\".",
+    "Start on the detail page of the older PO."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "In the Destination box, choose the work order for \"PR-F8-1-08 Customer\".",
+    "Type \"PR-F8-1-08 Hose\" in \"Part Number\".",
+    "Type \"PR-F8-1-08 Hose\" in \"Description\".",
+    "Type 1 in \"Quantity\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the newer PO number in the list's search.",
+    "Open it."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens with \"Destination\" reading \"Inventory\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Destination box shows that work order."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Part Number\" reads \"PR-F8-1-08 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Description\" reads \"PR-F8-1-08 Hose\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The older PO lists \"PR-F8-1-08 Belt\" and \"PR-F8-1-08 Hose\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The newer PO is listed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "It lists only \"PR-F8-1-08 Filter\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R29) SV-13728 (S15-R22) PRD Validation Q119",
+   "points": [
+    "R101"
+   ],
+   "source": "Question 101 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Add Part on one of the job's POs, for that same job: the part goes on that PO (question 76).\"",
+   "why": "No test adds a part on the older of a job's two POs, the one place where the part must not move to the newest PO.",
+   "basis": [
+    "S2-R29",
+    "S15-R22",
+    "R101"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-09",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "After a split, a new part goes on the new job's own PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+    "Have a vendor created for this test, \"PR-F8-1-09 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-09 Customer\" with two approved lines: \"PR-F8-1-09 Line A\" holding \"PR-F8-1-09 Belt\" and \"PR-F8-1-09 Line B\" holding \"PR-F8-1-09 Filter\" (each quantity 1, cost $10.00, vendor \"PR-F8-1-09 Vendor\"), both ordered on its PO and not received. Note the PO number.",
+    "Have \"PR-F8-1-09 Line B\" moved to a new work order with \"Split work order\". Note the new work order's number.",
+    "On the new work order, have \"PR-F8-1-09 Hose\" (quantity 1, cost $15.00, sell price $30.00, vendor \"PR-F8-1-09 Vendor\") on \"PR-F8-1-09 Line B\", not ordered."
+   ],
+   "steps": [
+    "Open the new work order.",
+    "Click the \"Parts\" tab.",
+    "Click \"Order\" in the \"PR-F8-1-09 Hose\" row.",
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type the new work order's number in the list's search.",
+    "Open it.",
+    "Type the noted PO number in the global search box at the top of the page.",
+    "Click the PO in the search results."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The new work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F8-1-09 Filter\" shows the noted PO number.",
+      "\"PR-F8-1-09 Hose\" has an \"Order\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F8-1-09 Hose\" shows \"Awaiting\" with a PO number equal to the new work order's number."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "A PO with that number is listed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "It lists only \"PR-F8-1-09 Hose\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The search results list the first job's PO."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "It lists \"PR-F8-1-09 Belt\" and \"PR-F8-1-09 Filter\", and not the hose."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13720 (S7-R18) SV-6941 (S3-R2) PRD Validation Q119",
+   "points": [
+    "R101"
+   ],
+   "source": "Question 101 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"A PO made for another job doesn't count, even if a split line left a part of this job on it (S7-R18). If the job has no PO of its own, it gets one.\"",
+   "why": "The split tests never order a new part on the new job.",
+   "basis": [
+    "S7-R18",
+    "S3-R2",
+    "R101"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-10",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > To be Run On Staging",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "An open job with two POs keeps both after the release",
+   "preconditions": [
+    "Use the staging environment. Do the steps after the feature is deployed to staging. The deployment day plays the release day.",
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-10 Vendor\".",
+    "Before the feature is deployed to staging, have one open work order for customer \"PR-F8-1-10 Customer\" with two POs for \"PR-F8-1-10 Vendor\", prepared by engineering: an older PO with \"PR-F8-1-10 Belt\" (quantity 1) and a newer PO with \"PR-F8-1-10 Filter\" (quantity 1), both ordered and not received. Note both PO numbers.",
+    "After the deployment, have \"PR-F8-1-10 Hose\" (quantity 1, cost $15.00, sell price $30.00, vendor \"PR-F8-1-10 Vendor\") on the work order's approved line, not ordered."
+   ],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type \"PR-F8-1-10 Vendor\" in the list's search.",
+    "Open the older PO.",
+    "Click \"Purchase Orders\" in the breadcrumb.",
+    "Open the newer PO.",
+    "Open the work order for \"PR-F8-1-10 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab.",
+    "Click \"Order\" in the \"PR-F8-1-10 Hose\" row."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "Two POs are listed, with the two noted numbers."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "It still has vendor \"PR-F8-1-10 Vendor\" and only \"PR-F8-1-10 Belt\", quantity 1."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "It still has vendor \"PR-F8-1-10 Vendor\" and only \"PR-F8-1-10 Filter\", quantity 1."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F8-1-10 Hose\" has an \"Order\" button."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "\"PR-F8-1-10 Hose\" shows \"Awaiting\" with the newer PO number."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13728 (S15-R22 S15-R15) PRD Validation Q119",
+   "points": [
+    "R101",
+    "Q156"
+   ],
+   "source": "Question 156 on the \"PO and Receiving questions\" page, answered by Ammar Mughamis on 28 Dec 2026: \"For the release day case itself, engineering prepares one open work order with two POs on staging.\" | Question 101 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"A new part goes on the job's most recently created PO, whether the job got its POs before or after release (S15-R22). It doesn't matter whether that PO has the job's own number.\"",
+   "why": "The other tests make the second PO in the new build, so one test must still show a job that had two POs before the release.",
+   "basis": [
+    "S15-R22",
+    "S15-R15",
+    "Q156"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-11",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "A PO with all parts received or cancelled has no Add Part or Receive",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-11 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-11 Customer\" with one approved line holding \"PR-F8-1-11 Filter\" (quantity 1) and \"PR-F8-1-11 Hose\" (quantity 2), both ordered from \"PR-F8-1-11 Vendor\". The filter and 1 hose are received. The other hose is still to come.",
+    "Start on the work order's PO detail page."
+   ],
+   "steps": [
+    "Click \"Cancel\" on the \"PR-F8-1-11 Hose\" line.",
+    "Clear the tick box \"The job still needs this 1\".",
+    "Click \"Cancel\" in the confirmation."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A confirmation titled \"Cancel the 1 PR-F8-1-11 Hose not yet received?\" opens.",
+      "Behind it, the PO page still has \"Add Part\" and \"Receive\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The tick box is cleared."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The hose line shows Ordered 2, Received 1, Cancelled 1 and Outstanding 0.",
+      "The PO's status reads \"Fulfilled\".",
+      "The page has no \"Add Part\" and no \"Receive\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R4 S2-R29) SV-13718 (S5-R12) PRD Validation Q120",
+   "points": [
+    "R102"
+   ],
+   "source": "Question 102 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"When a PO has parts and all of them have arrived or were cancelled, Add Part doesn't show, as today (S2-R4).\" ... \"Receive doesn't show while a PO shows Fulfilled, as today.\"",
+   "why": "Only a fully received stock PO was tested, not a job's PO that is finished by a cancel.",
+   "basis": [
+    "S2-R4",
+    "S2-R29",
+    "S5-R12",
+    "R102"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-12",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "A wrong core is fixed by adding the right part before removing the wrong",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Part Library and Inventory → View' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-F8-1-12 Vendor\".",
+    "Have an inventory part created for this test, \"PR-F8-1-12 Alternator\" (part number PR-F8-1-12-ALT), with vendor \"PR-F8-1-12 Vendor\".",
+    "Have a placed inventory PO for \"PR-F8-1-12 Vendor\" with two lines: \"PR-F8-1-12 Filter\" (quantity 2), fully received, and \"PR-F8-1-12 Alternator\" (quantity 1, cost $120.00) with the wrong core charge of $50.00, not received.",
+    "Start on the PO's detail page."
+   ],
+   "steps": [
+    "Click \"Add Part\".",
+    "Choose \"PR-F8-1-12 Alternator\" as the part.",
+    "Type 1 in \"Quantity\".",
+    "Type 120.00 in \"Cost\".",
+    "Type 60.00 in \"Core\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\".",
+    "Click \"Order\" beside the vendor order's name.",
+    "Click \"Remove Item\" on the alternator line with core charge $50.00.",
+    "Click \"Remove Item\" in the confirmation."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Add Part window opens with \"Destination\" reading \"Inventory\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The part fills in."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Quantity\" reads 1."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Cost\" reads $120.00."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Core\" reads $60.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The part moves into the parts list of the window."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The PO shows a second \"PR-F8-1-12 Alternator\" line, a \"Draft\" with core charge $60.00."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The line with core charge $60.00 shows \"Ordered\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "A confirmation asks \"Remove this item from the PO?\""
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The PO lists the received \"PR-F8-1-12 Filter\" and one \"PR-F8-1-12 Alternator\" with core charge $60.00.",
+      "Its status does not read \"Fulfilled\", and \"Add Part\" and \"Receive\" show."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R4) SV-13718 (S5-R25 S5-R12) PRD Validation Q120",
+   "points": [
+    "R102"
+   ],
+   "source": "Question 102 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"So for a wrong core on a stock PO whose other parts have all arrived, staff add the right part first, then use Remove Item on the wrong one. If they removed it first, they use a new PO.\"",
+   "why": "The wrong core was only tested on a PO where nothing had arrived yet, so the order of the two actions did not matter.",
+   "basis": [
+    "S2-R4",
+    "S5-R25",
+    "R102"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-13",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Removing the last open part of a stock PO first leaves no way to add one",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Part Library and Inventory → View' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-F8-1-13 Vendor\".",
+    "Have an inventory part created for this test, \"PR-F8-1-13 Alternator\" (part number PR-F8-1-13-ALT), with vendor \"PR-F8-1-13 Vendor\".",
+    "Have a placed inventory PO for \"PR-F8-1-13 Vendor\" with two lines: \"PR-F8-1-13 Filter\" (quantity 2), fully received, and \"PR-F8-1-13 Alternator\" (quantity 1, cost $120.00) with the wrong core charge of $50.00, not received.",
+    "Start on the PO's detail page."
+   ],
+   "steps": [
+    "Click \"Remove Item\" on the \"PR-F8-1-13 Alternator\" line.",
+    "Click \"Remove Item\" in the confirmation.",
+    "Reload the page."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "A confirmation asks \"Remove this item from the PO?\"",
+      "Behind it, the PO page still has \"Add Part\" and \"Receive\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The PO lists only \"PR-F8-1-13 Filter\", received.",
+      "Its status reads \"Fulfilled\".",
+      "The page has no \"Add Part\" and no \"Receive\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Add Part\" and \"Receive\" still do not show."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R4) SV-13718 (S5-R25 S5-R12) PRD Validation Q120",
+   "points": [
+    "R102"
+   ],
+   "source": "Question 102 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"When a PO has parts and all of them have arrived or were cancelled, Add Part doesn't show, as today (S2-R4).\" ... \"So for a wrong core on a stock PO whose other parts have all arrived, staff add the right part first, then use Remove Item on the wrong one. If they removed it first, they use a new PO.\" ... \"Receive doesn't show while a PO shows Fulfilled, as today.\"",
+   "why": "No test shows what is left on the PO when the wrong part is removed first.",
+   "basis": [
+    "S2-R4",
+    "S5-R25",
+    "S5-R12",
+    "R102"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-14",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Add Part is greyed out on an invoiced job's empty Fulfilled PO",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Have a vendor created for this test, \"PR-F8-1-14 Vendor\", with no default tax.",
+    "Have a work order created for this test for customer \"PR-F8-1-14 Customer\" with two approved lines: one with labor only, and one holding \"PR-F8-1-14 Hose\" (quantity 1, cost $20.00, vendor \"PR-F8-1-14 Vendor\"), the only part on its PO. Note the PO number.",
+    "Have the hose received on vendor invoice \"PR-F8-1-14-INV\", which is paid in full and then fully credited. After that, have the hose deleted from the work order, so the PO has no lines.",
+    "After that, have the work order completed and invoiced."
+   ],
+   "steps": [
+    "Type the noted PO number in the global search box at the top of the page.",
+    "Click the PO in the search results.",
+    "Hover over \"Add Part\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The search results list the noted PO."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The PO opens with no part lines and the status \"Fulfilled\".",
+      "It has no \"Receive\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Add Part\" is greyed out.",
+      "A tooltip reads \"Parts can’t be added to an invoiced or paid work order or part sale.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716 (S2-R29) SV-13718 (S5-R12) PRD Validation Q120",
+   "points": [
+    "R102"
+   ],
+   "source": "Question 102 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"The usual rules apply, so it is disabled on an invoiced or paid job.\" ... \"Receive doesn't show while a PO shows Fulfilled, as today.\"",
+   "why": "The greyed-out button was only tested on an invoiced job's PO that still has parts.",
+   "basis": [
+    "S2-R29",
+    "S5-R12",
+    "R102"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-15",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "A later order from the same vendor can be undone after the first arrived",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-15 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-15 Customer\" with one approved line holding \"PR-F8-1-15 Radiator\" and \"PR-F8-1-15 Hose\" (each quantity 1, vendor \"PR-F8-1-15 Vendor\").",
+    "Have the radiator ordered on its own and received. After that, have the hose ordered on its own, not received. Both are on the work order's PO.",
+    "Start on the work order's PO detail page."
+   ],
+   "steps": [
+    "Click \"Undo Placement\" for the order that holds \"PR-F8-1-15 Hose\".",
+    "Tick \"No order was given to the vendor for these parts.\"",
+    "Type \"PR-F8-1-15 Typed in error\" in \"Reason\".",
+    "Click \"Undo Placement\" in the dialog.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-15\" in Search.",
+    "Expand the work order group."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Undo Placement dialog opens with a \"Reason\" box and the box \"No order was given to the vendor for these parts.\"",
+      "Behind it, the page shows two orders for \"PR-F8-1-15 Vendor\". The one with \"PR-F8-1-15 Radiator\" has no \"Undo Placement\"."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The box is ticked. \"Undo Placement\" in the dialog is still greyed out while \"Reason\" is empty."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"Undo Placement\" in the dialog can be clicked."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-1-15 Hose\" shows \"Draft\".",
+      "\"PR-F8-1-15 Radiator\" still shows Ordered 1 and Received 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Only \"PR-F8-1-15 Hose\" is listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13718 (S5-R1 S5-R2 S5-N1) SV-13717 (S4-R5) PRD Validation Q121",
+   "points": [
+    "R103"
+   ],
+   "source": "Question 103 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Each time staff place an order with a vendor, it is its own order on the PO, even if that vendor already has one there (S3-R11, S4-R5). Only a receipt on that same order turns off its Undo Placement (S5-N1).\" ... \"The hose can still be undone, with a reason, until any of Wednesday's order is received. Undoing it doesn't change the radiator.\"",
+   "why": "The tests for this used two different vendors, or parts ordered together, never two orders from one vendor.",
+   "basis": [
+    "S5-R1",
+    "S5-N1",
+    "S4-R5",
+    "R103"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-16",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "A receipt on one order leaves the same vendor's other order undoable",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-16 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-16 Customer\" with one approved line holding \"PR-F8-1-16 Radiator\" (quantity 1) and \"PR-F8-1-16 Hose\" (quantity 2), both from vendor \"PR-F8-1-16 Vendor\".",
+    "Have the radiator ordered on its own, not received. After that, have the hoses ordered on their own, with 1 of the 2 received. Both orders are on the work order's PO."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F8-1-16\" in Search.",
+    "Expand the work order group.",
+    "Tick \"PR-F8-1-16 Hose\".",
+    "Hover over \"Undo Placement\" on the bar.",
+    "Untick \"PR-F8-1-16 Hose\".",
+    "Tick \"PR-F8-1-16 Radiator\".",
+    "Click \"Undo Placement\" on the bar.",
+    "Tick \"No order was given to the vendor for these parts.\"",
+    "Type \"PR-F8-1-16 Typed in error\" in \"Reason\".",
+    "Click \"Undo Placement\" in the dialog.",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-16\" in Search.",
+    "Expand the work order group."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-1-16 Radiator\" and \"PR-F8-1-16 Hose\" are listed. The hose shows \"1 remaining\" (2 − 1)."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The hose is ticked and the bar shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Undo Placement\" is greyed out.",
+      "The tooltip reads \"Some ticked parts can’t go back: their vendor order has received parts. Cancel them on the PO instead.\""
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The hose is not ticked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The radiator is ticked."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Undo Placement dialog opens and lists only \"PR-F8-1-16 Radiator\"."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The box is ticked."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"Reason\" shows the text."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F8-1-16 Radiator\" is no longer on the Receive tab.",
+      "\"PR-F8-1-16 Hose\" is still listed with \"1 remaining\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "\"PR-F8-1-16 Radiator\" is listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13718 (S5-N1 S5-N5 S5-R16) SV-13717 (S4-R5) PRD Validation Q121",
+   "points": [
+    "R103"
+   ],
+   "source": "Question 103 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Each time staff place an order with a vendor, it is its own order on the PO, even if that vendor already has one there (S3-R11, S4-R5). Only a receipt on that same order turns off its Undo Placement (S5-N1).\"",
+   "why": "No test shows on Tasks that a receipt blocks only the order it belongs to when both orders have the same vendor.",
+   "basis": [
+    "S5-N1",
+    "S5-N5",
+    "S5-R16",
+    "R103"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-17",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Order on the bar asks about every unsaved row, ticked or not",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-17 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-17 Customer\" with one approved line holding \"PR-F8-1-17 Hose\" (quantity 5) and \"PR-F8-1-17 Belt\" (quantity 1), each with cost $10.00, sell price $20.00 and vendor \"PR-F8-1-17 Vendor\", not ordered."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-17\" in Search.",
+    "Expand the work order group.",
+    "Type 3 in the Qty cell of \"PR-F8-1-17 Hose\".",
+    "Type 12.00 in the Cost cell of \"PR-F8-1-17 Belt\".",
+    "Tick \"PR-F8-1-17 Hose\".",
+    "Click \"Order\" on the bar.",
+    "Click \"Keep Editing\".",
+    "Click \"Order\" on the bar.",
+    "Click \"Save Changes\".",
+    "Look at the work order group (open it again if it closed).",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F8-1-17\" in Search.",
+    "Expand the work order group."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The hose shows Qty 5 and the belt shows Qty 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The cell shows 3 and \"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The cell shows 12.00 and \"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Only the hose is ticked and the bar shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A question says \"You have unsaved changes on 2 lines.\" with \"Keep Editing\" and \"Save Changes\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The question closes and nothing is ordered.",
+      "Both parts are still listed with the typed 3 and 12.00, and \"Unsaved\" shows on both rows."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "A question says \"You have unsaved changes on 2 lines.\" with \"Keep Editing\" and \"Save Changes\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "A message says 1 part was ordered and names the PO."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F8-1-17 Hose\" is still listed with Qty 2 (5 − 3).",
+      "\"PR-F8-1-17 Belt\" is still listed, not ordered, with cost $12.00.",
+      "\"Unsaved\" shows on no row."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "Only \"PR-F8-1-17 Hose\" is listed, with 3 to receive."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716, SV-13715 (S2-R14 S2-R18 S1-R52) PRD Validation Q124",
+   "points": [
+    "R106"
+   ],
+   "source": "Question 106 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Order asks the same question as Receive (S1-R52): \"You have unsaved changes on [N] lines.\", with Keep Editing and Save Changes. With one line, it says \"You have unsaved changes on 1 line.\"\" ... \"As for Receive, it counts every unsaved row, ticked or not. It is the same for the Order button on a row and in the bar.\" ... \"Save Changes saves the 3 and then orders 3. The other 2 stay on Auth To Order.\" ... \"Keep Editing orders nothing.\"",
+   "why": "The question was only tested for leaving the page and for \"Receive\", never for \"Order\".",
+   "basis": [
+    "S1-R52",
+    "S2-R14",
+    "S2-R18",
+    "R106"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-18",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Ordering with an unsaved new vendor sends the order to that vendor",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have two vendors created for this test, \"PR-F8-1-18 Vendor\" and \"PR-F8-1-18 Vendor Two\".",
+    "Have a work order created for this test for customer \"PR-F8-1-18 Customer\" with one approved line holding \"PR-F8-1-18 Hose\" (quantity 2, cost $10.00, sell price $20.00, vendor \"PR-F8-1-18 Vendor\"), not ordered."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-18\" in Search.",
+    "Expand the work order group.",
+    "Choose \"PR-F8-1-18 Vendor Two\" in the Vendor of \"PR-F8-1-18 Hose\".",
+    "Click \"Order\" on the row.",
+    "Click \"Save Changes\".",
+    "Click \"Open PO\" in the message."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-1-18 Hose\" shows vendor \"PR-F8-1-18 Vendor\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The new vendor shows, and \"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "A question says \"You have unsaved changes on 1 line.\" with \"Keep Editing\" and \"Save Changes\"."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A message says 1 part was ordered and names the PO and \"PR-F8-1-18 Vendor Two\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The PO lists \"PR-F8-1-18 Hose\" as \"Ordered\" from \"PR-F8-1-18 Vendor Two\", quantity 2.",
+      "\"PR-F8-1-18 Vendor\" does not show on the PO."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716, SV-13715 (S2-R14 S1-R25 S1-R52) PRD Validation Q124",
+   "points": [
+    "R106"
+   ],
+   "source": "Question 106 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"As for Receive, it counts every unsaved row, ticked or not. It is the same for the Order button on a row and in the bar.\" ... \"A different vendor is saved first too, so the order goes to that vendor.\"",
+   "why": "No test orders a part whose new vendor is not saved yet, which could send the order to the wrong vendor.",
+   "basis": [
+    "S1-R52",
+    "S1-R25",
+    "S2-R14",
+    "R106"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-19",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Order places nothing while another unsaved row lacks its quantity",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-19 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-19 Customer\" with one approved line holding \"PR-F8-1-19 Hose\" (quantity 2) and \"PR-F8-1-19 Belt\" (quantity 1), each with cost $10.00, sell price $20.00 and vendor \"PR-F8-1-19 Vendor\", not ordered."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-19\" in Search.",
+    "Expand the work order group.",
+    "Type 11.00 in the Cost cell of \"PR-F8-1-19 Hose\".",
+    "Clear the Qty cell of \"PR-F8-1-19 Belt\".",
+    "Tick \"PR-F8-1-19 Hose\".",
+    "Click \"Order\" on the bar.",
+    "Click \"Save Changes\".",
+    "Click \"Keep Editing\".",
+    "Type 1 in the Qty cell of \"PR-F8-1-19 Belt\".",
+    "Click \"Order\" on the bar.",
+    "Click \"Save Changes\".",
+    "Look at the work order group (open it again if it closed)."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-1-19 Hose\" and \"PR-F8-1-19 Belt\" are listed."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Only the hose is ticked and the bar shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A question says \"You have unsaved changes on 2 lines.\" with \"Keep Editing\" and \"Save Changes\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The question stays open and says \"1 line needs finishing before it can be saved. Finish it or keep editing.\"",
+      "Nothing is ordered."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The question closes and Auth To Order stays open.",
+      "\"PR-F8-1-19 Hose\" is still listed with its \"Order\" button."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The cell shows 1."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "The question shows again, with \"Keep Editing\" and \"Save Changes\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "A message says 1 part was ordered and names the PO."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "Only \"PR-F8-1-19 Belt\" is still listed."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716, SV-13715 (S2-R14 S1-R52) PRD Validation Q124",
+   "points": [
+    "R106"
+   ],
+   "source": "Question 106 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"As for Receive, it counts every unsaved row, ticked or not. It is the same for the Order button on a row and in the bar.\" ... \"If a row can't be saved, nothing is ordered.\"",
+   "why": "No test shows that one unfinished row stops the whole order.",
+   "basis": [
+    "S1-R52",
+    "S2-R14",
+    "R106"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-20",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Order work-order parts and inventory",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Order places nothing when one unsaved row fails to save",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-20 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-20 Customer\" with one approved line holding \"PR-F8-1-20 Hose\" (quantity 2) and \"PR-F8-1-20 Belt\" (quantity 1), each with cost $10.00, sell price $20.00 and vendor \"PR-F8-1-20 Vendor\", not ordered.",
+    "Have a second user \"PR-F8-1-20 Teammate\" whose role has 'Work orders → View' and 'Work order lines → Create & Edit', signed in in a second browser, on the work order's \"Parts\" tab."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-20\" in Search.",
+    "Expand the work order group.",
+    "Type 11.00 in the Cost cell of \"PR-F8-1-20 Hose\".",
+    "Type 12.00 in the Cost cell of \"PR-F8-1-20 Belt\".",
+    "Tick \"PR-F8-1-20 Hose\".",
+    "In the second browser, click the delete icon on the \"PR-F8-1-20 Belt\" row.",
+    "In the second browser, click \"Delete\".",
+    "In the first browser, click \"Order\" on the bar.",
+    "Click \"Save Changes\".",
+    "In the second browser, reload the work order page."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-1-20 Hose\" and \"PR-F8-1-20 Belt\" are listed."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Only the hose is ticked and the bar shows."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The app asks to confirm the deletion."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-F8-1-20 Belt\" is no longer on the work order."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "A question says \"You have unsaved changes on 2 lines.\" with \"Keep Editing\" and \"Save Changes\"."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "\"PR-F8-1-20 Belt\" still shows the typed 12.00 with \"Unsaved\" and \"Couldn’t save.\"",
+      "No message says that a part was ordered. \"PR-F8-1-20 Hose\" is still listed."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F8-1-20 Hose\" is not ordered: it still has no PO number."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13716, SV-13715 (S2-R14 S1-R21 S1-R52) PRD Validation Q124",
+   "points": [
+    "R106"
+   ],
+   "source": "Question 106 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"If a row can't be saved, nothing is ordered.\"",
+   "why": "No test shows that a failed save stops the order, so a part could be ordered while another change was lost.",
+   "basis": [
+    "S1-R52",
+    "S1-R21",
+    "S2-R14",
+    "R106"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-21",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Order on the work order orders its full quantity, not the one saved on Tasks",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-21 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-21 Customer\" with one approved line holding \"PR-F8-1-21 Hose\" (quantity 5) and \"PR-F8-1-21 Belt\" (quantity 4), each with cost $10.00, sell price $20.00 and vendor \"PR-F8-1-21 Vendor\", not ordered."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-21\" in Search.",
+    "Expand the work order group.",
+    "Type 3 in the Qty cell of \"PR-F8-1-21 Hose\".",
+    "Click \"Save\" on the \"PR-F8-1-21 Hose\" row.",
+    "Type 2 in the Qty cell of \"PR-F8-1-21 Belt\".",
+    "Click \"Save\" on the \"PR-F8-1-21 Belt\" row.",
+    "Open the work order from the group's number link.",
+    "Click the \"Parts\" tab.",
+    "Click \"Order\" in the \"PR-F8-1-21 Hose\" row.",
+    "Tick the \"PR-F8-1-21 Belt\" row.",
+    "Click \"Order (1)\" in the bar.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-21\" in Search.",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F8-1-21\" in Search.",
+    "Expand the work order group."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The hose shows Qty 5 and the belt shows Qty 4."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The row saves with Qty 3."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"Unsaved\" shows on the row."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The row saves with Qty 2."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F8-1-21 Hose\" still shows quantity 5 and \"PR-F8-1-21 Belt\" quantity 4, each with an \"Order\" button."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The hose shows \"Awaiting\" with quantity 5, on one row."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "A bar shows \"Order (1)\"."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "The belt shows \"Awaiting\" with quantity 4, on one row."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "\"No parts match your search.\" shows."
+     ]
+    },
+    {
+     "step": 17,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 18,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 19,
+     "results": [
+      "The hose is listed with 5 to receive and the belt with 4 to receive."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13717 (S4-R15) SV-13716 (S2-R18) PRD Validation Q130",
+   "points": [
+    "R112"
+   ],
+   "source": "Question 112 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"An order from the work order orders the quantity the work order shows, as today. In your example, Ben orders 5, and nothing stays on Auth To Order.\" ... \"This is the same for the part's Order button, the bulk bar, the Complete wizard, and completing the job with Require Receiving Parts Before Completion off.\" ... \"The 3 that Ana saved is for Order on Tasks. It doesn't limit an order from the work order.\"",
+   "why": "No test orders on the work order after a smaller quantity was saved on Tasks.",
+   "basis": [
+    "S4-R15",
+    "S2-R18",
+    "R112"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-22",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "The Complete wizard orders the full quantity, not the one saved on Tasks",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-22 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-22 Customer\" with one approved line, its work done, holding \"PR-F8-1-22 Hose\" (quantity 5, cost $10.00, sell price $20.00, vendor \"PR-F8-1-22 Vendor\"), not ordered.",
+    "On the Tasks \"Auth To Order\" tab, have 3 typed as the Qty of \"PR-F8-1-22 Hose\" and saved with \"Save\". The work order still shows 5."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F8-1-22 Customer\" from \"Work Orders\" in the top menu.",
+    "Click \"Complete\".",
+    "Click \"Receive\" in the receive step.",
+    "Type \"PR-F8-1-22-INV\" in \"Vendor Invoice #\".",
+    "Click \"Receive Parts (1)\".",
+    "Type the work order's number in the global search box at the top of the page.",
+    "Click the PO in the search results.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-22\" in Search."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens with \"PR-F8-1-22 Hose\" not ordered."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Complete work order wizard opens at its receive step, listing \"PR-F8-1-22 Hose\"."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Receive Parts opens with \"PR-F8-1-22 Hose\" ticked and \"Qty Received\" 5."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"Vendor Invoice #\" shows \"PR-F8-1-22-INV\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The window closes and the wizard shows \"PR-F8-1-22 Hose\" as received."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The search results list the work order's PO."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F8-1-22 Hose\" shows Ordered 5, Received 5 and Outstanding 0."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"No parts match your search.\" shows."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13717 (S4-R3 S4-R15) SV-13716 (S2-R18) SV-13721 (S8-R4) PRD Validation Q130",
+   "points": [
+    "R112"
+   ],
+   "source": "Question 112 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"An order from the work order orders the quantity the work order shows, as today. In your example, Ben orders 5, and nothing stays on Auth To Order.\" ... \"This is the same for the part's Order button, the bulk bar, the Complete wizard, and completing the job with Require Receiving Parts Before Completion off.\" ... \"The 3 that Ana saved is for Order on Tasks. It doesn't limit an order from the work order.\"",
+   "why": "The wizard was never tested with a smaller quantity saved on Tasks, where 2 of the 5 hoses could be lost.",
+   "basis": [
+    "S4-R3",
+    "S2-R18",
+    "S8-R4",
+    "R112"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-23",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Completing a job orders the full quantity, not the one saved on Tasks",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work order lines → Create & Edit', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+    "Have a vendor created for this test, \"PR-F8-1-23 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-23 Customer\" with one line, completed by the technician, holding \"PR-F8-1-23 Hose\" (quantity 5, cost $10.00, sell price $20.00, vendor \"PR-F8-1-23 Vendor\"), not ordered.",
+    "On the Tasks \"Auth To Order\" tab, have 3 typed as the Qty of \"PR-F8-1-23 Hose\" and saved with \"Save\". The work order still shows 5."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F8-1-23 Customer\" from \"Work Orders\" in the top menu.",
+    "Click \"Complete\" for the work order.",
+    "Click the \"Parts\" tab.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-23\" in Search.",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F8-1-23\" in Search.",
+    "Expand the work order group."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens with \"PR-F8-1-23 Hose\" not ordered."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The work order is completed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "\"PR-F8-1-23 Hose\" shows \"Awaiting\" with quantity 5, on one row."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"No parts match your search.\" shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"PR-F8-1-23 Hose\" is listed with 5 to receive."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13717 (S4-R3) SV-13716 (S2-R18) SV-13721 (S8-R4) PRD Validation Q130",
+   "points": [
+    "R112"
+   ],
+   "source": "Question 112 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"An order from the work order orders the quantity the work order shows, as today. In your example, Ben orders 5, and nothing stays on Auth To Order.\" ... \"This is the same for the part's Order button, the bulk bar, the Complete wizard, and completing the job with Require Receiving Parts Before Completion off.\" ... \"The 3 that Ana saved is for Order on Tasks. It doesn't limit an order from the work order.\"",
+   "why": "Completing was never tested with a smaller quantity saved on Tasks, where 2 of the 5 hoses could stay unordered.",
+   "basis": [
+    "S4-R3",
+    "S2-R18",
+    "S8-R4",
+    "R112"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-24",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "After 3 of 5 are ordered on Tasks, the work order orders the other 2",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-24 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-24 Customer\" with one approved line holding \"PR-F8-1-24 Hose\" (quantity 5, cost $10.00, sell price $20.00, vendor \"PR-F8-1-24 Vendor\"), not ordered.",
+    "On the Tasks \"Auth To Order\" tab, have the Qty of the hose changed to 3, saved with \"Save\", and then ordered with \"Order\"."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F8-1-24 Customer\" from \"Work Orders\" in the top menu.",
+    "Click the \"Parts\" tab.",
+    "Click \"Order\" in the row with quantity 2.",
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Auth To Order\" tab.",
+    "Type \"PR-F8-1-24\" in Search.",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F8-1-24\" in Search.",
+    "Expand the work order group."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The work order opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "\"PR-F8-1-24 Hose\" shows on two rows: quantity 3 with \"Awaiting\", and quantity 2 (5 − 3) with an \"Order\" button."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "Both rows show \"Awaiting\": quantity 3 and quantity 2."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Auth To Order tab opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"No parts match your search.\" shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The hoses are listed with 3 and 2 to receive, 5 in all."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13717 (S4-R15) SV-13716 (S2-R18) PRD Validation Q130",
+   "points": [
+    "R112"
+   ],
+   "source": "Question 112 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"If Ana orders the 3 on Tasks first, the other 2 become their own row, and Order on the work order then orders those 2.\"",
+   "why": "No test orders the rest from the work order after a part order on Tasks.",
+   "basis": [
+    "S4-R15",
+    "S2-R18",
+    "R112"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-25",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Gather and follow parts needs",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "A part-received part moves to its new vendor with its received units",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have two vendors created for this test, \"PR-F8-1-25 Napa\" and \"PR-F8-1-25 Kenworth\", each with tax rate 0%.",
+    "Have a work order created for this test for customer \"PR-F8-1-25 Customer\" with one approved line holding \"PR-F8-1-25 Hose\" (quantity 10, cost $25.00) and \"PR-F8-1-25 Clamp\" (quantity 2, cost $5.00), both ordered from \"PR-F8-1-25 Napa\".",
+    "Have 6 of the hoses received on vendor invoice \"PR-F8-1-25-INV\" from \"PR-F8-1-25 Napa\", total $150.00 (6 × $25.00). No clamp is received."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Receive\" tab.",
+    "Type \"PR-F8-1-25\" in Search.",
+    "Expand the work order group.",
+    "Choose \"PR-F8-1-25 Kenworth\" in the Vendor of \"PR-F8-1-25 Hose\".",
+    "Click \"Save\" on the row.",
+    "Click the PO number on the row.",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Type \"PR-F8-1-25-INV\" in the search box.",
+    "Open \"PR-F8-1-25-INV\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens on the \"Requested\" tab."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The work order group is listed."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "\"PR-F8-1-25 Hose\" shows \"4 remaining\" (10 − 6) with vendor \"PR-F8-1-25 Napa\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The new vendor shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "The row shows \"4 remaining\" with vendor \"PR-F8-1-25 Kenworth\" and the same PO number."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "PO detail opens.",
+      "\"PR-F8-1-25 Hose\" is under \"PR-F8-1-25 Kenworth\", on one line: Ordered 10, Received 6 and Outstanding 4.",
+      "\"PR-F8-1-25 Napa\" still shows, with only \"PR-F8-1-25 Clamp\": Ordered 2 and Received 0."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "It is still from \"PR-F8-1-25 Napa\", total $150.00."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "It still shows 6 \"PR-F8-1-25 Hose\"."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13715 (S1-R43) SV-13719 (S6-R37) PRD Validation Q135",
+   "points": [
+    "R117"
+   ],
+   "source": "Question 117 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"The whole line moves, as in question 137 on the PO and Receiving page.\" ... \"Kenworth no longer shows on that PO if none of its other parts are there.\" ... \"A job's PO can have several vendors, so the line stays on it, and a vendor change doesn't split the line.\"",
+   "why": "No test changes the vendor of a job's part that has already partly arrived from its first vendor.",
+   "basis": [
+    "S1-R43",
+    "S6-R37",
+    "R117"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-26",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "Adding stock to a New PO brings back the usual save-later text",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-26 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-26 Customer\" with one approved line holding \"PR-F8-1-26 Radiator\" (quantity 1, vendor \"PR-F8-1-26 Vendor\"), ordered and not received, so it has a placed PO."
+   ],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"New PO\".",
+    "In the part line, type \"PR-F8-1-26 Hose\" in the part number box.",
+    "Type 1 in \"Quantity\".",
+    "In the Destination box, choose the work order for \"PR-F8-1-26 Customer\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\" without choosing a vendor.",
+    "Click \"Cancel\".",
+    "In the part line, type \"PR-F8-1-26 Filter\" in the part number box.",
+    "Type 4 in \"Quantity\".",
+    "In the Destination box, choose \"Inventory\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\" without choosing a vendor."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"New Purchase Order\" window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The part line shows \"PR-F8-1-26 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The part line shows Quantity 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Destination box shows the work order."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-F8-1-26 Hose\", quantity 1, moves into the parts table."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A confirmation opens with the title \"Save now and add the details later?\" and the buttons \"Cancel\" and \"Save as Draft\".",
+      "Its text reads \"PO [a PO number] is saved as a Draft. Each part goes on its job's own PO and stays Draft there until it has a vendor and is ordered.\""
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The confirmation closes. The parts table still shows \"PR-F8-1-26 Hose\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The part line shows \"PR-F8-1-26 Filter\"."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The part line shows Quantity 4."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Destination box shows \"Inventory\"."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F8-1-26 Filter\", quantity 4, moves into the parts table."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "A confirmation opens with the title \"Save now and add the details later?\" and the buttons \"Cancel\" and \"Save as Draft\".",
+      "Its text reads \"PO [a PO number] is saved as a Draft. It shows in Drafts on Tasks until it has a vendor, parts and a destination for each part.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-6941 (S3-R14 S3-R2)",
+   "points": [
+    "t13"
+   ],
+   "source": "Wording point t13 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Only when every part on the New PO is for a job that already has a placed PO, the text is:\" ... \"PO [PO number] is saved as a Draft. Each part goes on its job's own PO and stays Draft there until it has a vendor and is ordered.\" ... \"In every other case the text stays as in S3-R14, for example when the New PO also has stock, or when one of the jobs has no PO yet or only a Draft PO.\"",
+   "why": "The question before saving now has two texts, and no test shows which one a New PO with a job part and stock gets.",
+   "basis": [
+    "S3-R14",
+    "t13"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-27",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "A job with no PO on the New PO brings back the usual save-later text",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a vendor created for this test, \"PR-F8-1-27 Vendor\".",
+    "Have a work order created for this test for customer \"PR-F8-1-27 First\" with one approved line holding \"PR-F8-1-27 Radiator\" (quantity 1, vendor \"PR-F8-1-27 Vendor\"), ordered and not received, so it has a placed PO.",
+    "Have a second work order created for this test for customer \"PR-F8-1-27 Second\" with one approved line and no PO."
+   ],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"New PO\".",
+    "In the part line, type \"PR-F8-1-27 Hose\" in the part number box.",
+    "Type 1 in \"Quantity\".",
+    "In the Destination box, choose the work order for \"PR-F8-1-27 First\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\" without choosing a vendor.",
+    "Click \"Cancel\".",
+    "In the part line, type \"PR-F8-1-27 Belt\" in the part number box.",
+    "Type 1 in \"Quantity\".",
+    "In the Destination box, choose the work order for \"PR-F8-1-27 Second\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\" without choosing a vendor."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"New Purchase Order\" window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The part line shows \"PR-F8-1-27 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The part line shows Quantity 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Destination box shows the work order."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-F8-1-27 Hose\", quantity 1, moves into the parts table."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A confirmation opens with the title \"Save now and add the details later?\" and the buttons \"Cancel\" and \"Save as Draft\".",
+      "Its text reads \"PO [a PO number] is saved as a Draft. Each part goes on its job's own PO and stays Draft there until it has a vendor and is ordered.\""
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "The confirmation closes. The parts table still shows \"PR-F8-1-27 Hose\"."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The part line shows \"PR-F8-1-27 Belt\"."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The part line shows Quantity 1."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The Destination box shows the work order."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "\"PR-F8-1-27 Belt\", quantity 1, moves into the parts table."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "A confirmation opens with the title \"Save now and add the details later?\" and the buttons \"Cancel\" and \"Save as Draft\".",
+      "Its text reads \"PO [a PO number] is saved as a Draft. It shows in Drafts on Tasks until it has a vendor, parts and a destination for each part.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-6941 (S3-R14 S3-R2)",
+   "points": [
+    "t13"
+   ],
+   "source": "Wording point t13 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Only when every part on the New PO is for a job that already has a placed PO, the text is:\" ... \"PO [PO number] is saved as a Draft. Each part goes on its job's own PO and stays Draft there until it has a vendor and is ordered.\" ... \"In every other case the text stays as in S3-R14, for example when the New PO also has stock, or when one of the jobs has no PO yet or only a Draft PO.\"",
+   "why": "No test shows the text for a New PO where one of the jobs has no PO yet.",
+   "basis": [
+    "S3-R14",
+    "t13"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
+   "key": "PR-F8-1-28",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "pictures": [],
+   "no_manual": false,
+   "_worker": "F8-1",
+   "title": "A job with only a Draft PO gets the usual save-later text",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+    "Have a work order created for this test for customer \"PR-F8-1-28 Customer\" with one approved line and one PO, a Draft made with \"New PO\" and \"Save as Draft\" that holds \"PR-F8-1-28 Radiator\" (quantity 1) with no vendor."
+   ],
+   "steps": [
+    "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click \"New PO\".",
+    "In the part line, type \"PR-F8-1-28 Hose\" in the part number box.",
+    "Type 1 in \"Quantity\".",
+    "In the Destination box, choose the work order for \"PR-F8-1-28 Customer\".",
+    "Click \"Add\".",
+    "Click \"Save & Close\" without choosing a vendor."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The \"New Purchase Order\" window opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The part line shows \"PR-F8-1-28 Hose\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The part line shows Quantity 1."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The Destination box shows the work order."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"PR-F8-1-28 Hose\", quantity 1, moves into the parts table."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "A confirmation opens with the title \"Save now and add the details later?\" and the buttons \"Cancel\" and \"Save as Draft\".",
+      "Its text reads \"PO [a PO number] is saved as a Draft. It shows in Drafts on Tasks until it has a vendor, parts and a destination for each part.\""
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-6941 (S3-R14 S3-R2)",
+   "points": [
+    "t13"
+   ],
+   "source": "Wording point t13 on the \"Fast POs PRD Review\" page, answered by Ammar Mughamis on 28 Dec 2026: \"Only when every part on the New PO is for a job that already has a placed PO, the text is:\" ... \"PO [PO number] is saved as a Draft. Each part goes on its job's own PO and stays Draft there until it has a vendor and is ordered.\" ... \"In every other case the text stays as in S3-R14, for example when the New PO also has stock, or when one of the jobs has no PO yet or only a Draft PO.\"",
+   "why": "No test shows the text for a job whose only PO is not ordered yet.",
+   "basis": [
+    "S3-R14",
+    "t13"
+   ],
+   "held": false,
+   "hold_reason": null,
+   "group": "1"
+  },
+  {
    "key": "PR-F8-2-01",
    "action": "create",
    "tms_id": null,

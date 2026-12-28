@@ -1,0 +1,7 @@
+# Four small questions for Ammar (drafted 28 Dec 2026, NOT on his page yet, no test is held)
+Page when approved: "PO and Receiving questions" https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7 (next number q157)
+1. **Which PO gets another job's part on a reserved PO placed by phone that already holds a job's part?** Reserved PO I2-1050, placed by phone, holds a radiator for S2-1057 and shows Parts Missing. Staff add a hose for S2-1060. Question 117 on "Fast POs PRD Review" puts it on S2-1060's own PO; question 119 there keeps it on I2-1050. Recommended: S2-1060's own PO, because I2-1050 is that first job's PO once it holds its part.
+2. **Does a duplicate-number hold also clear when the other location uses "Not A Separate Vendor Invoice"?** Question 131 names deleting the invoice and correcting its number or vendor. Recommended: yes, the number is no longer used there.
+3. **What does an inventory import do with the quantity when a row uses an alternate number?** Question 127 says no second part is created, not what happens to stock. Recommended: the same as a row with the part's main number.
+4. **What do Parts Velocity and Inventory Value show for one part received once with a cost and once without?** Question 155 speaks of rows that add up several parts. Recommended: the known amount with "Cost Pending" beside it.
+Not asked (settled by his own words): freight and charges at quantity 0 are taken off by staff (125, 128); Margin % on a labor-only row follows "leave out only the parts with no known cost" (155).
