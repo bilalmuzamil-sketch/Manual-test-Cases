@@ -42,6 +42,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - First read the comments under the PRD page: the PO may have answered there while the page version stayed the same (L-35).
 - For each point, list every statement with its date and use only the one still in force (Rule 162).
 - Only add questions; never fill in an answer, choice, result or note for the PO or a tester (Rule 163). Question pages record who saved an answer; PRD Review and regression pages do not (`build/answer-audit-2026-12-28/AUDIT.md`).
+- Every mention of a PO sheet or page: feature + exact title + link; question number with its page's title (Rule 164). Titles: `build/PO-QUESTIONS-OPEN.md`, "Titles and links".
 - Is it already settled by a source we hold? (L-20) → `build/skills/07-PO-QUESTIONS.md`.
 - Open the attached picture and see that it shows the claim (L-26).
 - Say whether each fact was seen on screen or only read in the code; code-only facts are not sent as facts (L-32).

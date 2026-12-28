@@ -4290,3 +4290,15 @@ His words: *"You are never supposed to fill up the Testing Questions sheet OR pr
 6. **Who saved an answer is checked, not assumed** (110): question pages record the account; the PRD Review pages and regression pages do not record a name, so for those I say "saved on the page", not "answered by".
 
 Checked the same day (evidence: `build/answer-audit-2026-12-28/AUDIT.md`): no answer or result was found that this session filled in.
+
+## Rule 164 — NAME THE SHEET BY ITS TITLE AND GIVE ITS LINK, EVERY TIME (QA lead, 28 Dec 2026, PERMANENT)
+
+His words: *"Also note whenever you a referring to some sheet the PO has answered make sure that you tell me the title of that sheet as well as th elink to access that sheet too - it should be in your rules."*
+
+1. Whenever I mention a sheet or page with PO questions or answers (question page, PRD Review page, Google question sheet, PRD comment), in any post, I give **its feature, its exact title and its link together**, for example: Ship To: "Ship To PRD Review" (link). Never "his page", "the question page" or "the PRD Review page" alone.
+2. The title is the one shown when it is opened, copied from the page itself, not my own name for it. Titles and links: `build/PO-QUESTIONS-OPEN.md`, section "Titles and links"; checked again when a page is renamed or added.
+3. A feature can have **two** pages with the same question numbers. A question number is always given with the title of its page ("question 21 on "Ship To PRD Review""), and I say when the same feature's other page has nothing open.
+4. Two pages with the same title: I say so and add the feature, so the right one is opened.
+5. The same goes for the "Waiting on the PO" list (132) and for testers' regression pages.
+
+Why: on 28 Dec 2026 I wrote "questions 21, 22 and 23" for Ship To. The QA lead opened "Ship To Questions", where everything was answered; the three were on "Ship To PRD Review".

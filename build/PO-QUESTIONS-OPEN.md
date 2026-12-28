@@ -19,3 +19,15 @@ Stopped by the QA lead, 7 Dec 2026 ("Going forward stop reminding me for Interna
 
 Stopped by the QA lead, 22 Oct 2026 ("Forget the wo board and tech view now and dont remind about it again we are releasing it today"): WO Board question 35 (sheet 1gBGmNB4…, row 42) is no longer reminded.
 
+## Titles and links (Rule 164; titles read from the pages on 28 Dec 2026)
+
+| Feature | Kind | Title on the page | Link |
+|---|---|---|---|
+| Ship To | question page | Ship To Questions | https://claude.ai/artifact/6pyrhr97CW7oxBjhifnAiR |
+| Ship To | PRD Review | Ship To PRD Review | https://claude.ai/artifact/LBx2vbYk8jbWT5DFmtd8EK |
+| PO and Receiving | question page | PO and Receiving questions | https://claude.ai/artifact/VKwNWJD1Hv52TvJ2nmcQE7 |
+| PO and Receiving | PRD Review | Fast POs PRD Review | https://claude.ai/artifact/C8sYzCrSx6ttkPBh9YvCDn |
+| Sales by Technician | question page | Work order and schedule questions (same title as the Work Order/Schedule page) | https://claude.ai/artifact/CYi119LPg4ya4TnqHRkfci |
+| Sales by Technician | PRD Review | Technician Production PRD Review | https://claude.ai/artifact/TknEYSoJJ6o5N7LdQKwFVd |
+| Work Order/Schedule | question page | Work order and schedule questions | https://claude.ai/artifact/MKfmv6xrwcYoVZ4fLyX5Cu |
+| Price/Category (closed) | question page | Fixed Rules sorting questions | https://claude.ai/artifact/DLRzrW9RzvJgE97bgj5Rek |
