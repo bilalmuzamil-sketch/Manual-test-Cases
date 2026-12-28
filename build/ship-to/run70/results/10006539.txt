@@ -7,4 +7,5 @@ Passed - Staging (app.staging.shopview.com), build v26.52.4-8ce4030, 28 Dec 2026
 - Step 4: The "Ship To" field reads "ST-S8-27 Job Site", copied from the paid work order. → Verified (Screenshot 4)
 - Step 5: The tax is the location's tax at 5%, not "ST-S8-27 Gone" at 12%: the tax amount is 5% of the subtotal shown. → Verified (Screenshot 5)
 - Step 6: The log has only the usual entries of a reopened work order: no tax change entry and no other entry about the deleted tax. → Verified (Screenshot 6)
-- Note: the work order a developer prepared for this test was used: S13430-21557 of "Test-SV-13430 S27 Shop", with the Ship To "Test-SV-13430 S27 Job Site" and the deleted tax "Test-SV-13430 S27 Gone". The new work order is S13430-25955. Its tax line reads "GST (5%)"; the new line costs nothing, so the amount is $0.00.
+- Names on the screenshots carry "x430754" after the number, because every run makes its own records.
+- Note: To prepare it, the work order was invoiced and paid in full, then someone clocked in on its line and the work order was completed again. It then read Complete while its invoice stayed Paid.
