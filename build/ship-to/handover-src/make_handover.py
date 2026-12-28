@@ -11,17 +11,8 @@ for f in sorted(glob.glob(f'{E}/cases/*.json')):
     for c in json.load(open(f)):
         if c['id'] not in C or os.path.basename(f) < '90': C.setdefault(c['id'], c); SEC.setdefault(c['id'], os.path.basename(f)[:2])
 BEFORE = {k.split()[0] for k in json.load(open(f'{S}/stg/release-day-before.json'))}
-# single tests with their own reason (each read, 28 Dec 2026)
-ONE = {'10005698': ('developer', 'a paid work order that is reopened: ShopView itself does not offer it; it needs two actions at the same moment'),
-       '10006539': ('developer', 'a paid work order that is reopened: ShopView itself does not offer it; it needs two actions at the same moment'),
-       '10005594': ('developer', 'an address saved before the checks existed; the product cannot make one any more'),
-       '10005659': ('manual', 'needs a second organization with its own sign-in'),
-       '10005906': ('manual', 'needs a location that has no tax of its own, set up only for this test'),
-       '10007900': ('manual', 'makes 505 work orders (about 25 minutes); cheaper by hand once per release'),
-       '10005760': ('manual', 'needs an invoice made and paid on an earlier day; one run uses it up, and on the first day of a month the result differs'),
-       '10005915': ('manual', 'needs an invoice and a credit of an earlier day; one run uses them up, and on the first day of a month the result differs'),
-       '10005727': ('manual', 'a line about rounded corners and border colour is judged by eye'),
-       '10005731': ('manual', 'compares the place of blocks on two printed invoices by eye'),
+# single tests with their own reason. Rule 183: every way is tried first, then the QA lead is asked; on 28 Dec 2026 the ten tests "by hand" or "needs a developer" could all be automated
+ONE = {
        '10007905': ('quickbooks', 'reads the credit memo in QuickBooks'), '10007906': ('quickbooks', 'reads the credit memo in QuickBooks'),
        '10005779': ('portal', 'reads the invoice data the customer portal uses')}
 KIND = collections.OrderedDict([('design', 'Design — how it looks'), ('release', 'Release day (records made before the release)'), ('snapshot', 'Needed values saved before the release'), ('portal', 'Customer portal'), ('quickbooks', 'QuickBooks'),
@@ -37,7 +28,7 @@ def why(r):
     if re.search('On release day|made before the release', T): return 'release', ''
     if i in BEFORE or re.search('as (it did )?before Ship To|stay as before', T): return 'snapshot', ''
     if re.search('internet connection|no internet|no-connection', t) or re.search(r'fails|cannot load|did not save|not-created', T): return 'connection', ''
-    if re.search("quick hands|before the Ship To change finishes|before that change finishes|still saving|has saved|Save clicked right after|Save right after|when Save follows|made right as it opens|using the Ship To just picked|uses the Ship To just picked|the Ship To just picked|right after a Ship To change|while a pick saves", t): return 'timing', ''
+    # 28 Dec 2026 (Rule 183): the tests that need a click "while it is still saving" are in the set: the script holds the save back in its own browser, so the click always falls inside it
     return None
 rows = []; keep = []
 for r in R:
