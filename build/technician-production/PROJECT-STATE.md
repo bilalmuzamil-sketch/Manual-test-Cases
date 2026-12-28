@@ -1,5 +1,7 @@
 # Technician Production / Sales By Technician — PROJECT STATE (canonical live document)
 
+**28 Dec 2026, evening: Chris's answers 35 to 44 are in TMS.** 3 changed, 6 new (10008647 to 10008652), run 90 = 441 tests, no result lost (`tms-2026-12-28e/result.json`); list to verify and message in `tms-2026-12-28e/`. 10008651 is held until Chris says the long dash (question 39) is on the QA site.
+
 **28 Dec 2026, 20:40 UTC: the full source check (PRD v43, technical plan v11) is in TMS.** 338 tests updated, 68 new (10008579 to 10008646), 2 moved, run 90 = 435 tests, no result lost (`tms-2026-12-28d/result.json`). To verify: `tms-2026-12-28d/Sales-by-Technician-tests-to-verify-2026-12-28.xlsx` (70 again, 49 never run, 45 not yet). 10008402, 10008151 and 10008152 were retired by the build verification session on the QA lead's word. Questions 35 to 44 are on Chris's page; he and Ammar were asked by direct message at 20:25 UTC.
 
 FM feature squad "FM - Sales by tech" (Release Calendar). Epic **SV-12778** "Technician Production Report", 11 stories SV-13754 to SV-13763 and

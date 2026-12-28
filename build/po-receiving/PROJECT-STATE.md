@@ -1,5 +1,6 @@
 # PO and Receiving (Fast, Flexible Purchase Orders and Receiving): project state
 
+- **28 Dec 2026, evening:** Ammar's points t9, t10, t11 are in TMS: 2 changed (10006789, 10007550), 7 new (10008653 to 10008660, without 10008656), run 99 = 1,679 tests, no result yet (`tms-2026-12-28d/`). 27 newer items on "Fast POs PRD Review" wait for Ammar.
 - **Named:** the QA lead said "Tech Review" on 21 Dec 2026, then said to use the PRD's name instead; squad name **PO and Receiving** (ticket prefix), full name "Fast, Flexible Purchase Orders and Receiving".
 - **Epic:** SV-13714. **PRD:** Confluence 943128585 v146 (Draft v1.3). **Design:** claude.ai artifact EGZySpWd8PyEb7DSxmiHsV v1797792174-b3a8.
 - **PO:** Ammar Mughamis. **Design authority:** Fabian Bonjean, Mathieu Lachapelle.
