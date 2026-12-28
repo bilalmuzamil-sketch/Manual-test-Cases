@@ -1,0 +1,776 @@
+[
+ {
+  "id": "Q128",
+  "statements": [
+   {
+    "text": "a part with no part number can't be received until staff type one … work order … on Receive Parts",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-INV-090"
+    ],
+    "note": "Held test released; the tooltip is added."
+   },
+   {
+    "text": "This covers … part sale … lines, on Receive Parts",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-02"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This covers … inventory lines, on Receive Parts",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-01"
+    ],
+    "note": "PR-S6-26, PR-S14-11 fill in a missing stock part number before saving; none checked the disabled button."
+   },
+   {
+    "text": "and on the bulk receive page",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-03"
+    ],
+    "note": "Where staff type the number on that page is not said, see NOTES-2 open question 1."
+   },
+   {
+    "text": "Only ticked parts count.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-01",
+     "PR-F6-2-03"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The save button is disabled with the tooltip \"Enter a part number for every ticked part.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-01",
+     "PR-F6-2-02",
+     "PR-F6-2-03"
+    ],
+    "note": ""
+   },
+   {
+    "text": "It comes last in S6-R38's order, after the invoice date.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-01"
+    ],
+    "note": "PR-S6-28 (earlier messages) stays true."
+   }
+  ]
+ },
+ {
+  "id": "Q131",
+  "statements": [
+   {
+    "text": "Receive Parts closes at once if nothing else was changed",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-06"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Cancelling the carrier invoice box drops what was typed in it",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S10-26"
+    ],
+    "note": "Step 10: no vendor invoice from the carrier is listed."
+   },
+   {
+    "text": "If another field was changed, it still asks \"Discard entered details?\".",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S10-26"
+    ],
+    "note": "Step 7."
+   }
+  ]
+ },
+ {
+  "id": "Q136",
+  "statements": [
+   {
+    "text": "Cancel takes effect as soon as staff confirm it … closing the window … doesn't undo it",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-07"
+    ],
+    "note": ""
+   },
+   {
+    "text": "a failed save doesn't undo it",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-09"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the PO shows Ordered 10, Received 0, Cancelled 4 and Outstanding 6",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-07",
+     "PR-F6-2-09"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The PO's History records the Cancel with who and when.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-07"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The 6 typed are not received until Receive Parts is saved",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-07",
+     "PR-F6-2-08"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Ticked: the 4 go to Auth To Order as their own row, and the 6 stay on Receive.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-07"
+    ],
+    "note": "PR-S5-11 covers it on PO detail with 6 already received."
+   },
+   {
+    "text": "Unticked: the job's quantity goes from 10 to 6, and its price follows. The part stays on the job",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-08"
+    ],
+    "note": "PR-S5-12 covers it with 6 already received."
+   },
+   {
+    "text": "It is removed only when nothing is received and nothing is still to come.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S5-13"
+    ],
+    "note": ""
+   },
+   {
+    "text": "On a stock PO there is no tick box.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-09"
+    ],
+    "note": "Also PR-S5-09 on PO detail."
+   },
+   {
+    "text": "The confirmation's words don't change, also when nothing has been received yet.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S5-13"
+    ],
+    "note": "Also checked in PR-F6-2-07 to 10."
+   },
+   {
+    "text": "If the Cancel itself can't be saved, nothing is cancelled.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-10"
+    ],
+    "note": "PR-S5-56 covers it on PO detail."
+   }
+  ]
+ },
+ {
+  "id": "Q137",
+  "statements": [
+   {
+    "text": "The whole line moves to Kenworth when the receipt is saved … Ordered 10, Received 6 and Outstanding 4",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-11"
+    ],
+    "note": "PR-S6-27 covers a full receipt only; it stays true."
+   },
+   {
+    "text": "The Kenworth vendor invoice has the 6.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-11"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The 4 show under Kenworth on the Receive tab and on Kenworth's vendor copy.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-11"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Napa no longer shows on that PO if none of its other parts are there.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-11"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Lines that aren't ticked stay with Napa.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-12"
+    ],
+    "note": ""
+   },
+   {
+    "text": "received earlier from Napa, their Napa vendor invoice doesn't change",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-12"
+    ],
+    "note": ""
+   },
+   {
+    "text": "staff change the vendor back on the part's row on the Receive tab (S1-R43)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-13"
+    ],
+    "note": "PR-S1-99 changes a vendor before any receipt."
+   },
+   {
+    "text": "If they aren't coming at all, staff use Cancel.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S5-11",
+     "PR-S5-12"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This is only for a job's PO with one vendor. A stock PO keeps its vendor in Receive Parts.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-3-01",
+     "PR-F5-3-02",
+     "PR-F5-3-06"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q138",
+  "statements": [
+   {
+    "text": "the work order shows 5 filters Received at $8.00, so the customer's price is $40.00, and the job's cost is $25.00",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-14"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The PO still shows Ordered 4 and Received 5. Nothing goes into stock.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-14"
+    ],
+    "note": "PR-INV-087 and PR-S6-45 cover the PO for a stock line."
+   },
+   {
+    "text": "staff can't lower the quantity on the work order afterwards, because it is locked",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-15"
+    ],
+    "note": "PR-F5-1-09 covers it for an exact receipt."
+   },
+   {
+    "text": "staff return it from the work order, and the customer is then charged for 4",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-15"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If the cost changes at receipt, the sell price follows S9-R1.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S9-01"
+    ],
+    "note": ""
+   },
+   {
+    "text": "On a Fixed Line Total line, the line total doesn't change.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-16"
+    ],
+    "note": ""
+   },
+   {
+    "text": "On … no-charge work, the customer price stays $0.00.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-TP-C-06"
+    ],
+    "note": "The test expected a price of $60.00. A No Charge work order shows no sell prices at all (Internal Work Orders PRD S2-R4). PR-TP-C-07 covers one no-charge line at $0.00."
+   },
+   {
+    "text": "On internal … work, the customer price stays $0.00.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S9-34"
+    ],
+    "note": "That test says no sell price shows; see NOTES-2."
+   },
+   {
+    "text": "On an invoiced or paid job, the issued invoice and payments don't change.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-17"
+    ],
+    "note": "PR-S9-27 and PR-S9-29 cover an exact receipt."
+   }
+  ]
+ },
+ {
+  "id": "Q143",
+  "statements": [
+   {
+    "text": "While Destination is Inventory, the Sell Price box is empty and read-only, even after a cost is typed.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S6-71"
+    ],
+    "note": "Its typed stock price is no longer possible. The read-only box itself is in PR-F6-2-18."
+   },
+   {
+    "text": "While Destination is Inventory … read-only",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-18"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The stock part's price follows its category's pricing matrix",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S9-17"
+    ],
+    "note": "Same price rule at receipt."
+   },
+   {
+    "text": "or the default matrix if it has no category … the new filter gets $15.00",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-19"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A part with a Fixed Sell Price keeps its price (S9-R32).",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-19"
+    ],
+    "note": ""
+   },
+   {
+    "text": "To a work order or part sale: the box opens, and the cost already typed fills in the Sell Price … Staff can change it.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-18"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Back to Inventory: the box empties and is read-only again.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-18"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Staff without See Financial Data don't see Cost or Sell Price at all.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-77"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q144",
+  "statements": [
+   {
+    "text": "If it is 0 or empty, the save button is disabled with the tooltip \"Quantity must be above 0.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-04"
+    ],
+    "note": ""
+   },
+   {
+    "text": "It shows after the other messages in S6-R38",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-04"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The part still counts in the button's number, for example \"Receive Parts (2)\".",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-04"
+    ],
+    "note": ""
+   },
+   {
+    "text": "An unticked part stays on order and doesn't block saving.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-04"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The same applies to Save to Saved Invoice in Continue Receiving.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-05"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Edit Vendor Invoice is different: a line there can be 0 (S13-R61).",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-89"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q145",
+  "statements": [
+   {
+    "text": "The stock goes into the part's default bin … Quick Receive has no bin choice",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-20"
+    ],
+    "note": "PR-TP-B-07 covers the bulk page."
+   },
+   {
+    "text": "the 4 oil filters go into Bin A",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-20"
+    ],
+    "note": ""
+   },
+   {
+    "text": "they change the bin quantities on the part from the Inventory page afterwards, as today",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-30"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A new part number goes into the location's default storage bin.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-21"
+    ],
+    "note": "PR-INV-031-2 and PR-S6-39 cover Receive Parts."
+   },
+   {
+    "text": "they use a stock PO and Receive Parts instead",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-40"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q150",
+  "statements": [
+   {
+    "text": "On the Receive tab and in Receive Parts, Sell Price is read-only … It shows the part's share",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-22"
+    ],
+    "note": ""
+   },
+   {
+    "text": "as on the Requested tab",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-1-13"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Quick Receive … needs a Sell Price (S6-R46) … If Cost is blank, they type a price.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-25"
+    ],
+    "note": ""
+   },
+   {
+    "text": "After saving, the part shows its share, not the price from Quick Receive, and the line total stays the same.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-24",
+     "PR-F6-2-25"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the shares follow the parts' costs, so they can move when … its cost changes",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-5-02"
+    ],
+    "note": ""
+   },
+   {
+    "text": "they can move when a part is added",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-24"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A Fixed Labor line is different: its part prices can be edited as usual.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-23"
+    ],
+    "note": "PR-S9-07 covers only a cost change."
+   }
+  ]
+ },
+ {
+  "id": "q27",
+  "statements": [
+   {
+    "text": "locations in the same organization that share one Accounting Hub workspace",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-27"
+    ],
+    "note": ""
+   },
+   {
+    "text": "or one QuickBooks company",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S17-12"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Where there is no connection, compare all locations in the same organization.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-44"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Locations in different organizations are never compared.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-28"
+    ],
+    "note": "PR-TP-C-15 covers two QuickBooks companies in one organization."
+   },
+   {
+    "text": "the receipt and stock save and the new vendor invoice is held (S13-R18)",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-44"
+    ],
+    "note": ""
+   },
+   {
+    "text": "At the same location, S13-R4 applies instead.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-07"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The same rule covers stock, work-order and part-sale POs",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-26"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "q36",
+  "statements": [
+   {
+    "text": "a new cost never reprices a part from a matrix or tier, and the line total stays the same",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S9-06",
+     "PR-TP-C-05"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Each part shows its share of the fixed amount, never a blank.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-C-05"
+    ],
+    "note": ""
+   },
+   {
+    "text": "With one part, the share stays the same.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S9-06"
+    ],
+    "note": ""
+   },
+   {
+    "text": "With several, the shares follow the parts' costs",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-5-02"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This also replaces our December 22 reply … that a part with no price stays unpriced.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-C-05"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "q45",
+  "statements": [
+   {
+    "text": "staff raise Qty Received with Edit Vendor Invoice. Stock … move once … suggested as 88200-A1",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-C-10"
+    ],
+    "note": ""
+   },
+   {
+    "text": "job cost move once",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-2-29"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The quantity comes off what is left to receive on the PO.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-C-10"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This needs See Financial Data",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-91"
+    ],
+    "note": ""
+   },
+   {
+    "text": "and Vendor and order management › Create & Edit",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-67"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A part that comes with its own vendor invoice: receive it under that invoice's number.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-45"
+    ],
+    "note": "Second receipt of one PO under its own number."
+   },
+   {
+    "text": "A different part printed on the paid or closed invoice: not possible in this release.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-20",
+     "PR-S6-29"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Staff don't add -1 or -2 to the number to get around it.",
+    "verdict": "NOT-BY-HAND",
+    "tests": [],
+    "note": "An instruction to staff; the app shows nothing."
+   },
+   {
+    "text": "the correction waits for Confirm Correction, and stock … don't change until then",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-C-11",
+     "PR-TP-C-12"
+    ],
+    "note": ""
+   },
+   {
+    "text": "It is dated in the first open period.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S18-28"
+    ],
+    "note": "Also PR-S13-109."
+   },
+   {
+    "text": "QuickBooks shops don't have it (S9-R13)",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S9-45"
+    ],
+    "note": ""
+   }
+  ]
+ }
+]
