@@ -102,6 +102,7 @@
 >   `AUTOMATION: READY` · `AUTOMATION: READY - EXPECT FAIL (SV-xxxx)` · `AUTOMATION: HOLD - <reason>`.
 >   A tool flag NEVER justifies HOLD — only a genuinely unobtainable thing (a real physical device, an
 >   external account we do not have) does.**
+> - **SHOPCOACH BUGS (QA lead, 28 Dec 2026): check for duplicates first (Jira AND the Slack thread) · title starts "Shop Coach: " · Bug, Medium, assigned to Stefan Mitrovic (`557058:17189c93-b223-4b4c-8efe-c508356d0492`) · then post the ticket link in Slack thread C09C14ESM6Z / 1798456546.825439 with the QA lead's own Slack key (plain `curl https://slack.com/api/...`, key added by the network), NEVER the Slack connector.**
 > - **EVERY PROGRESS UPDATE STARTS WITH THE FEATURE/ARTIFACT NAME, THEN A DASH, THEN THE UPDATE (Standing Rule 133).**
 > - **BEFORE "CAN'T BE REACHED" OR "NOT REPRODUCED", TRY EVERY SCREEN THAT EDITS OR SHOWS THE SAME VALUE — quick row AND full dialog, edit dialog, receive, inventory, portal (Standing Rule 132).**
 > - **SCREENSHOT ANNOTATIONS: ZERO MARGIN OF ERROR — boxes only from measured element positions (`mark_rects.mjs`), drawn by `annotate_exact.py` (refuses to save if a line touches content), every mark viewed full size before posting (Standing Rule 131).**
