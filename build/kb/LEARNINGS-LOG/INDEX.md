@@ -942,3 +942,51 @@
 - L0900 — 2026-12-17 — A claim carried from an old result went into a PO question unchecked; the QA lead caught it ("I doubt it")
 - L0901 — 2026-12-17 — Bill To QuickBooks tests on Staging: all ten Passed in one pass (seeder + runner reused from the QA site, four Staging traps)
 - L0902 — 2026-12-17 — SV-14207 on Staging; pictures placed by hand in a Jira comment are NOT attached; (PASSED) is bold green; automatic reader refund sends the 
+
+## build/kb/LEARNINGS-LOG/015-L0903-L0948.md
+- L0903 — 2026-12-17 — SV-14207 closed out on Dipesh's confirmation; 10006520 step 6 rewritten to PRD v35 under the QA lead's "A"; Blocked has no way back to the 
+- L0904 — 2026-12-17 — A ticket that passes QA on Staging goes to Ready for Production (the QA lead moved SV-14207 himself)
+- L0905 — 2026-12-17 — Rule 166: one register of everything I wait on the QA lead (or others) for, repeated at the end of every message
+- L0906 — 2026-12-17 — Staging refund tests (3 Passed), the "frozen" status page, and Q46 re-checked the same morning
+- L0907 — 2026-12-17 — Staging "invoice created" email tests (296803 / 587673) Passed; portal contact registered end-to-end from the invitation
+- L0908 — 2026-12-17 — Staging Remit To tests 296730 / 296739 / 309184 / 309185 Passed; two traps in my own PDF checks (non-breaking spaces, centred columns)
+- L0909 — 2026-12-17 — Rule 167 (hourly status-page refresh, weekdays 7–22 his time, automatic pages for new suites); release-day/old-data Staging tests; 296631's
+- L0910 — 2026-12-17 — Staging build changed to v26.50.3-d69db05 mid-day; a session restart killed the background design queue
+- L0911 — 2026-12-17 — QA lead: a test that passed on the QA site needs no Staging run when Staging can't reach its state; the Mudassir hand-over suite leaves out
+- L0912 — 2026-12-17 — Second test handled by the W4 precedent (Rule 164); design tests judged in soft mode on Staging
+- L0913 — 2026-12-17 — Judging the soft-mode design run on Staging: what an automated "fail" usually is, three Staging-only traps, and the phone "Change" line
+- L0914 — 2026-12-17 — Q46 answered → PRD v36 + three tests rewritten (Rule 153); a false pass found on "Change"; build named from the log, not a constant; Stagin
+- L0915 — 2026-12-17 — Staging design run finished: 382/387 passed; how the last ones were unblocked; when another feature changes a window
+- L0916 — 2026-12-17 — Bill To Staging complete (387/387 Passed): Chris Q47 → PRD v37 S1-R2 "Change" under the name; two tests reworded to compare with a no-Bill-
+- L0917 — 2026-12-17 — A "new" Staging sign-in can be the old session: compare it with the saved one before saying it works
+- L0918 — 2026-12-17 — Bill To hand-over proof h1: a full pass is ~3 h (run it detached); twelve failures, five causes, all ours or the site's
+- L0919 — 2026-12-17 — Hand-over proof h1b: a "job loaded" wait must hold for EVERY kind of job; the Public API tests need the key in the run
+- L0920 — 2026-12-17 — Hand-over proof h2: Staging half-loads pages now and then; a hand-over suite must re-open them, and a pass needs a 5-h limit
+- L0921 — 2026-12-17 — Staging got 3–8× slower at 22:17 UTC: measure the site's speed from the traces before blaming code, and let fixed pauses follow it
+- L0922 — 2026-12-18 — The cloud container can restart mid-run (twice in 50 min): a long proof must be resumable in parts
+- L0923 — 2026-12-18 — Stretching fixed pauses can hide a pop-up message; a window that opens by itself must be waited for, not checked once
+- L0924 — 2026-12-18 — Bill To automation status page (Staging style), refreshed every 3 hours
+- L0925 — 2026-12-18 — Test data piles up on a shared site: a capped scan or a "type the prefix" search fails once earlier runs leave enough records
+- L0926 — 2026-12-19 — Two named ways of testing a TMS run (Rule 168): "TMS Evidence Run" vs "Automation Hand-over Build"; ask him which every time
+- L0927 — 2026-12-20 — One Playwright playbook for every feature; the hand-over starts with the exclusion question
+- L0928 — 2026-12-21 — PRD v38 (S11-R5b): what changed, the one missing test, and checking "is anything not created / not run"
+- L0929 — 2026-12-23 — Getting ready for a new suite (Ship To, run 70) in minutes: what to read, and three checks that need no sign-in
+- L0930 — 2026-12-23 — Ship To run 70 on sv13430: routes, traps and the harness mistakes of the first evening
+- L0931 — 2026-12-23 — Ship To run 70, evening: eight ways my own script nearly made a false fault, and how each was caught
+- L0932 — 2026-12-23 — Ship To run 70, night: QuickBooks records made without a QuickBooks sign-in, and more ways not to file a false fault
+- L0933 — 2026-12-24 — Escape does nothing in the New Customer window while it loads; Ship To: 13 tests reworded and passed, three moved to Staging, and "waiting 
+- L0934 — 2026-12-24 — QuickBooks: the reusable kit (testing-tools/qbo) — keep one signed-in browser, read records, compare the tax report before/after
+- L0935 — 2026-12-24 — A learning only counts when it can be found again: save, then PROVE it (QA lead, this session)
+- L0936 — 2026-12-24 — Google address suggestions do not open on a QA site; they do on Staging
+- L0937 — 2026-12-24 — Sales Tax Collected report lists only PAID invoices, by the day they were paid
+- L0938 — 2026-12-24 — QuickBooks pictures and posting: from the open record to a finished TMS result; how a location's tax is set
+- L0939 — 2026-12-24 — "Not built yet" is tested and filed (Ship To): three tickets, and two rules that turned out to be built already
+- L0940 — 2026-12-24 — A location without a tax cannot be created or made in ShopView
+- L0941 — 2026-12-24 — A new build arrives with "Ready for QA" defects: how to retest fast without a false verdict (Ship To, 11 defects in one morning)
+- L0942 — 2026-12-24 — Sales Tax Collected credit row: only a GOODWILL credit (an amount) makes one; a returned-parts credit never does (SV-11116)
+- L0943 — 2026-12-24 — Rejecting a half-fixed ticket: the Jira steps, and the checks that stopped me from writing something wrong (Ship To, SV-14844 / SV-14845)
+- L0944 — 2026-12-24 — Two script slips that looked like product faults: a toast message shows again but the script missed it; the Issue Credit window opened inst
+- L0945 — 2026-12-24 — My mistake: I tested and rejected two tickets that were still Open, before the developer's fix was on the site (SV-14844, SV-14845)
+- L0946 — 2026-12-24 — Pictures in a Jira comment looked tiny until he pressed Edit and Save; and Jira's "Claude with <name>" label
+- L0947 — 2026-12-24 — Deleting a Jira comment deletes its pictures from the ticket: "Preview unavailable" in the copy
+- L0948 — 2026-12-24 — A ticket is Ready for QA but the new build is not on the site yet: wait for the build, then retest
