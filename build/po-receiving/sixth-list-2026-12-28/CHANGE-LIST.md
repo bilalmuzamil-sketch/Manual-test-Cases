@@ -218,7 +218,7 @@ That ticket changes when a part is Requested or Quoted, and it is not built yet.
 - A credit from a return that cannot be sent also shows QB Unexported
 - An additional vendor invoice that cannot be sent has its own badge
 - A vendor credit that was not sent can still be applied in ShopView
-- After Mark as Exported a vendor invoice shows no Posted and no badge
+- After Mark as Exported a vendor invoice shows no QB Unexported or Posted
 - Editing a vendor invoice marked as exported changes only ShopView
 - Continue Receiving on an invoice marked as exported makes no second bill
 - Deleting a vendor invoice marked as exported leaves the QuickBooks bill
