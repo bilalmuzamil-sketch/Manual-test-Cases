@@ -88,7 +88,7 @@ export async function fillAddr(page: Page, n: number, a: { name: string; a1: str
   await step(page, n, () => type(page, 'name', a.name)); await step(page, n + 1, () => type(page, 'a1', a.a1)); await step(page, n + 2, () => type(page, 'city', a.city)); await step(page, n + 3, () => type(page, 'pc', a.pc));
   await step(page, n + 4, () => choose(page, 'state_or_province', a.prov ?? BC));
 }
-export const saveCust = async (page: Page) => { await page.locator('[data-test-id=button_save_customer]').last().click(); await expect(page.locator('[data-test-id=dialog_customer]')).toBeHidden({ timeout: 20_000 }); await page.waitForTimeout(1500); };
+export const saveCust = async (page: Page) => { await loaded(page); await page.locator('[data-test-id=button_save_customer]').last().click(); await expect(page.locator('[data-test-id=dialog_customer]')).toBeHidden({ timeout: 20_000 }); await page.waitForTimeout(1500); };
 
 /** A second browser tab with the same time limits as the first (a new tab has none, so a click on something already gone would wait for ever). */
 export async function newTab(page: Page): Promise<Page> { const p = await page.context().newPage(); p.setDefaultTimeout(25_000); return p; }
@@ -106,3 +106,5 @@ export async function closePlaces(p: Page) { for (let i = 0; i < 3 && (await p.l
 export async function letGo(s: Session, job: string): Promise<string> { const a = await call(s, `/api/work-orders/${job}/tax`, { tax: null }).catch(() => ({ status: 0 })); const b = await shipJob(s, job, { mode: 'customer' }).catch(() => ({ status: 0 })); return `${a.status}/${b.status}`; }
 /** The customer's work orders and part sales, by the run code in its name. */
 export async function jobsOf(s: Session, code: string): Promise<{ id: string; status: string }[]> { const d = (await call(s, `/api/work-orders?search=${encodeURIComponent(code)}&pagination%5BrowsPerPage%5D=50&pagination%5Bpage%5D=1`)).j?.data; const l: any[] = Array.isArray(d) ? d : d?.work_orders ?? d?.collection ?? []; return l.filter((w) => JSON.stringify(w).includes(code)).map((w) => ({ id: w.id ?? w.work_order_id, status: String(w.status?.key ?? w.status ?? '') })); }
+/** Save in the front window, as a person does it (28 Dec 2026): a list still hanging open over the window takes the first click, so it is closed first (a click on the window's title); a button with a turning circle does nothing yet, so we wait. */
+export async function pressSave(page: Page) { await loaded(page); for (let k = 0; k < 3 && (await page.locator('.q-menu:visible').count()); k++) { await title(page).click({ timeout: 4000 }).catch(() => {}); await page.waitForTimeout(600); } const b = dlg(page).locator('button').filter({ hasText: /^\s*save\s*$/i }).last(); await b.click(); }
