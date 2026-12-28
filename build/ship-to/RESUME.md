@@ -1,5 +1,11 @@
 # RESUME — Ship To, TMS run 70 (overwritten every step; Rule 150)
 
+## 28 Dec 2026, 23:59 UTC: SECOND FULL RUN on Staging v26.52.4-8ce4030 FINISHED (his order 28 Dec 19:57)
+- 545 tests in the run (4 more are taken out): 542 Passed tonight, nothing failed. 3 ran and match but have no result of tonight, they wait for his answer: 10005698 + 10006539 (W90), 10007902 (W91; ready: `cd run70; ST_SITE=staging ST_ROUND=r29 python3 post_run70.py 13 --only 10007902`). Their older results stay Passed.
+- 29 tests carry the same Passed result twice (24 design, 5 from the moved ledger), 4 were posted again with better pictures. No result was lost (snapshot compared).
+- Settings read back: modern invoice layout, Internal Work Orders on, spare location has HST again, Las Goku put back.
+- Page https://claude.ai/artifact/Bk8f1iJdVUrwEAFgQUAMmB; method and traps: L1017.
+
 ## 28 Dec 2026, 04:50 UTC: repeat run on Staging v26.52.3-b750e6c before the release of 29 Dec (his question: ready to ship tomorrow?)
 - Main list (365): 350 as on 26 Dec; the other 15 run again: site slow under 6 lanes, credits of 26 Dec used up, special methods (ST_OLDWAY, spare location, second organization signed in again with tests/11 without PHASE).
 - 05:40 UTC: main 365 + solo 10 complete, nothing new. SV-15020 on Staging (v26.52.3-3745d95): 10005732 Passed (123301), 10005730 waits for W79. QuickBooks sign-in 05:07, Canada read, US being read.

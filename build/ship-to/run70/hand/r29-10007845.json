@@ -1,0 +1,36 @@
+{
+ "case": "10007845",
+ "status": 1,
+ "lines": [
+  "Passed - Staging (app.staging.shopview.com), build v26.52.4-8ce4030, 28 Dec 2026, 23:40 UTC. The steps were followed on the screen and every expected result was checked.",
+  "- What the test checks holds: In the US invoices made before the release are not sent to QuickBooks again. → Passed",
+  "- Step 1: PGOKU-3112 and CM-4927(PGOKU-3112) are listed once each with the amounts of the picture from before the release. Seen: one row each, dated 12/22/26, $105.00 each. → Verified (Screenshot 1)",
+  "- Step 2: SGOKU-48491 is listed once, $105.00. Seen: one row, dated 12/22/26. → Verified (Screenshot 2)",
+  "- Step 3: Invoice SGOKU-48491 has no shipping address. Seen: only \"Bill to\"; QuickBooks offers \"Add shipping info\". → Verified (Screenshot 3)",
+  "- The rows dated 12/26/26 and 12/28/26 in both lists are new invoices and credit memos that my own test runs made after the release."
+ ],
+ "pics": [
+  {
+   "src": "/tmp/claude-0/shipto/rd/QB3-tall.png",
+   "title": "Step 1 · Transaction List of ST-QB-3 Customer",
+   "marks": [
+    "1280,3002,1470,202:good:Step 1: one invoice and one credit memo from before the release"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/rd/QB5-tall.png",
+   "title": "Step 2 · Transaction List of ST-QB-5 Customer",
+   "marks": [
+    "1280,1704,1470,102:good:Step 2: one row for SGOKU-48491"
+   ]
+  },
+  {
+   "src": "/tmp/claude-0/shipto/rd/QB5-invoice-2x.png",
+   "title": "Step 3 · Invoice SGOKU-48491",
+   "marks": [
+    "170,985,850,250:good:Step 3: only Bill to, no Ship to address",
+    "1040,1225,250,65:good:Step 3: \"Add shipping info\" is still offered"
+   ]
+  }
+ ]
+}
