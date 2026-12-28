@@ -1,0 +1,5 @@
+// remove the work orders made today while trying to give one job two POs (all mine, all named "PR-F6-1-31 ..."; ids come from my own state files, name checked before each delete)
+import * as S from './seedlib.mjs'; import fs from 'fs'; await S.sess(); const D='/tmp/claude-0/s/009377708766/scratchpad/pr28/'; const a=JSON.parse(fs.readFileSync(D+'race131.json')), b=JSON.parse(fs.readFileSync(D+'race131b.json'));
+const ids=[...a.tries.map(t=>t.wo),...b.tries.map(t=>t.wo),a.A.wo,a.B.wo,...b.p.map(p=>p.wo)]; const out={}; const left=[]; const q=[...new Set(ids)]; console.log(q.length);
+await Promise.all([...Array(5)].map(async()=>{ while(q.length){ const id=q.shift(); const v=JSON.stringify((await S.call('GET','/api/work-orders/view/'+id)).body||''); if(!v.includes('PR-F6-1-31')){ left.push([id,'name not confirmed']); continue; } const r=await S.call('POST','/api/work-orders/delete',{work_order_id:id}); out[r.status]=(out[r.status]||0)+1; if(r.status>=300) left.push([id,JSON.stringify(r.body).slice(0,160)]); } }));
+console.log(JSON.stringify(out),JSON.stringify(left).slice(0,1200));

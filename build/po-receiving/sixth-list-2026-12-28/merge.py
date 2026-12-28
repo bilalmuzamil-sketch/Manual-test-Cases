@@ -25,7 +25,7 @@ steps(C['PR-F6-3-63'],[R]+export('Vendor Credit Memo',['"PR-F6-3-63-INV-C1" from
 steps(C['PR-F6-3-64'],[R]+export('Vendor Bill',['"PR-F6-3-64-INV-A1" from "PR-F6-3-64 Vendor" is listed for $10.00, once, as its own vendor invoice.']))
 MID="Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen."
 for k in ('PR-F6-2-03','PR-F6-3-63','PR-F6-3-64'): C[k]['preconditions'].insert(2,MID)
-# Today a work order has only one open PO: it gets a second one only after the first is fully received.
+# Today a work order has one PO only: even after full receipt the next part reopens the same PO (staging, 28 Dec 2026). So the record for PR-F6-1-31 cannot be made.
 d=C['PR-F6-1-31']; d['preconditions'][-1]='Before the feature is deployed to staging, have a work order for customer "PR-F6-1-31 Customer" with one approved line and two POs for "PR-F6-1-31 Vendor": an older PO with "PR-F6-1-31 Belt" (quantity 1, cost $30.00), received in full, and a newer PO with "PR-F6-1-31 Filter" (quantity 1, cost $20.00), ordered after that and not received. Note the work order number and both PO numbers.'
 assert 'breadcrumb' in d['steps'][10] and 'older noted PO' in d['steps'][11]
 d['steps'][10]='Type the older noted PO number in the global search box at the top of the page.'; d['expected'][10]['results']=['The search results list the older noted PO.']

@@ -73,6 +73,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 ## The app, for steps and set-up
 
 - PO and receiving records by script (PO with no vendor, two invoices with one number saved separately, $0.00 cost job, dollars or cents, what cannot be made) → `build/APP-ACTIONS-PLAYBOOK.md` "PO and receiving records by script" and "Two or more vendor invoices with the same number".
+- An open work order with several POs can't be made on staging, and none exists there: one PO per work order, always reused → `build/APP-ACTIONS-PLAYBOOK.md` "A work order with several POs cannot be made". Check the PROJECT-STATE.md of the feature for "cannot be made" before promising a staging record: this was already known on 22 Dec 2026.
 - Before writing "cannot be made on staging", try the other kind of the record too: a PO without a vendor was refused as an inventory PO but works on a work order (28 Dec 2026) → same section.
 - A fresh staging sign-in that looks expired in scripts: the helper picked up `PHPSESSID=deleted` → `build/APP-ACTIONS-PLAYBOOK.md` "A good staging sign-in that looks expired in scripts".
 

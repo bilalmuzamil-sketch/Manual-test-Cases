@@ -1,0 +1,4 @@
+// read only: which of the work orders with several POs are still open (search on V2 and the plain work order list)
+import { login, api, changeLocation } from '/home/user/Manual-test-Cases/build/testing-tools/staging-admin.mjs'; import fs from 'fs';
+const R=JSON.parse(fs.readFileSync('/tmp/claude-0/s/009377708766/scratchpad/pr28/scan131.json')); const s=(await login('admin')).sessCookie; const L={HD:'b3c8c820-f815-4cf1-8938-10956c5ee71a',LETH:'f8a8b802-7780-4b16-bf10-343caeb616b2'};
+for(const n of Object.keys(L)){ await changeLocation(s,L[n]); let f=1; await Promise.all(R[n].hit.map(async([wo,pos])=>{ const q=await api(s,'GET','/api/search?q='+encodeURIComponent(wo)); const it=(q.body?.data?.groups||[]).flatMap(g=>g.items).find(x=>x.primary===wo); console.log(n,wo,it?.fields?.status,'open:',it?.fields?.isOpen,it?.secondary,it?.id); })); }

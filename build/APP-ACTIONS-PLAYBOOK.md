@@ -3406,6 +3406,11 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 - "S2-12305" = S + the location's "Shop Id" (Settings → Locations) + number. A location with an empty Shop Id gives "S-48008" on the work order and the invoice. The number is fixed when the record is created; changing the Shop Id later does not change it. So a number "saved without a prefix" can be made on any site.
 - `build/testing-tools/ensure_bridge.sh` must be run from the repository's main folder; from elsewhere it fails with MODULE_NOT_FOUND.
 
+### A work order with several POs cannot be made (staging v26.52.4-8ce4030, 28 Dec 2026)
+- The app looks for the work order's PO by work order and number and adds the new part to it, also when that PO was received in full (it goes back to Partial delivery). Moving parts in from other jobs at the same moment, from 2 or 5 sign-in sessions, 43 tries, always gave one PO: the requests wait for each other.
+- Existing ones: read-only scan `build/po-receiving/staging-seed-2026-12-28/tools/scan131.mjs` (15 seconds, lists all POs and vendor invoices of both locations) and `scan131f.mjs` (is the job open?). 18 jobs have several POs, all paid, the newest S2-12718 (Jan 2026).
+- Also: `POST /api/work-orders/part-request/move-to-line {part_request_id, target_line_id}` moves an ordered part with its PO line; `GET /api/search?q=S2-1234` gives a job's status and isOpen; the UI receive `recv.mjs <orderId> <invNo> -` works where the API receive answers 500.
+
 ### Making PO and Receiving records on staging by script (25 Dec 2026)
 - Ready tools: `build/po-receiving/staging-seed-2026-12-25/tools/` (seedlib.mjs: vendor, customer, work order, line, part request, order, inventory PO, role, test user; recv.mjs: receive on the real Receive screen, also as another user; ret.mjs: return from a work order; pics.mjs/caselib.mjs: pictures). They keep their state in the session scratchpad: change that path and the sign-in file name first.
 - Authorize a part sale: `POST /api/work-orders/lines/change-status {line_id, status:'authorized'}` on its Default line.
