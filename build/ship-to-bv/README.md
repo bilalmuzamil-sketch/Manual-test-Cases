@@ -81,3 +81,5 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
    `FINDINGS-2026-12-23.md` and to the QA lead. (b) Something needs testing differently ⇒ a NEW test, added to run 70. (c) Only exception: an existing test that will fail because the TEST is wrong;
    prove it against the newest requirements and the screen, read it live first (Rule 129), name it to him, then correct only what is wrong. A test that fails because the APP is wrong is not changed.
    Enforced in `build/bill-to-bv/tms/tms_client.py` (`ship_to_stop`).
+
+22. **(28 Dec) The 24 new tests C10008370 to C10008393 are walked on sv13755, all as written.** Nothing written to them: the ending lines and two set-up wordings wait for the QA lead's yes. Details and next step: `build/ship-to-bv/V43-24-TESTS-2026-12-28.md`.

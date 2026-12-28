@@ -7,6 +7,10 @@
 > that carries the meaning. If an item cannot be understood on one read without opening anything, it
 > is not written yet.
 
+## 2026-12-28 — Ship To: 24 new tests walked, one yes needed
+- **QA lead:** may the ending lines of C10008370 to C10008393 be written, and the two set-up wordings corrected? `build/ship-to-bv/V43-24-TESTS-2026-12-28.md`.
+- **Technician Production:** nine tests wait for the report on staging, and staging needs a new sign-in (ended 28 Dec). C10006205 waits for Chris Ward.
+
 ## 2026-12-27, 16:05 UTC: Technician Production, waiting for the QA lead, Chris Ward and staging
 - **QA lead:** nothing. The sign-in arrived at 22:41 UTC; the tests it held are done.
 - **Chris Ward:** question 27 (waits for Nikola) holds C10006205. Question 34 is answered.

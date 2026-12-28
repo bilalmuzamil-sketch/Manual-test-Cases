@@ -1,0 +1,2 @@
+// Settings > Settings > Invoice: "Legacy invoice layout" on or off. Arg: true|false|read
+import { v43 } from './v43lib.mjs'; const k = await v43('v43-30'), a = process.argv[2]; await k.step('sw', async () => { await k.orgSwitch('Invoice', '[data-test-id=toggle_legacy_invoice_layout]', a === 'read' ? undefined : a); if (a !== 'read') await k.orgSwitch('Invoice', '[data-test-id=toggle_legacy_invoice_layout]'); await k.shot('sw-' + a); }); await k.done();

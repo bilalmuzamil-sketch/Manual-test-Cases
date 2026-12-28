@@ -1233,3 +1233,12 @@ The line is refused with 'Add the mileage to the work order before completing it
 
 ## L0113 — 2026-12-27 — The saved QA sign-in file already carries 'sv_sso_session=' in front
 sv13755-sso.txt holds the name and the value. A check that adds the name again always answers sso_required and looks like an ended sign-in. Take the prefix off first; the value alone is 64 characters.
+
+## L0114 — 2026-12-28 — The QA site sv13430 is gone; sv13755 carries Ship To
+28 Dec: sv13430.qa.shopview.com has no address any more. sv13755 holds the same Ship To code (compared file by file with staging). Compare the code of the build again before using a stand-in site.
+
+## L0115 — 2026-12-28 — Closing a No Charge or Internal work order: what the screen asks on the way
+Approve the line, Complete (window asks tech story, then mileage), Finance tab: Mark Reviewed, then Close Work Order. An Internal customer needs a Default Internal Category, or its new work order is refused. Behind the screen a line must be authorized before complete.
+
+## L0116 — 2026-12-28 — Edit Customer: the first press of Save after the page opens can be lost; Part Sales remembers its Status filter for the shared sign-in
+Seen five times: the window stays and nothing is sent; press Save again before calling it a fault. Clearing the Status filter on Part Sales stays cleared for everyone on that sign-in: put it back to Estimate.
