@@ -256,3 +256,7 @@ Change list and drafts: `answers-50-51-2026-12-23/CHANGE-LIST.md`, `DRAFTS-V38.j
 - Tickets swept 26 Dec: 15 defects from our own tests (SV-14833 to SV-14863), all QA Complete. C10008145 (Enter keeps the chosen address, SV-14833) created with the QA lead's yes, in "Stefan's check list"; run 70 = 525.
 - QA lead, 26 Dec: the 10 older staging tests are being handled ("Done"). Counter Sale asset window: ask Chris ONLY if C10008141 fails. The test links on ticket SV-13430: "Leave it for now", do not add or remind.
 - QA lead, 26 Dec: he wants links to tests, not test numbers, and each point explained from the start.
+
+## 28 Dec 2026 - PRD Review questions 21, 22 and 23 (open)
+- Page https://claude.ai/artifact/LBx2vbYk8jbWT5DFmtd8EK (slug 9b64fcd5-d802-4710-af58-472e180f5fd0; answers = documents q21, q22, q23 in collection "answers"). Not answered at 10:29 UTC.
+- QA lead, 28 Dec: "Yes, add the three Ship To questions to your check". The hourly scheduled task trig_01NwuUJz974nHUmkTpdiBpqA now reads this page too. On an answer: compare with the Ship To tests, bring him the list, no TMS write without his yes.
