@@ -854,3 +854,8 @@
 - Checks no test of the run covers had their own specs (43, 56, 57, 60, 62, 67, 68, 71, 123, cases 98): run those on Staging too, else the comment claims less than the first one.
 - Two false signs: a red message stays on screen for 10 s, so the next try seems to show two (run that row alone: `ROWS=no-connection` in spec 67); a PDF picture in /tmp can be an old one from the test site: look at the location name on it before using it.
 
+
+## L1001 — 2026-12-28 — A set-up line added to a test shifts the script's numbered set-up steps; "SHIP TO" in history can be the invoice's, not the card's
+**Tags:** #ship-to #playwright #test-edits #script-fault #history
+- After a line was put in as set-up line 3 of 15 tests ("Remit To"), `P('10005936', 4, …)` in rules20.ts still meant "line 4" and stopped with "Cannot read properties of undefined (reading 'id')". Rule 169 check after any added or removed set-up line or step: `grep -n "'<case id>'" build/ship-to/e2e/rules*.ts` for `P('…', n` and `C('…').step = { n:` and move the number.
+- 10007830 (history version, no Ship To expected on the card) failed twice although the card was right: the check searched the whole page and found "SHIP TO" on the invoice preview beside the card. The rule now looks at the card's column only. A failed "not shown" check: look at the picture first.

@@ -3,23 +3,25 @@
  "status": 1,
  "lines": [
   "**Passed** - Staging (app.staging.shopview.com), build v26.52.3-3745d95, 28 Dec 2026. The long Ship To address wraps and prints whole, and the phone number is no longer cut in two.",
-  "- What the test checks holds: the long Ship To banner wraps and nothing is cut off. → Passed (Screenshot 2)",
-  "- Step 1: the invoice of work order S2-58595 shows. → Passed (Screenshot 1)",
-  "- Step 2: the Ship To banner sits under the address row and wraps. It shows the whole name, the street with Address 2, the city line and the phone. → Passed (Screenshot 2)",
-  "- Step 2: the phone number \"(250) 555 - 0114\" is whole, on one line. It goes to a third line because it does not fit at the end of the second. → Passed (Screenshot 2)",
-  "- Step 2: nothing is cut off, and the banner does not touch the table below. → Passed (Screenshot 2)",
+  "- What the test checks holds: the long Ship To banner wraps and nothing is cut off. \u2192 Passed (Screenshot 2)",
+  "- Step 1: the invoice of work order S2-58626 shows. \u2192 Passed (Screenshot 1)",
+  "- Step 2: the Ship To banner sits under the address row and wraps. It shows the whole name, the street with Address 2, the city line and the phone. \u2192 Passed (Screenshot 2)",
+  "- Step 2: the phone number \"(250) 555 - 0114\" is whole, on one line. It goes to a third line because it does not fit at the end of the second. \u2192 Passed (Screenshot 2)",
+  "- Step 2: nothing is cut off, and the banner does not touch the table below. \u2192 Passed (Screenshot 2)",
   "- Set-up: the location Staging Heavy Duty - 9919 has \"Staging Lethbridge - 4310\" in its \"Remit To\" field.",
-  "- The names on the pictures end in \"x3410\", because every run makes its own records."
+  "- The names on the pictures end in \"x5815\", because every run makes its own records."
  ],
  "pics": [
   {
-   "src": "/tmp/claude-0/out/st-g11w795727-060448/run-10005730-·-A-long-Ship-7543a-nto-a-second-line-c10005730/step-1.png",
-   "title": "Step 1 · The invoice of work order S2-58595 shows",
-   "marks": []
+   "src": "/tmp/claude-0/out/st-g11rfin5730-071547/run-10005730-\u00b7-A-long-Ship-7543a-nto-a-second-line-c10005730/step-1.png",
+   "title": "Step 1 \u00b7 The invoice of work order S2-58626 shows",
+   "marks": [
+    "1180,1165,1418,200:good:Step 1: the invoice shows the whole Ship To"
+   ]
   },
   {
-   "src": "/tmp/claude-0/shipto/fx/730b.png",
-   "title": "Step 2 · Printed invoice INV-S2-58595: the Ship To banner",
+   "src": "/tmp/claude-0/shipto/fx/730c.png",
+   "title": "Step 2 \u00b7 Printed invoice INV-S2-58626: the Ship To banner",
    "marks": [
     "108,684,1438,196:good:Step 2: the banner shows the whole address, nothing cut off",
     "138,812,215,42:good:Step 2: the phone number is whole on one line"
