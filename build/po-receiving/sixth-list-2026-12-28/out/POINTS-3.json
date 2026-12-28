@@ -1,0 +1,1028 @@
+[
+ {
+  "id": "Q127",
+  "statements": [
+   {
+    "text": "Nothing is sent and there is no QB Unexported badge.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F5-5-40"
+    ],
+    "note": "Text already right (tax goes up, -A1 $2.00). Released from HOLD."
+   },
+   {
+    "text": "US bills go to QuickBooks without tax, as today",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-5-40"
+    ],
+    "note": "Only the $100.00 bill is in QuickBooks."
+   },
+   {
+    "text": "The same applies when the tax goes down and ShopView saves a linked credit.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-01"
+    ],
+    "note": ""
+   },
+   {
+    "text": "that payment isn't sent to QuickBooks either and shows no error",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-02"
+    ],
+    "note": ""
+   },
+   {
+    "text": "US bills go to QuickBooks without tax (Canada counterpart)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-03"
+    ],
+    "note": "Canada sends tax on the bill (S17-R2), so the same correction must be sent there."
+   }
+  ]
+ },
+ {
+  "id": "Q132",
+  "statements": [
+   {
+    "text": "Every report and column under point 59 shows \"Cost Pending\" when a part has no known cost",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S9-55",
+     "PR-F5-5-24",
+     "PR-F5-5-25",
+     "PR-F5-5-26",
+     "PR-F5-5-27",
+     "PR-F5-5-28",
+     "PR-F5-5-29",
+     "PR-F5-5-30",
+     "PR-F5-5-31",
+     "PR-F5-5-32",
+     "PR-F5-5-33"
+    ],
+    "note": "Released from HOLD. The reading step is folded into the step before it."
+   },
+   {
+    "text": "Every report and column under point 59 (Redo parts cost)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-04"
+    ],
+    "note": "Column of Internal Work Orders in PRD comment item 59 that no test read."
+   },
+   {
+    "text": "Revenue and labor columns keep their numbers.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S9-55",
+     "PR-F5-5-24",
+     "PR-F5-5-25",
+     "PR-F5-5-26",
+     "PR-F5-5-27",
+     "PR-F5-5-28",
+     "PR-F5-5-29",
+     "PR-F5-5-32",
+     "PR-F5-5-33"
+    ],
+    "note": "One hour of labor added to -24, -25 and -26."
+   },
+   {
+    "text": "A total keeps its number with Cost Pending beside it.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F5-5-23"
+    ],
+    "note": "Parts Cost and Margin totals added beside revenue and Profit."
+   },
+   {
+    "text": "The Internal Work Orders columns apply where that report is available.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F5-5-31"
+    ],
+    "note": "Precondition already turns the setting on."
+   },
+   {
+    "text": "Found parts stay as today, without Cost Pending.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-5-22"
+    ],
+    "note": ""
+   },
+   {
+    "text": "engineering still has to confirm that the build covers the rest",
+    "verdict": "OPEN",
+    "tests": [],
+    "note": "Only Sales By Customer, Sales By Representative and Parts Velocity are named in the tech plan. The tests follow the answer; see NOTES-3."
+   }
+  ]
+ },
+ {
+  "id": "Q133",
+  "statements": [
+   {
+    "text": "QuickBooks gets the last 21 characters.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-05",
+     "PR-S17-03"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Retry sends a new one with an ending such as \"-2\" in place of the last characters, still within 21",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S17-04",
+     "PR-S17-05"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The exact ending isn't a pass or fail point.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S17-04",
+     "PR-S17-05"
+    ],
+    "note": "No live result fixes the ending."
+   },
+   {
+    "text": "The number in ShopView doesn't change.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-05"
+    ],
+    "note": "Step 7."
+   },
+   {
+    "text": "exactly 21 characters, so it is sent in full and gets no ending",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-05"
+    ],
+    "note": "Country cannot matter: only the number is compared, with no tax."
+   },
+   {
+    "text": "If staff confirmed two separate vendor invoices with that number, both bills keep it",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-05"
+    ],
+    "note": "PR-S17-12 covers a short number only."
+   }
+  ]
+ },
+ {
+  "id": "Q141",
+  "statements": [
+   {
+    "text": "divided in the same proportion as the freight shares saved on that vendor invoice",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-06"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Each part rounds to the nearest cent, and the first line takes whatever is left",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-07"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A share that was never charged to a customer changes no job … a stock line",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-08"
+    ],
+    "note": ""
+   },
+   {
+    "text": "an Internal or No Charge job",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-09"
+    ],
+    "note": "Runnable once Internal Work Orders is on."
+   },
+   {
+    "text": "freight saved without Charge freight to customers",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-10"
+    ],
+    "note": ""
+   },
+   {
+    "text": "comes off the amount that is there now, and the line is removed when nothing is left",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-11"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If they deleted the line, nothing changes on that job.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-12"
+    ],
+    "note": ""
+   },
+   {
+    "text": "An invoiced job keeps its Freight line.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S11-42",
+     "PR-F5-4-04"
+    ],
+    "note": "One job. Two jobs: PR-F6-3-13."
+   },
+   {
+    "text": "with that job's amounts (S11-R17)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-13"
+    ],
+    "note": ""
+   },
+   {
+    "text": "shows if that job's vendor freight is now below what the customer was charged",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-14"
+    ],
+    "note": "The opposite case: the flag stays away. The flag itself is in PR-S11-41, PR-S11-42 and PR-S11-48."
+   },
+   {
+    "text": "If the freight was saved with Don't split, no job was charged",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-15"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q142",
+  "statements": [
+   {
+    "text": "each share becomes $10.00 and the Freight line on S2-1057 goes down to $20.00",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-16"
+    ],
+    "note": "Country cannot matter: freight shares and the job are ShopView only."
+   },
+   {
+    "text": "An increase works the same way.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-17"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Rounding is as in question 141.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-18"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The Audit Log shows the old and new amounts.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-16"
+    ],
+    "note": "Last steps."
+   },
+   {
+    "text": "Changing a quantity … leaves the shares as they are",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S10-17"
+    ],
+    "note": ""
+   },
+   {
+    "text": "a cost, or setting a line to 0, leaves the shares as they are",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-19"
+    ],
+    "note": ""
+   },
+   {
+    "text": "they still add up to the freight (S10-R7)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-18"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the same on a paid vendor invoice … linked credit",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-20"
+    ],
+    "note": ""
+   },
+   {
+    "text": "or an additional vendor invoice",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-21"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If that correction waits for Confirm Correction, the shares and the job change when it is confirmed.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-22"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the difference is added to or taken off the amount that is there now. The line is removed when nothing is left.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-23"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If staff deleted the line",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-24"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the freight was never charged to customers, the job doesn't change",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-25"
+    ],
+    "note": ""
+   },
+   {
+    "text": "An invoiced job keeps its Freight line. … Needs Freight Review shows on the vendor invoice's page",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-26"
+    ],
+    "note": ""
+   },
+   {
+    "text": "and on the linked credit if there is one",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-27"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Freight added in Edit Vendor Invoice to an invoice that had none",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-28"
+    ],
+    "note": "The button wording \"+ Add Freight\" on the form is for Build Verification to check."
+   },
+   {
+    "text": "changed on one saved with Don't split, is not split and not charged to customers",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-29"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q147",
+  "statements": [
+   {
+    "text": "a row for each vendor charge, under the charge's own name",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-30"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the amount not yet credited is filled in as its price, staff enter quantity 1 and can lower the price",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-30"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A credit for a charge only needs no part row.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-30"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The original vendor invoice doesn't change",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-30"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the credit goes to the Other Vendor Charges account, like the charge",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-32",
+     "PR-F6-3-33",
+     "PR-F6-3-34"
+    ],
+    "note": "US, Canada and Accounting Hub."
+   },
+   {
+    "text": "It doesn't change part cost, stock or any job.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-30",
+     "PR-F6-3-34"
+    ],
+    "note": ""
+   },
+   {
+    "text": "a discount has its own row too, under its own name, with the price empty",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-31"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Staff type the rest of the discount there as a positive amount, with quantity 1.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-31"
+    ],
+    "note": ""
+   },
+   {
+    "text": "that would post it to the wrong account",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-35"
+    ],
+    "note": "In QuickBooks the discount uses the same mapping row and no tax as the charge (PR-F6-3-32 and -33)."
+   },
+   {
+    "text": "staff correct it with Edit Vendor Invoice (S13-R16, S13-R61)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-36",
+     "PR-F6-3-37"
+    ],
+    "note": "Unpaid and paid."
+   }
+  ]
+ },
+ {
+  "id": "Q148",
+  "statements": [
+   {
+    "text": "The credit's row on Returns › Credits shows the QB Unexported badge, with the reason and Retry under it",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-38"
+    ],
+    "note": "Country cannot matter for the whole question: badge, buttons and report are ShopView screens and the credits have no tax."
+   },
+   {
+    "text": "beside its Unapplied or Applied marker",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-38",
+     "PR-F6-3-46"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When Retry works, the badge, reason and Retry go.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-39"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If it fails again, they stay.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-40"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Reports › QB Unexported, on the Vendors tab with the type Credit, as today, with Export and Mark as Exported",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-41"
+    ],
+    "note": ""
+   },
+   {
+    "text": "need See Financial Data and Vendor and order management › Create & Edit at that location",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-42",
+     "PR-F6-3-43"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Other staff see the badge, the reason and the report row, but not the buttons.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-42",
+     "PR-F6-3-43"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the same for every vendor credit, including one from a return",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-44"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The original vendor invoice's row doesn't show the credit's problem.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-38"
+    ],
+    "note": ""
+   },
+   {
+    "text": "An additional vendor invoice has its own row on Vendor Invoices, so its badge shows there.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-45"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The message after saving stays \"Correction 88421-C1 saved.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-38"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The problem doesn't stop staff from applying the credit in ShopView",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-46"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q149",
+  "statements": [
+   {
+    "text": "It shows no Posted, only Unpaid, Partial or Paid … The QB Unexported badge goes.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-47"
+    ],
+    "note": "Country cannot matter for the whole question: nothing is sent, and the examples have no tax."
+   },
+   {
+    "text": "ShopView doesn't check QuickBooks for it",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-48"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A later edit … changes only ShopView, and no second bill is made",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-48"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Continue Receiving … changes only ShopView",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-49"
+    ],
+    "note": ""
+   },
+   {
+    "text": "or delete changes only ShopView",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-50"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The blue message in Edit Vendor Invoice doesn't show",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-48"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the delete confirmation leaves out \"This vendor invoice is posted. …\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-50"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Staff make the same change in QuickBooks themselves",
+    "verdict": "NOT-BY-HAND",
+    "tests": [],
+    "note": "A work instruction, not app behaviour. That the typed bill stays as it was is in PR-F6-3-48 to -50."
+   },
+   {
+    "text": "a linked credit or an additional vendor invoice … still goes to QuickBooks",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-51"
+    ],
+    "note": ""
+   },
+   {
+    "text": "a payment for only this vendor invoice can't be sent … shows on Reports › QB Unexported … Mark as Exported there too",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-52"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If ShopView had already sent it … it stays Posted and later changes are sent as usual",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-53"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q151",
+  "statements": [
+   {
+    "text": "It is blocked by any return or credit linked to the vendor invoice",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-54",
+     "PR-F6-3-56",
+     "PR-F6-3-57"
+    ],
+    "note": ""
+   },
+   {
+    "text": "That includes a part returned from the work order.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-55"
+    ],
+    "note": ""
+   },
+   {
+    "text": "\"This vendor invoice has a return or credit. Correct the invoice number, or cancel the return if its credit isn't posted yet.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-54",
+     "PR-F6-3-55",
+     "PR-F6-3-56",
+     "PR-F6-3-57",
+     "PR-F6-3-58",
+     "PR-F6-3-59"
+    ],
+    "note": ""
+   },
+   {
+    "text": "staff use Correct Number, which clears the hold",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-58"
+    ],
+    "note": "Without a return: covered by a live test."
+   },
+   {
+    "text": "Cancel Return for a return made with Create Return",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-54"
+    ],
+    "note": ""
+   },
+   {
+    "text": "and Delete Return for a part returned from the work order",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-55"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Cancel Return puts the filter back into stock",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-54"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Not A Separate Vendor Invoice and Delete Vendor Invoice are then both available again",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-54",
+     "PR-F6-3-55"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Once the credit is posted, both stay blocked and the vendor invoice stays.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-56"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If a job on the receipt is also invoiced … this message shows instead of \"Some parts on this receipt are invoiced or used...\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-59"
+    ],
+    "note": "The other message without a return stays covered by PR-S13-53, PR-F5-4-30, PR-S13-121 and PR-A2-26."
+   }
+  ]
+ },
+ {
+  "id": "R q102",
+  "statements": [
+   {
+    "text": "1 · A part sale's PO always keeps the part sale's number, also with alternate numbering on",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-A2-32"
+    ],
+    "note": ""
+   },
+   {
+    "text": "2 · A part added to an empty PO that was not phoned in is Draft until staff order it",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-1-40",
+     "PR-F5-2-07",
+     "PR-S2-21"
+    ],
+    "note": ""
+   },
+   {
+    "text": "2 · Only a phone order still missing its details shows the part as Ordered",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-1-39",
+     "PR-F5-1-01"
+    ],
+    "note": ""
+   },
+   {
+    "text": "2 · an empty PO whose phone order is already marked Order Details Complete also counts here",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-60"
+    ],
+    "note": ""
+   },
+   {
+    "text": "3 · Total Cost … is the full amount owed, with freight and vendor charges",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-4-37"
+    ],
+    "note": ""
+   },
+   {
+    "text": "4 · A Complete job that isn't invoiced yet does get the customer's Freight line",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S11-07"
+    ],
+    "note": ""
+   },
+   {
+    "text": "4 · On Internal and No Charge jobs, no message says that Freight is left out",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S9-33",
+     "PR-S9-35",
+     "PR-S9-36"
+    ],
+    "note": ""
+   },
+   {
+    "text": "4 · needs Charge freight to customers ticked and a share above $0.00",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S11-09",
+     "PR-F5-4-01",
+     "PR-TP-C-02"
+    ],
+    "note": ""
+   },
+   {
+    "text": "5 · Add Part on Tasks for a work order or part sale doesn't need the Order parts right",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-4-46",
+     "PR-F5-3-24",
+     "PR-S1-151"
+    ],
+    "note": ""
+   },
+   {
+    "text": "6 · covers all 15 points · cost editable, Receive Parts read-only Qty Ordered, split, Tasks tabs, messages, paid and unpaid edits",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S9-15",
+     "PR-S9-22",
+     "PR-S1-10",
+     "PR-S1-06",
+     "PR-TP-A-05",
+     "PR-S6-22",
+     "PR-S10-01",
+     "PR-D-40",
+     "PR-S13-128",
+     "PR-S13-13",
+     "PR-S1-142",
+     "PR-S2-20",
+     "PR-S3-41",
+     "PR-S4-24",
+     "PR-S9-39",
+     "PR-S9-40"
+    ],
+    "note": "Points 1, 4 to 10, 12, 14 and 15 of question 40."
+   },
+   {
+    "text": "6 · Quick Receive … Tax editable",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-61"
+    ],
+    "note": ""
+   },
+   {
+    "text": "6 · + Record Carrier Invoice … S10-R17 hides it",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S6-77"
+    ],
+    "note": ""
+   },
+   {
+    "text": "6 · Not A Separate … Create & Edit at both locations",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S13-46"
+    ],
+    "note": ""
+   },
+   {
+    "text": "6 · held for Vendor charges account needed … keep it Paid with the badge and offer Choose Vendor Charges Account",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-62"
+    ],
+    "note": "PR-S18-14 covers an unpaid one."
+   },
+   {
+    "text": "7 · Total Qty adds only the bins above zero",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-1-43",
+     "PR-S2-26"
+    ],
+    "note": ""
+   },
+   {
+    "text": "8 · The check for parts a teammate already ordered also covers stock parts",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S2-08",
+     "PR-F5-1-36",
+     "PR-F5-1-37"
+    ],
+    "note": ""
+   },
+   {
+    "text": "8 · adding the part to a Draft PO doesn't count as ordered. Once Tasks has reloaded its list, staff can order the part again.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S2-08",
+     "PR-F5-1-36",
+     "PR-F5-1-37"
+    ],
+    "note": ""
+   },
+   {
+    "text": "9 · a negative cost is refused and a negative sell price is accepted",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-6-02",
+     "PR-F5-6-03"
+    ],
+    "note": ""
+   },
+   {
+    "text": "9 · Quick Receive … its sell price must be 0 or more",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-74"
+    ],
+    "note": ""
+   },
+   {
+    "text": "10 · red below Min, amber above Max, green in between. A blank Min or Max counts as 0",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-1-42",
+     "PR-F5-1-43"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "gap i",
+  "statements": [
+   {
+    "text": "a linked credit appears in the Vendor Credit Memo export (new) (S13-R15)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-63"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A linked additional vendor invoice appears in the Vendor Bill Export … as a vendor invoice (S13-R15)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-64"
+    ],
+    "note": ""
+   },
+   {
+    "text": "and the Open API (S13-R15)",
+    "verdict": "NOT-BY-HAND",
+    "tests": [],
+    "note": "Needs a program, not the app."
+   }
+  ]
+ },
+ {
+  "id": "gap ii",
+  "statements": [
+   {
+    "text": "A price typed before the part had a cost is replaced at its first cost by the price from the work order's tier, Default included",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-3-65"
+    ],
+    "note": "Typed later in Edit Vendor Invoice after an ordinary receipt. PR-S9-60 covers Quick Receive."
+   }
+  ]
+ }
+]
