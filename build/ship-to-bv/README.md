@@ -89,3 +89,7 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
 24. **(28 Dec, night) WAIT.** QA lead, verbatim: *"Lets wait the other session is adding more tests for Ship to, so we will have to build verify the tests again before we can have the other session run those tests again."*
    No Ship To walk and no write (also not the ending lines of the 40) until he says start. Then: read run 70 live; take every test that is new or whose newest version is later than our last check (L0118); read the site's build first
    and look at what changed for Ship To since v26.52.3-86f0bef; verify; ONE list and ONE yes for all ending lines and the two set-up wordings; only then does the running session get the list.
+
+25. **(28 Dec, 20:27 UTC) "Start now, the other session has added the Ship To tests": none are there.** Run 70 = 549 tests, same as before, no text changed since our check; every test made after C10008393 (up to C10008646) belongs to
+   Sales by Technician (82, run 90: C10008394 to C10008407, C10008579 to C10008646) or PO and Receiving (167). The writing session holds 14 more Ship To drafts (its `build/founder-mode/ship-to/prd-v43-2026-12-28/CHANGE-LIST.md`, list B),
+   not uploaded: they need SV-15114, which is in the backlog and not in the product code. QA site still on v26.52.3-86f0bef. Told the QA lead; he says which one he meant.
