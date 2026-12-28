@@ -5,7 +5,7 @@ import fs from 'fs'; import { fileURLToPath } from 'url'; import { defineConfig 
  */
 const env = fileURLToPath(new URL('./.env', import.meta.url));
 if (fs.existsSync(env)) for (const l of fs.readFileSync(env, 'utf8').split(/\r?\n/)) { const m = l.match(/^\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/); if (m && m[2] && process.env[m[1]] === undefined) process.env[m[1]] = m[2].replace(/^(["'])(.*)\1$/, '$2'); }
-process.env.BT_APP ||= 'https://app.staging.shopview.com'; process.env.BT_WORKPLACE ||= 'Heavy Duty'; process.env.ST_LITERAL ||= '1'; process.env.ST_STRICT ||= '1'; process.env.BT_STEPSHOTS ||= '0';
+process.env.BT_APP ||= 'https://app.staging.shopview.com'; process.env.BT_WORKPLACE ||= 'Heavy Duty'; process.env.ST_LITERAL ||= '1'; process.env.ST_STRICT ||= '1'; process.env.ST_TIDY ||= '1'; process.env.BT_STEPSHOTS ||= '0';
 if (process.env.BT_SSO) process.env.BT_SSO = process.env.BT_SSO.replace(/^sv_sso_session=/, '').trim();
 if (process.argv.some((a) => a === '--headed' || a === '--debug' || a === '--ui' || a.startsWith('--ui=')) || process.env.PWDEBUG) process.env.BT_HEADED = '1';
 export default defineConfig({

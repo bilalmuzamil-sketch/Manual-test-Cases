@@ -1,11 +1,14 @@
 // st.ts — Ship To screen + data helpers used by every section spec. Records are named "<test's own name> <run stamp>".
 import type { Page } from 'playwright/test';
-import { expect, stepShot } from '../fixtures/test.js';
+import { expect as expect0, stepShot } from '../fixtures/test.js';
+/** 28 Dec 2026: a wait of 5 s or more gets three times as long before it gives up. A test that is right goes on at once; only a slow site needs it (Staging took 51 s for one save). */
+const PATIENCE = +(process.env.ST_PATIENCE || 3);
+export const expect = new Proxy(expect0, { get: (t, k) => (k === 'poll' ? (f: any, o: any) => t.poll(f, { ...(typeof o === 'string' ? { message: o } : o), timeout: (o?.timeout ?? 15000) >= 5000 ? (o?.timeout ?? 15000) * PATIENCE : o.timeout }) : Reflect.get(t, k)) }) as typeof expect0;
 import * as A from '../fixtures/api.js';
 import { call, customer, workOrder, partSale, asset, workOrderOn, STAMP, nm } from '../fixtures/api.js';
 import { openCustomer, dlg, norm, openJob } from '../fixtures/ui.js';
 import { APP, type Session } from '../fixtures/boot.js';
-export { call, customer, workOrder, partSale, asset, workOrderOn, STAMP, nm, openCustomer, dlg, norm, openJob, APP, expect, stepShot };
+export { call, customer, workOrder, partSale, asset, workOrderOn, STAMP, nm, openCustomer, dlg, norm, openJob, APP, stepShot };
 export const HELP = "New work orders and part sales ship to this address. Existing ones don't change.";
 export const ASK = 'Are you sure you want to close this dialog?';
 const BC = 'British Columbia';
