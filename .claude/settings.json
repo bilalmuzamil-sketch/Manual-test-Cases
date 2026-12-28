@@ -22,6 +22,41 @@
           }
         ]
       }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "R=$(git rev-parse --show-toplevel 2>/dev/null) && [ -f \"$R/build/testing-tools/recall_reminder.py\" ] && exec timeout 12 python3 \"$R/build/testing-tools/recall_reminder.py\" 2>/dev/null; exit 0",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "R=$(git rev-parse --show-toplevel 2>/dev/null) && [ -f \"$R/build/testing-tools/recall_reminder.py\" ] && exec timeout 12 python3 \"$R/build/testing-tools/recall_reminder.py\" 2>/dev/null; exit 0",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "R=$(git rev-parse --show-toplevel 2>/dev/null) && [ -f \"$R/build/testing-tools/recall_reminder.py\" ] && exec timeout 12 python3 \"$R/build/testing-tools/recall_reminder.py\" 2>/dev/null; exit 0",
+            "timeout": 15
+          }
+        ]
+      }
     ]
   }
 }

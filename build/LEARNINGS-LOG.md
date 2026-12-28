@@ -558,7 +558,7 @@
 - **A QuickBooks export without `qbo.currentcompanyid`, taken on Intuit's "Choose your company" page, is still good** (L0934 said it is not): start `testing-tools/qbo/serve.mjs`, then `company.mjs "STAGING Canada"` picks the company, no password. Look records up with `names.mjs "<customer or number>"`; when it answers with the home page text, search the document number instead.
 - A three-line site export from the QA lead = `sv_sso_session` (64 characters) · PHPSESSID (32) · long token; only the first is needed.
 - **Company switches of both sites side by side:** `GET /api/organizations/settings` (test "settings" in spec 63). Staging 24 Dec: requireReview, requireMileage, requireVendorInvoiceNumber all off; the test site has all three on. Internal Work Orders on at Staging.
-- In search words: before records Staging still there, QuickBooks choose your company, compare company settings Staging test site.
+- In search words: check that the before records on Staging are still there for release day, QuickBooks choose your company, compare company settings Staging test site.
 #staging #before-records #quickbooks #sign-in #settings #ship-to → L0934
 
 ## L0961 — 2026-12-24 — "Hover shows nothing in my browser" was my mouse on the wrong spot: tooltips DO show headless
@@ -912,3 +912,12 @@
 - "505 work orders" (10007900): made side by side through the API in 3 minutes.
 - A check that reads a list or a page ONCE is the usual cause of a flaky test; `again()` in `engine.ts` looks at every expected line again for up to 12 seconds, except where the test is about slowness or no connection.
 - In search words: which tests can stay manual, can this test be automated, test cannot be automated, leave a test out of Playwright, automate a double click, check rounded corners in a PDF, invoice from yesterday.
+
+## L1009 — 2026-12-28 — Looking up saved learnings happens by itself now (recall_reminder.py), and three script traps of the Ship To proof runs
+**Tags:** #recall #hook #learning #labor-type #location #schedule #tooltip #hover #playwright #rule-184
+- **A labor type belongs to ONE location** (`GET /api/labour-types` answers for the active one): a test that changes location must ask again, else "Labor type not found for this workplace" (400) when a line is made. Known since 4 Aug (playbook 030), found out again on 28 Dec: first row of `build/REDISCOVERIES.md`. `ship-to/e2e/jobs.ts` keeps one per location.
+- **The hint of an icon does not show although the pointer is on it:** a message such as "Required" appeared above and pushed the icon away from the pointer. `pointAt()` in `ship-to/e2e/st.ts` leaves and points again, up to four times (see also L0961, L0965).
+- **On the Schedule, find the appointment by the customer's FULL name:** appointments of earlier runs stand beside it with the same beginning. Take the appointment off again at the end: `GET /api/schedule/board?from=…&to=…` gives the shifts with their work order, `DELETE /api/schedule/shifts/<id>?scope=shift`. Lister and cleaner: `ship-to/e2e/tests/159-schedule-left-overs.spec.ts`.
+- **The search was the weak point:** common words in long project files outranked one short playbook paragraph. `recall.py` now weighs rare words, words together in one paragraph, and the learned stores; `prove_recall.py` runs all questions in one process (55 seconds, was minutes).
+- `recall_reminder.py` runs as a hook on failures and on his messages; by hand `--text "<error>"` or `--prompt "<words>"`; what it showed is in `.git/recall-reminders.log`; RECALL_REMINDER=0 turns it off.
+- In search words: labor type not found for this workplace, tooltip hint does not show on hover, icon moved away from the pointer, clicked the wrong appointment on the Schedule, delete an appointment, saved learning was not found when needed.

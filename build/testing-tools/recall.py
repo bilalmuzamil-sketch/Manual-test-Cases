@@ -19,11 +19,13 @@ It searches, without reading anything whole into your context (Rule 88):
   tool      build/testing-tools/* and build/*/run*/*.{mts,mjs,py,sh}   (file name + first comment lines)
 and prints the best matches: score · kind · file:line · title · the line that matched. Open only what it points at.
 
-Scoring: each query word (and its listed synonyms) found in a block counts once; a hit in the block's title counts
-three times; a whole-phrase hit adds a bonus. Short stop-words are ignored. Prefix matching (first 5 letters) lets
+Scoring (28 Dec 2026, after a saved note about labor types per location was drowned by project files and found out again):
+a rare word counts more than a common one; words that stand together in ONE paragraph or bullet count most, then the title, then
+the rest of the block; the learned stores (learning, playbook, digest, map, skill, rule, site facts) stand above project notes.
+A whole-phrase hit adds a bonus. Short stop-words are ignored. Prefix matching (first 5 letters) lets
 "seeding" find "seed", "timezone" find "time zone" via the synonym list.
 """
-import argparse, glob, os, re, subprocess, sys
+import argparse, bisect, glob, heapq, math, os, re, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 STOP = set('a an the and or of to in on for with from by is are be was it this that as at into not no do does how what '
@@ -68,6 +70,10 @@ SYN = {
     'branch': ['qa branch', 'qa.shopview.com'],
     'sleep': ['wake up', 'asleep', 'sleeping'],
     'impersonate': ['impersonation', 'view as', 'switch-user'],
+    'labor': ['labour'], 'labour': ['labor'],
+    'workplace': ['location'], 'location': ['workplace'],
+    'appointment': ['shift', 'schedule'], 'shift': ['appointment'],
+    'flaky': ['unsteady', 'fails sometimes'],
     'render': ['fr-view', 'served-page', 'escaping'],
 }
 
@@ -89,6 +95,7 @@ def files(ref):
         'playbook': ['build/APP-ACTIONS-PLAYBOOK.md', 'build/kb/APP-ACTIONS-PLAYBOOK/[0-9]*.md'],
         'map': ['build/KNOWLEDGE-MAP.md'],
         'digest': ['build/kb/DIGEST-BY-AREA.md', 'build/kb/DIGEST-BY-AREA/[0-9]*.md'],   # 16 Dec 2026: every learning by area, one block per bullet
+        'site': ['build/SITE-FACTS.md'],
         'skill': ['build/skills/*.md'],
         'rule': ['build/rules/RULES-*.md'],
         'project': ['build/*/PROJECT-STATE.md', 'build/*/*/RESUME-HERE.md', 'build/*/*/STAGING-READY.md',
@@ -149,16 +156,81 @@ def blocks(kind, path, text):
         buf.append(l)
     if buf: yield start, title, '\n'.join(buf)
 
-def score(qws, phrase, title, body):
-    tl, bl = title.lower(), body.lower()
-    s, hit = 0, []
+LEARNED = {'learning', 'playbook', 'digest', 'map', 'skill', 'rule', 'site'}
+PARA = re.compile(r'\n\s*\n|\n(?=\s*(?:[-*|]|\d+\.) |\*\*)')
+
+_A = {}
+def hits(qws, low):
+    out = set()
     for w in qws:
-        alts = [w] + SYN.get(w, []) + ([w[:5]] if len(w) > 6 else [])
-        if any(a in tl for a in alts): s += 3; hit.append(w)
-        elif any(a in bl for a in alts): s += 1; hit.append(w)
-    if phrase and phrase in bl: s += 4
-    # every query word matched counts more than many hits of one word
-    return s + (2 if len(set(hit)) == len(set(qws)) and len(qws) > 1 else 0), set(hit)
+        alts = _A.get(w)
+        if alts is None: alts = _A[w] = [w] + SYN.get(w, []) + ([w[:5]] if len(w) > 6 else [])
+        for a in alts:
+            if a in low: out.add(w); break
+    return out
+
+KEEP = 60
+def rank(qws, phrase, cand, total):
+    """cand: (kind, path, line, title, body, words hit in the block). Returns the same with a score in front, best first."""
+    df = {w: sum(w in c[5] for c in cand) for w in set(qws)}; idf = {w: math.log(1 + total / (1 + df[w])) for w in df if df[w]}   # a word nobody wrote (a typing slip) does not count against the rest
+    top = sum(idf.values()) or 1
+    g = lambda ws: sum(idf[w] for w in ws) / top; out = []
+    pre = []   # the best a block could reach; blocks that cannot come among the first KEEP are not read paragraph by paragraph
+    for c in cand:
+        gh = g(c[5])
+        if gh > .12: w = 1 if c[0] in LEARNED else .75; gt = g(hits(qws, c[3][:400].lower())); pre.append((((8 if gh > .25 else 4) * gh + 4 * gt + 2 * gh + 4 * bool(phrase and gh > .9 and phrase in c[4].lower())) * w, gh, gt, w, c))
+    pre.sort(key=lambda r: -r[0]); kept = []
+    for bound, gh, gt, w, c in pre:
+        if len(kept) >= KEEP and bound < kept[0]: break
+        kind, path, line, title, body, h = c; low = body.lower(); best = 0; para = ''
+        if gh > .25:   # a very long paragraph holds many words by chance: it counts less
+            for q in PARA.split(low):
+                x = g(hits(qws, q)) / (1 + max(0, len(q) - 700) / 3000)
+                if x > best: best, para = x, q
+            if para: k = low.find(para); para = body[k:k + len(para)] if len(low) == len(body) else para
+        else: best = gh * .5
+        v = round((8 * best + 4 * gt + 2 * gh + (4 if phrase and phrase in low else 0)) * w, 1); out.append((v,) + c[:5] + (h, para))
+        heapq.heappush(kept, v) if len(kept) < KEEP else heapq.heappushpop(kept, v)
+    out.sort(key=lambda r: (-r[0], r[1] != 'map', r[2], r[3])); return out
+
+def search(q, kinds=None, ref=None):
+    """The search itself, also used by recall_reminder.py (the hook that looks things up by itself)."""
+    qws = list(dict.fromkeys(words(q))); phrase = q.lower().strip() if len(qws) > 1 else ''; cand = []; B = load(ref, kinds)
+    H = {}; big, start = joined(ref, kinds)
+    for w in qws:
+        hits([w], '')   # fills _A[w], the words that mean the same
+        for a in _A[w]:
+            a = a.encode('ascii', 'replace'); i = big.find(a)
+            while i >= 0:
+                k = bisect.bisect_right(start, i) - 1; H.setdefault(k, set()).add(w); i = big.find(a, start[k + 1]) if k + 1 < len(start) else -1
+    cand = [B[k][:5] + (H[k],) for k in sorted(H)]
+    return qws, rank(qws, phrase, cand, len(B))
+
+_J = {}
+def joined(ref=None, kinds=None):
+    key = (ref, tuple(sorted(kinds)) if kinds else None)
+    if key not in _J:
+        start, n = [], 0
+        for b in load(ref, kinds): start.append(n); n += len(b[5]) + 1
+        _J[key] = ('\x00'.join(b[5] for b in load(ref, kinds)).encode('ascii', 'replace'), start)   # one byte per letter: searched several times faster
+    return _J[key]
+
+def results(q, kinds=None, ref=None, least=0):
+    """(score, kind, file, line, title, what matched), best first — what the command prints."""
+    _, found = search(q, kinds, ref); res = []
+    for v, kind, path, line, title, body, h, para in found[:KEEP]:
+        if v < least: continue
+        # the best paragraph, else the first line that carries a query word
+        snip = ' '.join(para.split()) or next((l.strip() for l in body.splitlines()[1:] if any(w in l.lower() for w in h)), '')
+        res.append((v, kind, os.path.relpath(path, ROOT), line, title.strip()[:120], snip[:170]))
+    return res
+
+_B = {}
+def load(ref=None, kinds=None):
+    """Every block once, kept for the next question of the same process."""
+    key = (ref, tuple(sorted(kinds)) if kinds else None)
+    if key not in _B: _B[key] = [(k, p, l, t, b, b.lower()) for k, p in files(ref) if not kinds or k in kinds for l, t, b in blocks(k, p, read(p, ref))]
+    return _B[key]
 
 def print_sections(a):
     """Print whole sections by heading, so a file of ANY size is read one section at a time (Rule 128)."""
@@ -189,7 +261,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('query', nargs='*')
     ap.add_argument('--top', type=int, default=15)
-    ap.add_argument('--kind', help='comma list: learning,playbook,map,digest,skill,rule,project,tool')
+    ap.add_argument('--kind', help='comma list: learning,playbook,map,digest,site,skill,rule,project,tool')
     ap.add_argument('--ref', help='search another branch (git ref) instead of the working tree — facts only (Rule 119)')
     ap.add_argument('--min', type=int, default=2, help='minimum score to show')
     ap.add_argument('--show', type=int, default=0, help='also print the text of the best N blocks (up to 80 lines each)')
@@ -199,28 +271,16 @@ def main():
     a = ap.parse_args()
     if a.rule or a.section: return print_sections(a)
     if not a.query: ap.error('give search words, or --rule N, or --section "<heading>" --file <path>')
-    q = ' '.join(a.query); qws = words(q); phrase = q.lower().strip() if len(qws) > 1 else ''
-    kinds = set(a.kind.split(',')) if a.kind else None
-    res = []
-    for kind, path in files(a.ref):
-        if kinds and kind not in kinds: continue
-        text = read(path, a.ref)
-        if not text: continue
-        for line, title, body in blocks(kind, path, text):
-            s, hit = score(qws, phrase, title, body)
-            if s < a.min: continue
-            # the first body line that carries a query word, as a pointer of what matched
-            snip = next((l.strip() for l in body.splitlines()[1:] if any(w in l.lower() for w in hit)), '')
-            res.append((s, kind, os.path.relpath(path, ROOT), line, title.strip()[:120], snip[:170]))
-    res.sort(key=lambda r: (-r[0], r[1] != 'map', r[2], r[3]))
+    q = ' '.join(a.query); kinds = set(a.kind.split(',')) if a.kind else None
+    res = results(q, kinds, a.ref, a.min)
     if not res:
         print(f'RECALL "{q}": nothing found. Try other words (the feature name, the screen, the error text) or --ref '
               'origin/claude/slack-session-0sxnd9. If it really is new, write what you learn into the right file in the '
               'same pass (Rule 93/127) so the next search finds it.')
         return 0
-    print(f'RECALL "{q}" — {len(res)} matching blocks, best {min(a.top, len(res))} shown (open only what you need):')
+    print(f'RECALL "{q}" — {len(res)}{"+" if len(res) >= KEEP else ""} matching blocks, best {min(a.top, len(res))} shown (open only what you need):')
     for s, kind, rel, line, title, snip in res[:a.top]:
-        print(f'{s:>3} {kind:<8} {rel}:{line}  {title}')
+        print(f'{s:>4} {kind:<8} {rel}:{line}  {title}')
         if snip and snip != title: print(f'             ↳ {snip}')
     for s, kind, rel, line, title, snip in res[:a.show]:
         lines = read(os.path.join(ROOT, rel), None).split('\n')[line - 1:]

@@ -235,8 +235,8 @@ act(/^(?:Click the close X\b|Click the X\b).*$/, async (x) => { await H.x(x.page
 act(/^Click ["“]Close["”] in the ["“]?Confirmation["”]? window/, async (x) => { await x.page.locator('[data-test-id=button_confirm_dialog]').last().click(); await x.page.waitForTimeout(1200); });
 act(/^Press Escape\.$/, async (x) => { await x.page.keyboard.press('Escape'); await x.page.waitForTimeout(1200); });
 act(/^(?:Click|Tap) the \+ beside Address 1/, async (x) => { await x.page.locator('[data-test-id=button_add_ship_to_address_2]').last().click(); await x.page.waitForTimeout(500); });
-act(/^Hover over the \+ beside Address 1/, async (x) => { await x.page.locator('[data-test-id=button_add_ship_to_address_2]').last().hover(); await x.page.waitForTimeout(1200); });
-act(/^Hover over the x beside Address 2/, async (x) => { await x.page.locator('[data-test-id=button_remove_ship_to_address_2]').last().hover(); await x.page.waitForTimeout(1200); });
+act(/^Hover over the \+ beside Address 1/, async (x) => { await H.pointAt(x.page, x.page.locator('[data-test-id=button_add_ship_to_address_2]').last()); });
+act(/^Hover over the x beside Address 2/, async (x) => { await H.pointAt(x.page, x.page.locator('[data-test-id=button_remove_ship_to_address_2]').last()); });
 act(/^Click the x(?: beside Address 2)?\.$/, async (x) => { await x.page.locator('[data-test-id=button_remove_ship_to_address_2]').last().click(); await x.page.waitForTimeout(500); });
 act(/^Click the browser's Back button/, async (x) => { await x.page.goBack().catch(() => {}); await x.page.waitForTimeout(2500); });
 act(/^Click ["“](Create Work Order)["”]|^Click the ["“](Create Work Order|New Part Sale)["”] button/, async (x, m) => { await x.page.locator('button:visible').filter({ hasText: new RegExp(`^\\s*(add )?${m[1] || m[2]}\\s*$`, 'i') }).first().click(); await x.page.waitForTimeout(2500); });

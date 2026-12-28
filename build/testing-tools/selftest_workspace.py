@@ -59,6 +59,11 @@ def main(quick=False):
     # 10 Dec 2026 (QA lead: nothing written may be unretrievable): every committed note/script under build/ must be in recall.py's index
     rc, out = run(['python3', f'{T}/check_recall_coverage.py']); check('knowledge: every committed note and script is searchable by recall.py', rc == 0, out[-300:])
     # 16 Dec 2026 (QA lead: "no learning should go in waste"): the digest by area cites every L-entry (or lists it as no lasting fact)
+    rc, out = run(['python3', f'{T}/recall_reminder.py'], inp=json.dumps({'hook_event_name': 'PostToolUse', 'session_id': f'selftest{os.getpid()}', 'tool_input': {'command': 'x'}, 'tool_response': {'stdout': 'Error: {"error":"Labor type not found for this workplace"}'}}))
+    hk = json.load(open(f'{ROOT}/.claude/settings.json'))['hooks']
+    check('hook: saved learnings are looked up by themselves after a failure and at his messages (recall_reminder.py, Rule 184)', rc == 0 and ('L1009' in out or '030-n-report' in out) and all('recall_reminder' in json.dumps(hk.get(k, '')) for k in ('PostToolUse', 'UserPromptSubmit')), out[-300:])
+    try: os.remove(f'/tmp/recall-seen-selftest{os.getpid()}')
+    except OSError: pass
     rc, out = run(['python3', f'{T}/prove_recall.py']); check('knowledge: saved learnings are found again with ordinary words, and every new one has a question (prove_recall.py, QA lead 24 Dec 2026)', rc == 0, out[-300:])
     rc, out = run(['python3', f'{T}/check_digest_coverage.py']); check('knowledge: the digest by area covers every learning (run build_digest.py after a new L-entry)', rc == 0, out[-300:])
     # 3 · search: finds known anchors in every kind of store, rules with amendments, single sections
