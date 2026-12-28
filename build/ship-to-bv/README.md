@@ -85,3 +85,7 @@ related to customer portal in the LAST". 4. Sign-ins for qb1 and sv13430 (not a 
 22. **(28 Dec) The 24 new tests C10008370 to C10008393 are walked on sv13755, all as written.** Nothing written to them: the ending lines and two set-up wordings wait for the QA lead's yes. Details and next step: `build/ship-to-bv/V43-24-TESTS-2026-12-28.md`.
 
 23. **(28 Dec, evening) The 16 tests reworded that day are looked at again too** (build 86f0bef, with the banner fix): 15 as written, C10005730 prints a third line. The 24 new ones were run and passed by the running session. Nothing written; ending lines of all 40 wait for the yes. Same note, second half.
+
+24. **(28 Dec, night) WAIT.** QA lead, verbatim: *"Lets wait the other session is adding more tests for Ship to, so we will have to build verify the tests again before we can have the other session run those tests again."*
+   No Ship To walk and no write (also not the ending lines of the 40) until he says start. Then: read run 70 live; take every test that is new or whose newest version is later than our last check (L0118); read the site's build first
+   and look at what changed for Ship To since v26.52.3-86f0bef; verify; ONE list and ONE yes for all ending lines and the two set-up wordings; only then does the running session get the list.

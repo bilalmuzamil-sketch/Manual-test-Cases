@@ -8,7 +8,7 @@
 > is not written yet.
 
 ## 2026-12-28 — Ship To: 24 new tests walked, one yes needed
-- **QA lead:** may the ending lines of C10008370 to C10008393 and of the 16 tests reworded on 28 Dec be written, and the two set-up wordings corrected? And is the third line of the long banner (C10005730) fine? `build/ship-to-bv/V43-24-TESTS-2026-12-28.md`.
+- **ON WAIT since 28 Dec by the QA lead (more Ship To tests are being added; he says when to start, README item 24).** Then, together with the new tests: may the ending lines of C10008370 to C10008393 and of the 16 tests reworded on 28 Dec be written, and the two set-up wordings corrected? And is the third line of the long banner (C10005730) fine? `build/ship-to-bv/V43-24-TESTS-2026-12-28.md`.
 - **Technician Production:** nine tests wait for the report on staging, and staging needs a new sign-in (ended 28 Dec). C10006205 waits for Chris Ward.
 
 ## 2026-12-27, 16:05 UTC: Technician Production, waiting for the QA lead, Chris Ward and staging
