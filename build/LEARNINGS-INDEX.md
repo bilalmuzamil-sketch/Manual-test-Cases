@@ -73,6 +73,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Editing a description can drop pictures: list them before, compare after (L-03) → `build/APP-ACTIONS-PLAYBOOK.md` "Jira description edits that keep images".
 
 ## The app, for steps and set-up
+- A new work order line copies Estimated time into Tech Time (`LineDialog.vue`, handleTimeEstimateChange). A test that needs an empty Tech time must say: clear Tech Time before saving, then open the line again to check. Used in `build/technician-production/answers-2026-12-28b/build.py` (S4-62).
 
 - PO and receiving records by script (PO with no vendor, two invoices with one number saved separately, $0.00 cost job, dollars or cents, what cannot be made) → `build/APP-ACTIONS-PLAYBOOK.md` "PO and receiving records by script" and "Two or more vendor invoices with the same number".
 - An open work order with several POs can't be made on staging, and none exists there: one PO per work order, always reused → `build/APP-ACTIONS-PLAYBOOK.md` "A work order with several POs cannot be made". Check the PROJECT-STATE.md of the feature for "cannot be made" before promising a staging record: this was already known on 22 Dec 2026.

@@ -1,0 +1,411 @@
+[
+ {
+  "p": "High",
+  "s": "Story 7",
+  "t": "A credit for a lower price would take the parts out of stock",
+  "rf": true,
+  "today": "A new credit made with Create Credit treats the parts as sent back. Example on Production, December 28: 12 filters in stock. The vendor gives $0.50 back on 2 of them and the shop keeps them. We posted a credit for 2 at $0.50, and stock went from 12 to 10.",
+  "after": "S7-E3 says a price-only credit changes the money \"without reducing physical quantity\", so stock should stay 12. But S7-R8 says the credit starts \"on today's Create Credit page\". That page has no choice for \"price only\", and it takes the parts out of stock.",
+  "img": [
+   {
+    "src": "img/q96-price-only-credit.png",
+    "cap": "Today: a price-only credit takes 2 filters out of stock. Part ZZBCRED7350927, Production, version 26.52.4, Dec 28, 2026"
+   }
+  ],
+  "c": "A credit recorded on an existing return, from Returns, doesn't take stock off again (we read this in the code). The problem is only a new credit made with Create Credit.",
+  "q": "How do staff record a credit for a lower price when they keep the parts?",
+  "o": [
+   "With Edit Vendor Invoice: they lower the unit cost, and no stock moves. On a paid invoice that saves a linked credit (S13-R16). On an unpaid invoice the cost changes in place, with no separate credit (S13-R61). Create Credit stays for freight, vendor charges and discounts (questions 55 and 147 on your PO and Receiving page), and for parts that went back and have no return yet.",
+   "On Create Credit, each part row gets a choice: \"Parts returned\" or \"Price only\". Price only never moves stock.",
+   "Create Credit opened from a vendor invoice never moves stock. Parts go back only with Create Return. Create Credit opened from Returns works as today."
+  ],
+  "r": "A. Nothing new to build, and Avg Cost follows.",
+  "ref": "S7-R8, S7-R12, S7-R13, S7-E3, S13-R16, S18-R9, S13-R61",
+  "no": 96,
+  "k": "q114"
+ },
+ {
+  "p": "High",
+  "s": "Story 9",
+  "t": "Correcting a cost on the vendor invoice after the job is invoiced",
+  "rf": true,
+  "today": "The job keeps its old cost. Example on Production, December 28: work order S1-2317 is invoiced, with a part at cost $80.00 and price $120.00. We corrected the unpaid vendor invoice to $93.00. The part on the job still shows cost $80.00 and margin 33%.",
+  "after": "S9-E3 says to \"update the inventory or job cost by $13\" while the issued invoice stays the same, so the job's cost would become $93.00. But S9-R30 keeps a filled cost locked on an invoiced job when parts are received, and S13-R59 keeps the cost when a vendor invoice is deleted or credited, until the part is received again. \"Changes from today\" doesn't list a change here. S9-E3's example is a paid vendor invoice and ours was unpaid. The question covers both.",
+  "img": [
+   {
+    "src": "img/q97-invoiced-cost.png",
+    "cap": "Today: the vendor invoice changed and the invoiced job didn't. Work order S1-2317, Production, version 26.52.4, Dec 28, 2026"
+   }
+  ],
+  "c": "This is about a part bought for the job. Stock parts already used keep their cost, as you decided in item 45 of your PRD comment. Question 140 on your PO and Receiving page is about typing a cost on Tasks, not about correcting the vendor invoice.",
+  "q": "Is this change intended?",
+  "o": [
+   "Yes, it's intended: the part's cost and the profit reports take the corrected cost ($93.00), on work orders and part sales. The sell price and the customer's invoice don't change. List it in \"Changes from today\".",
+   "No, keep it as today: once the job is invoiced, paid or closed, its cost doesn't change. Only the vendor invoice changes, or its linked credit or additional invoice if it is paid. S9-E3 is corrected."
+  ],
+  "r": "A. S9-E3 says it directly, and the profit is then right.",
+  "ref": "S9-E3, S9-R12, S9-R18, S9-R30, S13-R59",
+  "no": 97,
+  "k": "q115"
+ },
+ {
+  "p": "High",
+  "s": "Stories 1 and 5",
+  "t": "A part that isn't on order when its job is invoiced",
+  "prob": "Your answers to questions 82 and 85 and the PRD don't fully agree on where this part shows and whether staff can order it. Example: with Require Receiving Parts Before Completion off, work order S2-1057 is Complete. Staff take a hose off its PO, and then the job is invoiced. Question 82 says such a part stays on Auth To Order until someone orders it. S5-R24 and question 85 let staff order it. But S1-R29 shows a part on Auth To Order only if it came off its PO \"after its work order or part sale is invoiced, paid or closed\". Read that way, the hose is on no tab, so nobody sees that it is missing, although the customer was billed for it.",
+  "c": "There is no Tasks page today. On Production, an invoiced job shows such a part as Auth To Order, with no Order button (S1-2294).",
+  "q": "On an invoiced, paid or closed job, which parts that aren't on order show on Auth To Order and can be ordered?",
+  "o": [
+   "All of them, whenever they came off the PO, and also a part that was never ordered. With Require Ordering Parts off, they show on Receive.",
+   "Only a part that came off its PO, or was cancelled, once the job was Complete or later (S5-R24). For any other part, staff reverse the customer's invoice first.",
+   "Only a part that came off its PO, or was cancelled, after the job was invoiced, paid or closed (S1-R29). For any other part, staff reverse the customer's invoice first."
+  ],
+  "r": "A. No billed part gets lost. It fits your answer to question 82, and adds to the exception in question 85.",
+  "ref": "S1-R29, S5-R24, S8-R16",
+  "no": 98,
+  "k": "q116"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 2 and 4",
+  "t": "Another job's part added on a PO placed by phone",
+  "prob": "PO S2-1057 was placed by a phone order and still shows Parts Missing. On it, staff choose Add Part and pick another job, S2-1060. By your answer to question 76, the part goes on S2-1060's own PO. S2-R29 says a part added on a PO flagged Parts Missing \"belongs to the order already given to the vendor, so it shows as Ordered\". But S2-1060's PO isn't flagged, and on any other PO a new part is Draft until staff order it. If it shows as Draft, someone could order it a second time.",
+  "c": "There is no picture because this isn't in ShopView yet. Item 14 of your PRD comment answers this for stock (Ordered), not for another job's part.",
+  "q": "How does the other job's part show?",
+  "o": [
+   "As Ordered, with the phone order's vendor and time, the same as stock in item 14. The other job's PO doesn't get Parts Missing.",
+   "As Draft on the other job's PO, until staff order it there."
+  ],
+  "r": "A. The vendor already has the order.",
+  "ref": "S2-R29, S4-R13, S4-R14, item 14 of your PRD comment",
+  "no": 99,
+  "k": "q117"
+ },
+ {
+  "p": "Medium",
+  "s": "Story 13",
+  "t": "A billed part that never arrived before the vendor invoice was paid",
+  "prob": "Napa's invoice 88210 bills a radiator and a set of pads. Only the radiator arrives, so staff receive only that (S13-N5). The invoice is then paid. When the pads arrive, they can't be received on it. Question 41 covers more of a part already on the invoice, and says a different part is \"not possible in this release\". So the pads stay on the Receive tab and turn Overdue, and their stock is never added.",
+  "c": "There is no picture because this isn't in ShopView yet.",
+  "q": "What do staff do with the pads?",
+  "o": [
+   "Staff delete the payment, receive the pads with Continue Receiving, then pay again (S13-N3). If the invoice can't be made unpaid, for example because its period is closed, option C applies.",
+   "Edit Vendor Invoice on the paid invoice also lists the parts still to come on its POs, at 0. Staff raise Qty Received, and the amount goes on the linked additional invoice. This changes the last point of your answer to question 41.",
+   "They can't be received in this release. Staff cancel them on the PO. For stock, they add the quantity by hand."
+  ],
+  "r": "A. It needs nothing new and fits your answer to question 41.",
+  "ref": "S13-N3, S13-N5, S13-R16, S13-R72, S5-R5",
+  "no": 100,
+  "k": "q118"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 3 and 15",
+  "t": "Which PO a new part goes on when a job has more than one",
+  "prob": "S15-R22 picks the most recently created PO, but only for a job that already had several POs at release. A job can still get a second PO after release: a reserved PO placed by phone keeps its number (S3-R17), and a line split to a new job stays on the old job's PO (S7-R18). Example: S2-1057 has PO S2-1057 and phone-order PO I2-1050. Staff then order a hose for it. Also, question 76 says a part added on a job's PO goes on that PO, even if it isn't the job's newest one.",
+  "c": "There is no picture because this isn't in ShopView yet.",
+  "q": "When a job has more than one PO, which one does a new part go on?",
+  "o": [
+   "The job's most recently created PO, whether it got its POs before or after release. A PO that belongs to another job doesn't count: if the job has no PO of its own, it gets one. One exception: Add Part on a PO of that job puts the part on that PO.",
+   "Always the job's most recently created PO, also with Add Part on an older one. This changes your answer to question 76.",
+   "For a job that gets a second PO after release, the PO with the job's own number. Jobs that already had several POs at release still follow S15-R22."
+  ],
+  "r": "A. One rule for all jobs, and staff get the part on the PO they are looking at.",
+  "ref": "S3-R2, S3-R11, S3-R17, S7-R18, S15-R22",
+  "no": 101,
+  "k": "q119"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 2 and 13",
+  "t": "Add Part and Receive on a PO that shows Fulfilled",
+  "prob": "Add Part is offered only on a PO that isn't fully received (S2-R4, S2-R29). Two of your answers need it on a PO that shows Fulfilled. First, questions 83 and 93: a PO with no parts and nothing left on its vendor invoices shows Fulfilled, and is listed again \"if a part is added to it later\". Second, question 87: to fix a wrong core on a stock PO, staff use Remove Item, then Add Part. If everything else on that PO has already arrived, it would show Fulfilled as soon as the part is removed, and Add Part would be gone. S6-R15 also offers Receive on a stock PO with no lines.",
+  "c": "There is no picture because this isn't in ShopView yet. Question 89 says who sees Receive, also on a PO with no lines, but not whether it shows on a Fulfilled one.",
+  "q": "Do Add Part and Receive show on the page of a PO that shows Fulfilled?",
+  "o": [
+   "Add Part shows in both cases, under the usual rules (not on an invoiced or paid job). The PO is listed again once a part is added. Receive shows once the PO has a part to receive.",
+   "Neither shows. Staff use a new PO. For question 87, they add the right part first, then remove the wrong one.",
+   "Add Part shows only on the PO with no parts. For question 87, staff add the right part first, then remove the wrong one."
+  ],
+  "r": "A. It fits your answers to questions 83, 87 and 93.",
+  "ref": "S2-R4, S2-R29, S5-R12, S5-R25, S6-R15, S15-R28",
+  "no": 102,
+  "k": "q120"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 3, 4 and 5",
+  "t": "A second order from the same vendor on the same PO",
+  "prob": "On S2-1057, Napa's radiator was ordered on Monday and has arrived. On Wednesday someone clicks Order on a Napa hose by mistake. Undo Placement is off \"once any unit on that vendor order has been received\" (S5-N1). S3-R11 and S4-R5 say a later purchase is recorded separately. But section 5 calls a vendor order \"one vendor's order under a PO\", and S13-R60 has lines join \"that vendor's vendor order\". If Napa has one order on the PO, the hose can't be undone, only cancelled.",
+  "c": "There is no picture because this isn't in ShopView yet. ShopView has no undo for an order today.",
+  "q": "Is each new order from the same vendor its own order?",
+  "o": [
+   "Yes. Only a receipt on that same order turns off its Undo Placement, so the hose can be undone.",
+   "No, there is one order per vendor on a PO. Once anything from Napa has arrived, no Napa part on that PO can be undone."
+  ],
+  "r": "A. It fits S3-R11 and S4-R5, and lets staff fix a mistake.",
+  "ref": "Section 5, S3-R11, S4-R5, S5-N1, S5-N5, S13-R60",
+  "no": 103,
+  "k": "q121"
+ },
+ {
+  "p": "Medium",
+  "s": "Story 7",
+  "t": "What Create Return and Create Credit fill in from a vendor invoice",
+  "prob": "Both pages can now start from a vendor invoice (S7-R8). The PRD says the vendor is filled in and only that invoice's stock lines can be chosen. It doesn't say which price or quantity is filled in, or if there is a limit. Today, Create Credit starts with quantity 1 and the part's Avg Cost. In our test, the vendor billed 2 filters at $10.00 each, but Price Per Unit started at $5.00. Even with quantity 2, staff would ask for $10.00 back instead of $20.00.",
+  "img": [
+   {
+    "src": "img/q104-create-credit.png",
+    "cap": "Today: Create Credit for part ZZBCRED7350927, Production, version 26.52.4, Dec 28, 2026"
+   }
+  ],
+  "c": "We saw this on Create Credit. For Create Return we read in the code that it starts the same way. For freight and vendor charges, you already answered this in questions 55 and 147 on your PO and Receiving page.",
+  "q": "What do these pages fill in when they start from a vendor invoice?",
+  "o": [
+   "Each line's billed cost, and the quantity not yet returned or credited, which is also the most staff can enter. If the same part is on two lines, both can be returned; today Create Return refuses the same part twice (we read this in the code).",
+   "Only the vendor and the list of lines. Price, quantity and everything else stay as today, with no limit."
+  ],
+  "r": "A. Staff ask the vendor for what was billed.",
+  "ref": "S7-R8, S7-R9, S13-R1",
+  "no": 104,
+  "k": "q122"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 7 and 10",
+  "t": "Tax on a credit for freight or a vendor charge",
+  "prob": "You decided that the tax filled in on Receive Parts doesn't include freight or vendor charges (question 52 here, item 53 of your PRD comment). You also decided that freight, vendor charges and discounts get their own rows in Create Credit (questions 55 and 147 on your PO and Receiving page). But today Create Credit fills Tax from the whole subtotal. In our test the vendor's rate is 10%, and a $5.00 subtotal filled in $0.50. So a $10.00 freight credit would fill in $1.00 of tax that the vendor never charged.",
+  "img": [
+   {
+    "src": "img/q104-create-credit.png",
+    "cap": "Today: Tax is filled in from the whole subtotal. Part ZZBCRED7350927, Production, version 26.52.4, Dec 28, 2026"
+   }
+  ],
+  "q": "Does the tax filled in on Create Credit include the freight, vendor charge and discount rows?",
+  "o": [
+   "No. It is filled in from the part rows only. Staff can still type the tax.",
+   "Yes, the rate applies to every row. Staff correct the tax if needed."
+  ],
+  "r": "A. It matches how the vendor invoice was taxed.",
+  "ref": "S6-R19, S7-R8, S18-R9",
+  "no": 105,
+  "k": "q123"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 1 and 2",
+  "t": "Clicking Order while a row has a change that isn't saved",
+  "prob": "On Auth To Order, S2-1057 needs 5 filters. Staff type 3, the row shows \"Unsaved\", and they tick it and click Order. S2-R14 says Order records the order \"straight away, with no review screen\". S1-R52 asks about unsaved rows only when staff leave Tasks, switch tabs or choose Receive. So it isn't clear if 3 or 5 are ordered. It is the same if they typed a different vendor.",
+  "c": "There is no picture because this isn't in ShopView yet. Question 94 on your PO and Receiving page is about Receive. Question 5 there is about typing while a save is running.",
+  "q": "What happens when staff click Order with an unsaved row ticked?",
+  "o": [
+   "The same question shows as for Receive: \"You have unsaved changes on [N] lines.\" Save Changes saves, then orders.",
+   "Order saves the ticked rows and orders what was typed, with no question.",
+   "Order is off until the ticked rows are saved. Please give the tooltip text."
+  ],
+  "r": "A. It works like Receive, and staff can't order the wrong quantity without noticing.",
+  "ref": "S1-R21, S1-R25, S1-R52, S2-R14",
+  "no": 106,
+  "k": "q124"
+ },
+ {
+  "p": "Medium",
+  "s": "Story 13",
+  "t": "Deleting a vendor invoice that has a linked additional invoice",
+  "prob": "Napa 88421 is $100.00 and paid. Staff raise a cost by $20.00, which saves 88421-A1. Then someone deletes the payment, so 88421 is unpaid again. Delete Vendor Invoice is offered when there is \"no payment, credit or return recorded against it\" (S13-R57). An additional invoice isn't named there. If 88421 is deleted, $20.00 is still owed on 88421-A1, and it can only be corrected through 88421, which is gone (S13-R56).",
+  "c": "There is no picture because this isn't in ShopView yet. Your answers to questions 38 and 44 are about returns, credits and duplicates.",
+  "q": "Can 88421 be deleted while 88421-A1 exists?",
+  "o": [
+   "No. A linked additional invoice blocks the delete, as a credit does. Staff correct 88421 with Edit Vendor Invoice instead.",
+   "Yes, and 88421-A1 is deleted with it. If 88421-A1 is paid or partly paid, the delete is blocked.",
+   "Yes, and 88421-A1 stays."
+  ],
+  "r": "A. It is the simplest and leaves nothing behind.",
+  "ref": "S13-R16, S13-R56, S13-R57",
+  "no": 107,
+  "k": "q125"
+ },
+ {
+  "p": "Medium",
+  "s": "Story 13",
+  "t": "A second correction on a paid vendor invoice",
+  "prob": "Napa 88421 has 2 radiators at $200.00, so $400.00, and it is paid. Staff correct the quantity to 1, which saves credit 88421-C1 for $200.00. Later they find the vendor is wrong and set the quantity to 0. S13-R16 says this saves a credit \"for the full vendor invoice total\", and also that the original invoice stays as it is. Read literally, the second credit is $400.00, so $600.00 is credited on a $400.00 invoice.",
+  "c": "There is no picture because this isn't in ShopView yet.",
+  "q": "When staff open Edit Vendor Invoice again, what do they start from?",
+  "o": [
+   "The corrected figures: the page shows quantity 1, and the second correction covers only the new difference, $200.00.",
+   "The original figures: the page shows quantity 2 with the earlier correction listed. The second correction still covers only the new difference, $200.00."
+  ],
+  "r": "A. Staff see what is true now.",
+  "ref": "S13-R16",
+  "no": 108,
+  "k": "q126"
+ },
+ {
+  "p": "Medium",
+  "s": "Story 14",
+  "t": "Staff type an alternate number as if it were a new part",
+  "prob": "AB-456 is saved as an alternate number of AB-123, which has 5 in stock. Staff then type AB-456 in Add Part, New PO or Quick Receive, and receive 4. S14-R2 says both numbers point to the same part, and S14-N2 says a number change must not create duplicate stock. But the duplicate check looks only for \"exactly the same number\" (S14-N3), and no rule says what the screen does when staff type the alternate number.",
+  "c": "There is no picture because this isn't in ShopView yet. S14-R8 covers the opposite case: linking a number that is already another part.",
+  "q": "What happens when staff receive 4 under AB-456?",
+  "o": [
+   "They count as AB-123, so stock becomes 9. The PO and the vendor invoice keep AB-456 as the number received. The import and the Open API work the same way.",
+   "It is blocked, with a message that names AB-123.",
+   "AB-456 becomes a second part with 4 in stock. This would be an exception to S14-N2."
+  ],
+  "r": "A. That is what linking the two numbers is for.",
+  "ref": "S14-R2, S14-R5, S14-R8, S14-R12, S14-N2, S14-N3, S14-E1",
+  "no": 109,
+  "k": "q127"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 7 and 13",
+  "t": "Lowering Qty Received below what was already sent back",
+  "prob": "Staff receive 4 filters on Napa 123, then send 1 back with Create Return on that invoice. The return blocks Delete Vendor Invoice (S13-R57). But S13-R61 lets staff lower the quantity on an unpaid invoice, and \"A quantity of 0 is allowed\". If they set it to 0, all 4 come off, although 1 had already left. Stock drops from 3 to -1.",
+  "c": "There is no picture because this isn't in ShopView yet. In question 151 on your PO and Receiving page, a linked return or credit blocks Not A Separate Vendor Invoice. That answer isn't about editing the quantity.",
+  "q": "Can staff lower Qty Received below the quantity already sent back?",
+  "o": [
+   "No. The lowest quantity is what was already sent back, 1 in this example. Please give the message. If the return's credit isn't posted yet, staff can cancel the return first, as in question 151. If it is posted, a paid invoice with the wrong vendor can't be set to 0 (S13-R16), so please say what staff do then.",
+   "Yes. All 4 come off, and stock can go below zero."
+  ],
+  "r": "A. Otherwise an edit does what the blocked delete was meant to stop.",
+  "ref": "S7-R9, S13-R16, S13-R57, S13-R61",
+  "no": 110,
+  "k": "q128"
+ },
+ {
+  "p": "Low",
+  "s": "Story 9",
+  "t": "The shares on a Fixed Line Total line once the job is invoiced",
+  "prob": "In question 150 on your PO and Receiving page you say the shares follow the parts' costs, so they can move \"when a part is added or its cost changes\". Today they also move when a cost is corrected after receipt. On S1-2316, two parts at $10.00 showed $100.00 each. We corrected one to $30.00, and they showed $150.00 and $50.00. The line stayed at $300.00, with $100.00 of it for labor. Your answer doesn't say if this stops once the job is invoiced. It matters whatever you choose in question 97, because a missing cost can still be typed on an invoiced job (question 140 on your PO and Receiving page).",
+  "img": [
+   {
+    "src": "img/q111-fixed-shares.png",
+    "cap": "Today: the shares before and after one cost was corrected. Work order S1-2316, Production, version 26.52.4, Dec 28, 2026"
+   }
+  ],
+  "q": "Do the shares still move once the job is invoiced, paid or closed?",
+  "o": [
+   "No. They stay as they were when the job was invoiced, even if a part's cost is typed or corrected later.",
+   "Yes, they keep following the costs. The line total and the issued invoice don't change."
+  ],
+  "r": "A. What the customer was billed for each part stays the same on every screen.",
+  "ref": "S9-R24, S9-R30, S9-E3, items 6 and 27 of your PRD comment",
+  "no": 111,
+  "k": "q129",
+  "c": "S9-R24 says a corrected cost keeps the selling price. We read your answer to question 150 as the exception for Fixed Line Total lines."
+ },
+ {
+  "p": "Low",
+  "s": "Stories 2 and 4",
+  "t": "A smaller quantity saved on Tasks, then Order from the work order",
+  "prob": "S2-1057 needs 5 filters. Ana saves 3 on Auth To Order but doesn't order. S2-R18 says this changes only the quantity ordered, and the work order keeps 5. Ben then opens the work order, sees 5, and clicks Order there. It isn't clear if 3 or 5 are ordered.",
+  "c": "There is no picture because this isn't in ShopView yet. Question 15 on your PO and Receiving page says the saved quantity is the one to order, but not whether that includes the button on the work order.",
+  "q": "How many are ordered from the work order (the part's Order button, the bulk bar or the Complete wizard)?",
+  "o": [
+   "5, the quantity the work order shows. The saved 3 is used only by Order on Tasks. This adds an exception to your answer to question 15 on your PO and Receiving page.",
+   "3, the saved quantity. The other 2 stay on Auth To Order."
+  ],
+  "r": "A. Staff get what they see on the screen they are on.",
+  "ref": "S1-R21, S1-R25, S2-R18, S4-R15",
+  "no": 112,
+  "k": "q130"
+ },
+ {
+  "p": "Low",
+  "s": "Story 13",
+  "t": "A duplicate hold when the other location's invoice is gone",
+  "prob": "Calgary records Napa 123 by mistake. Edmonton receives the real Napa 123, and it is held as a possible duplicate. Calgary then deletes its invoice or corrects the number. S13-R19 lists what clears the hold, and all of it is done on the held invoice. So Edmonton's invoice would stay held for a duplicate that no longer exists.",
+  "c": "There is no picture because this isn't in ShopView yet.",
+  "q": "Does Edmonton's hold clear?",
+  "o": [
+   "Yes, by itself, and the history says why.",
+   "No, staff still confirm it."
+  ],
+  "r": "A. There is nothing left to confirm.",
+  "ref": "S13-R18, S13-R19, S13-R41, S13-R57",
+  "no": 113,
+  "k": "q131"
+ },
+ {
+  "p": "Low",
+  "s": "Stories 13 and 19",
+  "t": "The Open API and a number used at another location",
+  "prob": "Calgary has Napa 123. Another program receives an Edmonton PO through the Open API with the number Napa 123. S19-R2 says a second call with the same vendor and number as a saved vendor invoice is refused, with a message naming that invoice. S13-R18 says that for another location's number the receipt and stock are saved and the invoice is held.",
+  "c": "There is no picture because this isn't in ShopView yet. Question 26 says another location's match is saved and held, and question 27 says the Open API follows the app where it can. Neither names this case.",
+  "q": "What happens to the Open API receipt?",
+  "o": [
+   "It is refused only when the number is already used at the same location. For another location, it is saved and held, as on screen.",
+   "It is refused in both cases, without naming the other location's invoice. This is an exception to your answer to question 27."
+  ],
+  "r": "A. The API then follows the same rule as the screens.",
+  "ref": "S13-R18, S13-R72, S19-R2",
+  "no": 114,
+  "k": "q132"
+ },
+ {
+  "p": "Low",
+  "s": "Story 13",
+  "t": "The same company books when only some locations are connected",
+  "prob": "Your answer to question 26 compares locations that share one Accounting Hub workspace or QuickBooks company, and \"Where there is no connection, compare all locations in the same organization\". Example: Calgary is connected to QuickBooks and Edmonton isn't. Napa 123 is received at both. If Edmonton is second, it is compared with all locations, so it is held. If Calgary is second, it may be compared only with locations on its own QuickBooks, so it isn't held.",
+  "c": "There is no picture because this isn't in ShopView yet.",
+  "q": "Are a connected and an unconnected location in the same organization compared?",
+  "o": [
+   "Yes, both ways. A location with no connection is compared with every location in the organization.",
+   "No. Unconnected locations are compared only with each other. This changes your answer to question 26."
+  ],
+  "r": "A. The result doesn't depend on who receives first. It also fits your answer to question 26.",
+  "ref": "S13-R18",
+  "no": 115,
+  "k": "q133"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 6 and 13",
+  "t": "A quantity received too high by mistake, then corrected",
+  "prob": "S2-1057 has 4 filters on order. Staff type 5 by mistake and confirm. By your answer to question 138 on your PO and Receiving page, the job takes all 5. Staff then correct the unpaid vendor invoice to 4. S13-R61 says this \"keeps the job part’s quantity; the rest goes back to the Receive tab\". So the job stays at 5 filters, $40.00, and the Receive tab waits for a fifth filter that nobody ordered. The same can happen if the vendor invoice is deleted (S13-R57), or if it is already paid when staff correct it (S13-R16).",
+  "c": "There is no picture because this isn't in ShopView yet. On an invoiced, paid or closed job, the part's quantity can't change (S5-R6), so neither option works there. Please say in the note what happens to the extra filter then.",
+  "q": "What happens to the extra filter?",
+  "o": [
+   "It comes off the job. The job goes back to 4, $32.00, and nothing waits on Receive. If the vendor invoice is deleted, only the 4 ordered go back to Receive.",
+   "The job keeps 5, and 1 shows on Receive. Staff use Cancel there and untick \"The job still needs this 1\". If the vendor invoice is deleted, all 5 go back to Receive. Staff receive the 4 first, then cancel the 1."
+  ],
+  "r": "A. The extra filter was never ordered, so correcting the mistake puts the job right.",
+  "ref": "S5-R6, S6-R9, S13-R16, S13-R57, S13-R61",
+  "no": 116,
+  "k": "q134"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 1 and 6",
+  "t": "Changing the vendor of a job's part after some have arrived",
+  "prob": "In your answer to question 137 on your PO and Receiving page, all 10 hoses move to Kenworth: Ordered 10, Received 6. If the other 4 still come from Napa, staff change the vendor back on the Receive tab. It isn't clear what the PO shows then. S1-R43 says a vendor change \"moves only that line\". If the whole line moves, Napa shows Received 6, although Kenworth delivered and billed them. Item 30 of your PRD comment moves only the units still to come, but it is about stock.",
+  "c": "There is no picture because this isn't in ShopView yet. In question 137 you chose that the whole line moves when the vendor is changed in Receive Parts. This question is only about changing it on the Receive tab after some have arrived. Both vendors stay on the job's PO.",
+  "q": "What does the PO show after staff change the vendor back to Napa?",
+  "o": [
+   "Only the 4 still to come move. Kenworth shows Ordered 6, Received 6. Napa shows Ordered 4, Outstanding 4.",
+   "The whole line moves. Napa shows Ordered 10, Received 6, Outstanding 4. The Kenworth vendor invoice doesn't change."
+  ],
+  "r": "A. It works like item 30, and each vendor shows what it delivered.",
+  "ref": "S1-R43, S6-R37, item 30 of your PRD comment",
+  "no": 117,
+  "k": "q135"
+ },
+ {
+  "p": "Medium",
+  "s": "Stories 13 and 18",
+  "t": "A vendor credit that can't be sent to Accounting Hub",
+  "prob": "Your answer to question 148 on your PO and Receiving page covers a vendor credit that QuickBooks refuses. For Accounting Hub, item 56 of your PRD comment puts the failure message and Retry on the Vendor Invoices list and the vendor invoice page. A credit has no row there, because it is listed on Returns › Credits. So staff may not notice that credit 88421-C1 never reached Accounting Hub.",
+  "c": "There is no picture because this isn't in ShopView yet.",
+  "q": "Where do staff see the problem and try again?",
+  "o": [
+   "On the credit's row on Returns › Credits, beside its Unapplied or Applied marker: \"The vendor credit could not be sent to Accounting Hub.\" with Retry under it. There is no other badge. After Retry works: \"Vendor credit [number] was sent to Accounting Hub.\" Retry needs the same rights as in question 148.",
+   "On the original vendor invoice's row and page."
+  ],
+  "r": "A. It is the same place as for QuickBooks.",
+  "ref": "S13-R16, S17-R4, S18-R7, items 43, 56 and 58 of your PRD comment",
+  "no": 118,
+  "k": "q136"
+ }
+]

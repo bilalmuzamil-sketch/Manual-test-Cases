@@ -1,0 +1,831 @@
+{
+ "cases": [
+  {
+   "key": "PR-S3-17",
+   "action": "update",
+   "tms_id": 10006789,
+   "folder_path": null,
+   "title": "Send Email needs Part Library and Inventory Create & Edit",
+   "preconditions": [
+    "Sign in as a user whose role has 'Part Library and Inventory → View' and 'Vendor and order management → View'.",
+    "Make sure the role does not have 'Vendor and order management → Create & Edit', 'See Financial Data', 'Part sales → Create & Edit' or 'Part Library and Inventory → Create & Edit': some of these also allow downloading, printing or emailing the vendor copy.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-S3-17 Vendor\", with an email address.",
+    "Have an ordered inventory PO created for this test with vendor \"PR-S3-17 Vendor\" and one line, part \"PR-S3-17 Oil Filter\" (quantity 4)."
+   ],
+   "steps": [
+    "Open the PO from \"Purchase Orders\".",
+    "Choose \"PR-S3-17 Vendor\"'s order.",
+    "Click \"Download\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The PO shows \"PR-S3-17 Vendor\"'s order with \"PR-S3-17 Oil Filter\""
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "There is no working \"Send Email\" button (it is not shown, or it is greyed out and nothing happens when clicked)",
+      "\"Download\" and \"Print\" are shown"
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "A vendor copy file downloads"
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-6941 (S3-R7)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "points": [
+    "t11"
+   ],
+   "source": "\"Fast POs PRD Review\", card on S3-R7, Ammar Mughamis, 28 Dec 2026: \"Nobody loses a right they have today. For staff who can open the PO, Vendor and order management › Create & Edit and See Financial Data each also allow download, print and email. Part sales › Create & Edit also allows download and print.\"",
+   "why": "With one of these other rights Send Email is allowed, so the test could fail for the wrong reason."
+  },
+  {
+   "key": "PR-INV-010",
+   "action": "update",
+   "tms_id": 10007550,
+   "folder_path": null,
+   "title": "Download and Print of the vendor copy need only Part Library view",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View' and 'Part Library and Inventory → View', but not 'Part Library and Inventory → Create & Edit'.",
+    "Make sure the role does not have 'Vendor and order management → Create & Edit', 'See Financial Data', 'Part sales → Create & Edit' or 'Part Library and Inventory → Create & Edit': some of these also allow downloading, printing or emailing the vendor copy.",
+    "Have an inventory PO created for this test for the vendor \"PR-INV-10 Vendor\", with two placed lines: \"PR-INV-10 Filter\" (part number PRINV10-FLT, quantity 2, cost $8.00) and \"PR-INV-10 Belt\" (part number PRINV10-BLT, quantity 1, cost $25.00)."
+   ],
+   "steps": [
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
+    "Click the PO's row.",
+    "Click \"Download\" for \"PR-INV-10 Vendor\".",
+    "Click \"Print\" for \"PR-INV-10 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "PO detail opens.",
+      "\"Download\" and \"Print\" are offered for the vendor.",
+      "\"Send Email\" is not offered to this user, or shows disabled."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A vendor copy PDF of the PO downloads."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The print view of the vendor copy opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-6941 (S3-R7), INV-10",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "points": [
+    "t11"
+   ],
+   "source": "\"Fast POs PRD Review\", card on S3-R7, Ammar Mughamis, 28 Dec 2026: \"Nobody loses a right they have today. For staff who can open the PO, Vendor and order management › Create & Edit and See Financial Data each also allow download, print and email. Part sales › Create & Edit also allows download and print.\"",
+   "why": "Shows that Part Library view alone is enough only when no other right helps."
+  },
+  {
+   "key": "PR-F7-1",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "Vendor order Create & Edit alone allows Download, Print and Send Email",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View' and 'Vendor and order management → Create & Edit'.",
+    "Make sure the role does not have 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' or 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-F7-1 Vendor\", with one contact whose email address you can read.",
+    "Have an inventory PO created for this test (by another user) for \"PR-F7-1 Vendor\", with one placed line: \"PR-F7-1 Filter\" (quantity 2, cost $8.00)."
+   ],
+   "steps": [
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
+    "Click the row of the PO for \"PR-F7-1 Vendor\".",
+    "Click \"Download\" for \"PR-F7-1 Vendor\".",
+    "Click \"Print\" for \"PR-F7-1 Vendor\".",
+    "Close the print view.",
+    "Click \"Send Email\" for \"PR-F7-1 Vendor\".",
+    "Click the send button in the email window."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "PO detail opens with \"PR-F7-1 Filter\".",
+      "\"Download\", \"Print\" and \"Send Email\" are offered for the vendor."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A vendor copy PDF downloads. It shows the PO number and \"PR-F7-1 Filter\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The print view of the vendor copy opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "PO detail shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The email window opens with the vendor's contact already ticked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A message confirms the order was sent by email, and the window closes.",
+      "The contact's mailbox receives the vendor copy of the PO."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-6941 (S3-R7)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "points": [
+    "t11"
+   ],
+   "source": "\"Fast POs PRD Review\", card on S3-R7, Ammar Mughamis, 28 Dec 2026: \"Nobody loses a right they have today. For staff who can open the PO, Vendor and order management › Create & Edit and See Financial Data each also allow download, print and email. Part sales › Create & Edit also allows download and print.\"",
+   "why": "The live tests check only the Part Library rights, so a build that takes the vendor copy away from these staff would pass."
+  },
+  {
+   "key": "PR-F7-2",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "See Financial Data alone allows Download, Print and Send Email",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View' and 'See Financial Data'.",
+    "Make sure the role does not have 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' or 'Vendor and order management → Create & Edit'.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-F7-2 Vendor\", with one contact whose email address you can read.",
+    "Have an inventory PO created for this test (by another user) for \"PR-F7-2 Vendor\", with one placed line: \"PR-F7-2 Filter\" (quantity 2, cost $8.00)."
+   ],
+   "steps": [
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
+    "Click the row of the PO for \"PR-F7-2 Vendor\".",
+    "Click \"Download\" for \"PR-F7-2 Vendor\".",
+    "Click \"Print\" for \"PR-F7-2 Vendor\".",
+    "Close the print view.",
+    "Click \"Send Email\" for \"PR-F7-2 Vendor\".",
+    "Click the send button in the email window."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "PO detail opens with \"PR-F7-2 Filter\".",
+      "\"Download\", \"Print\" and \"Send Email\" are offered for the vendor."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A vendor copy PDF downloads. It shows the PO number and \"PR-F7-2 Filter\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The print view of the vendor copy opens."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "PO detail shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The email window opens with the vendor's contact already ticked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "A message confirms the order was sent by email, and the window closes.",
+      "The contact's mailbox receives the vendor copy of the PO."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-6941 (S3-R7)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "points": [
+    "t11"
+   ],
+   "source": "\"Fast POs PRD Review\", card on S3-R7, Ammar Mughamis, 28 Dec 2026: \"Nobody loses a right they have today. For staff who can open the PO, Vendor and order management › Create & Edit and See Financial Data each also allow download, print and email. Part sales › Create & Edit also allows download and print.\"",
+   "why": "The live tests check only the Part Library rights, so a build that takes the vendor copy away from these staff would pass."
+  },
+  {
+   "key": "PR-F7-3",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Obtain and share the PO reference",
+   "title": "Part sales Create & Edit alone allows Download and Print",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Part sales → View' and 'Part sales → Create & Edit'.",
+    "Make sure the role does not have 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit', 'Vendor and order management → Create & Edit' or 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Have a vendor created for this test, \"PR-F7-3 Vendor\", with one contact whose email address you can read.",
+    "Have an inventory PO created for this test (by another user) for \"PR-F7-3 Vendor\", with one placed line: \"PR-F7-3 Filter\" (quantity 2, cost $8.00)."
+   ],
+   "steps": [
+    "Click \"Parts\" in the top menu.",
+    "Click \"Purchase Orders\" in the Parts left navigation.",
+    "Click the row of the PO for \"PR-F7-3 Vendor\".",
+    "Click \"Download\" for \"PR-F7-3 Vendor\".",
+    "Click \"Print\" for \"PR-F7-3 Vendor\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The Parts page opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Purchase Orders list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "PO detail opens with \"PR-F7-3 Filter\".",
+      "\"Download\" and \"Print\" are offered for the vendor."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "A vendor copy PDF downloads. It shows the PO number and \"PR-F7-3 Filter\"."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The print view of the vendor copy opens."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-6941 (S3-R7)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "points": [
+    "t11"
+   ],
+   "source": "\"Fast POs PRD Review\", card on S3-R7, Ammar Mughamis, 28 Dec 2026: \"Nobody loses a right they have today. For staff who can open the PO, Vendor and order management › Create & Edit and See Financial Data each also allow download, print and email. Part sales › Create & Edit also allows download and print.\"",
+   "why": "The live tests check only the Part Library rights, so a build that takes the vendor copy away from these staff would pass."
+  },
+  {
+   "key": "PR-F7-4",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Price parts at receipt and complete missing costs",
+   "title": "A cost entered after receipt sets the price of a part that has none",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data'.",
+    "Work at one location for the whole test.",
+    "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+    "Make sure the \"General Matrix\" (Settings → PARTS → Pricing → \"Matrices\") marks up a $20.00 cost by 50% in its Default column.",
+    "Have a vendor created for this test, \"PR-F7-4 Vendor\", with no default tax.",
+    "Have a customer created for this test, \"PR-F7-4 Customer\" (a new customer starts on the Default tier).",
+    "Have a work order (not invoiced) for \"PR-F7-4 Customer\" with an approved line holding part \"PR-F7-4 Gauge\" (quantity 1, no cost, no sell price), ordered from \"PR-F7-4 Vendor\" and received with Receive Parts on vendor invoice \"PR-F7-4-INV\" with its cost left blank."
+   ],
+   "steps": [
+    "Open the work order for \"PR-F7-4 Customer\".",
+    "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open vendor invoice \"PR-F7-4-INV\".",
+    "Click \"Edit Vendor Invoice\".",
+    "Type 20.00 in the Cost box of \"PR-F7-4 Gauge\".",
+    "Click \"Save Vendor Invoice\".",
+    "Open the work order for \"PR-F7-4 Customer\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "\"PR-F7-4 Gauge\" is received and shows no cost and no sell price."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "It is held with \"Line cost missing\"."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The page turns into the form."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "The line Total reads $20.00."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Vendor Invoice PR-F7-4-INV saved.\" shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "\"PR-F7-4 Gauge\" shows cost $20.00 and sell price $30.00 ($20.00 + 50%)."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13722 (S9-R24 S9-R1 S9-R2)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "points": [
+    "t10"
+   ],
+   "source": "\"Fast POs PRD Review\", card on S9-R24, Ammar Mughamis, 28 Dec 2026: \"This is an intended change from today. When a part on a job was received with no cost and has no price, the cost entered later also sets its sell price (S9-R24). Today it doesn't.\"",
+   "why": "The live tests start from a typed price or use Quick Receive. None has a part with no price at all whose cost comes later, which is what changes from today."
+  },
+  {
+   "key": "PR-F7-5",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+   "title": "Canada QuickBooks: delete and receive again on a closed No Charge job",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at this location.",
+    "Work at a location whose books are in a Canadian QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
+    "Make sure every account in the Accounts section of Administration › Integrations › QuickBooks is mapped, Inventory Asset and Cost of Parts included.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Have an expense account created for this test in the QuickBooks test company, \"PR-F7-5 Goodwill Cost\", and a No Charge category created for this test, \"PR-F7-5 Goodwill\" (Administration → Service → Internal Work Orders → New No Charge Category), whose QuickBooks expense account at this location is \"PR-F7-5 Goodwill Cost\".",
+    "Have a vendor created for this test, \"PR-F7-5 Vendor\", with no tax rate, that also exists in the QuickBooks test company.",
+    "Have a normal work order for customer \"PR-F7-5 Customer\" with one approved line holding part \"PR-F7-5 Radiator\" (quantity 1), received at $300.00 with no tax on vendor invoice \"F75-INV\" from \"PR-F7-5 Vendor\". The vendor invoice is unpaid and is already in QuickBooks.",
+    "After that, the work order was marked \"No Charge\" with the category \"PR-F7-5 Goodwill\" and closed today, so its cost moved to that category.",
+    "Have the QuickBooks test company open in a second browser tab."
+   ],
+   "steps": [
+    "In QuickBooks, open \"Chart of accounts\".",
+    "On the row of \"PR-F7-5 Goodwill Cost\", click \"Run report\".",
+    "In ShopView, click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open the row \"⋮\" of \"F75-INV\".",
+    "Click \"Delete Vendor Invoice\".",
+    "Click \"Delete Vendor Invoice\" in the dialog.",
+    "In QuickBooks, reload the report of \"PR-F7-5 Goodwill Cost\".",
+    "In ShopView, click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the \"Receive\" tab.",
+    "Open the group that holds this test's part, with the group's arrow.",
+    "Tick \"PR-F7-5 Radiator\".",
+    "Click \"Receive\".",
+    "Type \"F75-INV2\" in \"Vendor Invoice #\".",
+    "Change the Cost of \"PR-F7-5 Radiator\" to 280.00.",
+    "Click \"Receive Parts (1)\".",
+    "In QuickBooks, reload the report of \"PR-F7-5 Goodwill Cost\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The list of accounts opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The report of the account totals $300.00: the cost that moved there when the job was closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The row menu opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Delete vendor invoice F75-INV?\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Vendor Invoice F75-INV deleted.\" shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The report totals $0.00: the $300.00 went back.",
+      "The bill \"F75-INV\" is no longer among the bills of \"PR-F7-5 Vendor\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F7-5 Radiator\" is listed."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "It is ticked."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "Receive Parts opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "\"Vendor Invoice #\" shows F75-INV2."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "Cost reads $280.00."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The receipt saves with no error message."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The report totals $280.00: only the new cost, not $580.00 and not $0.00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13726 (S13-R66 S13-R57) SV-13730 (S17-R1)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "points": [
+    "t9"
+   ],
+   "source": "\"Fast POs PRD Review\", card on S9-R21 and S18-R2, Ammar Mughamis, 28 Dec 2026: \"Internal Work Orders was released on December 11 in 26.50.0 ... they apply to shops that turned on the Internal Work Orders setting.\" PRD S13-R66: \"the cost moved to the internal category at Close for those lines is reversed, and receiving the part again moves the new cost to that category\".",
+   "why": "The live tests on a closed internal job look at ShopView only. Nothing checks that the books give the old cost back and take the new one."
+  },
+  {
+   "key": "PR-F7-6",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+   "title": "US QuickBooks: delete and receive again on a closed No Charge job",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at this location.",
+    "Work at a US location whose books are in a US QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
+    "Make sure every account in the Accounts section of Administration › Integrations › QuickBooks is mapped, Inventory Asset and Cost of Parts included.",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Have an expense account created for this test in the QuickBooks test company, \"PR-F7-6 Goodwill Cost\", and a No Charge category created for this test, \"PR-F7-6 Goodwill\" (Administration → Service → Internal Work Orders → New No Charge Category), whose QuickBooks expense account at this location is \"PR-F7-6 Goodwill Cost\".",
+    "Have a vendor created for this test, \"PR-F7-6 Vendor\", with no tax rate, that also exists in the QuickBooks test company.",
+    "Have a normal work order for customer \"PR-F7-6 Customer\" with one approved line holding part \"PR-F7-6 Radiator\" (quantity 1), received at $300.00 with no tax on vendor invoice \"F76-INV\" from \"PR-F7-6 Vendor\". The vendor invoice is unpaid and is already in QuickBooks.",
+    "After that, the work order was marked \"No Charge\" with the category \"PR-F7-6 Goodwill\" and closed today, so its cost moved to that category.",
+    "Have the QuickBooks test company open in a second browser tab."
+   ],
+   "steps": [
+    "In QuickBooks, open \"Chart of accounts\".",
+    "On the row of \"PR-F7-6 Goodwill Cost\", click \"Run report\".",
+    "In ShopView, click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Open the row \"⋮\" of \"F76-INV\".",
+    "Click \"Delete Vendor Invoice\".",
+    "Click \"Delete Vendor Invoice\" in the dialog.",
+    "In QuickBooks, reload the report of \"PR-F7-6 Goodwill Cost\".",
+    "In ShopView, click \"Tasks\" under \"Supply Chain\" in the Parts left navigation.",
+    "Click the \"Receive\" tab.",
+    "Open the group that holds this test's part, with the group's arrow.",
+    "Tick \"PR-F7-6 Radiator\".",
+    "Click \"Receive\".",
+    "Type \"F76-INV2\" in \"Vendor Invoice #\".",
+    "Change the Cost of \"PR-F7-6 Radiator\" to 280.00.",
+    "Click \"Receive Parts (1)\".",
+    "In QuickBooks, reload the report of \"PR-F7-6 Goodwill Cost\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "The list of accounts opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The report of the account totals $300.00: the cost that moved there when the job was closed."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Vendor Invoices list opens."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The row menu opens."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "\"Delete vendor invoice F76-INV?\" shows."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "\"Vendor Invoice F76-INV deleted.\" shows."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "The report totals $0.00: the $300.00 went back.",
+      "The bill \"F76-INV\" is no longer among the bills of \"PR-F7-6 Vendor\"."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "The Receive tab opens with its groups closed."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "\"PR-F7-6 Radiator\" is listed."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "It is ticked."
+     ]
+    },
+    {
+     "step": 12,
+     "results": [
+      "Receive Parts opens."
+     ]
+    },
+    {
+     "step": 13,
+     "results": [
+      "\"Vendor Invoice #\" shows F76-INV2."
+     ]
+    },
+    {
+     "step": 14,
+     "results": [
+      "Cost reads $280.00."
+     ]
+    },
+    {
+     "step": 15,
+     "results": [
+      "The receipt saves with no error message."
+     ]
+    },
+    {
+     "step": 16,
+     "results": [
+      "The report totals $280.00: only the new cost, not $580.00 and not $0.00."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13726 (S13-R66 S13-R57) SV-13730 (S17-R1)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "points": [
+    "t9"
+   ],
+   "source": "\"Fast POs PRD Review\", card on S9-R21 and S18-R2, Ammar Mughamis, 28 Dec 2026: \"Internal Work Orders was released on December 11 in 26.50.0 ... they apply to shops that turned on the Internal Work Orders setting.\" PRD S13-R66: \"the cost moved to the internal category at Close for those lines is reversed, and receiving the part again moves the new cost to that category\".",
+   "why": "The live tests on a closed internal job look at ShopView only. Nothing checks that the books give the old cost back and take the new one."
+  },
+  {
+   "key": "PR-F7-7",
+   "action": "create",
+   "tms_id": null,
+   "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
+   "title": "Accounting Hub: a No Charge job's part posts to its category's account",
+   "preconditions": [
+    "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data' at this location.",
+    "Work at a location whose books are in Accounting Hub (not QuickBooks).",
+    "Make sure Settings → Work Orders → \"Internal Work Orders\" is on.",
+    "Have a No Charge category created for this test, \"PR-F7-7 Goodwill\" (Administration → Service → Internal Work Orders → New No Charge Category), mapped in Accounting Hub to an expense account created for this test, \"PR-F7-7 Goodwill Cost\".",
+    "Have a vendor created for this test, \"PR-F7-7 Vendor\", with no default tax.",
+    "Have a work order for customer \"PR-F7-7 Customer\", marked \"No Charge\" with the category \"PR-F7-7 Goodwill\", with one approved line holding part \"PR-F7-7 Radiator\" (quantity 1, cost $250.00).",
+    "Have a second work order for \"PR-F7-7 Customer\", billable as usual, with one approved line holding part \"PR-F7-7 Hose\" (quantity 1, cost $40.00).",
+    "Have both parts ordered from \"PR-F7-7 Vendor\" and not received."
+   ],
+   "steps": [
+    "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+    "Click the \"Receive\" tab.",
+    "Choose \"Group By\".",
+    "Choose \"Vendor\".",
+    "Open the group of \"PR-F7-7 Vendor\" with its arrow.",
+    "Tick \"PR-F7-7 Radiator\".",
+    "Tick \"PR-F7-7 Hose\".",
+    "Click \"Receive\".",
+    "Type \"F77-INV\" in \"Vendor Invoice #\".",
+    "Click \"Receive Parts (2)\".",
+    "In Accounting Hub, open the bill \"F77-INV\"."
+   ],
+   "expected": [
+    {
+     "step": 1,
+     "results": [
+      "Tasks opens."
+     ]
+    },
+    {
+     "step": 2,
+     "results": [
+      "The Receive tab opens."
+     ]
+    },
+    {
+     "step": 3,
+     "results": [
+      "The Group By choices show."
+     ]
+    },
+    {
+     "step": 4,
+     "results": [
+      "The parts are grouped by vendor."
+     ]
+    },
+    {
+     "step": 5,
+     "results": [
+      "Both parts are listed."
+     ]
+    },
+    {
+     "step": 6,
+     "results": [
+      "It is ticked."
+     ]
+    },
+    {
+     "step": 7,
+     "results": [
+      "Both are ticked."
+     ]
+    },
+    {
+     "step": 8,
+     "results": [
+      "Receive Parts opens with both parts."
+     ]
+    },
+    {
+     "step": 9,
+     "results": [
+      "\"Vendor Invoice #\" shows F77-INV."
+     ]
+    },
+    {
+     "step": 10,
+     "results": [
+      "The receipt saves with no error message."
+     ]
+    },
+    {
+     "step": 11,
+     "results": [
+      "The bill totals $290.00: $250.00 for \"PR-F7-7 Radiator\" on the account \"PR-F7-7 Goodwill Cost\", and $40.00 for \"PR-F7-7 Hose\" on the usual account for parts on work orders."
+     ]
+    }
+   ],
+   "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+   "refs": "SV-13731 (S18-R2)",
+   "pictures": [],
+   "held": false,
+   "hold_reason": null,
+   "points": [
+    "t9"
+   ],
+   "source": "\"Fast POs PRD Review\", card on S9-R21 and S18-R2, Ammar Mughamis, 28 Dec 2026: \"Internal Work Orders was released on December 11 in 26.50.0 ... they apply to shops that turned on the Internal Work Orders setting.\" PRD S13-R66: \"the cost moved to the internal category at Close for those lines is reversed, and receiving the part again moves the new cost to that category\".",
+   "why": "No live test has a No Charge part on a vendor invoice in Accounting Hub, and S18-R2 says it goes to its category."
+  }
+ ],
+ "remove": []
+}
