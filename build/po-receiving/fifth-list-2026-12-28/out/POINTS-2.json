@@ -1,0 +1,646 @@
+[
+ {
+  "id": "C4",
+  "statement_in_force": "On the work order, a part with no vendor can still be ordered, as today.",
+  "where": "PRD comment item 4, 27 Dec 2026 21:59",
+  "replaces": "Tech plan revision 10, which refuses every order with no vendor (informs only).",
+  "tests": [
+   "PR-S4-06",
+   "PR-S4-02",
+   "PR-S4-13"
+  ],
+  "verdict": "COVERED",
+  "note": "S4-06 step 1 orders it from the work order. S4-13 shows PO detail still refuses. Group 1 covers the Tasks refusal (PR-S1-90)."
+ },
+ {
+  "id": "C7",
+  "statement_in_force": "Only that job's own parts come off the PO. A PO that still holds another job's parts stays, and its History records the removal.",
+  "where": "PRD comment item 7, 27 Dec 2026 21:59",
+  "replaces": "PRD v146 S5-R7 (the PO is deleted with the work order).",
+  "tests": [
+   "PR-S5-65",
+   "PR-S5-66",
+   "PR-S5-28",
+   "PR-INV-018",
+   "PR-INV-017-2"
+  ],
+  "verdict": "CHANGED",
+  "note": "S5-65 and S5-66 released. The all-returned case (Fulfilled, off the list, found by search) is in group 6's changed PR-INV-018."
+ },
+ {
+  "id": "C8",
+  "statement_in_force": "It is never removed, even if every line on that invoice is 0, as today. Its last line can't be removed with Remove Item either.",
+  "where": "PRD comment item 8, 27 Dec 2026 21:59",
+  "replaces": "PRD v146 S5-R14 (\"A PO with no receipts is removed\") for a PO that has a vendor invoice.",
+  "tests": [
+   "PR-A2-21",
+   "PR-F5-2-09",
+   "PR-F5-2-10",
+   "PR-F5-2-11"
+  ],
+  "verdict": "NEW",
+  "note": "Whether Delete PO takes the last line off is question NEW-2-1. The tests check only what is certain: the PO stays."
+ },
+ {
+  "id": "C9",
+  "statement_in_force": "Remove Item on the only line keeps the PO, which is a change from today. The PO shows Parts Missing and stays listed, so staff can add a part.",
+  "where": "PRD comment item 9, 27 Dec 2026 21:59",
+  "replaces": "Today's behaviour (the PO is deleted) and design board that shows Parts Missing in the Work Order column.",
+  "tests": [
+   "PR-F5-2-06",
+   "PR-F5-2-07",
+   "PR-F5-2-08",
+   "PR-F5-2-10",
+   "PR-S5-29",
+   "PR-S5-06",
+   "PR-S3-45"
+  ],
+  "verdict": "NEW",
+  "note": "Delete Vendor Invoice leaving no lines (S13-R71) belongs to group 4. Reserved Draft left with no parts: PR-S3-45."
+ },
+ {
+  "id": "C12",
+  "statement_in_force": "It works like Cancel with \"The job still needs these\" unticked, and its confirmation has no tick box ... On an invoiced, paid or closed job the part can't be deleted.",
+  "where": "PRD comment item 12, 27 Dec 2026 21:59",
+  "replaces": "The earlier version of PRD Review answer 18, which named no confirmation.",
+  "tests": [
+   "PR-A2-20",
+   "PR-F5-2-12",
+   "PR-F5-2-13"
+  ],
+  "verdict": "NEW",
+  "note": "The check on the server cannot be done by hand (notes, part d)."
+ },
+ {
+  "id": "C13",
+  "statement_in_force": "It shows on Receive, on no PO, with a dash in the PO column and no Order step. When it is received, it goes on the job's PO, or on a new one if the job has none left.",
+  "where": "PRD comment item 13, 27 Dec 2026 21:59",
+  "replaces": "",
+  "tests": [
+   "PR-S5-63",
+   "PR-A2-09",
+   "PR-S5-21"
+  ],
+  "verdict": "CHANGED",
+  "note": "S5-63: the job's PO. A2-09: a new PO."
+ },
+ {
+  "id": "C15",
+  "statement_in_force": "It stays open and listed until that part is ordered, received or removed. Once its ordered parts have arrived, it shows Partial Delivery, not Fulfilled.",
+  "where": "PRD comment item 15, 27 Dec 2026 21:59",
+  "replaces": "",
+  "tests": [
+   "PR-F5-2-14",
+   "PR-S5-60"
+  ],
+  "verdict": "NEW",
+  "note": "Also proves PRD Review answer 81. Group 1 dropped its own two tests and points to this one."
+ },
+ {
+  "id": "C16",
+  "statement_in_force": "A Draft PO with nothing missing stays in Drafts until it is ordered. Its Missing column shows \"Not Ordered\" ... Only the \"Save now and add the details later?\" confirm shows one.",
+  "where": "PRD comment item 16, 27 Dec 2026 21:59",
+  "replaces": "PRD v146 S3-R15 (a Draft leaves Drafts once complete) and S3-R3 (preview when New PO opens).",
+  "tests": [
+   "PR-S3-01",
+   "PR-S3-21",
+   "PR-S3-22",
+   "PR-S3-23",
+   "PR-S16-04",
+   "PR-F5-6-01",
+   "PR-F5-2-03",
+   "PR-F5-2-05",
+   "PR-F5-2-22"
+  ],
+  "verdict": "NEW",
+  "note": "Turning Require Ordering Parts off with a job part on a Draft PO is group 6's PR-F5-6-01, so not written twice."
+ },
+ {
+  "id": "C21",
+  "statement_in_force": "The link covers every part the work order is waiting for, whichever PO it is on, as today ... it opens on the first vendor by name with that vendor's parts ticked.",
+  "where": "PRD comment item 21, 27 Dec 2026 21:59",
+  "replaces": "PRD v146 S12-R10 (only the work order's own PO).",
+  "tests": [
+   "PR-S12-05",
+   "PR-S12-03",
+   "PR-F5-2-15",
+   "PR-F5-2-16"
+  ],
+  "verdict": "NEW",
+  "note": "The match with another job's same part is item 36 (group 3)."
+ },
+ {
+  "id": "C23",
+  "statement_in_force": "The bulk bar's Order (Requested parts included), the Complete wizard, and completing with Require Receiving Parts Before Completion off all still order parts, as today, only on Approved or Complete lines.",
+  "where": "PRD comment item 23, 27 Dec 2026 21:59",
+  "replaces": "",
+  "tests": [
+   "PR-INV-098",
+   "PR-INV-099",
+   "PR-INV-100",
+   "PR-INV-101",
+   "PR-S4-04",
+   "PR-S4-05"
+  ],
+  "verdict": "COVERED",
+  "note": "The limit to Approved or Complete lines is in group 6's changed PR-INV-098 and PR-INV-101."
+ },
+ {
+  "id": "C24",
+  "statement_in_force": "It prints only lines with a quantity still to come. Each shows that quantity, not Ordered, and that quantity times its cost.",
+  "where": "PRD comment item 24, 27 Dec 2026 21:59",
+  "replaces": "",
+  "tests": [
+   "PR-F5-2-01",
+   "PR-F5-2-02",
+   "PR-S3-16"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C34",
+  "statement_in_force": "With View or Create & Edit, they see only the Inventory and Receive tabs, both read-only, and Tasks opens on Inventory.",
+  "where": "PRD comment item 34, 27 Dec 2026 21:59",
+  "replaces": "",
+  "tests": [
+   "PR-S16-23",
+   "PR-S16-24",
+   "PR-F5-2-17"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C43",
+  "statement_in_force": "Every credit on Returns › Credits shows a marker: Unapplied while any of it is left, Applied once all of it is used.",
+  "where": "PRD comment item 43, 27 Dec 2026 21:59",
+  "replaces": "PRD v146 S7-R14 (\"List it ... as an unapplied credit\").",
+  "tests": [
+   "PR-S7-07",
+   "PR-S7-11",
+   "PR-S11-08",
+   "PR-S11-41",
+   "PR-S11-48",
+   "PR-F5-4-13",
+   "PR-F5-2-18"
+  ],
+  "verdict": "NEW",
+  "note": "The freight credit and Mark Reviewed parts are group 4's tests."
+ },
+ {
+  "id": "C58.8",
+  "statement_in_force": "\"Placement could not be confirmed. Check the PO and try again.\", with no Try Again button.",
+  "where": "PRD comment item 58, 27 Dec 2026 21:59",
+  "replaces": "",
+  "tests": [
+   "PR-S4-22",
+   "PR-S4-27",
+   "PR-S4-28",
+   "PR-S3-20"
+  ],
+  "verdict": "CHANGED",
+  "note": "S4-27 and S4-28 released."
+ },
+ {
+  "id": "C58.9",
+  "statement_in_force": "\"Cancel them on the PO instead.\" shows to staff who can receive the line, not only staff with Delete (S5-N5)",
+  "where": "PRD comment item 58, 27 Dec 2026 21:59",
+  "replaces": "PRD v146 S5-N5 (staff with Delete).",
+  "tests": [
+   "PR-S5-52",
+   "PR-S5-51"
+  ],
+  "verdict": "COVERED",
+  "note": "S5-52 is the user without Delete. Staff who can undo but not receive do not exist in the role editor, so the other side cannot be shown."
+ },
+ {
+  "id": "C61",
+  "statement_in_force": "There should be no move to a job that already exists, only today's Split work order, where a received part moves with its line.",
+  "where": "PRD comment item 61, 27 Dec 2026 21:59",
+  "replaces": "PRD v146 S7-R18 (\"Moving, splitting or reassigning\").",
+  "tests": [
+   "PR-S7-09",
+   "PR-S5-65",
+   "PR-S5-66",
+   "PR-S12-05"
+  ],
+  "verdict": "CHANGED",
+  "note": "The item asks Milan whether his plan matches, but the product decision itself is firm in question page answer 35, so the tests are released."
+ },
+ {
+  "id": "Q18",
+  "statement_in_force": "Save as Draft never places the order. Save & Close does place it when the PO has a vendor and at least one part, and every part has a destination",
+  "where": "question page, question 18, saved 27 Dec 19:06",
+  "replaces": "His earlier answer 18, which read as if confirming a draft never orders.",
+  "tests": [
+   "PR-S3-02",
+   "PR-S3-03",
+   "PR-S3-36",
+   "PR-F5-2-04"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q20",
+  "statement_in_force": "A job's part always goes on that job's one PO ... the S3-R14 message shows once for each PO.",
+  "where": "question page, question 20, saved 27 Dec 19:06",
+  "replaces": "The earlier \"one message\" reading, and S3-R17 for a Draft that also holds stock.",
+  "tests": [
+   "PR-S3-43",
+   "PR-S3-44",
+   "PR-S3-45",
+   "PR-S3-46",
+   "PR-S3-47",
+   "PR-TP-A-14",
+   "PR-TP-A-15",
+   "PR-TP-A-17",
+   "PR-F5-2-22"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q21",
+  "statement_in_force": "The New PO window shows no number for a new PO ... Only the confirm shows one, and it is a preview",
+  "where": "question page, question 21, saved 27 Dec 21:25",
+  "replaces": "PRD v146 S3-R3 and his earlier answer 21.",
+  "tests": [
+   "PR-S3-01",
+   "PR-S3-20",
+   "PR-S3-21",
+   "PR-S3-22",
+   "PR-S3-23",
+   "PR-F5-2-22"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q22",
+  "statement_in_force": "Its row shows a dash in PO and PO Created ... Undo Placement is disabled, with the tooltip \"Parts that reached the Receive tab on approval can't be undone.\"",
+  "where": "question page, question 22, saved 27 Dec 00:26",
+  "replaces": "",
+  "tests": [
+   "PR-S5-63",
+   "PR-A2-09"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q23",
+  "statement_in_force": "A partly credited part shows only the quantity left.",
+  "where": "question page, question 23, saved 27 Dec 00:26",
+  "replaces": "",
+  "tests": [
+   "PR-S5-62",
+   "PR-F5-2-20",
+   "PR-F5-2-21"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q26",
+  "statement_in_force": "Order Details Complete shows \"Placement could not be confirmed. Check the PO and try again.\"",
+  "where": "question page, question 26, saved 27 Dec 19:06",
+  "replaces": "",
+  "tests": [
+   "PR-S4-27",
+   "PR-S4-28"
+  ],
+  "verdict": "CHANGED",
+  "note": "Both tests released."
+ },
+ {
+  "id": "Q27",
+  "statement_in_force": "a, with one exception: Save & Close on a complete Draft places the order.",
+  "where": "question page, question 27, saved 27 Dec 19:06",
+  "replaces": "His earlier answer 27 (nothing changes).",
+  "tests": [
+   "PR-S3-36",
+   "PR-F5-2-04"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q29",
+  "statement_in_force": "Order Details Complete stays disabled until the part has saved ... Try Again cancels the 2 left.",
+  "where": "question page, question 29, saved 27 Dec 00:26",
+  "replaces": "The earlier answer (the action waits for the save).",
+  "tests": [
+   "PR-S3-52",
+   "PR-S4-29",
+   "PR-S5-18"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q36",
+  "statement_in_force": "The row in Returns › Credits shows the number in its Vendor Invoice column. Clicking the row opens the credit's own page",
+  "where": "question page, question 36, saved 27 Dec 00:26",
+  "replaces": "",
+  "tests": [
+   "PR-S7-07",
+   "PR-S7-08"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q78",
+  "statement_in_force": "Both are needed: Vendor and order management › Create & Edit, and the destination's ordering permission",
+  "where": "question page, question 78, saved 27 Dec 00:26",
+  "replaces": "PRD v146 S16-R1 read alone.",
+  "tests": [
+   "PR-S16-16"
+  ],
+  "verdict": "COVERED",
+  "note": "A stock part added there goes on a separate inventory PO: question 122, other owner."
+ },
+ {
+  "id": "Q79",
+  "statement_in_force": "The PO number isn't a link, and PO detail doesn't open for them (S16-E2, S16-R11). The vendor shows.",
+  "where": "question page, question 79, saved 26 Dec 18:21",
+  "replaces": "",
+  "tests": [
+   "PR-S16-24"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q88",
+  "statement_in_force": "the PO is kept and can be opened, but it isn't on the Purchase Orders list",
+  "where": "question page, question 88, saved 27 Dec 19:07",
+  "replaces": "His earlier answer 88 (still listed) and S5-R7.",
+  "tests": [
+   "PR-INV-018",
+   "PR-INV-017-2"
+  ],
+  "verdict": "COVERED",
+  "note": "Both are group 6's, and PR-INV-018 is changed there."
+ },
+ {
+  "id": "Q112",
+  "statement_in_force": "Shop requires review: the Finance button is disabled until the work order is Complete",
+  "where": "question page, question 112, saved 27 Dec 00:26",
+  "replaces": "",
+  "tests": [
+   "PR-INV-041-4",
+   "PR-S13-128",
+   "PR-F5-2-19"
+  ],
+  "verdict": "NEW",
+  "note": "Not Complete: PR-INV-041-4 steps 3 and 4 (group 6). Complete: PR-S13-128 step 5 (group 4). Only the review case had no test."
+ },
+ {
+  "id": "Q118",
+  "statement_in_force": "Receive doesn't ask for the Delivery status on any PO, so \"Receive As Order Fulfilled\" is gone (S5-R5). Please remove the test that closes a PO with a work order as fulfilled.",
+  "where": "question page, question 118, saved 27 Dec 19:07",
+  "replaces": "His earlier answer 118.",
+  "tests": [
+   "PR-S5-64",
+   "PR-S15-S19"
+  ],
+  "verdict": "COVERED",
+  "note": "The test he wants removed, PR-S15-S20, is held and not in any group's list. See the notes."
+ },
+ {
+  "id": "Q117",
+  "statement_in_force": "On New PO, the question opens when staff choose Add for the part ... Only Approved lines count.",
+  "where": "question page, question 117, saved 27 Dec 00:26",
+  "replaces": "The design (the question on Save & Close).",
+  "tests": [
+   "PR-S3-07",
+   "PR-S3-08",
+   "PR-S3-09",
+   "PR-A2-31"
+  ],
+  "verdict": "CHANGED",
+  "note": "S3-07 and S3-08 released. S3-07 now covers all of PR-F5-4-38."
+ },
+ {
+  "id": "R4",
+  "statement_in_force": "Only the deleted job's own parts come off. A PO that still holds another job's moved parts (S7-R18) stays, and its History records the change.",
+  "where": "PRD Review page, question 4, saved 27 Dec 00:25",
+  "replaces": "",
+  "tests": [
+   "PR-S5-65",
+   "PR-S5-66",
+   "PR-INV-017-2"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "R11",
+  "statement_in_force": "all three order parts only on Approved or Complete lines, never on a line awaiting approval or declined",
+  "where": "PRD Review page, question 11, saved 27 Dec 00:25",
+  "replaces": "",
+  "tests": [
+   "PR-INV-098",
+   "PR-INV-099",
+   "PR-INV-100",
+   "PR-INV-101"
+  ],
+  "verdict": "COVERED",
+  "note": "Group 6 changed PR-INV-098 and PR-INV-101 for this."
+ },
+ {
+  "id": "R18",
+  "statement_in_force": "The confirmation is Cancel's, without the tick box: \"Cancel the [N] [part] not yet received?\" (S5-R5).",
+  "where": "PRD Review page, question 18, saved 27 Dec 00:25",
+  "replaces": "",
+  "tests": [
+   "PR-A2-20",
+   "PR-S5-29",
+   "PR-S5-30",
+   "PR-S5-31",
+   "PR-S5-32",
+   "PR-F5-2-12",
+   "PR-F5-2-13"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R20",
+  "statement_in_force": "a PO with any vendor invoice is never removed, even if every line on that invoice is 0 or the invoice is cancelled",
+  "where": "PRD Review page, question 20, saved 27 Dec 00:25",
+  "replaces": "",
+  "tests": [
+   "PR-A2-21",
+   "PR-F5-2-09",
+   "PR-F5-2-11",
+   "PR-F5-2-10"
+  ],
+  "verdict": "NEW",
+  "note": "Part of it is open: question NEW-2-1. Not A Separate Vendor Invoice leaving an empty PO: PR-F5-4-26 and PR-F5-4-27."
+ },
+ {
+  "id": "R24",
+  "statement_in_force": "The link covers every part this work order is waiting for, whichever PO each one is on.",
+  "where": "PRD Review page, question 24, saved 27 Dec 21:25",
+  "replaces": "PRD v146 S12-R10, and the design, which ticks vendorless parts.",
+  "tests": [
+   "PR-S12-05",
+   "PR-F5-2-15",
+   "PR-F5-2-16"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R29",
+  "statement_in_force": "To choose a job, staff need that job's ordering permission as well as Vendor and order management › Create & Edit (S16-R4).",
+  "where": "PRD Review page, question 29, saved 27 Dec 00:25",
+  "replaces": "",
+  "tests": [
+   "PR-S3-05",
+   "PR-A2-12",
+   "PR-TP-A-19",
+   "PR-TP-A-20"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "R47",
+  "statement_in_force": "The line leaves the PO, and only the PO's History records it (S5-R25) ... If it was the PO's only line, the PO stays.",
+  "where": "PRD Review page, question 47, saved 27 Dec 00:25",
+  "replaces": "Today the PO is deleted.",
+  "tests": [
+   "PR-S5-20",
+   "PR-S5-24",
+   "PR-F5-2-06",
+   "PR-F5-2-09",
+   "PR-F5-2-10",
+   "PR-F5-2-08"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R49",
+  "statement_in_force": "A Draft PO offers only Discard Draft, with its tick box (S5-R4). Delete PO (S5-R13) isn't shown on a Draft.",
+  "where": "PRD Review page, question 49, saved 25 Dec 15:30",
+  "replaces": "",
+  "tests": [
+   "PR-S16-04",
+   "PR-F5-2-05"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R50",
+  "statement_in_force": "Cancel is per line only, as S5-R5 says. Each job line has its own tick box, and a stock line has none (S5-R6).",
+  "where": "PRD Review page, question 50, saved 25 Dec 15:30",
+  "replaces": "",
+  "tests": [
+   "PR-S5-60",
+   "PR-S5-09",
+   "PR-S5-11"
+  ],
+  "verdict": "COVERED",
+  "note": ""
+ },
+ {
+  "id": "R56",
+  "statement_in_force": "A PO with no lines shows Parts Missing, whether it is a Draft or placed (S3-R25).",
+  "where": "PRD Review page, question 56, saved 27 Dec 19:06",
+  "replaces": "",
+  "tests": [
+   "PR-S4-14",
+   "PR-S4-15",
+   "PR-S4-20",
+   "PR-S1-142",
+   "PR-F5-2-06",
+   "PR-F5-2-07"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R57",
+  "statement_in_force": "They see the Inventory and Receive tabs, both read-only.",
+  "where": "PRD Review page, question 57, saved 27 Dec 00:25",
+  "replaces": "",
+  "tests": [
+   "PR-S16-23",
+   "PR-S16-24",
+   "PR-F5-2-17"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R58",
+  "statement_in_force": "A Draft PO with nothing missing stays in Drafts until it is ordered. The Missing column shows \"Not Ordered\", and only when nothing else is missing.",
+  "where": "PRD Review page, question 58, saved 27 Dec 00:25",
+  "replaces": "PRD v146 S3-R15.",
+  "tests": [
+   "PR-F5-2-03",
+   "PR-F5-2-04"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R61",
+  "statement_in_force": "Staff link numbers in the Part Numbers window, opened from the part's row on the Inventory page.",
+  "where": "PRD Review page, question 61, saved 25 Dec 15:30",
+  "replaces": "PRD v146 S14-R1 (\"in the Part Library\").",
+  "tests": [
+   "PR-S16-27",
+   "PR-S14-21",
+   "PR-S14-28"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "R63",
+  "statement_in_force": "A credit stays Unapplied while any of it is left, even when part of it is used. It changes to Applied when all of it is used.",
+  "where": "PRD Review page, question 63, saved 27 Dec 00:25",
+  "replaces": "PRD v146 S7-R14.",
+  "tests": [
+   "PR-S7-11",
+   "PR-F5-2-18"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "RT2",
+  "statement_in_force": "A line with 0 still to come, received or cancelled, isn't printed.",
+  "where": "PRD Review page, text note on section 2 (Story 3), saved 27 Dec 19:06",
+  "replaces": "",
+  "tests": [
+   "PR-F5-2-01",
+   "PR-F5-2-02"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "RT4",
+  "statement_in_force": "Rule W9 on the Status Flow page applies.",
+  "where": "PRD Review page, text note on S8-R4, saved 26 Dec 01:50",
+  "replaces": "PRD v146 S8-R4, which does not name the two exceptions.",
+  "tests": [
+   "PR-S8-01",
+   "PR-S8-02",
+   "PR-S8-05",
+   "PR-F5-2-23",
+   "PR-F5-2-24"
+  ],
+  "verdict": "NEW",
+  "note": "Item 11 (owner group 1) says the same."
+ }
+]

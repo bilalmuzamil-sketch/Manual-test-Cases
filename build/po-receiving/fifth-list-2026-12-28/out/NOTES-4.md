@@ -45,6 +45,13 @@ Two points group 6 raised on this group's tests, both already in the drafts:
 - PR-S13-26: the tooltip is now checked on the "+ Vendor charge" link (answer 109).
 - PR-S13-128 step 5: now carries the exact message of answer 112. "Create Invoice is refused" was not wrong, but it did not say what the tester sees. Group 2's new test for the same message should be compared with it.
 
+Three tests group 3 raised, judged again against comment items 22 and 37; the drafts already had all of it, so their words did not change:
+- PR-S13-80: has approved, Complete-line and waiting work orders, an authorized and an unauthorized part sale, and no "+ Add Part" step.
+- PR-S13-14: Quick Receive opens with one part row; no "+ Add Part" step.
+- PR-S13-01: "Destination" and "PO" are two separate columns.
+
+I searched all 219 tests (the draft where there is one, else the live text) and the 49 new drafts for "+ Add Part", "empty" near Quick Receive and "under the description": none is left on Quick Receive or Receive Parts. "+ Add Part" stays only where it is the link on a work order or on Tasks.
+
 ## (d) Not possible by hand
 
 - **A delete QuickBooks refuses after the check passed** ("QuickBooks couldn't delete this bill." with Retry; item 55, answer 124). QuickBooks must refuse between the check and the delete, and a tester cannot cause that. It is the same for a US and a Canadian company.

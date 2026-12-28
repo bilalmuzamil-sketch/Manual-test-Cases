@@ -1,0 +1,667 @@
+[
+ {
+  "id": "C1",
+  "statement_in_force": "There is no release-day exception … These POs and lines follow S5-R14 like any other: unreceived job parts go back to the tab S1-R29 gives them.",
+  "where": "PRD comment item 1, 27 Dec",
+  "replaces": "PRD v146 S15-R31: \"None return to a Tasks tab\"",
+  "tests": [
+   "PR-S15-S11",
+   "PR-S15-S12",
+   "PR-S15-S13",
+   "PR-S15-S14"
+  ],
+  "verdict": "COVERED",
+  "note": "The live staging tests already expect the parts to come back."
+ },
+ {
+  "id": "C2",
+  "statement_in_force": "A job part's cost keeps up to five decimals, as today. … Totals still round to the cent",
+  "where": "PRD comment item 2, 27 Dec",
+  "replaces": "PRD v146 S9-R34: \"it is rounded to two decimals\"",
+  "tests": [
+   "PR-S9-26",
+   "PR-F5-5-16"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R71",
+  "statement_in_force": "A unit cost keeps up to five decimals on the PO, the receipt, the job part, the vendor invoice and the return. Totals round to the cent. In your example, the return stays $123.46.",
+  "where": "PRD Review page 71, 26 Dec",
+  "replaces": "PRD v146 S9-R34",
+  "tests": [
+   "PR-S9-26",
+   "PR-F5-5-16",
+   "PR-S17-02",
+   "PR-S1-147"
+  ],
+  "verdict": "NEW",
+  "note": "PR-S17-02 covers the QuickBooks bill."
+ },
+ {
+  "id": "C5",
+  "statement_in_force": "Bills go without tax, as today … and the QuickBooks bill is lower than ShopView's total by the tax. … Everywhere else, ShopView sends its own tax.",
+  "where": "PRD comment item 5, 27 Dec",
+  "replaces": "PRD v146 S17-R2: \"The QuickBooks bill has the same total … tax\" (US companies only)",
+  "tests": [
+   "PR-S17-01",
+   "PR-INV-097",
+   "PR-F5-5-06",
+   "PR-F5-5-08",
+   "PR-F5-5-34",
+   "PR-F5-5-35",
+   "PR-F5-5-07",
+   "PR-F5-5-36",
+   "PR-F5-5-37",
+   "PR-F5-5-38",
+   "PR-F5-5-39",
+   "PR-F5-5-40"
+  ],
+  "verdict": "NEW",
+  "note": "New bill, updated bill, additional vendor invoice and credit, each in both countries: matrix in NOTES (h). One piece is open: a tax-only correction for a US company (NEW-5-1)."
+ },
+ {
+  "id": "R9",
+  "statement_in_force": "With $10.00 tax, the QuickBooks bill is $10.00 lower. Parts, freight and vendor charges still match. / ShopView sends its own tax on new and updated bills",
+  "where": "PRD Review page 9, 27 Dec",
+  "replaces": "PRD v146 S17-R2 for US companies",
+  "tests": [
+   "PR-S17-01",
+   "PR-INV-097",
+   "PR-F5-5-06",
+   "PR-F5-5-08",
+   "PR-F5-5-34",
+   "PR-F5-5-35",
+   "PR-F5-5-07",
+   "PR-F5-5-36",
+   "PR-F5-5-37",
+   "PR-F5-5-38",
+   "PR-F5-5-39",
+   "PR-F5-5-40"
+  ],
+  "verdict": "NEW",
+  "note": "New bill, updated bill, additional vendor invoice and credit, each in both countries: matrix in NOTES (h). One piece is open: a tax-only correction for a US company (NEW-5-1)."
+ },
+ {
+  "id": "C6",
+  "statement_in_force": "A part priced by a tier other than Default takes that tier's price at the new cost; Default and Manual prices keep their margin; a Fixed Sell Price never changes. … Each part shows its share of the fixed amount, never a blank.",
+  "where": "PRD comment item 6, 27 Dec",
+  "replaces": "PRD v146 S9-R20 and S9-E2 on Fixed Line Total; his 20-23 Dec replies Q8 (typed price kept) and Q13 (\"it stays unpriced\")",
+  "tests": [
+   "PR-A2-01",
+   "PR-A2-02",
+   "PR-A2-03",
+   "PR-S9-01",
+   "PR-S9-04",
+   "PR-S9-05",
+   "PR-S9-06",
+   "PR-TP-C-05",
+   "PR-TP-C-04",
+   "PR-INV-043-2",
+   "PR-F5-5-02",
+   "PR-F5-5-03",
+   "PR-F5-5-04"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q44",
+  "statement_in_force": "Default $90.00 becomes $99.00; Manual $95.00 becomes $104.50; Fixed Sell Price stays; other tiers take their price. First cost typed on Auth To Order: \"replaced when the part is received, even at that same cost and even if the person receiving can't see prices\"",
+  "where": "question page 44, 27 Dec",
+  "replaces": "His 20-23 Dec replies Q8 and Q13",
+  "tests": [
+   "PR-S9-01",
+   "PR-S9-04",
+   "PR-S9-05",
+   "PR-A2-01",
+   "PR-A2-03",
+   "PR-S9-06",
+   "PR-TP-C-05",
+   "PR-TP-C-04",
+   "PR-S1-88",
+   "PR-F5-5-02",
+   "PR-F5-5-03",
+   "PR-F5-5-04"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C10",
+  "statement_in_force": "They stay closed and off the Purchase Orders list. A job part on one that still shows Awaiting does show on Receive … but its row never shows Overdue. The PO stays Fulfilled even if only some of the missing units arrive",
+  "where": "PRD comment item 10, 27 Dec",
+  "replaces": "PRD v146 S15-R28: \"shows a PO until it is fully received\"",
+  "tests": [
+   "PR-S15-S19",
+   "PR-F5-1-44"
+  ],
+  "verdict": "COVERED",
+  "note": "The job-part half is group 1's new PR-F5-1-44, which needs a record made on staging before the feature gets there. Our attempt of 22 Dec to receive such a part on staging failed with an error, so it may have to use an old PO instead. Ammar: \"If you find one like that before release, test it … If you find none, skip that test.\" NOTES (f)."
+ },
+ {
+  "id": "C20",
+  "statement_in_force": "The column, its +N and its tooltip list only vendors with parts still to receive, as today. Draft lines count too. A PO with no lines shows Parts Missing there instead",
+  "where": "PRD comment item 20, 27 Dec",
+  "replaces": "PRD v146 S15-R20: \"with every vendor in a tooltip\"",
+  "tests": [
+   "PR-A2-25",
+   "PR-S15-36",
+   "PR-F5-5-09",
+   "PR-F5-5-10",
+   "PR-F5-5-11"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R35",
+  "statement_in_force": "\"Vendor missing on [N] parts\", or just the number when a vendor name is beside it. A stock PO doesn't show this warning. A PO with no lines shows Parts Missing there, and no vendor.",
+  "where": "PRD Review page 35, 27 Dec",
+  "replaces": "PRD v146 S15-R20",
+  "tests": [
+   "PR-A2-25",
+   "PR-S15-36",
+   "PR-F5-5-09",
+   "PR-F5-5-10",
+   "PR-F5-5-11"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q72",
+  "statement_in_force": "No new column or tooltip: the list keeps today's columns (S15-R2). … The one addition is Parts Missing on a PO with no lines",
+  "where": "question page 72, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S15-36",
+   "PR-F5-5-10",
+   "PR-F5-5-11"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C45",
+  "statement_in_force": "the used units stay at $4.80 and the 5 left average $9.60",
+  "where": "PRD comment item 45, 27 Dec",
+  "replaces": "PRD v146 S9-R32: \"units already used keep $0.00\"",
+  "tests": [
+   "PR-S9-20",
+   "PR-S9-21",
+   "PR-F5-5-01"
+  ],
+  "verdict": "NEW",
+  "note": "PR-S9-20 is the case he keeps: all the stock on hand had no cost."
+ },
+ {
+  "id": "Q54",
+  "statement_in_force": "In your example, with nothing used, it is $8.80. … those 5 keep $4.80 each … so Avg Cost is $9.60. Used units keep $0.00 only when all the stock on hand had no cost.",
+  "where": "question page 54, 27 Dec",
+  "replaces": "PRD v146 S9-R32",
+  "tests": [
+   "PR-S9-20",
+   "PR-S9-21",
+   "PR-F5-5-01"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C46",
+  "statement_in_force": "A $0.00 cost that nobody confirmed shows Cost Pending … Found parts have no cost by design, so they stay as today in reports",
+  "where": "PRD comment item 46, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S9-59",
+   "PR-F5-5-21",
+   "PR-F5-5-22",
+   "PR-F5-5-32",
+   "PR-F5-5-33"
+  ],
+  "verdict": "NEW",
+  "note": "The two Cost Pending tests stay held on item 59; the other two can run."
+ },
+ {
+  "id": "R22",
+  "statement_in_force": "These show Cost Pending: a receipt from before release with its cost left at $0.00 … stock received without a cost; a job part taken from that stock at $0.00. A confirmed $0.00 shows $0.00 and its normal margin",
+  "where": "PRD Review page 22, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-F5-5-21",
+   "PR-F5-5-22",
+   "PR-F5-5-32",
+   "PR-F5-5-33",
+   "PR-F5-5-30"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C51",
+  "statement_in_force": "\"Most recent\" means the one first saved most recently that can still take parts. Later edits don't count.",
+  "where": "PRD comment item 51, 27 Dec",
+  "replaces": "PRD v146 S9-R25: \"the most recent one\"; our live test read it as last saved",
+  "tests": [
+   "PR-S9-62"
+  ],
+  "verdict": "CHANGED",
+  "note": "Needs new staging records before the feature reaches staging: NOTES (f)."
+ },
+ {
+  "id": "Q56",
+  "statement_in_force": "Go by the date the vendor invoice was first saved, not its invoice date. Later edits or added parts don't change the order.",
+  "where": "question page 56, 27 Dec",
+  "replaces": "PRD v146 S9-R25",
+  "tests": [
+   "PR-S9-62"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "C52",
+  "statement_in_force": "A held correction is dated in the first open period. S13-R52's day of the edit stays for other holds.",
+  "where": "PRD comment item 52, 27 Dec",
+  "replaces": "PRD v146 S13-R52 for closed-period corrections",
+  "tests": [
+   "PR-S13-109",
+   "PR-S18-24",
+   "PR-S18-28",
+   "PR-A2-11"
+  ],
+  "verdict": "CHANGED",
+  "note": "PR-A2-11 proves the day of the edit for another hold."
+ },
+ {
+  "id": "C56",
+  "statement_in_force": "S18-R7's message shows after every receipt whose vendor invoice is held or can't be sent. It replaces \"Receipt saved\" and keeps the same link … Retry then shows on it, once any other hold has cleared, and it posts once.",
+  "where": "PRD comment item 56, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S18-03",
+   "PR-S18-05",
+   "PR-S18-14",
+   "PR-S19-10",
+   "PR-S17-21",
+   "PR-S17-22",
+   "PR-S18-07",
+   "PR-S18-15",
+   "PR-S18-31",
+   "PR-S18-32",
+   "PR-F5-5-17",
+   "PR-F5-5-18",
+   "PR-INV-080",
+   "PR-F5-1-43"
+  ],
+  "verdict": "NEW",
+  "note": "The failed send is PR-F5-1-43 (group 1), run with a developer; PR-INV-080 (group 6) has the same flow."
+ },
+ {
+  "id": "Q82",
+  "statement_in_force": "it shows after every receipt whose vendor invoice is held (S13-R23) or can't be sent … A shop using QuickBooks, or with no accounting connected, sees \"Receipt saved\".",
+  "where": "question page 82, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S18-03",
+   "PR-S18-05",
+   "PR-S18-14",
+   "PR-S19-10",
+   "PR-S17-21",
+   "PR-S17-22",
+   "PR-S17-06",
+   "PR-S18-16"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q83",
+  "statement_in_force": "Until staff press Retry, the vendor invoice keeps its Needs Export Review badge and reason. … If another hold is also open, Retry shows once that one clears. A vendor invoice with only other holds posts by itself",
+  "where": "question page 83, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S18-07",
+   "PR-S18-15",
+   "PR-S18-31",
+   "PR-S18-32",
+   "PR-F5-5-17",
+   "PR-F5-5-18"
+  ],
+  "verdict": "NEW",
+  "note": "A Retry that fails cannot be made by hand: NOTES (d)."
+ },
+ {
+  "id": "Q87",
+  "statement_in_force": "\"The vendor invoice could not be sent to Accounting Hub.\" with Retry under it, and no badge. After Retry works: \"Vendor invoice [number] was sent to Accounting Hub.\"",
+  "where": "question page 87, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-F5-1-43",
+   "PR-INV-080",
+   "PR-S18-07",
+   "PR-S18-15"
+  ],
+  "verdict": "CHANGED",
+  "note": "The failure words and Retry are in PR-F5-1-43 (group 1)."
+ },
+ {
+  "id": "C57",
+  "statement_in_force": "Existing events keep today's names … The new ones are \"Undo Placement\", \"Added to PO\", \"Part vendor changed\", \"Part cost changed\", \"Vendor invoice deleted\", \"Not a separate vendor invoice\" and \"Receive Later\".",
+  "where": "PRD comment item 57, 27 Dec",
+  "replaces": "PRD v146 S15-R18 (events without exact names)",
+  "tests": [
+   "PR-S15-21",
+   "PR-S15-22",
+   "PR-S15-23",
+   "PR-S15-24",
+   "PR-S15-27",
+   "PR-S15-28",
+   "PR-S15-29",
+   "PR-S15-30",
+   "PR-S15-31",
+   "PR-S15-32"
+  ],
+  "verdict": "CHANGED",
+  "note": "All 16 names are now in a test."
+ },
+ {
+  "id": "Q76",
+  "statement_in_force": "Same names; \"PO number assignment is recorded when the part is first put on a PO.\"",
+  "where": "question page 76, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S15-21",
+   "PR-S15-22",
+   "PR-S15-23",
+   "PR-S15-24",
+   "PR-S15-27",
+   "PR-S15-28",
+   "PR-S15-29",
+   "PR-S15-30",
+   "PR-S15-31",
+   "PR-S15-32"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "C58.11",
+  "statement_in_force": "Empty PO or vendor invoice history: \"No history yet.\"",
+  "where": "PRD comment item 58, message list, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S15-60"
+  ],
+  "verdict": "COVERED",
+  "note": "Covered for a PO. A vendor invoice always has at least its own creation in its history, so an empty one cannot be made by hand: NOTES (d)."
+ },
+ {
+  "id": "C58.12",
+  "statement_in_force": "Vendor invoice history can't load: \"Vendor invoice information could not be loaded.\" with Try Again",
+  "where": "PRD comment item 58, message list, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-F5-5-12"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q75",
+  "statement_in_force": "The page shows the column headers and \"No history yet.\" If loading fails, PO history shows \"PO history could not be loaded.\" with Try Again … The vendor invoice history page works the same way.",
+  "where": "question page 75, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S15-60",
+   "PR-S15-42",
+   "PR-F5-5-12"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "C58.14",
+  "statement_in_force": "\"Vendor Charges Account Needed. Set the Other Vendor Charges account in Administration › Integrations › QuickBooks, then Retry.\"",
+  "where": "PRD comment item 58, message list, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S18-17"
+  ],
+  "verdict": "COVERED",
+  "note": ""
+ },
+ {
+  "id": "C59",
+  "statement_in_force": "A total that includes a missing cost keeps its number, with Cost Pending beside it. … revenue $500 and profit \"$100, Cost Pending\". Please confirm this list of reports and columns",
+  "where": "PRD comment item 59, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S9-55",
+   "PR-F5-5-23",
+   "PR-F5-5-24",
+   "PR-F5-5-25",
+   "PR-F5-5-26",
+   "PR-F5-5-27",
+   "PR-F5-5-28",
+   "PR-F5-5-29",
+   "PR-F5-5-30",
+   "PR-F5-5-31",
+   "PR-F5-5-32",
+   "PR-F5-5-33",
+   "PR-S9-56"
+  ],
+  "verdict": "OPEN",
+  "note": "Question to Milan. The tests are drafted and held. \"Redo parts cost\" on Internal Work Orders is not drafted until the list is confirmed."
+ },
+ {
+  "id": "Q53",
+  "statement_in_force": "Cost Pending shows in these columns. Engineering still has to confirm this list. … Job cost, part cost and margin reports include no vendor freight",
+  "where": "question page 53, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S9-55",
+   "PR-F5-5-23",
+   "PR-F5-5-24",
+   "PR-F5-5-25",
+   "PR-F5-5-26",
+   "PR-F5-5-27",
+   "PR-F5-5-28",
+   "PR-F5-5-29",
+   "PR-F5-5-30",
+   "PR-F5-5-31",
+   "PR-F5-5-32",
+   "PR-F5-5-33",
+   "PR-S9-56"
+  ],
+  "verdict": "OPEN",
+  "note": "The freight half is settled: PR-S9-56 is released."
+ },
+ {
+  "id": "C60",
+  "statement_in_force": "Retry adds a suffix such as \"-2\" in place of the last characters, within 21 characters. Does that match your plan?",
+  "where": "PRD comment item 60, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S17-05"
+  ],
+  "verdict": "OPEN",
+  "note": "Question to Milan. PR-S17-05 treats the suffix as an example, so it stays right unless engineering changes the idea itself."
+ },
+ {
+  "id": "Q81",
+  "statement_in_force": "The exact suffix isn't a pass or fail point. Check that no other vendor invoice for that vendor in the same QuickBooks company uses the new reference.",
+  "where": "question page 81, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S17-05",
+   "PR-S17-04"
+  ],
+  "verdict": "COVERED",
+  "note": ""
+ },
+ {
+  "id": "CF.1",
+  "statement_in_force": "The vendor invoice API returns freight and each vendor charge, and its total is the amount owed (S13-R7).",
+  "where": "PRD comment section F, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S19-12"
+  ],
+  "verdict": "COVERED",
+  "note": ""
+ },
+ {
+  "id": "CF.2",
+  "statement_in_force": "After a Cancel, quantity_remaining on the PO line shows 0 for the cancelled units, and quantity_ordered keeps the original quantity",
+  "where": "PRD comment section F, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-A2-07"
+  ],
+  "verdict": "COVERED",
+  "note": ""
+ },
+ {
+  "id": "CF.3",
+  "statement_in_force": "part_number_stripped stays without periods, so two parts can share it.",
+  "where": "PRD comment section F, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-F5-3-32"
+  ],
+  "verdict": "COVERED",
+  "note": "Drafted by group 3."
+ },
+ {
+  "id": "CF.4",
+  "statement_in_force": "accepts an invoice number another vendor has used, receives parts on an invoiced part sale, and still accepts an over-receipt without asking",
+  "where": "PRD comment section F, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-TP-D-17",
+   "PR-TP-D-16",
+   "PR-F5-5-19"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R27",
+  "statement_in_force": "The Open API follows the app where it can … Story 19 is tested for this release.",
+  "where": "PRD Review page 27, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-TP-D-17",
+   "PR-TP-D-16",
+   "PR-F5-5-19"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "Q35",
+  "statement_in_force": "A part moves to another job only with today's \"Split work order\", which makes a new work order. There is no move to a job that already exists. … Receive Parts shows two rows",
+  "where": "question page 35, 27 Dec",
+  "replaces": "PRD v146 S19-E2 \"reassigned\" read as a move to an existing job",
+  "tests": [
+   "PR-S15-10",
+   "PR-S19-06",
+   "PR-TP-D-14",
+   "PR-TP-D-18",
+   "PR-S19-07"
+  ],
+  "verdict": "CHANGED",
+  "note": "Held tests of other groups on this: NOTES (c)."
+ },
+ {
+  "id": "Q85",
+  "statement_in_force": "It shows on the vendor invoice page in ShopView when its information can't load, with a Try Again button",
+  "where": "question page 85, 26 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S19-11"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "Q86",
+  "statement_in_force": "Show the named reason where the PRD has one. For any other failure, show QuickBooks' own message as the reason … \"QuickBooks took too long to answer. Retry it.\"",
+  "where": "question page 86, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-A2-04",
+   "PR-S17-06"
+  ],
+  "verdict": "NOT-BY-HAND",
+  "note": "The named reasons and QuickBooks' own message are covered. The fixed messages need QuickBooks to time out or give no usable message: NOTES (d)."
+ },
+ {
+  "id": "R30",
+  "statement_in_force": "Other staff who can open the report still see the vendor invoice row, but without Export and Mark as Exported.",
+  "where": "PRD Review page 30, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-A2-23",
+   "PR-A2-24"
+  ],
+  "verdict": "CHANGED",
+  "note": "The refused direct attempt cannot be tried on a screen without the buttons: NOTES (d)."
+ },
+ {
+  "id": "R31",
+  "statement_in_force": "A cost edit on the Tasks Receive tab changes the sell price the same way as Receive Parts does (S9-R1). On Auth To Order, a cost edit never changes the sell price",
+  "where": "PRD Review page 31, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-S1-88",
+   "PR-F5-5-05",
+   "PR-F5-5-03"
+  ],
+  "verdict": "NEW",
+  "note": "Group 1 counts on both new tests for item 29. Do not remove them."
+ },
+ {
+  "id": "R51",
+  "statement_in_force": "Its Total Cost shows $0.00 … Its row menu offers only History. Its number no longer counts for the duplicate check at this location, but the other location's invoice still does",
+  "where": "PRD Review page 51, 27 Dec",
+  "replaces": "PRD v146 S13-R53 (statuses)",
+  "tests": [
+   "PR-A2-17",
+   "PR-S13-62",
+   "PR-S15-28",
+   "PR-F5-4-28",
+   "PR-F5-4-29"
+  ],
+  "verdict": "CHANGED",
+  "note": "Group 4 drafted the $0.00 and the \"History\" only menu (PR-A2-17) and the number being free again (PR-F5-4-29), so nothing new is drafted here."
+ },
+ {
+  "id": "R69",
+  "statement_in_force": "4 to 6: the PO shows Ordered 6 and Outstanding 6 … After a partial receipt, staff can still change the quantity still to come. It must be more than 0. … Once all of it is received, the quantity on a work order is locked.",
+  "where": "PRD Review page 69, 27 Dec",
+  "replaces": "",
+  "tests": [
+   "PR-A2-34",
+   "PR-F5-5-13",
+   "PR-F5-5-14",
+   "PR-F5-5-15"
+  ],
+  "verdict": "NEW",
+  "note": "Group 1 counts on these three for item 19 (its own copies were dropped). Do not remove them."
+ },
+ {
+  "id": "RT1",
+  "statement_in_force": "OK. The change is intended.",
+  "where": "PRD Review page T1, saved with the other answers",
+  "replaces": "",
+  "tests": [
+   "PR-S13-04"
+  ],
+  "verdict": "COVERED",
+  "note": ""
+ }
+]
