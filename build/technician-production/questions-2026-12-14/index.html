@@ -1,4 +1,4 @@
-<title>Work order and schedule questions</title>
+<title>Sales by Technician questions</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
@@ -151,7 +151,7 @@ summary{cursor:pointer;color:var(--accent);font-weight:500}
 
   function renderHeader(){
     const m=state.meta||{};
-    $('title').textContent = m.title || 'Questions';
+    $('title').textContent = m.title ? m.title + ' questions' : 'Questions';
     document.title = m.title ? m.title + ' questions' : 'Product Owner Questions';
     $('sub').textContent = [m.forWhom ? 'For ' + m.forWhom : '', m.sent ? 'Sent ' + m.sent : '', state.questions.length ? state.questions.length + ' questions' : ''].filter(Boolean).join(' · ');
     $('intro').textContent = m.intro || '';
