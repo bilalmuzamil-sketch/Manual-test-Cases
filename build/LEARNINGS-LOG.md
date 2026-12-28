@@ -1242,3 +1242,9 @@ Approve the line, Complete (window asks tech story, then mileage), Finance tab: 
 
 ## L0116 — 2026-12-28 — Edit Customer: the first press of Save after the page opens can be lost; Part Sales remembers its Status filter for the shared sign-in
 Seen five times: the window stays and nothing is sent; press Save again before calling it a fault. Clearing the Status filter on Part Sales stays cleared for everyone on that sign-in: put it back to Estimate.
+
+## L0117 — 2026-12-28 — An invoice keeps the location's Remit To from the moment it was invoiced
+Changing Settings > Locations > edit icon > Remit To (Save & Close) changes estimates at once, but an invoice already made keeps the old one. Modern pages print Remit Payment To only when another location is picked; legacy pages print it always. So pick it BEFORE invoicing, and restore it after.
+
+## L0118 — 2026-12-28 — A test's text can change after our last check: compare the change date, not only the last line
+The last line says when WE checked; another session may reword the set-up later and leave that line. To find tests not yet verified, read GET /cases/<id>/versions and compare the date of the newest version with the date in the last line.
