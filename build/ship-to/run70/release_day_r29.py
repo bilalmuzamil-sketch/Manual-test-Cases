@@ -35,10 +35,16 @@ def names(k, rx, c):   # old and new number; the new one must be the document of
     o, n = val(B, k, rx), val(A, k, rx); assert o != n and job(c) in n, (k, o, n, job(c)); assert day(A, k) != day(B, k), (k, day(A, k)); return o, n
 def titles(k, rx, c): o, n = names(k, rx, c); return (O + f'{o}, {day(B, k)}', N + f'{n}, {day(A, k)}'), o, n
 short = lambda cm: cm.split('(')[0]
-def money(k, *must): [need(v in A[k]['money'], k, v) for v in must]
+def money(k, *must):   # the amount stands on the page or in a box (a Canadian invoice has its tax in a box, without the $)
+    have = set(A[k]['money']) | {x[1] for x in A[k]['fields']}; [need(v in have or v[1:] in have, k, v) for v in must]
 def need(ok, *t): assert ok, t
 def refund(k, n):   # the rows one refund adds in the customer's list: the same kinds, amounts and states as before
-    pick = lambda D, cm: [re.sub(r'^\d\d/\d\d/\d\d ', '', r).replace(cm, '#') for r in D[k]['rows'] if cm in r]; norm = lambda L: sorted((re.match(r'(Payment|Cheque|Check|Credit Memo)', r).group(1), re.search(r'(.?\$[\d,.]+) (\w+)$', r).group(0).strip()) for r in L); oc = short(next(m.group(0) for r in B[k]['rows'] if (m := re.search(CMR, r)))); a, b = pick(B, oc), pick(A, short(n)); assert len(b) == 3 and norm(a) == norm(b), (k, a, b); return norm(b)
+    pick = lambda D, cm: [re.sub(r'^\d\d/\d\d/\d\d ', '', r).replace(cm, '#') for r in D[k]['rows'] if cm in r]; norm = lambda L: sorted((re.match(r'(Payment|Cheque|Check|Credit Memo)', r).group(1), re.search(r'(.?\$[\d,.]+) (\w+)$', r).group(0).strip()) for r in L); oc = short(next(m.group(0) for r in B[k]['rows'] if (m := re.search(CMR, r)))); a, b = pick(B, oc), pick(A, short(n)); assert len(b) == 3 and norm(a) == norm(b), (k, a, b); return norm(a), norm(b)
+def listed(k, n):   # the picture cuts the Amount column off: the three rows of the refund, as read from the two lists, are written under it
+    a, b = refund(k, n); im = pair(k, O + 'Transaction List', N + 'Transaction List', 1000); h = im.height; m = Image.new('RGB', (im.width, h + 190), 'white'); m.paste(im, (0, 0)); d = ImageDraw.Draw(m); half = im.width // 2 + 26
+    for x, L in ((14, a), (half, b)):
+        d.text((x, h + 12), 'The rows of this refund in the list, with their amount and status:', font=F(20), fill='#111'); [d.text((x + 20, h + 50 + 38 * i), f'{t}: {v}', font=F(22, False), fill='#111') for i, (t, v) in enumerate(L)]
+    return m
 def cheque(k, n): assert any(short(n) in x[1] for x in A[k]['fields']), (k, n); money(k, '$105.00')
 def t40():
     c = '10007840'; k = 'QB1-invoice'; assert not diff(k); addr = lambda D: re.search(r'Billing address .*? CAN Shipping address .*? CAN', D['QB1-customer']['details']).group(0); assert addr(A) == addr(B) and 'Calgary' in addr(A) and '101 Shipping Lane NW, Edmonton' in addr(A), addr(A); T, o, n = titles(k, DOC, c); assert A[k]['shippingBox'] and any('101 Shipping Lane NW' in x[1] for x in A[k]['fields']) and any('Calgary' in x[1] for x in A[k]['fields']); money(k, '$5.00', '$105.00')
@@ -48,8 +54,8 @@ def t44():
 def t41():
     c = '10007841'; k = 'QB2-credit'; cn = diff(k); T, o, n = titles(k, CMR, c); assert not A[k]['shippingBox']; money(k, '$5.00', '$105.00'); fill(c, job(c), {'6.1': (pair(k, *T, 1240), f'Every field of {n} was compared with {o}: billing address only, no shipping address, tax $5.00 and total $105.00 are the same. Only the number and the dates differ.' + con(cn))})
 def cash(c, q, w):   # a cash refund: the three rows in the list, the credit memo, the cheque (Canada) or check (US)
-    k = q + '-credit'; h = f'{q}-{w}'; c1, c2 = diff(k), diff(h); T, o, n = titles(k, CMR, c); refund(q + '-customer', n); cheque(h, n); assert not A[k]['shippingBox'] and not A[h]['shippingBox']; money(k, '$5.00', '$105.00'); so, sn = short(o), short(n)
-    fill(c, job(c), {'7.1': (pair(q + '-customer', O + 'Transaction List', N + 'Transaction List', 1000), f'The refund added the same three rows as before: credit memo {sn} ({job(c)}) -$105.00, a {w} $105.00 and a payment $0.00.'), '8.1': (pair(k, *T, 1240), f'Every field was compared with {so}: the same, apart from the number and the date. No shipping address, tax $5.00, total $105.00.' + con(c1)), '9.1': (pair(h, O + f'refund of {so}', N + f'refund of {sn}', 1240), f'Every field of the {w} was compared with the one for {so}: $105.00 and the same mailing address, no shipping address, no tax.' + con(c2))})
+    k = q + '-credit'; h = f'{q}-{w}'; c1, c2 = diff(k), diff(h); T, o, n = titles(k, CMR, c); cheque(h, n); assert not A[k]['shippingBox'] and not A[h]['shippingBox']; money(k, '$5.00', '$105.00'); so, sn = short(o), short(n)
+    fill(c, job(c), {'7.1': (listed(q + '-customer', n), f'The refund added the same three rows as before: credit memo {sn} ({job(c)}) -$105.00, a {w} $105.00 and a payment $0.00.'), '8.1': (pair(k, *T, 1240), f'Every field was compared with {so}: the same, apart from the number and the date. No shipping address, tax $5.00, total $105.00.' + con(c1)), '9.1': (pair(h, O + f'refund of {so}', N + f'refund of {sn}', 1240), f'Every field of the {w} was compared with the one for {so}: $105.00 and the same mailing address, no shipping address, no tax.' + con(c2))})
 def t42():
     c = '10007842'; k, h = 'QB3-invoice', 'QB3-credit'; c1, c2 = diff(k), diff(h); T1, o1, n1 = titles(k, DOC, c); T2, o2, n2 = titles(h, CMR, c); assert not A[k]['shippingBox'] and not A[h]['shippingBox']; money(k, '$5.00', '$105.00'); money(h, '$5.00', '$105.00')
     fill(c, n1, {'5.1': (pair(k, *T1, 1240), f'Every field of {n1} was compared with {o1}: bill to in San Pablo, no shipping address, sales tax $5.00 and total $105.00 are the same. Only the number and the dates differ.' + con(c1)), '10.1': (pair(h, *T2, 1240), f'Every field of {n2} was compared with {o2}: the same, apart from the number and the date. No shipping address.' + con(c2))})
