@@ -1,11 +1,12 @@
 {
  "S1-R1|Internal Work Orders": {
-  "outcome": "DESIGN-SILENT",
+  "outcome": "AGREES",
   "where": "The design's Reports menu picture draws the state where Internal Work Orders is not listed, which S1-R1 itself allows ('When Internal Work Orders is not listed, ...'); the listed state is cased from the PRD alone.",
   "cases": [
    "S1-01",
    "S1-02"
-  ]
+  ],
+  "ruled": "The six new pictures draw it last in Performance, in the PRD order. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md)."
  },
  "S1-R2|work\\_history": {
   "outcome": "PO-RULED",
@@ -180,7 +181,8 @@
    "D-93"
   ],
   "ruling": "(c) 'All technicians' top row with the shared grey 'N selected' count, no 'Clear selection' (PRD v23 S5-R8) — Chris Ward, question page answers 14 Dec 2026 (po-answers-2026-12-14/CHRIS-ANSWERS-1-13-2026-12-14.md); PRD v23",
-  "case_action": "D-93 C10006479 rewritten and released into run 90"
+  "case_action": "D-93 C10006479 rewritten and released into run 90",
+  "ruled": "PRD v43 S5-R8: the top row reads \"Select all\" and a \"Clear selection\" link sits at the bottom, as drawn. Replaces the ruling of 14 Dec. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md)."
  },
  "S5-R12|punctuation sort order": {
   "outcome": "PO-RULED",
@@ -219,7 +221,7 @@
   "case_action": "D-97 C10006483 rewritten and released into run 90"
  },
  "S5-R2|Custom entry (design of 14 Dec 21:37 UTC)": {
-  "outcome": "DRAFTED-PO-QUESTION 15",
+  "outcome": "PO-RULED question 15",
   "where": "PRD lists Custom, the picture shows a calendar with ten ranges and no Custom. Question 15 drafted 25 Dec, added to the page after the QA lead says yes.",
   "cases": [
    "S5-02",
@@ -229,41 +231,86 @@
    "S8-17",
    "S9-08",
    "S11-16"
-  ]
+  ],
+  "ruled": "Answered by Chris Ward (questions 15 to 20 on \"Sales by Technician questions\"), now in PRD v43. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md)."
  },
  "S5-R8|Clear selection result": {
-  "outcome": "DRAFTED-PO-QUESTION 16",
+  "outcome": "PO-RULED question 16",
   "where": "Neither PRD nor design says what the click does.",
   "cases": [
    "D-100"
-  ]
+  ],
+  "ruled": "Answered by Chris Ward (questions 15 to 20 on \"Sales by Technician questions\"), now in PRD v43. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md)."
  },
  "S11-R10|comma from 1,000 hours": {
-  "outcome": "DRAFTED-PO-QUESTION 17",
+  "outcome": "PO-RULED question 17",
   "where": "Design draws 1,668.56; PRD names only two decimals.",
   "cases": [
    "D-101"
-  ]
+  ],
+  "ruled": "Answered by Chris Ward (questions 15 to 20 on \"Sales by Technician questions\"), now in PRD v43. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md)."
  },
  "S8-R14|Not clocked look in the PDF": {
-  "outcome": "DRAFTED-PO-QUESTION 18",
+  "outcome": "PO-RULED question 18",
   "where": "Design draws plain text; screen tag is small and grey (S10-R6).",
   "cases": [
    "D-26"
-  ]
+  ],
+  "ruled": "Answered by Chris Ward (questions 15 to 20 on \"Sales by Technician questions\"), now in PRD v43. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md)."
  },
  "S4-E11|cannot be made on screen": {
-  "outcome": "DRAFTED-PO-QUESTION 19",
+  "outcome": "PO-RULED question 19",
   "where": "PRD v29 rule; same handling as answer 14 proposed.",
   "cases": [
    "S4-32"
-  ]
+  ],
+  "ruled": "Answered by Chris Ward (questions 15 to 20 on \"Sales by Technician questions\"), now in PRD v43. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md)."
  },
  "S4-R16|part fees before invoicing": {
-  "outcome": "DRAFTED-PO-QUESTION 20",
+  "outcome": "PO-RULED question 20",
   "where": "PRD S4-R16 names discounts only, S4-R17 fees or discounts.",
   "cases": [
    "S4-29"
+  ],
+  "ruled": "Answered by Chris Ward (questions 15 to 20 on \"Sales by Technician questions\"), now in PRD v43. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md)."
+ },
+ "S6-R17|long technician name without three dots": {
+  "outcome": "PRD-WINS",
+  "where": "Pictures fl_rate and o_default draw \"Dennis Hernandez\" past its column; S6-R17 asks for an ellipsis. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md).",
+  "cases": []
+ },
+ "S9|table under the load error": {
+  "outcome": "PO-QUESTION 36 (sent 28 Dec 2026)",
+  "where": "g_load_failed draws an empty table; the PRD speaks only of a server error.",
+  "cases": []
+ },
+ "S5|chips without fill (load failed, busy, no locations)": {
+  "outcome": "PO-RULED question 6",
+  "where": "Same ruling: chips follow every report's shared chip look in each state. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md).",
+  "cases": []
+ },
+ "S7|arrow on a header under the mouse, circled X on the open Labor Rate chip": {
+  "outcome": "DESIGN-IS-THE-SOURCE-FOR-LOOK",
+  "where": "g_busy_export and fl_rate; PRD silent. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md).",
+  "cases": []
+ },
+ "Design only|f_open and e_shared captions against their pictures": {
+  "outcome": "SAMPLE-DATA",
+  "where": "Captions and pictures inside the design differ; no case. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md).",
+  "cases": []
+ },
+ "S11-N5, S11-R13|no picture": {
+  "outcome": "DESIGN-SILENT",
+  "where": "The My Timesheets error text and placeholder are cased from the PRD. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md).",
+  "cases": []
+ },
+ "S9|messages: colour, place, round arrow, three dots": {
+  "outcome": "DESIGN-IS-THE-SOURCE-FOR-LOOK",
+  "where": "The four new boards; PRD silent on the look. Set on 28 Dec 2026 (full-check-2026-12-28/REPORT-F.md).",
+  "cases": [
+   "D-104",
+   "D-105",
+   "D-106"
   ]
  }
 }

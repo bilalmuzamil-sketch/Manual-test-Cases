@@ -142,7 +142,7 @@
     "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
     "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
     "Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name \"TP-S1-15 Organization\" and Work Order Start Number 1, then click Register.",
-    "Open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
+    "Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.",
     "Make its first location: click New Location, fill Name \"TP-S1-15 Location\", Shop Id \"T1\", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.",
     "Change nothing else: nobody has changed any setting for this report in a new organization."
    ],
@@ -17351,7 +17351,7 @@
     "In Work Orders, open work order S2-54998.",
     "Click Complete on \"TP-S4-40 Line 1\".",
     "Type a short text in Tech Story.",
-    "Click Complete Line.",
+    "Click the button at the bottom of the window that completes the line (\"Complete All Lines\" or \"Complete Line\").",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -17415,7 +17415,7 @@
     "In Work Orders, open work order S2-55000.",
     "Click Complete on \"TP-S4-41 Line 1\".",
     "Type a short text in Tech Story.",
-    "Click Complete Line.",
+    "Click the button at the bottom of the window that completes the line (\"Complete All Lines\" or \"Complete Line\").",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -17711,11 +17711,11 @@
     "Click \"Save & close\".",
     "Click Complete on \"TP-S4-44 Line 1 edited\".",
     "Type a short text in Tech Story.",
-    "Click Complete Line.",
+    "Click \"Complete All Lines\".",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
-    "Click the chevron on the \"Unassigned\" row.",
+    "If there is an \"Unassigned\" row, click its chevron.",
     "If there is a \"Deleted technician\" row, click its chevron."
    ],
    "exp": [
@@ -17758,7 +17758,7 @@
    ],
    "tail": [
     "",
-    "What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): the line and its $200.00 are under \"Deleted technician\", not under \"Unassigned\".",
+    "What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): the line and its $200.00 are under \"Deleted technician\", not under \"Unassigned\". There may be no \"Unassigned\" row at all.",
     "1. You see exactly that: mark the test Failed and link SV-15130. Do not report a new defect.",
     "2. It fails in another way: that is a new problem, report it.",
     "3. It passes: the fix is in. Mark it Passed and write in the comment that SV-15130 is fixed on that version.",
@@ -17797,11 +17797,11 @@
     "Close the window with its X.",
     "Click Complete on \"TP-S4-45 Line 1 edited\".",
     "Type a short text in Tech Story.",
-    "Click Complete Line.",
+    "Click \"Complete All Lines\".",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
-    "Click the chevron on the TP-S4-45 Ana row.",
+    "If there is a TP-S4-45 Ana row, click its chevron.",
     "If there is a \"Deleted technician\" row, click its chevron."
    ],
    "exp": [
@@ -17853,7 +17853,7 @@
    ],
    "tail": [
     "",
-    "What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): after \"Save & close\" TP-S4-45 Ana is no longer on the line, and the line and its $200.00 are under \"Deleted technician\".",
+    "What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): after \"Save & close\" TP-S4-45 Ana is no longer on the line (Edit Line may still show the name in step 6), and the line and its $200.00 are under \"Deleted technician\".",
     "1. You see exactly that: mark the test Failed and link SV-15130. Do not report a new defect.",
     "2. It fails in another way: that is a new problem, report it.",
     "3. It passes: the fix is in. Mark it Passed and write in the comment that SV-15130 is fixed on that version.",
@@ -17956,18 +17956,16 @@
     "Have a customer named \"TP-S4-47 Customer\".",
     "Have work order 1 for \"TP-S4-47 Customer\" at this location with two approved lines, \"TP-S4-47 Line 1\" and \"TP-S4-47 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
     "\"TP-S4-47 Line 1\" is assigned to TP-S4-47 Ana and TP-S4-47 Dan, and nobody clocks into it.",
-    "\"TP-S4-47 Line 1\" is marked Complete today. \"TP-S4-47 Line 2\" is not complete, so the work order stays open.",
+    "\"TP-S4-47 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-47 Line 2\" is not complete, so the work order stays open.",
     "After that, the staff record of TP-S4-47 Dan is deleted (Settings → Staff, Delete)."
    ],
    "pics": "",
    "steps": [
     "Open work order 1.",
     "Click the title of \"TP-S4-47 Line 1\".",
-    "Set Status to \"In Progress\".",
+    "Set Status to \"Authorized\".",
     "Click \"Save & close\".",
     "Click Complete on \"TP-S4-47 Line 1\".",
-    "Type a short text in Tech Story.",
-    "Click Complete Line.",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -17981,19 +17979,13 @@
      "The Edit Line window opens."
     ],
     [
-     "Status reads \"In Progress\"."
+     "Status reads \"Authorized\"."
     ],
     [
-     "The window closes and \"TP-S4-47 Line 1\" is In Progress."
+     "The window closes and \"TP-S4-47 Line 1\" reads Approved."
     ],
     [
-     "The \"Tech stories\" window opens."
-    ],
-    [
-     "The text shows."
-    ],
-    [
-     "The window closes and the line reads Complete."
+     "No window opens, because the line already has its tech story. The line reads Complete."
     ],
     [
      "30 seconds have passed."
@@ -18029,21 +18021,19 @@
     "Have a customer named \"TP-S4-48 Customer\".",
     "Have work order 1 for \"TP-S4-48 Customer\" at this location with two approved lines, \"TP-S4-48 Line 1\" and \"TP-S4-48 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
     "\"TP-S4-48 Line 1\" is assigned to TP-S4-48 Ana and TP-S4-48 Dan, and nobody clocks into it.",
-    "\"TP-S4-48 Line 1\" is marked Complete today. \"TP-S4-48 Line 2\" is not complete, so the work order stays open.",
+    "\"TP-S4-48 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-48 Line 2\" is not complete, so the work order stays open.",
     "After that, the staff record of TP-S4-48 Dan is deleted (Settings → Staff, Delete)."
    ],
    "pics": "",
    "steps": [
     "Open work order 1.",
     "Click the title of \"TP-S4-48 Line 1\".",
-    "Set Status to \"In Progress\".",
+    "Set Status to \"Authorized\".",
     "Click \"Save & close\".",
     "Click the title of \"TP-S4-48 Line 1\".",
     "Click the X on \"Deleted technician\".",
     "Click \"Save & close\".",
     "Click Complete on \"TP-S4-48 Line 1\".",
-    "Type a short text in Tech Story.",
-    "Click Complete Line.",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -18058,10 +18048,10 @@
      "The Edit Line window opens."
     ],
     [
-     "Status reads \"In Progress\"."
+     "Status reads \"Authorized\"."
     ],
     [
-     "The window closes and \"TP-S4-48 Line 1\" is In Progress."
+     "The window closes and \"TP-S4-48 Line 1\" reads Approved."
     ],
     [
      "The Edit Line window opens. Under Technicians it shows TP-S4-48 Ana.",
@@ -18074,13 +18064,7 @@
      "The window closes."
     ],
     [
-     "The \"Tech stories\" window opens."
-    ],
-    [
-     "The text shows."
-    ],
-    [
-     "The window closes and the line reads Complete."
+     "No window opens, because the line already has its tech story. The line reads Complete."
     ],
     [
      "30 seconds have passed."
@@ -18119,21 +18103,19 @@
     "Have a customer named \"TP-S4-49 Customer\".",
     "Have work order 1 for \"TP-S4-49 Customer\" at this location with two approved lines, \"TP-S4-49 Line 1\" and \"TP-S4-49 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
     "\"TP-S4-49 Line 1\" is assigned to TP-S4-49 Dan, and nobody clocks into it.",
-    "\"TP-S4-49 Line 1\" is marked Complete today. \"TP-S4-49 Line 2\" is not complete, so the work order stays open.",
+    "\"TP-S4-49 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-49 Line 2\" is not complete, so the work order stays open.",
     "After that, the staff record of TP-S4-49 Dan is deleted (Settings → Staff, Delete)."
    ],
    "pics": "",
    "steps": [
     "Open work order 1.",
     "Click the title of \"TP-S4-49 Line 1\".",
-    "Set Status to \"In Progress\".",
+    "Set Status to \"Authorized\".",
     "Click \"Save & close\".",
     "Click the title of \"TP-S4-49 Line 1\".",
     "Click the X on \"Deleted technician\".",
     "Click \"Save & close\".",
     "Click Complete on \"TP-S4-49 Line 1\".",
-    "Type a short text in Tech Story.",
-    "Click Complete Line.",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -18148,10 +18130,10 @@
      "The Edit Line window opens."
     ],
     [
-     "Status reads \"In Progress\"."
+     "Status reads \"Authorized\"."
     ],
     [
-     "The window closes and \"TP-S4-49 Line 1\" is In Progress."
+     "The window closes and \"TP-S4-49 Line 1\" reads Approved."
     ],
     [
      "The Edit Line window opens.",
@@ -18164,13 +18146,7 @@
      "The window closes."
     ],
     [
-     "The \"Tech stories\" window opens."
-    ],
-    [
-     "The text shows."
-    ],
-    [
-     "The window closes and the line reads Complete."
+     "No window opens, because the line already has its tech story. The line reads Complete."
     ],
     [
      "30 seconds have passed."
@@ -18209,21 +18185,19 @@
     "Have a customer named \"TP-S4-50 Customer\".",
     "Have work order 1 for \"TP-S4-50 Customer\" at this location with two approved lines, \"TP-S4-50 Line 1\" and \"TP-S4-50 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
     "\"TP-S4-50 Line 1\" is assigned to TP-S4-50 Dan, and nobody clocks into it.",
-    "\"TP-S4-50 Line 1\" is marked Complete today. \"TP-S4-50 Line 2\" is not complete, so the work order stays open.",
+    "\"TP-S4-50 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-50 Line 2\" is not complete, so the work order stays open.",
     "After that, the staff record of TP-S4-50 Dan is deleted (Settings → Staff, Delete)."
    ],
    "pics": "",
    "steps": [
     "Open work order 1.",
     "Click the title of \"TP-S4-50 Line 1\".",
-    "Set Status to \"In Progress\".",
+    "Set Status to \"Authorized\".",
     "Click \"Save & close\".",
     "Click the title of \"TP-S4-50 Line 1\".",
     "In \"Add technician\", pick TP-S4-50 Carl.",
     "Click \"Save & close\".",
     "Click Complete on \"TP-S4-50 Line 1\".",
-    "Type a short text in Tech Story.",
-    "Click Complete Line.",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -18237,10 +18211,10 @@
      "The Edit Line window opens."
     ],
     [
-     "Status reads \"In Progress\"."
+     "Status reads \"Authorized\"."
     ],
     [
-     "The window closes and \"TP-S4-50 Line 1\" is In Progress."
+     "The window closes and \"TP-S4-50 Line 1\" reads Approved."
     ],
     [
      "The Edit Line window opens.",
@@ -18253,13 +18227,7 @@
      "The window closes."
     ],
     [
-     "The \"Tech stories\" window opens."
-    ],
-    [
-     "The text shows."
-    ],
-    [
-     "The window closes and the line reads Complete."
+     "No window opens, because the line already has its tech story. The line reads Complete."
     ],
     [
      "30 seconds have passed."
@@ -18295,14 +18263,14 @@
     "Have a customer named \"TP-S4-51 Customer\".",
     "Have work order 1 for \"TP-S4-51 Customer\" at this location with two approved lines, \"TP-S4-51 Line 1\" and \"TP-S4-51 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
     "\"TP-S4-51 Line 1\" is assigned to TP-S4-51 Ana and TP-S4-51 Dan, and nobody clocks into it.",
-    "\"TP-S4-51 Line 1\" is marked Complete today. \"TP-S4-51 Line 2\" is not complete, so the work order stays open.",
+    "\"TP-S4-51 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-51 Line 2\" is not complete, so the work order stays open.",
     "After that, the staff record of TP-S4-51 Dan is deleted (Settings → Staff, Delete)."
    ],
    "pics": "",
    "steps": [
     "Open work order 1.",
     "Click the title of \"TP-S4-51 Line 1\".",
-    "Set Status to \"In Progress\".",
+    "Set Status to \"Authorized\".",
     "Click \"Save & close\".",
     "Click the title of \"TP-S4-51 Line 1\".",
     "Click the X on \"Deleted technician\".",
@@ -18313,8 +18281,6 @@
     "Click the title of \"TP-S4-51 Line 1\".",
     "Close the window with the X in its top right corner.",
     "Click Complete on \"TP-S4-51 Line 1\".",
-    "Type a short text in Tech Story.",
-    "Click Complete Line.",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -18328,10 +18294,10 @@
      "The Edit Line window opens."
     ],
     [
-     "Status reads \"In Progress\"."
+     "Status reads \"Authorized\"."
     ],
     [
-     "The window closes and \"TP-S4-51 Line 1\" is In Progress."
+     "The window closes and \"TP-S4-51 Line 1\" reads Approved."
     ],
     [
      "The Edit Line window opens. It shows \"Deleted technician\" with an X."
@@ -18358,13 +18324,7 @@
      "The window closes."
     ],
     [
-     "The \"Tech stories\" window opens."
-    ],
-    [
-     "The text shows."
-    ],
-    [
-     "The window closes and the line reads Complete."
+     "No window opens, because the line already has its tech story. The line reads Complete."
     ],
     [
      "30 seconds have passed."
@@ -18386,95 +18346,6 @@
    "finding": "A-01",
    "kind": "line",
    "why": ""
-  },
-  "10008402": {
-   "id": 10008402,
-   "key": "S4-52",
-   "title": "Clocked hours of a deleted technician stay theirs after the line is reopened",
-   "refs": "SV-13757, S4-E5c, S4-R1, S4-E4",
-   "pre": [
-    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
-    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
-    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
-    "The records below are put on the test site ready-made, new ones for each run. They cannot be made on the screens: ShopView does not delete a technician who has clock entries.",
-    "Technician \"TP-S4-52 Ana\": active staff member at this location with Time Clock on. A second technician, deleted after the work below.",
-    "Work order 1 for \"TP-S4-52 Customer\" at this location with two approved lines, \"TP-S4-52 Line 1\" and \"TP-S4-52 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
-    "\"TP-S4-52 Line 1\" is assigned to TP-S4-52 Ana and the deleted technician. The deleted technician clocked into it for exactly 1.00 hour today. TP-S4-52 Ana did not clock into it.",
-    "\"TP-S4-52 Line 1\" was marked Complete today, before the technician was deleted. \"TP-S4-52 Line 2\" is not complete, so the work order stays open."
-   ],
-   "pics": "",
-   "steps": [
-    "Open work order 1.",
-    "Click the title of \"TP-S4-52 Line 1\".",
-    "Set Status to \"In Progress\".",
-    "Click \"Save & close\".",
-    "Click the title of \"TP-S4-52 Line 1\".",
-    "Click the X on \"Deleted technician\".",
-    "Click \"Save & close\".",
-    "Click Complete on \"TP-S4-52 Line 1\".",
-    "Type a short text in Tech Story.",
-    "Click Complete Line.",
-    "Wait 30 seconds.",
-    "Click Reports in the top menu.",
-    "Click Technician Production in the Performance group.",
-    "Click the chevron on the \"Deleted technician\" row.",
-    "If there is a TP-S4-52 Ana row, click its chevron."
-   ],
-   "exp": [
-    [
-     "The work order opens with its two lines."
-    ],
-    [
-     "The Edit Line window opens."
-    ],
-    [
-     "Status reads \"In Progress\"."
-    ],
-    [
-     "The window closes and \"TP-S4-52 Line 1\" is In Progress."
-    ],
-    [
-     "The Edit Line window opens. Under Technicians it shows TP-S4-52 Ana.",
-     "It shows \"Deleted technician\" with an X."
-    ],
-    [
-     "\"Deleted technician\" is no longer listed. TP-S4-52 Ana still is."
-    ],
-    [
-     "The window closes."
-    ],
-    [
-     "The \"Tech stories\" window opens."
-    ],
-    [
-     "The text shows."
-    ],
-    [
-     "The window closes and the line reads Complete."
-    ],
-    [
-     "30 seconds have passed."
-    ],
-    [
-     "The Reports menu opens."
-    ],
-    [
-     "There is a \"Deleted technician\" row."
-    ],
-    [
-     "\"TP-S4-52 Line 1\" is listed with Clocked Hrs 1.00, Estimated Hrs 2.00 and Labor Earned $200.00: the whole line."
-    ],
-    [
-     "\"TP-S4-52 Line 1\" is not listed under it."
-    ]
-   ],
-   "tail": [
-    "",
-    "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)"
-   ],
-   "finding": "B-03",
-   "kind": "content",
-   "why": "The old setup deleted a technician who had clocked time, which ShopView refuses, so the record must be ready-made. A missing X no longer passes: the PRD says every deleted technician on a reopened line has one."
   },
   "10008403": {
    "id": 10008403,
@@ -18722,7 +18593,7 @@
     "Switch to the second tab.",
     "Click Complete on \"TP-S8-31 Line 2\".",
     "Type a short text in Tech Story.",
-    "Click Complete Line.",
+    "Click \"Complete All Lines\".",
     "Wait 30 seconds.",
     "Go back to the report tab. Do not reload it.",
     "Click the three dots at the top right of the report.",
@@ -19496,20 +19367,18 @@
     "Have a customer named \"TP-S4-58 Customer\".",
     "Have work order 1 for \"TP-S4-58 Customer\" at this location with two approved lines, \"TP-S4-58 Line 1\" and \"TP-S4-58 Line 2\". Line 1 has Estimated time 3.00 hours, labor $300.00 and no parts. The vehicle on the work order has a VIN.",
     "\"TP-S4-58 Line 1\" is assigned to TP-S4-58 Ana, TP-S4-58 Dan and TP-S4-58 Dee, and nobody clocks into it.",
-    "\"TP-S4-58 Line 1\" is marked Complete today. \"TP-S4-58 Line 2\" is not complete, so the work order stays open.",
+    "\"TP-S4-58 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-58 Line 2\" is not complete, so the work order stays open.",
     "After that, the staff records of TP-S4-58 Dan and TP-S4-58 Dee are deleted (Settings → Staff, Delete)."
    ],
    "steps": [
     "Open work order 1.",
     "Click the title of \"TP-S4-58 Line 1\".",
-    "Set Status to \"In Progress\".",
+    "Set Status to \"Authorized\".",
     "Click \"Save & close\".",
     "Click the title of \"TP-S4-58 Line 1\".",
     "Click the X on one \"Deleted technician\".",
     "Click \"Save & close\".",
     "Click Complete on \"TP-S4-58 Line 1\".",
-    "Type a short text in Tech Story.",
-    "Click Complete Line.",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -19524,10 +19393,10 @@
      "The Edit Line window opens."
     ],
     [
-     "Status reads \"In Progress\"."
+     "Status reads \"Authorized\"."
     ],
     [
-     "The window closes and \"TP-S4-58 Line 1\" is In Progress."
+     "The window closes and \"TP-S4-58 Line 1\" reads Approved."
     ],
     [
      "The Edit Line window opens. Under Technicians it shows TP-S4-58 Ana.",
@@ -19540,13 +19409,7 @@
      "The window closes."
     ],
     [
-     "The \"Tech stories\" window opens."
-    ],
-    [
-     "The text shows."
-    ],
-    [
-     "The window closes and the line reads Complete."
+     "No window opens, because the line already has its tech story. The line reads Complete."
     ],
     [
      "30 seconds have passed."
@@ -19585,21 +19448,19 @@
     "Have a customer named \"TP-S4-59 Customer\".",
     "Have work order 1 for \"TP-S4-59 Customer\" at this location with two approved lines, \"TP-S4-59 Line 1\" and \"TP-S4-59 Line 2\". Line 1 has Estimated time 3.00 hours, labor $300.00 and no parts. The vehicle on the work order has a VIN.",
     "\"TP-S4-59 Line 1\" is assigned to TP-S4-59 Dan, and nobody clocks into it.",
-    "\"TP-S4-59 Line 1\" is marked Complete today. \"TP-S4-59 Line 2\" is not complete, so the work order stays open.",
+    "\"TP-S4-59 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-59 Line 2\" is not complete, so the work order stays open.",
     "After that, the staff record of TP-S4-59 Dan is deleted (Settings → Staff, Delete)."
    ],
    "steps": [
     "Open work order 1.",
     "Click the title of \"TP-S4-59 Line 1\".",
-    "Set Status to \"In Progress\".",
+    "Set Status to \"Authorized\".",
     "Click \"Save & close\".",
     "Click the title of \"TP-S4-59 Line 1\".",
     "In \"Add technician\", pick TP-S4-59 Carl.",
     "Click the X on \"Deleted technician\".",
     "Click \"Save & close\".",
     "Click Complete on \"TP-S4-59 Line 1\".",
-    "Type a short text in Tech Story.",
-    "Click Complete Line.",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -19614,10 +19475,10 @@
      "The Edit Line window opens."
     ],
     [
-     "Status reads \"In Progress\"."
+     "Status reads \"Authorized\"."
     ],
     [
-     "The window closes and \"TP-S4-59 Line 1\" is In Progress."
+     "The window closes and \"TP-S4-59 Line 1\" reads Approved."
     ],
     [
      "The Edit Line window opens.",
@@ -19633,13 +19494,7 @@
      "The window closes."
     ],
     [
-     "The \"Tech stories\" window opens."
-    ],
-    [
-     "The text shows."
-    ],
-    [
-     "The window closes and the line reads Complete."
+     "No window opens, because the line already has its tech story. The line reads Complete."
     ],
     [
      "30 seconds have passed."
@@ -19750,18 +19605,16 @@
     "Have a customer named \"TP-S4-61 Customer\".",
     "Have work order 1 for \"TP-S4-61 Customer\" at this location with two approved lines, \"TP-S4-61 Line 1\" and \"TP-S4-61 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
     "\"TP-S4-61 Line 1\" is assigned to TP-S4-61 Ana, and nobody clocks into it. Nobody is assigned to \"TP-S4-61 Line 2\".",
-    "\"TP-S4-61 Line 1\" is marked Complete today. \"TP-S4-61 Line 2\" is not complete, so the work order stays open."
+    "\"TP-S4-61 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\". \"TP-S4-61 Line 2\" is not complete, so the work order stays open."
    ],
    "steps": [
     "Open work order 1.",
     "Click the title of \"TP-S4-61 Line 1\".",
-    "Set Status to \"In Progress\".",
+    "Set Status to \"Authorized\".",
     "Click the X beside TP-S4-61 Ana under Technicians.",
     "In \"Add technician\", pick TP-S4-61 Ben.",
     "Click \"Save & close\".",
     "Click Complete on \"TP-S4-61 Line 1\".",
-    "Type a short text in Tech Story.",
-    "Click Complete Line.",
     "Wait 30 seconds.",
     "Click Reports in the top menu.",
     "Click Technician Production in the Performance group.",
@@ -19775,7 +19628,7 @@
      "The Edit Line window opens."
     ],
     [
-     "Status reads \"In Progress\"."
+     "Status reads \"Authorized\"."
     ],
     [
      "TP-S4-61 Ana is no longer listed."
@@ -19784,16 +19637,10 @@
      "TP-S4-61 Ben is listed."
     ],
     [
-     "The window closes and \"TP-S4-61 Line 1\" is In Progress."
+     "The window closes and \"TP-S4-61 Line 1\" reads Approved."
     ],
     [
-     "The \"Tech stories\" window opens."
-    ],
-    [
-     "The text shows."
-    ],
-    [
-     "The window closes and the line reads Complete."
+     "No window opens, because the line already has its tech story. The line reads Complete."
     ],
     [
      "30 seconds have passed."

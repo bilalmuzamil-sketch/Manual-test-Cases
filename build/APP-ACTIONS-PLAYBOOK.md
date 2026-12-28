@@ -3434,3 +3434,9 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 - Then set each one's date with `POST /api/inventory/deliveries/change {delivery_id, invoice_number, vendor_id, tax, invoice_date, note}` (snake_case names). Saving again also decides which one is "saved last". Find them with `GET /api/inventory/deliveries?search=`.
 - The date sent shows one day earlier on screen in America/Edmonton (sent 12/25, the list shows Dec 24): write the date the screen shows into the test.
 - `net::ERR_PROXY_CONNECTION_FAILED` in the browser while API calls work: the local bridge has stopped. Run `bash build/testing-tools/ensure_bridge.sh` from the repository's main folder.
+
+### Finished line back to open, and the button that completes a line (28 Dec 2026; seen on sv13755 by the build verification session, labels also in the product code)
+- Reopen a finished line: open Edit Line, set Status to "Authorized", "Save & close". The line then reads Approved. Another line must still be open, so that the work order itself is not Complete.
+- Complete it again: no "Tech stories" window opens, because the line already has its tech story.
+- The button in the "Tech stories" window reads "Complete Line" while other lines stay open, and "Complete All Lines" when it is the work order's last open line.
+- A technician with clocked hours cannot be deleted from Staff.

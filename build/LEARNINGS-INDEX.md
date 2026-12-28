@@ -50,6 +50,8 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Deleting a question's row: find the row again right before, read back after (L-23).
 
 ## Before a TMS write
+- Right before writing, another session may just have edited the same tests (28 Dec 2026, 10 of 339): the version check stops the write; take its text as the base, put only our own part on top (`technician-production/source-check-2026-12-28d/stage2.py`), use its facts in the new tests too.
+- `tms_snapshot_fast.py` with 341 tests takes about 5 minutes: start it in the background, and read the run's own items again just before the write. Five writers side by side update 338 tests in 40 seconds.
 - PO and Receiving: a draft made this month has no TMS number inside it; take it from `build/po-receiving/TMS-ID-MAP.json`, or lists print "CNone".
 - Calls, codes, run entries, endpoint list → `build/tms/TMS-FACTS.md`. Newest write pattern: `build/founder-mode/ship-to/tms-2026-12-23-v38/write.py`.
 - Before changing or adding any test: read the live test and folder right before the write; another session may have done it already (Rule 161, `build/rules/RULES-61-96.md`).

@@ -39,11 +39,19 @@ def body(d):
     return dump(dict(d,pics=pc))
 def ver(cid,b): g=get(cid); bad=[f for f in F if plain(g[f])!=plain(b[f])]; t.log('verify',cid,200,str(bad)); return bad
 os.makedirs(H+'/before',exist_ok=True)
-for i in todo:
-    json.dump(now[i],open(H+f'/before/C{i}.json','w'),ensure_ascii=False); b=body(M['edits'][str(i)])
-    code,x=t.update_case(i,case_payload(template=1,priority=2,type=7,test_layer=1,**b)); m=ver(i,b)
-    if code>=300 or m: sys.exit(f'STOP {i} {code} {m} {x}')
-    done['updated'].append(i); save()
+import threading; lock=threading.Lock(); loc=threading.local(); bad=[]
+def one(i):
+    if bad: return
+    if not hasattr(loc,'t'): loc.t=TMS(log_path=H+'/ops-write-%d.jsonl'%(threading.get_ident()%1000000))
+    b=bodies[i]; code,x=loc.t.update_case(i,case_payload(template=1,priority=2,type=7,test_layer=1,**b)); g=loc.t.case(i); g=g.get('data',g); m=[f for f in F if plain(g[f])!=plain(b[f])]; loc.t.log('verify',i,200,str(m))
+    with lock:
+        if code>=300 or m: bad.append((i,code,m,str(x)[:300]))
+        else: done['updated'].append(i); save()
+for i in todo: json.dump(now[i],open(H+f'/before/C{i}.json','w'),ensure_ascii=False)
+bodies={i:body(M['edits'][str(i)]) for i in todo}   # pictures go up here, one by one
+with ThreadPoolExecutor(5) as ex: list(ex.map(one,todo))
+if bad: sys.exit('STOP '+str(bad))
+print('updated',len(done['updated']),flush=True)
 for d in M['new']:
     if d['key'] in done['created']: continue
     b=body(d); code,x=t.create_case(st['folders'][{'D':'DESIGN'}.get(d['folder'],d['folder'])],case_payload(template=1,priority=2,type=7,test_layer=1,**b))

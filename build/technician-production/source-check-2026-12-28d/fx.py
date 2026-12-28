@@ -2,6 +2,9 @@
 import json,re,html,os
 H=os.path.dirname(os.path.abspath(__file__)); P=os.path.dirname(H)
 LIVE={c['id']:c for c in json.load(open(P+'/full-check-2026-12-28/live-cases.json'))}
+_o=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../tms-2026-12-28d/changed-by-other-session.json')
+BASE=os.environ.get('FX_BASE')
+if os.path.exists(_o) and not BASE: LIVE.update({int(k):v for k,v in json.load(open(_o)).items()})
 KEY={v:k for k,v in json.load(open(P+'/tms-2026-12-14/state.json'))['cases'].items()}
 un=lambda s:html.unescape(s)
 def esc(s): return html.escape(s,quote=False).replace("'",'&#039;').replace('"','&#34;').replace('+','&#43;')
