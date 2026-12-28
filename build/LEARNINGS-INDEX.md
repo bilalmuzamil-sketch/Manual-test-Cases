@@ -11,6 +11,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - Tools can break silently: `build/testing-tools/tool_health_check.py` (L-19). A hidden check result is no check (L-07).
 - What is open: `build/PO-QUESTIONS-OPEN.md`, then the feature's own PROJECT-STATE.md.
 - Before every "Waiting on the PO" list, open the answers of every page in that file, parked features too: 32 PO and Receiving answers sat unread for two days (L-44).
+- Answer pages: compare every answer's own `updatedAt` and text with the saved copy (`build/po-receiving/prd-comments-2026-12-28/answers_diff.py`). A reworded answer does not move the person's `lastAt`: 83 of Ammar's were reworded unseen on 26 and 27 Dec 2026 (L-44).
 - A message or sign-ins outside test case creation: do nothing with them, ask who they were for (L-31, Rule 159).
 
 ## Before writing or changing test cases

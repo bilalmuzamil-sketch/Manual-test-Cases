@@ -1,6 +1,6 @@
 # PO questions waiting for an answer (Rule 132)
 
-Read every sheet's answer column before each report. Remove a row only when the answer is read and acted on.
+Read every sheet's answer column, every answer page (each answer's own save time, not only lastAt) and the PRD's comments (Rule 162) before each report. Remove a row only when the answer is read and acted on.
 
 | Project | Sheet | Questions waiting | Cases held on them | Added |
 |---|---|---|---|---|
