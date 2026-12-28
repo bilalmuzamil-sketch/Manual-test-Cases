@@ -1,6 +1,6 @@
 # Ship To: automated tests for Staging
 
-357 tests of the Ship To feature, one per manual test, each named with its case number (`10005730 · A long Ship To banner …`).
+355 tests of the Ship To feature, one per manual test, each named with its case number (`10005730 · A long Ship To banner …`).
 Manual tests: https://tms.shopview.com/runs/70 · Status page: https://claude.ai/artifact/52j1tUzkUM7ug4M6yp6tUR
 
 ## Start (once per computer)

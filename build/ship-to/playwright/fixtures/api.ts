@@ -28,7 +28,7 @@ export async function call(s: Session, path: string, body?: unknown, method?: st
   // 28 Dec 2026 (Ship To hand-over proof h1, 10005626): after a test that worked as another user, the first call of the next test answered 401 although the
   // permission check before it was right (the session cookie was set twice when switching back). 401 means nothing was done, so any call may be repeated:
   // sign in again in the same browser, once. Not while another user is switched on (the repeat would then run as the admin).
-  if (r.status() === 401 && !(s as any).switched && !(s as any).relogging) { (s as any).relogging = true; try { console.log(`sign-in guard: ${m} ${path} answered 401 — signing in again in the same browser and asking once more`); await relogin(s.ctx); r = await s.ctx.request.fetch(`https://${APIH}${path}`, { method: m, headers, data: body === undefined ? undefined : JSON.stringify(body), ignoreHTTPSErrors: true, timeout: 60_000 }); } finally { (s as any).relogging = false; } }
+  if (r.status() === 401 && !(s as any).switched && !(s as any).relogging) { (s as any).relogging = true; (globalThis as any).__signInLost = true; try { console.log(`sign-in guard: ${m} ${path} answered 401 — signing in again in the same browser and asking once more`); await relogin(s.ctx); r = await s.ctx.request.fetch(`https://${APIH}${path}`, { method: m, headers, data: body === undefined ? undefined : JSON.stringify(body), ignoreHTTPSErrors: true, timeout: 60_000 }); } finally { (s as any).relogging = false; } }
   const t = await r.text(); let j: any = null; try { j = JSON.parse(t); } catch { j = t.slice(0, 300); }
   return { status: r.status(), j };
 }
@@ -123,7 +123,12 @@ export async function reverseInvoice(s: Session, invoice_id: string) { return ok
 export async function fixedLine(s: Session, id: string, amt: string, status = 'authorized') {
   return ok(await call(s, '/api/work-orders/lines/create', { work_order_id: id, line_name: 'ZZAUTOTEST fixed ' + amt, description: 'ZZAUTOTEST fixed ' + amt, time_estimate: '0', tech_time: '0', status, is_authorized_to_repair: true, is_diagnosis: false, is_parts_required_are_authorized: false, is_warranty: false, tech_story: '', fixed_line_total: amt, fixed_line_labor_price: amt, fixed_line_parts_price: '0', assigned_techs: [], another: false }), 'fixed line');
 }
-export async function completeLines(s: Session, id: string) {
+// 28 Dec 2026 (Ship To hand-over run 1, 10005728): once in ~600 set-ups the lines were not all complete yet when the work order was completed ("Cannot complete
+// work order with incomplete lines"): the answers of the line calls were not looked at. Read the lines again and complete what is left, up to three rounds.
+export async function completeLines(s: Session, id: string): Promise<{ status: number; j: any }> {
+  for (let round = 0; ; round++) { try { return await completeOnce(s, id); } catch (e) { if (round >= 2 || !/incomplete lines/i.test(String(e))) throw e; console.log(`complete ${id}: a line was not complete yet — reading the lines again (${round + 2}/3)`); await new Promise((f) => setTimeout(f, 2500)); } }
+}
+async function completeOnce(s: Session, id: string): Promise<{ status: number; j: any }> {
   const L: any[] = (await call(s, '/api/work-orders/lines/' + id)).j?.data?.collection || [];
   for (const l of L) { await call(s, '/api/work-orders/lines/change-story', { line_id: l.line_id, tech_story: process.env.BT_STORY || 'ZZAUTOTEST', work_order_id: id }); await call(s, '/api/work-orders/lines/change-status', { line_id: l.line_id, work_order_id: id, status: 'complete' }); }
   // 18 Dec 2026 (hand-over proof headed2-07, 10000734): the connection was reset while this answer was on its way (HTTP 502 "read
