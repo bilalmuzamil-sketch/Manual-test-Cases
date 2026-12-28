@@ -80,7 +80,7 @@ def one(d):
     for k0, v0 in EXTRA.items():
         if any(n.startswith(k0) for n in j.get('notes', [])): body.append('- Note: ' + v0)
     PREP = {'10005698': 'the work order a developer prepared for this test was used: S13430-20950 of "Test-SV-13430 Shop A". The new work order is S13430-25954; its Ship To is "Test-SV-13430 Hint", as on the paid one, and not the customer\'s default "Test-SV-13430 Yard".', '10006539': 'the work order a developer prepared for this test was used: S13430-21557 of "Test-SV-13430 S27 Shop", with the Ship To "Test-SV-13430 S27 Job Site" and the deleted tax "Test-SV-13430 S27 Gone". The new work order is S13430-25955. Its tax line reads "GST (5%)"; the new line costs nothing, so the amount is $0.00.'}
-    if cid in PREP: body = [b for b in body if not b.startswith('- Names on the screenshots')] + ['- Note: ' + PREP[cid]]
+    if cid in PREP and not STG: body = [b for b in body if not b.startswith('- Names on the screenshots')] + ['- Note: ' + PREP[cid]]
     XN = f'{H}/extra_notes{"-staging" if STG else ""}.json'; body += ['- Note: ' + n for n in json.load(open(XN)).get(cid, [])] if os.path.exists(XN) else []  # notes true for one test only
     txt = '\n'.join(body); open(f'{RES}/{cid}.txt', 'w').write(txt + '\n')
     sys.path.insert(0, f'{ROOT}/build/testing-tools'); import new_qa_gate; why = new_qa_gate.check(cid, txt, j.get('notes', []))  # Rule 171: a new tester must pass it too

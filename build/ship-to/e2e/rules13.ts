@@ -1,11 +1,13 @@
 // rules13.ts — section 13 (QuickBooks). ShopView's side of every test is done and checked here; each "In QuickBooks …" step is left to be read in QuickBooks with a live sign-in.
 // What was made is written to run70/qb-prepared.json (work order, invoice, credit, amounts, whether ShopView's own list of unsent items holds it).
-import fs from 'node:fs'; import * as H from './st.js'; import { X, first, finals, tTitle } from './engine.js'; import { ci, payCash, fin, tabTo } from './rules05.js';
+import fs from 'node:fs'; import * as H from './st.js'; import { X, first, finals, tTitle, makeCustomer } from './engine.js'; import { ci, payCash, fin, tabTo } from './rules05.js';
 import { buildJob } from './jobs.js'; import { issueCredit } from '../../bill-to/e2e/fixtures/parts.js';
 const { expect } = H; const norm = H.norm; const Q = '["“]([^"”]+)["”]'; const OUT = /staging/.test(process.env.BT_APP || '') ? '/home/user/Manual-test-Cases/build/ship-to/stg/qb-prepared-staging.json' : '/home/user/Manual-test-Cases/build/ship-to/run70/qb-prepared.json';
 const P = (r: RegExp, f: (x: X, m: RegExpMatchArray, n: number) => Promise<unknown>) => first.P.push([r, f]); const S = (r: RegExp, f: (x: X, m: RegExpMatchArray, n: number) => Promise<unknown>) => first.S.push([r, f]); const E = (r: RegExp, f: (x: X, m: RegExpMatchArray, n: number) => Promise<unknown>) => first.E.push([r, f]);
 const integ = async (x: X) => (await H.call(x.s, '/api/bookkeeping/integration')).j?.data || {};
 P(/^Work at a location in (?:Canada|the United States) that is connected to/, async (x, m) => { const d = await integ(x); const n = (d.options?.taxes || []).map((t: any) => t.name); expect(n.length, 'this location is connected to QuickBooks').toBeGreaterThan(0); expect(n.includes('GST'), 'the right country').toBe(/Canada/.test(m[0])); x.vars.qb = true; });
+/* 28 Dec 2026: this sentence puts words between "its own address" and the address (10007835), so the customer was made with an address in British Columbia instead of the one the test names */
+P(new RegExp(`^(Have a customer created for this test, ${Q}), with its own address, in the same state as the QuickBooks company's own address \\([A-Z][a-z ]+\\), (\\d.*)$`), async (x, m) => makeCustomer(x, `${m[1]}, whose own address is ${m[3]}`, m[2]));
 P(/^Work at a location that is not connected to QuickBooks/, async (x) => { expect(((await integ(x)).options?.taxes || []).length, 'not connected').toBe(0); });
 P(/^(?:That QuickBooks company has Automated|The QuickBooks company's own address|\w+ is a state where that QuickBooks company|Nobody else may send invoices to that QuickBooks|QuickBooks does not show a shipping address)/, async (x) => { x.notes.push('QuickBooks precondition: to be read in QuickBooks'); });
 /** Match one ShopView tax to a QuickBooks tax the way Settings → QuickBooks saves it: every row as it stands, only this one changed. */
