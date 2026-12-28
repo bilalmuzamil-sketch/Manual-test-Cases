@@ -152,3 +152,11 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 - Sixth list being worked out (`sixth-list-2026-12-28/`, BRIEF.md, three workers, out/). Nothing written to TMS; ask first.
 - 15 questions still open on "Fast POs PRD Review" (keys q21, q29, q34, q40, q65, q104 to q113).
 
+
+## Sixth list, from Ammar's 36 answers of 28 Dec 2026 (READY, waiting for the QA lead's yes; nothing written to TMS)
+- `sixth-list-2026-12-28/`: `merge.py` -> `SIXTH-LIST.json` (85 changed, 132 new, 0 removed), `gate.py` passes, notes per part in `out/NOTES-*.md`.
+- 14 tests come off HOLD. 31 tests go on HOLD for SV-14295 (Board Backlog, not built): 26 where a sell price, 5 where a missing description decides Requested or Quoted.
+- SV-14295 settles one point: parts already on a work order keep their status on release day.
+- A work order has only one open PO today. It gets a second one after the first is received in full. PR-F6-1-31 uses that; it needs one staging record before the deployment.
+- Proposed new PO questions (ask before adding): typing a missing part number on the bulk receive page; quantity 0 there; a report row that adds up a known and a missing cost.
+- When writing: keep the extra block (pictures, Before files) that stands below the preconditions in the live test.

@@ -1,0 +1,841 @@
+[
+ {
+  "id": "Q129",
+  "statements": [
+   {
+    "text": "Save shows \"Couldn't save.\" with Try Again (S1-R21), with no new message.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-01"
+    ],
+    "note": "Also covered for the bar's Save by PR-S1-80 step 12 and for the Save Changes prompt by PR-S1-107 step 11. One row's own Save was missing."
+   },
+   {
+    "text": "The part is gone from the list after the page is refreshed.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-01"
+    ],
+    "note": "Steps 10 to 13."
+   },
+   {
+    "text": "\"This part changed. Refresh to see the latest details. Your entries will be kept.\" isn't used here",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-01"
+    ],
+    "note": "Step 8."
+   }
+  ]
+ },
+ {
+  "id": "Q130",
+  "statements": [
+   {
+    "text": "Remove Item is greyed out on the last line of a PO that has a vendor invoice, with the tooltip",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F5-2-09"
+    ],
+    "note": "The live test still clicked Remove Item and confirmed."
+   },
+   {
+    "text": "a small change from today, where the confirmation opens first",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F5-2-09"
+    ],
+    "note": "Step 2: no confirmation opens."
+   }
+  ]
+ },
+ {
+  "id": "Q134",
+  "statements": [
+   {
+    "text": "A part can't be moved to a job that already exists.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-03"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Only today's \"Split work order\" moves it, with its line, to a new work order.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S7-09",
+     "PR-S15-10"
+    ],
+    "note": "PR-S7-09 steps 3 to 7, PR-S15-10 steps 2 to 6."
+   },
+   {
+    "text": "A received part keeps its original PO and vendor invoice",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S7-09",
+     "PR-S15-10"
+    ],
+    "note": "PR-S7-09 steps 7 to 10."
+   },
+   {
+    "text": "A work order that is invoiced, paid or closed can't be split, as today.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-02"
+    ],
+    "note": "The PRD and the answer do not say how the app stops it, so the test accepts any way that makes no new work order."
+   },
+   {
+    "text": "Splitting one supplier line between a job and stock stays: staff change Qty Received on the two rows in Receive Parts",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-82",
+     "PR-TP-B-18"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Engineering only needs to check that the plan's word \"reassign\" doesn't add another move.",
+    "verdict": "NOT-BY-HAND",
+    "tests": [],
+    "note": "A check of the technical plan by engineering. PR-F6-1-03 shows on screen that no such action is offered."
+   }
+  ]
+ },
+ {
+  "id": "Q135",
+  "statements": [
+   {
+    "text": "an ordered part stays Awaiting … when its line loses approval",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S1-16"
+    ],
+    "note": "Step 3 and the Receive tab steps."
+   },
+   {
+    "text": "an ordered part stays … Receive Later … when its line loses approval",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-05"
+    ],
+    "note": ""
+   },
+   {
+    "text": "an ordered part … when its line … is declined: stays Awaiting and can still be received",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-04"
+    ],
+    "note": "PR-S5-61 checks the PO only. PR-S9-11 receives a part whose line needs approval again."
+   },
+   {
+    "text": "stays on its PO when its line loses approval or is declined",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S5-61"
+    ],
+    "note": "Steps 3 and 4 (declined). PR-F6-1-05 step 8 adds the line that lost approval."
+   },
+   {
+    "text": "SV-14135 is live",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S4-07",
+     "PR-S5-27"
+    ],
+    "note": "Order on a Complete line. See also R q103."
+   },
+   {
+    "text": "Until it is in, hold the tests where a part is Requested or Quoted because of its sell price.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S1-10",
+     "PR-S1-70",
+     "PR-S1-71",
+     "PR-S1-72",
+     "PR-S1-73",
+     "PR-S1-74",
+     "PR-S1-75",
+     "PR-S1-76",
+     "PR-S1-77",
+     "PR-S1-78",
+     "PR-S1-79",
+     "PR-S1-80",
+     "PR-S1-81",
+     "PR-S1-82",
+     "PR-S1-140",
+     "PR-A2-05",
+     "PR-A2-06",
+     "PR-A2-10",
+     "PR-F5-1-11",
+     "PR-F5-1-12",
+     "PR-F5-1-35",
+     "PR-F5-6-04",
+     "PR-S14-44",
+     "PR-D-26",
+     "PR-S1-133",
+     "PR-TP-D-06"
+    ],
+    "note": "26 tests get the automation line \"AUTOMATION: HOLD - waiting for SV-14295 …\"."
+   },
+   {
+    "text": "(same sentence) tests where the sell price only served to set up a Requested or Quoted part",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S1-11",
+     "PR-S1-17",
+     "PR-S1-83",
+     "PR-S1-84",
+     "PR-S2-47",
+     "PR-S2-60",
+     "PR-TP-A-02",
+     "PR-TP-A-05",
+     "PR-F5-3-11",
+     "PR-INV-098",
+     "PR-D-05",
+     "PR-D-17",
+     "PR-D-96",
+     "PR-S5-22",
+     "PR-S5-46",
+     "PR-S5-23",
+     "PR-S5-45"
+    ],
+    "note": "17 tests: the set-up now gives the part the same status with and without SV-14295, so they need no hold."
+   },
+   {
+    "text": "after … Remove Item, a part on a line that isn't approved goes back to Requested or Quoted, not Auth To Order",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S5-22",
+     "PR-S5-23"
+    ],
+    "note": "Both get a set-up that does not depend on SV-14295. Undo Placement: PR-S5-45 and PR-S5-46."
+   },
+   {
+    "text": "after Delete PO …, a part on a line that isn't approved goes back to Requested or Quoted, not Auth To Order",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-06"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q139",
+  "statements": [
+   {
+    "text": "The line counts as 1 in the message: \"1 unreceived line will be removed. Received lines and their vendor invoices stay.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-07"
+    ],
+    "note": "PR-S5-36 covers lines with nothing received."
+   },
+   {
+    "text": "PO detail shows Ordered 10, Received 6, Cancelled 4 and Outstanding 0; the line and its vendor invoice stay",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-07"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the 4 go to Auth To Order as their own row, and the 6 stay Received",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-07"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Delete PO shows no tick box.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-07"
+    ],
+    "note": "Step 2."
+   },
+   {
+    "text": "If the job doesn't need the 4, staff delete that row from the job.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-12"
+    ],
+    "note": ""
+   },
+   {
+    "text": "With Require Ordering Parts off, the 4 go to Receive on no PO, with no Order button.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-09"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If the job line isn't approved, S1-R29 decides the tab",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-10"
+    ],
+    "note": "After 6 units are received the part has a cost and a price, so only the Quoted outcome can be set up by hand. PR-F6-1-06 has the Requested outcome for a line with nothing received."
+   },
+   {
+    "text": "On a stock PO, the 4 are cancelled and go to no tab.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-11"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the PO shows Fulfilled and leaves the Purchase Orders list. Search still finds it.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-08"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The PO's History records the deletion and the 4 cancelled, with who and when.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-08"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q140",
+  "statements": [
+   {
+    "text": "Work order, Cost: read-only when it is filled in, with the note",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-13"
+    ],
+    "note": "Receive Parts: PR-S9-27."
+   },
+   {
+    "text": "Work order: a missing or $0.00 cost can still be typed",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-14"
+    ],
+    "note": "Receive Parts: PR-S9-29."
+   },
+   {
+    "text": "Work order, Sell Price: read-only. A part that has a price keeps it. If it has no price, its first cost fills it in",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-13",
+     "PR-F6-1-14"
+    ],
+    "note": "Receive Parts: PR-S9-29, PR-S9-30."
+   },
+   {
+    "text": "Part sale, Cost: can be edited. Sell Price: read-only.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-15"
+    ],
+    "note": "Receive Parts: PR-S9-32."
+   },
+   {
+    "text": "a vendor that is already filled in is read-only, with the tooltip \"Locked: this part is already invoiced or paid\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-16"
+    ],
+    "note": "No live test changes the vendor of a part on an invoiced job, so none became untrue."
+   },
+   {
+    "text": "This is also the rule in Receive Parts.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-17"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A part with Vendor Missing can still get its vendor with Assign Vendor.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-18"
+    ],
+    "note": "On the row (work order) and in Receive Parts (part sale)."
+   },
+   {
+    "text": "after a full credit for the wrong vendor: staff choose the right vendor in Receive Parts",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-20"
+    ],
+    "note": "PR-S13-100 covers a job that is not invoiced."
+   },
+   {
+    "text": "Two kinds of part keep an editable cost … Their sell price stays read-only.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-19"
+    ],
+    "note": "In Receive Parts: PR-S9-31, PR-S13-124, PR-S5-15."
+   },
+   {
+    "text": "The issued invoice and its payments never change.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-14",
+     "PR-F6-1-15",
+     "PR-F6-1-19",
+     "PR-F6-1-20"
+    ],
+    "note": "Also PR-S9-27 to PR-S9-32."
+   }
+  ]
+ },
+ {
+  "id": "Q146",
+  "statements": [
+   {
+    "text": "\"Phoned in at\" takes a date and a time",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S4-12",
+     "PR-S3-50"
+    ],
+    "note": "Both typed 09:00, which fails when the test is run before 09:00."
+   },
+   {
+    "text": "in the location's time zone. It starts on now",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-23"
+    ],
+    "note": ""
+   },
+   {
+    "text": "staff can change it to an earlier day",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-21"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A date or time in the future can't be saved.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-22"
+    ],
+    "note": ""
+   },
+   {
+    "text": "on the same day …, the text stays as in the PRD: \"Phoned in at 09:00, recorded 12:14 by Dana Wells\"",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S4-17"
+    ],
+    "note": "Step 2."
+   },
+   {
+    "text": "on another day, both dates show too, on the PO, in its history and in the Parts Missing window",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-21"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The exact date format isn't a pass or fail point.",
+    "verdict": "NOT-BY-HAND",
+    "tests": [],
+    "note": "A testing note. PR-F6-1-21 names no format."
+   },
+   {
+    "text": "The Overdue clock still starts when staff record the order, not at the time of the call",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-24"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q152",
+  "statements": [
+   {
+    "text": "The column shows \"1 Part Waiting\". The link opens Receive Parts with the hose listed, and its PO shows a dash. The hose is ticked if it has a vendor.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-25"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If its vendor is missing, it is listed unticked with Assign Vendor.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-26"
+    ],
+    "note": "On a PO: PR-F5-2-16."
+   },
+   {
+    "text": "one part on a PO and one on no PO shows \"2 Parts Waiting\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-27"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The dash shows only when nothing is waiting.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S12-01",
+     "PR-INV-054"
+    ],
+    "note": "Both gave \"no PO\" as the reason for the dash."
+   },
+   {
+    "text": "Parts still on Requested or Auth To Order don't count, as today.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S12-01"
+    ],
+    "note": "New work order \"WO Not Ordered\"."
+   },
+   {
+    "text": "The same applies in Tech View. Staff who can't receive … see the same text, not a link.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-28"
+    ],
+    "note": "Parts on a PO: PR-S12-01 step 4, PR-S12-02, PR-INV-054-2."
+   }
+  ]
+ },
+ {
+  "id": "R q44",
+  "statements": [
+   {
+    "text": "The part goes on the job's existing PO … whether staff choose Save & Close …",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-A-15"
+    ],
+    "note": "Steps 8 to 10."
+   },
+   {
+    "text": "… or Save as Draft. It keeps that PO's number. As a new vendor order on it",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-29"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Stock on the same New PO goes on one inventory PO. … the message shows once for each PO, with its number.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-A-14",
+     "PR-F5-2-22"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A work order that already had several POs at release: the part goes on its most recently created PO",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-31"
+    ],
+    "note": "PR-S15-S17 and PR-S15-S18 cover \"Order\" on the work order. New PO was missing. Needs a staging \"before\" record."
+   },
+   {
+    "text": "A reserved PO already marked Placed after a phone order keeps its number and the part goes on it",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S3-47"
+    ],
+    "note": ""
+   },
+   {
+    "text": "so the job can list two POs",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-30"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "R q78",
+  "statements": [
+   {
+    "text": "Keep today's question \"Turn off Require Ordering Parts?\" with Turn off and Cancel. Nothing changes until staff choose Turn off.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-A-01",
+     "PR-TP-A-05"
+    ],
+    "note": "PR-TP-A-01 steps 3 and 4, PR-TP-A-05 steps 3 and 4."
+   },
+   {
+    "text": "\"Approved work-order parts and authorized part-sale parts … Their Overdue clock starts today.\" replaces \"Parts already on a work order keep the state they are in.\"",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-A-01"
+    ],
+    "note": "Step 3."
+   },
+   {
+    "text": "\"[N] parts at this location are affected …\" counts only the parts that will move. \"No record is changed by this switch.\" is dropped.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-A-02"
+    ],
+    "note": "Step 3."
+   },
+   {
+    "text": "The design's one-line \"is now off\" message isn't used.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-TP-A-04"
+    ],
+    "note": "Step 4 now checks it."
+   },
+   {
+    "text": "Turning the setting on keeps today's text.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-A-03"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "R q94",
+  "statements": [
+   {
+    "text": "On a job's PO, Destination starts as Inventory. This job: the part goes on this PO.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S2-20"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Another job: the part goes on that job's own PO, using the existing one if there is one.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-A-16"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Inventory: each save puts the stock on a new inventory PO with that order's vendor",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-A-18",
+     "PR-F5-1-02"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A work order is offered only if it has an Approved line, and a part sale only if it is authorized.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-4-40",
+     "PR-S2-24",
+     "PR-F5-1-38"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Staff also need that job's ordering permission. Without it, they can choose only Inventory.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-32"
+    ],
+    "note": "On an inventory PO: PR-F5-3-23."
+   },
+   {
+    "text": "On an inventory PO, stock goes on that same PO.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S3-41"
+    ],
+    "note": "Step 6."
+   }
+  ]
+ },
+ {
+  "id": "R q100",
+  "statements": [
+   {
+    "text": "The part stays on Auth To Order … until someone orders and receives it",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-33"
+    ],
+    "note": "Step 3. PR-S5-14 orders such a part."
+   },
+   {
+    "text": "(or on Receive with Require Ordering Parts off)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-34"
+    ],
+    "note": "Step 3."
+   },
+   {
+    "text": "reverse the payment and the invoice … then delete the part from the job, and it leaves Tasks",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-33"
+    ],
+    "note": ""
+   },
+   {
+    "text": "or reopen a closed job, then delete the part",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-34"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Before the job is invoiced, staff untick \"The job still needs these\" or delete the part",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S5-12",
+     "PR-S5-13",
+     "PR-A2-20"
+    ],
+    "note": ""
+   },
+   {
+    "text": "that is for jobs that aren't invoiced, paid or closed",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-2-12"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "R q101",
+  "statements": [
+   {
+    "text": "it leaves Purchase Orders, Drafts and the Receive tab. It isn't deleted. It shows Fulfilled, not Parts Missing, and still opens from search and from its vendor invoice",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F5-4-26",
+     "PR-F5-4-27"
+    ],
+    "note": "Both expected the empty PO to stay listed with Parts Missing."
+   },
+   {
+    "text": "If a part is added to it later, the PO is listed again",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-35"
+    ],
+    "note": ""
+   },
+   {
+    "text": "a PO placed by a phone order stays listed with Parts Missing until Order Details Complete",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-36"
+    ],
+    "note": "The test stops before Order Details Complete, because that button is greyed out while the PO has no saved part (PR-S4-29)."
+   },
+   {
+    "text": "The rest of those answers stays the same.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-2-06",
+     "PR-F5-2-10",
+     "PR-S3-40",
+     "PR-A2-17",
+     "PR-F5-4-28",
+     "PR-F5-4-29"
+    ],
+    "note": "Read again: all still true."
+   }
+  ]
+ },
+ {
+  "id": "R q103",
+  "statements": [
+   {
+    "text": "It works on an Approved or a Complete line",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S4-07",
+     "PR-INV-098"
+    ],
+    "note": ""
+   },
+   {
+    "text": "also when the whole work order is Complete. Ordering doesn't reopen the line or the work order.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-37"
+    ],
+    "note": "PR-S5-27 orders from Tasks only and does not look at the status after."
+   },
+   {
+    "text": "It stops once the work order is invoiced, paid or closed.",
+    "verdict": "NOT-BY-HAND",
+    "tests": [],
+    "note": "Completing a work order orders every unordered vendor part and parts can't be added after invoicing, so the only unordered parts on such a job are the ones S5-R24 lets staff order."
+   },
+   {
+    "text": "The only exception is the parts S5-R24 names … Order still places those.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S5-14",
+     "PR-S5-27"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the same for the part's own Order button, the bulk bar's Order and Order on Tasks",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F6-1-37"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The Complete wizard and completing a work order still order parts",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-INV-099",
+     "PR-INV-100",
+     "PR-S1-15"
+    ],
+    "note": ""
+   },
+   {
+    "text": "With Require Ordering Parts off, these parts go to Receive instead and have no Order button",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S5-63",
+     "PR-F5-1-45",
+     "PR-A2-09"
+    ],
+    "note": ""
+   }
+  ]
+ }
+]
