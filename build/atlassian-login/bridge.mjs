@@ -23,6 +23,15 @@ const inner = https.createServer({ key, cert }, async (req, res) => {
   headers.host = host;
   try {
     const r = await fetch(url, { method: req.method, headers, body, redirect: 'manual' });
+    // Live streams (server-sent events) never end: pass each piece on as it arrives. Before 28 Dec 2026 this waited
+    // for the whole answer, so no live update ever reached the test browser (SV-15104).
+    if (/event-stream/i.test(r.headers.get('content-type') || '')) {
+      const h = {}; r.headers.forEach((v, k) => { if (!['content-encoding', 'transfer-encoding', 'connection', 'content-length', 'set-cookie'].includes(k.toLowerCase())) h[k] = v; });
+      res.writeHead(r.status, h); res.flushHeaders();
+      const rd = r.body.getReader(); res.on('close', () => rd.cancel().catch(() => {}));
+      for (;;) { const { done, value } = await rd.read(); if (done) break; res.write(Buffer.from(value)); }
+      res.end(); return;
+    }
     const buf = Buffer.from(await r.arrayBuffer());
     const out = {};
     r.headers.forEach((v, k) => {

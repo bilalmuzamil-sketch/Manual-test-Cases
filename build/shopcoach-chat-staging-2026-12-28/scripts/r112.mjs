@@ -1,0 +1,1 @@
+import {boot,run,W,names} from './cl.mjs'; const s=await boot(); await run([['D final '+W[107].n,async()=>{ const o=await s.tab(107); await o.p.screenshot({path:'r112.png'}); return [(await o.txt()).slice(-900)]; }]]); process.exit(0);

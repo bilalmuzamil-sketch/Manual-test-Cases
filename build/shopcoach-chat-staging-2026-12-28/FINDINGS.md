@@ -51,4 +51,25 @@ Also passed on 8ce4030: a line added by hand while a plan is open is listed firs
 Not checked: On Hold work orders (the server refuses that status name and the status badge opens no menu).
 Left on staging: ZZAUTOTEST work orders up to S2-66831; customer "ZZAUTOTEST ShopCoach check" with one work order in Test 001 and in AB; inspection on S2-65659; the test role ends without the chat permission, as before.
 
-**SV-15104 re-checked on 8ce4030** after Mudassir's comment 84998 (two tabs updated live for him): still happens for me in two tabs and in two browsers. My test browser buffers nothing: a direct connection to mercure.staging.shopview.com got no event while a message was sent, and the stored history (Last-Event-ID: earliest) has 1,000 events for my notifications and 0 for `/shopcoach/work-orders/<id>`. The page refetches only when the connection drops and returns. Comment added to the ticket.
+**SV-15104 re-checked on 8ce4030** after Mudassir's comment 84998 (two tabs updated live for him): still happens for me in two tabs and in two browsers. (CORRECTED below: my test browser DID hold back live streams, so its screen result proved nothing; only the direct check counts.) A direct connection to mercure.staging.shopview.com got no event while a message was sent, and the stored history (Last-Event-ID: earliest) has 1,000 events for my notifications and 0 for `/shopcoach/work-orders/<id>`. The page refetches only when the connection drops and returns. Comment added to the ticket.
+
+## Fourth round (28 Dec 2026, 14:30 to 15:10 UTC, v26.52.4-8ce4030)
+Recall: shopcoach live updates, change asset -> used playbook BY ("Live updates don't work").
+
+**My open bugs, re-checked on 8ce4030: all still happen.**
+| Ticket | Result |
+|---|---|
+| SV-15096 | S2-69665: same diagnosis twice, Add 2 Lines (3.5 h). S2-69675 built it twice as well. S2-69674 asked nothing (SV-15092) |
+| SV-15104 | Second tab (S2-67650) and Technician (S2-67690): no message, no draft. QuickBooks events did reach the same page. Catches up after the connection drops and returns. Likely SV-15115 (missing events secret). Comment 85044 corrected |
+| SV-15105 | S2-67716: 4.37 h typed, back to 1.0 h after "also replace the horn relay" |
+| SV-15106 | S2-66827: Estimated 3.0, Tech stayed 2.5 |
+| SV-15107 | S2-67741: part_number empty, vendor, $0 |
+| SV-15108 | S2-67690: start screen shown 0.7 to 0.9 s, 3 of 3 |
+| SV-15124 | filed and seen on this version |
+
+**My mistake:** `build/atlassian-login/bridge.mjs` waited for a whole answer before passing it on, so live streams never reached my test browser. The on-screen evidence first given for SV-15104 was therefore invalid. Fixed (streams are passed through) and re-tested; the bug is real.
+
+**Filed: SV-15133** a plan made for one truck is added without warning after the asset is changed (S2-69698, 69697, 69696). Customer change: no message either, but the labor rate follows the new customer (HD Fleet Rate, same as New Line proposes).
+
+Passed: added line deleted, then the same job asked again (new draft, the "Show on the work order" link is gone); trailer and reefer jobs; small talk gets a polite refusal; "Max 1 hour" on a diagnosis is kept.
+Asked the QA lead, not filed: an hour limit on a repair is ignored without a word (S2-69677, 69695, 69696: 8.25, 7.5 and 6.5 h against 2, 2 and 1 h). The help document says to check the total yourself.
