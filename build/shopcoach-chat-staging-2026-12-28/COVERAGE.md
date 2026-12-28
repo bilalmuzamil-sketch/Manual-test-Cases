@@ -45,7 +45,7 @@ Status: DONE (seen on screen), BUG (key), OPEN (not run yet), EXTERNAL (can't be
 | A38 | Double click Add | DONE: double click adds once (S2-73017) | |
 | A39 | On Hold and other statuses | DONE: there is no On Hold status; every other status checked | |
 | A40 | Second location (Lethbridge) | DONE: Lethbridge and US Location | |
-| A41 | Live updates | BUG SV-15104, waits for SV-15115 (Code Review) | |
+| A41 | Live updates | BUG SV-15104: still happens 28 Dec 18:35 UTC, SV-15115 half in place (comment 85099) | |
 
 ## B. Regression, Staging against Production, by changed file
 | # | Area (files) | Status |

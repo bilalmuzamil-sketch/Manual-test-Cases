@@ -121,3 +121,7 @@ Not checkable: no labor type (cannot be made); role change on Production (one si
 
 Changed for the test: organization setting "auto approve lines" on for 27 s, then put back and compared equal. Left behind: orders S2-73029..73045, S2-73088, S2-73091, S2-73117..73127, invoice INV-S2-73033 paid in cash, one mention note on S2-73024, two "Tab check" lines (S2-72981, Production S11-2308).
 Annotation check: 4 pictures, every mark viewed full size.
+
+## SV-15104 re-check after SV-15115 (28 Dec, 18:35 UTC, Staging v26.52.4-8ce4030)
+Still happens: 0 of 4 changes reached the second person, with Technician (S2-73284) and adviser (S2-73285); 0 live events. Direct listen on S2-73287 during a message: 0 events; control (notifications channel, same server): 5 stored events.
+SV-15115 is half in place: `POST /api/shopcoach/events` answers 401 Invalid signature (503 = secret missing), so Core has the secret; nothing arrives from the ShopCoach service. Comment 85099 on SV-15104 asks Milan to check step 3. Scheduled check every 6 h: trig_014cjdWTeqNpeGxbwyLT6AEw.

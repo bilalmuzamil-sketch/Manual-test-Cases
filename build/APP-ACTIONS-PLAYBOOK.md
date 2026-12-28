@@ -6902,3 +6902,4 @@ Scripts are in `build/shopcoach-chat-staging-2026-12-28/scripts/`.
 - **Printed estimate as text:** `POST /api/work-orders/invoices/estimate {work_order_id, type:'html', isEstimate:1, includeDeclined:0, issueDate, dueDate, historyEvent:null}`. Read it after Add: descriptions are printed there.
 - **Mention bell:** type `@Adm` slowly in a note, wait for the list, Enter.
 - **Payment method list:** items are not `.q-item`; click by position.
+- **Is the ShopCoach events secret set?** Signed in, `POST /api/shopcoach/events {}`: 503 = missing, 401 "Invalid signature" = set. Then `lis.py` listens to one chat (`GET /api/shopcoach/work-orders/{id}/live` gives the address), `ctl.py` is the control, `lv.mjs <order> tech|adv` is the two-person check (make `/tmp/qaL<who>` first).
