@@ -1,4 +1,4 @@
-(draft comment for SV-15078; NOT posted, waits for the QA lead's yes)
+(draft comment for SV-15078; NOT posted: the QA lead chose no comment, 28 Dec 2026)
 
 The same slow refresh also shows in Edit Customer, not only on the work order. Measured on Staging on 28 Dec 2026, with several automated tests running at the same time:
 
