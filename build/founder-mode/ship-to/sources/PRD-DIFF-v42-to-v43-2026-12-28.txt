@@ -1,0 +1,102 @@
+24c24
+< - Staff pick a saved address, add a new one, or copy another customer's address, on the work order or part sale Customer card, until it is invoiced.
+---
+> - Staff pick a saved address, add a new one, or copy another customer's address, on the work order or part sale Customer card, until it is invoiced or closed.
+52c52
+< | **Action** | **Open** | **Invoiced** | **History mode** |
+---
+> | **Action** | **Open** | **Invoiced or Closed** | **History mode** |
+57c57
+< | Change Customer | Ship To resets to the new customer's default, else "This customer" (S8-R4) | Not available; reverse the invoice first (S8-N2) | n/a |
+---
+> | Change Customer | Ship To resets to the new customer's default, else "This customer" (S8-R4) | Not available; reverse the invoice or reopen the Closed work order first (S8-N2) | n/a |
+59c59
+< | Reverse the invoice | n/a | The work order is Open again; the Ship To is changeable again | n/a |
+---
+> | Reverse the invoice, or reopen a Closed work order | n/a | The work order is Open again; the Ship To is changeable again | n/a |
+118c118
+< - **Open / Invoiced** → Open means Estimate, Approved, In Progress, Ready for Review, Complete or Declined. Invoiced means Invoiced or Paid.
+---
+> - **Open / Invoiced / Closed** → Open means Estimate, Approved, In Progress, Ready for Review, Complete or Declined. Invoiced means Invoiced or Paid. Closed means a No Charge or Internal work order from Close Work Order until Reopen Work Order; it is not Open, and its Ship To follows the same rules as on an Invoiced document, with M1's Closed wording.
+235,236c235,236
+< - **S3-R17:** Saving an address whose street, Address 2, city, State/Province and ZIP/Postal match the customer's own address (the S5-N6 rule) shows "This is the customer's own address. Use This customer instead?" with "Keep This Address" and "Use This Customer".
+< - **S3-R18:** "Use This Customer" sets the field to "This customer" and closes; "Keep This Address" saves the address as typed.
+---
+> - **S3-R17:** When a user adds an address on a work order, estimate or part sale, or edits its one-off address, saving an address whose street, Address 2, city, State/Province and ZIP/Postal match the customer's own address (the S5-N6 rule) shows "This is the customer's own address. Use This customer instead?" with "Keep This Address" and "Use This Customer". Everywhere else (New Customer, Edit Customer, the customer page's "Ship To" window, New Asset, Edit Asset, and editing a saved address from a document) this question is skipped and the address is kept as typed; the window's other checks, M2 included, still apply.
+> - **S3-R18:** "Use This Customer" sets the document's Ship To to "This customer" and closes; "Keep This Address" saves the address as typed.
+243c243
+< - **S3-N3:** An address whose street (Address 1), Address 2, city and ZIP/Postal all match another saved address of this customer shows "Already saved as \[name\]" under Address 1 and is not saved. Two suites in one building (different Address 2) can both be saved.
+---
+> - **S3-N3:** An address whose street (Address 1), Address 2, city and ZIP/Postal all match another saved address of this customer shows "Already saved as \[name\]" under Address 1 and is not saved. Two suites in one building (different Address 2) can both be saved. If another user saves the same address first, the later save is refused with the app's standard error toast "Already saved as \[name\]" and the window stays open (on a work order, estimate or part sale the same words also show in red in the address window); correcting the address and saving again works.
+255c255
+< - The server refuses the same rules with "Enter the Ship To name, Address 1, City, State/Province and ZIP/Postal.", "Choose a country.", "Choose a State/Province in the chosen country.", "Enter a valid ZIP code", "Enter a valid postal code", "Already saved as \[name\]" and "Name already used"; the message shows in the window in red and the window stays open. A save refused at the window's Save because another user saved the same Name first shows the app's standard error toast instead (S3-N6).
+---
+> - The server refuses the same rules with "Enter the Ship To name, Address 1, City, State/Province and ZIP/Postal.", "Choose a country.", "Choose a State/Province in the chosen country.", "Enter a valid ZIP code", "Enter a valid postal code", "Already saved as \[name\]" and "Name already used"; the message shows in the window in red and the window stays open. If another user saves the same Name first, only the app's standard error toast shows (S3-N6); if another user saves the same address first, S3-N3 applies.
+275,276c275,276
+< - **S4-R2:** When the same street, city and ZIP/Postal (ignoring capitals and extra spaces, and every space in ZIP/Postal) is the Ship To of a work order, estimate or part sale in the organization with a Ship To tax that still exists, the most recently updated one's tax is pre-selected in Add Address, only if no tax is picked yet. In Edit Address a saved "Default Tax Settings" counts as a choice: it is kept, and only the hint shows.
+< - **S4-R3:** When the same ZIP/Postal was the Ship To ZIP/Postal of a document with a Ship To tax, at the same street or another, a gray hint "Used before in \[ZIP/Postal\]: \[tax\]" shows under Taxes; nothing is selected. In Add Address and Edit Address, the hint is hidden only while it names the tax that is selected now.
+---
+> - **S4-R2:** When the same street, city and ZIP/Postal (ignoring capitals and extra spaces, and every space in ZIP/Postal) is the Ship To of a work order, estimate or part sale in the organization with a Ship To tax that still exists, the most recently updated one's tax is pre-selected in Add Address, only if no tax is picked yet. Until the user picks a tax, this is worked out again each time the street, city or ZIP/Postal changes: the pre-selected tax changes to the new match, or is cleared when nothing matches. In Edit Address a saved "Default Tax Settings" counts as a choice: it is kept, and only the hint shows.
+> - **S4-R3:** When the same ZIP/Postal was the Ship To ZIP/Postal of a document with a Ship To tax, at the same street or another, a gray hint "Used before in \[ZIP/Postal\]: \[tax\]" shows under Taxes; the hint itself selects nothing. It names the tax of the most recently updated of those documents whose tax still exists. In Add Address and Edit Address, the hint is hidden only while it names the tax that is selected now.
+308c308
+< - **S5-R4:** "Add Address" opens the window in Story 3 with "Save to this customer's Ship To addresses", ticked by default.
+---
+> - **S5-R4:** "Add Address" opens the window in Story 3 with "Save to this customer's Ship To addresses", ticked by default. On Counter Sale, or when the user lacks 'Customers → Create & Edit', the checkbox is hidden and the address is a one-off (S5-N4, S5-N5).
+321c321
+< - **S5-N3:** When Invoiced, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.
+---
+> - **S5-N3:** When Invoiced or Closed, the field is read-only; M1 shows as its tooltip on hover and as an error toast on click or tap.
+329c329
+< - **S5-E2:** If the document is invoiced while the page is open, a change is refused with M1.
+---
+> - **S5-E2:** If the document is invoiced or closed while the page is open, a change is refused with M1.
+354c354
+< - **S6-R1:** The list shows the customer's name with "This customer" under it, the document's one-off address when it has one (S5-R6), then the saved addresses, then a divider and "Add Address" last.
+---
+> - **S6-R1:** The list shows the customer's name with "This customer" under it, the document's one-off address when it has one (S5-R6), then the saved addresses A to Z by name, then any new address still held until the customer or asset window is saved, then a divider and "Add Address" last.
+451c451
+< - **S8-N2:** An Invoiced document has no Change Customer; staff reverse the invoice first, then S8-R4 applies to the Open document.
+---
+> - **S8-N2:** An Invoiced document or a Closed work order has no Change Customer; staff reverse the invoice, or reopen the Closed work order, first, then S8-R4 applies to the Open document.
+489c489
+< - **S9-E1:** A tax used by an Open document's Ship To counts as in use and cannot be deleted in Settings. Once no Open document uses it, for example right after the only one is deleted, it can be deleted straight away. Once the document is Invoiced, its Ship To no longer blocks deleting the tax; the invoice keeps the tax it was created with.
+---
+> - **S9-E1:** A tax used by an Open document's Ship To counts as in use and cannot be deleted in Settings. Once no Open document uses it, for example right after the only one is deleted, it can be deleted straight away. Once the document is Invoiced or Closed, its Ship To no longer blocks deleting the tax; an invoice keeps the tax it was created with.
+509c509
+< - **S10-R2:** The window shows "Invoiced documents never change." under the list.
+---
+> - **S10-R2:** The window shows "Invoiced documents never change." under the list. Closed work orders are not listed and "Update All" does not change them.
+546c546
+< - **S11-R5:** When a fourth block would be needed (Customer, Bill To, Ship To and Remit Payment To), Ship To prints as a full-width banner under the row: name · street · city line · phone, on both designs, on one line unless it is too long, then wrapping onto a second.
+---
+> - **S11-R5:** When a fourth block would be needed (Customer, Bill To, Ship To and Remit Payment To), Ship To prints as a full-width banner under the row: name · street, Address 2 · city line · phone, leaving out empty parts, on both designs, on one line unless it is too long, then wrapping onto a second.
+548c548
+< - **S11-R7:** Applies to the modern and legacy invoice and estimate, the part sale invoice, the batch invoice, the credit memo and the part sale credit. A $0 invoice prints it like any invoice.
+---
+> - **S11-R7:** Applies to the modern and legacy invoice and estimate, the part sale invoice, the batch invoice, the credit memo, the part sale credit, and the No Charge Work Order and Internal Work Order documents. A $0 invoice prints it like any invoice.
+550c550
+< - **S11-R9:** The Print Work Order printout shows a "Ship To" row after Company, only when a Ship To is set and it differs from the customer's own address (S5-N6): the address as one line. One that matches only the Bill To still prints, because this printout shows no Bill To. In the printout's header every label stays on one line and a long value wraps beside it, with or without a Ship To. While a Ship To change is saving, Print Work Order can't be used; once it finishes, the printout shows the newly picked Ship To.
+---
+> - **S11-R9:** The Print Work Order printout shows a "Ship To" row after Company, only when a Ship To is set and it differs from the customer's own address (S5-N6): the address as one line with name, street, Address 2, city, State/Province and ZIP/Postal, without the phone. One that matches only the Bill To still prints, because this printout shows no Bill To. In the printout's header every label stays on one line and a long value wraps beside it, with or without a Ship To. While a Ship To change is saving, Print Work Order can't be used; once it finishes, the printout shows the newly picked Ship To.
+576c576
+< - **S12-R1:** Every Ship To change writes one Work Order Log entry "Ship To changed" showing "\[old\] → \[new\]", where each side is "\[name\] · \[street\] \[Address 2\] · \[City\], \[State/Province\] \[ZIP/Postal\]" or "This customer". The log's search finds the entry by "Ship To" or a word of either address.
+---
+> - **S12-R1:** Every Ship To change writes one Work Order Log entry "Ship To changed" showing "\[old\] → \[new\]", where each side is "\[name\] · \[street\] \[Address 2\] · \[City\], \[State/Province\] \[ZIP/Postal\]" or "This customer". A change of the phone alone also writes the entry, with the same address on both sides. The log's search finds the entry by "Ship To" or a word of either address.
+583c583
+< - **S12-N1:** Saving the same Ship To again writes nothing.
+---
+> - **S12-N1:** Saving the same Ship To again, with the same phone, writes nothing.
+673c673
+< | M1 | Change the Ship To on an Invoiced document | "This document is invoiced, so its Ship To can no longer change." | Field tooltip; server refusal |
+---
+> | M1 | Change the Ship To on an Invoiced document or a Closed work order | Invoiced: "This document is invoiced, so its Ship To can no longer change." Closed: "This work order is closed. Reopen it from Finance to change its Ship To." | Field tooltip; server refusal |
+678c678
+< | Own | Address equals the customer's own | "This is the customer's own address. Use This customer instead?" | Step with "Keep This Address" and "Use This Customer" |
+---
+> | Own | An address added on a work order, estimate or part sale, or that document's one-off address when edited, equals the customer's own (S3-R17) | "This is the customer's own address. Use This customer instead?" | Step with "Keep This Address" and "Use This Customer" |
+681c681
+< | Field | Duplicate saved address | "Already saved as \[name\]" | Under Address 1; also a server refusal |
+---
+> | Field | Duplicate saved address | "Already saved as \[name\]" | Under Address 1; when another user saved it first, as S3-N3 says |
+722a723
+> | 2026-12-28 | Chris Ward | S3-R17, S3-R18: the customer's own address question shows only when adding an address on a document or editing its one-off; the customer and asset windows, and edits of a saved address, keep the address as typed. Closed work orders (No Charge, Internal) added: same Ship To rules as Invoiced, with their own M1 wording (section 5, State by action, S5-N3, S5-E2, S8-N2, S9-E1, S10-R2, S11-R7). Spelled out as built: S3-N3, S4-R2, S4-R3, S5-R4, S6-R1, S11-R5, S11-R9, S12-R1, S12-N1. v43. | QA review questions 21, 22, 23 (Bilal), 2026-12-28. Basis: owning PM, 2026-12-28. Build change: S3-R17, S3-R18 and M1's Closed wording (SV-15114). No build change: the rest. |

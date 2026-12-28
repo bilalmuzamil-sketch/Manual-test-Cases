@@ -260,3 +260,7 @@ Change list and drafts: `answers-50-51-2026-12-23/CHANGE-LIST.md`, `DRAFTS-V38.j
 ## 28 Dec 2026 - PRD Review questions 21, 22 and 23 (open)
 - Page https://claude.ai/artifact/LBx2vbYk8jbWT5DFmtd8EK (slug 9b64fcd5-d802-4710-af58-472e180f5fd0; answers = documents q21, q22, q23 in collection "answers"). Not answered at 10:29 UTC.
 - QA lead, 28 Dec: "Yes, add the three Ship To questions to your check". The hourly scheduled task trig_01NwuUJz974nHUmkTpdiBpqA now reads this page too. On an answer: compare with the Ship To tests, bring him the list, no TMS write without his yes.
+
+## 28 Dec 2026, 13:34 UTC - Chris answered PRD Review questions 21, 22, 23 (PRD v43)
+- 21 A, 22 B, 23 A. No Ship To question is open. Build change SV-15114 (Dipesh, Board Backlog): does not hold the release.
+- List for the QA lead: `prd-v43-2026-12-28/CHANGE-LIST.md` (24 new tests for today's build, 14 that wait for SV-15114, four existing tests replaced later). NOT written to TMS; waits for his yes.
