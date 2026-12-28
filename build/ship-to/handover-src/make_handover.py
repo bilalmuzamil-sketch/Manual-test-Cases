@@ -5,7 +5,7 @@ of our machine, keeps only the tests in scope and writes one spec file per area.
 Scope = the kinds left out of the Bill To hand-over (Playwright playbook §A; QA lead 28 Dec 2026: "exclude similar test cases/folder as you excluded from bill to").
 Usage: python3 make_handover.py   (reads ../report/staging-status.csv, ../e2e/cases/*.json)"""
 import csv, glob, json, os, re, shutil, collections
-H = os.path.dirname(os.path.abspath(__file__)); S = f'{H}/..'; E = f'{S}/e2e'; F = f'{S}/../bill-to/e2e'; O = f'{S}/playwright'
+H = os.path.dirname(os.path.abspath(__file__)); S = f'{H}/..'; E = f'{S}/e2e'; F = f'{S}/../bill-to/e2e'; O = os.environ.get('HANDOVER_OUT') or f'{S}/playwright'  # HANDOVER_OUT: build somewhere else while a proof pass uses the real folder
 R = list(csv.DictReader(open(f'{S}/report/staging-status.csv'))); C = {}; SEC = {}
 for f in sorted(glob.glob(f'{E}/cases/*.json')):
     for c in json.load(open(f)):
