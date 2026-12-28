@@ -18,6 +18,8 @@ ONE = {'10005698': ('developer', 'a paid work order that is reopened: ShopView i
        '10005659': ('manual', 'needs a second organization with its own sign-in'),
        '10005906': ('manual', 'needs a location that has no tax of its own, set up only for this test'),
        '10007900': ('manual', 'makes 505 work orders (about 25 minutes); cheaper by hand once per release'),
+       '10005760': ('manual', 'needs an invoice made and paid on an earlier day; one run uses it up, and on the first day of a month the result differs'),
+       '10005915': ('manual', 'needs an invoice and a credit of an earlier day; one run uses them up, and on the first day of a month the result differs'),
        '10005727': ('manual', 'a line about rounded corners and border colour is judged by eye'),
        '10005731': ('manual', 'compares the place of blocks on two printed invoices by eye'),
        '10007905': ('quickbooks', 'reads the credit memo in QuickBooks'), '10007906': ('quickbooks', 'reads the credit memo in QuickBooks'),
@@ -89,3 +91,4 @@ d = csv.DictWriter(open(f'{O}/handover-scope.csv', 'w', newline=''), fieldnames=
 print(len(rows), 'tests:', len(keep), 'in the suite,', len(rows) - len(keep), 'left out;', sum(1 for m in M if m[4]), 'run alone')
 for k, v in KIND.items(): print(f"  {sum(1 for r in rows if r['kind'] == v):3d}  {v}")
 print('machine paths left:', left[:10])
+N = len(M); t = open(f'{O}/README.md').read(); open(f'{O}/README.md', 'w').write(t.replace('{{N}}', str(N))); print('tests in the package:', N)
