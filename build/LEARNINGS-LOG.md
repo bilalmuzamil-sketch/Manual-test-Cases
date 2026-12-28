@@ -546,3 +546,11 @@
 - **Never leave the page of a work order while "Close" has no answer yet**, even when the server already says closed: later requests of that sign-in stayed without an answer (taxes list never loaded, pages opened up to five times). Waiting for the answer ended it in four runs. The server side is inferred, not seen.
 - **A tax made seconds ago may be missing in the taxes list:** use the id from the save, ask the list again up to 20 seconds.
 - In search words: add tests to the Playwright package, new test not in staging-status.csv, taxes list never loads after closing a work order, no tax found in the list right after making it.
+
+## L1016 — 2026-12-28 — A status page stood empty for the QA lead: its data files were stored with the wrong kind; how to SEE a page before telling him it is ready
+**Tags:** #artifact #dashboard #status-page #empty-page #no-data #emulator #refresh
+- **What happened:** "The status page is brken and not showing me any data". Four of five datasets of the Ship To automation page had `source.kind: "asset"` and `updated` as a plain text; the page program reads only kind `file` (or call, query, store) and says "sources didn't load". My own local drawing (`try_page.cjs`) used stand-in data, so it could not show the fault, and I had told him the page was final.
+- **Every data refresh writes** `{"source": {"kind": "file", "url": "/_blob/<id>"}, "updated": {"at": "<now, ISO with Z>", "by": "Claude"}}`.
+- **Before he is told a page is ready or refreshed for the first time:** `build/testing-tools/look_dashboard.py` shows the REAL page with its REAL data documents (dump them with ArtifactData list … out_dir; type files with the claude-artifacts tool emulator_type_files and the skill artifact-emulator). It stops on a wrong kind, a missing file, or "didn't load" on the page; then look at the picture. It found two empty boxes as well ("The last run ended at").
+- The page's own error report (`data/users/me/check`) exists only while he has it open; empty = no proof.
+- In search words: status page broken, page shows no data, sources didn't load, dashboard empty, artifact not updated.
