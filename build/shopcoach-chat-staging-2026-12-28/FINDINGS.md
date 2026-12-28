@@ -97,3 +97,15 @@ Test orders: Staging S2-69879 to 69882, Production S11-2306 to 2309 (customer ZZ
 - After a split the old chat still says "Draft 4 added" and its link just closes the chat: guide says the record "can outlive a deleted line".
 - Chat times use the computer's own time zone; notes and audit log use the shop's. Only visible when the two differ. No written rule found.
 - Empty work order: Production opens New Line by itself, Staging shows the ShopCoach start card (designed).
+
+### Round 5, more (same day)
+**Filed:** SV-15148 (skipped requests in a combined message aren't mentioned, 7 of 7), SV-15149 (typed fluid amount still goes to Optional parts, 5 of 8; breaks the SV-13804 test plan line), SV-15150 (refrigerant amount changes, line name doesn't, 3 of 3, saved on S2-72772), SV-15151 (reply after a split: "the replace rear air springs", 3 of 3). All five read back: Open, Medium, Stefan Mitrovic, picture embedded, link posted in the thread.
+Annotation check: 9 marks, 9 review crops viewed, all clean.
+
+**More regression checks, same on both sites:** phone width (lines and list), dashboard links and date ranges, global search, inactive part number refused with the same words (part RGINACT-1228 made on both sites and set inactive), canned line on Staging, linked switches in the role editor.
+Production has no canned lines at Inventory 2, so the canned line add was only run on Staging; its code wasn't touched by the merge.
+
+**Chat checks that passed:** remove and bring back a part, 12 gallons then 45 quarts, 40 then 42 ounces, merge two drafts, customer supplies / we supply, Undo (one step), set all tech hours, rename a draft, typed "add it to the work order".
+**Seen once, not filed:** "add 2 cans of brake cleaner" when 1 is listed: made it 2 twice and 3 once.
+Note: the role list request returns at most 100 roles, so "no role lost the permission" covers those 100.
+Learning check: standing browser tool, Production sign-in ids, box placement on blank rows, "check the test plan for the exact rule" saved.
