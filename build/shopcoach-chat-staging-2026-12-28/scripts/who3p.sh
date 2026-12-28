@@ -1,0 +1,5 @@
+# who3p.sh <role> : enter as role in the standing production browser, run who3 checks, leave
+cat > /tmp/coach/x.js <<J
+const fs=await import('fs'); const k='$1'; const u=JSON.parse(fs.readFileSync('/tmp/coach/roles6p.json'))[k].user.data.user_id; process.env.ENVX='prod'; p.setDefaultTimeout(6000); const ex=p.getByRole('button',{name:/^Exit/}).or(p.getByText('Exit',{exact:true})).first(); if(await ex.isVisible().catch(()=>0)){ await ex.click(); await sl(3500);} await p.goto(s.B+'/impersonate-user/'+u,{waitUntil:'domcontentloaded'}); await sl(4500); L((await txt('body',160))); const id2=async(sc)=>(await p.locator(sc+' [data-test-id]').evaluateAll(e=>[...new Set(e.filter(x=>x.offsetParent).map(x=>x.dataset.testId.replace(/_?[0-9a-f]{8}-[0-9a-f-]{27}/g,'')))])).join(' '); const m=await import('/tmp/coach/'+('$2'||'who3.mjs')+'?'+Date.now()); await m.default({p,s,k,L:(...a)=>L(k+': '+a.join(' ')),T,ids:id2,at:async(x,ms=4000)=>go(x,ms),f,W:s.W}); 
+J
+curl -s -m 58 --noproxy '*' --data-binary @/tmp/coach/x.js http://127.0.0.1:7102/
