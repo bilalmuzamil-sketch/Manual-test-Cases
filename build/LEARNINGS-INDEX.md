@@ -10,6 +10,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 - TMS still works with a placeholder key → `build/APP-ACTIONS-PLAYBOOK.md` "§U — TMS access after a container restart".
 - Tools can break silently: `build/testing-tools/tool_health_check.py` (L-19). A hidden check result is no check (L-07).
 - What is open: `build/PO-QUESTIONS-OPEN.md`, then the feature's own PROJECT-STATE.md.
+- Before every "Waiting on the PO" list, open the answers of every page in that file, parked features too: 32 PO and Receiving answers sat unread for two days (L-44).
 - A message or sign-ins outside test case creation: do nothing with them, ask who they were for (L-31, Rule 159).
 
 ## Before writing or changing test cases
