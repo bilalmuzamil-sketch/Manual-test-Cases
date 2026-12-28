@@ -1,6 +1,6 @@
 # Notes, group 1 (stories 1 and 2: Tasks and PO detail)
 
-241 tests: 197 confirmed, 44 changed, 0 retired. 44 new tests (PR-F5-1-01 to -44). One test released from hold: PR-TP-A-18.
+241 tests: 189 confirmed, 52 changed, 0 retired. 51 new tests (PR-F5-1-01 to -52, no -49). One test released from hold: PR-TP-A-18.
 "Item" is a point of his PRD comment of 27 Dec 2026 21:59. "Question" and "Review" are the two answer pages.
 
 ## (a) Where his statements contradict each other or the PRD, and which one holds
@@ -19,6 +19,10 @@
 
 **The name of the row's button.** Question 104 calls it "Save". I agree with groups 4 and 6, so 13 tests now click "Save" on the add-part row: PR-S1-108, 109, 112, 113, 114, 115, 116, 117, 118, 119, 121, 122 and 151. "Add Part" stays on the toolbar, on PO detail and inside the "Which line is this part for?" box. PR-S1-117 and PR-S1-121 had no description, so Save would have stayed off; both now type one.
 
+**Add Part on PO detail is a window, not a row.** PRD S4-R16 calls it "the Add Part modal (S2-R29)", and design boards 9.10 and 9.11 show it with "Add" and "Save & Close". I found no later statement of his that says otherwise. Corrected: PR-S2-14, 16, 20, 21, 22, 24, 25, PR-S2-57, PR-TP-A-16, PR-TP-A-18 and the new PR-F5-1-01, 02, 03, 37 and 38. The row with "Save" stays on Tasks only. PR-S2-23 needed no change.
+
+**Destination on a PO with no parts yet.** Design board 9.10 shows it empty. PRD S3-R23 and S3-R26 say it starts as Inventory on PO detail; only the link on Tasks starts empty (S1-R49). PR-S2-21 follows the PRD. The picture differs, so it belongs in the design difference register.
+
 ## (b) Open question
 
 **NEW-1-1. A teammate deletes the part while I am editing it on Tasks. Which message shows?**
@@ -31,23 +35,33 @@ Tests PR-S1-80 and PR-S1-107 follow option A, as today. They are not held.
 
 ## (c) Seen in other groups' tests, and overlaps
 
-- I left out my own versions of tests that other groups already have in out/, after comparing the steps: PR-F5-2-14, PR-F5-3-13, PR-F5-3-14, PR-F5-4-40, PR-F5-4-42, PR-F5-4-44, PR-F5-4-45, PR-F5-5-03, PR-F5-5-05, PR-F5-5-13, PR-F5-5-14, PR-F5-5-15 and PR-F5-6-04. POINTS-1 names them, so they must not be dropped.
-- **PR-F5-4-41 and my PR-F5-1-37** overlap. Mine also proves that a line not yet approved is offered from the group's link. Keep mine if only one is wanted.
-- PR-F5-5-02 and my PR-F5-1-10 both move the shares on a Fixed Line Total line. Theirs does it at receipt, mine on the Requested tab with the amounts worked out. Keep both.
-- PR-F5-2-07 and my PR-F5-1-36: theirs uses Add Part on PO detail, mine the + Add Part link on Tasks. Keep both.
-- PR-INV-080 (group 6) has the same flow as PR-F5-1-43, without the exact failure message, "Retry" and the success message. One of the two is enough if PR-INV-080 gets those words.
+- I left out my own versions of PR-F5-4-40, PR-F5-4-42, PR-F5-4-44, PR-F5-4-45 and PR-F5-6-04. They must not be dropped.
+- **Pairs that test the same thing. Drop only one of each.** I kept all of mine, because POINTS-2 and POINTS-5 name some of them. Groups 2 and 5 were still changing their files at 10:55 UTC, so check the pairs again at the merge.
+
+| Mine | Theirs | Advice |
+|---|---|---|
+| PR-F5-1-06, -08, -09 | PR-F5-5-13, -14, -15 | Same flow. Keep one set |
+| PR-F5-1-14, -15 | PR-F5-5-05, -03 | Same flow. Keep one set |
+| PR-F5-1-46, -47 | PR-F5-2-14 | Theirs shows a partly received PO. Mine has the PO with nothing arrived too (-47). Keep mine |
+| PR-F5-1-41 | PR-F5-4-41 | Mine also proves that a line not yet approved is offered. Keep mine |
+| PR-F5-1-13 | PR-F5-5-02 | Theirs changes the cost at receipt, mine on the Requested tab. Keep both |
+| PR-F5-1-40 | PR-F5-2-07 | Theirs uses PO detail, mine the link on Tasks. Keep both |
+| PR-F5-1-48 | PR-F5-3-13 | Mine now covers only an empty Quick Receive. Keep both |
+
+- **PR-F5-4-40 (group 4)** starts on PO detail, but step 1 says "The add-part row opens". It should be the Add Part window.
+- PR-INV-080 (group 6) has the same flow as PR-F5-1-50, without the exact failure message, "Retry" and the success message. One of the two is enough if PR-INV-080 gets those words.
 - PR-S6-32 (group 3): its tooltip on one part is "Receive one vendor at a time. Untick the other vendor to pick this one." Review 79 gives the short "Receive one vendor at a time." only for select all and group checkboxes. Both can be true; no change asked.
 - PR-D-95 (group 6): its step still clicks "Add Part" on the row, if group 6 has not changed it.
-- PR-D-81 (group 6) is the design version of the PO column tooltip. His new sentence is in PR-F5-1-29.
+- PR-D-81 (group 6) is the design version of the PO column tooltip. His new sentence is in PR-F5-1-33.
 - PR-S1-62 (mine, confirmed) lists the Receive columns. Question 100 (group 6) decides where Status sits; compare the two.
 
 ## (d) Not possible by hand
 
 - **R17, Open API:** 0 still to come after a Cancel can only be read through the API. PR-A2-07 stays as it is, waiting for SV-14670.
 - **PR-S1-33** stays held: the loading moment is too short to see by hand.
-- **PR-F5-1-43** needs a developer to break and restore the Accounting Hub connection on staging, as PR-INV-080 does.
-- **PR-S1-95 and PR-F5-1-31** need quick typing while a save runs.
-- **RT3** (the last line of a PO with a vendor invoice) can be done by hand: group 2's PR-F5-2-09. My PR-F5-1-15 uses the same set-up, a receipt whose "Qty Received" is changed to 0 with "Edit Vendor Invoice". The PRD gives no message for RT3.
+- **PR-F5-1-50** needs a developer to break and restore the Accounting Hub connection on staging, as PR-INV-080 does.
+- **PR-S1-95 and PR-F5-1-35** need quick typing while a save runs.
+- **RT3** (the last line of a PO with a vendor invoice) can be done by hand: group 2's PR-F5-2-09. My PR-F5-1-52 uses the same set-up, a receipt whose "Qty Received" is changed to 0 with "Edit Vendor Invoice". The PRD gives no message for RT3.
 
 QuickBooks US and Canada: none of my points changes what is sent to QuickBooks. C58.13 is for shops on Accounting Hub only.
 
@@ -59,9 +73,9 @@ QuickBooks US and Canada: none of my points changes what is sent to QuickBooks. 
 
 ## (f) Staging "before" records needed
 
-- **PR-F5-1-44:** before the feature reaches staging, a work order part with quantity 3, 1 received with "Receive As Order Fulfilled", so its PO closed while 2 are still Awaiting. Not made yet. Write its PO number into the test.
+- **PR-F5-1-51:** before the feature reaches staging, a work order part with quantity 3, 1 received with "Receive As Order Fulfilled", so its PO closed while 2 are still Awaiting. Not made yet. Write its PO number into the test.
 - **PR-S1-139:** the exact end time of the "New" pill, from Engineering at release.
-- PR-S1-34's method is needed for PR-F5-1-14: an order placed 11 days ahead.
+- PR-S1-34's method is needed for PR-F5-1-19: an order placed 11 days ahead.
 
 ## (g) Reading coverage
 
@@ -77,4 +91,4 @@ QuickBooks US and Canada: none of my points changes what is sent to QuickBooks. 
 | cases-2 to cases-6.txt | searched by words | **no** |
 | NOTES-4.md and NOTES-6.md | part (c) | part (c) only |
 | DRAFTS-2 to DRAFTS-6 | all new titles, 23 tests read in full | **no** |
-| Design pictures | 1-1-17, 1-1-19, 20-20-10 opened | the others **not** opened again |
+| Design pictures | 1-1-17, 1-1-19, 20-20-10, 9-9-10 and 9-9-11 opened | the others **not** opened again |

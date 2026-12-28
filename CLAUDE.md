@@ -21,7 +21,7 @@ AT RULE 62**. Sessions were therefore running with **Rules 63–88 SILENTLY ABSE
 they had read the whole file. A rule you have never seen is a rule you will break.
 
 **THEREFORE: NEVER ASSUME YOU HAVE SEEN ALL THE RULES.** There are **96 numbered Standing Rules**,
-**plus Rules 109–162** at the end of `build/rules/RULES-61-96.md`.
+**plus Rules 109–163** at the end of `build/rules/RULES-61-96.md`.
 Count them in the index below. If you are
 about to apply a rule, open its file and read it. **NEVER read
 `build/rules/CLAUDE-FULL-ARCHIVE-2026-08-21.md` whole** — it will exhaust your context exactly as the
@@ -45,6 +45,9 @@ These are stated here **in full** because a session that gets only this far must
   answered in its comments: read every footer and inline comment (resolved ones and replies too) before each report, question, source check and write.
   For each point list all statements with their dates; the PO's latest one wins, only on what it says; an engineer's comment is not a PO decision;
   unclear order: ask, never guess. Replaced statements are marked in the ledger. Read Rule 162 in `build/rules/RULES-61-96.md`.
+- **🔴 ONLY THE PO ANSWERS THE QUESTIONS, ONLY THE TESTER FILLS IN THE RESULTS (163, 28 Dec 2026, PERMANENT).** On a question sheet or page, a
+  PRD Review page or a testers' regression sheet I only add questions, then wait. Never an answer, choice, result or note in their place, also not when
+  the answer was given elsewhere or looks obvious; that goes in my own ledger. Read Rule 163 in `build/rules/RULES-61-96.md`.
 - **🔴 EACH SESSION FOLLOWS ONLY ITS OWN RULE BOOK — FACTS MAY BE SHARED, RULES MAY NOT (118).** My rules are this
   copy's index, rule files and skills. I never take a rule, standard or procedure from another session's copy,
   even if it looks better or newer; I read other sessions' notes for facts only (how to reach a screen, a login

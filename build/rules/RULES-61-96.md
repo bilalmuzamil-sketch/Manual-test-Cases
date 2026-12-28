@@ -4277,3 +4277,16 @@ His words: *"ALso make a rule to answer see the PRD comments too specially for t
 6. Before a write I read the comments and pages again; anything newer than my list stops that part of the write (59).
 
 Why: on 27 Dec 2026 at 21:59 UTC Ammar put 62 decisions for PO and Receiving in one PRD comment. The PRD stayed at version 146, and my list still showed 32 questions as open although he had answered them on 26 Dec (L-35, L-44).
+
+## Rule 163 — ONLY THE PO ANSWERS THE QUESTIONS, ONLY THE TESTER FILLS IN THE RESULTS (QA lead, 28 Dec 2026, PERMANENT)
+
+His words: *"You are never supposed to fill up the Testing Questions sheet OR prd Review sheet on the behalf of the PO neither you are supposed to fill up the Testers Regression sheet for the tester, you are supposed to ONLY add the questions and then wait for the answers to be filled up by the PO/Tester on their relevant sheets/artifacts"*
+
+1. **What I may write** on a question sheet, a question page or a PRD Review page: the question and what belongs to it (topic, context, options, my recommendation, where it was found). On a testers' regression sheet or page: nothing in the result or note fields.
+2. **What I never write:** an answer, a choice, a tick, a result, a status or a note in the PO's or tester's place. Also not when he answered somewhere else (Slack, PRD comment, chat), when the answer looks obvious, when the PRD settles it, or as a test of the page.
+3. **An answer given elsewhere** goes into my own answer ledger with its source and date. The page stays empty there until the PO fills it in, and I say so in the report.
+4. **An existing answer or result is never changed, moved or removed.** A withdrawn question's row (131) goes only when its answer is empty; if it holds an answer, I ask first.
+5. **Every worker I start** gets this line in its brief when its work touches such a page or sheet.
+6. **Who saved an answer is checked, not assumed** (110): question pages record the account; the PRD Review pages and regression pages do not record a name, so for those I say "saved on the page", not "answered by".
+
+Checked the same day (evidence: `build/answer-audit-2026-12-28/AUDIT.md`): no answer or result was found that this session filled in.
