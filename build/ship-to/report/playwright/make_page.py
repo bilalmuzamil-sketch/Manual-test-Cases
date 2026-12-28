@@ -36,6 +36,7 @@ r("Every test that passed a whole run on screen and a whole run without a screen
 r("(o >= 3 ? 'In progress' : 'Stopped early')", "'In progress'")
 r("  for (const o of ['3', '4', '5']) { num('r' + o + '-done', 'partSummary', ps(o, 'done')); num('r' + o + '-total', 'partSummary', ps(o, 'total')); }\n", ''); r("  const ps = (o, f) => (r) => (r.find((x) => x.run_order === o) || {})[f] ?? 0;\n", '')
 r("  num('now-sec', 'progressNow', (r) => r.length ? r[0].section : '—');\n", '')
+r('ready to hand over, half proved, not yet proved', 'ready to hand over, partly proved, not yet proved')
 a = s.index("  const partRow = (tr, r)"); b = s.index("  table('fixes', 'fixes'")
 s = s[:a] + "  table('parts-all', 'parts', 5, (tr, r) => { tr.dataset.key = r.step; cell(tr, r.run); cell(tr, sec(r)); cell(tr, pill(r.status, SCLS[r.status])); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); }, (r) => r.status !== 'Waiting');\n  table('left', 'left', 3, (tr, r) => { tr.dataset.key = r.kind; cell(tr, r.kind); cell(tr, r.tests, 'num'); cell(tr, r.why); });\n  num('left-n', 'leftCount', (v) => v);\n" + s[b:]
 r("  dash.calc('total',", "  dash.calc('leftCount', {inputs: ['left'], title: 'Tests left out', description: 'All tests of the run that are not in the hand-over set.', fn: (left) => left.reduce((n, r) => n + +r.tests, 0)});\n  dash.calc('total',")
@@ -49,5 +50,40 @@ r('  <section class="card" id="fixes" data-embeddable>', '''  <section class="ca
   </section>
 
   <section class="card" id="fixes" data-embeddable>''')
+# progress section (QA lead 28 Dec 2026)
+r('  <section class="card big" id="overall" data-embeddable>', '''  <section class="card big" id="progress" data-embeddable>
+    <h2>Progress now</h2>
+    <div class="head">
+      <span class="hn" data-draw="p-fin" data-source="progress" data-field="finished" data-row="0">—</span>
+      <span class="hof">of <span data-draw="p-tot" data-source="progress" data-field="total" data-row="0">—</span> tests finished in <b data-draw="p-run" data-source="progress" data-field="run" data-row="0">—</b> (<span data-draw="p-mode" data-source="progress" data-field="mode" data-row="0">—</span>)</span>
+    </div>
+    <div class="ov" data-draw="p-bar" data-source="progress" role="img" aria-label="Tests passed, failed and still to come in the run that is going"></div>
+    <div class="legend"><span><i class="s-pass"></i>Passed</span><span><i class="s-fail"></i>Failed</span><span><i class="s-todo"></i>Still to come</span></div>
+    <p class="now"><b data-draw="p-what" data-source="progress" data-field="what" data-row="0">—</b></p>
+    <div class="kpis">
+      <div class="kpi k-pass"><div class="n" data-draw="p-pass" data-source="progress" data-field="passed" data-row="0">—</div><div class="l">Passed in this run</div></div>
+      <div class="kpi k-fail"><div class="n" data-draw="p-fail" data-source="progress" data-field="failed" data-row="0">—</div><div class="l">Failed in this run</div></div>
+      <div class="kpi k-todo"><div class="n" data-draw="p-end" data-source="progress" data-field="run_end" data-row="0">—</div><div class="l">This run should end about</div></div>
+      <div class="kpi k-todo"><div class="n" data-draw="p-all" data-source="progress" data-field="all_end" data-row="0">—</div><div class="l">All four runs should end about</div></div>
+    </div>
+    <h3>Every update, newest first</h3>
+    <p class="sub">Updated about every 20 minutes while the runs go on. Times are in your own time zone.</p>
+    <div class="tw"><table data-source="progress" data-row-key="at">
+      <thead><tr><th data-field="at">Time</th><th data-field="run">Run</th><th data-field="finished" class="num">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th><th data-field="what">What was happening</th></tr></thead>
+      <tbody data-draw="p-log"></tbody>
+    </table></div>
+  </section>
+
+  <section class="card big" id="overall" data-embeddable>''')
+r("  table('left', 'left', 3,", '''  const p0 = (f) => (r) => r.length ? r[0][f] ?? '—' : '—'; const pt = (f) => (r) => { const d = r.length && window.atTime(r[0][f]); return d ? fmtT(d) : '—'; };
+  num('p-fin', 'progress', p0('finished')); num('p-tot', 'progress', p0('total')); num('p-run', 'progress', p0('run')); num('p-mode', 'progress', (r) => r.length ? String(r[0].mode).toLowerCase() : '—'); num('p-what', 'progress', p0('what')); num('p-pass', 'progress', p0('passed')); num('p-fail', 'progress', p0('failed')); num('p-end', 'progress', pt('run_end')); num('p-all', 'progress', pt('all_end'));
+  dash.draw('p-bar', (el) => {
+    const d = dash.data('progress'); el.replaceChildren(); if (d.status === 'error') return failMsg(el, 'chart'); if (d.status !== 'ok' || !d.data.length) return;
+    const r = d.data[0]; const tot = +r.total || 1; const bar = document.createElement('div'); bar.className = 'bar'; el.appendChild(bar);
+    for (const [n, cls, lab] of [[+r.passed, 's-pass', 'Passed'], [+r.failed, 's-fail', 'Failed'], [tot - r.passed - r.failed, 's-todo', 'Still to come']]) { if (!n) continue; const x = document.createElement('span'); x.className = cls; x.style.width = (100 * n / tot) + '%'; hover(el, x, lab + ': ' + n + ' of ' + tot); bar.appendChild(x); }
+  });
+  table('p-log', 'progress', 6, (tr, r) => { tr.dataset.key = r.at; cell(tr, when(r.at)); cell(tr, r.run); cell(tr, r.finished + ' of ' + r.total, 'num'); cell(tr, r.passed, 'num'); cell(tr, r.failed, 'num'); cell(tr, r.what); });
+  table('left', 'left', 3,''')
+r('The page is refreshed after every run.', 'The page is refreshed about every 20 minutes while the runs go on.')
 s = re.sub(r"  dash\.calc\('(?:partSummary|followCount)'.*?(?=\n  dash\.calc\()", '', s, flags=re.S)
 open(f'{H}/index.html', 'w').write(s); print(len(s), [w for w in ('Half', 'followCount', 'partSummary', 'parts-3') if w in s])

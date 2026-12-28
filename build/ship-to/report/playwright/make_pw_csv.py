@@ -34,3 +34,14 @@ def w(n, rows): d = csv.DictWriter(open(f'{H}/{n}', 'w', newline=''), fieldnames
 w('tests.csv', T); w('parts.csv', parts); w('left.csv', [{'kind': k, 'tests': n, 'why': next((v for q, v in WHY.items() if k.startswith(q)), '')} for k, n in L.most_common()])
 print(collections.Counter(t['ready'] for t in T))
 for r in R: print(r['name'], r['state'], dict(collections.Counter(r['res'].values())), [i for i, v in r['res'].items() if v == 'Failed'])
+# progress.csv (QA lead 28 Dec 2026: "add the sesction to show this progress … I want to track everything/progress on that artifact and keep on updating the artifact every 20minutes"): one row per update, newest first; --note "<what is happening>" adds a row
+import sys
+if '--note' in sys.argv:
+    now = datetime.datetime.now(datetime.timezone.utc); cur = next((r for r in R if r['state'] == 'Running now'), None) or next((r for r in reversed(R) if r['state'] == 'Finished'), None)
+    v = collections.Counter(cur['res'].values()) if cur else {}; p, f = v.get('Passed', 0), v.get('Failed', 0); n = p + f; N = len(M); end = all_end = ''
+    done_runs = [r for r in R if r['state'] == 'Finished']; left = sum(r['state'] == 'Waiting' for r in R)
+    if cur and cur['state'] == 'Running now' and n >= 20:
+        el = now.timestamp() - cur['t0']; one = el / n * N; e = cur['t0'] + one; end = iso(e); all_end = iso(e + left * (one + 480))
+    elif done_runs and left: one = done_runs[-1]['t1'] - done_runs[-1]['t0']; all_end = iso(now.timestamp() + left * (one + 480))
+    row = {'at': iso(now.timestamp()), 'run': f"Run {cur['k']}" if cur else '', 'mode': cur['mode'] if cur else '', 'state': cur['state'] if cur else '', 'finished': n, 'total': N, 'passed': p, 'failed': f, 'run_started': iso(cur['t0']) if cur and cur['t0'] else '', 'run_end': end, 'all_end': all_end, 'all_finished': sum(x in ('Passed', 'Failed') for r in R for x in r['res'].values()), 'all_total': N * len(R), 'what': sys.argv[sys.argv.index('--note') + 1]}
+    F = f'{H}/progress.csv'; old = list(csv.DictReader(open(F))) if os.path.exists(F) else []; w('progress.csv', [row] + old); print(row)
