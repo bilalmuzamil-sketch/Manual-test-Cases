@@ -13,7 +13,7 @@ per-case record names ("TP-S4-1 Ana": write "§" in the source, C() puts the cas
 permissions in the PRD's words; numbered steps, one UI action each (Rule 135); one "Step N:" result block per step."""
 import os, re, html, json
 D = os.path.dirname(os.path.abspath(__file__)); P = os.path.dirname(D)
-PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v41-read-2026-12-27.md"   # v41 (read 27 Dec 2026); v40; v38; v21, v23, v29, v33, v35 and v37 copies kept beside it
+PRD_FILE = f"{P}/sources/CONFLUENCE-1042710552-v42-read-2026-12-28.md"   # v42 (read 28 Dec 2026); v41; v40; v38; v21, v23, v29, v33, v35 and v37 copies kept beside it
 PRD_MD = open(PRD_FILE).read().split("## 9. Change Log")[0]
 EPIC = "SV-12778"
 TODAY = "12/14/2026"
@@ -46,7 +46,7 @@ CODE = {}
 for line in PRD_TXT.split("\n"):
     m = re.match(r"^\s*-\s*(S\d+-[RNE]\d+[a-z]?):\s*(.*)$", line)
     if m and m.group(1) not in CODE: CODE[m.group(1)] = m.group(2).strip()
-if len(CODE) != 240: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 240 (PRD v41, read 27 Dec 2026)")
+if len(CODE) != 240: raise SystemExit(f"PRD copy has {len(CODE)} requirement codes; this library was written for 240 (PRD v42, read 28 Dec 2026)")
 
 # ---- §8 messages (the table has no codes: MSG-1 .. MSG-14 in table order) ------------------------------------------------------
 MSGS = {}
@@ -106,11 +106,9 @@ NOT_TESTABLE = {
     "EH-S8": "needs an export to fail on the server for a reason other than size; a tester cannot make the server fail by hand",
     "EH-S9": "needs the report to fail to load because of a server error; a tester cannot make the server fail by hand",
     "MSG-10": "the standard error toast of the server-error rule above; it cannot be brought up by hand",
-    "EH-S11": "needs the Completed or Invoiced Hours of My Timesheets to fail to load; a tester cannot make the server fail by hand",
     "MSG-11": "needs more requests at once than one person can start by hand (the limits are higher still on the QA site and staging)",
     "S9-N3": "same as the too-many-reports message: a tester cannot start that many requests at once by hand",
     "MSG-12": "needs one technician with more than 50,000 lines; no test location has that many",
-    "MSG-14": "the card message of the loading-failure rule above; it cannot be brought up by hand",
     "S4-R9": "needs a clock record stored against a different work order from the line it was clocked on; clocking in on screen "
              "always records the line's own work order, so no screen can make one",
     "S4-E7": "needs a clock record or line assignment naming a staff member of another organization; the app has no screen that can make one",
@@ -238,6 +236,7 @@ def render(d, pics=()):
     steps = "<ol>" + "".join(f"<li>{e(s)}</li>" for s in d["steps"]) + "</ol>"
     exp = "".join(f"<p><strong>Step {b['step']}:</strong></p><ul>" + "".join(f"<li>{e(r)}</li>" for r in b["results"]) + "</ul>"
                   for b in d["expected"])
+    if d.get("note"): exp += "<p></p>" + "".join(f"<p>{e(n)}</p>" for n in d["note"])   # Rule 61: symptom and three outcomes of an expected-to-fail test
     exp += f"<p></p><p>{e(d['automation'])}</p>"
     return {"title": d["title"], "preconditions": pre, "steps": steps, "expected": exp, "refs": d.get("refs") or ""}
 

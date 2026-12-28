@@ -1,8 +1,8 @@
-# Sales by Technician: what the answers of 28 Dec 2026 and SV-15130 change (PROPOSED, nothing written to TMS)
+# Sales by Technician: what the answers of 28 Dec 2026 and SV-15130 change (section 1 WRITTEN 28 Dec 2026, sections 2 and 3 wait)
 
 Live run 90 read 28 Dec 2026 about 14:38 UTC: 353 tests, 335 passed, 17 untested, 1 skipped.
 
-## 1. Can be done now
+## 1. DONE 28 Dec 2026 (QA lead: "Yes, do all of it for Sales by Technician"): the ten wordings, new 10008394, 10008395 (SV-15130), 10008396 (My Timesheets)
 - Nine untested staging tests say "switched on for that shop": take those words out (no switch any more, answer 27): 10008149, 10008150, 10008158, 10008160, 10008164, 10008165, 10008166, 10008167, 10008168.
 - 10006205: HOLD reason changes from "question 27" to "waits for the version without the switch on the QA site".
 - New, from SV-15130 (rule S4-E5a, PRD v42; 10008155 to 10008157 never edit the line after the delete):

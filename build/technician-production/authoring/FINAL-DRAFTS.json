@@ -23136,5 +23136,378 @@
    "S5-R21"
   ],
   "held": false
+ },
+ {
+  "key": "S4-44",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "Editing an unfinished line does not put a deleted technician back on it",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S4-44 Ben\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-44 Customer\".",
+   "Have work order 1 for \"TP-S4-44 Customer\" at this location with one approved line, \"TP-S4-44 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on it has a VIN.",
+   "\"TP-S4-44 Line 1\" is assigned to TP-S4-44 Ben only, and nobody clocks into it.",
+   "While \"TP-S4-44 Line 1\" is still not complete, the staff record of TP-S4-44 Ben is deleted (Settings → Staff, Delete).",
+   "After the delete, nobody has opened or edited \"TP-S4-44 Line 1\"."
+  ],
+  "steps": [
+   "Open work order 1.",
+   "Click the title of \"TP-S4-44 Line 1\".",
+   "Change Title to \"TP-S4-44 Line 1 edited\". Change nothing else.",
+   "Click \"Save & Close\".",
+   "Click Complete on \"TP-S4-44 Line 1 edited\".",
+   "Type a short text in Tech Story.",
+   "Click Complete Line.",
+   "Wait 30 seconds.",
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the \"Unassigned\" row.",
+   "If there is a \"Deleted technician\" row, click its chevron."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens with one line, \"TP-S4-44 Line 1\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Edit Line window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "Title reads \"TP-S4-44 Line 1 edited\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The window closes and the line is now called \"TP-S4-44 Line 1 edited\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"Tech stories\" window opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The text shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The window closes and the line reads Complete."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "30 seconds have passed."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The first row is \"Unassigned\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"TP-S4-44 Line 1 edited\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"TP-S4-44 Line 1 edited\" is not listed under it."
+    ]
+   }
+  ],
+  "note": [
+   "What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): the line and its $200.00 are under \"Deleted technician\", not under \"Unassigned\".",
+   "1. You see exactly that: mark the test Failed and link SV-15130. Do not report a new defect.",
+   "2. It fails in another way: that is a new problem, report it.",
+   "3. It passes: the fix is in. Mark it Passed and write in the comment that SV-15130 is fixed on that version."
+  ],
+  "automation": "AUTOMATION: READY - EXPECT FAIL (SV-15130)",
+  "refs": "SV-13757, SV-15130, S4-E5a, S4-R3",
+  "pictures": [],
+  "basis": [
+   "S4-E5a",
+   "S4-R3"
+  ],
+  "held": false
+ },
+ {
+  "key": "S4-45",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 4: How a line is credited",
+  "title": "A new lead technician keeps the line after a deleted technician and an edit",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Have a technician \"TP-S4-45 Ben\": active staff member at this location with Time Clock on.",
+   "Have a second technician \"TP-S4-45 Ana\": active staff member at this location with Time Clock on.",
+   "Have a customer named \"TP-S4-45 Customer\".",
+   "Have work order 1 for \"TP-S4-45 Customer\" at this location with one approved line, \"TP-S4-45 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on it has a VIN.",
+   "\"TP-S4-45 Line 1\" is assigned to TP-S4-45 Ben only, and nobody clocks into it.",
+   "While \"TP-S4-45 Line 1\" is still not complete, the staff record of TP-S4-45 Ben is deleted (Settings → Staff, Delete).",
+   "After the delete, nobody has opened or edited \"TP-S4-45 Line 1\"."
+  ],
+  "steps": [
+   "Open work order 1.",
+   "In the Lead technician field of the work order, pick TP-S4-45 Ana.",
+   "Click the title of \"TP-S4-45 Line 1\".",
+   "Change Title to \"TP-S4-45 Line 1 edited\". Change nothing else.",
+   "Click \"Save & Close\".",
+   "Click the title of \"TP-S4-45 Line 1 edited\".",
+   "Close the window with its X.",
+   "Click Complete on \"TP-S4-45 Line 1 edited\".",
+   "Type a short text in Tech Story.",
+   "Click Complete Line.",
+   "Wait 30 seconds.",
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the chevron on the TP-S4-45 Ana row.",
+   "If there is a \"Deleted technician\" row, click its chevron."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The work order opens with one line, \"TP-S4-45 Line 1\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "Lead technician reads TP-S4-45 Ana."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Edit Line window opens. Under Technicians it lists TP-S4-45 Ana."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Title reads \"TP-S4-45 Line 1 edited\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The window closes and the line is now called \"TP-S4-45 Line 1 edited\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Edit Line window opens. Under Technicians it still lists TP-S4-45 Ana."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The window closes. Nothing was changed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The \"Tech stories\" window opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The text shows."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The window closes and the line reads Complete."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "30 seconds have passed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "TP-S4-45 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "\"TP-S4-45 Line 1 edited\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"TP-S4-45 Line 1 edited\" is not listed under it."
+    ]
+   }
+  ],
+  "note": [
+   "What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): after \"Save & Close\" TP-S4-45 Ana is no longer on the line, and the line and its $200.00 are under \"Deleted technician\".",
+   "1. You see exactly that: mark the test Failed and link SV-15130. Do not report a new defect.",
+   "2. It fails in another way: that is a new problem, report it.",
+   "3. It passes: the fix is in. Mark it Passed and write in the comment that SV-15130 is fixed on that version."
+  ],
+  "automation": "AUTOMATION: READY - EXPECT FAIL (SV-15130)",
+  "refs": "SV-13757, SV-15130, S4-E5a, S4-R2",
+  "pictures": [],
+  "basis": [
+   "S4-E5a",
+   "S4-R2"
+  ],
+  "held": false
+ },
+ {
+  "key": "S11-29",
+  "action": "create",
+  "folder_path": "Sales By Technician (12/14/2026) > Story 11: My Timesheets summary",
+  "title": "When Completed and Invoiced Hours cannot load, My Timesheets says so",
+  "preconditions": [
+   "Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', and whose staff record has Time Clock on, on staging, after this feature is deployed to staging.",
+   "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+   "Use a location with a year of finished work, so a download takes several seconds (for example Staging Heavy Duty - 9919).",
+   "Have a customer named \"TP-S11-29 Customer\" and a work order for it with one approved line, \"TP-S11-29 Line 1\". You clocked into that line for 0.50 hours today and clocked out.",
+   "The Date Range of My Timesheets is \"Today\": open My Timesheets, pick \"Today\" and leave the page. ShopView remembers it.",
+   "Be ready to turn off your computer's internet connection quickly (for example the Wi-Fi switch).",
+   "The hours on My Timesheets wait until a running download of the report is finished. Steps 9 to 11 use that time, so do them quickly. If Completed Hours already shows figures in step 10, start again from step 1."
+  ],
+  "steps": [
+   "Click Reports in the top menu.",
+   "Click Technician Production in the Performance group.",
+   "Click the Date chip.",
+   "Click \"Last year\".",
+   "Press Escape to close the panel.",
+   "Reload the page.",
+   "Click the three dots at the top right of the report.",
+   "Click \"Download Expanded View (CSV)\".",
+   "Right away, click your name at the top right.",
+   "Click My Timesheets.",
+   "Turn off your internet connection.",
+   "Turn the internet connection on again."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Reports menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Date panel opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Last year\" is picked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The table shows last year."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The report shows last year again."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The download starts."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The menu opens."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The card shows Clocked Hours with WO Hours 0.50 or more.",
+     "Completed Hours and Invoiced Hours are still loading: no figures yet."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The card shows \"Something went wrong loading this report. Please try again.\"",
+     "Completed Hours and Invoiced Hours are not on the card.",
+     "Clocked Hours still shows, with the same WO Hours."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The connection is back."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-14146, S11-R2, S11-R13",
+  "pictures": [],
+  "basis": [
+   "EH-S11",
+   "MSG-14",
+   "S11-R13"
+  ],
+  "held": false
  }
 ]
