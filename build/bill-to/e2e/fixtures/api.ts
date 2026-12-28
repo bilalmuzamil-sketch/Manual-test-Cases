@@ -28,7 +28,7 @@ export async function call(s: Session, path: string, body?: unknown, method?: st
   // 28 Dec 2026 (Ship To hand-over proof h1, 10005626): after a test that worked as another user, the first call of the next test answered 401 although the
   // permission check before it was right (the session cookie was set twice when switching back). 401 means nothing was done, so any call may be repeated:
   // sign in again in the same browser, once. Not while another user is switched on (the repeat would then run as the admin).
-  if (r.status() === 401 && !(s as any).switched && !(s as any).relogging) { (s as any).relogging = true; try { console.log(`sign-in guard: ${m} ${path} answered 401 — signing in again in the same browser and asking once more`); await relogin(s.ctx); r = await s.ctx.request.fetch(`https://${APIH}${path}`, { method: m, headers, data: body === undefined ? undefined : JSON.stringify(body), ignoreHTTPSErrors: true, timeout: 60_000 }); } finally { (s as any).relogging = false; } }
+  if (r.status() === 401 && !(s as any).switched && !(s as any).relogging) { (s as any).relogging = true; (globalThis as any).__signInLost = true; try { console.log(`sign-in guard: ${m} ${path} answered 401 — signing in again in the same browser and asking once more`); await relogin(s.ctx); r = await s.ctx.request.fetch(`https://${APIH}${path}`, { method: m, headers, data: body === undefined ? undefined : JSON.stringify(body), ignoreHTTPSErrors: true, timeout: 60_000 }); } finally { (s as any).relogging = false; } }
   const t = await r.text(); let j: any = null; try { j = JSON.parse(t); } catch { j = t.slice(0, 300); }
   return { status: r.status(), j };
 }

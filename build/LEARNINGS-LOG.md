@@ -894,3 +894,9 @@
 - The clean-up also makes a fix look good that is not there yet: when SV-15078 comes to testing, first make several hundred taxes again (`ST-…x1234` names), then measure.
 - Before saying "not reported yet", search Jira by the CAUSE too (merged, left behind, tax refresh): the two red "Not found" messages were already in SV-14886.
 - In search words: I worked around a product fault to keep testing; must it still be reported? Yes: product fault, workaround, bypass, went round it, keep testing, reported with evidence, defect the same day.
+
+## L1007 — 2026-12-28 — The site can end every sign-in of the shared Admin user in the middle of a run (401 "session_expired"); a test then starts over once, by itself
+**Tags:** #playwright #flaky #handover #sign-in #401 #session #staging #permissions
+- 28 Dec ~11:00 UTC: all workers got 401 `session_expired` within a minute, three tests failed. In the same minute the Admin user had one permission more (113 → 114). When a user's rights change, the server drops all of that user's sessions; nobody did anything wrong. Before calling several failures at one moment a product fault, look at the notes "server answered 401" and compare `fe_permissions` of the sign-ins before and after.
+- `handover-src/suite.ts` (`written`): only when a 401 with that word was seen during the failing test, the test signs in again (`signInAgain`), takes new names (`restamp`) and runs once more; the log says "SIGN-IN ENDED during …". Any other failure stays a failure at the first try.
+- Proof: a copy of the package that spoils the PHPSESSID cookie after 24 seconds; the tests started over and passed.

@@ -17,8 +17,8 @@ async function prep(s: Session) { attachPace(s.page);
 // session cookie twice, and the browser kept NEITHER — every later call answered 401 not_authenticated, so the next test failed before it began.
 // Seen once in ~5 full passes. When the admin cannot be restored by switching back, sign the shared browser in again from scratch — the same
 // sign-in a fresh worker makes (which is how the tests after the failure passed) — and carry on.
-async function signInAgain(s: Session) { console.log('sign-in guard: the shared sign-in was lost after switching back to the admin — signing in again');
-  const old = s.browser; const n = await boot('/customers'); Object.assign(s, n); await prep(s); await old.close().catch(() => {}); }
+export async function signInAgain(s: Session, why = 'the shared sign-in was lost after switching back to the admin') { console.log(`sign-in guard: ${why} — signing in again`);
+  const old = s.browser; const n = await boot('/customers'); Object.assign(s, n); (s as any).switched = false; await prep(s); await old.close().catch(() => {}); }
 export const test = base.extend<{ page: import('playwright/test').Page }, { s: Session; workplace: string | undefined }>({
   // 17 Dec 2026 (hand-over proof h1): a file or describe block can sign in at another location with test.use({ workplace: '<name contains>' }) —
   // Playwright then starts a fresh worker (sign-in) for it. Section 08 needs a location that remits to ANOTHER location (PRD v36 S8-R5: a location
