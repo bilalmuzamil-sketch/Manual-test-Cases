@@ -1,0 +1,36 @@
+"""make_pw_csv.py — data of the "Ship To automation on Staging" page from the proof runs (/tmp/claude-0/proof-st/<run>/log, made by handover-src/prove.sh) and runs.json. Writes tests.csv, parts.csv, left.csv; fixes.csv is written by hand. Prints the state per run and the tests that are not steady. Usage: python3 make_pw_csv.py"""
+import csv, json, os, re, collections, datetime
+H = os.path.dirname(os.path.abspath(__file__)); P = f'{H}/../../playwright'; D = '/tmp/claude-0/proof-st'; J = json.load(open(f'{H}/runs.json'))
+M = list(csv.DictReader(open(f'{P}/TMS-MAPPING.csv'))); area = lambda m: re.search(r'tests/(\d+)-', m['spec']).group(1); iso = lambda t: datetime.datetime.fromtimestamp(t, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+st = open('/tmp/claude-0/shipto.status').read().split('\n'); R = []
+for k, r in enumerate(J['runs'], 1):
+    f = f"{D}/{r['name']}/log"; res = {}; t0 = t1 = None
+    if os.path.exists(f):
+        s = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', open(f, errors='ignore').read())
+        for mk, i in re.findall(r'^\s*(✓|✘|-)\s+\d+ .*?› (\d{8}) ·', s, re.M): res[i] = {'✓': 'Passed', '✘': 'Failed'}.get(mk, res.get(i, 'Not run'))
+        done = 'SHIP TO SUITE:' in s; t0 = r.get('started') or os.path.getctime(f'{D}/{r["name"]}/started') if os.path.exists(f'{D}/{r["name"]}/started') else os.path.getmtime(f); t1 = os.path.getmtime(f) if done else None
+        state = 'Finished' if done else 'Running now'
+    else: state = 'Waiting'
+    R.append({**r, 'k': k, 'res': res, 't0': t0, 't1': t1, 'state': state})
+ch = J['changed']; T = []
+for m in M:
+    i = m['case']; c = max([ch[x] for x in ('*', i) if x in ch] or ['']); o = {'test': i, 'file_no': area(m), 'section': m['area'], 'title': m['title']}; newest = ('Not run yet', ''); bad = 0; ok = collections.Counter(); fl = 0
+    for r in R:
+        v = r['res'].get(i, 'Not run'); o[f"run{r['k']}"] = v
+        if v in ('Passed', 'Failed'):
+            newest = (v, f"Run {r['k']}"); bad += v == 'Failed'
+            if not c or (r['t0'] and iso(r['t0']) >= c): ok[(r['mode'], v)] += 1
+    for k in range(len(R) + 1, 6): o[f'run{k}'] = 'Not run'
+    f = sum(n for (_, v), n in ok.items() if v == 'Failed'); h = ok[('Without a screen', 'Passed')]; s = ok[('With the browser on screen', 'Passed')]
+    o.update(newest=newest[0], newest_run=newest[1], runs_failed=bad, ready='Failed on the current tests' if f else 'Ready to hand over' if h >= 2 and s >= 2 else 'Partly proved' if h + s else 'Not yet run on the current tests', code_changed=c); T.append(o)
+A = collections.OrderedDict((area(m), m['area']) for m in M); parts = []
+for r in R:
+    for a, n in A.items():
+        ids = [m['case'] for m in M if area(m) == a]; p = sum(r['res'].get(i) == 'Passed' for i in ids); f = sum(r['res'].get(i) == 'Failed' for i in ids)
+        parts.append({'step': f"{r['name']}-{a}", 'run_order': r['k'], 'run': f"Run {r['k']}", 'mode': r['mode'], 'file_no': a, 'section': n, 'tests': len(ids), 'status': r['state'] if r['state'] != 'Finished' else 'Finished', 'started_at': iso(r['t0']) if r['t0'] else '', 'finished_at': iso(r['t1']) if r['t1'] else '', 'passed': p, 'failed': f})
+WHY = {'Design': 'A person compares the screen with the design pictures', 'Release': 'Need records made before the release', 'Needed values': 'A before and after comparison cannot be repeated', 'Customer portal': 'Needs its own sign-in', 'QuickBooks': 'Needs a separate sign-in that ends after some hours', 'Needed a dev': 'ShopView itself cannot make those records', 'Better by hand': 'Special set-up, about 25 minutes long, or judged by eye', 'Special conn': 'No internet, a slowed connection, or a made-up server failure', 'Depends on': 'Can pass once and fail once with no real fault', 'Not steady': 'Did not pass every proof run'}
+L = collections.Counter(x['kind'] for x in csv.DictReader(open(f'{P}/handover-scope.csv')) if x['kind'])
+def w(n, rows): d = csv.DictWriter(open(f'{H}/{n}', 'w', newline=''), fieldnames=list(rows[0])); d.writeheader(); d.writerows(rows)
+w('tests.csv', T); w('parts.csv', parts); w('left.csv', [{'kind': k, 'tests': n, 'why': next((v for q, v in WHY.items() if k.startswith(q)), '')} for k, n in L.most_common()])
+print(collections.Counter(t['ready'] for t in T))
+for r in R: print(r['name'], r['state'], dict(collections.Counter(r['res'].values())), [i for i, v in r['res'].items() if v == 'Failed'])
