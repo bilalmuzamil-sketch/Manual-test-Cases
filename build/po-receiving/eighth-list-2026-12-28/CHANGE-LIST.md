@@ -1,6 +1,6 @@
-# PO and Receiving: changes from the 31 answers Ammar gave on 28 December at 21:17 UTC
+# PO and Receiving: changes from Ammar's 31 answers (28 December, 21:17 UTC) and his PRD comment (22:05 UTC)
 
-Nothing here is in TMS yet. In total: **29 tests to change, 119 new, none removed**. Links open the test as it is today, and the title shown is the one it would have after the change.
+Nothing here is in TMS yet. In total: **29 tests to change, 123 new, none removed**. Links open the test as it is today, and the title shown is the one it would have after the change.
 
 ## Tests to change (29)
 
@@ -93,7 +93,7 @@ Nothing here is in TMS yet. In total: **29 tests to change, 119 new, none remove
 
 - [Wrong vendor on a paid invoice is fixed with a full credit](https://tms.shopview.com/cases/10007272)
 
-## New tests (119)
+## New tests (123)
 
 ### Which PO a new part goes on when a job has several (5)
 
@@ -300,3 +300,19 @@ Nothing here is in TMS yet. In total: **29 tests to change, 119 new, none remove
 - Service Advisor Analysis shows the known margin beside Cost Pending
 - Sales shows the known margin beside Cost Pending
 - Internal Work Orders shows the known parts cost beside Cost Pending
+
+### What shows while a vendor invoice is being sent (1)
+
+- While a vendor invoice is being sent it shows Syncing… and no Retry
+
+### A Draft line saved with a smaller quantity, then Order from the work order (1)
+
+- A Draft line saved with 3 still gives 5 ordered from the work order
+
+### A location with no connection and two different company books (1)
+
+- An unconnected location is checked against two different company books
+
+### Switching location with an unsaved edit on Tasks (1)
+
+- Switching location with an unsaved edit shows the browser's own warning

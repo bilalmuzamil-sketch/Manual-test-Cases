@@ -1,0 +1,524 @@
+[
+ {
+  "key": "PR-F8-4-01",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+  "pictures": [],
+  "no_manual": false,
+  "_worker": "F8-4",
+  "title": "While a vendor invoice is being sent it shows Syncing… and no Retry",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at a location whose books are in a QuickBooks test company (Administration › Integrations › QuickBooks shows it connected).",
+   "Have a vendor created for this test, \"PR-F8-4-01 Vendor\", with no default tax, that also exists in the QuickBooks test company.",
+   "Have two unpaid vendor invoices from \"PR-F8-4-01 Vendor\", \"PR-F8-4-01-ONE\" and \"PR-F8-4-01-TWO\", each for 1 \"PR-F8-4-01 Filter\" at $80.00 with $15.00 vendor freight (total $95.00), that could not be sent to QuickBooks because the Freight account was not mapped.",
+   "Make sure the Freight account is now mapped in Administration › Integrations › QuickBooks.",
+   "The sending can take only a few seconds, so watch the status right after each click on \"Retry\"."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-4-01-ONE\".",
+   "Click \"Retry\" on the page.",
+   "Refresh the page once \"Syncing…\" is gone.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-4-01-TWO\" in the search box.",
+   "Click \"Retry\" on the row.",
+   "Refresh the page once \"Syncing…\" is gone.",
+   "Type \"PR-F8-4-01-TWO\" in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The page shows \"QB Unexported\" with \"Retry\" under it."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Syncing…\" shows on the page while the bill is being sent.",
+     "\"Retry\" does not show while \"Syncing…\" shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The page shows \"Posted\" beside Unpaid."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The row shows \"QB Unexported\" with \"Retry\" under it."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Syncing…\" shows on the row while the bill is being sent.",
+     "\"Retry\" does not show while \"Syncing…\" shows."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The list opens again."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The row shows \"Posted\" beside Unpaid."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13730 (S17-R4) SV-13726 (S13-R62)",
+  "points": [
+   "C105"
+  ],
+  "source": "PRD comment 1105920184 by Ammar Mughamis, 28 Dec 2026, item 105: \"The vendor invoice page and the Vendor Invoices list use the same words: \"QB Unexported\" with the reason and Retry, \"Posted\" once sent, and \"Syncing…\" while it is being sent. … Retry doesn't show while \"Syncing…\" shows.\"",
+  "why": "No test checks what shows while a vendor invoice is being sent.",
+  "basis": [
+   "S17-R4",
+   "S13-R62"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "PR-F8-4-02",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Hold estimates and confirm actual placement",
+  "pictures": [],
+  "no_manual": false,
+  "_worker": "F8-4",
+  "title": "A Draft line saved with 3 still gives 5 ordered from the work order",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts', 'Work order lines → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Make sure Settings → Work Orders → 'Alternate purchase order numbering' is off.",
+   "Have a vendor created for this test, \"PR-F8-4-02 Vendor\".",
+   "Have a work order created for this test for customer \"PR-F8-4-02 Customer\" whose PO has \"PR-F8-4-02 Belt\" (quantity 1, cost $5.00) ordered from \"PR-F8-4-02 Vendor\", nothing received (this PO has the number of the work order, note it), plus a Draft line \"PR-F8-4-02 Hose\" (quantity 5, cost $10.00, sell price $20.00, vendor \"PR-F8-4-02 Vendor\") added with \"Add Part\" on that PO for the same work order and not ordered."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-F8-4-02\" in Search.",
+   "Expand the work order group.",
+   "Type 3 in the Qty cell of \"PR-F8-4-02 Hose\".",
+   "Click \"Save\" on the row.",
+   "Open the work order from the group's number link.",
+   "Click the \"Parts\" tab.",
+   "Click \"Order\" in the \"PR-F8-4-02 Hose\" row.",
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type the noted number in the list's search.",
+   "Open it.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-F8-4-02\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-F8-4-02 Hose\" shows Qty 5."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Unsaved\" shows on the row."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The row saves with Qty 3."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"PR-F8-4-02 Hose\" still shows quantity 5, with an \"Order\" button."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-F8-4-02 Hose\" shows \"Awaiting\" with quantity 5."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "One PO is listed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "PO detail opens.",
+     "\"PR-F8-4-02 Hose\" has 5 ordered in total, not 8 (3 + 5).",
+     "No \"PR-F8-4-02 Hose\" line shows \"Draft\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"No parts match your search.\" shows."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13717 (S4-R15) SV-13716 (S2-R18)",
+  "points": [
+   "C116"
+  ],
+  "source": "PRD comment 1105920184 by Ammar Mughamis, 28 Dec 2026, item 116: \"If the part already has a Draft PO line with 3, the PO must end up with 5 ordered in total, not 3 plus 5, and nothing stays on Auth To Order.\"",
+  "why": "The other tests on this never start from a part that is already a Draft on its PO.",
+  "basis": [
+   "S4-R15",
+   "S2-R18"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "PR-F8-4-03",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "pictures": [],
+  "no_manual": false,
+  "_worker": "F8-4",
+  "title": "An unconnected location is checked against two different company books",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at all three locations.",
+   "Use three locations of one organization, called the first, the second and the third location below: the first is connected to QuickBooks, the second is connected to Accounting Hub, the third is connected to neither.",
+   "Have a vendor created for this test, \"PR-F8-4-03 Napa\", with no default tax, used at all three locations.",
+   "At the first location, have unpaid vendor invoice \"F8403-88\" from \"PR-F8-4-03 Napa\" saved for any part.",
+   "After that, at the second location, have unpaid vendor invoice \"F8403-88\" from \"PR-F8-4-03 Napa\" saved for any part. Neither of the two is held.",
+   "At the third location, have a placed inventory PO for \"PR-F8-4-03 Napa\" with \"PR-F8-4-03 Filter\" (quantity 3, cost $20.00), nothing received. Work at the third location."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick \"PR-F8-4-03 Filter\".",
+   "Click \"Receive\".",
+   "Type \"F8403-88\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"F8403-88\" in the search box.",
+   "Switch to the first location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"F8403-88\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the number to \"F8403-88-A\".",
+   "Click \"Save Vendor Invoice\".",
+   "Switch to the third location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"F8403-88\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-F8-4-03 Filter\" is listed with 3 to receive."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-F8-4-03 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with \"Qty Received\" 3."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"F8403-88\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"This vendor invoice number is already used at another location.\" shows and the receipt saves."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The row reads Pending/Held, $60.00 (3 × $20.00).",
+     "\"Duplicate invoice number waiting for confirmation\" shows."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The first location's records show."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The vendor invoice opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The number reads \"F8403-88-A\"."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"Vendor Invoice F8403-88-A saved.\" shows."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "The third location's records show."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "\"Duplicate invoice number waiting for confirmation\" still shows, because the second location still uses the number."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R18 S13-R19)",
+  "points": [
+   "C118"
+  ],
+  "source": "PRD comment 1105920184 by Ammar Mughamis, 28 Dec 2026, item 118: \"One group per location isn't enough: a location with no connection must match two connected locations that aren't compared with each other.\" and item 117: \"If a third location still has that number, the hold stays.\"",
+  "why": "The other tests use two locations at a time or three with no connection, so a mix of company books was not covered.",
+  "basis": [
+   "S13-R18",
+   "S13-R19"
+  ],
+  "held": false,
+  "hold_reason": null
+ },
+ {
+  "key": "PR-F8-4-04",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Gather and follow parts needs",
+  "pictures": [],
+  "no_manual": false,
+  "_worker": "F8-4",
+  "title": "Switching location with an unsaved edit shows the browser's own warning",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work order lines → Create & Edit' and 'See Financial Data' at two locations.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on at the first location.",
+   "Have a vendor created for this test, \"PR-F8-4-04 Vendor\".",
+   "At the first location, have a work order for customer \"PR-F8-4-04 Customer\" with one approved line holding part \"PR-F8-4-04 Hose\" (quantity 2, vendor \"PR-F8-4-04 Vendor\", cost $25.00, sell price $40.00), not ordered. Work at the first location."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-F8-4-04\" in Search.",
+   "Expand the work order group.",
+   "Type 26.00 in the Cost cell of \"PR-F8-4-04 Hose\".",
+   "Switch to the second location.",
+   "Choose to leave.",
+   "Switch back to the first location.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Auth To Order\" tab.",
+   "Type \"PR-F8-4-04\" in Search.",
+   "Expand the work order group."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The work order group is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The hose shows $25.00."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Unsaved\" shows on the row."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The browser's own warning asks whether to leave the page.",
+     "The question \"You have unsaved changes on 1 line.\" does not show."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The second location's records show."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The first location's records show."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Auth To Order tab opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The work order group is listed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The hose shows the saved $25.00. The unsaved $26.00 is gone."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13715 (S1-R52 S1-R53)",
+  "points": [
+   "C144"
+  ],
+  "source": "PRD comment 1105920184 by Ammar Mughamis, 28 Dec 2026, item 144: \"Leaving Tasks by reload, close or location switch (S1-R52, S1-R53). With unsaved rows, the browser's own leave warning shows, not the ShopView question. If staff leave, the unsaved edits are dropped.\"",
+  "why": "Only a reload is tested today, not a switch of location.",
+  "basis": [
+   "S1-R52",
+   "S1-R53"
+  ],
+  "held": false,
+  "hold_reason": null
+ }
+]

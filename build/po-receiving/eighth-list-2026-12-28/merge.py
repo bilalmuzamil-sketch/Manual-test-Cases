@@ -1,7 +1,7 @@
 """Joins the groups' drafts and my corrections into EIGHTH-LIST.json, against BASE.json (the live text). Nothing goes to TMS before the QA lead's yes."""
 import json,re,os,collections
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-A=json.load(open('BASE.json')); M=json.load(open('../TMS-ID-MAP.json')); C={}; bad=[]; G=[g for g in '123' if os.path.exists(f'out/DRAFTS-{g}.json')]
+A=json.load(open('BASE.json')); M=json.load(open('../TMS-ID-MAP.json')); C={}; bad=[]; G=[g for g in '1234' if os.path.exists(f'out/DRAFTS-{g}.json')]
 for g in G:
     for d in json.load(open(f'out/DRAFTS-{g}.json')):
         if d['key'] in C: bad.append((d['key'],'in two groups'))
