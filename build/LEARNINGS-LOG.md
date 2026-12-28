@@ -886,3 +886,10 @@
 - **A window that just opened can be drawn a second time** (Edit Address over Edit Customer, when the customer's addresses load late). Title once seen is not enough: it must stay for 1.5 s with its Save button (`settled`, st.ts); window titles are asked again until right (`expect.poll`), never read once.
 - **Words like "Delete" exist in the window behind too.** While a window is open, `clickText` waits up to 5 s for the words in the front window before it looks at anything behind it; otherwise it would press "Delete" of the CUSTOMER instead of the address.
 - **Google's address list:** a helper that closes the list after typing makes the "suggestions open" check pass only when Google is slow. When the step's expected line is about the list, it stays open; no list after 10 s ⇒ type the last letter again.
+
+## L1006 — 2026-12-28 — I went round a slow save by deleting my test taxes and did not report it; Milan and Dipesh did the same day (SV-15078)
+**Tags:** #lesson #rule-182 #workaround #defect #performance #taxes #staging #evidence
+- Going round it was right, keeping quiet was the mistake: "existing behaviour", "only our test data" and "slow" are facts for the ticket, not reasons for silence. Evidence (times, counts, pictures, version) is saved BEFORE the clean-up, because the clean-up removes the proof.
+- The table `build/WORKED-AROUND.md` lists every way round built into the scripts, with its ticket or decision; a row without one is put to the QA lead.
+- The clean-up also makes a fix look good that is not there yet: when SV-15078 comes to testing, first make several hundred taxes again (`ST-…x1234` names), then measure.
+- Before saying "not reported yet", search Jira by the CAUSE too (merged, left behind, tax refresh): the two red "Not found" messages were already in SV-14886.

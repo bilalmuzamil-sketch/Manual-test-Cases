@@ -1,0 +1,18 @@
+Slow save on Staging, measured 28 Dec 2026 (script e2e/tests/150-save-close-time.spec.ts; all requests of the page with their times)
+
+09:20 UTC, version v26.52.3-2d406f1, 578 taxes in the company, seven tests running beside it:
+SAVE delete closed after 52.0 s; messages: []
+  0.1 -> POST /api/customers/change
+  51.7 <- 200 POST /api/customers/change (51.6 s)
+
+09:40-09:44 UTC, same version, about 280 taxes left, six tests running beside it:
+SAVE delete closed after 3.0 s; messages: ["warning\nOoooops! An error occurred\nFor more information, please contact support. Include your request ID: [35993ac8-b132-48d9-a5f0-bb6e0c4db881] when reaching out for faster assistance.\nClose"]
+  0.1 -> POST /api/customers/change
+  2.6 <- 200 POST /api/customers/change (2.6 s)
+SAVE name closed after NEVER (150 s); messages: []
+SAVE update closed after 9.4 s; messages: []
+  0.1 -> POST /api/customers/change
+  8.9 <- 200 POST /api/customers/change (8.8 s)
+
+10:26 UTC, version v26.52.3-11911a6, 301 taxes, about nine tests running beside it (script e2e/tests/155-slow-save-picture.spec.ts):
+Edit Customer, one Ship To address changed, Save: answered (200) after 32.7 s; picture slow-save.png taken 10 s after the click
