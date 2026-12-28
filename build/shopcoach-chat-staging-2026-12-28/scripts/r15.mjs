@@ -1,0 +1,6 @@
+import {boot,run,W} from './cl.mjs'; const s=await boot(); const flat=x=>x.replace(/\s+/g,' '); const line=async(o,n)=>flat(await o.T('shopcoach_plan_line_'+n).innerText().catch(()=>'(gone)')).slice(0,360);
+await run([
+['35 final',async()=>{ const o=await s.tab(35); await o.p.screenshot({path:'r15-35.png'}); return [await line(o,1)]; }],
+['36 add and read the saved line',async()=>{ const o=await s.tab(36); const {p,T}=o; const R=[await line(o,1)]; await p.screenshot({path:'r15-36.png'}); await T('shopcoach_plan_add').click(); await p.getByText('Show on the work order').first().waitFor({timeout:20000}); const j=(await s.api('/api/work-orders/lines/'+o.w.id)).json; const t=JSON.stringify(j); R.push([...t.matchAll(/"[a-z_]*(?:tech|estimate|time|hours|duration)[a-z_]*":(?:"[^"]{0,20}"|[\d.]+)/g)].map(m=>m[0]).join(' ')); return R; }],
+['37 fresh, one typed change',async()=>{ const o=await s.tab(37); const R=[]; await o.send('Replace the starter'); await o.idle(35000); R.push('A '+await line(o,1)); await o.p.screenshot({path:'r15-37a.png'}); await o.send('Also replace both battery cables on that job'); R.push(await o.idle(35000)); await o.p.waitForTimeout(3000); R.push('C '+await line(o,1)); await o.p.screenshot({path:'r15-37b.png'}); return R; }],
+]); await s.browser.close();

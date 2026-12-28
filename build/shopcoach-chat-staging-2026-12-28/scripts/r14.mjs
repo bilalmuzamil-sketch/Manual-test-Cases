@@ -1,0 +1,7 @@
+import {boot,run,W} from './cl.mjs'; const s=await boot(); const flat=x=>x.replace(/\s+/g,' '); const line=async(o,n)=>flat(await o.T('shopcoach_plan_line_'+n).innerText().catch(()=>'(gone)')).slice(0,360);
+await run([
+['33 after reload',async()=>{ const o=await s.tab(33); await o.idle(20000); const R=[await line(o,1),(await o.txt()).slice(-260)]; await o.p.screenshot({path:'r14-33.png'}); return R; }],
+['34 after reload',async()=>{ const o=await s.tab(34); const R=[await line(o,2)]; await o.T('shopcoach_plan_line_2_details').click(); await o.p.waitForTimeout(2000); R.push((await o.txt()).slice(0,900)); await o.p.screenshot({path:'r14-34.png'}); return R; }],
+['35 typed change, nothing set by hand',async()=>{ const o=await s.tab(35); const R=[]; await o.send('Replace the front brakes on both sides'); await o.idle(35000); R.push('A '+await line(o,1)); await o.send('Actually, also replace the front rotors on that job'); R.push(await o.idle(35000)); R.push('C '+await line(o,1)); await o.p.waitForTimeout(1500); await o.p.screenshot({path:'r14-35.png'}); return R; }],
+['36 typed change, nothing set by hand',async()=>{ const o=await s.tab(36); const R=[]; await o.send('Replace the alternator'); await o.idle(35000); R.push('A '+await line(o,1)); await o.send('Also replace the drive belt and the belt tensioner on that job'); R.push(await o.idle(35000)); R.push('C '+await line(o,1)); return R; }],
+]); await s.browser.close();
