@@ -2,6 +2,15 @@
 
 > **⚠️ REFERENCE ONLY — this register is history and other sessions' work. It is NOT a backlog and does not authorise action (Rule 92).** Reading an open item here does **not** mean it is yours to work on; a lane session acts only on the project the QA lead has NAMED.
 
+## 🆕 2026-11-19 (register updated 2026-12-28) — A/R AND A/P AGING REPORTS: 4 ITEMS WAITING ON THE QA LEAD
+
+| ID | Item | What is needed | Since |
+|---|---|---|---|
+| **AR1** | V1R-82 = [C1095438](https://shopview.testrail.io/index.php?/cases/view/1095438): our local copy quotes PRD v13 (PDF limit 2,000 rows); PRD v14 (16 Nov 2026) says 1,000. The live case was not re-read. | Go-ahead for the TestRail edit (quote, title, precondition) | 2026-11-19 |
+| **AR2** | V1R-79 = [C1095435](https://shopview.testrail.io/index.php?/cases/view/1095435): says "Data needed: None", but the whole-company A/R Aging Detail had 1,969 lines on staging, over the PDF limit. | Go-ahead to add the precondition "under 1,000 lines (narrow by Customer if needed)" | 2026-11-19 |
+| **AR3** | V1R-32, V1R-53, V1R-87 not re-run on 19 Nov: they need tech@shopview.com signed in on staging in a separate session. | Yes for that run, only if a re-run is wanted | 2026-11-19 |
+| **AR4** | The A/R A/P seeder changes the active location on the QA lead's staging session, which the sessions card forbids (M24). | Allow it for this seeder, or give a separate login | 2026-12-28 |
+
 ## 🆕 2026-09-17 — GLOBAL SEARCH SEEDING: THE QA LEAD'S THREE RULINGS. **TWO ITEMS ARE CLOSED BY HIS DECISION AND MUST NOT BE RE-RAISED AT HIM.**
 
 | ID | Item | His ruling, 2026-09-17 | What a future session does |
