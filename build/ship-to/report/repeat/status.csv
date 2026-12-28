@@ -287,109 +287,109 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 667271,10006537,Ship To and the document's tax,The Ship To's tax uses its own Tax Parts setting,Passed,,,2026-12-28 21:34
 667272,10006538,Ship To and the document's tax,"Once invoiced, a document's Ship To no longer blocks deleting the tax",Passed,,,2026-12-28 21:35
 697864,10007801,Ship To and the document's tax,A taxable fee is still taxed at the customer's own tax when all settings are off,Passed,,,2026-12-28 21:35
-697865,10007802,Ship To and the document's tax,"At a taxed Ship To, fees keep their Taxable setting for an all-off customer","Run, being checked",,,
-697866,10007805,Ship To and the document's tax,A new work order that starts on a default Ship To puts that tax in use,"Run, being checked",,,
+697865,10007802,Ship To and the document's tax,"At a taxed Ship To, fees keep their Taxable setting for an all-off customer",Passed,,,2026-12-28 21:43
+697866,10007805,Ship To and the document's tax,A new work order that starts on a default Ship To puts that tax in use,Passed,,,2026-12-28 21:43
 697867,10007806,Ship To and the document's tax,Reversing an invoice puts the work order's Ship To tax back in use,Passed,,,2026-12-28 21:35
-697868,10007807,Ship To and the document's tax,A Ship To tax can be deleted straight after its only work order is deleted,"Run, being checked",,,
-697876,10007819,Ship To and the document's tax,Reversing an invoice whose Ship To tax was deleted falls back quietly,"Run, being checked",,,
-697877,10007820,Ship To and the document's tax,Deleting one of two work orders on a Ship To tax keeps the tax in use,"Run, being checked",,,
+697868,10007807,Ship To and the document's tax,A Ship To tax can be deleted straight after its only work order is deleted,Passed,,,2026-12-28 21:43
+697876,10007819,Ship To and the document's tax,Reversing an invoice whose Ship To tax was deleted falls back quietly,Passed,,,2026-12-28 21:43
+697877,10007820,Ship To and the document's tax,Deleting one of two work orders on a Ship To tax keeps the tax in use,Passed,,,2026-12-28 21:43
 697878,10007821,Ship To and the document's tax,Picking This customer on the only work order frees its Ship To tax,Passed,,,2026-12-28 21:34
-697879,10007829,Ship To and the document's tax,A Ship To tax can be deleted straight after its only part sale is deleted,"Run, being checked",,,
+697879,10007829,Ship To and the document's tax,A Ship To tax can be deleted straight after its only part sale is deleted,Passed,,,2026-12-28 21:43
 786875,10008373,Ship To and the document's tax,A closed work order's Ship To no longer blocks deleting its tax,Not run yet,,,
 371088,10005714,Editing or deleting a saved address that documents use,Editing an address one open work order uses asks to update it,Passed,,,2026-12-28 21:35
-371089,10005715,Editing or deleting a saved address that documents use,"The update question counts work orders, estimates and part sales in order","Run, being checked",,,
-371090,10005716,Editing or deleting a saved address that documents use,The update question names only the kinds present,"Run, being checked",,,
-371091,10005717,Editing or deleting a saved address that documents use,Just The Saved Address leaves open documents on their old copy,"Run, being checked",,,
-371092,10005718,Editing or deleting a saved address that documents use,Update All changes every open document but never an invoiced one,"Run, being checked",,,
-371093,10005719,Editing or deleting a saved address that documents use,Update All moves the tax only where it was the address's old tax,"Run, being checked",,,
-371094,10005720,Editing or deleting a saved address that documents use,Update All writes a Work Order Log entry on each updated work order,Not run yet,,,
-371095,10005721,Editing or deleting a saved address that documents use,Deleting a saved address leaves each document its copy as a one-off,Not run yet,,,
-371096,10005722,Editing or deleting a saved address that documents use,Deleting the customer's default leaves the customer with no default,"Run, being checked",,,
-371097,10005723,Editing or deleting a saved address that documents use,A document at a location the user cannot reach keeps the old address,"Run, being checked",,,
-371098,10005724,Editing or deleting a saved address that documents use,When no listed document can be edited Update All is hidden,"Run, being checked",,,
-371099,10005725,Editing or deleting a saved address that documents use,Editing an address no open document uses saves without asking,Not run yet,,,
-371100,10005726,Editing or deleting a saved address that documents use,Editing a used address from a work order card asks to update,"Run, being checked",,,
-667292,10006562,Editing or deleting a saved address that documents use,Deleting a saved address leaves an invoiced work order and its invoice unchanged,"Run, being checked",,,
-697869,10007816,Editing or deleting a saved address that documents use,A work order keeps its Ship To name after Just The Saved Address renames it,Not run yet,,,
-697880,10007847,Editing or deleting a saved address that documents use,The update question lists the documents you can't edit first,Not run yet,,,
-697881,10007848,Editing or deleting a saved address that documents use,More than 10 documents show the first 10 and a blue Show all link,Not run yet,,,
-697882,10007849,Editing or deleting a saved address that documents use,"Exactly 10 documents are all listed, with no Show all link",Not run yet,,,
-697883,10007850,Editing or deleting a saved address that documents use,Update All is refused when more than 500 documents use the address,Not run yet,,,
-697884,10007851,Editing or deleting a saved address that documents use,Update All still works with exactly 500 documents,Not run yet,,,
-712483,10007883,Editing or deleting a saved address that documents use,A document you can't edit is in the first 10 even when it was made last,Not run yet,,,
-712484,10007884,Editing or deleting a saved address that documents use,The update question starts with 10 documents again each time it opens,Not run yet,,,
-712500,10007899,Editing or deleting a saved address that documents use,The 500 limit shows at once from Edit Customer too,Not run yet,,,
-712501,10007900,Editing or deleting a saved address that documents use,Documents you can't edit do not count toward the 500 limit,Not run yet,,,
-712502,10007901,Editing or deleting a saved address that documents use,Two addresses saved together each have their own limit of 500,Not run yet,,,
+371089,10005715,Editing or deleting a saved address that documents use,"The update question counts work orders, estimates and part sales in order",Passed,,,2026-12-28 21:44
+371090,10005716,Editing or deleting a saved address that documents use,The update question names only the kinds present,Passed,,,2026-12-28 21:44
+371091,10005717,Editing or deleting a saved address that documents use,Just The Saved Address leaves open documents on their old copy,Passed,,,2026-12-28 21:44
+371092,10005718,Editing or deleting a saved address that documents use,Update All changes every open document but never an invoiced one,Passed,,,2026-12-28 21:44
+371093,10005719,Editing or deleting a saved address that documents use,Update All moves the tax only where it was the address's old tax,Passed,,,2026-12-28 21:44
+371094,10005720,Editing or deleting a saved address that documents use,Update All writes a Work Order Log entry on each updated work order,Passed,,,2026-12-28 21:44
+371095,10005721,Editing or deleting a saved address that documents use,Deleting a saved address leaves each document its copy as a one-off,Passed,,,2026-12-28 21:44
+371096,10005722,Editing or deleting a saved address that documents use,Deleting the customer's default leaves the customer with no default,Passed,,,2026-12-28 21:44
+371097,10005723,Editing or deleting a saved address that documents use,A document at a location the user cannot reach keeps the old address,Passed,,,2026-12-28 21:44
+371098,10005724,Editing or deleting a saved address that documents use,When no listed document can be edited Update All is hidden,Passed,,,2026-12-28 21:44
+371099,10005725,Editing or deleting a saved address that documents use,Editing an address no open document uses saves without asking,Passed,,,2026-12-28 21:44
+371100,10005726,Editing or deleting a saved address that documents use,Editing a used address from a work order card asks to update,Passed,,,2026-12-28 21:44
+667292,10006562,Editing or deleting a saved address that documents use,Deleting a saved address leaves an invoiced work order and its invoice unchanged,Passed,,,2026-12-28 21:44
+697869,10007816,Editing or deleting a saved address that documents use,A work order keeps its Ship To name after Just The Saved Address renames it,Passed,,,2026-12-28 21:44
+697880,10007847,Editing or deleting a saved address that documents use,The update question lists the documents you can't edit first,Passed,,,2026-12-28 21:53
+697881,10007848,Editing or deleting a saved address that documents use,More than 10 documents show the first 10 and a blue Show all link,Passed,,,2026-12-28 21:44
+697882,10007849,Editing or deleting a saved address that documents use,"Exactly 10 documents are all listed, with no Show all link",Passed,,,2026-12-28 21:44
+697883,10007850,Editing or deleting a saved address that documents use,Update All is refused when more than 500 documents use the address,Passed,,,2026-12-28 21:53
+697884,10007851,Editing or deleting a saved address that documents use,Update All still works with exactly 500 documents,Passed,,,2026-12-28 21:53
+712483,10007883,Editing or deleting a saved address that documents use,A document you can't edit is in the first 10 even when it was made last,Passed,,,2026-12-28 21:44
+712484,10007884,Editing or deleting a saved address that documents use,The update question starts with 10 documents again each time it opens,Passed,,,2026-12-28 21:53
+712500,10007899,Editing or deleting a saved address that documents use,The 500 limit shows at once from Edit Customer too,Passed,,,2026-12-28 21:53
+712501,10007900,Editing or deleting a saved address that documents use,Documents you can't edit do not count toward the 500 limit,Passed,,,2026-12-28 22:01
+712502,10007901,Editing or deleting a saved address that documents use,Two addresses saved together each have their own limit of 500,Passed,,,2026-12-28 21:53
 786625,10008140,Editing or deleting a saved address that documents use,Update All brings the new tax when the address's old tax was deleted,Passed,,,2026-12-28 20:57
 786876,10008372,Editing or deleting a saved address that documents use,Update All does not list or change a closed work order,Not run yet,,,
 786877,10008379,Editing or deleting a saved address that documents use,Deleting a saved address leaves a closed work order's Ship To unchanged,Not run yet,,,
-371101,10005727,Ship To on printed documents,"A modern invoice prints Bill To, Ship To and Remit Payment To boxes",Not run yet,,,
-371102,10005728,Ship To on printed documents,The Ship To box leaves out an empty Address 2 and phone,Not run yet,,,
-371103,10005729,Ship To on printed documents,With a Bill To and a Ship To the modern invoice prints a Ship To banner,Not run yet,,,
-371104,10005730,Ship To on printed documents,A long Ship To banner wraps onto a second line,Not run yet,,,
+371101,10005727,Ship To on printed documents,"A modern invoice prints Bill To, Ship To and Remit Payment To boxes",Passed,,,2026-12-28 21:53
+371102,10005728,Ship To on printed documents,The Ship To box leaves out an empty Address 2 and phone,Passed,,,2026-12-28 21:53
+371103,10005729,Ship To on printed documents,With a Bill To and a Ship To the modern invoice prints a Ship To banner,Passed,,,2026-12-28 21:53
+371104,10005730,Ship To on printed documents,A long Ship To banner wraps onto a second line,Passed,,,2026-12-28 22:02
 371105,10005731,Ship To on printed documents,A legacy invoice adds Ship To in the middle without moving other blocks,Not run yet,,,
 371106,10005732,Ship To on printed documents,With a Bill To and a Ship To the legacy invoice prints a banner,Not run yet,,,
-371107,10005733,Ship To on printed documents,A modern estimate prints the current Ship To,Not run yet,,,
+371107,10005733,Ship To on printed documents,A modern estimate prints the current Ship To,Passed,,,2026-12-28 21:53
 371108,10005734,Ship To on printed documents,A legacy estimate prints the Ship To in the middle,Not run yet,,,
-371109,10005735,Ship To on printed documents,A modern part sale invoice prints the Ship To,Not run yet,,,
+371109,10005735,Ship To on printed documents,A modern part sale invoice prints the Ship To,Passed,,,2026-12-28 22:02
 371110,10005736,Ship To on printed documents,A legacy part sale invoice prints the Ship To,Not run yet,,,
-371111,10005737,Ship To on printed documents,A batch invoice prints Ship To only on the invoice that has one,Not run yet,,,
-371112,10005738,Ship To on printed documents,A modern credit memo prints its original invoice's Ship To,Not run yet,,,
+371111,10005737,Ship To on printed documents,A batch invoice prints Ship To only on the invoice that has one,Passed,,,2026-12-28 22:02
+371112,10005738,Ship To on printed documents,A modern credit memo prints its original invoice's Ship To,Passed,,,2026-12-28 22:02
 371113,10005739,Ship To on printed documents,A legacy credit memo prints its original invoice's Ship To,Not run yet,,,
-371114,10005740,Ship To on printed documents,A part sale credit prints its original invoice's Ship To,Not run yet,,,
-371115,10005741,Ship To on printed documents,A re-invoiced work order prints the Ship To it had when invoiced again,Not run yet,,,
-371116,10005742,Ship To on printed documents,Print Work Order shows a Ship To row after Company,Not run yet,,,
-371117,10005743,Ship To on printed documents,Print Work Order has no Ship To row for This customer,Not run yet,,,
-371118,10005744,Ship To on printed documents,A Ship To equal to the customer's address prints no block,Not run yet,,,
-371119,10005745,Ship To on printed documents,A Ship To differing only in Address 2 still prints,Not run yet,,,
-371120,10005746,Ship To on printed documents,A Ship To equal to the Bill To's address prints no block,Not run yet,,,
-371121,10005747,Ship To on printed documents,A customer statement never prints a Ship To,Not run yet,,,
-371122,10005748,Ship To on printed documents,A purchase order never prints a Ship To,Not run yet,,,
-371257,10005749,Ship To on printed documents,A $0 invoice prints the Ship To like any invoice,Not run yet,,,
+371114,10005740,Ship To on printed documents,A part sale credit prints its original invoice's Ship To,Passed,,,2026-12-28 22:02
+371115,10005741,Ship To on printed documents,A re-invoiced work order prints the Ship To it had when invoiced again,Passed,,,2026-12-28 22:02
+371116,10005742,Ship To on printed documents,Print Work Order shows a Ship To row after Company,Passed,,,2026-12-28 22:02
+371117,10005743,Ship To on printed documents,Print Work Order has no Ship To row for This customer,Passed,,,2026-12-28 22:02
+371118,10005744,Ship To on printed documents,A Ship To equal to the customer's address prints no block,Passed,,,2026-12-28 22:02
+371119,10005745,Ship To on printed documents,A Ship To differing only in Address 2 still prints,Passed,,,2026-12-28 22:02
+371120,10005746,Ship To on printed documents,A Ship To equal to the Bill To's address prints no block,Passed,,,2026-12-28 22:02
+371121,10005747,Ship To on printed documents,A customer statement never prints a Ship To,Passed,,,2026-12-28 22:02
+371122,10005748,Ship To on printed documents,A purchase order never prints a Ship To,Passed,,,2026-12-28 22:02
+371257,10005749,Ship To on printed documents,A $0 invoice prints the Ship To like any invoice,Passed,,,2026-12-28 22:02
 371258,10005893,Ship To on printed documents,A legacy no-charge work order document prints the Ship To,Not run yet,,,
-371259,10005894,Ship To on printed documents,A credit memo not issued from an invoice prints no Ship To,Not run yet,,,
-371260,10005895,Ship To on printed documents,Invoices printed together each print their own Ship To,Not run yet,,,
-396627,10005936,Ship To on printed documents,"A Ship To banner prints a long city and the phone whole, as typed",Not run yet,,,
-667273,10006540,Ship To on printed documents,Print Work Order has no Ship To row when it is the customer's own address,Not run yet,,,
-667274,10006541,Ship To on printed documents,Print Work Order still prints a Ship To that matches only the Bill To,Not run yet,,,
-667275,10006542,Ship To on printed documents,Print Work Order header labels stay on one line without a Ship To,Not run yet,,,
-667289,10006553,Ship To on printed documents,Print Work Order can't be used until a Ship To change has saved,Not run yet,,,
-697870,10007813,Ship To on printed documents,The History version of an emailed invoice shows the Ship To it printed,Not run yet,,,
-697885,10007822,Ship To on printed documents,A credit whose Ship To equals its Credit To address prints no Ship To,Not run yet,,,
-697886,10007823,Ship To on printed documents,A credit billed to another payer still prints the shop's own Ship To address,Not run yet,,,
+371259,10005894,Ship To on printed documents,A credit memo not issued from an invoice prints no Ship To,Passed,,,2026-12-28 22:02
+371260,10005895,Ship To on printed documents,Invoices printed together each print their own Ship To,Passed,,,2026-12-28 22:02
+396627,10005936,Ship To on printed documents,"A Ship To banner prints a long city and the phone whole, as typed",Passed,,,2026-12-28 22:02
+667273,10006540,Ship To on printed documents,Print Work Order has no Ship To row when it is the customer's own address,Passed,,,2026-12-28 22:02
+667274,10006541,Ship To on printed documents,Print Work Order still prints a Ship To that matches only the Bill To,Passed,,,2026-12-28 22:02
+667275,10006542,Ship To on printed documents,Print Work Order header labels stay on one line without a Ship To,Passed,,,2026-12-28 22:02
+667289,10006553,Ship To on printed documents,Print Work Order can't be used until a Ship To change has saved,Passed,,,2026-12-28 22:02
+697870,10007813,Ship To on printed documents,The History version of an emailed invoice shows the Ship To it printed,Passed,,,2026-12-28 22:02
+697885,10007822,Ship To on printed documents,A credit whose Ship To equals its Credit To address prints no Ship To,Passed,,,2026-12-28 22:10
+697886,10007823,Ship To on printed documents,A credit billed to another payer still prints the shop's own Ship To address,Passed,,,2026-12-28 22:10
 786878,10008375,Ship To on printed documents,A modern No Charge work order document prints the Ship To,Not run yet,,,
 786879,10008376,Ship To on printed documents,A modern Internal work order document prints the Ship To,Not run yet,,,
 786880,10008377,Ship To on printed documents,A legacy Internal work order document prints the Ship To,Not run yet,,,
 786881,10008391,Ship To on printed documents,A legacy invoice's Ship To banner prints Address 2 after the street,Not run yet,,,
 786882,10008392,Ship To on printed documents,Print Work Order prints the Ship To's Address 2 and no phone,Not run yet,,,
-371123,10005750,Work Order Log and Sales Tax report,Picking a Ship To writes a Ship To changed entry with both sides,Not run yet,,,
-371124,10005751,Work Order Log and Sales Tax report,A Ship To change that moves the tax also writes the tax entry,Not run yet,,,
-371125,10005752,Work Order Log and Sales Tax report,Change Customer resetting the Ship To writes the same log entries,Not run yet,,,
-371126,10005753,Work Order Log and Sales Tax report,Picking the same Ship To again writes nothing,Not run yet,,,
-371127,10005754,Work Order Log and Sales Tax report,A one-off Ship To change is logged like a saved one,Not run yet,,,
-371128,10005755,Work Order Log and Sales Tax report,The Sales Tax report shows a Ship To column right after Customer,Not run yet,,,
-371129,10005756,Work Order Log and Sales Tax report,The Sales Tax report spells out a US state in Ship To,Not run yet,,,
-371130,10005757,Work Order Log and Sales Tax report,The Sales Tax report sorts by Ship To both ways,Not run yet,,,
-371131,10005758,Work Order Log and Sales Tax report,"The Sales Tax report export has Ship To after Customer, then Labor Total",Not run yet,,,
-371261,10005759,Work Order Log and Sales Tax report,The Work Order Log search finds a Ship To changed entry,Not run yet,,,
-371262,10005760,Work Order Log and Sales Tax report,An earlier invoice's credit row on the Sales Tax report has a blank Ship To,Not run yet,,,
-371263,10005896,Work Order Log and Sales Tax report,A new work order that starts on the default Ship To logs no Ship To change,Not run yet,,,
-383941,10005915,Work Order Log and Sales Tax report,A credit reversed today on an earlier invoice shows a blank Ship To row,Not run yet,,,
-667276,10006543,Work Order Log and Sales Tax report,Change Customer to a customer with own tax writes one tax change entry,Not run yet,,,
-667277,10006544,Work Order Log and Sales Tax report,Change Customer that leaves the Ship To unchanged writes no tax entry,Not run yet,,,
-667293,10006561,Work Order Log and Sales Tax report,The Sales Tax report search does not find an invoice by its Ship To city,Not run yet,,,
+371123,10005750,Work Order Log and Sales Tax report,Picking a Ship To writes a Ship To changed entry with both sides,Passed,,,2026-12-28 22:02
+371124,10005751,Work Order Log and Sales Tax report,A Ship To change that moves the tax also writes the tax entry,Passed,,,2026-12-28 22:02
+371125,10005752,Work Order Log and Sales Tax report,Change Customer resetting the Ship To writes the same log entries,Passed,,,2026-12-28 22:02
+371126,10005753,Work Order Log and Sales Tax report,Picking the same Ship To again writes nothing,Passed,,,2026-12-28 22:02
+371127,10005754,Work Order Log and Sales Tax report,A one-off Ship To change is logged like a saved one,Passed,,,2026-12-28 22:02
+371128,10005755,Work Order Log and Sales Tax report,The Sales Tax report shows a Ship To column right after Customer,Passed,,,2026-12-28 22:10
+371129,10005756,Work Order Log and Sales Tax report,The Sales Tax report spells out a US state in Ship To,Passed,,,2026-12-28 22:10
+371130,10005757,Work Order Log and Sales Tax report,The Sales Tax report sorts by Ship To both ways,Passed,,,2026-12-28 22:10
+371131,10005758,Work Order Log and Sales Tax report,"The Sales Tax report export has Ship To after Customer, then Labor Total",Passed,,,2026-12-28 22:02
+371261,10005759,Work Order Log and Sales Tax report,The Work Order Log search finds a Ship To changed entry,Passed,,,2026-12-28 22:02
+371262,10005760,Work Order Log and Sales Tax report,An earlier invoice's credit row on the Sales Tax report has a blank Ship To,Passed,,,2026-12-28 22:10
+371263,10005896,Work Order Log and Sales Tax report,A new work order that starts on the default Ship To logs no Ship To change,Passed,,,2026-12-28 22:10
+383941,10005915,Work Order Log and Sales Tax report,A credit reversed today on an earlier invoice shows a blank Ship To row,Passed,,,2026-12-28 22:10
+667276,10006543,Work Order Log and Sales Tax report,Change Customer to a customer with own tax writes one tax change entry,Passed,,,2026-12-28 22:10
+667277,10006544,Work Order Log and Sales Tax report,Change Customer that leaves the Ship To unchanged writes no tax entry,Passed,,,2026-12-28 22:10
+667293,10006561,Work Order Log and Sales Tax report,The Sales Tax report search does not find an invoice by its Ship To city,Passed,,,2026-12-28 22:10
 786883,10008393,Work Order Log and Sales Tax report,Changing only the Ship To's phone writes a Ship To changed entry,Not run yet,,,
-371132,10005761,QuickBooks sync,In Canada an invoice reaches QuickBooks with its Ship To address,"Run, being checked",,,
-371133,10005762,QuickBooks sync,In Canada QuickBooks gets ShopView's own tax whatever the Ship To,"Run, being checked",,,
-371134,10005763,QuickBooks sync,In Canada a credit for an invoice with a Ship To reaches QuickBooks,"Run, being checked",,,
-371135,10005764,QuickBooks sync,In Canada a part sale credit with a Ship To reaches QuickBooks,"Run, being checked",,,
-371136,10005765,QuickBooks sync,In Canada the refund of a credit sends no Ship To address of its own,"Run, being checked",,,
-371137,10005766,QuickBooks sync,In Canada an invoice with This customer sends no shipping address,"Run, being checked",,,
+371132,10005761,QuickBooks sync,In Canada an invoice reaches QuickBooks with its Ship To address,Passed,,,2026-12-28 22:03
+371133,10005762,QuickBooks sync,In Canada QuickBooks gets ShopView's own tax whatever the Ship To,Passed,,,2026-12-28 22:03
+371134,10005763,QuickBooks sync,In Canada a credit for an invoice with a Ship To reaches QuickBooks,Passed,,,2026-12-28 22:04
+371135,10005764,QuickBooks sync,In Canada a part sale credit with a Ship To reaches QuickBooks,Passed,,,2026-12-28 22:04
+371136,10005765,QuickBooks sync,In Canada the refund of a credit sends no Ship To address of its own,Passed,,,2026-12-28 22:03
+371137,10005766,QuickBooks sync,In Canada an invoice with This customer sends no shipping address,Passed,,,2026-12-28 22:03
 371138,10005767,QuickBooks sync,In the US QuickBooks keeps ShopView's tax total and only splits it,Passed,,,2026-12-28 21:37
 371139,10005768,QuickBooks sync,In a US state with no tax collected ShopView's tax total stays,Passed,,,2026-12-28 21:37
 371140,10005769,QuickBooks sync,Without QuickBooks connected an invoice with a Ship To is created as usual,Not run yet,,,
-371141,10005770,QuickBooks sync,In Canada a part sale invoice reaches QuickBooks with its Ship To,"Run, being checked",,,
+371141,10005770,QuickBooks sync,In Canada a part sale invoice reaches QuickBooks with its Ship To,Passed,,,2026-12-28 22:03
 396643,10005772,QuickBooks sync,Invoices made before the release are not sent to QuickBooks again,Not run yet,,,
 697887,10007831,QuickBooks sync,In the US an invoice reaches QuickBooks with its Ship To address,"Run, being checked",,,
 697888,10007832,QuickBooks sync,In the US a credit for an invoice with a Ship To reaches QuickBooks,"Run, being checked",,,
@@ -401,33 +401,33 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 712503,10007902,QuickBooks sync,In the US a tax matched to a QuickBooks rate stays on that rate,"Run, being checked",,,
 786626,10008127,QuickBooks sync,In the US a $0 tax credit with a Ship To gets no tax in QuickBooks,Passed,,,2026-12-28 21:35
 786627,10008128,QuickBooks sync,In the US a $0 tax part sale credit with a Ship To gets no QuickBooks tax,Passed,,,2026-12-28 21:35
-786628,10008129,QuickBooks sync,In Canada a $0 tax credit with a Ship To gets no tax in QuickBooks,"Run, being checked",,,
+786628,10008129,QuickBooks sync,In Canada a $0 tax credit with a Ship To gets no tax in QuickBooks,Passed,,,2026-12-28 22:04
 786629,10008130,QuickBooks sync,In the US a part sale credit without a Ship To keeps ShopView's tax,Passed,,,2026-12-28 21:35
-371142,10005773,AccountingHub,An invoice whose tax came from the Ship To reaches AccountingHub with it,Not run yet,,,
-371143,10005774,AccountingHub,AccountingHub receives no Ship To address,Not run yet,,,
-371144,10005775,AccountingHub,AccountingHub manual invoices have no Ship To,Not run yet,,,
+371142,10005773,AccountingHub,An invoice whose tax came from the Ship To reaches AccountingHub with it,Passed,,,2026-12-28 22:10
+371143,10005774,AccountingHub,AccountingHub receives no Ship To address,Passed,,,2026-12-28 22:10
+371144,10005775,AccountingHub,AccountingHub manual invoices have no Ship To,Passed,,,2026-12-28 22:10
 396644,10005776,AccountingHub,A This customer invoice reaches AccountingHub exactly as before Ship To,Not run yet,,,
 371145,10005777,Customer portal,The portal invoice page shows the printed invoice with its Ship To,Not run yet,,,
 371146,10005778,Customer portal,Portal users cannot set or change a Ship To,Not run yet,,,
-371147,10005780,Public API,Public API work order and invoice responses carry no Ship To,Not run yet,,,
-371148,10005781,Public API,The Public API documentation has no Ship To field,Not run yet,,,
-371149,10005782,Public API,Updating an asset through the Public API keeps its Ship To,Not run yet,,,
-371150,10005783,Public API,A work order created through the Public API takes the default and its tax,Not run yet,,,
-371151,10005784,Public API,A Public API work order on an asset takes the asset's Ship To,Not run yet,,,
-697871,10007814,Public API,Deleting a saved address does not move an invoiced work order's API update time,Not run yet,,,
-697894,10007824,Public API,Changing a work order's customer through the Public API resets its Ship To,Not run yet,,,
+371147,10005780,Public API,Public API work order and invoice responses carry no Ship To,Passed,,,2026-12-28 22:11
+371148,10005781,Public API,The Public API documentation has no Ship To field,Passed,,,2026-12-28 22:11
+371149,10005782,Public API,Updating an asset through the Public API keeps its Ship To,Passed,,,2026-12-28 22:11
+371150,10005783,Public API,A work order created through the Public API takes the default and its tax,"Run, being checked",,,
+371151,10005784,Public API,A Public API work order on an asset takes the asset's Ship To,Passed,,,2026-12-28 22:11
+697871,10007814,Public API,Deleting a saved address does not move an invoiced work order's API update time,Passed,,,2026-12-28 22:11
+697894,10007824,Public API,Changing a work order's customer through the Public API resets its Ship To,"Run, being checked",,,
 371152,10005785,Release day and what must not change,"Without a Ship To an invoice prints as it did before Ship To, on staging",Not run yet,,,
 371153,10005786,Release day and what must not change,Without a Ship To a work order's tax and total stay as before Ship To,Not run yet,,,
 371154,10005791,Release day and what must not change,In the Customer window typing after a country pick starts a new search,Not run yet,,,
-371155,10005792,Release day and what must not change,In the Vendor window typing after a country pick starts a new search,Not run yet,,,
-371156,10005793,Release day and what must not change,In the Location window typing after a country pick starts a new search,Not run yet,,,
-371157,10005794,Release day and what must not change,In the Remit To address window typing after a country pick starts a new search,Not run yet,,,
-371158,10005795,Release day and what must not change,In the Organization window typing after a country pick starts a new search,Not run yet,,,
-371159,10005796,Release day and what must not change,In the IBS Remit To window typing after a country pick starts a new search,Not run yet,,,
+371155,10005792,Release day and what must not change,In the Vendor window typing after a country pick starts a new search,Passed,,,2026-12-28 22:11
+371156,10005793,Release day and what must not change,In the Location window typing after a country pick starts a new search,Passed,,,2026-12-28 22:11
+371157,10005794,Release day and what must not change,In the Remit To address window typing after a country pick starts a new search,Passed,,,2026-12-28 22:11
+371158,10005795,Release day and what must not change,In the Organization window typing after a country pick starts a new search,Passed,,,2026-12-28 22:11
+371159,10005796,Release day and what must not change,In the IBS Remit To window typing after a country pick starts a new search,Passed,,,2026-12-28 22:11
 371160,10005797,Release day and what must not change,Windows outside Ship To keep today's closing behavior,Not run yet,,,
-371161,10005798,Release day and what must not change,The Work Orders list shows no Ship To,Not run yet,,,
-371162,10005799,Release day and what must not change,Board View and Tech View show no Ship To,Not run yet,,,
-396628,10005934,Release day and what must not change,The Customers list opens and searches with a customer that has a default Ship To,Not run yet,,,
+371161,10005798,Release day and what must not change,The Work Orders list shows no Ship To,Passed,,,2026-12-28 22:11
+371162,10005799,Release day and what must not change,Board View and Tech View show no Ship To,Passed,,,2026-12-28 22:11
+396628,10005934,Release day and what must not change,The Customers list opens and searches with a customer that has a default Ship To,Passed,,,2026-12-28 22:11
 396645,10005787,Release day and what must not change,On release day existing work orders read This customer,Not run yet,,,
 396646,10005788,Release day and what must not change,On release day no customer has saved Ship To addresses,Not run yet,,,
 396647,10005789,Release day and what must not change,On release day the Sales Tax report's Ship To column is blank,Not run yet,,,
@@ -514,26 +514,26 @@ test,case,area,title,state,waiting_on,ticket,tested_at
 371267,10005898,Design,Design: Printed Bill To city line keeps the postal code whole on estimates,Not run yet,,,
 371268,10005899,Design,Design: Printed Bill To city line keeps the postal code whole on part sales,Not run yet,,,
 371269,10005900,Design,Design: A long Ship To city line on a credit memo keeps the postal code whole,Not run yet,,,
-396649,10005550,Not runnable by a manual tester,Saving a Ship To address on Counter Sale is refused,Not run yet,,,
-396650,10005551,Not runnable by a manual tester,If saving a customer fails its new addresses are not kept,Not run yet,,,
-396651,10005564,Not runnable by a manual tester,If saving the Ship To window fails an error toast shows,Not run yet,,,
-396652,10005594,Not runnable by a manual tester,An address saved before the checks opens with State/Province empty,Not run yet,,,
-396653,10005595,Not runnable by a manual tester,An address saved without a country opens in Canada or United States,Not run yet,,,
-396654,10005596,Not runnable by a manual tester,The server refuses an incomplete address with its own messages,Not run yet,,,
-396655,10005605,Not runnable by a manual tester,Setting a Ship To tax without the permission is refused,Not run yet,,,
-396656,10005635,Not runnable by a manual tester,If the Ship To save fails the field keeps its previous value,Not run yet,,,
-396657,10005658,Not runnable by a manual tester,"If the suggestions cannot load, Name works as a plain text field",Not run yet,,,
-396658,10005676,Not runnable by a manual tester,If the asset's save fails its new addresses are not kept,Not run yet,,,
-396659,10005677,Not runnable by a manual tester,Pointing an asset at another customer's address is refused,Not run yet,,,
-396660,10005678,Not runnable by a manual tester,Without Customers Create & Edit no address can be added from an asset,Not run yet,,,
-396661,10005771,Not runnable by a manual tester,A failed QuickBooks sync of a Ship To invoice goes to the Unexported report,Not run yet,,,
+396649,10005550,Not runnable by a manual tester,Saving a Ship To address on Counter Sale is refused,Passed,,,2026-12-28 22:11
+396650,10005551,Not runnable by a manual tester,If saving a customer fails its new addresses are not kept,"Run, being checked",,,
+396651,10005564,Not runnable by a manual tester,If saving the Ship To window fails an error toast shows,"Run, being checked",,,
+396652,10005594,Not runnable by a manual tester,An address saved before the checks opens with State/Province empty,"Run, being checked",,,
+396653,10005595,Not runnable by a manual tester,An address saved without a country opens in Canada or United States,"Run, being checked",,,
+396654,10005596,Not runnable by a manual tester,The server refuses an incomplete address with its own messages,"Run, being checked",,,
+396655,10005605,Not runnable by a manual tester,Setting a Ship To tax without the permission is refused,"Run, being checked",,,
+396656,10005635,Not runnable by a manual tester,If the Ship To save fails the field keeps its previous value,"Run, being checked",,,
+396657,10005658,Not runnable by a manual tester,"If the suggestions cannot load, Name works as a plain text field","Run, being checked",,,
+396658,10005676,Not runnable by a manual tester,If the asset's save fails its new addresses are not kept,"Run, being checked",,,
+396659,10005677,Not runnable by a manual tester,Pointing an asset at another customer's address is refused,"Run, being checked",,,
+396660,10005678,Not runnable by a manual tester,Without Customers Create & Edit no address can be added from an asset,"Run, being checked",,,
+396661,10005771,Not runnable by a manual tester,A failed QuickBooks sync of a Ship To invoice goes to the Unexported report,"Run, being checked",,,
 396662,10005779,Not runnable by a manual tester,The invoice data the portal reads includes the Ship To,Not run yet,,,
-712485,10007825,Not runnable by a manual tester,Continue in the discount window waits for a Ship To change still saving,Not run yet,,,
+712485,10007825,Not runnable by a manual tester,Continue in the discount window waits for a Ship To change still saving,"Run, being checked",,,
 712486,10007826,Not runnable by a manual tester,Continue shows why no invoice was made when the Ship To change did not save,Not run yet,,,
-712487,10007838,Not runnable by a manual tester,In Canada QuickBooks stores the invoice's Ship To on its credit memos,"Run, being checked",,,
+712487,10007838,Not runnable by a manual tester,In Canada QuickBooks stores the invoice's Ship To on its credit memos,Passed,,,2026-12-28 22:04
 712488,10007839,Not runnable by a manual tester,In the US QuickBooks stores the invoice's Ship To on its credit memos,Passed,,,2026-12-28 21:35
-712504,10007897,Not runnable by a manual tester,"Create Invoice shows once why the Ship To did not save, then creates it",Not run yet,,,
-712505,10007905,Not runnable by a manual tester,In Canada a refunded credit's credit memo keeps the invoice's Ship To,"Run, being checked",,,
+712504,10007897,Not runnable by a manual tester,"Create Invoice shows once why the Ship To did not save, then creates it","Run, being checked",,,
+712505,10007905,Not runnable by a manual tester,In Canada a refunded credit's credit memo keeps the invoice's Ship To,Passed,,,2026-12-28 22:04
 712506,10007906,Not runnable by a manual tester,In the US a refunded credit's credit memo keeps the invoice's Ship To,Passed,,,2026-12-28 21:35
 712515,10007912,Not runnable by a manual tester,"Continue shows the not-created message once, then creates the invoice",Not run yet,,,
 697895,10007840,To be Run On Staging,In Canada a This customer invoice still shows the customer's own shipping,Passed,,,2026-12-28 20:51
