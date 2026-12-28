@@ -1,0 +1,46 @@
+--- v42
++++ v43 (28 Dec 2026 14:39 UTC, Chris Ward)
+@@ -13 +13 @@
+-This PRD adds a new report, Technician Production, under Reports. It shows each technician's hours and labor and parts dollars for finished or invoiced work orders, with every line behind those figures. It also adds a summary card to My Timesheets, so a technician sees their own clocked, completed and invoiced hours without asking a manager for the report. Both are read only: they change no work order, invoice, timesheet or pay setting. No other report changes, except that the Reports menu groups the technician reports together.
++This PRD adds a new report, Technician Production, under Reports. It shows each technician's hours and labor and parts dollars for finished or invoiced work orders, with every line behind those figures. It also adds a summary card to My Timesheets, so a technician sees their own clocked, completed and invoiced hours without asking a manager for the report. Both are read only: they change no work order, invoice, timesheet or pay setting. From release, deleting a technician takes them off lines that are not finished and keeps them on finished lines. Clocked work is not affected (S4-E4 to S4-E5c). No other report changes, except that the Reports menu groups the technician reports together.
+@@ -27 +27 @@
+-Summary and Expanded exports, each as PDF and CSV, with the same columns and figures as the screen.
++Summary and Expanded exports, each as PDF and CSV, with the same columns and figures as the screen (S8-R3).
+@@ -107 +107 @@
+-A deleted technician's clocked or finished work stays in the report, on one "Deleted technician" row. Every technician whose staff record was deleted is merged into that row, pinned right after Unassigned. Deactivated technicians keep their own names. Rationale: every counted dollar lands on a row, and the work was assigned, so it is not Unassigned. Rejected: dropping the work, or moving finished work to Unassigned. Basis: owning PM, 2026-12-02.
++A deleted technician's clocked or finished work stays in the report, on one "Deleted technician" row. Every technician whose staff record was deleted is merged into that row, pinned right after Unassigned. Deactivated technicians keep their own names. Rationale: every counted dollar lands on a row, and the work was assigned, so it is not Unassigned. Rejected: dropping the work, or moving finished work to Unassigned just because the technician was deleted. Basis: owning PM, 2026-12-02.
+@@ -108,0 +109 @@
++A deleted technician keeps their share of a finished line nobody clocked until a manager takes them off it. Reopening the line does not take them off (S4-E5c). Rationale: a line reopened by mistake costs nobody their credit, and any change is a manager’s choice. Rejected: taking the deleted technician off as soon as the line is reopened; keeping their share after a manager took them off. Basis: owning PM, 2026-12-28.
+@@ -266,2 +267,2 @@
+-S4-E4: A line shared by a deleted and a living technician splits by clocked time as usual; the deleted technician's share goes to "Deleted technician".
+-S4-E5: A line nobody clocked that is assigned to a technician deleted after the line was finished goes to "Deleted technician", not Unassigned. A line is finished when it is Complete, or its work order is Complete, Invoiced or Paid.
++S4-E4: A line clocked by a deleted and a living technician splits by clocked time as usual; the deleted technician's share goes to "Deleted technician".
++S4-E5: A line nobody clocked that is assigned to a technician deleted while the line was finished goes to "Deleted technician", not Unassigned, until a manager takes them off (S4-E5c). For these deletion rules, a line is finished when it is Complete, or its work order is Complete, Invoiced or Paid.
+@@ -269,2 +270,3 @@
+-S4-E5b: S4-E5, S4-E5a and S4-E6 apply to technicians deleted once this report is released. For a technician deleted before then, a line nobody clocked goes to the technicians still assigned, shared evenly (S4-R2), finished or not. If the deleted technician was the only one assigned, it goes to "Deleted technician". Clocked time always follows S4-R1 and S4-E4.
+-S4-E6: In an even split, each deleted technician counts as one technician, and their shares then add up on the "Deleted technician" row. A 3.00-hour line nobody clocked, assigned to Ana and two technicians deleted after it was finished, gives Ana 1.00 and Deleted technician 2.00.
++S4-E5b: S4-E5, S4-E5a, S4-E5c and S4-E6 apply to technicians deleted once this report is released. For a technician deleted before then, a line nobody clocked goes to the technicians still assigned, shared evenly (S4-R2), finished or not. If only the deleted technician is still recorded on the line, it goes to "Deleted technician"; if nobody is, it goes to Unassigned. Clocked time always follows S4-R1 and S4-E4.
++S4-E5c: Reopening a finished line does not take its deleted technicians off. While it is reopened, Edit Line shows each one as "Deleted technician" with an X. Selecting the X and saving takes that technician off the line and its even split; with nobody left, a line nobody clocked goes to Unassigned (S4-R3). Clocked time always follows S4-R1 and S4-E4.
++S4-E6: On a line nobody clocked, each deleted technician still on it counts as one technician in the even split, and their shares then add up on the "Deleted technician" row. A 3.00-hour line nobody clocked, assigned to Ana and two technicians deleted after it was finished, gives Ana 1.00 and Deleted technician 2.00.
+@@ -316 +318 @@
+-S5-E1: When the Technician filter is narrowed, a technician who was not listed when the user last changed that filter comes in deselected after a date, Location, tab, Hours or Lines change, even if listed earlier. A technician the user left selected stays selected when listed again.
++S5-E1: When the Technician filter is narrowed, a technician who was not listed when the user last changed that filter comes in deselected after a date, Location, tab, Hours or Lines change, even if listed earlier. A technician the user left selected stays selected when listed again. Unassigned and Deleted technician follow the same rule.
+@@ -414 +416 @@
+-S8-R3: An export carries the screen's tab, filters, sort and shown columns, and the same figures.
++S8-R3: An export carries the screen's tab, filters, sort and shown columns, and the same figures for the same data. If the data changed after the report was loaded, the export has the newer rows and figures, and the screen shows them once it loads fresh data (S9-E1).
+@@ -458 +460 @@
+-S9-N3: One user can have 4 requests of this report running at once, and one organization 8. Loading the report, each load of lines and each export count as one request. A request over either limit is refused with "Too many reports are running at once. Please wait for one to finish and try again.".
++S9-N3: One user can have 4 requests of this report running at once, and one organization 8. Loading the report, each load of lines and each export count as one request. A request over either limit is refused with "Too many reports are running at once. Please wait for one to finish and try again.". The My Timesheets card has its own limit (S11-N5).
+@@ -508,0 +511 @@
++S11-N5: Completed and Invoiced Hours load together, as one request. One user can have 2 of these running at once, and one organization 6. If it is refused over either limit, the card tries again by itself, 2 to 3 seconds apart, until it loads or has tried three more times.
+@@ -516 +519,2 @@
+-If Completed or Invoiced Hours cannot load, the card shows "Something went wrong loading this report. Please try again." in place of those sections, and Clocked Hours still shows.
++If Completed or Invoiced Hours cannot load for any reason except S11-N5, the card shows "Something went wrong loading this report. Please try again." in place of those sections, and Clocked Hours still shows.
++If they are still refused after those tries (S11-N5), the card shows "Too many production hours are loading at once. Please try again in a moment." in place of those sections, and Clocked Hours still shows.
+@@ -560 +564 @@
+-My Timesheets: Completed or Invoiced Hours fail to load
++My Timesheets: Completed or Invoiced Hours fail to load, except over the S11-N5 limit
+@@ -561,0 +566,3 @@
++Inside the summary card; Clocked Hours still shows (S11)
++My Timesheets: still too many Completed and Invoiced Hours loading at once after three more tries (S11-N5)
++"Too many production hours are loading at once. Please try again in a moment."

@@ -46,3 +46,11 @@ New test numbers, 25 Dec 2026: S4-33 = C10008090, S6-35 = C10008091, S6-36 = C10
 |---|---|---|
 | 13 | neither A nor B (note) | six new tests proposed, wait for the PRD text and the build change; 10008153 and 10006388 confirmed |
 | 14 | A | one new test for the limit message (waits), one for the general message (can be written now) |
+
+## 28 Dec 2026, wording points T12 to T16 (all A)
+| Point | Tests |
+|---|---|
+| T12 | one new proposed | 
+| T13, T15 | none needed |
+| T14 | one new proposed (staging) |
+| T16 | two new proposed |

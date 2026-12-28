@@ -25,3 +25,8 @@ Question 13 (a finished line reopened after its technician was deleted), six new
   6. Clocked time of the deleted technician stays credited after the X.
 Question 14, one new test: the card says "Too many production hours are loading at once. Please try again in a moment." and Clocked Hours still shows. Setup is hard by hand (the limit is 2 loads per person and 6 per company, the QA site allows ten times more); find a runnable way when the PRD text is there.
 Existing tests: none becomes wrong. 10008153 (saving a finished line again keeps the share) and 10006388 (reopened line moves to its new date) still hold.
+
+## 4. PROPOSED after PRD v43 and T12 to T16 (28 Dec 2026, 15:40 UTC; nothing written, waits for the QA lead)
+Existing tests: none becomes wrong.
+New, ten: six for question 13 (section 3; PRD text S4-E5c now there, marked not available until the build change is on QA); two for S5-E1 (Unassigned, and Deleted technician, come in unselected after a Lines or tab change with a narrowed filter; runnable today); one for S8-R3 (a download made after a line changed has the newer figures, the screen after a reload; runnable today); one on staging for S4-E5b (technician only on the line from the Schedule, deleted before the release: Unassigned; record to be made on staging BEFORE the feature is deployed there).
+Question 14 message (S11-N5): still needs a way to do it by hand; not in the ten.
