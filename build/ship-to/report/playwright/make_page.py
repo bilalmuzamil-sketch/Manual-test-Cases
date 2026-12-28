@@ -14,7 +14,7 @@ r('Being looked into; after a fix it has to pass both runs again.', 'Being looke
 r('Two passing runs, one of each kind, are strong evidence that a test is not flaky, but they are not a guarantee. Every failure so far is listed further down with its cause; none was a fault in the Ship To feature.', 'Every failure is listed further down with its cause.')
 r('Every run goes through all the tests, one at a time, with nothing repeated.', 'Every run goes through all the tests, several at once, with nothing repeated.')
 i = s.index('<p class="sub">The runs go one test file at a time'); j = s.index('</section>', i)
-s = s[:i] + '''<p class="sub">A run goes through the areas in order, four tests at a time. The tests that switch something for the whole company run last, one by one.</p>
+s = s[:i] + '''<p class="sub">A run goes through the areas in order, several tests at a time. The tests that switch something for the whole company run last, one by one.</p>
     <span data-draw="now-switch"></span>
     <p class="now" data-now="running">Working on now: <b data-draw="now-run" data-source="progressNow" data-field="run" data-row="0">—</b>, <span data-draw="now-mode" data-source="progressNow" data-field="mode" data-row="0">—</span>, started at <b data-draw="now-since" data-source="progressNow" data-field="started_at" data-row="0">—</b>.</p>
     <p class="now" data-now="between" hidden>Between runs: the next run has not started yet.</p>
@@ -49,5 +49,5 @@ r('  <section class="card" id="fixes" data-embeddable>', '''  <section class="ca
   </section>
 
   <section class="card" id="fixes" data-embeddable>''')
-s = re.sub(r"  dash\.calc\('(partSummary|followCount)'.*\n", '', s)
+s = re.sub(r"  dash\.calc\('(?:partSummary|followCount)'.*?(?=\n  dash\.calc\()", '', s, flags=re.S)
 open(f'{H}/index.html', 'w').write(s); print(len(s), [w for w in ('Half', 'followCount', 'partSummary', 'parts-3') if w in s])
