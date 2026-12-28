@@ -89,6 +89,7 @@ for i in sorted(LIVE):
     else:
         own=any('Column Selection' in p and p.startswith('Make sure') for p in y['pre']); at=next((k+1 for k,p in enumerate(y['pre']) if p.startswith('Use a desktop browser')),1); y['pre'].insert(at,SHORT if own else FULL)
     line.append(i)
+import fixes; fixes.apply({**{v['key']:v for v in E.values()},**{d['key']:d for d in N}})
 json.dump(dict(edits={str(k):v for k,v in sorted(E.items())},new=N,line=line,move=[10006237,10006263]),open(H+'/MERGED.json','w'),ensure_ascii=False,indent=1)
 if __name__=='__main__':
     import collections

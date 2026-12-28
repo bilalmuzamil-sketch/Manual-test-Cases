@@ -1,0 +1,1302 @@
+
+######## S2-21 NEW [S2] Jobs counts a work order once even when it has two lines
+why: Every test with a Jobs figure had one line per work order, so counting lines instead of work orders would not be noticed. (A-04) refs: SV-13755, COL-JOBS
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S2-21 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S2-21 Customer".
+  PRE Have work order 1 for "TP-S2-21 Customer" at this location with two approved lines, "TP-S2-21 Line 1" and "TP-S2-21 Line 2", each Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE Have work order 2 for "TP-S2-21 Customer" at this location with one approved line, "TP-S2-21 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE TP-S2-21 Ana clocked into each of the three lines for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+  PRE All three lines are marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click Column Selection.  =>  The Column Selection list opens.
+  4. Turn on Jobs.  =>  Jobs is checked.
+  5. Press Escape to close the panel.  =>  TP-S2-21 Ana's Jobs reads 2, not 3: two of her three lines are on the same work order. | TP-S2-21 Ana's Estimated Hrs reads 3.00 (1.00 + 1.00 + 1.00), so all three lines are counted.
+  END AUTOMATION: READY
+
+######## S2-22 NEW [S2] Labor, parts and rates show without See Financial Data
+why: Everyone who can open the report must see its money columns; no test failed if they were hidden from a user without See Financial Data. (A-06) refs: SV-13755, KD-PERM, COL-LAB, COL-PARTS, COL-ELR
+  PRE Sign in as a user whose role has 'Page Access → Reports' but not 'See Financial Data' and not 'Invoicing & payments → View', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S2-22 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S2-22 Customer".
+  PRE Have a labor rate named "TP-S2-22 Rate-A" at $100.00 per hour at this location.
+  PRE Have work order 1 for "TP-S2-22 Customer" at this location with one approved line, "TP-S2-22 Line 1", on labor rate TP-S2-22 Rate-A: Estimated time 1.00 hours, labor $100.00 and parts $20.00.
+  PRE TP-S2-22 Ana clocked into "TP-S2-22 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S2-22 Line 1" is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab. | The TP-S2-22 Ana row reads ELR $100.00/hr, Labor Earned $100.00, Parts Earned $20.00 and Subtotal $120.00.
+  3. Click Column Selection.  =>  The Column Selection list opens.
+  4. Turn on Billed Labor Rate.  =>  Billed Labor Rate is checked.
+  5. Press Escape to close the panel.  =>  The Billed Labor Rate column shows.
+  6. Click the chevron on the TP-S2-22 Ana row.  =>  "TP-S2-22 Line 1" reads ELR $100.00/hr, Billed Labor Rate $100.00, Labor Earned $100.00, Parts Earned $20.00 and Subtotal $120.00.
+  END AUTOMATION: READY
+
+######## S2-23 NEW [S2] Clocked Hrs of 1,000 or more show no thousands separator
+why: Only Estimated Hrs was tried above 1,000; Clocked Hrs is a separate column and must have no comma either. (A-22) refs: SV-13755, COL-CLK
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Use a location where at least one technician clocked more than 1,000 hours last year (for example South Dallas Service Center). No data has to be made.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Date chip.  =>  The Date panel opens.
+  4. Click "Last year".  =>  The report shows last year. | Every Clocked Hrs figure of 1,000 or more, on the technician rows and on the Totals row, has two decimals and no comma: for example 1666.71, not 1,666.71.
+  END AUTOMATION: READY
+
+######## S2-24 NEW [S2] Opened again from the menu, every filter is back on its default
+why: After changing filters, only the date was shown to go back when the report is opened again; a filter left on would silently give wrong figures. (A-16) refs: SV-13755, SV-13760, S2-R1, S7-R22
+  PRE Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S2-24 Location-A and TP-S2-24 Location-B.
+  PRE TP-S2-24 Location-A is the active location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S2-24 Ana": active staff member at TP-S2-24 Location-A with Time Clock on.
+  PRE Have a customer named "TP-S2-24 Customer".
+  PRE Have work order 1 for "TP-S2-24 Customer" at TP-S2-24 Location-A with one approved line, "TP-S2-24 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE TP-S2-24 Ana clocked into "TP-S2-24 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S2-24 Line 1" is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab. | The TP-S2-24 Ana row shows.
+  3. Click the Hours chip.  =>  The Hours panel opens.
+  4. Click "Tech time".  =>  Hours reads Tech time.
+  5. Click the Lines chip.  =>  The Lines panel opens.
+  6. Click "Clocked lines only".  =>  Lines reads Clocked lines only.
+  7. Click the Location chip.  =>  The Location panel opens.
+  8. Click "Select all".  =>  Both locations are selected.
+  9. Press Escape to close the panel.  =>  The panel closes.
+  10. Click the Technician chip.  =>  The Technician panel opens.
+  11. Click "Select all" to untick every technician.  =>  No technician is selected.
+  12. Press Escape to close the panel.  =>  The panel closes. No technician row shows.
+  13. Click the Labor Rate chip.  =>  The Labor Rate panel opens.
+  14. Click "Select all" to untick every labor rate.  =>  No labor rate is selected.
+  15. Press Escape to close the panel.  =>  The panel closes.
+  16. Click the Date chip.  =>  The Date panel opens.
+  17. Click "Last month".  =>  Date reads Last month.
+  18. Open Work Orders from the top menu.  =>  Work Orders opens.
+  19. Click Reports in the top menu.  =>  The Reports menu opens.
+  20. Click Technician Production in the Performance group.  =>  The chips read "Date: This month", "Hours: Estimated time", "Lines: All lines", "Technician: All technicians" and "Labor Rate: All labor rates". The Location chip shows only the active location. | The TP-S2-24 Ana row shows again.
+  END AUTOMATION: READY
+
+######## S3-20 NEW [S3] A work order reversed and invoiced again counts only the new invoice
+why: Reversing an invoice, correcting it and invoicing again is everyday work, and no test showed that only the new invoice counts. (A-05) refs: SV-13756, S3-R11, S3-R12, S3-R6
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S3-20 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S3-20 Customer".
+  PRE Have work order 1 for "TP-S3-20 Customer" at this location with one approved line, "TP-S3-20 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE TP-S3-20 Ana clocked into "TP-S3-20 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S3-20 Line 1" was marked Complete and work order 1 was invoiced today.
+  PRE That invoice was then reversed (Reverse in the invoice's three-dot menu).
+  PRE After the reversal, "TP-S3-20 Line 1" was set back to Authorized, its labor was changed to $160.00, it was marked Complete again, and work order 1 was invoiced again, all today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab. | TP-S3-20 Ana reads Estimated Hrs 1.00 and Labor Earned $160.00.
+  3. Click the Invoiced tab.  =>  TP-S3-20 Ana reads Estimated Hrs 1.00 and Labor Invoiced $160.00, not $100.00 (the reversed invoice) and not $260.00 (both).
+  4. Click the chevron on the TP-S3-20 Ana row.  =>  "TP-S3-20 Line 1" is listed once, with Labor Invoiced $160.00.
+  END AUTOMATION: READY
+
+######## INV-12 NEW [INV] Labor Delta matches Sales By Customer for the same work
+why: Both reports must work out Labor Delta the same way, lines nobody clocked included; no test compared them. (A-07) refs: SV-12778, REL-SBC, COL-LD
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Open both reports in one sitting, as this same user at this same location, with the same browser time zone and the same dates, and screenshot both.
+  PRE Have a technician "TP-INV-12 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-INV-12 Customer", used for nothing else.
+  PRE Have work order 1 for "TP-INV-12 Customer" at this location with two approved lines: "TP-INV-12 Line 1" (Estimated time 3.00 hours, labor $300.00, no parts) and "TP-INV-12 Line 2" (Estimated time 1.00 hours, labor $100.00, no parts).
+  PRE TP-INV-12 Ana clocked into "TP-INV-12 Line 1" for exactly 2.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-INV-12 Line 2" is assigned to TP-INV-12 Ana and nobody clocked it.
+  PRE Both lines are marked Complete today, and work order 1 is invoiced today (status Invoiced).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Invoiced tab.  =>  TP-INV-12 Ana's Labor Delta reads +1.50 (Estimated Hrs 4.00 - Clocked Hrs 2.50).
+  4. Click Reports in the top menu.  =>  The Reports menu opens.
+  5. Click Sales By Customer.  =>  Sales By Customer opens.
+  6. Set its date to "This month".  =>  The "TP-INV-12 Customer" row reads Labor Delta +1.50, the same as TP-INV-12 Ana on Technician Production.
+  END AUTOMATION: READY
+
+######## D-105 NEW [D] Design: The Location chip shows how many locations are ticked
+why: The design shows the number of locations in the chip when some but not all are ticked; no test looked at it. (F-12) refs: SV-13758, S5-R1, S5-R19
+  PRE Sign in as a user whose role has 'Page Access → Reports', at three locations, "TP-D-105 Location-A", "TP-D-105 Location-B" and "TP-D-105 Location-C". TP-D-105 Location-A is the active location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Location chip.  =>  The Location panel opens with only TP-D-105 Location-A ticked.
+  4. Tick TP-D-105 Location-B.  =>  TP-D-105 Location-A and TP-D-105 Location-B are ticked; TP-D-105 Location-C is not.
+  5. Press Escape to close the panel.  =>  The chip reads "Location: 2 locations".
+  END AUTOMATION: READY
+
+######## D-106 NEW [D] Design: Three blue dots show under a technician while the lines load
+why: The design now shows what the loading sign looks like and that the report stays usable meanwhile; no test looked at either. (F-01) refs: SV-13759, S6-R18
+  PRE Sign in as a user whose role has 'Page Access → Reports', at a location with about a year of work last year (for example South Dallas Service Center), so the lines take a few seconds to load.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Be ready to take a screenshot.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Date chip.  =>  The Date panel opens.
+  4. Click "Last year".  =>  The report shows last year.
+  5. Press Escape to close the panel.  =>  The panel closes.
+  6. Click the double chevron in the column header row.  =>  Every technician opens.
+  7. Take a screenshot at once, before any lines show.  =>  Under each opened technician on screen, three blue dots show side by side in a row of their own, in the middle of the table. | The technician rows, the filter chips and the Totals row still show.
+  8. Click the three dots at the top right of the report while blue dots still show.  =>  The download menu opens: the report can still be used.
+  9. Press Escape to close the menu.  =>  The menu closes.
+  10. Wait until the lines of the first technician show.  =>  The blue dots under that technician are gone.
+  END AUTOMATION: READY
+
+######## S4-53 NEW [STAGING] A part credited back on its own keeps its minus amount
+why: All tests with negative parts have a second line that keeps the work order above $0.00. This one uses a work order that is below $0.00 as a whole, as in the design. (B-08) refs: SV-13757, S4-R18, SC-4
+  PRE Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.
+  PRE Switch to the location "Staging Lethbridge - 4310" (your name at the top right → the button under "Change Location:").
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Work order S3-11305 of Nov 13, 2025 is already on staging. Its only line, "CREDIT WIPER BLADE 22"", has no technician, no labor and a credited part of -$19.09, so the work order as a whole is below $0.00. Do not change it.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Date chip.  =>  The Date panel opens.
+  4. With the arrows beside the month and the year, show November 2025 in the calendar.  =>  The calendar shows November 2025.
+  5. In the calendar, click November 13, 2025.  =>  The start date is set.
+  6. In the calendar, click November 14, 2025.  =>  The end date is set.
+  7. Click "Apply".  =>  The report shows November 13 to 14, 2025.
+  8. Click the chevron on the "Unassigned" row.  =>  The line of S3-11305 is listed with Labor Earned $0.00, Parts Earned (-$19.09) and Subtotal (-$19.09).
+  END AUTOMATION: HOLD - waiting on the PO (question 35)
+
+######## S4-54 NEW [S4] Negative parts split between technicians keep their minus amounts
+why: Every test with negative parts has one technician on the line. This one checks that a minus amount is split between two and adds back to the cent. (B-09) refs: SV-13757, S4-R18, S4-R1, S4-R19
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S4-54 Ana", "TP-S4-54 Ben", "TP-S4-54 Cal": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S4-54 Customer".
+  PRE Have work order 1 for "TP-S4-54 Customer" at this location with two approved lines. "TP-S4-54 Line 1": Estimated time 3.00 hours, no labor, and one $100.00 part with a $117.61 discount on it (the part's three-dot menu → Add Part Fee / Discount, Flat Amount), so its parts come to -$17.61. "TP-S4-54 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts, so the work order as a whole stays above $0.00.
+  PRE "TP-S4-54 Line 2" is assigned to TP-S4-54 Cal and nobody clocks into it.
+  PRE TP-S4-54 Ana clocked into "TP-S4-54 Line 1" for exactly 2.00 hours and TP-S4-54 Ben for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S4-54 Line 1" and "TP-S4-54 Line 2" are marked Complete today. Work order 1 is not invoiced.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the chevron on the TP-S4-54 Ana row.  =>  "TP-S4-54 Line 1" reads Parts Earned (-$11.74): 2/3 of -$17.61.
+  4. Click the chevron on the TP-S4-54 Ben row.  =>  "TP-S4-54 Line 1" reads Parts Earned (-$5.87): 1/3 of -$17.61. | The two add back to -$17.61.
+  END AUTOMATION: READY
+
+######## S4-55 NEW [S4] A technician deleted after invoicing keeps the line on both tabs
+why: No test looks at a deleted technician on the Invoiced tab, and none deletes a technician after the work order was invoiced. (B-10) refs: SV-13757, S4-E5, S2-R4
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S4-55 Ben": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S4-55 Customer".
+  PRE Have work order 1 for "TP-S4-55 Customer" at this location with one approved line, "TP-S4-55 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+  PRE "TP-S4-55 Line 1" is assigned to TP-S4-55 Ben and nobody clocks into it.
+  PRE "TP-S4-55 Line 1" is marked Complete today, and work order 1 is invoiced today (status Invoiced).
+  PRE After that, the staff record of TP-S4-55 Ben is deleted (Settings → Staff, Delete).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the chevron on the "Deleted technician" row.  =>  "TP-S4-55 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+  4. Click the Invoiced tab.  =>  The Invoiced tab shows, with a "Deleted technician" row.
+  5. If the "Deleted technician" row is closed, click its chevron.  =>  "TP-S4-55 Line 1" is listed with Estimated Hrs 2.00, Labor Invoiced $200.00 and the "Not clocked" tag.
+  6. If there is a closed "Unassigned" row, click its chevron.  =>  "TP-S4-55 Line 1" is not listed under it.
+  END AUTOMATION: READY
+
+######## S4-56 NEW [S4] A technician who clocks a line twice gets both times, on both tabs
+why: No test has a technician who clocks the same line twice (a lunch break), and none checks the split of a clocked line on the Invoiced tab. (B-11) refs: SV-13757, S4-R1, S4-R7, S4-R15
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S4-56 Ana", "TP-S4-56 Ben": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S4-56 Customer".
+  PRE Have work order 1 for "TP-S4-56 Customer" at this location with one approved line, "TP-S4-56 Line 1": Estimated time 3.00 hours, labor $360.00 and one $200.00 part.
+  PRE TP-S4-56 Ana clocked into "TP-S4-56 Line 1" twice today, once for exactly 1.25 hours and later for exactly 0.75 hours. TP-S4-56 Ben clocked into it once today, for exactly 1.00 hour. Make them in Reports → Timesheet Activities → New, with Start and End exactly that long apart. None of them overlap.
+  PRE "TP-S4-56 Line 1" is marked Complete today, and work order 1 is invoiced today (status Invoiced).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the chevron on the TP-S4-56 Ana row.  =>  "TP-S4-56 Line 1" is listed once, with Estimated Hrs 2.00, Clocked Hrs 2.00 (1.25 + 0.75), Labor Earned $240.00 and Parts Earned $133.33.
+  4. Click the Invoiced tab.  =>  TP-S4-56 Ana reads Estimated Hrs 2.00, Clocked Hrs 2.00, Labor Invoiced $240.00 and Parts Invoiced $133.33. | TP-S4-56 Ben reads Estimated Hrs 1.00, Clocked Hrs 1.00, Labor Invoiced $120.00 and Parts Invoiced $66.67. | The two add back to the line: 3.00 hours, $360.00 labor and $200.00 parts.
+  END AUTOMATION: READY
+
+######## S4-57 NEW [S4] A line clocked for a few minutes splits by the clock, not evenly
+why: The even split is only for lines clocked for less than 36 seconds in all. No test checked that a line just above that goes by the clock again. (B-12) refs: SV-13757, S4-R1, S4-R4, T-FLOOR
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S4-57 Ana", "TP-S4-57 Ben": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S4-57 Customer".
+  PRE Have work order 1 for "TP-S4-57 Customer" at this location with one approved line, "TP-S4-57 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+  PRE TP-S4-57 Ana clocked into "TP-S4-57 Line 1" for exactly 1 minute and TP-S4-57 Ben for exactly 3 minutes today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S4-57 Line 1" is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the chevron on the TP-S4-57 Ana row.  =>  "TP-S4-57 Line 1" reads Estimated Hrs 0.50 and Labor Earned $50.00: 1 of the 4 minutes.
+  4. Click the chevron on the TP-S4-57 Ben row.  =>  "TP-S4-57 Line 1" reads Estimated Hrs 1.50 and Labor Earned $150.00: 3 of the 4 minutes.
+  END AUTOMATION: READY
+
+######## S4-58 NEW [S4] Taking one of two deleted technicians off a line leaves the other on it
+why: Every test on a reopened line has one deleted technician. With two, both read "Deleted technician", and taking one off could take both off, or none. (B-15) refs: SV-13757, S4-E5c, S4-E6
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S4-58 Ana", "TP-S4-58 Dan", "TP-S4-58 Dee": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S4-58 Customer".
+  PRE Have work order 1 for "TP-S4-58 Customer" at this location with two approved lines, "TP-S4-58 Line 1" and "TP-S4-58 Line 2". Line 1 has Estimated time 3.00 hours, labor $300.00 and no parts. The vehicle on the work order has a VIN.
+  PRE "TP-S4-58 Line 1" is assigned to TP-S4-58 Ana, TP-S4-58 Dan and TP-S4-58 Dee, and nobody clocks into it.
+  PRE "TP-S4-58 Line 1" is marked Complete today. "TP-S4-58 Line 2" is not complete, so the work order stays open.
+  PRE After that, the staff records of TP-S4-58 Dan and TP-S4-58 Dee are deleted (Settings → Staff, Delete).
+  1. Open work order 1.  =>  The work order opens with its two lines.
+  2. Click the title of "TP-S4-58 Line 1".  =>  The Edit Line window opens.
+  3. Set Status to "In Progress".  =>  Status reads "In Progress".
+  4. Click "Save & close".  =>  The window closes and "TP-S4-58 Line 1" is In Progress.
+  5. Click the title of "TP-S4-58 Line 1".  =>  The Edit Line window opens. Under Technicians it shows TP-S4-58 Ana. | It shows "Deleted technician" twice, each with an X.
+  6. Click the X on one "Deleted technician".  =>  TP-S4-58 Ana and one "Deleted technician" are left.
+  7. Click "Save & close".  =>  The window closes.
+  8. Click Complete on "TP-S4-58 Line 1".  =>  The "Tech stories" window opens.
+  9. Type a short text in Tech Story.  =>  The text shows.
+  10. Click Complete Line.  =>  The window closes and the line reads Complete.
+  11. Wait 30 seconds.  =>  30 seconds have passed.
+  12. Click Reports in the top menu.  =>  The Reports menu opens.
+  13. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  14. Click the chevron on the TP-S4-58 Ana row.  =>  "TP-S4-58 Line 1" is listed with Estimated Hrs 1.50 and Labor Earned $150.00: half of the line, not a third and not all of it.
+  15. Click the chevron on the "Deleted technician" row.  =>  "TP-S4-58 Line 1" is listed with Estimated Hrs 1.50 and Labor Earned $150.00.
+  END AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)
+
+######## S4-59 NEW [S4] A technician who replaces the deleted one on a reopened line gets all of it
+why: This is the PO's own example (28 Dec 2026): a manager adds Carl and takes the deleted technician off, and Carl gets all 3.00 hours. No test did both in one go. (G-11) refs: SV-13757, S4-E5c, S4-R2
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S4-59 Carl", "TP-S4-59 Dan": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S4-59 Customer".
+  PRE Have work order 1 for "TP-S4-59 Customer" at this location with two approved lines, "TP-S4-59 Line 1" and "TP-S4-59 Line 2". Line 1 has Estimated time 3.00 hours, labor $300.00 and no parts. The vehicle on the work order has a VIN.
+  PRE "TP-S4-59 Line 1" is assigned to TP-S4-59 Dan, and nobody clocks into it.
+  PRE "TP-S4-59 Line 1" is marked Complete today. "TP-S4-59 Line 2" is not complete, so the work order stays open.
+  PRE After that, the staff record of TP-S4-59 Dan is deleted (Settings → Staff, Delete).
+  1. Open work order 1.  =>  The work order opens with its two lines.
+  2. Click the title of "TP-S4-59 Line 1".  =>  The Edit Line window opens.
+  3. Set Status to "In Progress".  =>  Status reads "In Progress".
+  4. Click "Save & close".  =>  The window closes and "TP-S4-59 Line 1" is In Progress.
+  5. Click the title of "TP-S4-59 Line 1".  =>  The Edit Line window opens. | Under Technicians it shows "Deleted technician" with an X.
+  6. In "Add technician", pick TP-S4-59 Carl.  =>  TP-S4-59 Carl and "Deleted technician" are both listed.
+  7. Click the X on "Deleted technician".  =>  Only TP-S4-59 Carl is listed.
+  8. Click "Save & close".  =>  The window closes.
+  9. Click Complete on "TP-S4-59 Line 1".  =>  The "Tech stories" window opens.
+  10. Type a short text in Tech Story.  =>  The text shows.
+  11. Click Complete Line.  =>  The window closes and the line reads Complete.
+  12. Wait 30 seconds.  =>  30 seconds have passed.
+  13. Click Reports in the top menu.  =>  The Reports menu opens.
+  14. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  15. Click the chevron on the TP-S4-59 Carl row.  =>  "TP-S4-59 Line 1" is listed with Estimated Hrs 3.00, Labor Earned $300.00 and the "Not clocked" tag: the whole line.
+  16. If there is a "Deleted technician" row, click its chevron.  =>  "TP-S4-59 Line 1" is not listed under it.
+  END AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)
+
+######## S4-60 NEW [S4] Parts Earned follows a part price changed before invoicing
+why: No test changes a part price after the line was made. A report that keeps the first price would pass every test. (B-17) refs: SV-13757, S4-R16, S9-E1
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data' and 'Work order lines → Create & Edit', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S4-60 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S4-60 Customer".
+  PRE Have work order 1 for "TP-S4-60 Customer" at this location with two approved lines, "TP-S4-60 Line 1" and "TP-S4-60 Line 2". Line 1 has Estimated time 1.00 hours, no labor, and 2 of one part at a sell price of $50.00 each.
+  PRE TP-S4-60 Ana clocked into "TP-S4-60 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S4-60 Line 1" is marked Complete today. "TP-S4-60 Line 2" is not complete, so the work order stays open and its parts can still be changed.
+  PRE Have work order 1 open in a second browser tab.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the chevron on the TP-S4-60 Ana row.  =>  "TP-S4-60 Line 1" reads Parts Earned $100.00 (2 × $50.00).
+  4. Switch to the second tab.  =>  Work order 1 shows.
+  5. Click the part on "TP-S4-60 Line 1".  =>  The window with the part opens.
+  6. Change Sell price to 60.00.  =>  Sell price reads 60.00.
+  7. Click "Save & close".  =>  The window closes and the part is saved.
+  8. Wait 30 seconds.  =>  30 seconds have passed.
+  9. Go back to the report tab.  =>  The report shows.
+  10. Reload the page.  =>  The report shows on Completed.
+  11. Click the chevron on the TP-S4-60 Ana row.  =>  "TP-S4-60 Line 1" now reads Parts Earned $120.00 (2 × $60.00).
+  END AUTOMATION: READY
+
+######## S4-61 NEW [S4] Changing the technician on a finished line moves its credit
+why: A manager who corrects a wrong name on a finished line expects the credit to move. No test changed the technician of a line that was already Complete. (B-19) refs: SV-13757, S4-R2, S9-E1
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S4-61 Ana", "TP-S4-61 Ben": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S4-61 Customer".
+  PRE Have work order 1 for "TP-S4-61 Customer" at this location with two approved lines, "TP-S4-61 Line 1" and "TP-S4-61 Line 2". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.
+  PRE "TP-S4-61 Line 1" is assigned to TP-S4-61 Ana, and nobody clocks into it. Nobody is assigned to "TP-S4-61 Line 2".
+  PRE "TP-S4-61 Line 1" is marked Complete today. "TP-S4-61 Line 2" is not complete, so the work order stays open.
+  1. Open work order 1.  =>  The work order opens with its two lines.
+  2. Click the title of "TP-S4-61 Line 1".  =>  The Edit Line window opens.
+  3. Set Status to "In Progress".  =>  Status reads "In Progress".
+  4. Click the X beside TP-S4-61 Ana under Technicians.  =>  TP-S4-61 Ana is no longer listed.
+  5. In "Add technician", pick TP-S4-61 Ben.  =>  TP-S4-61 Ben is listed.
+  6. Click "Save & close".  =>  The window closes and "TP-S4-61 Line 1" is In Progress.
+  7. Click Complete on "TP-S4-61 Line 1".  =>  The "Tech stories" window opens.
+  8. Type a short text in Tech Story.  =>  The text shows.
+  9. Click Complete Line.  =>  The window closes and the line reads Complete.
+  10. Wait 30 seconds.  =>  30 seconds have passed.
+  11. Click Reports in the top menu.  =>  The Reports menu opens.
+  12. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  13. Click the chevron on the TP-S4-61 Ben row.  =>  "TP-S4-61 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag. | There is no TP-S4-61 Ana row.
+  END AUTOMATION: READY
+
+######## S5-53 NEW [S5] Each labor rate alone keeps its part of a work order's labor fee
+why: No test narrows Labor Rate on a work order that has a fee for the whole work order, where a wrong report could count the fee twice. (C-07) refs: SV-13758, S5-R17, S4-R11
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE The records below cannot be made on the screens (a labor fee on the whole work order). They are put on the test site for this test. Do not make or change them yourself.
+  PRE Technician "TP-S5-53 Ana".
+  PRE Labor rates "TP-S5-53 Rate-A" and "TP-S5-53 Rate-B".
+  PRE One work order for "TP-S5-53 Customer", invoiced this month, with two lines and no parts: "TP-S5-53 Line A" on TP-S5-53 Rate-A (Estimated time 1.00 hours, labor $300.00) and "TP-S5-53 Line B" on TP-S5-53 Rate-B (Estimated time 1.00 hours, labor $100.00). TP-S5-53 Ana clocked 1.00 hour into each and both are marked Complete. A $40.00 labor fee is on the work order's labor as a whole, not on one line.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Invoiced tab.  =>  The Invoiced tab shows. TP-S5-53 Ana reads Labor Invoiced $440.00 (300 + 100 + the 40 fee).
+  4. Click the Labor Rate chip.  =>  The Labor Rate panel opens.
+  5. Click "Select all" to untick every labor rate.  =>  No labor rate is selected.
+  6. Tick TP-S5-53 Rate-A.  =>  TP-S5-53 Ana reads Labor Invoiced $330.00 (300 + 3/4 of 40), not $340.00.
+  7. Tick TP-S5-53 Rate-B.  =>  TP-S5-53 Ana reads Labor Invoiced $440.00.
+  8. Untick TP-S5-53 Rate-A.  =>  TP-S5-53 Ana reads Labor Invoiced $110.00 (100 + 1/4 of 40), not $140.00. | The two rates alone add back to all rates: $330.00 + $110.00 = $440.00.
+  END AUTOMATION: HOLD - waiting for its records to be put on the test site: a labor fee on a whole work order cannot be made on the screens
+
+######## S5-54 NEW [S5] A link to another location opens for a user who has only one location
+why: A reader with one location and no Location chip was never tried, nor that the other filters of the link are kept. (C-08) refs: SV-13758, S5-N6, S5-N3, S5-R21
+  PRE Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S5-54 Location-A and TP-S5-54 Location-B, with TP-S5-54 Location-B active.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a second user, TP-S5-54 User-B, with 'Page Access → Reports' at TP-S5-54 Location-A only, signed in in a second browser, where Column Selection is on its default too.
+  PRE Have a technician "TP-S5-54 Ana": active staff member at TP-S5-54 Location-A with Time Clock on.
+  PRE Have a customer named "TP-S5-54 Customer".
+  PRE Have work order 1 for "TP-S5-54 Customer" at TP-S5-54 Location-A with one approved line, "TP-S5-54 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts. TP-S5-54 Ana clocked into it for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 2 for "TP-S5-54 Customer" at TP-S5-54 Location-A with one approved line, "TP-S5-54 Line 2": Estimated time 2.00 hours, labor $200.00 and no parts. It is assigned to TP-S5-54 Ana, nobody clocked into it, and it is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Lines chip.  =>  The Lines panel opens.
+  4. Click "Clocked lines only".  =>  The chip reads "Lines: Clocked lines only".
+  5. Press Escape to close the panel.  =>  The panel closes.
+  6. Copy the page link from the address bar.  =>  The link is copied.
+  7. In the second browser, paste the link.  =>  The link is in the second browser's address bar.
+  8. Press Enter.  =>  The report opens for TP-S5-54 User-B, with no Location chip. | The line "A location in this link is not available to you." shows. | The rest of the link is kept: the chip reads "Lines: Clocked lines only". | TP-S5-54 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00 (Line 1 only).
+  END AUTOMATION: READY
+
+######## S5-55 NEW [S5] A link with a Custom range opens on the same two dates
+why: Links were only tried with ready ranges, never with two dates picked in the calendar. (C-13) refs: SV-13758, S5-R21, S5-R2a
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Run this test on the 3rd of the month or later.
+  PRE Use a second browser, signed in as this same user, to open the link.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Date chip.  =>  The Date panel opens.
+  4. Click the 1st of this month in the calendar.  =>  The start date is set.
+  5. Click the 2nd of this month in the calendar.  =>  The end date is set.
+  6. Click "Apply".  =>  The Date chip shows the 1st to the 2nd of this month.
+  7. Copy the page link from the address bar.  =>  The link is copied.
+  8. Reload the page.  =>  The Date chip still shows the 1st to the 2nd of this month.
+  9. In the second browser, paste the link.  =>  The link is in the second browser's address bar.
+  10. Press Enter.  =>  The report opens with the Date chip on the 1st to the 2nd of this month, not on "This month" and not one day off.
+  END AUTOMATION: READY
+
+######## S5-56 NEW [S5] A link copied with nothing selected still opens on the empty state
+why: No test reloads the page or opens a link while nothing is selected, where the full report could come back by mistake. (C-14) refs: SV-13758, S5-R21, S5-N5
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S5-56 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S5-56 Customer".
+  PRE Have work order 1 for "TP-S5-56 Customer" at this location with one approved line, "TP-S5-56 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts. It is assigned to TP-S5-56 Ana, nobody clocked into it, and it is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab. | The TP-S5-56 Ana row shows.
+  3. Click the Technician chip.  =>  The Technician panel opens.
+  4. Click "Clear selection".  =>  No technician is selected.
+  5. Press Escape to close the panel.  =>  The panel closes.
+  6. Reload the page.  =>  The table shows "No record matches these filters". There is no TP-S5-56 Ana row.
+  7. Copy the page link from the address bar.  =>  The link is copied.
+  8. Open a new browser tab.  =>  The new tab is empty.
+  9. Paste the copied link into its address bar.  =>  The copied link is in the address bar.
+  10. Press Enter.  =>  The table shows "No record matches these filters", not every technician.
+  11. Click "Clear all filters".  =>  TP-S5-56 Ana shows again.
+  12. Click the Labor Rate chip.  =>  The Labor Rate panel opens.
+  13. Click "Clear selection".  =>  No labor rate is selected.
+  14. Press Escape to close the panel.  =>  The panel closes.
+  15. Reload the page.  =>  The table shows "No record matches these filters". There is no TP-S5-56 Ana row.
+  END AUTOMATION: READY
+
+######## S5-57 NEW [S5] Labor Rate, Lines and Technician filters together keep the right figures
+why: Each filter was checked alone; no test reads the figures and Totals with three of them narrowed together. (C-15) refs: SV-13758, S5-R7, S5-R11, S5-R15
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S5-57 Ana", "TP-S5-57 Ben": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S5-57 Customer".
+  PRE Have a labor rate named "TP-S5-57 Rate-A" at $100.00 per hour at this location, used on no line other than the ones below.
+  PRE Have a labor rate named "TP-S5-57 Rate-B" at $150.00 per hour at this location.
+  PRE Have work order 1 for "TP-S5-57 Customer" at this location with one approved line, "TP-S5-57 Line 1", on labor rate TP-S5-57 Rate-A: Estimated time 1.00 hours, labor $100.00 and parts $40.00. TP-S5-57 Ana clocked into it for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 2 for "TP-S5-57 Customer" at this location with one approved line, "TP-S5-57 Line 2", on labor rate TP-S5-57 Rate-A: Estimated time 2.00 hours, labor $200.00 and no parts. It is assigned to TP-S5-57 Ana, nobody clocked into it, and it is marked Complete today.
+  PRE Have work order 3 for "TP-S5-57 Customer" at this location with one approved line, "TP-S5-57 Line 3", on labor rate TP-S5-57 Rate-B: Estimated time 1.00 hours, labor $150.00 and no parts. TP-S5-57 Ana clocked into it for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 4 for "TP-S5-57 Customer" at this location with one approved line, "TP-S5-57 Line 4", on labor rate TP-S5-57 Rate-A: Estimated time 1.00 hours, labor $100.00 and no parts. TP-S5-57 Ben clocked into it for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab. | TP-S5-57 Ana reads Estimated Hrs 4.00, Clocked Hrs 2.00, Labor Earned $450.00, Parts Earned $40.00 and Subtotal $490.00.
+  3. Click the Labor Rate chip.  =>  The Labor Rate panel opens.
+  4. Click "Select all" to untick every labor rate.  =>  No labor rate is selected.
+  5. Tick TP-S5-57 Rate-A.  =>  Only TP-S5-57 Rate-A is selected.
+  6. Press Escape to close the panel.  =>  TP-S5-57 Ana reads Estimated Hrs 3.00, Clocked Hrs 1.00, Labor Earned $300.00, Parts Earned $40.00 and Subtotal $340.00 (Line 1 and Line 2). | TP-S5-57 Ben reads Estimated Hrs 1.00 and Subtotal $100.00. | Totals reads Estimated Hrs 4.00, Clocked Hrs 2.00 and Subtotal $440.00.
+  7. Click the Lines chip.  =>  The Lines panel opens.
+  8. Click "Clocked lines only".  =>  The chip reads "Lines: Clocked lines only". | TP-S5-57 Ana reads Estimated Hrs 1.00, Clocked Hrs 1.00, Labor Earned $100.00, Parts Earned $40.00 and Subtotal $140.00 (Line 1 only). | Totals reads Estimated Hrs 2.00, Clocked Hrs 2.00 and Subtotal $240.00.
+  9. Press Escape to close the panel.  =>  The panel closes.
+  10. Click the Technician chip.  =>  The Technician panel opens.
+  11. Untick TP-S5-57 Ben.  =>  TP-S5-57 Ben is not selected.
+  12. Press Escape to close the panel.  =>  There is no TP-S5-57 Ben row. TP-S5-57 Ana still reads Subtotal $140.00. | Totals reads Estimated Hrs 1.00, Clocked Hrs 1.00, Labor Earned $100.00, Parts Earned $40.00 and Subtotal $140.00.
+  END AUTOMATION: READY
+
+######## S5-58 NEW [S5] With every technician selected, one new to the list comes in selected
+why: The tests only check that a new name comes in unselected when the filter is narrowed; a report that always adds new names unselected would hide people and still pass. (C-16) refs: SV-13758, S5-R8, S5-E1
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S5-58 Ana", "TP-S5-58 Cal": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S5-58 Customer".
+  PRE Have work order 1 for "TP-S5-58 Customer" at this location with one approved line, "TP-S5-58 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts. TP-S5-58 Ana clocked into it for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 2 for "TP-S5-58 Customer" at this location with one approved line, "TP-S5-58 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts. It is assigned to TP-S5-58 Cal, nobody clocked into it, and it is marked Complete today. TP-S5-58 Cal has no other counted line this month.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Lines chip.  =>  The Lines panel opens.
+  4. Click "Clocked lines only".  =>  The chip reads "Lines: Clocked lines only".
+  5. Press Escape to close the panel.  =>  The panel closes.
+  6. Click the Technician chip.  =>  TP-S5-58 Ana is in the list. TP-S5-58 Cal is not. Every technician in the list is selected.
+  7. Press Escape to close the panel.  =>  The panel closes.
+  8. Click the Lines chip.  =>  The Lines panel opens.
+  9. Click "All lines".  =>  The chip reads "Lines: All lines".
+  10. Press Escape to close the panel.  =>  The TP-S5-58 Cal row shows.
+  11. Click the Technician chip.  =>  TP-S5-58 Cal is in the list and selected. Every technician is selected.
+  END AUTOMATION: READY
+
+######## S5-59 NEW [S5] A labor rate list gets its search box at nine options, not at eight
+why: The rule is "more than 8 options", but only lists of nine and of two were tried, so a search box that starts too early was not seen. (C-09) refs: SV-13758, S5-R20
+  PRE Have a location made for this test, "TP-S5-59 Location-A", with exactly seven labor rates and no work orders.
+  PRE Sign in as a user whose role has 'Page Access → Reports' and 'Settings → Service', at TP-S5-59 Location-A only.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have Settings → Labor Rates open in a second browser tab.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Labor Rate chip.  =>  The list has eight options: "No labor rate" and the seven labor rates. There is no search box.
+  4. Press Escape to close the panel.  =>  The panel closes.
+  5. Switch to the second tab.  =>  The Labor Rates page shows.
+  6. Click "New Labor Rate".  =>  The New Labor Rate dialog opens.
+  7. Type "TP-S5-59 Rate-8" in Name.  =>  Name reads "TP-S5-59 Rate-8".
+  8. Type 100.00 in Rate.  =>  Rate reads 100.00.
+  9. Click "Save & Close".  =>  The dialog closes and TP-S5-59 Rate-8 is listed.
+  10. Go back to the report tab.  =>  The report shows.
+  11. Reload the page.  =>  The report loads again.
+  12. Click the Labor Rate chip.  =>  The list now has nine options, and a search box reading "Search labor rates" is above them.
+  END AUTOMATION: READY
+
+######## S5-60 NEW [S5] Deleted technician is offered only for a location that has such work
+why: Only the dates were tested; no test checks that "Deleted technician" follows the chosen locations. (C-11) refs: SV-13758, S5-R9
+  PRE Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S5-60 Location-A and TP-S5-60 Location-B, with TP-S5-60 Location-A active.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Use a TP-S5-60 Location-A where no deleted technician has a counted line this month (a location made for this test, if yours has one).
+  PRE Have a technician "TP-S5-60 Dan": active staff member at TP-S5-60 Location-B with Time Clock on.
+  PRE Have a customer named "TP-S5-60 Customer".
+  PRE Have work order 1 for "TP-S5-60 Customer" at TP-S5-60 Location-B with one approved line, "TP-S5-60 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts. It is assigned to TP-S5-60 Dan only, nobody clocked into it, and it is marked Complete today.
+  PRE After that work, the staff record of TP-S5-60 Dan was deleted (Settings → Staff, Delete).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Technician chip.  =>  "Deleted technician" is not in the list.
+  4. Press Escape to close the panel.  =>  The panel closes.
+  5. Click the Location chip.  =>  The Location panel opens.
+  6. Tick TP-S5-60 Location-B.  =>  Both locations are selected.
+  7. Press Escape to close the panel.  =>  The panel closes.
+  8. Click the Technician chip.  =>  "Deleted technician" is in the list.
+  END AUTOMATION: READY
+
+######## S5-61 NEW [S5] Week and quarter ranges cover the same dates as Sales By Customer
+why: This week, Last week, This quarter and Last quarter were never clicked in any test; they have to cover the same dates as on the other reports. (C-27) refs: SV-13758, S5-R1, S5-R2, S4-R20
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Prepare this test over a weekend and run it from Monday to Friday, in one sitting. Make no invoice at this location while it runs.
+  PRE Have one work order at this location invoiced last Saturday and one invoiced last Sunday, each with one approved line marked Complete: labor $110.00 on the Saturday one and $130.00 on the Sunday one, no parts. They show whether both reports start the week on the same day.
+  PRE Have at least one invoice with labor at this location from Monday to today, one in last week and one in last quarter.
+  PRE Use a location where no work order has two invoices that are not void or was reopened after it was invoiced this quarter or last quarter: the two reports count those differently on purpose.
+  PRE Sales By Customer shows this same location only, with every other filter as it opens.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Sales By Customer.  =>  Sales By Customer opens.
+  3. Click its date chip.  =>  The date panel opens.
+  4. Click "This week".  =>  Sales By Customer shows this week. Note its Labor total.
+  5. Click its date chip.  =>  The date panel opens.
+  6. Click "Last week".  =>  Sales By Customer shows last week. Note its Labor total.
+  7. Click its date chip.  =>  The date panel opens.
+  8. Click "This quarter".  =>  Sales By Customer shows this quarter. Note its Labor total.
+  9. Click its date chip.  =>  The date panel opens.
+  10. Click "Last quarter".  =>  Sales By Customer shows last quarter. Note its Labor total.
+  11. Click Reports in the top menu.  =>  The Reports menu opens.
+  12. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  13. Click the Invoiced tab.  =>  The Invoiced tab shows.
+  14. Click the Date chip.  =>  The Date panel opens.
+  15. Click "This week".  =>  Totals Labor Invoiced equals the Labor total you noted for "This week", to the cent: both reports start the week on the same day.
+  16. Click the Date chip.  =>  The Date panel opens.
+  17. Click "Last week".  =>  Totals Labor Invoiced equals the Labor total you noted for "Last week", to the cent.
+  18. Click the Date chip.  =>  The Date panel opens.
+  19. Click "This quarter".  =>  Totals Labor Invoiced equals the Labor total you noted for "This quarter", to the cent.
+  20. Click the Date chip.  =>  The Date panel opens.
+  21. Click "Last quarter".  =>  Totals Labor Invoiced equals the Labor total you noted for "Last quarter", to the cent.
+  END AUTOMATION: READY
+
+######## S7-30 NEW [S7] Each figure column sorts the technicians, highest first
+why: Only Subtotal was ever used to sort the technicians; the other seven figure columns were not. (FD-12) refs: SV-13760, S7-R13, S7-R16, S7-R21
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with every column turned on in Column Selection.
+  PRE Have technicians "TP-S7-30 Ana", "TP-S7-30 Ben", "TP-S7-30 Cal": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S7-30 Customer".
+  PRE Have work order 1 for "TP-S7-30 Customer" at this location with one approved line, "TP-S7-30 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts. TP-S7-30 Ana clocked into it for exactly 3.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 2 for "TP-S7-30 Customer" at this location with one approved line, "TP-S7-30 Line 2": Estimated time 1.50 hours, labor $75.00 and parts $15.00. TP-S7-30 Ben clocked into it for exactly 0.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 3 for "TP-S7-30 Customer" at this location with one approved line, "TP-S7-30 Line 3": Estimated time 1.50 hours, labor $75.00 and parts $15.00. TP-S7-30 Ben clocked into it for exactly 0.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 4 for "TP-S7-30 Customer" at this location with one approved line, "TP-S7-30 Line 4": Estimated time 1.00 hours, labor $300.00 and parts $10.00. TP-S7-30 Cal clocked into it for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab. | The three are in A to Z order: TP-S7-30 Ana, TP-S7-30 Ben, TP-S7-30 Cal. Other technicians can stand between them; read only the order of these three, top to bottom.
+  3. Click the Estimated Hrs column header.  =>  Top to bottom: TP-S7-30 Ben (3.00), TP-S7-30 Ana (2.00), TP-S7-30 Cal (1.00).
+  4. Click the Clocked Hrs column header.  =>  Top to bottom: TP-S7-30 Ana (3.00), TP-S7-30 Cal (1.50), TP-S7-30 Ben (1.00).
+  5. Click the Labor Delta column header.  =>  Top to bottom: TP-S7-30 Ben (+2.00), TP-S7-30 Cal (-0.50), TP-S7-30 Ana (-1.00).
+  6. Click the Labor Delta column header again.  =>  Top to bottom: TP-S7-30 Ana (-1.00), TP-S7-30 Cal (-0.50), TP-S7-30 Ben (+2.00).
+  7. Click the ELR column header.  =>  Top to bottom: TP-S7-30 Cal ($200.00/hr = 300 ÷ 1.50), TP-S7-30 Ben ($150.00/hr = 150 ÷ 1.00), TP-S7-30 Ana ($66.67/hr = 200 ÷ 3.00).
+  8. Click the Jobs column header.  =>  Top to bottom: TP-S7-30 Ben (2), then TP-S7-30 Ana and TP-S7-30 Cal (1 each, so by name).
+  9. Click the Labor Earned column header.  =>  Top to bottom: TP-S7-30 Cal ($300.00), TP-S7-30 Ana ($200.00), TP-S7-30 Ben ($150.00).
+  10. Click the Parts Earned column header.  =>  Top to bottom: TP-S7-30 Ben ($30.00), TP-S7-30 Cal ($10.00), TP-S7-30 Ana ($0.00).
+  END AUTOMATION: READY
+
+######## S7-31 NEW [S7] A technician's lines sort by each figure and a dash stays last
+why: A technician's lines were only sorted by Subtotal, and never with a dash among them. (FD-13) refs: SV-13760, S7-R18, S7-R21
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S7-31 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S7-31 Customer".
+  PRE Have work order 1 for "TP-S7-31 Customer" at this location with one approved line, "TP-S7-31 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts. TP-S7-31 Ana clocked into it for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 2 for "TP-S7-31 Customer" at this location with one approved line, "TP-S7-31 Line 2": Estimated time 1.00 hours, labor $300.00 and no parts. It is assigned to TP-S7-31 Ana, nobody clocked into it, and it is marked Complete today.
+  PRE Have work order 3 for "TP-S7-31 Customer" at this location with one approved line, "TP-S7-31 Line 3": Estimated time 1.00 hours, labor $200.00 and no parts. TP-S7-31 Ana clocked into it for exactly 0.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the chevron on the TP-S7-31 Ana row.  =>  The three lines show.
+  4. Click the ELR column header.  =>  Top to bottom: "TP-S7-31 Line 3" ($400.00/hr = 200 ÷ 0.50), "TP-S7-31 Line 1" ($50.00/hr = 100 ÷ 2.00), "TP-S7-31 Line 2" (dash).
+  5. Click the ELR column header again.  =>  Top to bottom: "TP-S7-31 Line 1" ($50.00/hr), "TP-S7-31 Line 3" ($400.00/hr), "TP-S7-31 Line 2" (dash, still last).
+  6. Click the Labor Delta column header.  =>  Top to bottom: "TP-S7-31 Line 2" (+1.00), "TP-S7-31 Line 3" (+0.50), "TP-S7-31 Line 1" (-1.00).
+  7. Click the Clocked Hrs column header.  =>  Top to bottom: "TP-S7-31 Line 1" (2.00), "TP-S7-31 Line 3" (0.50), "TP-S7-31 Line 2" (0.00).
+  8. Click the Labor Earned column header.  =>  Top to bottom: "TP-S7-31 Line 2" ($300.00), "TP-S7-31 Line 3" ($200.00), "TP-S7-31 Line 1" ($100.00).
+  END AUTOMATION: READY
+
+######## S7-32 NEW [S7] WO Line, Location and Billed Labor Rate sort lines inside each technician
+why: Sorting by these three columns was never tested. (FD-14) refs: SV-13760, S7-R13, S7-R17
+  PRE Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S7-32 Location-A and TP-S7-32 Location-B, with TP-S7-32 Location-A active.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with every column turned on in Column Selection.
+  PRE Have technicians "TP-S7-32 Ana", "TP-S7-32 Ben": active staff members at both locations with Time Clock on.
+  PRE Have a customer named "TP-S7-32 Customer".
+  PRE Have labor rates "TP-S7-32 Rate-A" at $100.00 per hour and "TP-S7-32 Rate-C" at $200.00 per hour at TP-S7-32 Location-A, and "TP-S7-32 Rate-B" at $150.00 per hour at TP-S7-32 Location-B.
+  PRE Have work order 1 for "TP-S7-32 Customer" at TP-S7-32 Location-A with one approved line, "TP-S7-32 Brake check", on labor rate TP-S7-32 Rate-A: Estimated time 1.00 hours, labor $100.00 and no parts. TP-S7-32 Ana clocked into it for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 2 for "TP-S7-32 Customer" at TP-S7-32 Location-B with one approved line, "TP-S7-32 Alignment", on labor rate TP-S7-32 Rate-B: Estimated time 1.00 hours, labor $150.00 and no parts. TP-S7-32 Ana clocked into it for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  PRE Have work order 3 for "TP-S7-32 Customer" at TP-S7-32 Location-A with one approved line, "TP-S7-32 Air test", on labor rate TP-S7-32 Rate-C: Estimated time 1.00 hours, labor $200.00 and no parts. TP-S7-32 Ben clocked into it for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), and it is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Location chip.  =>  The Location panel opens.
+  4. Click "Select all".  =>  Both locations are selected.
+  5. Press Escape to close the panel.  =>  The panel closes and a Location column shows.
+  6. Click the double chevron in the column header row.  =>  Every technician is expanded.
+  7. Click the WO Line column header.  =>  Under TP-S7-32 Ana: "TP-S7-32 Alignment", then "TP-S7-32 Brake check". | TP-S7-32 Ana is still above TP-S7-32 Ben, although the line of TP-S7-32 Ben ("TP-S7-32 Air test") is first in the alphabet.
+  8. Click the Location column header.  =>  Under TP-S7-32 Ana: "TP-S7-32 Brake check" (TP-S7-32 Location-A), then "TP-S7-32 Alignment" (TP-S7-32 Location-B). | TP-S7-32 Ana is still above TP-S7-32 Ben.
+  9. Click the Billed Labor Rate column header.  =>  Under TP-S7-32 Ana: "TP-S7-32 Alignment" ($150.00), then "TP-S7-32 Brake check" ($100.00). | TP-S7-32 Ana is still above TP-S7-32 Ben, although the line of TP-S7-32 Ben has the highest rate ($200.00).
+  10. Click the Billed Labor Rate column header again.  =>  Under TP-S7-32 Ana: "TP-S7-32 Brake check" ($100.00), then "TP-S7-32 Alignment" ($150.00). | TP-S7-32 Ana is still above TP-S7-32 Ben.
+  END AUTOMATION: READY
+
+######## S7-33 NEW [S7] Lines finished on the same day sort by work order number, not by time
+why: No test has lines with the same date, so a report that sorts by the clock time was not seen. (FD-15) refs: SV-13760, S7-R19, S7-R21
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S7-33 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S7-33 Customer".
+  PRE Have work orders 1, 2 and 3 for "TP-S7-33 Customer", made in that order at this location so that their numbers go up, with one approved line each: "TP-S7-33 Line 1", "TP-S7-33 Line 2" and "TP-S7-33 Line 3" (each Estimated time 1.00 hours, labor $100.00 and no parts).
+  PRE TP-S7-33 Ana clocked into each line for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+  PRE All three lines are marked Complete today at about midday (12:00), the location's local time, a few minutes apart, in this order: "TP-S7-33 Line 2", "TP-S7-33 Line 3", "TP-S7-33 Line 1".
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the chevron on the TP-S7-33 Ana row.  =>  The three lines show, all with today's date.
+  4. Click the Date column header.  =>  "TP-S7-33 Line 1", "TP-S7-33 Line 2", "TP-S7-33 Line 3": the smallest work order number first, not the line finished first.
+  END AUTOMATION: READY
+
+######## S7-34 NEW [S7] Equal lines of one work order keep the newest first
+why: No test has two lines with the same amount on one work order, where the usual newest-first order has to decide. (FD-15) refs: SV-13760, S7-R21, S6-R6
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Prepare this test over two days of the same month, and mark the lines Complete at about midday (12:00), the location's local time, so none can fall on another day.
+  PRE Have a technician "TP-S7-34 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S7-34 Customer".
+  PRE Have one work order for "TP-S7-34 Customer" at this location with three approved lines, each Estimated time 1.00 hours and no parts: "TP-S7-34 Line 1" (labor $100.00, marked Complete yesterday), "TP-S7-34 Line 2" (labor $100.00, marked Complete today) and "TP-S7-34 Line 3" (labor $300.00, marked Complete yesterday).
+  PRE TP-S7-34 Ana clocked into each line for exactly 1.00 hour before it was marked Complete (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the chevron on the TP-S7-34 Ana row.  =>  "TP-S7-34 Line 2" (today) is above "TP-S7-34 Line 1" and "TP-S7-34 Line 3" (yesterday).
+  4. Click the Subtotal column header.  =>  "TP-S7-34 Line 3" ($300.00), then "TP-S7-34 Line 2" ($100.00, today), then "TP-S7-34 Line 1" ($100.00, yesterday): the two equal lines keep the newest first.
+  END AUTOMATION: READY
+
+######## S7-35 NEW [S7] On Invoiced the Invoice column sorts by the number after the prefix
+why: Only the Work Order column was sorted by number; the Invoice column was never clicked. (FD-16) refs: SV-13760, S7-R17, S7-R20
+  PRE Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S7-35 Location-A and TP-S7-35 Location-B, whose number prefixes differ (for example S2 and S3), with TP-S7-35 Location-A active.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S7-35 Ana": active staff member at both locations with Time Clock on.
+  PRE Have a customer named "TP-S7-35 Customer".
+  PRE Have one work order for "TP-S7-35 Customer" at each location, each with one approved line (Estimated time 1.00 hours, labor $100.00, no parts) that TP-S7-35 Ana clocked into for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping), marked Complete today and invoiced today.
+  PRE The invoice whose prefix is first in the alphabet has the larger number (for example S2-10000 and S3-9999).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Location chip.  =>  The Location panel opens.
+  4. Click "Select all".  =>  Both locations are selected.
+  5. Press Escape to close the panel.  =>  The panel closes and a Location column shows.
+  6. Click the Invoiced tab.  =>  The Invoiced tab shows.
+  7. Click the chevron on the TP-S7-35 Ana row.  =>  The two lines show.
+  8. Click the Invoice column header.  =>  The smaller number (for example S3-9999) is above the larger (for example S2-10000): the prefix does not change the order.
+  9. Click the Invoice column header again.  =>  The larger number is above the smaller.
+  END AUTOMATION: READY
+
+######## S8-32 NEW [S8] An export of clocked lines only says so and leaves the other lines out
+why: No test downloads a file with Lines set to "Clocked lines only". (E-25) refs: SV-13761, S8-R3, S8-R9
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S8-32 Ana", "TP-S8-32 Ben": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S8-32 Customer".
+  PRE Have work order 1 for "TP-S8-32 Customer" at this location with one approved line, "TP-S8-32 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE TP-S8-32 Ana clocked into "TP-S8-32 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S8-32 Line 1" is marked Complete today.
+  PRE Have work order 2 for "TP-S8-32 Customer" at this location with one approved line, "TP-S8-32 Line 2": Estimated time 2.00 hours, labor $200.00 and no parts.
+  PRE "TP-S8-32 Line 2" is assigned to TP-S8-32 Ben, nobody clocked it, and it is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Lines chip.  =>  The Lines panel opens.
+  4. Click "Clocked lines only".  =>  TP-S8-32 Ana's row shows. There is no TP-S8-32 Ben row.
+  5. Click the three dots at the top right of the report.  =>  The menu opens.
+  6. Click "Download Expanded View (CSV)".  =>  A CSV downloads.
+  7. Open the downloaded file in a plain text editor (for example Notepad or TextEdit).  =>  The header has the line "Lines: Clocked lines only". | "TP-S8-32 Line 1" is in the file. "TP-S8-32 Line 2" and TP-S8-32 Ben are not.
+  END AUTOMATION: READY
+
+######## S8-33 NEW [S8] The Technicians line starts with Unassigned, then Deleted technician
+why: The order of the names on the "Technicians:" line, with Unassigned and Deleted technician first, was never checked. (E-26) refs: SV-13761, S8-R10
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S8-33 Ana", "TP-S8-33 Ben", "TP-S8-33 Cal", "TP-S8-33 Dan": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S8-33 Customer".
+  PRE Have work order 1 for "TP-S8-33 Customer" at this location with one approved line, "TP-S8-33 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S8-33 Line 1" is assigned to TP-S8-33 Ben, nobody clocked it, and it is marked Complete today.
+  PRE Have work order 2 for "TP-S8-33 Customer" at this location with one approved line, "TP-S8-33 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S8-33 Line 2" is assigned to TP-S8-33 Ana, nobody clocked it, and it is marked Complete today.
+  PRE Have work order 3 for "TP-S8-33 Customer" at this location with one approved line, "TP-S8-33 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S8-33 Line 3" is assigned to TP-S8-33 Cal, nobody clocked it, and it is marked Complete today.
+  PRE Have work order 4 for "TP-S8-33 Customer" at this location with one approved line, "TP-S8-33 Line 4": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S8-33 Line 4" is assigned to nobody, nobody clocked it, and it is marked Complete today.
+  PRE Have work order 5 for "TP-S8-33 Customer" at this location with one approved line, "TP-S8-33 Line 5": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE Only TP-S8-33 Dan is assigned to "TP-S8-33 Line 5", nobody clocked it, and it is marked Complete today.
+  PRE After that work, the staff record of TP-S8-33 Dan was deleted (Settings → Staff, Delete).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Technician chip.  =>  The Technician panel opens with every technician selected.
+  4. Untick TP-S8-33 Cal.  =>  TP-S8-33 Cal is not selected.
+  5. Press Escape to close the panel.  =>  The panel closes. There is no TP-S8-33 Cal row.
+  6. Click the three dots at the top right of the report.  =>  The menu opens.
+  7. Click "Download Summary (CSV)".  =>  A CSV downloads.
+  8. Open the downloaded file.  =>  A "Technicians:" line lists "Unassigned" first, then "Deleted technician", then the other technicians A to Z. | TP-S8-33 Ana comes before TP-S8-33 Ben. TP-S8-33 Cal is not named and has no row.
+  END AUTOMATION: READY
+
+######## S8-34 NEW [S8] The Summary leaves out Location and Billed Labor Rate shown on screen
+why: The Summary must leave out Location and Billed Labor Rate, but no test has them on screen when it downloads. (E-27) refs: SV-13761, S8-R5
+  PRE Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S8-34 Location-A and TP-S8-34 Location-B, with TP-S8-34 Location-A active.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S8-34 Ana": active staff member at TP-S8-34 Location-A with Time Clock on.
+  PRE Have a customer named "TP-S8-34 Customer".
+  PRE Have work order 1 for "TP-S8-34 Customer" at TP-S8-34 Location-A with one approved line, "TP-S8-34 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE TP-S8-34 Ana clocked into "TP-S8-34 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S8-34 Line 1" is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click Column Selection.  =>  The Column Selection list opens.
+  4. Turn on Jobs.  =>  The Jobs column shows.
+  5. Turn on Billed Labor Rate.  =>  The Billed Labor Rate column shows.
+  6. Press Escape to close the panel.  =>  The list closes.
+  7. Click the Location chip.  =>  The Location panel opens.
+  8. Click "Select all".  =>  Both locations are selected.
+  9. Press Escape to close the panel.  =>  The panel closes. The Location column shows.
+  10. Click the three dots at the top right of the report.  =>  The menu opens.
+  11. Click "Download Summary (CSV)".  =>  A CSV downloads.
+  12. Open the downloaded file.  =>  The column headers read, in this order: Technician, Jobs, Estimated Hrs, Clocked Hrs, Labor Delta, ELR, Labor Earned, Parts Earned, Subtotal. | There is no Location and no Billed Labor Rate column.
+  END AUTOMATION: READY
+
+######## S8-35 NEW [S8] In the Expanded CSV lines have no Jobs and technicians no labor rate
+why: No test downloads the report with Jobs and Billed Labor Rate turned on. (E-28) refs: SV-13761, S8-R4, S8-R15, S8-R16, S6-R13
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S8-35 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S8-35 Customer".
+  PRE Have a labor rate named "TP-S8-35 Rate" at $100.00 per hour at this location.
+  PRE Have work order 1 for "TP-S8-35 Customer" at this location with one approved line, "TP-S8-35 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, on labor rate TP-S8-35 Rate.
+  PRE TP-S8-35 Ana clocked into "TP-S8-35 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S8-35 Line 1" is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click Column Selection.  =>  The Column Selection list opens.
+  4. Turn on Jobs.  =>  The Jobs column shows.
+  5. Turn on Billed Labor Rate.  =>  The Billed Labor Rate column shows.
+  6. Press Escape to close the panel.  =>  The list closes.
+  7. Click the three dots at the top right of the report.  =>  The menu opens.
+  8. Click "Download Expanded View (CSV)".  =>  A CSV downloads.
+  9. Open the downloaded file in a spreadsheet app (for example Excel or Google Sheets).  =>  The TP-S8-35 Ana technician row has 1 under Jobs and an empty cell under Billed Labor Rate. | The "TP-S8-35 Line 1" row has an empty cell under Jobs. Under Billed Labor Rate it has 100, with no "$" and no "/hr" (the app may show 100 or 100.00).
+  END AUTOMATION: READY
+
+######## S8-36 NEW [S8] The Locations line names the two locations picked out of three
+why: The files are tested with one location and with all of them, never with some of them. (E-29) refs: SV-13761, S8-R12, S8-R3
+  PRE Sign in as a user whose role has 'Page Access → Reports', at three locations, TP-S8-36 Location-A, TP-S8-36 Location-B and TP-S8-36 Location-C, with TP-S8-36 Location-A active.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S8-36 Ana": active staff member at the three locations with Time Clock on.
+  PRE Have a customer named "TP-S8-36 Customer".
+  PRE Have work order 1 for "TP-S8-36 Customer" at TP-S8-36 Location-A with one approved line, "TP-S8-36 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S8-36 Line 1" is assigned to TP-S8-36 Ana, nobody clocked it, and it is marked Complete today.
+  PRE Have work order 2 for "TP-S8-36 Customer" at TP-S8-36 Location-B with one approved line, "TP-S8-36 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S8-36 Line 2" is assigned to TP-S8-36 Ana, nobody clocked it, and it is marked Complete today.
+  PRE Have work order 3 for "TP-S8-36 Customer" at TP-S8-36 Location-C with one approved line, "TP-S8-36 Line 3": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S8-36 Line 3" is assigned to TP-S8-36 Ana, nobody clocked it, and it is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Location chip.  =>  The Location panel opens. Only TP-S8-36 Location-A is selected.
+  4. Tick TP-S8-36 Location-B.  =>  TP-S8-36 Location-A and TP-S8-36 Location-B are selected.
+  5. Press Escape to close the panel.  =>  The panel closes.
+  6. Click the three dots at the top right of the report.  =>  The menu opens.
+  7. Click "Download Expanded View (CSV)".  =>  A CSV downloads.
+  8. Open the downloaded file.  =>  The last header line starts with "Locations:" and names TP-S8-36 Location-A and TP-S8-36 Location-B only. It does not read "All locations". | "TP-S8-36 Line 1" and "TP-S8-36 Line 2" are in the file. "TP-S8-36 Line 3" is not.
+  END AUTOMATION: READY
+
+######## S8-37 NEW [S8] With every technician unticked a download makes no file
+why: With no technician selected the report is empty. A mistake here could download a file with everybody in it, and no test looks. (E-30) refs: SV-13761, S8-N1, S5-N5
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S8-37 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S8-37 Customer".
+  PRE Have work order 1 for "TP-S8-37 Customer" at this location with one approved line, "TP-S8-37 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S8-37 Line 1" is assigned to TP-S8-37 Ana, nobody clocked it, and it is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab. | TP-S8-37 Ana has a row.
+  3. Click the Technician chip.  =>  The Technician panel opens with every technician selected.
+  4. Click "Select all" to untick every technician.  =>  No technician is selected.
+  5. Press Escape to close the panel.  =>  The table shows "No record matches these filters".
+  6. Click the three dots at the top right of the report.  =>  The menu opens.
+  7. Click "Download Summary (CSV)".  =>  No file downloads. A warning toast shows "Empty export" with "Export didn't yield any results" and fades after about 5 seconds.
+  8. Click the three dots at the top right of the report.  =>  The menu opens.
+  9. Click "Download Expanded View (PDF)".  =>  No file downloads. A warning toast shows "Empty export" with "Export didn't yield any results" and fades after about 5 seconds.
+  END AUTOMATION: READY
+
+######## S8-38 NEW [S8] Negative parts keep their minus amount in the PDF and the CSV
+why: Negative money is checked on screen only, never in a downloaded file. (E-31) refs: SV-13761, S8-R14, S8-R15, S4-R18
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have technicians "TP-S8-38 Ana", "TP-S8-38 Ben": active staff members at this location with Time Clock on.
+  PRE Have a customer named "TP-S8-38 Customer".
+  PRE Have work order 1 for "TP-S8-38 Customer" at this location with a first approved line, "TP-S8-38 Line 1": Estimated time 1.00 hours, no labor, and one $100.00 part with a $117.61 discount on it (the part's three-dot menu → Add Part Fee / Discount), so its parts net -$17.61 (100.00 - 117.61).
+  PRE Work order 1 also has a second approved line, "TP-S8-38 Line 2", assigned to TP-S8-38 Ben: Estimated time 1.00 hours, labor $100.00 and no parts. Nobody clocks into it. It keeps the whole work order above $0.00.
+  PRE TP-S8-38 Ana clocked into "TP-S8-38 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE Both lines are marked Complete today.
+  PRE Work order 1 is invoiced today (status Invoiced).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Invoiced tab.  =>  The Invoiced tab shows. | On the TP-S8-38 Ana row Parts Invoiced and Subtotal both read (-$17.61).
+  4. Click the three dots at the top right of the report.  =>  The menu opens.
+  5. Click "Download Summary (CSV)".  =>  A CSV downloads.
+  6. Open the downloaded file in a plain text editor (for example Notepad or TextEdit).  =>  On the TP-S8-38 Ana row Parts Invoiced and Subtotal both read -17.61, with no "$" and no brackets.
+  7. Go back to the report.  =>  The report shows.
+  8. Click the three dots at the top right of the report.  =>  The menu opens.
+  9. Click "Download Summary (PDF)".  =>  A PDF downloads.
+  10. Open the downloaded PDF.  =>  On the TP-S8-38 Ana row Parts Invoiced and Subtotal both read (-$17.61), as on screen.
+  END AUTOMATION: READY
+
+######## S8-39 NEW [S8] With Subtotal hidden the PDF shows Parts Earned in bold
+why: Every PDF test has Subtotal as the bold column. With Subtotal off, Parts Earned takes its place. (E-32) refs: SV-13761, S8-R14, S7-R7
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S8-39 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S8-39 Customer".
+  PRE Have work order 1 for "TP-S8-39 Customer" at this location with one approved line, "TP-S8-39 Line 1": Estimated time 1.00 hours, labor $100.00 and parts $50.00.
+  PRE TP-S8-39 Ana clocked into "TP-S8-39 Line 1" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S8-39 Line 1" is marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click Column Selection.  =>  The Column Selection list opens.
+  4. Turn off Subtotal.  =>  Subtotal disappears. Parts Earned is the last column, in bold.
+  5. Press Escape to close the panel.  =>  The list closes.
+  6. Click the three dots at the top right of the report.  =>  The menu opens.
+  7. Click "Download Expanded View (PDF)".  =>  A PDF downloads.
+  8. Open the downloaded file.  =>  There is no Subtotal column. | On the "TP-S8-39 Line 1" row Parts Earned $50.00 is bold and Labor Earned $100.00 is not. | The Parts Earned header and its figure in the Totals row are bold.
+  END AUTOMATION: READY
+
+######## S8-40 NEW [S8] A download that fails says so and works again afterwards
+why: No test makes a download fail, so a failure without any message would go unseen. (E-33, G-07) refs: SV-13761, EH-S8
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S8-40 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S8-40 Customer".
+  PRE Have work order 1 for "TP-S8-40 Customer" at this location with one approved line, "TP-S8-40 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S8-40 Line 1" is assigned to TP-S8-40 Ana, nobody clocked it, and it is marked Complete today.
+  PRE Be ready to turn off your computer's internet connection (for example the Wi-Fi switch).
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab. | TP-S8-40 Ana has a row.
+  3. Click the three dots at the top right of the report.  =>  The menu opens.
+  4. Turn off your internet connection.  =>  The connection is off.
+  5. Click "Download Summary (CSV)".  =>  No file downloads. An error toast shows "This report is too large to export. Narrow the date range or filters, then try again." and fades after about 5 seconds.
+  6. Turn the internet connection on again.  =>  The connection is back.
+  7. Click the three dots at the top right of the report.  =>  The menu opens. "Download Summary (CSV)" shows no spinner.
+  8. Click "Download Summary (CSV)".  =>  A CSV downloads. A toast shows "Success" with "Data exported successfully."
+  END AUTOMATION: READY
+
+######## S8-41 NEW [S8] A customer name that looks like a formula shows as text in the CSV
+why: A name that starts with "=" can run as a formula when the file is opened. The technical plan promises protection; the PRD does not mention it. (E-34) refs: SV-13761, Tech plan v11 section 9
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Have a technician "TP-S8-41 Ana": active staff member at this location with Time Clock on.
+  PRE Have a customer named "=2+3".
+  PRE Have a customer named "=1+1 TP-S8-41".
+  PRE Have work order 1 for "=2+3" at this location with one approved line, "TP-S8-41 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE Have work order 2 for "=1+1 TP-S8-41" at this location with one approved line, "TP-S8-41 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE Both lines are assigned to TP-S8-41 Ana, nobody clocked them, and both are marked Complete today.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the three dots at the top right of the report.  =>  The menu opens.
+  4. Click "Download Expanded View (CSV)".  =>  A CSV downloads.
+  5. Open the downloaded file in a spreadsheet app (for example Excel or Google Sheets).  =>  The Customer cell of "TP-S8-41 Line 1" shows the text =2+3, not 5. An added ' in front of the text is fine. | The Customer cell of "TP-S8-41 Line 2" shows the text =1+1 TP-S8-41, not an error. An added ' in front of the text is fine.
+  END AUTOMATION: HOLD - waiting on the PO (question 46)
+
+######## S8-42 NEW [S8] A download right after a tab change has the new tab's figures
+why: The old rows stay on screen while the new tab loads. A download in that moment could carry one tab's name and the other tab's figures. (E-35, G-09) refs: SV-13761, S8-R3, S9-R7
+  PRE Sign in as a user whose role has 'Page Access → Reports', at the test location.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).
+  PRE Use a location with about a year of finished and invoiced work, so a tab change takes a moment to load, and where last year's Subtotal is not the same on Completed and on Invoiced.
+  PRE Do steps 6 to 8 quickly, one right after the other.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Technician Production in the Performance group.  =>  The "Technician Production" report opens on the Completed tab.
+  3. Click the Date chip.  =>  The Date panel opens.
+  4. Click "Last year".  =>  The report shows last year.
+  5. Press Escape to close the panel.  =>  The panel closes. Note the Subtotal in the Totals row: this is the Completed figure.
+  6. Click the Invoiced tab.  =>  The Invoiced tab is selected. The old rows may still show.
+  7. Click the three dots at the top right of the report.  =>  The menu opens. If it cannot be opened yet, keep clicking until it opens.
+  8. Click "Download Summary (CSV)".  =>  One CSV downloads, at once or after the Invoiced figures have loaded.
+  9. Wait until the Invoiced figures show.  =>  The money columns read "Labor Invoiced" and "Parts Invoiced". Note the Subtotal in the Totals row: this is the Invoiced figure.
+  10. Open the downloaded file in a plain text editor (for example Notepad or TextEdit).  =>  The header reads "Tab: Invoiced" and the money columns read "Labor Invoiced" and "Parts Invoiced". | Subtotal in the Totals row is the Invoiced figure you noted, not the Completed one.
+  END AUTOMATION: READY
+
+######## S11-31 NEW [S11] The My Timesheets card counts only the location you are signed in to
+why: No test has work at a second location, so a card that adds up both locations would pass everything. (E-36, G-08) refs: SV-14146, S11-R3, S11-R6, S11-R7, S11-R13
+  PRE Sign in as "TP-S11-31 Ana", a technician at two locations, TP-S11-31 Location-A and TP-S11-31 Location-B, whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Have a customer named "TP-S11-31 Customer".
+  PRE Have work order 1 for "TP-S11-31 Customer" at TP-S11-31 Location-A with one approved line, "TP-S11-31 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+  PRE Have work order 2 for "TP-S11-31 Customer" at TP-S11-31 Location-B with one approved line, "TP-S11-31 Line 2": Estimated time 5.00 hours, labor $500.00 and no parts, Tech time 4.00 hours.
+  PRE TP-S11-31 Ana clocked into "TP-S11-31 Line 1" for exactly 1.00 hour and into "TP-S11-31 Line 2" for exactly 3.00 hours today (Reports → Timesheet Activities → New, at each line's own location, with Start and End exactly that long apart, the two records not overlapping).
+  PRE Both lines are marked Complete today and both work orders are invoiced today (status Invoiced).
+  PRE TP-S11-31 Ana has no other clocked work this month.
+  PRE Make sure TP-S11-31 Location-A is the active location.
+  1. Click your name at the top right.  =>  The profile menu opens.
+  2. Click My Timesheets.  =>  My Timesheets opens.
+  3. Click the Date Range chip.  =>  The Date Range panel opens.
+  4. Click "This month".  =>  WO Hours on the card and in the Totals row read 1.00. | Completed Hours and Invoiced Hours each read Tech Time 1.50 and Estimated Time 2.00.
+  5. Click your name at the top right.  =>  The profile menu opens.
+  6. Click the button under "Change Location:".  =>  The list of locations opens.
+  7. Click TP-S11-31 Location-B.  =>  Work Orders opens at TP-S11-31 Location-B.
+  8. Click your name at the top right.  =>  The profile menu opens.
+  9. Click My Timesheets.  =>  My Timesheets opens. The figures of TP-S11-31 Location-A do not show.
+  10. Click the Date Range chip.  =>  The Date Range panel opens.
+  11. Click "This month".  =>  WO Hours on the card and in the Totals row read 3.00. | Completed Hours and Invoiced Hours each read Tech Time 4.00 and Estimated Time 5.00.
+  END AUTOMATION: READY
+
+######## S11-32 NEW [S11] The card counts clocked, completed and invoiced work each on its own day
+why: In every other test the clocking, the Complete mark and the invoice fall on the same day, so a card that uses the wrong date would pass. (E-37) refs: SV-14146, S11-R3, S11-R6, S11-R7
+  PRE Sign in as "TP-S11-32 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to the location's time zone. Every day named below is the location's own date.
+  PRE Prepare this case over two days and run it on the second day.
+  PRE Have a customer named "TP-S11-32 Customer".
+  PRE Have work order 1 for "TP-S11-32 Customer" at this location with one approved line, "TP-S11-32 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+  PRE TP-S11-32 Ana clocked into "TP-S11-32 Line 1" for exactly 2.25 hours yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE "TP-S11-32 Line 1" is marked Complete today. Work order 1 is not invoiced.
+  PRE Have work order 2 for "TP-S11-32 Customer" at this location with one approved line, "TP-S11-32 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE "TP-S11-32 Line 2" is assigned to TP-S11-32 Ana, nobody clocked it, and it was marked Complete yesterday.
+  PRE Work order 2 is invoiced today (status Invoiced).
+  PRE TP-S11-32 Ana has no other work yesterday or today.
+  1. Click your name at the top right.  =>  The profile menu opens.
+  2. Click My Timesheets.  =>  My Timesheets opens.
+  3. Click the Date Range chip.  =>  The Date Range panel opens.
+  4. Click "Today".  =>  WO Hours reads 0.00. | Estimated Time reads 2.00 under Completed Hours ("TP-S11-32 Line 1") and 1.00 under Invoiced Hours ("TP-S11-32 Line 2").
+  5. Click the Date Range chip.  =>  The Date Range panel opens.
+  6. Click "Yesterday".  =>  WO Hours reads 2.25. | Estimated Time reads 1.00 under Completed Hours ("TP-S11-32 Line 2") and 0.00 under Invoiced Hours.
+  END AUTOMATION: READY
+
+######## S11-33 NEW [S11] The card counts lines assigned to the technician that nobody clocked
+why: A finished line nobody clocked goes to the technicians assigned to it, shared evenly. No test checks that on the card. (E-38) refs: SV-14146, S11-R6, S11-E2, S4-R2
+  PRE Sign in as "TP-S11-33 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Have a technician "TP-S11-33 Ben": active staff member at this location with Time Clock on.
+  PRE Have a customer named "TP-S11-33 Customer".
+  PRE Have work order 1 for "TP-S11-33 Customer" at this location with one approved line, "TP-S11-33 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+  PRE "TP-S11-33 Line 1" is assigned to TP-S11-33 Ana, nobody clocked it, and it is marked Complete today. Work order 1 is not invoiced.
+  PRE Have work order 2 for "TP-S11-33 Customer" at this location with one approved line, "TP-S11-33 Line 2": Estimated time 3.00 hours, labor $300.00 and no parts.
+  PRE "TP-S11-33 Line 2" is assigned to TP-S11-33 Ana and TP-S11-33 Ben, nobody clocked it, and it is marked Complete today.
+  PRE Work order 2 is invoiced today (status Invoiced).
+  PRE TP-S11-33 Ana has no other work today.
+  1. Click your name at the top right.  =>  The profile menu opens.
+  2. Click My Timesheets.  =>  My Timesheets opens.
+  3. Click the Date Range chip.  =>  The Date Range panel opens.
+  4. Click "Today".  =>  WO Hours reads 0.00. | Estimated Time reads 3.50 under Completed Hours (2.00 + half of 3.00) and 1.50 under Invoiced Hours (half of 3.00).
+  END AUTOMATION: READY
+
+######## S11-34 NEW [S11] A clock running since yesterday counts only the hours after midnight
+why: A clock left running over midnight is checked for its row only. The card and the Totals row must count just the hours inside the dates picked. (E-39) refs: SV-14146, S11-R5, S11-R4, S11-E1b
+  PRE Sign in as "TP-S11-34 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to the location's time zone. Every day named below is the location's own date.
+  PRE Prepare this case the evening before you run it.
+  PRE Have a customer named "TP-S11-34 Customer".
+  PRE Have work order 1 for "TP-S11-34 Customer" at this location with one approved line, "TP-S11-34 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+  PRE TP-S11-34 Ana clocked into "TP-S11-34 Line 1" yesterday at about 6:00 PM with Clock In in the top bar and has not clocked out. Run the test the next morning, less than 24 hours after that.
+  PRE TP-S11-34 Ana has no other clock record yesterday or today.
+  1. Click your name at the top right.  =>  The profile menu opens.
+  2. Click My Timesheets.  =>  My Timesheets opens.
+  3. Click the Date Range chip.  =>  The Date Range panel opens.
+  4. Click "Today".  =>  WO Hours on the card reads the time since midnight (for example about 9.00 at 9:00 AM), not the whole time since the clock-in (about 15.00). | WO Hours and Total Hours in the Totals row read the same as the card.
+  5. Click the Date Range chip.  =>  The Date Range panel opens.
+  6. Click "Yesterday".  =>  WO Hours on the card and in the Totals row read about 6.00 (6:00 PM to midnight).
+  END AUTOMATION: READY
+
+######## S11-35 NEW [S11] The day changes at the location's midnight, not the computer's
+why: Technicians and testers often use a computer in another time zone. No test does, so a page that uses the midnight of the computer would pass. (E-40) refs: SV-14146, S11-R5a, S11-R5
+  PRE Sign in as "TP-S11-35 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Have a customer named "TP-S11-35 Customer".
+  PRE Have work order 1 for "TP-S11-35 Customer" at this location with one approved line, "TP-S11-35 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE With the computer's time zone set to the location's, TP-S11-35 Ana was given one clock record on "TP-S11-35 Line 1" from yesterday 11:00 PM to today 1:00 AM, 2.00 hours in all (Reports → Timesheet Activities → New, with this Start and End).
+  PRE TP-S11-35 Ana has no other clock record yesterday or today.
+  PRE After that, the computer's time zone was set about 5 hours ahead of the location's, and the browser was closed and opened again. Set the time zone back when the test is done.
+  PRE Run the test at a time when the computer and the location have the same date.
+  1. Click your name at the top right.  =>  The profile menu opens.
+  2. Click My Timesheets.  =>  My Timesheets opens.
+  3. Click the Date Range chip.  =>  The Date Range panel opens.
+  4. Click "Today".  =>  WO Hours on the card and in the Totals row read 1.00, not 2.00: only the hour after midnight at the location.
+  5. Click the Date Range chip.  =>  The Date Range panel opens.
+  6. Click "Yesterday".  =>  WO Hours on the card and in the Totals row read 1.00: only the hour before midnight at the location.
+  END AUTOMATION: READY
+
+######## S11-36 NEW [S11] My Timesheets and Timesheet Activities give the same totals
+why: The Product Owner changed the My Timesheets totals so that both pages give the same hours. No test puts the two side by side. (E-41) refs: SV-14146, S11-R5, S11-E1, KD-MTS-TOTALS
+  PRE Sign in as "TP-S11-36 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Page Access → Reports', 'Timesheets → View' and 'Work orders → View mode → Full View'.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to the location's time zone. Every day named below is the location's own date.
+  PRE Prepare this case over two days of the same month.
+  PRE Have a customer named "TP-S11-36 Customer".
+  PRE Have work order 1 for "TP-S11-36 Customer" at this location with one approved line, "TP-S11-36 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE Have work order 2 for "TP-S11-36 Customer" at this location with one approved line, "TP-S11-36 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts.
+  PRE TP-S11-36 Ana clocked into "TP-S11-36 Line 1" for exactly 2.25 hours yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE After that, TP-S11-36 Ana clocked into "TP-S11-36 Line 2" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in. Nobody edited that record.
+  PRE TP-S11-36 Ana also has exactly 1.00 hour of internal time today, after that clock-out (Reports → Timesheet Activities → New, with a department and no work order).
+  PRE TP-S11-36 Ana has no other clock record this month.
+  1. Click your name at the top right.  =>  The profile menu opens.
+  2. Click My Timesheets.  =>  My Timesheets opens.
+  3. Click the Date Range chip.  =>  The Date Range panel opens.
+  4. Click "This month".  =>  The Totals row reads WO Hours 2.25, Internal Hours 1.00 and Total Hours 3.25 (2.25 + 1.00). The forgotten hours are left out. | WO Hours on the card reads 2.25.
+  5. Click Reports in the top menu.  =>  The Reports menu opens.
+  6. Click Timesheet Activities.  =>  Timesheet Activities opens.
+  7. Click the Date Range chip.  =>  The Date Range panel opens.
+  8. Click "This month".  =>  The table shows this month.
+  9. Click the "Filter by Staff" chip.  =>  The staff list opens.
+  10. Click TP-S11-36 Ana.  =>  The table lists only TP-S11-36 Ana's records. | The Totals row reads the same as on My Timesheets: WO Hours 2.25, Internal Hours 1.00 and Total Hours 3.25 (2.25 + 1.00). The forgotten hours are left out.
+  END AUTOMATION: READY
+
+######## S11-37 NEW [S11] The next user on the same computer sees only their own figures
+why: Shop computers are shared. No test signs in a second person in the same browser right after the first. (E-42) refs: SV-14146, S11-R13, S11-R15
+  PRE Sign in as "TP-S11-37 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Have a second technician "TP-S11-37 Ben" at this location, whose staff record has Time Clock on, whose role has 'Work orders → View mode → Tech view'. Have that sign-in ready.
+  PRE Have a customer named "TP-S11-37 Customer".
+  PRE Have work order 1 for "TP-S11-37 Customer" at this location with one approved line, "TP-S11-37 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.
+  PRE TP-S11-37 Ana clocked into "TP-S11-37 Line 1" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE Have work order 2 for "TP-S11-37 Customer" at this location with one approved line, "TP-S11-37 Line 2": Estimated time 1.00 hours, labor $100.00 and no parts, Tech time 0.75 hours.
+  PRE TP-S11-37 Ben clocked into "TP-S11-37 Line 2" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).
+  PRE Both lines are marked Complete today.
+  1. Click your name at the top right.  =>  The profile menu opens.
+  2. Click My Timesheets.  =>  WO Hours reads 2.25. Completed Hours reads Tech Time 1.50 and Estimated Time 2.00.
+  3. Click your name at the top right.  =>  The profile menu opens.
+  4. Click Logout.  =>  The sign-in page shows.
+  5. Sign in as TP-S11-37 Ben in the same browser, within 30 seconds.  =>  ShopView opens for TP-S11-37 Ben.
+  6. Click your name at the top right.  =>  The profile menu opens.
+  7. Click My Timesheets.  =>  My Timesheets opens for TP-S11-37 Ben. WO Hours reads 1.00. Completed Hours has one row, Tech Time, reading 0.75. | The figures of TP-S11-37 Ana (2.25, 1.50 and 2.00) and an "Estimated Time" row never show, not even for a moment.
+  END AUTOMATION: READY
+
+######## S11-38 NEW [S11] A forgotten internal clock-in is left out of the Totals row
+why: Every forgotten clock-in in our tests is on a work order. A forgotten internal one could have been added to the Totals row unseen. (G-17) refs: SV-14146, S11-E1, S11-E1a, S11-R5
+  PRE Sign in as "TP-S11-38 Ana", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to the location's time zone. Every day named below is the location's own date.
+  PRE Prepare this case over two days of the same month.
+  PRE TP-S11-38 Ana has exactly 1.00 hour of internal time yesterday (Reports → Timesheet Activities → New, with a department and no work order).
+  PRE After that, TP-S11-38 Ana clocked in on a department yesterday with Clock In in the top bar and has not clocked out. Run the test more than 24 hours after that clock-in.
+  PRE TP-S11-38 Ana has no other clock record this month.
+  1. Click your name at the top right.  =>  The profile menu opens.
+  2. Click My Timesheets.  =>  My Timesheets opens.
+  3. Click the Date Range chip.  =>  The Date Range panel opens.
+  4. Click "This month".  =>  The clock-in that is still open is listed with the "Forgotten" tag. Its hours are struck through, with "Not counted" under them. | The Totals row reads WO Hours 0.00, Internal Hours 1.00 and Total Hours 1.00: the forgotten hours are left out.
+  END AUTOMATION: READY
+
+######## INV-13 NEW [STAGING] Sales shows the same figures once the feature is on staging
+why: The feature changes code that Sales also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Sales on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. They show the first rows, the last rows and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Sales.  =>  Sales opens.
+  3. Set its date to November 1, 2026 to November 30, 2026.  =>  Sales shows November 1, 2026 to November 30, 2026.
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the first rows, the last rows and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-14 NEW [STAGING] Advisor Analysis shows the same figures once the feature is on staging
+why: The feature changes code that Advisor Analysis also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Advisor Analysis on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. They show the first rows, the last rows and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Advisor Analysis.  =>  Advisor Analysis opens.
+  3. Set its date to November 1, 2026 to November 30, 2026.  =>  Advisor Analysis shows November 1, 2026 to November 30, 2026.
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the first rows, the last rows and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-15 NEW [STAGING] Shop Efficiency shows the same figures once the feature is on staging
+why: The feature changes code that Shop Efficiency also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Shop Efficiency on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. They show every row and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Shop Efficiency.  =>  Shop Efficiency opens.
+  3. Set its date to November 1, 2026 to November 30, 2026.  =>  Shop Efficiency shows November 1, 2026 to November 30, 2026.
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (every row and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-16 NEW [STAGING] Work In Progress shows the same figures once the feature is on staging
+why: The feature changes code that Work In Progress also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Work In Progress on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, "As of" 11/30/2026, every other filter as the report opens. They show the cards, the rows and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Work In Progress.  =>  Work In Progress opens.
+  3. Set "As of" to November 30, 2026.  =>  The chip reads "As of: 11/30/2026".
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the cards, the rows and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-17 NEW [STAGING] Internal Work Orders shows the same figures once the feature is on staging
+why: The feature changes code that Internal Work Orders also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Internal Work Orders on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates December 1, 2026 to December 26, 2026, every other filter as the report opens. They show the cards, the first rows and the total.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Internal Work Orders.  =>  Internal Work Orders opens.
+  3. Set its date to December 1, 2026 to December 26, 2026.  =>  Internal Work Orders shows December 1, 2026 to December 26, 2026.
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the cards, the first rows and the total) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-18 NEW [STAGING] Sales By Tier shows the same figures once the feature is on staging
+why: The feature changes code that Sales By Tier also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Sales By Tier on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. They show every row and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Sales By Tier.  =>  Sales By Tier opens.
+  3. Set its date to November 1, 2026 to November 30, 2026.  =>  Sales By Tier shows November 1, 2026 to November 30, 2026.
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (every row and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-19 NEW [STAGING] Sales By Category shows the same figures once the feature is on staging
+why: The feature changes code that Sales By Category also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Sales By Category on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. They show every row and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Sales By Category.  =>  Sales By Category opens.
+  3. Set its date to November 1, 2026 to November 30, 2026.  =>  Sales By Category shows November 1, 2026 to November 30, 2026.
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (every row and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-20 NEW [STAGING] Parts Velocity shows the same figures once the feature is on staging
+why: The feature changes code that Parts Velocity also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Parts Velocity on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. They show the first rows and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Parts Velocity.  =>  Parts Velocity opens.
+  3. Set its date to November 1, 2026 to November 30, 2026.  =>  Parts Velocity shows November 1, 2026 to November 30, 2026.
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the first rows and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-21 NEW [STAGING] Inventory Value shows the same figures once the feature is on staging
+why: The feature changes code that Inventory Value also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Inventory Value on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, "As of" 11/30/2026, every other filter as the report opens. They show the first rows and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Inventory Value.  =>  Inventory Value opens.
+  3. Set "As of" to November 30, 2026.  =>  The chip reads "As of: 11/30/2026".
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the first rows and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-22 NEW [STAGING] Sales Tax Collected shows the same figures once the feature is on staging
+why: The feature changes code that Sales Tax Collected also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show Sales Tax Collected on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. They show the first rows.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click Sales Tax Collected.  =>  Sales Tax Collected opens.
+  3. Set its date to November 1, 2026 to November 30, 2026.  =>  Sales Tax Collected shows November 1, 2026 to November 30, 2026.
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the first rows) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-23 NEW [STAGING] A/R Aging Summary shows the same figures once the feature is on staging
+why: The feature changes code that A/R Aging Summary also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show A/R Aging Summary on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, "As of" 11/30/2026, every other filter as the report opens. They show the first rows and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click A/R Aging Summary.  =>  A/R Aging Summary opens.
+  3. Set "As of" to November 30, 2026.  =>  The chip reads "As of: 11/30/2026".
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the first rows and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-24 NEW [STAGING] A/R Aging Detail keeps its figures and pinned row once the feature is on staging
+why: The feature changes code that A/R Aging Detail also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show A/R Aging Detail on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, "As of" 11/30/2026, every other filter as the report opens. They show every row and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click A/R Aging Detail.  =>  A/R Aging Detail opens.
+  3. Set "As of" to November 30, 2026.  =>  The chip reads "As of: 11/30/2026".
+  4. Open the attached pictures side by side with the report.  =>  The rows and totals are the same as in the first picture.
+  5. Click the chevron at the left end of the column headers.  =>  The groups open, with the same first rows as in the second picture.
+  6. Scroll the rows down a little.  =>  "91 or more days past due" stays pinned under the column headers with its chevron, as in the third picture.
+  7. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-25 NEW [STAGING] A/R Aging Collection shows the same figures once the feature is on staging
+why: The feature changes code that A/R Aging Collection also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show A/R Aging Collection on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, "As of" 11/30/2026, every other filter as the report opens. They show the first rows and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click A/R Aging Collection.  =>  A/R Aging Collection opens.
+  3. Set "As of" to November 30, 2026.  =>  The chip reads "As of: 11/30/2026".
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the first rows and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-26 NEW [STAGING] A/P Aging Summary shows the same figures once the feature is on staging
+why: The feature changes code that A/P Aging Summary also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show A/P Aging Summary on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, "As of" 11/30/2026, every other filter as the report opens. They show the first rows and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click A/P Aging Summary.  =>  A/P Aging Summary opens.
+  3. Set "As of" to November 30, 2026.  =>  The chip reads "As of: 11/30/2026".
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the first rows and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-27 NEW [STAGING] A/P Aging Detail keeps its figures and pinned row once the feature is on staging
+why: The feature changes code that A/P Aging Detail also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show A/P Aging Detail on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, "As of" 11/30/2026, every other filter as the report opens. They show every row and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click A/P Aging Detail.  =>  A/P Aging Detail opens.
+  3. Set "As of" to November 30, 2026.  =>  The chip reads "As of: 11/30/2026".
+  4. Open the attached pictures side by side with the report.  =>  The rows and totals are the same as in the first picture.
+  5. Click the chevron at the left end of the column headers.  =>  The groups open, with the same first rows as in the second picture.
+  6. Scroll the rows down a little.  =>  "91 or more days past due" stays pinned under the column headers with its chevron, as in the third picture.
+  7. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-28 NEW [STAGING] A/P Unpaid Invoices shows the same figures once the feature is on staging
+why: The feature changes code that A/P Unpaid Invoices also uses, and the requirements say no other report changes. (A-03, B-20, G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+  PRE The attached pictures show A/P Unpaid Invoices on staging on 28 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, "As of" 11/30/2026, every other filter as the report opens. They show the first rows and the totals.
+  PRE Other people also work on staging. If a figure differs, open its row and look for a record changed after 28 Dec 2026. A difference that comes only from such a record is not a fail.
+  1. Click Reports in the top menu.  =>  The Reports menu opens.
+  2. Click A/P Unpaid Invoices.  =>  A/P Unpaid Invoices opens.
+  3. Set "As of" to November 30, 2026.  =>  The chip reads "As of: 11/30/2026".
+  4. Open the attached pictures side by side with the report.  =>  What the pictures show (the first rows and the totals) is the same on the report: same columns, same order, same figures.
+  5. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+######## INV-29 NEW [STAGING] Saved links of two other reports still open with the same filters
+why: The feature changes how filters are read from a link, which other reports share. (G-10) refs: SV-12778, NO-OTHER
+  PRE Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+  PRE Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+  PRE The attached pictures show what each link opened on staging on 28 Dec 2026, before this feature was deployed there. Compare the filters only: "Last month" moves on, so the figures differ.
+  1. Open this link: https://app.staging.shopview.com/reports/technician-efficiency?range=last_month&internal_work_orders=hide  =>  Technician Efficiency opens. Date reads "Last month" and Internal work orders reads "Only Billable", as in the first picture.
+  2. Open this link: https://app.staging.shopview.com/reports/sales-by-customer?dateRange=last-month&productTypes=service  =>  Sales By Customer opens. Date reads "Last month", Sales Type reads "Service Sales" and Location reads "Staging Heavy Duty - 9919" (cut with three dots when it does not fit), as in the second picture.
+  3. Take a screenshot of the report.  =>  The screenshot is saved for the record.
+  END AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
