@@ -1,7 +1,7 @@
 {
  "project": "Ship To",
  "epic": "SV-13430",
- "swept": "2026-12-26",
+ "swept": "2026-12-28",
  "prd_version_handled": 42,
  "query": "key in (SV-13430) OR parent = SV-13430 OR parent in (SV-13627..SV-13641); plus linked SV-2353, SV-5196, SV-5402, SV-5610, SV-7825, SV-12289, SV-13523; 22 Dec: same query (33 tickets, isLast true) plus linked SV-14313; 23 Dec: every ticket of the query updated since 22 Dec read; status moves only, plus the developer's QA handoff on SV-14691 (20-minute walkthrough video, read in full from its subtitles: nothing new to test)",
  "tickets": [
@@ -920,6 +920,26 @@
    "cases": [],
    "draft_keys": [],
    "note": "28 Dec 2026: read. Build change from PRD Review questions 21 and 22 (PRD v43). 14 new tests proposed to the QA lead (prd-v43-2026-12-28/CHANGE-LIST.md, part B)."
+  },
+  {
+   "ticket": "SV-15078",
+   "updated": "2026-12-28",
+   "summary": "Speed up the refresh of which taxes can be deleted when a Ship To is saved",
+   "type": "Task",
+   "status": "Code Review",
+   "outcome": "COVERED",
+   "cases": [
+    10005710,
+    10006538,
+    10007805,
+    10007806,
+    10007807,
+    10007820,
+    10007821,
+    10007829
+   ],
+   "draft_keys": [],
+   "note": "28 Dec 2026: read. Speed only, \"Keep the rules exactly as they are\", no screen change; the listed tests cover the rules. After it is deployed they are worth a repeat."
   }
  ],
  "prd_v37_note": "handled 23 Dec 2026: 7 cases edited, 18 created (tms-2026-12-23-v37)",

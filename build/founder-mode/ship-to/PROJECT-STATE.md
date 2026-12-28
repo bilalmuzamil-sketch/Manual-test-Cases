@@ -264,3 +264,7 @@ Change list and drafts: `answers-50-51-2026-12-23/CHANGE-LIST.md`, `DRAFTS-V38.j
 ## 28 Dec 2026, 13:34 UTC - Chris answered PRD Review questions 21, 22, 23 (PRD v43)
 - 21 A, 22 B, 23 A. No Ship To question is open. Build change SV-15114 (Dipesh, Board Backlog): does not hold the release.
 - List for the QA lead: `prd-v43-2026-12-28/CHANGE-LIST.md` (24 new tests for today's build, 14 that wait for SV-15114, four existing tests replaced later). NOT written to TMS; waits for his yes.
+
+## 28 Dec 2026 - 24 new tests written (PRD v43), QA lead: "Yes but where are they coming from, if you create anything give me the list"
+- 10008370 to 10008393 created and added to run 70 (525 -> 549). Rule 142: 525 entries and 1,248 results unchanged. None has been run on a build. Drafts `prd-v43-2026-12-28/make_drafts.py`, evidence `tms-2026-12-28-v43/`. Folder note 12/28/2026.
+- Still to do when SV-15114 is on the test site: 14 new tests, 4 replacements (ask first).

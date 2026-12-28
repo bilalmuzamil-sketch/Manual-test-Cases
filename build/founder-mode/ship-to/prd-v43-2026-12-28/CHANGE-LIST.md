@@ -1,7 +1,7 @@
 # Ship To: PRD v43 (28 Dec 2026) and PRD Review answers 21, 22, 23 against our tests
 
 Sources read 28 Dec 2026: PRD Confluence 1044676610 v43 (full diff v42 to v43 in `../sources/PRD-DIFF-v42-to-v43-2026-12-28.txt`), "Ship To PRD Review" page answers (saved 13:34:38 UTC, `answers-raw.jsonl`), ticket SV-15114 (Board Backlog, Dipesh). Compared with the 525 live tests of run 70 (`tms-live.json` is not committed; `fetch_live.py` makes it again). 521 of the 525 tests are passed.
-Status: PROPOSED to the QA lead. Nothing written to TMS.
+Status: list A WRITTEN 28 Dec 2026 with the QA lead's yes: 10008370 to 10008393, in order 1 to 24, all in run 70 (549 tests; no result or existing test changed, `../tms-2026-12-28-v43/`). Lists B and C wait for SV-15114 and his yes.
 
 ## A. Behaviour the PO confirmed as already built: 24 new tests, can run on today's build
 Q21 (closed No Charge or Internal job follows the invoiced rules):

@@ -32,3 +32,10 @@ Page: https://claude.ai/artifact/D96vmL5PwxUjYoHpeFc8CP (PRD Review session shee
 
 
 **22 Dec 2026, afternoon:** newer copy of the review page read: https://claude.ai/artifact/LBx2vbYk8jbWT5DFmtd8EK (raw copy in answers-34-39-2026-12-22/prd-review/). Its ten PRD wording fixes are all in PRD v35: S1-R7/S1-R11 no Cancel (C10005540, C10005542, C10005544 change), S9-N2 wording (cases unchanged), S15-R2 Public API customer change (C10007824), S11-N2 credit compared with Credit To (C10007822, C10007823), S5-E3/E4/E5 and S11-R9 while a change saves (six timing cases change).
+
+## 28 Dec 2026: "Ship To PRD Review" questions 21, 22, 23 (Chris Ward, saved 13:34:38 UTC; PRD v43)
+| Question | Answer | Tests |
+|---|---|---|
+| 21 closed No Charge / Internal work order | A | new 10008370 to 10008379; the new closed message waits for SV-15114 (list B) |
+| 22 the customer's own address question | B | new 10008380 to 10008383 for the part that stays; the assets and customer part waits for SV-15114 (list B; replaces 10005583, 10005584, 10005884, 10005822 then) |
+| 23 the seven points | A | new 10008384 to 10008393 |
