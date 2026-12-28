@@ -26,10 +26,11 @@ def snap(run, cases, out):
     def results(iid):
         return iid, [{k: x.get(k) for k in ('id', 'status', 'comment', 'defects', 'created_at', 'created_by')} for x in T().get_all('/run-items/%d/results' % iid)]
     s = {'section': None, 'tms_folder': None, 'cases': sorted(cases), 'runs': {}, 'items': {}, 'case_state': {}}
-    for c in cases:
-        d = T().case(c); d = d.get('data', d); s['case_state'][str(c)] = {k: d.get(k) for k in ('version_no', 'updated_by', 'updated_at', 'section_id', 'deleted_at')}
+    def cs(c):
+        d = T().case(c); d = d.get('data', d); return str(c), {k: d.get(k) for k in ('version_no', 'updated_by', 'updated_at', 'section_id', 'deleted_at')}
+    with ThreadPoolExecutor(12) as ex: s['case_state'] = dict(ex.map(cs, cases))
     runs = T().get_all('/projects/1/runs')
-    with ThreadPoolExecutor(8) as ex:
+    with ThreadPoolExecutor(12) as ex:
         for r, res in ex.map(one, runs):
             s['items'].update(res)
             if res: s['runs'][str(r['id'])] = {'name': r['name'], 'counts': r['counts'], 'is_closed': r['is_closed']}

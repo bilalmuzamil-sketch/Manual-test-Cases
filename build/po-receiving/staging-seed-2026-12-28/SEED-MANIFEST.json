@@ -1,0 +1,62 @@
+{
+ "_about": "PO and Receiving (SV-13714) staging 'before' records, attempt of 28 Dec 2026. NOTHING WAS MADE on staging: every saved staging sign-in is refused, so the run stopped before the first record.",
+ "signIn": {
+  "checkedAtUTC": "2026-12-28",
+  "result": "HTTP 401 sso_required (sent back to auth.staging.shopview.com/login)",
+  "tried": [
+   "login helper (its cookie file holds the same value as staging-2026-12-27-sso.txt)",
+   "staging-2026-12-15.txt",
+   "staging-2026-12-21.txt",
+   "staging-2026-12-21-sso.txt",
+   "staging-2026-12-25-sso.txt",
+   "staging-2026-12-25-php.txt",
+   "staging-2026-12-25 sso and php together",
+   "staging-2026-12-27-sso.txt"
+  ],
+  "calls": [
+   "POST /api/quick-login",
+   "GET /api/auth/me/fe-permissions"
+  ]
+ },
+ "appVersion": "v26.52.3-11911a6",
+ "featureOnStaging": "NOT CONFIRMED ON SCREEN (no sign-in, no picture). The app's public main script has no 'tasks' page among its Parts pages, which points to the feature not being there yet.",
+ "tests": {
+  "PR-F5-1-51": {
+   "status": "not made - staging sign-in refused; nothing tried",
+   "records": {},
+   "pictures": [],
+   "preconditionChanges": [],
+   "knownFrom22Dec": "staging-seed-2026-12-22/SEED-MANIFEST.md, PR-S15-S20: the Receive screen asks 'Receive As Order Fulfilled' only for a PO with no work order; for a work-order PO the save answered 500 twice and changed nothing. Not rechecked today."
+  },
+  "PR-F5-3-30": {
+   "status": "not made - staging sign-in refused; nothing tried",
+   "records": {},
+   "pictures": [],
+   "preconditionChanges": []
+  },
+  "PR-F5-3-31": {
+   "status": "not made - staging sign-in refused; nothing tried",
+   "records": {},
+   "pictures": [],
+   "preconditionChanges": []
+  },
+  "PR-S9-62": {
+   "status": "not made - staging sign-in refused; nothing tried",
+   "records": {},
+   "pictures": [],
+   "preconditionChanges": []
+  },
+  "PR-S13-134": {
+   "status": "not made - staging sign-in refused; nothing tried",
+   "records": {},
+   "pictures": [],
+   "preconditionChanges": []
+  },
+  "PR-F5-5-33": {
+   "status": "not made - staging sign-in refused; nothing tried",
+   "records": {},
+   "pictures": [],
+   "preconditionChanges": []
+  }
+ }
+}
