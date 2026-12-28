@@ -1,0 +1,238 @@
+[
+ {
+  "id": "Q90",
+  "statement_in_force": "The message stops before \"Try again.\", and a Try Again button retries. Exception: \"Placement could not be confirmed. Check the PO and try again.\" (S4-R10) keeps its full words and has no Try Again button.",
+  "where": "question page Q90, 27 Dec 2026",
+  "replaces": "the design's message ending \"Try again.\" (tested in PR-D-60)",
+  "tests": [
+   "PR-S6-60",
+   "PR-S6-81",
+   "PR-S10-36",
+   "PR-S4-22"
+  ],
+  "verdict": "COVERED",
+  "note": "PR-D-60 is retired. PRD comment item 58 says the same for a failed Order on PO detail."
+ },
+ {
+  "id": "Q91",
+  "statement_in_force": "Add Part on Tasks and on Inventory shows \"[part number] already exists at this location.\" (S1-R48, S14-N3). The Part Numbers window keeps \"This part number already exists.\" (S14-R9).",
+  "where": "question page Q91, 26 Dec 2026",
+  "replaces": "the design's short message in both places (tested in PR-D-61)",
+  "tests": [
+   "PR-S1-117",
+   "PR-S14-37",
+   "PR-INV-067",
+   "PR-S14-29",
+   "PR-S14-30"
+  ],
+  "verdict": "COVERED",
+  "note": "PR-D-61 is retired."
+ },
+ {
+  "id": "Q92",
+  "statement_in_force": "\"Over the printed total\" (S13-R53).",
+  "where": "question page Q92, 26 Dec 2026",
+  "replaces": "the design's \"Location shares above the printed total\" (tested in PR-D-62)",
+  "tests": [
+   "PR-S13-35"
+  ],
+  "verdict": "COVERED",
+  "note": "PR-D-62 is retired."
+ },
+ {
+  "id": "Q93",
+  "statement_in_force": "The chip reads \"Group By: Work Order\" when Work Order is chosen (S1-R45).",
+  "where": "question page Q93, 26 Dec 2026",
+  "replaces": "the design's chip \"Group By\" alone (tested in PR-D-63)",
+  "tests": [
+   "PR-S1-54",
+   "PR-S1-57"
+  ],
+  "verdict": "COVERED",
+  "note": "PR-D-63 is retired."
+ },
+ {
+  "id": "Q94",
+  "statement_in_force": "Follow S1-R52. Add the \"need finishing\" state, show the window when staff choose Receive too, and leave out the subtitle. With one line: \"1 line needs finishing before it can be saved. Finish it or keep editing.\"",
+  "where": "question page Q94, 27 Dec 2026",
+  "replaces": "PRD S1-R52, which has only the \"[N] lines\" words",
+  "tests": [
+   "PR-S1-100",
+   "PR-S1-101",
+   "PR-S1-102",
+   "PR-S1-103",
+   "PR-S1-104",
+   "PR-S1-107"
+  ],
+  "verdict": "CHANGED",
+  "note": "Covered only once group 1 corrects the words of PR-S1-100, 102, 103 and 104 (see NOTES-6 part c). I made no draft of them, because they are group 1's tests."
+ },
+ {
+  "id": "Q97",
+  "statement_in_force": "The columns are PO, Missing, Vendor, Created By and Created On (S3-R15). There is no Status column.",
+  "where": "question page Q97, 26 Dec 2026",
+  "replaces": "the design's order PO, Missing, Vendor, Created, Created By",
+  "tests": [
+   "PR-D-69",
+   "PR-D-32",
+   "PR-S3-32"
+  ],
+  "verdict": "CHANGED",
+  "note": "PR-D-69 released and rewritten."
+ },
+ {
+  "id": "Q98",
+  "statement_in_force": "The heading reads \"Receive Parts\", and the label reads \"Total Cost\".",
+  "where": "question page Q98, 26 Dec 2026",
+  "replaces": "the design's \"Receive parts\" and \"Total cost\"",
+  "tests": [
+   "PR-D-70"
+  ],
+  "verdict": "CHANGED",
+  "note": "Released and rewritten."
+ },
+ {
+  "id": "Q99",
+  "statement_in_force": "Receive Parts has its own Destination and PO columns, as in the design. This differs from S6-R26, which puts both on a line under the description.",
+  "where": "question page Q99, 26 Dec 2026; PRD comment item 37, 27 Dec 2026",
+  "replaces": "PRD S6-R26 \"There is no destination column\"",
+  "tests": [
+   "PR-D-71"
+  ],
+  "verdict": "CHANGED",
+  "note": "Released: the design version is the chosen one."
+ },
+ {
+  "id": "Q100",
+  "statement_in_force": "PO comes right after Vendor (S1-R47), then PO Created (S1-R54), then Status. The Qty column must show 3-digit quantities in full.",
+  "where": "question page Q100, 26 Dec 2026",
+  "replaces": "the design's Vendor, Status, PO and narrow Qty",
+  "tests": [
+   "PR-D-72",
+   "PR-D-08",
+   "PR-S1-62"
+  ],
+  "verdict": "CHANGED",
+  "note": "PR-D-72 released and rewritten."
+ },
+ {
+  "id": "Q101",
+  "statement_in_force": "The full description shows, with or without the Freight column.",
+  "where": "question page Q101, 26 Dec 2026",
+  "replaces": "the design's cut-off description",
+  "tests": [
+   "PR-D-73"
+  ],
+  "verdict": "CHANGED",
+  "note": "Released and rewritten."
+ },
+ {
+  "id": "Q102",
+  "statement_in_force": "The parts table fits the New PO window, with no sideways scrolling.",
+  "where": "question page Q102, 26 Dec 2026",
+  "replaces": "the design's table wider than its window",
+  "tests": [
+   "PR-D-74"
+  ],
+  "verdict": "CHANGED",
+  "note": "Released and rewritten."
+ },
+ {
+  "id": "Q103",
+  "statement_in_force": "Keep today's way of saving the Settings page, including today's question \"Turn off Require Ordering Parts?\" with Turn off and Cancel. ... An approved job part on a Draft PO hasn't been ordered, so it moves too and stays on its PO.",
+  "where": "question page Q103, 27 Dec 2026; PRD comment item 16",
+  "replaces": "the design's way of saving the switches",
+  "tests": [
+   "PR-TP-A-01",
+   "PR-TP-A-02",
+   "PR-TP-A-03",
+   "PR-TP-A-04",
+   "PR-TP-A-05",
+   "PR-TP-A-06",
+   "PR-TP-A-07",
+   "PR-TP-A-08",
+   "PR-F5-6-01"
+  ],
+  "verdict": "NEW",
+  "note": "Words, count, clock and moved parts are tested; the job part on a Draft PO was not, so PR-F5-6-01 is new."
+ },
+ {
+  "id": "Q104",
+  "statement_in_force": "The design's extra field messages aren't used. Save is disabled, with the tooltip \"Still needed: [fields].\" Cost and Sell Price are optional. A negative cost isn't accepted ... A negative sell price is accepted (SV-14295).",
+  "where": "question page Q104, 27 Dec 2026; PRD comment item 58",
+  "replaces": "the design's field messages",
+  "tests": [
+   "PR-D-77",
+   "PR-S1-118",
+   "PR-S1-117",
+   "PR-S1-73",
+   "PR-F5-6-02",
+   "PR-F5-6-03",
+   "PR-F5-6-04",
+   "PR-S6-74"
+  ],
+  "verdict": "NEW",
+  "note": "PR-D-77 released and rewritten. Three new tests for letters and negative amounts and for a part with no sell price."
+ },
+ {
+  "id": "Q106",
+  "statement_in_force": "The full tooltip is: \"The purchase order the part is on. A dash until the part is on a PO.\"",
+  "where": "question page Q106, 27 Dec 2026; PRD comment item 58",
+  "replaces": "the design's \"Blank until the part is ordered.\"",
+  "tests": [
+   "PR-D-81"
+  ],
+  "verdict": "CHANGED",
+  "note": "Released and rewritten."
+ },
+ {
+  "id": "Q109",
+  "statement_in_force": "The link reads \"+ Vendor charge\". Its own tooltip reads \"To enter a discount, type a negative amount.\" There is no info icon (S13-R6).",
+  "where": "question page Q109, 26 Dec 2026",
+  "replaces": "the design's \"+ Add Vendor Charge\" with an info icon",
+  "tests": [
+   "PR-D-85",
+   "PR-D-37"
+  ],
+  "verdict": "CHANGED",
+  "note": "PR-D-85 released and rewritten."
+ },
+ {
+  "id": "Q110",
+  "statement_in_force": "They are standard white secondary buttons, on the vendor invoice page only (S7-R19). They don't show on the history page.",
+  "where": "question page Q110, 26 Dec 2026",
+  "replaces": "PRD S7-R19 \"They are grey\"; the design also shows them on the history page",
+  "tests": [
+   "PR-D-50"
+  ],
+  "verdict": "CHANGED",
+  "note": "PR-D-50 rewritten to check both; the held PR-D-86 is retired as a double."
+ },
+ {
+  "id": "Q111",
+  "statement_in_force": "Quick Receive opens with one blank part row, with Destination Inventory and Qty 1. Cost and Sell Price start blank. ... A blank cost holds the vendor invoice (S13-R28). A 0.00 typed by staff with See Financial Data counts as a cost and doesn't hold it.",
+  "where": "question page Q111, 27 Dec 2026; PRD comment item 37",
+  "replaces": "PRD S6-R43 \"opens an empty receive window\"",
+  "tests": [
+   "PR-D-87",
+   "PR-D-41",
+   "PR-F5-6-05",
+   "PR-F5-6-06",
+   "PR-S6-74"
+  ],
+  "verdict": "NEW",
+  "note": "PR-D-87 released, PR-D-41 rewritten, two new tests for the empty and the 0.00 cost."
+ },
+ {
+  "id": "Q114",
+  "statement_in_force": "The red box is enough: \"Parts could not be loaded.\", \"The parts below were not refreshed.\" and Try Again. The rows look as before (S1-R8).",
+  "where": "question page Q114, 26 Dec 2026",
+  "replaces": "PRD S1-R8 \"Leave existing visible data identified as not refreshed\" (now identified by the red box only)",
+  "tests": [
+   "PR-D-96",
+   "PR-S1-32"
+  ],
+  "verdict": "CHANGED",
+  "note": "PR-D-96 released and rewritten. PR-S1-32 still says the parts are \"marked as not refreshed\" (note c)."
+ }
+]
