@@ -39,6 +39,7 @@ No test is repeated: a pass is a pass at the first try.
 - **Public API tests** (area 14) make their own API key on the first run and keep it in `work/` (not committed).
 - **Printed PDFs** are checked by their text and its place on the page. `pdftoppm` (poppler) only adds a picture of the PDF; without it the checks are the same.
 - **When a test fails:** the report shows every sentence of the written test as a step, and which one stopped. Run that test again with `ST_TRACE=1` for a full trace.
+- **Moving tests into ShopView's own `e2e/` folder:** since 28 December 2026 its check (pull request 5382) wants a `@C…` case id, a `@P…` priority and a comment block that matches the test in the TMS on every new test. This folder does not need them.
 - **Sign-in ended during a run:** every following test fails with "Could not sign in". Fill in a new BT_SSO and start again.
 
 ## How it is built

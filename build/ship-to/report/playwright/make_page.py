@@ -52,7 +52,7 @@ r('  <section class="card" id="fixes" data-embeddable>', '''  <section class="ca
   <section class="card" id="fixes" data-embeddable>''')
 # progress section (QA lead 28 Dec 2026)
 r('  <section class="card big" id="overall" data-embeddable>', '''  <section class="card big" id="progress" data-embeddable>
-    <h2>Progress now</h2>
+    <h2>The runs</h2>
     <div class="head">
       <span class="hn" data-draw="p-fin" data-source="progress" data-field="finished" data-row="0">—</span>
       <span class="hof">of <span data-draw="p-tot" data-source="progress" data-field="total" data-row="0">—</span> tests finished in <b data-draw="p-run" data-source="progress" data-field="run" data-row="0">—</b> (<span data-draw="p-mode" data-source="progress" data-field="mode" data-row="0">—</span>)</span>
@@ -63,11 +63,11 @@ r('  <section class="card big" id="overall" data-embeddable>', '''  <section cla
     <div class="kpis">
       <div class="kpi k-pass"><div class="n" data-draw="p-pass" data-source="progress" data-field="passed" data-row="0">—</div><div class="l">Passed in this run</div></div>
       <div class="kpi k-fail"><div class="n" data-draw="p-fail" data-source="progress" data-field="failed" data-row="0">—</div><div class="l">Failed in this run</div></div>
-      <div class="kpi k-todo"><div class="n" data-draw="p-end" data-source="progress" data-field="run_end" data-row="0">—</div><div class="l">This run should end about</div></div>
-      <div class="kpi k-todo"><div class="n" data-draw="p-all" data-source="progress" data-field="all_end" data-row="0">—</div><div class="l">All runs should end about</div></div>
+      <div class="kpi k-todo"><div class="n" data-draw="p-end" data-source="progress" data-field="run_end" data-row="0">—</div><div class="l">The last run ended at</div></div>
+      <div class="kpi k-todo"><div class="n" data-draw="p-all" data-source="progress" data-field="all_end" data-row="0">—</div><div class="l">All runs were done at</div></div>
     </div>
     <h3>Every update, newest first</h3>
-    <p class="sub">Updated about every 20 minutes while the runs go on. Times are in your own time zone.</p>
+    <p class="sub">The runs of 28 December 2026. Times are in your own time zone.</p>
     <div class="tw"><table data-source="progress" data-row-key="at">
       <thead><tr><th data-field="at">Time</th><th data-field="run">Run</th><th data-field="finished" class="num">Finished</th><th data-field="passed" class="num">Passed</th><th data-field="failed" class="num">Failed</th><th data-field="what">What was happening</th></tr></thead>
       <tbody data-draw="p-log"></tbody>

@@ -124,7 +124,7 @@ export function startRelay(): Promise<string> {
         });
         // a connection that died without a word: a question without changes (GET) is asked once more on a new connection
         const quiet = setTimeout(() => {
-          if (again || req.method !== 'GET' || res.headersSent) return;
+          if (again || req.method !== 'GET' || res.headersSent || !/^(api\.|[a-z0-9-]*api\.)/.test(host) || /event-stream/.test(String(req.headers.accept))) return;   // only the app's own API: message streams (mercure, intercom) are quiet on purpose
           console.log(`RELAY: no answer in 25 s, asked again on a new connection: ${what}`);
           up.removeAllListeners('error'); up.on('error', () => {}); up.destroy(); ask(true);
         }, 25000);
