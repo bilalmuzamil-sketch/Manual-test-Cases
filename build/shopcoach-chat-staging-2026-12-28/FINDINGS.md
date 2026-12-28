@@ -47,5 +47,6 @@ Passed: age time 0 / 25 / 25 / 30 % for 2022, 2016, 2010, 1995; history from a c
 
 Known, not filed again: "diagnose or just replace?" gets "Tell me the problem" (SV-15092); 3.12 hours in a message becomes 3.25 (SV-13804 comment 83976).
 Seen, not filed: an inspection preview that is closed or reloaded before Add Lines is gone and has to be built again from the inspection.
-Not checked: On Hold work orders (the server doesn't accept that status name).
+Also passed on 8ce4030: a line added by hand while a plan is open is listed first and the button becomes "Add 1 Line anyway", nothing is written before that; a second new line asks again; then one line is added (S2-66790, 66827, 66831). Order declined just before Add: refused, nothing written; reopened: Add works. An approval mark clears when the marked line changes. Phone width 390: nothing cut off.
+Not checked: On Hold work orders (the server refuses that status name and the status badge opens no menu).
 Left on staging: ZZAUTOTEST work orders up to S2-66831; customer "ZZAUTOTEST ShopCoach check" with one work order in Test 001 and in AB; inspection on S2-65659; the test role ends without the chat permission, as before.
