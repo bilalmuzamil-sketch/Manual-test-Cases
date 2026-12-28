@@ -162,3 +162,6 @@ ui1/ui2) confirm no route and no existing record. The developer-record idea was 
 - **28 Dec 2026, 15:40 UTC:** PRD v43 read against v42 (`sources/prd-diff-v42-to-v43-2026-12-28.txt`); T12 to T16 answered (`po-answers-2026-12-28/`). No open PO question. No existing test wrong. Ten new tests proposed (CHANGE-LIST section 4), wait for the QA lead's yes. The library still reads the v42 copy: make the v43 markdown copy when writing them.
 
 - **28 Dec 2026 (sixth write):** QA lead: "Yes, do all of it for Sales by Technician". Staging record S2-69830 made before the feature reached staging (`staging-records-2026-12-28/`: technician only on the line through a Schedule shift, line completed, technician deleted; do not touch). New C10008397 to C10008406 (S4-46 to S4-52, S5-51, S5-52, S8-31), run 90 now 366 tests. Library reads PRD v43 (242 codes, 15 messages). Next free keys S4-53, S5-53, S8-32, S11-30.
+
+- **28 Dec 2026, 16:40 UTC:** the QA site sv13755 shows v26.52.3-86f0bef. Its front end has the report route without the on/off switch check (Nikola's commits of 28 Dec on SV-13755-technician-production-hardening, PR 5336). The change for reopened lines (S4-E5c) is not in that branch yet; SV-15130 still Open. So 10006205 can be run and 10008151/10008152 can be retired (ask first); 10008397 to 10008402 stay on HOLD.
+

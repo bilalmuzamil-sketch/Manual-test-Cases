@@ -146,3 +146,9 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 - Three workers read PRD v146, all 197 answers, the PRD comment, the plan and the tests (`questions-2026-12-28b/`: A, B, C .json/.md, `make_seed.py`, `seed/`). 18 found, 1 double merged: 17 new questions, plus points 59 to 62 = **132 to 152 on the page "PO and Receiving questions"**, read back equal. Open now: 127 to 152 (26). Told by the QA lead himself on 28 Dec 2026 (no message from me needed).
 - Five candidates left out on purpose as too rare or too small (last table in B.md).
 - Test gaps found, not written (ask first): Vendor Credit Memo export with linked credits (S13-R15); the first cost typed in Edit Vendor Invoice on a job part that already has a typed price (S9-R24, comment item 6).
+
+## 28 Dec 2026 (16:34 UTC): Ammar answered 127 to 152, and 10 more on the PRD Review page
+- Answers verbatim: `po-answers-2026-12-28/`. Not the recommended option: 137 (b, the whole line moves to the new vendor), 145 (b, default bin), 150 (c, Quick Receive still needs a Sell Price). Corrected details: 133, 135, 138, 140 (vendor locked), 147 (discount has its own row).
+- Sixth list being worked out (`sixth-list-2026-12-28/`, BRIEF.md, three workers, out/). Nothing written to TMS; ask first.
+- 15 questions still open on "Fast POs PRD Review" (keys q21, q29, q34, q40, q65, q104 to q113).
+
