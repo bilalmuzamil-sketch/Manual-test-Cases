@@ -1,0 +1,1192 @@
+[
+ {
+  "at": "2026-12-24T19:20:02.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 1,
+  "note": "a. On the work order, open the approved line's ⋮ menu and choose Authorization required. The line goes back to needing approval. Staff need Work order lines › Create & Edit and Full View. A part that is only ordered doesn't block this; received or picked parts must be moved to another line or returned first. After release, the ordered part stays on the Receive tab and shows Awaiting with Receive on the work order (S1-R29). That is a change from today: as we read the code (not tried on screen), the part goes back to Quoted today, while its PO stays. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q001",
+  "updatedAt": "2026-12-24T19:20:09.435796Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 2,
+  "note": "a. If the next tab doesn't have the sorted column, it shows oldest first. The kept sort comes back when staff return to a tab that has the column (S1-R10). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q002",
+  "updatedAt": "2026-12-26T01:50:55.680283Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 3,
+  "note": "b. The change shows the next time Tasks loads or refreshes its list (S1-R12). There are no live updates, so \"at once\" in S1-R19 doesn't mean an open page changes by itself. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q003",
+  "updatedAt": "2026-12-26T01:50:55.685378Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 4,
+  "note": "a, with one change: a cost typed on Tasks is saved with up to five decimals, not two, so the full cost is kept (page 1, question 71). Tasks shows five decimals when the part has a PO line, and two when it doesn't (S1-R19). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q004",
+  "updatedAt": "2026-12-26T01:50:55.690272Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 5,
+  "note": "a. What is being saved is locked until the save or order finishes. A row's own Save locks only that row, and staff can keep working on other rows. Order, and the bar's Save, lock the whole table until they finish.",
+  "q": "q005",
+  "updatedAt": "2026-12-27T00:26:21.025931Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 6,
+  "note": "a. The browser's own leave warning shows. If staff leave, the unsaved edits are dropped (S1-R53). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q006",
+  "updatedAt": "2026-12-24T18:17:42.499626Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 7,
+  "note": "a. \"Unsaved\" goes away and Save shows \"No changes to save.\" (S1-R21). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q007",
+  "updatedAt": "2026-12-26T01:50:55.695213Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 8,
+  "note": "a. Add Part still works for work orders and part sales. On Tasks, a work order needs Work order lines › Create & Edit and a part sale needs Part sales › Create & Edit, as adding a part there does today. Order parts isn't needed, because adding a part here doesn't order it. Only open jobs are offered: a work order before Complete, and a part sale before it is invoiced (S13-R9). Every line of an open work order is offered, approved or not, so question 16's limits don't apply on Tasks. Without Vendor and order management › Create & Edit, Inventory isn't offered in Destination, and the vendor groups' + Add Part links are hidden (S1-R48).",
+  "q": "q008",
+  "updatedAt": "2026-12-27T19:07:00.057176Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T19:20:02.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 9,
+  "note": "a. A technician here is someone whose role has Tech View. On the work order, they open the line's ⋮ menu and choose Request part, which opens New Part Request, or they use + Add Part under the line's parts. Both count as a technician's request, so the part has no assignee until other staff act on it (S1-R22). When staff with Full View add a part, they become its assignee. The assignee is new, so this can be tested only after release. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q009",
+  "updatedAt": "2026-12-24T19:20:09.442897Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "c",
+  "n": 10,
+  "note": "c. A saved draft's row is highlighted the next time staff open the Drafts window, because that window is closed when they save. A placed PO's parts are highlighted on the Receive tab, with their group open (S1-R56). On Tasks, the New PO window opens with Open PO in the Drafts window (S3-R20); the Tasks toolbar has no New PO button (S1-R36). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q010",
+  "updatedAt": "2026-12-26T01:50:55.70433Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 11,
+  "note": "a, with one change. The pill shows for 5 working days (Monday to Friday), and release day is day 1 (S1-R41). For example, with a Wednesday release, it shows through the next Tuesday. It ends at one fixed time for everyone, not by each location's time zone. Engineering sets the exact end time at release and gives it to QA. Test against that time.",
+  "q": "q011",
+  "updatedAt": "2026-12-27T00:26:21.03193Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 12,
+  "note": "a. It shows $0.00. \"No cost yet\" is only for a part with no cost (S1-R20). A $0.00 that nobody with See Financial Data entered or confirmed still holds the vendor invoice after receipt (S13-R28). This applies to every line: job, part sale or stock. Before the receipt is saved, a 0.00 typed by staff with See Financial Data counts as confirmed and doesn't hold. They can type it on Tasks, the work order, Quick Receive, Receive Parts or the bulk receive page. Once a vendor invoice is held, clearing it in Edit Vendor Invoice also needs Vendor and order management › Create & Edit at that location.",
+  "q": "q012",
+  "updatedAt": "2026-12-27T00:26:21.037595Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 13,
+  "note": "a. The teammate check also applies on the Inventory tab (S2-R15). In S2-E5, the filters are a separate order.\n\nA stock part counts as already ordered if someone placed an order for it at this location after this person's list loaded, for any quantity and from any screen. Adding it to a Draft PO doesn't count (S15-R12). Once Tasks has reloaded its list, staff can order the part again if it is still listed.",
+  "q": "q013",
+  "updatedAt": "2026-12-27T19:07:00.088828Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 14,
+  "note": "a. On Save or Order, if someone else changed that same part or its PO line since the list loaded, this message shows with Refresh beside the button: \"This part changed. Refresh to see the latest details. Your entries will be kept.\" Refresh loads the latest details and keeps staff's entries (S2-R10). A change to another part doesn't trigger it. On Order, if the part was already ordered, the message in S2-R15 shows on that part instead (a row's Save keeps the message above): \"[Part] was ordered by [name] at [time]. Untick it to continue.\"",
+  "q": "q014",
+  "updatedAt": "2026-12-27T19:07:00.094444Z",
+  "version": 4
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 15,
+  "note": "a. Order is disabled, with the tooltip \"Only [N] still needed.\" (S2-R18). The row's Save is disabled too, with the same tooltip, because the quantity saved there is the quantity to order.\n\nOn the bar, Order is disabled if any ticked part is over. If several parts are over, [N] is the number for the first one in the list. If a ticked part also has no vendor, \"Choose a vendor for every ticked part first.\" shows first (S1-R25).",
+  "q": "q015",
+  "updatedAt": "2026-12-27T00:26:21.051901Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T17:26:51.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 16,
+  "note": "a. Destination doesn't offer invoiced or paid jobs, or jobs the user can't order for (S2-R29, S16-R4).\n\nOnly open jobs are offered: a work order before Complete, and an authorized part sale before it is invoiced (S13-R9). A work order with no Approved line isn't offered either.\n\nOn a Complete work order's PO, Add Part still opens, with Inventory and other open jobs, but not that work order. On an invoiced or paid job's PO, Add Part is disabled (S2-R29).",
+  "q": "q016",
+  "updatedAt": "2026-12-27T19:06:59.953182Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 17,
+  "note": "a. A part that is already placed or received isn't offered, so it can't be bought twice (S2-N1). To check it:\n- The part isn't on the Auth To Order tab.\n- Its row on the work order has no Order button.\n- Add Part lists the job's lines, not its existing parts.\n\nThe job's line is still offered, so staff can add more if the job needs it. Typing the same part number there adds a new, separate part. It doesn't move or reorder the placed one.",
+  "q": "q017",
+  "updatedAt": "2026-12-27T00:26:21.061983Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 18,
+  "note": "a, with a correction. Save as Draft never places the order. Save & Close does place it when the PO has a vendor and at least one part, and every part has a destination (S3-R14, S3-R20). If any of these is missing, it offers Save as Draft instead. S2-N3 and S15-R12 (\"Saving ... a draft does not place it\") are about Save as Draft, not Save & Close on a complete PO.",
+  "q": "q018",
+  "updatedAt": "2026-12-27T19:06:59.965596Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 19,
+  "note": "a. Intended. Tasks needs a vendor before Order (S1-R25). The work order stays as today: a part with no vendor can be ordered there, and staff choose the vendor in Receive (S4-R15). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q019",
+  "updatedAt": "2026-12-24T18:48:46.182285Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-24T17:26:51.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 20,
+  "note": "a. A job's part always goes on that job's one PO, using the existing one if there is one (S3-R2, S3-R17). That PO takes the job's number. With alternate numbering on, a work order's PO takes its generated number instead. A part sale's PO always keeps the part sale's number (S3-R12).\n- Reserved Draft with no stock parts: it becomes the job's PO if the job has none. If the job has a PO, the part goes there, and a Draft left with no parts is removed. Only history or the Audit Log keeps it.\n- Reserved Draft with stock parts: it stays for those and keeps its reserved number. The job's part goes on the job's own PO. This is an exception to S3-R17, which releases the number.\n- New PO with stock and job lines: it saves as one inventory PO plus one PO for each job, and the S3-R14 message shows once for each PO. Example: \"Saved PO I2-2001 as ordered with Napa.\" and \"Saved PO S2-1057 as ordered with Napa.\" Saved as Drafts, each shows \"Saved PO [PO number] as a Draft.\"\n- PO already marked Placed after a phone order: it keeps its number (S3-R17).",
+  "q": "q020",
+  "updatedAt": "2026-12-27T19:06:59.97235Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 21,
+  "note": "b. The number is reserved when staff choose Save as Draft. The New PO window shows no number for a new PO, so S3-R3's preview isn't shown there. Only the confirm shows one, and it is a preview, so staff quote the number on the saved draft (S3-R4). For a new PO, it is the next inventory PO number, as in the design, even if job parts then go on their jobs' own POs (question 20 on this page). The saved number can differ from the preview if someone else saved first (S3-E1).\n\nWith Save & Close on a complete PO, there is no confirm and no preview (S3-R14). The number is assigned when the PO saves.\n\nIn both cases, the message after saving shows the real number.\n\n\"The PO number could not be reserved.\" can show on Save as Draft or on Save & Close with a complete PO. A Draft reopened from Drafts shows its number (S3-R20).",
+  "q": "q021",
+  "updatedAt": "2026-12-27T21:25:22.336769Z",
+  "version": 4
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 22,
+  "note": "b. After Remove Item or Delete PO with Require Ordering Parts off, the part shows on the Receive tab but is on no PO until it is received. It isn't placed again by itself (S5-R14, S5-R25), and there is no Order button for it on Tasks or the work order (S1-R15).\n\nIts row shows a dash in PO and PO Created. Staff can tick and receive it like any other row. Receiving puts it on the job's PO, or on a new PO numbered under S3-R5 if the job has none. Undo Placement is disabled, with the tooltip \"Parts that reached the Receive tab on approval can't be undone.\"\n\nTwo cases are different:\n- After Undo Placement, the line stays on the PO as Draft (S5-R16), and receiving it places it (S2-R4).\n- Parts that move to Receive because the setting is off are on the job's PO right away (S4-R1).",
+  "q": "q022",
+  "updatedAt": "2026-12-27T00:26:21.076374Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 23,
+  "note": "a. The credit isn't offered for a part the customer was already credited for (S5-N7). To check it, choose Issue Credit on the customer's invoice and tick \"Parts are being returned\". A part already credited in full isn't in the \"Parts to return\" list, before or after its replacement is received. A partly credited part shows only the quantity left.\n\nIf no part is left to credit, it shows \"No parts on this invoice are available for credit.\", as today.",
+  "q": "q023",
+  "updatedAt": "2026-12-27T00:26:21.082051Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 24,
+  "note": "a. The Draft line shows read-only and isn't saved, like a line the user can't receive (S16-R20). Receiving a Draft line also needs the ordering permission (S4-R9). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q024",
+  "updatedAt": "2026-12-24T18:17:42.524394Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 25,
+  "note": "a. There is no way back. A forgotten part is added as a later purchase: it is a Draft line until staff order it (S2-R29). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q025",
+  "updatedAt": "2026-12-26T01:50:55.725858Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 27,
+  "note": "a, with one exception: Save & Close on a complete Draft places the order. Otherwise there is no error and no change. The Draft keeps its number either way.\n\nFor a reopened Draft, it depends on whether something is missing (S3-R14, S3-R20):\n- Something is missing: Save & Close opens \"Save now and add the details later?\", and Save as Draft saves it with nothing changed and the same number.\n- Nothing is missing: Save & Close places the order. To leave the Draft as it is, staff close the window.",
+  "q": "q027",
+  "updatedAt": "2026-12-27T19:06:59.984771Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 28,
+  "note": "b. The second sentence shows to staff who can receive the line, because Cancel needs only that right (S5-R5, S16-R2). Section 8 says staff with Delete; this answer replaces that. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q028",
+  "updatedAt": "2026-12-26T01:50:55.730663Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 29,
+  "note": "a. All three:\n(i) The save completes and its message shows on the page underneath.\n(ii) Order Details Complete stays disabled until the part has saved (S4-R18). Staff then choose it, and it clears the flag.\n(iii) The cancel is refused with \"The change could not be saved. Your entries are kept.\" and a Try Again button (S5-N4, S5-R10). The dialog shows the new balance, and Try Again cancels that number. In your example, 4 were asked and 2 have arrived since, so Try Again cancels the 2 left.",
+  "q": "q029",
+  "updatedAt": "2026-12-27T00:26:21.096086Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 30,
+  "note": "a. A Purchase Orders row counts as opened from a PO: the title is \"Purchase Order [number]\", with the Purchase Order Details card (S6-R25). This is only about the title and the card. After saving, staff return to the Purchase Orders list, after a partial receipt and after the final one, with the same search, filters and position.",
+  "q": "q030",
+  "updatedAt": "2026-12-27T00:26:21.100714Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 31,
+  "note": "a. After the final receipt from PO detail, Vendor Invoices opens, searched by the PO number. Staff who can't open Vendor Invoices return to PO detail. After a partial receipt from PO detail, staff return to PO detail. This is the exception in S6-R10 to S6-R25.\n\nVendor Invoices opens only after a final receipt started from PO detail:\n- From a Purchase Orders row, saving returns to the Purchase Orders list, after a partial or a final receipt, with the same search, filters and position.\n- From Tasks, saving returns to Tasks.",
+  "q": "q031",
+  "updatedAt": "2026-12-27T00:26:21.105432Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 33,
+  "note": "b. The tooltip shows only the first thing missing (S6-R46, S6-R38), in this order:\n1. \"Choose a vendor from the list.\"\n2. \"Enter the vendor invoice number.\"\n3. \"Vendor invoice number can be at most 100 characters.\"\n4. \"Vendor invoice [number] from [vendor] can't take more parts. Correct the number.\" (S13-R72)\n5. \"Enter the invoice date as MM/DD/YYYY.\"\n6. \"Add at least one part.\"\n\nThen, for each part line:\n7. \"Part number is required.\"\n8. \"Description is required.\"\n9. \"Quantity must be above 0.\"\n10. \"Choose a destination from the list.\"\n11. Sell price, on a job's part only (words below).\n12. \"Cost and sell price must be numbers of 0 or more.\"\n\nOn a work order part, the messages are \"Part number is required for a part ordered for a work order.\", \"Description is required for a part ordered for a work order.\" and \"Sell price is required for a part ordered for a work order.\" On a part sale they end with \"for a part ordered for a part sale.\" Inventory lines never need a sell price.\n\nA row left as it opened doesn't count as a part and doesn't block saving. If it is the only row, \"Add at least one part.\" shows. Once anything is typed or chosen in a row, it must be complete. \"Tick the parts you received.\" isn't used, because Quick Receive has no tick boxes.",
+  "q": "q033",
+  "updatedAt": "2026-12-27T00:26:21.116108Z",
+  "version": 4
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 34,
+  "note": "a. The vendor invoice page and Edit Vendor Invoice both show the unit cost to five decimals (S6-R22). A sixth decimal can't be typed. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q034",
+  "updatedAt": "2026-12-24T18:48:46.197151Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "c",
+  "n": 36,
+  "note": "c. Both, with today's labels. The row in Returns › Credits shows the number in its Vendor Invoice column. Clicking the row opens the credit's own page, where each line shows Vendor Invoice and Part number. The vendor invoice page lists the linked credit by its credit memo number, which is new (S7-R9, S13-R16).",
+  "q": "q036",
+  "updatedAt": "2026-12-27T00:26:21.125407Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 37,
+  "note": "a. Switching location in another tab, or another user changing the PO's vendor, triggers the message (S6-E2). The message has no button of its own; Cancel and Receive Parts are the window's usual buttons. While the receipt doesn't match, Receive Parts saves nothing and the message stays. Staff choose Cancel and start again from the current location.",
+  "q": "q037",
+  "updatedAt": "2026-12-27T00:26:21.130112Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 38,
+  "note": "a. X and Cancel are off until the save finishes, and Try Again is off while a retry runs. The same units can't be received twice (S6-N1). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q038",
+  "updatedAt": "2026-12-24T18:17:42.544174Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-24T17:26:51.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 40,
+  "note": "a. It shows on any receipt that isn't on a paid or closed vendor invoice, including on the bulk receive page (S6-R9). Qty Ordered stays at the original figure, and the extra shows as received. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q040",
+  "updatedAt": "2026-12-24T17:27:06.015228Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 41,
+  "note": "a. The part's default bin (S6-R4). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q041",
+  "updatedAt": "2026-12-24T18:48:46.203983Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 42,
+  "note": "a. Receive Parts opens with an empty table. The save button is disabled, with the tooltip \"Tick the parts you received.\" (S6-R38). Staff add the parts with Add Part on PO detail (S6-R15). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q042",
+  "updatedAt": "2026-12-26T01:50:55.755579Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 43,
+  "note": "a. The S6-R2 rules for a missing vendor also apply to changing a vendor:\n- From PO detail, the Work Orders list or Tasks, anyone who can receive the line can change it.\n- From a work order, the Complete work order wizard, a part sale or the Purchase Orders list, it needs Vendor and order management › Create & Edit.\n\nFor the Vendor field, this applies instead of \"the same from every entry point\" in S6-R25 and S6-R37.\n\nStaff who can't change it see Vendor as read-only, with the tooltip \"Needs Vendor and order management › Create & Edit to set the vendor.\" On a PO with several vendors, they can still switch between those vendors, because that only changes which parts show.\n\nIf the receipt includes a stock PO, Vendor is locked for everyone, except after a full credit for the wrong vendor (S13-R60).",
+  "q": "q043",
+  "updatedAt": "2026-12-27T19:06:59.997483Z",
+  "version": 4
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 44,
+  "note": "b. Tiered Pricing is live, so test its pricing rules and the shorter notice, \"Updating the cost also updates the sell price.\" (S9-R1, S9-R2).\n\nA part with a $60.00 cost, received at $66.00:\n- Default tier, $90.00 price: becomes $99.00.\n- Manual price of $95.00: becomes $104.50.\n- Fixed Sell Price: stays.\n- Any other tier: takes that tier's price at the new cost.\n\nA price typed before the part had a cost is replaced at its first cost by the price from the work order's tier, Default included. The exception is a first cost typed on Auth To Order: the price stays there (S1-R28) and is replaced when the part is received, even at that same cost and even if the person receiving can't see prices, as today (an exception to S9-R1). A $0.00 cost, confirmed or not, counts as no cost yet here, as today. On an invoiced or paid job, a part that already has a price keeps it (S9-R30, S9-R36).\n\nFixed Line Total: a new cost changes only the cost, and the line total stays the same. The Fixed Line Total sentences in S9-R20 and S9-E2 don't apply. Each part shows its share of the fixed amount, never a blank and never a matrix or tier price, even if nobody saved a price for it. With one part, the share stays the same. With several, the shares follow the parts' costs, so they can move.",
+  "q": "q044",
+  "updatedAt": "2026-12-27T19:06:59.934629Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 45,
+  "note": "a. Round each share to the nearest cent, and half a cent rounds up (S6-R13). The first line takes whatever is left over or short, even if it is more than a cent (S10-R6). The first line is the part added first to the lowest PO among the lines being received, not the top line on screen (question 47). Lines that aren't being received get no share. For example, $20.00 over three lines is $6.66, $6.67 and $6.67. With a very small amount over many lines, the first share can be below zero: $0.05 over nine lines is -$0.03 and eight times $0.01. That is correct, because the shares must add up to the freight (S10-R7).",
+  "q": "q045",
+  "updatedAt": "2026-12-27T00:26:21.144287Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 46,
+  "note": "a. A job whose shares add up to $0.00 or less gets no Freight line, because a Freight line must be more than $0.00 (S11-R25). A total below zero can happen when a very small freight amount is split over many lines, because the first line takes the difference (question 45).",
+  "q": "q046",
+  "updatedAt": "2026-12-27T00:26:21.148767Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 49,
+  "note": "a. The carrier invoice stays. It was already saved, and it is its own vendor invoice, not linked to the receipt (S10-R4). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q049",
+  "updatedAt": "2026-12-26T01:50:55.769873Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 50,
+  "note": "a, with one addition. Invoiced and paid jobs are skipped, with the message in S11-R20. Internal and No Charge jobs are skipped too, once Internal Work Orders is released (S9-R21, SV-11665). A Complete job that isn't invoiced gets the Freight line. Internal and No Charge jobs get no Freight line and no message. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q050",
+  "updatedAt": "2026-12-26T18:21:16.128511Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 51,
+  "note": "a. Hidden. The checkbox shows only when a freight amount above $0.00 is split evenly (S11-R1). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q051",
+  "updatedAt": "2026-12-26T01:50:55.77994Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 52,
+  "note": "a. Taxable is ticked by default, and the freight is taxed at the part sale's rate. Staff can untick it in Edit Freight (S11-R25). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q052",
+  "updatedAt": "2026-12-26T01:50:55.784274Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 54,
+  "note": "a. Avg Cost is worked out again as if the parts had been received at the entered cost, for the units still in stock (S9-R32). In your example, with nothing used, it is $8.80.\n\nUnits already used keep the cost they were used at (S9-R12). Used units come off the oldest receipt first, as today. If 5 of the 10 were picked together before the $10.00 was entered, those 5 keep $4.80 each. 1 unit at $8.00 and 4 at $10.00 are left, so Avg Cost is $9.60.\n\nUsed units keep $0.00 only when all the stock on hand had no cost.",
+  "q": "q054",
+  "updatedAt": "2026-12-27T00:26:21.173406Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 55,
+  "note": "b. Staff use Create Credit on the vendor invoice. Freight is its own row in the table, called Freight, with the vendor freight not yet credited filled in as its price. Staff enter quantity 1 and can lower the price. A credit for freight only needs no part row.\n\nNeeds Freight Review and Mark Reviewed show on the credit in Returns › Credits and on the original vendor invoice's page, not on the work order (S11-R17). Design board 4.6 differs; follow this note.\n\nIf the vendor invoice was deleted, Mark Reviewed is a button in the deletion message, and on the Needs Freight Review entry in the job's Audit Log for later.\n\nOnly staff who can edit that job see Mark Reviewed. Clicking it clears the flag, and the Audit Log records who and when.",
+  "q": "q055",
+  "updatedAt": "2026-12-27T00:26:21.178414Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 56,
+  "note": "b. The one first saved most recently, out of those that can still take parts (S9-R25). Go by the date the vendor invoice was first saved, not its invoice date. Later edits or added parts don't change the order.",
+  "q": "q056",
+  "updatedAt": "2026-12-27T00:26:21.183596Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 57,
+  "note": "a. $10.00. The no-charge line's share is left out of the customer's Freight line (S9-R21). This can be tested once Internal Work Orders is released (SV-11665). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q057",
+  "updatedAt": "2026-12-26T01:50:55.804809Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 59,
+  "note": "a. The saved vendor invoice keeps its invoice date, with no extra message (S13-R4). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q059",
+  "updatedAt": "2026-12-24T16:34:31.664127Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 60,
+  "note": "a. The edit is blocked, as S13-R72 says, for both the number and the vendor. The message is \"Invoice number [number] is already recorded for [vendor]. Enter a different number.\" The two vendor invoices are never merged. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q060",
+  "updatedAt": "2026-12-24T18:17:42.550387Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 61,
+  "note": "a. The bill shows every PO number, in the bill's note (S17-R11). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q061",
+  "updatedAt": "2026-12-26T01:50:55.809616Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 62,
+  "note": "a. Delete goes ahead and Total Qty can go below zero, with no extra warning (S13-R57, S13-N4). The delete confirmation already says the stock comes off. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q062",
+  "updatedAt": "2026-12-24T16:34:31.671012Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 63,
+  "note": "a. A $0.00 cost that nobody has confirmed shows the amber \"Cost missing\" outline. Typing 0.00 confirms it, and the outline goes. This widens S13-R70, which gives the outline only to a blank cost. It shows on the same screens: Receive Parts, the bulk receive page and Edit Vendor Invoice. Tasks, the work order and Quick Receive don't show it. This applies to every line: job, part sale or stock. A blank cost or an unconfirmed $0.00 holds the vendor invoice (S13-R28).\n\nBefore the receipt is saved, confirming needs only See Financial Data. A 0.00 typed on Tasks, the work order, Quick Receive, Receive Parts or the bulk receive page counts, and that line doesn't hold the vendor invoice.\n\nOnce the vendor invoice is held, staff type 0.00 in Edit Vendor Invoice. This needs See Financial Data and Vendor and order management › Create & Edit at that location.",
+  "q": "q063",
+  "updatedAt": "2026-12-27T19:07:00.017677Z",
+  "version": 4
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 64,
+  "note": "b. It is tested once Internal Work Orders (SV-11665) is released. The cases wait until then. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q064",
+  "updatedAt": "2026-12-26T01:50:55.819094Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 65,
+  "note": "a. The same message shows: \"Invoice number [number] is already recorded for [vendor]. Enter a different number.\" Nothing is saved, and no details of the other location's invoice are shown (S13-R19).\n\nThis applies to every change of a saved vendor invoice's number or vendor, held or not (S13-R72). The change is blocked when that vendor and number already exist at this location, or at another location on the same company books. Only a new receipt with another location's number saves and is held (S13-R18).",
+  "q": "q065",
+  "updatedAt": "2026-12-27T00:26:21.197666Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 66,
+  "note": "a. On a paid vendor invoice, only the line description can be changed this way. The invoice number, date and vendor stay disabled (S13-R16). Money changes (quantity, cost, core charge, tax, freight and vendor charges) and an inventory line's part number are changed as corrections. For a part number change that keeps the same total, see question 67.",
+  "q": "q066",
+  "updatedAt": "2026-12-27T19:07:00.10491Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 67,
+  "note": "a. If the total stays the same, it is saved in place, with the old and new part numbers in the history (S13-R16). In a closed period, it is held for confirmation first, but only for shops on Accounting Hub with Fiscal Period Closure live. QuickBooks shops get no such hold (S9-R13).",
+  "q": "q067",
+  "updatedAt": "2026-12-27T19:07:00.023442Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 68,
+  "note": "a. Staff edit in place on the row and save with the row's Save button, as on Tasks (S1-R21). This covers part number edits on PO detail (S14-R1), and quantity edits on stock lines only.\n\nIf the save fails, \"Couldn't save.\" shows with Try Again, and the typed values stay. A disabled Save shows the same tooltips as on Tasks. If staff leave PO detail with an unsaved row, there is no warning and the edit is dropped. The unsaved changes window is only on Tasks (S1-R52).",
+  "q": "q068",
+  "updatedAt": "2026-12-27T19:06:59.959412Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 69,
+  "note": "a. \"This part number already exists.\" would still show, with no tooltip naming the part. This is only a safeguard and doesn't need a test, because no such user can be set up in this release. Linking a number needs Part Library and Inventory › Create & Edit (S16-R12), and anyone who can link can see every part in the company's Part Library (S14-R7). For them, the tooltip always names the part: \"Already used by: [part].\"",
+  "q": "q069",
+  "updatedAt": "2026-12-27T00:26:21.209391Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 70,
+  "note": "a. If Save Link fails, the confirmation stays open with a message and a Try Again button. The message is \"The change could not be saved. Your entries are kept.\" (the words S5-R10 already uses). Add Number is disabled while the field is empty. Removing an alternate number is out of this release. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q070",
+  "updatedAt": "2026-12-26T18:21:16.139221Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 71,
+  "note": "b. The sign is the part's Part Library page. After the part is received, open that page and expand the location's row in the Parts table. The receipt is listed there with its date, vendor and invoice number.\n\nThis list must count periods (S14-R12), so the receipt shows only under the part whose number has the same periods. Letter case, spaces, hyphens and asterisks are still ignored (S14-R11). A receipt for 332.34 shows on 332.34, not on 33234. If it shows on both, it's a bug.\n\nReceipts from before release follow the same rule. In question 25's example on the PRD Review page, the ZZFP33234 receipt that shows on ZZFP332.34 today then shows only on ZZFP33234, if that part is in the Part Library. It always stays on its vendor invoice and PO. Stock already combined isn't split.",
+  "q": "q071",
+  "updatedAt": "2026-12-27T19:06:59.947041Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 72,
+  "note": "a. No new column or tooltip: the list keeps today's columns (S15-R2). Staff reach receipts and vendor invoices from the PO: its detail page and its History.\n\nFor current issues, the list shows today's signs: Order Status, and the amber missing-vendor warning on work-order and part-sale POs. The one addition is Parts Missing on a PO with no lines (S3-R25, S15-R28). It shows in the Vendor column, in amber like the missing-vendor warning. That column has no vendor name then.\n\nFor other POs, Parts Missing shows on PO detail and in Drafts on Tasks (S4-R13). Overdue shows on the Tasks Receive tab and on the PO detail line (S1-R7), not on this list.",
+  "q": "q072",
+  "updatedAt": "2026-12-27T19:07:00.117684Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 73,
+  "note": "a. It is the vendor invoice number (S15-R27). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q073",
+  "updatedAt": "2026-12-26T01:50:55.842862Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 74,
+  "note": "a. No row menu in these two lists has Audit Log today, so the row's menu shows History without it (S15-R19). The Purchase Orders Audit Log is in the list's own menu (S15-R23). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q074",
+  "updatedAt": "2026-12-24T18:48:46.222883Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 75,
+  "note": "a. The page shows the column headers and \"No history yet.\" If loading fails, PO history shows \"PO history could not be loaded.\" with Try Again (S15-R9).\n\nThe vendor invoice history page works the same way. An empty one shows \"No history yet.\" If loading fails, it shows \"Vendor invoice information could not be loaded.\" with Try Again.",
+  "q": "q075",
+  "updatedAt": "2026-12-27T00:26:21.224924Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 76,
+  "note": "a. Names used today:\n- line authorized: \"Line authorized\"\n- quoted: \"Part quoted\"\n- \"Part ordered\" and \"Part received\"\n- quantity: \"Part quantity changed\"\n- price set at receipt or Sell override: \"Part price changed\"\n- part on a placed order deleted: \"Part deleted\"\n- part number: \"Part number changed\"\n- description: \"Part description changed\"\n\nNew names: \"Undo Placement\", \"Added to PO\" (the PO number assignment), \"Part vendor changed\", \"Part cost changed\", \"Vendor invoice deleted\", \"Not a separate vendor invoice\", \"Receive Later\".\n\nFreight added, Freight line edited and Freight line removed are as in S15-R18. PO number assignment is recorded when the part is first put on a PO.",
+  "q": "q076",
+  "updatedAt": "2026-12-27T00:26:21.229878Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 77,
+  "note": "a. \"Release\" means clearing a hold on a vendor invoice, for example with Confirm Correction. The same permission checks apply to whoever clears it (S16-R9). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q077",
+  "updatedAt": "2026-12-26T01:50:55.852587Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "c",
+  "n": 78,
+  "note": "c. Both are needed: Vendor and order management › Create & Edit, and the destination's ordering permission (S2-R29, S16-R4). For a work order, that is Work orders › Order parts.\n\nA user with Create & Edit but without Order parts can still open Add Part, with Destination on Inventory. No work order is offered to them in Destination, not even the PO's own (question 16). A stock part they add goes on a separate inventory PO (question 122).",
+  "q": "q078",
+  "updatedAt": "2026-12-27T00:26:21.234628Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 79,
+  "note": "a. They see the part, the quantity and the PO number. The PO number isn't a link, and PO detail doesn't open for them (S16-E2, S16-R11). The vendor shows. Only money is hidden without See Financial Data (S1-R47, S16-R5). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q079",
+  "updatedAt": "2026-12-26T18:21:16.144825Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 80,
+  "note": "a. Tasks has no Receive Later. It stays on the work order, as today. Tasks only marks those parts Awaiting Vendor Invoice on the Receive tab (S8-R4). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q080",
+  "updatedAt": "2026-12-26T01:50:55.862157Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 81,
+  "note": "a. ShopView adds a suffix such as \"-2\" on Retry, in place of the last characters, so the reference stays within 21 characters. Staff never type it. The exact suffix isn't a pass or fail point. Check that no other vendor invoice for that vendor in the same QuickBooks company uses the new reference. The vendor invoice shows it as \"QuickBooks reference\" (S17-R1).",
+  "q": "q081",
+  "updatedAt": "2026-12-27T19:07:00.029298Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 82,
+  "note": "a. For a shop using Accounting Hub, it shows after every receipt whose vendor invoice is held (S13-R23) or can't be sent to Accounting Hub. It shows in place of the plain \"Receipt saved\", with the same link to the vendor invoice for staff who can open it (S6-R10).\n\nOther shops don't see this message:\n- A shop using QuickBooks, or with no accounting connected, sees \"Receipt saved\". Any hold shows on the vendor invoice.\n- If a send to QuickBooks fails, it shows \"Receipt saved. The vendor invoice could not be sent to QuickBooks. See QB Unexported.\" (S17-R7).",
+  "q": "q082",
+  "updatedAt": "2026-12-27T00:26:21.239335Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 83,
+  "note": "b. This is for shops using Accounting Hub. Once the account is set, Retry shows on the vendor invoice. Only staff with See Financial Data and Vendor and order management › Create & Edit at that location can use it, and the vendor invoice posts once (S18-R5). Choose Vendor Charges Account opens Accounting settings and returns to the same vendor invoice, as Open Accounting Hub settings does.\n\nThis applies only to the two account holds: Freight account needed and Vendor charges account needed. Until staff press Retry, the vendor invoice keeps its Needs Export Review badge and reason. One that hasn't posted yet shows Pending/Held. One that already posted keeps Unpaid, Partial or Paid (S13-R53). If that Retry fails, the badge and reason go, and the failure message shows with Retry, as in question 87. If another hold is also open, Retry shows once that one clears.\n\nA vendor invoice with only other holds posts by itself when the last one clears (S18-R1).\n\nFor shops using QuickBooks, a missing account shows on QB Unexported, with Retry there (S18-R12, S18-R15, question 84).",
+  "q": "q083",
+  "updatedAt": "2026-12-27T21:25:22.33054Z",
+  "version": 5
+ },
+ {
+  "at": "2026-12-25T15:29:56.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 84,
+  "note": "a. \"Vendor Charges Account Needed. Set the Other Vendor Charges account in Administration › Integrations › QuickBooks, then Retry.\" The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q084",
+  "updatedAt": "2026-12-26T01:50:55.876513Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 86,
+  "note": "a. Show the named reason where the PRD has one. For any other failure, show QuickBooks' own message as the reason (S17-R4, S17-R7). Three cases have fixed words:\n- QuickBooks doesn't answer in time: \"QuickBooks took too long to answer. Retry it.\"\n- QuickBooks gives no usable message: \"An error occurred while syncing to QuickBooks. Please try again or contact support if the issue persists.\"\n- QuickBooks refuses to delete a bill: \"QuickBooks couldn't delete this bill.\" (question 124 in the PO and Receiving questions)\n\nThe first two are today's words.",
+  "q": "q086",
+  "updatedAt": "2026-12-27T00:26:21.249526Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 87,
+  "note": "a. The receipt stays saved, and the failure shows. Right after saving, staff see \"Receipt saved. Accounting completion still needs attention.\" (S18-R7).\n\nThe Status column on Vendor Invoices and the vendor invoice page then show \"The vendor invoice could not be sent to Accounting Hub.\" with Retry under it, and no badge. After Retry works: \"Vendor invoice [number] was sent to Accounting Hub.\", and the failure message goes. If it fails again, the message and Retry stay.\n\nRetry needs See Financial Data and Vendor and order management › Create & Edit at that location, as in S17-R4.",
+  "q": "q087",
+  "updatedAt": "2026-12-27T00:26:21.254307Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 88,
+  "note": "b, with one change: the PO is kept and can be opened, but it isn't on the Purchase Orders list. If a work order's received parts were all returned and the work order is then deleted, its PO opens from search, its vendor invoice or its return. This is an exception to S5-R7. The job's units still on order come off the PO, so nothing is left to receive and it shows Fulfilled. If another job's parts on it are still to come, it stays on the list and doesn't show Fulfilled. If any received part wasn't returned, the work order can't be deleted, as today.",
+  "q": "q088",
+  "updatedAt": "2026-12-27T19:07:00.036695Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T16:34:01.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 94,
+  "note": "a. Follow S1-R52. Add the \"need finishing\" state, show the window when staff choose Receive too, and leave out the subtitle. The title keeps its full stop.\n\nWith more than one line:\n- \"You have unsaved changes on [N] lines.\"\n- \"[N] lines need finishing before they can be saved. Finish them or keep editing.\"\n\nWith one line:\n- \"You have unsaved changes on 1 line.\"\n- \"1 line needs finishing before it can be saved. Finish it or keep editing.\"",
+  "q": "q094",
+  "updatedAt": "2026-12-27T00:26:21.268312Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 96,
+  "note": "a. \"Alternate purchase order numbering\", as in S3-R12. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q096",
+  "updatedAt": "2026-12-24T18:48:46.235382Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-24T17:26:51.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 103,
+  "note": "a. Keep today's way of saving the Settings page, including today's question \"Turn off Require Ordering Parts?\" with Turn off and Cancel. Two of its lines are new in this release:\n- \"Parts already on a work order keep the state they are in.\" becomes \"Approved work-order parts and authorized part-sale parts that haven't been ordered move to the Receive tab, keeping their quantities. Their Overdue clock starts today.\"\n- The count line drops \"No record is changed by this switch.\" and counts only the parts that will move: \"[N] parts at this location are affected by this requirement today.\"\n\nTurning the setting on keeps today's text.\n\nTest the clock too: for the parts that move, it starts on the day the setting is turned off, not on the approval date. Parts approved after that start on their approval day (S1-R7). An approved job part on a Draft PO hasn't been ordered, so it moves too and stays on its PO. It shows Awaiting, and its PO line is no longer Draft. When no Draft lines are left, the PO leaves Drafts and shows as placed, even with no vendor (S4-R1). No staff order is recorded. Stock lines don't change.",
+  "q": "q103",
+  "updatedAt": "2026-12-27T19:07:00.043393Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T17:26:51.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 108,
+  "note": "a. A picked stock part shows Received, as today (OQ-41). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q108",
+  "updatedAt": "2026-12-24T17:27:06.043426Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-24T18:17:07.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 112,
+  "note": "a. Blocked, as S8-R4 says and as today. With Require Receiving Parts Before Completion on, staff can't create the invoice until the part is received or someone with Work orders › Receive later uses the exception. The missing part doesn't disable Create Invoice on Finance; what happens next depends on the work order:\n- Not Complete: clicking opens the completion window. Its \"Receive parts\" step says \"Need to \"Receive Parts\" first in order to complete the work order\". The window's own Create Invoice is disabled, with no tooltip.\n- Complete: clicking is refused with \"Cannot create invoice. All vendor parts must be received before completing the work order.\"\n- Shop requires review: the Finance button is disabled until the work order is Complete, with \"Complete every line and review this work order before invoicing.\"\n\nPart sales aren't blocked (S8-E4).",
+  "q": "q112",
+  "updatedAt": "2026-12-27T00:26:39.258527Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 113,
+  "note": "a. Today's screen is the rule: clicking Pick doesn't change the line total or Total Price (S1-R50). The OQ-40 review note was wrong on this, so please don't test against it. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q113",
+  "updatedAt": "2026-12-24T18:48:46.243196Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 116,
+  "note": "a. The role editor stays as today. The rules for staff without See Financial Data cover those who receive with Vendor and order management › Create & Edit and don't have Order parts. They receive from Tasks, PO detail or the Purchase Orders list, not from the work order. Invoicing without See Financial Data isn't possible, as today.\n\nIn Quick Receive, New PO and Add Part on PO detail, these staff can choose only Inventory. A work order needs Order parts, a part sale needs Part sales › Create & Edit, and both need See Financial Data. So for them, S6-R46 and S6-R50 apply only to Inventory lines. Please remove the job-line tests. On Tasks, Add Part still lets them add a part to a work order without a price, as today, if they have Work order lines › Create & Edit.\n\nReceive Later isn't offered to them anywhere, even if their role has that permission. This is as today, not a change to S8-R4 or S16-R14: Receive Later sits with Receive on the work order, which needs Order parts, and Tasks doesn't have it (question 80). That is the expected result for the held test.",
+  "q": "q116",
+  "updatedAt": "2026-12-27T19:07:00.063949Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-24T18:48:17.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 118,
+  "note": "a, with one correction: after release, staff can't close an inventory PO short either. Receive doesn't ask for the Delivery status on any PO, so \"Receive As Order Fulfilled\" is gone (S5-R5). Please remove the test that closes a PO with a work order as fulfilled. What hasn't arrived stays on the PO until it arrives or staff cancel it.\n\nA PO closed as Fulfilled before release stays closed. Some older POs with a work order, for example S1-819, can be Fulfilled with a part still Awaiting. If you find one like that before release, test it: the part shows on Receive without Overdue, and the PO stays Fulfilled. If you find none, skip that test.",
+  "q": "q118",
+  "updatedAt": "2026-12-27T19:07:00.070214Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 26,
+  "note": "a. Order Details Complete shows \"Placement could not be confirmed. Check the PO and try again.\" (S4-R10). This message has no Try Again button: staff check the PO first, then choose Order Details Complete again.\n\nSave & Close on a New PO shows \"The purchase order could not be saved. Your entries are kept.\" with a Try Again button (S2-R10). If the save fails because no PO number could be assigned, \"The PO number could not be reserved.\" shows instead (S3-R8, question 21 on this page).",
+  "q": "q026",
+  "updatedAt": "2026-12-27T19:06:59.978688Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 32,
+  "note": "a. Staff search by part number on the Purchase Orders list (S6-R5) and choose Receive on a PO. Receive Parts has no search or suggestion list, so the first sentence of S6-R6 doesn't apply. A part that is only requested isn't listed; staff order it first, then receive it (S6-E7). If the same part from the same vendor is also waiting for another job, or on more than one stock PO, Receive Parts shows a row for each match, with its Destination and PO (S6-R6). These rows start unticked. Staff tick what arrived, one or more.\n\nIf staff leave them all unticked, the part counts as not arrived: it stays waiting, and staff can still save the other ticked parts. If nothing at all is ticked, the save button is off with the tooltip \"Choose which order this part is for.\" in place of \"Tick the parts you received.\" (S6-R38). The chosen vendor's other parts still start ticked. Parts with no vendor start unticked (question 24 on the PRD Review page).\n\nNo pick is needed when:\n- the part was ticked on Tasks, because that is already the pick;\n- the part is waiting for one job's order and one stock order. Both show as rows, each with its quantity filled in.",
+  "q": "q032",
+  "updatedAt": "2026-12-27T21:25:22.349299Z",
+  "version": 4
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 35,
+  "note": "a. A part moves to another job only with today's \"Split work order\", which makes a new work order. There is no move to a job that already exists. For S19-E2, use it on a work order that isn't invoiced or paid: S2-1057 is the new work order. The received part moves with its line and keeps its original PO and vendor invoice (S7-R18, S19-R5).\n\nOne supplier line covers both a job and stock when the same part from the same vendor is on a job's order and a stock order. Receive Parts shows two rows, each with its quantity filled in, for example 6 and 4. Staff change Qty Received on each row, for example to 5 and 5 (S6-R3, S7-R10). These rows are the destination step; no other window opens. The \"more than ordered\" question shows only if the total is above what is still to come on both rows.",
+  "q": "q035",
+  "updatedAt": "2026-12-27T00:26:21.120953Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 47,
+  "note": "b. The part added first to its PO takes the leftover cents (S10-R6). When Receive Parts has lines from several POs, the lowest PO comes first. The lowest PO is worked out by the number after the dash (S19-R2), so S2-1050 comes before I2-3001. Only lines being received count; the others get no share and are skipped. The order on screen doesn't matter, even when lines ticked in Tasks show first (S6-R1).",
+  "q": "q047",
+  "updatedAt": "2026-12-27T00:26:21.153368Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 48,
+  "note": "b, and c for the second part. Cancel or X closes the box and keeps the freight added before. This differs from S10-R1, which says Cancel or X removes it. A trash icon on the Freight row removes freight that isn't saved yet.\n\nContinue Receiving shows the saved freight, but staff can't change or remove it there (S13-R5). Its shares and the jobs' Freight lines don't change. Freight typed during Continue Receiving is added to the saved freight (S13-R4) and is split only over the lines received now. This changes S10-R6, which says lines added later by Continue Receiving carry no freight share. That stays true only when no new freight is typed. Staff correct saved freight with Edit Vendor Invoice.",
+  "q": "q048",
+  "updatedAt": "2026-12-27T19:07:00.003792Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 53,
+  "note": "a. Cost Pending shows in these columns. Engineering still has to confirm this list.\n- Sales: Parts Cost, Parts Margin, Profit, Margin\n- Service Advisor Analysis: Parts Cost, Parts Profit, Parts Margin, Total Profit, Total Margin\n- Sales By Customer and Sales By Representative: Parts Margin, Margin, Margin %\n- Sales By Tier and Sales By Category: Parts Cost, Parts Margin, Parts Margin %\n- Parts Velocity: Avg Cost, Margin, Margin %\n- Inventory Value: Unit Cost, Margin, Margin %, Total Cost\n- Internal Work Orders: Parts cost, Redo parts cost\n\nRevenue and labor columns keep their numbers. Totals keep their number with Cost Pending beside it (S9-R14). Cost, profit and margin totals count only items with a known cost. Revenue totals count everything. Example: a $300 sale with $200 cost plus a $200 sale with no cost shows revenue $500 and profit \"$100, Cost Pending\".\n\nJob cost, part cost and margin reports include no vendor freight (S9-R3), so adding vendor freight doesn't change the cost columns above.\n\nThe customer Freight line counts where whole-job fees count today (S11-R21): in the Adjustments column, and in the totals that include it, on Sales, Service Advisor Analysis, Sales By Customer, Sales By Representative and Work In Progress. Reports that show whole invoice totals include it there too, for example Invoice Subtotal and Invoice Total on Sales Tax Collected.",
+  "q": "q053",
+  "updatedAt": "2026-12-27T19:07:00.011376Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 58,
+  "note": "a. The address is /accept-delivery/ followed by the PO's internal ID, and it opens Receive Parts for that PO (S13-R51). We found no link to it in the app, so type it in the browser. To find the ID, open the PO and copy it from the address, after /order/. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q058",
+  "updatedAt": "2026-12-26T18:21:16.133814Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 85,
+  "note": "a. It shows on the vendor invoice page in ShopView when its information can't load, with a Try Again button (S19-R7). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q085",
+  "updatedAt": "2026-12-26T01:50:38.245171Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 90,
+  "note": "a. The message stops before \"Try again.\", and a Try Again button retries.\n\nException: \"Placement could not be confirmed. Check the PO and try again.\" (S4-R10) keeps its full words and has no Try Again button. It shows for Order on PO detail and for Order Details Complete. Staff check the PO first, then choose the same button again. A failed Order on Tasks shows \"The purchase order could not be saved. Your entries are kept.\" with Try Again (S2-R10).",
+  "q": "q090",
+  "updatedAt": "2026-12-27T19:07:00.11096Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 91,
+  "note": "a. Add Part on Tasks and on Inventory shows \"[part number] already exists at this location.\" (S1-R48, S14-N3). The Part Numbers window keeps \"This part number already exists.\" (S14-R9). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q091",
+  "updatedAt": "2026-12-26T01:50:38.257106Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 92,
+  "note": "a. \"Over the printed total\" (S13-R53). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q092",
+  "updatedAt": "2026-12-26T01:50:38.264848Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 93,
+  "note": "a. The chip reads \"Group By: Work Order\" when Work Order is chosen (S1-R45). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q093",
+  "updatedAt": "2026-12-26T01:50:38.272059Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 95,
+  "note": "a. All of these texts stay as the PRD has them. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q095",
+  "updatedAt": "2026-12-26T01:50:38.278309Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 97,
+  "note": "a. The columns are PO, Missing, Vendor, Created By and Created On (S3-R15). There is no Status column. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q097",
+  "updatedAt": "2026-12-26T01:50:38.286673Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 98,
+  "note": "a. The heading reads \"Receive Parts\", and the label reads \"Total Cost\". The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q098",
+  "updatedAt": "2026-12-26T01:50:38.293195Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 99,
+  "note": "b. Receive Parts has its own Destination and PO columns, as in the design. This differs from S6-R26, which puts both on a line under the description. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q099",
+  "updatedAt": "2026-12-26T01:50:38.299379Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 100,
+  "note": "a. PO comes right after Vendor (S1-R47), then PO Created (S1-R54), then Status. The Qty column must show 3-digit quantities in full; the design widens it if needed. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q100",
+  "updatedAt": "2026-12-26T01:50:38.306702Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 101,
+  "note": "a. The full description shows, with or without the Freight column. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q101",
+  "updatedAt": "2026-12-26T01:50:38.312738Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 102,
+  "note": "a. The parts table fits the New PO window, with no sideways scrolling. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q102",
+  "updatedAt": "2026-12-26T01:50:38.319132Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 104,
+  "note": "a. The design's extra field messages aren't used. Save is disabled, with the tooltip \"Still needed: [fields].\"\n\nAdd Part needs a Destination, a Description and a Qty above 0. For example: \"Still needed: Destination, Qty.\" Inventory also needs a part number, with these messages: \"Enter a part number for the Inventory part.\" and \"[part number] already exists at this location.\" (S1-R48).\n\nCost and Sell Price are optional. Sell Price starts empty (SV-14295). A job part saved without one, on a line awaiting approval, goes to Requested. To save a row already on the Requested tab, staff with See Financial Data still need a sell price (S1-R21). Staff without it aren't asked for one.\n\nLetters typed in Cost or Sell Price aren't kept, so they don't stop Save. A negative cost isn't accepted and shows today's own message. A negative sell price is accepted (SV-14295). Quick Receive is different on purpose: its Sell Price must be 0 or more (S6-R46).",
+  "q": "q104",
+  "updatedAt": "2026-12-27T19:07:00.049969Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 105,
+  "note": "b. The same rule as today's Inventory list: red below Min, amber above Max, green in between. A blank Min or Max counts as 0, as today. So:\n- 0 Available with Min 0 or blank is green, not red.\n- A part with stock and a blank Max is amber, unless it is below its Min, which is red.\n- A negative count is red.",
+  "q": "q105",
+  "updatedAt": "2026-12-27T00:26:39.245148Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 106,
+  "note": "a, with different words. The full tooltip is: \"The purchase order the part is on. A dash until the part is on a PO.\" A part on a Draft PO has a PO number before it is ordered (S1-R47).",
+  "q": "q106",
+  "updatedAt": "2026-12-27T19:07:00.09951Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 107,
+  "note": "a. The button reads \"Add to Vendor Invoice\" everywhere. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q107",
+  "updatedAt": "2026-12-26T01:50:38.343905Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 109,
+  "note": "a. The link reads \"+ Vendor charge\". Its own tooltip reads \"To enter a discount, type a negative amount.\" There is no info icon (S13-R6). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q109",
+  "updatedAt": "2026-12-26T01:50:38.350031Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 110,
+  "note": "a. They are standard white secondary buttons, on the vendor invoice page only (S7-R19). They don't show on the history page. The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q110",
+  "updatedAt": "2026-12-26T01:50:38.356497Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "b",
+  "n": 111,
+  "note": "b. Quick Receive opens with one blank part row, with Destination Inventory and Qty 1. Cost and Sell Price start blank; the $0.00 in the design is only a placeholder. The cursor starts in Vendor (S6-R43).\n\nThe untouched blank row doesn't count as a part. With only that row, and the vendor, invoice number and date filled in, the Receive Parts tooltip says \"Add at least one part.\" Once staff type or choose something in the row, the messages for that row apply, starting with \"Part number is required.\"\n\nCost can be left blank, but a blank cost holds the vendor invoice (S13-R28). A 0.00 typed by staff with See Financial Data counts as a cost and doesn't hold it.",
+  "q": "q111",
+  "updatedAt": "2026-12-27T00:26:39.252039Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 114,
+  "note": "a. The red box is enough: \"Parts could not be loaded.\", \"The parts below were not refreshed.\" and Try Again. The rows look as before (S1-R8). The PRD stays locked at v146: this answer is recorded for QA, and we'll share it as a PRD comment, with QA directly, or both.",
+  "q": "q114",
+  "updatedAt": "2026-12-26T01:50:38.370044Z",
+  "version": 1
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 115,
+  "note": "a. A tab with no parts at all shows:\n- Requested: \"No parts to quote.\"\n- Auth To Order: \"No parts to order.\"\n- Receive: \"No parts to receive.\"\n- Inventory: \"No inventory parts need ordering. Parts show here when on hand plus on order is at or below Min and an order quantity of at least 1 is suggested.\" (S2-R20)\n\nIf the Assignee filter leaves the tab empty, it shows \"No parts match these filters\" with \"Try removing a filter to widen your results.\" and Clear all filters. This also shows when a filter and a search are both on. Clear all filters clears Assignee, not the search or Group By.\n\nWith only a search, it shows \"No parts match your search.\" with Clear Search (S1-N2).",
+  "q": "q115",
+  "updatedAt": "2026-12-27T00:26:39.264556Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 117,
+  "note": "a. On New PO, the question opens when staff choose Add for the part, so the table shows the line before the PO is saved (S3-R27).\n\nOnly Approved lines count. With one Approved line, the part goes on it and no question opens. With two or more, \"Which line is this part for?\" opens and lists only those lines. The number in \"[work order] has [N] lines. Choose the line this part goes on.\" counts only those too (S1-R48).",
+  "q": "q117",
+  "updatedAt": "2026-12-27T00:26:39.277473Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 122,
+  "note": "a. When staff use Add Part on a job's PO, a stock line goes on a separate inventory PO (S2-R11). Each save creates a new inventory PO with the vendor of the order staff added the part to. It never joins an existing one.\n- If the job's PO was placed by a phone order and Order Details Complete isn't done yet, the stock line is part of that order. It shows as Ordered and keeps that order's phoned-in time. Message: \"Saved PO [PO number] as ordered with [vendor].\" The new PO has no Parts Missing or Order Details Complete. The job's PO keeps Parts Missing, and Order Details Complete still needs a part on it (S3-R25). If the order was only for stock, staff use Delete PO on the empty job PO.\n- Otherwise it is a Draft until staff order it, even if the job's PO shows Parts Missing because it has no lines. Message: \"Saved PO [PO number] as a Draft.\" With no vendor, it shows in Drafts as Vendor Missing (S3-R15).\n\nFor stock lines, this replaces the part of S2-R29 that puts the new line on the open PO. On an inventory PO, Add Part puts the stock line on that same PO (S2-R4).",
+  "q": "q122",
+  "updatedAt": "2026-12-27T19:07:00.07639Z",
+  "version": 3
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 124,
+  "note": "a. Staff see it on Reports › QB Unexported, with the reason \"QuickBooks couldn't delete this bill.\" and a Retry button. This reason shows instead of QuickBooks' own message. It is only for a delete QuickBooks refuses after the check in S13-R64 has passed.\n\nWhen Retry works, the row leaves the report with no message. If QuickBooks refuses again, the row, reason and Retry stay, and the report's usual error message shows, as today.\n\nThe row has Retry in place of Export. Mark as Exported stays, for when someone deletes the bill in QuickBooks by hand. Both need See Financial Data and Vendor and order management › Create & Edit at that location (S17-R4). Retry doesn't need Vendor and order management › Delete.",
+  "q": "q124",
+  "updatedAt": "2026-12-27T00:26:39.296473Z",
+  "version": 2
+ },
+ {
+  "at": "2026-12-26T01:49:53.000Z",
+  "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+  "choice": "a",
+  "n": 126,
+  "note": "a. The confirmation closes, and staff see the yellow alert \"This invoice changed. Refresh to see the latest details. Your entries will be kept.\" with Refresh, under the Vendor Invoices page title (S13-R11). Nothing is deleted. After the refresh, Delete Vendor Invoice is no longer offered (S13-R57).\n\nA return or credit made in the meantime gives the same result.",
+  "q": "q126",
+  "updatedAt": "2026-12-27T00:26:39.302809Z",
+  "version": 2
+ }
+]

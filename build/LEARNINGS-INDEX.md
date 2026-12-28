@@ -39,6 +39,7 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 
 ## Before a question goes to the PO
 - First read the comments under the PRD page: the PO may have answered there while the page version stayed the same (L-35).
+- For each point, list every statement with its date and use only the one still in force (Rule 162).
 - Is it already settled by a source we hold? (L-20) → `build/skills/07-PO-QUESTIONS.md`.
 - Open the attached picture and see that it shows the claim (L-26).
 - Say whether each fact was seen on screen or only read in the code; code-only facts are not sent as facts (L-32).

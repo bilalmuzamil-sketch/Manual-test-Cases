@@ -1,0 +1,1531 @@
+[
+ {
+  "id": "C1",
+  "owner": "5",
+  "text": "1. **POs open on release day (S15-R31, S5-R14).** There is no release-day exception, though the plan keeps one. These POs and lines follow S5-R14 like any other: unreceived job parts go back to the tab S1-R29 gives them."
+ },
+ {
+  "id": "C2",
+  "owner": "5",
+  "text": "2. **Unit cost decimals (S9-R34).** A job part's cost keeps up to five decimals, as today. S9-R34 and the plan round it to two. Totals still round to the cent, and sell price rounding doesn't change."
+ },
+ {
+  "id": "C3",
+  "owner": "4",
+  "text": "3. **Core charge (S13-R16, section 2).** A line that already has a core keeps its Core charge field in Edit Vendor Invoice, as today, with the same correction rules as cost. A core return or a core marked Ok doesn't lock the field. Only adding a core to a line without one stays out of this release (SV-13423)."
+ },
+ {
+  "id": "C4",
+  "owner": "2",
+  "text": "4. **Ordering without a vendor (S4-R15, S1-R25).** On the work order, a part with no vendor can still be ordered, as today. The plan rejects every order with no vendor. That check is only for Tasks, PO detail and New PO (S1-R25, S4-R12, S3-R14)."
+ },
+ {
+  "id": "C5",
+  "owner": "5",
+  "text": "5. **US QuickBooks companies (S17-R2).** Bills go without tax, as today, so S17-R2's matching tax doesn't apply to them, and the QuickBooks bill is lower than ShopView's total by the tax. The plan has no US exception. Everywhere else, ShopView sends its own tax."
+ },
+ {
+  "id": "C6",
+  "owner": "5",
+  "text": "6. **Tiered Pricing (S9-R1, S9-R2, S9-R20, S9-E2).** It is live since December 23, so its rules apply from the start. A part priced by a tier other than Default takes that tier's price at the new cost; Default and Manual prices keep their margin; a Fixed Sell Price never changes. A price typed before the part had a cost is replaced at its first cost by the price from the work order's tier, Default included (if that cost was typed on Auth To Order, at receipt instead, item 29), but on an invoiced or paid job a part that has a price keeps it. A $0.00 cost, confirmed or not, counts as no cost yet here, as today. On a Fixed Line Total line, a new cost never reprices a part from a matrix or tier, and the line total stays the same. Each part shows its share of the fixed amount, never a blank. With several parts, the shares follow the parts' costs, so they can move (item 27)."
+ },
+ {
+  "id": "C7",
+  "owner": "2",
+  "text": "7. **Deleting a work order (S5-R7, S7-R18, S15-R28).** Only that job's own parts come off the PO. A PO that still holds another job's parts stays, and its History records the removal. If the job's received parts were all returned, its PO is kept and opens from search, its vendor invoice or its return. It shows Fulfilled and is off the Purchase Orders list, unless another job's parts on it are still to come."
+ },
+ {
+  "id": "C8",
+  "owner": "2",
+  "text": "8. **A PO with a vendor invoice (S5-R14, S13-R61).** It is never removed, even if every line on that invoice is 0, as today. Its last line can't be removed with Remove Item either. The plan replaces today's delete check with one based on received lines, so please also keep a PO whose vendor invoice has only 0 lines or was cancelled."
+ },
+ {
+  "id": "C9",
+  "owner": "2",
+  "text": "9. **A PO with no lines (S5-R25, S3-R25, S15-R28, S5-R20).** Remove Item on the only line keeps the PO, which is a change from today. The PO shows Parts Missing and stays listed, so staff can add a part. On the Purchase Orders list, Parts Missing shows in the Vendor column, like today's missing-vendor warning, not in Work Order as in the design. To remove the PO itself, staff use Delete PO if it has no receipts, or Discard Draft on a Draft. Four cases are different. Deleting the part from the job: a PO left with nothing on it is deleted, as today, unless it has a vendor invoice. Delete Vendor Invoice: a PO left with no lines is deleted, as S13-R71 says. Reserved Draft: one left with no parts, because its job part went on the job's existing PO, is removed (S3-R17). Vendor change on a stock line: see item 30."
+ },
+ {
+  "id": "C10",
+  "owner": "5",
+  "text": "10. **POs already Fulfilled at release (S15-R5, S1-R7).** They stay closed and off the Purchase Orders list. A job part on one that still shows Awaiting does show on Receive (S1-R29), and staff can receive or cancel it, but its row never shows Overdue. The PO stays Fulfilled even if only some of the missing units arrive, which is a change from today."
+ },
+ {
+  "id": "C11",
+  "owner": "1",
+  "text": "11. **Part of an order still needed (S1-R29, S2-R18, S5-R5, S5-R6, S5-R16).** When staff order fewer than the job needs, or cancel units it still needs, the rest becomes its own row on Auth To Order and counts as not received. Example: 4 ordered, 2 received, 2 cancelled but still needed gives two rows, 2 Received and 2 Auth to order. With Require Ordering Parts off, the row for the rest goes to Receive and has no Order button (S1-R15). After a Cancel, it is on no PO until it is received, as in item 13. \"Received and Cancelled\" is only for units the job no longer needs. If the line isn't approved, S1-R29 decides the tab, and on a declined line the part is on no Tasks tab. Parts on declined lines and fully returned parts never block completing the work order, as today (rule W9 on the Work Order Status Flow page). S8-R4 doesn't say this."
+ },
+ {
+  "id": "C12",
+  "owner": "2",
+  "text": "12. **Deleting a partly received part from the job (S5-R20, S5-R6, S5-R21).** It works like Cancel with \"The job still needs these\" unticked, and its confirmation has no tick box. The received units stay on the job as Received and Cancelled, and the PO's History keeps the ordered, received and cancelled quantities. On an invoiced, paid or closed job the part can't be deleted. Today only the screen stops that, so please check it on the server too."
+ },
+ {
+  "id": "C13",
+  "owner": "2",
+  "text": "13. **A part taken off its PO with Require Ordering Parts off (S5-R14, S5-R25, S1-R15).** It shows on Receive, on no PO, with a dash in the PO column and no Order step. When it is received, it goes on the job's PO, or on a new one if the job has none left. This is different from parts not ordered yet when the setting is turned off, or at release in a shop that has it off: they move to Receive on the job's PO, and their Overdue clock starts that day, not at approval (S4-R1, S15-R32)."
+ },
+ {
+  "id": "C14",
+  "owner": "1",
+  "text": "14. **Stock and job parts on separate POs (S2-R4, S2-R11, S2-R29, S3-R14, S3-R17).** On a job's PO, each save of Add Part puts stock on a new inventory PO with that order's vendor, not on the job's PO. The message is \"Saved PO \\[PO number\\] as a Draft.\" If the job's PO was placed by a phone order and Order Details Complete isn't done yet, the new PO shows Ordered, without Parts Missing, and the message is \"Saved PO \\[PO number\\] as ordered with \\[vendor\\].\" On an inventory PO, Add Part puts stock on that same PO, with no new PO (S2-R4). On New PO, stock goes on one inventory PO, and each job's parts go on that job's own PO. A reserved Draft that holds stock keeps its reserved number for the stock, which is an exception to S3-R17. After saving, the S3-R14 message shows once for each PO."
+ },
+ {
+  "id": "C15",
+  "owner": "2",
+  "text": "15. **A placed PO with a Draft part (S5-R12).** It stays open and listed until that part is ordered, received or removed. Once its ordered parts have arrived, it shows Partial Delivery, not Fulfilled."
+ },
+ {
+  "id": "C16",
+  "owner": "2",
+  "text": "16. **Drafts (S3-R15, S5-R13).** A Draft PO with nothing missing stays in Drafts until it is ordered. Its Missing column shows \"Not Ordered\", only when nothing else is missing. A Draft offers only Discard Draft, not Delete PO. When Require Ordering Parts is turned off, an approved job part on a Draft PO moves to Receive as Awaiting and its line is no longer Draft. The PO leaves Drafts once it has no Draft lines left, even with no vendor (S4-R1). The New PO window shows no next-number preview (S3-R3). Only the \"Save now and add the details later?\" confirm shows one: for a new PO, the next inventory PO number, as in the design, even if job parts then go on their jobs' own POs. The number is reserved when the PO saves."
+ },
+ {
+  "id": "C17",
+  "owner": "1",
+  "text": "17. **Cost columns on PO detail (S2-R32).** Staff with See Financial Data see Cost and Total Cost after State, before the line's actions. S2-R32 and the plan show no cost there. Cost is the line's current cost: a different cost typed when receiving replaces it, on stock and job POs. Total Cost is Cost times the quantity left after taking Cancelled from Ordered. Example: 10 ordered at $5.00, 6 received at $6.00 and 4 cancelled shows Cost $6.00 and Total Cost $36.00."
+ },
+ {
+  "id": "C18",
+  "owner": "3",
+  "text": "18. **Editing on PO detail (S6-R29, S14-R1).** Part number and quantity are edited on the row and saved with a row Save, with the same tooltips and \"Couldn't save.\" message as on Tasks. Only a stock line's quantity can be edited there, as today; a job part's is changed on the work order (item 19). A placed stock line's quantity locks once any of it is received, which is a change from today."
+ },
+ {
+  "id": "C19",
+  "owner": "1",
+  "text": "19. **Changing an ordered quantity on the work order (S2-R32).** Staff can still do this, as today, and Ordered and Outstanding on the same PO line change with it. Only Cancel keeps the original Ordered quantity. After a partial receipt, staff change the quantity still to come, which must be more than 0. Once all of it is received, the quantity is locked."
+ },
+ {
+  "id": "C20",
+  "owner": "5",
+  "text": "20. **Vendor column on Purchase Orders (S15-R20).** The column, its +N and its tooltip list only vendors with parts still to receive, as today. Draft lines count too. A PO with no lines shows Parts Missing there instead (item 9)."
+ },
+ {
+  "id": "C21",
+  "owner": "2",
+  "text": "21. **\"N Parts Waiting\" (S12-R10).** The link covers every part the work order is waiting for, whichever PO it is on, as today. Other work orders' parts on those POs aren't listed, except a match under item 36. With several vendors, it opens on the first vendor by name with that vendor's parts ticked, and staff pick the next one in Vendor. Waiting parts with no vendor are listed whichever vendor is shown, unticked, with Assign Vendor (S6-R2)."
+ },
+ {
+  "id": "C22",
+  "owner": "4",
+  "text": "22. **Lines offered for a job (S13-R9, S6-R45, S1-R48, S1-R44, S3-R27).** New PO, Add Part on PO detail, and + Add Part under a PO with no parts yet offer Approved lines only. Quick Receive offers Approved and Complete lines, and a Complete line stays Complete. On these screens, a work order with no such line isn't offered, nor is a part sale that isn't authorized, and \"Which line is this part for?\" lists and counts only the lines offered. On New PO, it opens when staff choose Add for the part, not on Save & Close as in the design. Add Part on Tasks and on the work order offers every line of an open work order, as today, and a Complete line goes back to Approved. On Tasks, + Add Part under a work order's group also asks \"Which line is this part for?\" when the work order has more than one line. That link doesn't show under a work order that is Complete, invoiced, paid or closed, or a part sale that is invoiced or paid."
+ },
+ {
+  "id": "C23",
+  "owner": "2",
+  "text": "23. **Ordering from the work order (S4-R3, S1-R7, S1-R22).** The bulk bar's Order (Requested parts included), the Complete wizard, and completing with Require Receiving Parts Before Completion off all still order parts, as today, only on Approved or Complete lines. Each one starts the Overdue clock and sets the assignee. S4-R3's limit to Auth To Order parts is for the part's own Order button."
+ },
+ {
+  "id": "C24",
+  "owner": "2",
+  "text": "24. **Vendor copy (S3-R7).** It prints only lines with a quantity still to come. Each shows that quantity, not Ordered, and that quantity times its cost, and the order total adds up only those lines, as today. Cancelled units don't count as still to come. With nothing still to come from a vendor, Download, Send Email and Print don't show for it, as today."
+ },
+ {
+  "id": "C25",
+  "owner": "1",
+  "text": "25. **Requested without See Financial Data (S1-R21, S1-R17).** Save, on the row or in the bar, doesn't need a sell price for these staff. The part stays Requested until someone who can see prices enters one, unless item 26 (internal or no-charge work) or item 27 (Fixed Line Total) already gives it a price."
+ },
+ {
+  "id": "C26",
+  "owner": "1",
+  "text": "26. **Sell Price on Add Part (S1-R48, S1-R17, SV-14295).** Sell Price starts empty and is optional. On a line awaiting approval, a part saved without one goes to Requested. A price nobody entered doesn't count as $0.00, but a $0.00 that staff type does. On internal or no-charge work, the price counts as $0.00."
+ },
+ {
+  "id": "C27",
+  "owner": "1",
+  "text": "27. **Fixed Line Total on Requested (S1-R30, S1-R17).** Sell Price is read-only, and the part's share of the fixed amount counts as its sell price. The shares follow the parts' costs, as today, so a new cost can move them between parts while the line total stays the same."
+ },
+ {
+  "id": "C28",
+  "owner": "1",
+  "text": "28. **Margin on Requested (S1-R30, S16-R5).** It needs See Labor Details as well as See Financial Data. Without both, it stays blank."
+ },
+ {
+  "id": "C29",
+  "owner": "1",
+  "text": "29. **Cost edits (S1-R19, S1-R43).** A typed cost is saved with up to five decimals. On Receive, a cost edit changes the sell price as Receive Parts does (S9-R1). On Auth To Order, it never does, even when it is the part's first cost (S1-R28). A price typed before that cost is then replaced by the tier's price when the part is received, even at the same cost and whoever receives it, as today (item 6). An edit saved on the work order shows the next time Tasks loads or refreshes its list: S1-R19's \"at once\" doesn't mean live updates."
+ },
+ {
+  "id": "C30",
+  "owner": "1",
+  "text": "30. **Vendor change on a stock line (S1-R43, S1-R7, S3-R25).** On Receive, each saved line goes on its own new stock PO, even for the same vendor, and only the units still to come move. They come off Ordered on the old PO and don't count as Cancelled: 10 ordered and 6 received leaves Ordered 6 there and Ordered 4 on the new PO. Its Overdue clock keeps running from the original order date. An old PO left empty is deleted, unless it has a vendor invoice. This is an exception to S3-R25."
+ },
+ {
+  "id": "C31",
+  "owner": "1",
+  "text": "31. **New part numbers (S1-R48, SV-13079).** For a stock order, a new number enters the Part Library when the part is received. A vendor part on a job enters it as soon as it is saved with a part number, description, vendor and a cost above $0.00, otherwise once those are filled in or at receipt. Stock is added only at receipt. Until a stock number is received, it can be added for Inventory again: the first receipt creates the part and later ones add to it."
+ },
+ {
+  "id": "C32",
+  "owner": "1",
+  "text": "32. **Assignee (S1-R22, S1-R33).** The filter also lists anyone who is currently the assignee of a part on Tasks at that location. A technician is someone whose role has Tech View. Their Request part and + Add Part don't set the assignee."
+ },
+ {
+  "id": "C33",
+  "owner": "1",
+  "text": "33. **Ticked parts (S2-R19, S2-R30).** While parts are ticked, Search, Group By and Assignee stay usable, and the bar replaces only Drafts, Quick Receive, Add Part and ⋮. On Receive, a select all or group checkbox that covers several vendors is off until one part is ticked, with the tooltip \"Receive one vendor at a time.\" Then a click ticks the rest of that vendor's parts, even if the box shows a minus. Once they are all ticked, the next click clears them. Parts with no vendor count as a separate vendor, as in the design."
+ },
+ {
+  "id": "C34",
+  "owner": "2",
+  "text": "34. **Staff with only Part Library and Inventory rights (S16-E2).** With View or Create & Edit, they see only the Inventory and Receive tabs, both read-only, and Tasks opens on Inventory. Receive shows only inventory parts on order. The PO number shows but isn't a link, and PO detail doesn't open for them."
+ },
+ {
+  "id": "C35",
+  "owner": "3",
+  "text": "35. **Vendor in Receive Parts (S6-R37, S6-R25, S6-R2).** Changing it moves the parts only on a job's PO with one vendor. With several vendors, it switches to that vendor's parts. It is locked when the receipt includes a stock PO, except after a full credit for the wrong vendor (S13-R60). Who can change it follows S6-R2's list for a missing vendor; others see it read-only but can still switch between a PO's vendors."
+ },
+ {
+  "id": "C36",
+  "owner": "3",
+  "text": "36. **The same part waiting for another job (S6-R3, S6-R6, S7-R10).** If the same part from the same vendor also waits for another job, or on more than one stock PO, Receive Parts shows a row for each match, with its Destination and PO. The design doesn't show this step. These rows start unticked, and staff tick one or more. If they leave them all unticked, the part counts as not arrived: it stays waiting, and the other ticked parts can still be saved. If nothing at all is ticked, the save button is off with \"Choose which order this part is for.\" The chosen vendor's other parts on the list start ticked, and parts ticked on Tasks count as picked. One job's order plus one stock order needs no pick: staff set Qty Received on each row. Receive Parts has no search or suggestion list, so S6-R6's first sentence doesn't apply: a requested part is ordered first, then received (S6-E7)."
+ },
+ {
+  "id": "C37",
+  "owner": "3",
+  "text": "37. **Receive Parts and Quick Receive layout (S6-R26, S6-R43, S6-R46).** Destination and PO are two columns, as in the design. Quick Receive opens with one row: Destination Inventory, Qty 1, and Cost and Sell Price blank. A row left as it opened is ignored and doesn't block saving."
+ },
+ {
+  "id": "C38",
+  "owner": "3",
+  "text": "38. **Staff without See Financial Data (S6-R46, S6-R50, S2-R29, S16-R14).** In Quick Receive, New PO and Add Part on PO detail, these staff can choose only Inventory, because the rights to order for a job need See Financial Data in the role editor, as today. So the parts of S6-R46 and S6-R50 about job lines for them don't apply. On Tasks, Add Part still lets them add a part to a work order without a price, as today, if they have Work order lines › Create & Edit. Receive Later isn't offered to them, even if their role has that permission, because it sits with Receive on the work order, which needs Order parts. So the plan's Phase 7 check that a Quick Receive line saved by these staff is repriced at its first cost doesn't apply: for their Inventory lines, check only that the hold clears."
+ },
+ {
+  "id": "C39",
+  "owner": "3",
+  "text": "39. **Where saving returns (S6-R10, S6-R25).** Vendor Invoices opens only after a PO's final receipt started from PO detail. Receive started on a Purchase Orders row returns to that list, after a partial or a final receipt."
+ },
+ {
+  "id": "C40",
+  "owner": "3",
+  "text": "40. **Adding freight (S10-R1, S10-R6, S13-R4, S13-R5).** Cancel or X in Add Freight keeps freight already added, and a trash icon on the Freight row removes freight that isn't saved yet. Continue Receiving shows saved freight but can't change or remove it; staff use Edit Vendor Invoice. Freight typed in Continue Receiving is added and split only over the lines received now. S10-R6's \"no freight share\" for those lines applies only when no new freight is typed."
+ },
+ {
+  "id": "C41",
+  "owner": "3",
+  "text": "41. **Splitting freight (S10-R6, S19-R2).** Each share rounds to the nearest cent, and the first line takes whatever is left. The first line is the part added first to the lowest PO, among the lines being received, not the top line on screen. A job whose share is $0.00 or less gets no Freight line."
+ },
+ {
+  "id": "C42",
+  "owner": "4",
+  "text": "42. **Freight on the job (S11-R20, S11-R21).** If a job's lines are split or moved, its Freight line stays on the original job, and a later delete or freight credit comes off that line. A part received after the move puts its freight on the job it is on then. Freight counts in Subtotal wherever a Subtotal shows, on the work order too, except in the customer approval page's Price Summary, and percentage discounts don't reduce it. In reports, it counts in the Adjustments column, as whole-job fees do today: Sales, Service Advisor Analysis, Sales By Customer, Sales By Representative and Work In Progress. It is also in whole invoice totals, for example on Sales Tax Collected."
+ },
+ {
+  "id": "C43",
+  "owner": "2",
+  "text": "43. **Credits (S7-R14, S11-R17).** Every credit on Returns › Credits shows a marker: Unapplied while any of it is left, Applied once all of it is used. Staff enter a freight credit with Create Credit on the vendor invoice, where freight is its own row called Freight. Mark Reviewed is on the credit and the vendor invoice page, not on the work order page. After the vendor invoice is deleted, it is in the deletion message and on that entry in the job's Audit Log."
+ },
+ {
+  "id": "C44",
+  "owner": "4",
+  "text": "44. **$0.00 cost (S13-R28, S13-R70).** Before the receipt is saved, a 0.00 typed by staff with See Financial Data counts as confirmed, on Tasks, the work order, Quick Receive, Receive Parts and the bulk receive page. Any other $0.00, on any line, holds the vendor invoice and shows the amber \"Cost missing\" outline, which S13-R70 gives only to a blank cost. The outline shows only on Receive Parts, the bulk receive page and Edit Vendor Invoice. Once it is held, staff clear it by typing 0.00 in Edit Vendor Invoice, which needs See Financial Data and Vendor and order management › Create & Edit."
+ },
+ {
+  "id": "C45",
+  "owner": "5",
+  "text": "45. **Entering a missing stock cost (S9-R32, S9-R12).** Units already used keep the cost they were used at. S9-R32's \"keep $0.00\" is right only when all the stock on hand had no cost. Used units come off the oldest receipt first, as today. Example: 6 units are received at $8.00, then 4 with no cost, and 5 are used at $4.80 each. When $10.00 is entered for the 4, the used units stay at $4.80 and the 5 left average $9.60."
+ },
+ {
+  "id": "C46",
+  "owner": "5",
+  "text": "46. **Which costs show Cost Pending (S9-R14, S9-N3).** A $0.00 cost that nobody confirmed (item 44) shows Cost Pending, including on receipts from before release and on parts a job took from stock with no cost. Found parts have no cost by design, so they stay as today in reports, without Cost Pending."
+ },
+ {
+  "id": "C47",
+  "owner": "4",
+  "text": "47. **Number already used (S13-R61, S13-R72, S13-R63).** Changing a saved vendor invoice's number or vendor to a match, at this location or another one on the same company books, is blocked, and the two are never merged. The message is \"Invoice number \\[number\\] is already recorded for \\[vendor\\]. Enter a different number.\" A new vendor invoice held because another location used its number shows Confirm Location Share beside Confirm Separate Documents and Correct Number, as well as Not A Separate Vendor Invoice (item 48). S13-R63 and section 8 leave out Confirm Location Share. Confirm Location Share needs its rights at this location only (S13-R42)."
+ },
+ {
+  "id": "C48",
+  "owner": "4",
+  "text": "48. **Not A Separate Vendor Invoice (S13-R44, S13-R49, S13-R23, S13-R53).** Lines that Quick Receive created come off, also from the job, and other lines go back to Receive. A PO left with no lines stays and shows Parts Missing. The vendor invoice stays listed with Total Cost $0.00 and the status \"Cancelled: Not A Separate Vendor Invoice\", which the Status filter also gets. It isn't in Unpaid or in any export, and its row menu offers only History. Its number no longer counts as a duplicate at this location, but the other location's invoice still does (S13-R18). The action is blocked when any job on the receipt is invoiced or stock it added was used or sold (S13-N4)."
+ },
+ {
+  "id": "C49",
+  "owner": "4",
+  "text": "49. **Edit and delete (S13-R57, S13-R16).** Any linked return or credit blocks Delete Vendor Invoice, including a part returned from the work order and returns made before release. If someone else pays, returns or credits the vendor invoice while its delete confirmation is open, nothing is deleted: the confirmation closes and S13-R11's alert (\"This invoice changed...\") shows instead of the failed delete message. Edit Vendor Invoice isn't offered while a correction waits."
+ },
+ {
+  "id": "C50",
+  "owner": "4",
+  "text": "50. **Carrier invoices (S13-R16, S13-R57).** They are fixed with Edit Vendor Invoice (carrier, number, date, Subtotal and Tax) and can't be deleted. Once one is paid, partly paid or in a closed period, only Subtotal and Tax can change. If its carrier is wrong then, staff set Subtotal to $0.00, which saves a full linked credit, and record it again."
+ },
+ {
+  "id": "C51",
+  "owner": "5",
+  "text": "51. **Same-number vendor invoices from before release (S9-R25).** \"Most recent\" means the one first saved most recently that can still take parts. Later edits don't count."
+ },
+ {
+  "id": "C52",
+  "owner": "5",
+  "text": "52. **Closed-period corrections (S9-R13, S13-R52).** A held correction is dated in the first open period. S13-R52's day of the edit stays for other holds."
+ },
+ {
+  "id": "C53",
+  "owner": "3",
+  "text": "53. **Default tax (S6-R19).** It keeps including core charges, as today, but not freight or vendor charges. The design differs."
+ },
+ {
+  "id": "C54",
+  "owner": "3",
+  "text": "54. **Alternate part numbers (S14-R1).** Staff link them from the Inventory page, not the Part Library. The receipt list on a part's Part Library page ignores periods today. It must count them, for receipts from before release too, so a 33234 receipt no longer shows on 332.34 (S14-R12). Letter case, spaces, hyphens and asterisks are still ignored. Stock already combined isn't split."
+ },
+ {
+  "id": "C55",
+  "owner": "4",
+  "text": "55. **QuickBooks (S13-R64, S17-R4).** The same check, with the same messages, also runs before Add to Vendor Invoice (S13-R4) and Continue Receiving (S13-N3). A delete QuickBooks refuses after the check shows on QB Unexported with \"QuickBooks couldn't delete this bill.\" and Retry in place of Export; the row leaves when Retry works. For vendor invoices there, Export and Mark as Exported need the same rights as Retry. Staff without them see the row but not the buttons."
+ },
+ {
+  "id": "C56",
+  "owner": "5",
+  "text": "56. **Accounting Hub (S18-R1, S18-R5, S18-R14, S18-R7).** For shops using Accounting Hub, S18-R7's message shows after every receipt whose vendor invoice is held or can't be sent. It replaces \"Receipt saved\" and keeps the same link to the vendor invoice. Other shops don't see it. For the two missing-account holds, setting the account doesn't post the vendor invoice by itself: Retry then shows on it, once any other hold has cleared, and it posts once. After a failed send, including that Retry, the Status column on Vendor Invoices and the vendor invoice page show the failure message (item 58) with Retry under it and no badge. If it fails again, both stay. Retry needs the same rights as in S17-R4."
+ },
+ {
+  "id": "C57",
+  "owner": "5",
+  "text": "57. **Audit Log names (S15-R18).** Existing events keep today's names: \"Line authorized\", \"Part quoted\", \"Part ordered\", \"Part received\", \"Part quantity changed\", \"Part number changed\", \"Part description changed\", \"Part price changed\" (including a price set at receipt and a Sell override) and \"Part deleted\". The new ones are \"Undo Placement\", \"Added to PO\" (recorded when the part is first put on a PO), \"Part vendor changed\", \"Part cost changed\", \"Vendor invoice deleted\", \"Not a separate vendor invoice\" and \"Receive Later\". Freight added, Freight line edited and Freight line removed stay as in S15-R18."
+ },
+ {
+  "id": "C58.1",
+  "owner": "1",
+  "text": "Someone else changed that same part or its PO line since the list loaded, on Save or Order: \"This part changed. Refresh to see the latest details. Your entries will be kept.\" with Refresh beside the button. On Order, if it was already ordered, S2-R15's message shows instead (S2-R10)"
+ },
+ {
+  "id": "C58.2",
+  "owner": "1",
+  "text": "Ordering more than needed: Order and the row's Save are disabled, with the tooltip \"Only \\[N\\] still needed.\" A missing vendor's message shows first (S2-R18)"
+ },
+ {
+  "id": "C58.3",
+  "owner": "1",
+  "text": "Add Part on Tasks: \"Still needed: \\[fields\\].\" names Destination, Description and Qty (S1-R48)"
+ },
+ {
+  "id": "C58.4",
+  "owner": "1",
+  "text": "Empty tabs: \"No parts to quote.\", \"No parts to order.\" and \"No parts to receive.\""
+ },
+ {
+  "id": "C58.5",
+  "owner": "1",
+  "text": "Tab empty with the Assignee filter on, with or without a search: \"No parts match these filters\" with \"Try removing a filter to widen your results.\" and Clear all filters, which clears Assignee but not the search or Group By (S1-R33)"
+ },
+ {
+  "id": "C58.6",
+  "owner": "3",
+  "text": "Several matches: \"Choose which order this part is for.\" It shows on the disabled save button when nothing is ticked, in place of \"Tick the parts you received.\" (S6-R6, S6-R38)"
+ },
+ {
+  "id": "C58.7",
+  "owner": "3",
+  "text": "Closing Receive Parts or Quick Receive after changing a field: \"Discard entered details?\", as today. Ticks alone, or only switching between a PO's vendors, don't count (S6-R25)"
+ },
+ {
+  "id": "C58.8",
+  "owner": "2",
+  "text": "Order on PO detail or Order Details Complete fails: \"Placement could not be confirmed. Check the PO and try again.\", with no Try Again button. Staff check the PO first, then choose the same button again (S4-R10, S4-R14). A failed Order on Tasks, or Save & Close on a New PO, shows S2-R10's message with Try Again, even when Save & Close would have placed the PO. If no PO number could be assigned, S3-R8's message shows instead"
+ },
+ {
+  "id": "C58.9",
+  "owner": "2",
+  "text": "Undo Placement tooltip: \"Cancel them on the PO instead.\" shows to staff who can receive the line, not only staff with Delete (S5-N5)"
+ },
+ {
+  "id": "C58.10",
+  "owner": "3",
+  "text": "Save Link fails: \"The change could not be saved. Your entries are kept.\" with Try Again (S14-R6)"
+ },
+ {
+  "id": "C58.11",
+  "owner": "5",
+  "text": "Empty PO or vendor invoice history: \"No history yet.\" (S15-R9, S15-R19)"
+ },
+ {
+  "id": "C58.12",
+  "owner": "5",
+  "text": "Vendor invoice history can't load: \"Vendor invoice information could not be loaded.\" with Try Again (S15-R19)"
+ },
+ {
+  "id": "C58.13",
+  "owner": "1",
+  "text": "Accounting Hub send fails: \"The vendor invoice could not be sent to Accounting Hub.\" with Retry. After Retry works: \"Vendor invoice \\[number\\] was sent to Accounting Hub.\" Right after saving, S18-R7's message shows as written"
+ },
+ {
+  "id": "C58.14",
+  "owner": "5",
+  "text": "Retry pressed before the QuickBooks charges account is set: \"Vendor Charges Account Needed. Set the Other Vendor Charges account in Administration › Integrations › QuickBooks, then Retry.\" The reason on QB Unexported stays \"Vendor Charges Account Needed\" (S18-R15)"
+ },
+ {
+  "id": "C58.15",
+  "owner": "1",
+  "text": "From the design: \"Discard this part?\" (closing an Add Part row with details typed), \"Remove this part from the Inventory tab?\" (Remove on a part added by hand), \"Added \\[part\\] to \\[work order\\], line \\[N\\]. It is in \\[tab\\].\" (no line for a part sale, no second sentence if the part is on no tab) and \"Vendor \\[name\\] saved. It is now in every vendor list.\" The PO column header's tooltip on Tasks changes from the design to \"The purchase order the part is on. A dash until the part is on a PO.\" (S1-R47)"
+ },
+ {
+  "id": "C58.16",
+  "owner": "3",
+  "text": "Quick Receive's disabled button: the texts and their order are on QA's page \"PO and Receiving questions\", question 33 (S6-R46)"
+ },
+ {
+  "id": "C59",
+  "owner": "5",
+  "text": "59. **Cost Pending in reports (S9-R14, S9-R8).** A total that includes a missing cost keeps its number, with Cost Pending beside it. Cost, profit and margin totals count only items with a known cost, and revenue totals count everything. Example: a $300 sale with $200 cost plus a $200 sale with no cost gives revenue $500 and profit \"$100, Cost Pending\". Please confirm this list of reports and columns, because QA needs it to finish those tests. The plan's file list changes only Sales By Customer, Sales By Representative and Parts Velocity, so please confirm whether the others are included, or tell us which are out:\n\n* Sales: Parts Cost, Parts Margin, Profit, Margin\n* Service Advisor Analysis: Parts Cost, Parts Profit, Parts Margin, Total Profit, Total Margin\n* Sales By Customer and Sales By Representative: Parts Margin, Margin, Margin %\n* Sales By Tier and Sales By Category: Parts Cost, Parts Margin, Parts Margin %\n* Parts Velocity: Avg Cost, Margin, Margin %\n* Inventory Value: Unit Cost, Margin, Margin %, Total Cost\n* Internal Work Orders: Parts cost, Redo parts cost"
+ },
+ {
+  "id": "C60",
+  "owner": "5",
+  "text": "60. **Shortened QuickBooks references (S17-R1).** We told QA that Retry adds a suffix such as \"-2\" in place of the last characters, within 21 characters. Does that match your plan?"
+ },
+ {
+  "id": "C61",
+  "owner": "2",
+  "text": "61. **Moving a part to another job (S7-R10, S7-R18).** The plan mentions \"reassign\". There should be no move to a job that already exists, only today's Split work order, where a received part moves with its line. Splitting one supplier line between a job and stock stays. Does that match your plan?"
+ },
+ {
+  "id": "C62",
+  "owner": "4",
+  "text": "62. **Status fixes this feature needs.** SV-14244, SV-14295 and SV-14135 need to ship before or with it. We understand SV-14244 keeps an ordered part Awaiting when its line loses approval. Is that right? Rule P8 on the Work Order Status Flow page had no ticket as of December 25. Can you make sure one exists?"
+ },
+ {
+  "id": "CF.1",
+  "owner": "5",
+  "text": "The vendor invoice API returns freight and each vendor charge, and its total is the amount owed (S13-R7)."
+ },
+ {
+  "id": "CF.2",
+  "owner": "5",
+  "text": "After a Cancel, `quantity_remaining` on the PO line shows 0 for the cancelled units, and `quantity_ordered` keeps the original quantity (S2-R32). Please tell QA if a field is added or renamed."
+ },
+ {
+  "id": "CF.3",
+  "owner": "5",
+  "text": "`part_number_stripped` stays without periods, so two parts can share it. The API docs should say that `part_number` tells them apart (S14-R12)."
+ },
+ {
+  "id": "CF.4",
+  "owner": "5",
+  "text": "Receiving through the API accepts an invoice number another vendor has used (S13-R3), receives parts on an invoiced part sale (S9-R36), and still accepts an over-receipt without asking (S6-R9)."
+ },
+ {
+  "id": "Q5",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Acting while a save or Order is still running",
+  "holds": []
+ },
+ {
+  "id": "Q8",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "Tasks Add Part: is Inventory left out of Destination for staff who cannot order stock?",
+  "holds": []
+ },
+ {
+  "id": "Q11",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "How long the New pill shows",
+  "holds": []
+ },
+ {
+  "id": "Q12",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "A $0.00 cost on Auth To Order",
+  "holds": []
+ },
+ {
+  "id": "Q13",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Teammate check on the Inventory tab",
+  "holds": []
+ },
+ {
+  "id": "Q14",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "When Refresh shows and where",
+  "holds": []
+ },
+ {
+  "id": "Q15",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "What shows when staff type more than the line needs",
+  "holds": []
+ },
+ {
+  "id": "Q16",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Add Part to an invoiced destination, and the destination's permission",
+  "holds": []
+ },
+ {
+  "id": "Q17",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "How the block on buying a placed part again shows",
+  "holds": []
+ },
+ {
+  "id": "Q18",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "What \"confirming a draft\" means",
+  "holds": []
+ },
+ {
+  "id": "Q20",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Story 3 \"Obtain and share the PO reference\": which PO a work-order part lands on",
+  "holds": []
+ },
+ {
+  "id": "Q21",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Story 3: when the number is reserved, and is there a next-number preview",
+  "holds": []
+ },
+ {
+  "id": "Q22",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Story 5 \"Correct preparation and resolve actual commitments\": a part sent back to Receive with ordering off",
+  "holds": []
+ },
+ {
+  "id": "Q23",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Story 5: how a tester sees that a credited sale cannot be credited again",
+  "holds": []
+ },
+ {
+  "id": "Q27",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Stories 3 and 4: saving with nothing changed (confirmation only)",
+  "holds": []
+ },
+ {
+  "id": "Q29",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Stories 3, 4 and 5: actions that overlap in time",
+  "holds": []
+ },
+ {
+  "id": "Q30",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Title of Receive opened from a Purchase Orders row (Story 6)",
+  "holds": []
+ },
+ {
+  "id": "Q31",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Where saving returns after a PO's final receipt (Story 6)",
+  "holds": []
+ },
+ {
+  "id": "Q33",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Quick Receive: words of the greyed-out Receive Parts tooltip",
+  "holds": []
+ },
+ {
+  "id": "Q36",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Where a vendor credit names its vendor invoice and line (Story 7)",
+  "holds": []
+ },
+ {
+  "id": "Q37",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "How a receipt stops matching its vendor or location, and how staff resolve it (Story 6)",
+  "holds": []
+ },
+ {
+  "id": "Q43",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Who can change Vendor on Receive Parts (Story 6)",
+  "holds": []
+ },
+ {
+  "id": "Q44",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Price and notice when a part is received at a new cost: which rule applies at this feature's release",
+  "holds": []
+ },
+ {
+  "id": "Q45",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Story 10 — Rounding of freight shares when more than one cent is left",
+  "holds": []
+ },
+ {
+  "id": "Q46",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "Story 11 — A job whose freight share is $0.00",
+  "holds": []
+ },
+ {
+  "id": "Q50",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "Story 11 — Jobs that cannot take freight for a reason other than being invoiced",
+  "holds": []
+ },
+ {
+  "id": "Q54",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Story 9 — Avg Cost when a missing cost is entered and older stock is on hand",
+  "holds": []
+ },
+ {
+  "id": "Q55",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "Story 11 — Recording a vendor credit for freight, and where Needs Freight Review and Mark Reviewed show",
+  "holds": []
+ },
+ {
+  "id": "Q56",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Story 9 — \"The most recent one\" among same-number pre-release vendor invoices (not blocking)",
+  "holds": []
+ },
+ {
+  "id": "Q63",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "How staff confirm a $0.00 line cost (S13-R28)",
+  "holds": []
+ },
+ {
+  "id": "Q65",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "A corrected vendor invoice number that matches another location's invoice (S13-R19)",
+  "holds": []
+ },
+ {
+  "id": "Q66",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "Which header fields can change on a paid vendor invoice (S13-R16)",
+  "holds": []
+ },
+ {
+  "id": "Q67",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "A part-number change on a paid vendor invoice's inventory line (S13-R16)",
+  "holds": []
+ },
+ {
+  "id": "Q68",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Story 14, S14-R1 (and Story 15, S15-R3): how is a part-number or quantity edit saved on PO detail?",
+  "holds": []
+ },
+ {
+  "id": "Q69",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Story 14, S14-R8 and S14-R9: what shows when the conflicting part is one the user may not see?",
+  "holds": []
+ },
+ {
+  "id": "Q70",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Story 14, S14-R6: Save Link failure, an empty Add Number, and removing a saved alternate number",
+  "holds": []
+ },
+ {
+  "id": "Q71",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Story 14, S14-R12: how can a tester see that a number saved from the Requested tab was matched with periods counted?",
+  "holds": []
+ },
+ {
+  "id": "Q72",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Story 15, S15-R2: where does the list show receipts, vendor invoices and current issues if it keeps today's columns?",
+  "holds": []
+ },
+ {
+  "id": "Q75",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Story 15, S15-R9: what does an empty history show?",
+  "holds": []
+ },
+ {
+  "id": "Q76",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Story 15, S15-R18: what are the Audit Log entry names, and when is \"PO number assignment\" recorded?",
+  "holds": []
+ },
+ {
+  "id": "Q78",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Story 16 · which permission decides Add Part on a placed work-order PO (S16-R1 and S16-R4)",
+  "holds": []
+ },
+ {
+  "id": "Q79",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Story 16 · what a Part Library viewer sees of a PO (S16-E2)",
+  "holds": []
+ },
+ {
+  "id": "Q81",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Story 17 \"Keep QuickBooks bills complete and recoverable\" · the new reference made on Retry (S17-R1)",
+  "holds": []
+ },
+ {
+  "id": "Q82",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Story 18 \"Keep Accounting Hub bills and credits aligned\" · when \"Accounting completion still needs attention.\" shows (S18-R7)",
+  "holds": []
+ },
+ {
+  "id": "Q83",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Story 18 · how a vendor invoice held for an Accounting Hub account posts once the account is set (S18-R5, S18-R14)",
+  "holds": []
+ },
+ {
+  "id": "Q86",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Story 17 · which missing setups put a vendor invoice in QB Unexported (no draft held)",
+  "holds": []
+ },
+ {
+  "id": "Q87",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "What staff see when sending a vendor invoice to Accounting Hub fails (high risk)",
+  "holds": []
+ },
+ {
+  "id": "Q88",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Deleting a work order after its received parts were returned (high risk)",
+  "holds": []
+ },
+ {
+  "id": "Q94",
+  "owner": "6",
+  "status": "REWORDED",
+  "title": "Tasks \"unsaved changes\" window: subtitle, missing state, when it shows, title punctuation",
+  "holds": [
+   "PR-D-64"
+  ]
+ },
+ {
+  "id": "Q103",
+  "owner": "6",
+  "status": "REWORDED",
+  "title": "Settings › Work Orders: saving the parts switches",
+  "holds": [
+   "PR-D-75"
+  ]
+ },
+ {
+  "id": "Q112",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "With Require Receiving on, is Create Invoice blocked while a part is not received?",
+  "holds": []
+ },
+ {
+  "id": "Q116",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Staff without See Financial Data: how can they order, receive or invoice when the role editor turns it on?",
+  "holds": [
+   "PR-S9-58"
+  ]
+ },
+ {
+  "id": "Q118",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Can a PO with a work order be closed as \"Receive As Order Fulfilled\" after the release?",
+  "holds": [
+   "PR-S15-S20"
+  ]
+ },
+ {
+  "id": "Q26",
+  "owner": "2",
+  "status": "NEW",
+  "title": "Stories 3 and 4: failure messages for two saving actions",
+  "holds": [
+   "PR-S4-27",
+   "PR-S4-28"
+  ]
+ },
+ {
+  "id": "Q32",
+  "owner": "3",
+  "status": "NEW",
+  "title": "Where staff search for a PO line by part number, and the unpicked-match message (Story 6)",
+  "holds": [
+   "PR-S6-42"
+  ]
+ },
+ {
+  "id": "Q35",
+  "owner": "5",
+  "status": "NEW",
+  "title": "Moving a part to a job that already exists, and splitting one supplier line between a job and stock",
+  "holds": [
+   "PR-S5-65",
+   "PR-S5-66",
+   "PR-S6-82",
+   "PR-S7-09",
+   "PR-S15-10",
+   "PR-TP-B-18"
+  ]
+ },
+ {
+  "id": "Q47",
+  "owner": "3",
+  "status": "NEW",
+  "title": "Splitting freight: which line is first when parts of several POs are received together?",
+  "holds": []
+ },
+ {
+  "id": "Q48",
+  "owner": "3",
+  "status": "NEW",
+  "title": "Story 10 — Cancel or X on a reopened Add freight box",
+  "holds": [
+   "PR-S10-05",
+   "PR-S10-07"
+  ]
+ },
+ {
+  "id": "Q53",
+  "owner": "5",
+  "status": "NEW",
+  "title": "Story 9 — Which reports and screens show Cost Pending and leave freight out",
+  "holds": [
+   "PR-S9-55",
+   "PR-S9-56"
+  ]
+ },
+ {
+  "id": "Q58",
+  "owner": "4",
+  "status": "NEW",
+  "title": "Where the old Accept Delivery address is found (S13-R51)",
+  "holds": [
+   "PR-S13-06"
+  ]
+ },
+ {
+  "id": "Q85",
+  "owner": "5",
+  "status": "NEW",
+  "title": "Story 19 \"Expose truthful vendor invoice line destinations\" · where \"Vendor invoice information could not be loaded.\" shows (S19-R7)",
+  "holds": [
+   "PR-S19-11"
+  ]
+ },
+ {
+  "id": "Q90",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Failure messages: words \"Try again.\" or a Try Again button",
+  "holds": [
+   "PR-D-60"
+  ]
+ },
+ {
+  "id": "Q91",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Part number already used: the short message under the part number box",
+  "holds": [
+   "PR-D-61"
+  ]
+ },
+ {
+  "id": "Q92",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Held vendor invoice: wording of the \"over the printed total\" reason in the Status tooltip",
+  "holds": [
+   "PR-D-62"
+  ]
+ },
+ {
+  "id": "Q93",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Tasks Group By chip text while Work Order is chosen",
+  "holds": [
+   "PR-D-63"
+  ]
+ },
+ {
+  "id": "Q95",
+  "owner": "1",
+  "status": "NEW",
+  "title": "PRD messages and labels that no board shows",
+  "holds": []
+ },
+ {
+  "id": "Q97",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Tasks Drafts window: columns",
+  "holds": [
+   "PR-D-69"
+  ]
+ },
+ {
+  "id": "Q98",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Letter case: section heading \"Receive parts\" and the label \"Total cost\"",
+  "holds": [
+   "PR-D-70"
+  ]
+ },
+ {
+  "id": "Q99",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Receive Parts: Destination and PO columns",
+  "holds": [
+   "PR-D-71"
+  ]
+ },
+ {
+  "id": "Q100",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Tasks Receive tab: where Status sits, and the narrow Qty column",
+  "holds": [
+   "PR-D-72"
+  ]
+ },
+ {
+  "id": "Q101",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Receive Parts: long descriptions and the freight column",
+  "holds": [
+   "PR-D-73"
+  ]
+ },
+ {
+  "id": "Q102",
+  "owner": "6",
+  "status": "NEW",
+  "title": "New PO window: parts table wider than the window",
+  "holds": [
+   "PR-D-74"
+  ]
+ },
+ {
+  "id": "Q104",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Field messages the PRD does not have",
+  "holds": [
+   "PR-D-77"
+  ]
+ },
+ {
+  "id": "Q105",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Stock pills: what decides green, amber or red",
+  "holds": []
+ },
+ {
+  "id": "Q106",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Tasks PO column: header tooltip says \"Blank\", the PRD says a dash",
+  "holds": [
+   "PR-D-81"
+  ]
+ },
+ {
+  "id": "Q107",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Button label \"Add to This Vendor Invoice\"",
+  "holds": []
+ },
+ {
+  "id": "Q109",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Receive Parts: link name \"+ Vendor charge\" or \"+ Add Vendor Charge\", and where the discount hint shows",
+  "holds": [
+   "PR-D-85"
+  ]
+ },
+ {
+  "id": "Q110",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Vendor invoice page: colour of Create Return and Create Credit, and whether they also show on the history page",
+  "holds": [
+   "PR-D-86"
+  ]
+ },
+ {
+  "id": "Q111",
+  "owner": "6",
+  "status": "NEW",
+  "title": "Quick Receive: does it open with one blank part row, or with no part row until \"+ Add Part\"?",
+  "holds": [
+   "PR-D-87"
+  ]
+ },
+ {
+  "id": "Q114",
+  "owner": "6",
+  "status": "NEW",
+  "title": "When Tasks fails to refresh, how are the parts already on screen shown as not refreshed?",
+  "holds": [
+   "PR-D-96"
+  ]
+ },
+ {
+  "id": "Q115",
+  "owner": "1",
+  "status": "NEW",
+  "title": "What does a Tasks tab with no parts at all say?",
+  "holds": []
+ },
+ {
+  "id": "Q117",
+  "owner": "2",
+  "status": "NEW",
+  "title": "On New PO, does \"Which line is this part for?\" open on \"Add\" or on \"Save & Close\"?",
+  "holds": [
+   "PR-S3-07",
+   "PR-S3-08"
+  ]
+ },
+ {
+  "id": "Q122",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Stock added with \"Add Part\" on a work order's PO: same PO or an inventory PO?",
+  "holds": [
+   "PR-TP-A-18"
+  ]
+ },
+ {
+  "id": "Q124",
+  "owner": "4",
+  "status": "NEW",
+  "title": "A deleted vendor invoice that QuickBooks refused to delete: where do staff retry?",
+  "holds": []
+ },
+ {
+  "id": "Q126",
+  "owner": "4",
+  "status": "NEW",
+  "title": "Deleting a vendor invoice that someone else has just paid: which message shows?",
+  "holds": []
+ },
+ {
+  "id": "R1",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Tasks depends on status rules that aren't live yet",
+  "holds": []
+ },
+ {
+  "id": "R10",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "Vendor invoice total in the Open API",
+  "holds": []
+ },
+ {
+  "id": "R11",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Other ways parts get ordered from the work order",
+  "holds": []
+ },
+ {
+  "id": "R12",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Parts left at Auth To Order when Require Ordering Parts is off",
+  "holds": []
+ },
+ {
+  "id": "R13",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Two meanings of \"Under-supplied\"",
+  "holds": []
+ },
+ {
+  "id": "R15",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Saving a Requested row without a sell price",
+  "holds": []
+ },
+ {
+  "id": "R16",
+  "owner": "1",
+  "status": "NEW",
+  "title": "With Require Ordering Parts off, a part taken off its PO goes straight back on order",
+  "holds": []
+ },
+ {
+  "id": "R17",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Cancelled units would show as still to come in the Open API",
+  "holds": []
+ },
+ {
+  "id": "R18",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Deleting a partly received part from the job",
+  "holds": []
+ },
+ {
+  "id": "R19",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "Quick Receive onto a work-order line",
+  "holds": []
+ },
+ {
+  "id": "R2",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "A part that is only partly ordered or partly cancelled",
+  "holds": []
+ },
+ {
+  "id": "R20",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Delete PO could remove a PO that has a vendor invoice",
+  "holds": []
+ },
+ {
+  "id": "R22",
+  "owner": "5",
+  "status": "NEW",
+  "title": "Reports would show Cost Pending instead of profit and margin",
+  "holds": []
+ },
+ {
+  "id": "R24",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "The \"N Parts Waiting\" link after a part is moved to another job",
+  "holds": []
+ },
+ {
+  "id": "R25",
+  "owner": "3",
+  "status": "NEW",
+  "title": "The Open API's part number without periods",
+  "holds": []
+ },
+ {
+  "id": "R27",
+  "owner": "5",
+  "status": "NEW",
+  "title": "Open API receiving rules",
+  "holds": []
+ },
+ {
+  "id": "R29",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Adding parts to a work order from New PO",
+  "holds": []
+ },
+ {
+  "id": "R30",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Export and Mark as Exported on Reports › QB Unexported",
+  "holds": []
+ },
+ {
+  "id": "R31",
+  "owner": "5",
+  "status": "NEW",
+  "title": "A cost edit and the sell price on Tasks",
+  "holds": []
+ },
+ {
+  "id": "R34",
+  "owner": "4",
+  "status": "NEW",
+  "title": "Freight when lines are split or moved",
+  "holds": []
+ },
+ {
+  "id": "R35",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "The Vendor column on the Purchase Orders list",
+  "holds": []
+ },
+ {
+  "id": "R4",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Deleting a work order after a part was moved to another job",
+  "holds": []
+ },
+ {
+  "id": "R37",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "Fixing a carrier invoice entered wrongly",
+  "holds": []
+ },
+ {
+  "id": "R42",
+  "owner": "3",
+  "status": "NEW",
+  "title": "What changing Vendor on Receive Parts does",
+  "holds": []
+ },
+ {
+  "id": "R5",
+  "owner": "4",
+  "status": "REWORDED",
+  "title": "Changing a core charge after receipt",
+  "holds": []
+ },
+ {
+  "id": "R43",
+  "owner": "4",
+  "status": "NEW",
+  "title": "Confirm Location Share on a held duplicate",
+  "holds": []
+ },
+ {
+  "id": "R44",
+  "owner": "4",
+  "status": "NEW",
+  "title": "Which vendor invoices offer Delete Vendor Invoice",
+  "holds": []
+ },
+ {
+  "id": "R45",
+  "owner": "1",
+  "status": "NEW",
+  "title": "+ Add Part under a phoned order with no parts yet",
+  "holds": []
+ },
+ {
+  "id": "R46",
+  "owner": "4",
+  "status": "NEW",
+  "title": "Total Cost on the Vendor Invoices list",
+  "holds": []
+ },
+ {
+  "id": "R47",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Remove Item on a job's PO line",
+  "holds": []
+ },
+ {
+  "id": "R6",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Old POs that were closed short as \"Fulfilled\"",
+  "holds": []
+ },
+ {
+  "id": "R49",
+  "owner": "2",
+  "status": "NEW",
+  "title": "Delete PO on a Draft",
+  "holds": []
+ },
+ {
+  "id": "R50",
+  "owner": "2",
+  "status": "NEW",
+  "title": "Cancelling several parts at once on PO detail",
+  "holds": []
+ },
+ {
+  "id": "R51",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "A vendor invoice cancelled as Not A Separate Vendor Invoice",
+  "holds": []
+ },
+ {
+  "id": "R52",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "A core charge would no longer be taxed on Receive",
+  "holds": []
+ },
+ {
+  "id": "R55",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "A new part number would go into the Part Library before anything is received",
+  "holds": []
+ },
+ {
+  "id": "R56",
+  "owner": "2",
+  "status": "REWORDED",
+  "title": "Telling a phoned order apart from an empty Draft in the Drafts window",
+  "holds": []
+ },
+ {
+  "id": "R57",
+  "owner": "2",
+  "status": "NEW",
+  "title": "Which Tasks tabs staff with only Part Library and Inventory rights see",
+  "holds": []
+ },
+ {
+  "id": "R58",
+  "owner": "2",
+  "status": "NEW",
+  "title": "A complete Draft that nobody ordered",
+  "holds": []
+ },
+ {
+  "id": "R59",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Which line a part goes on from a group's + Add Part",
+  "holds": []
+ },
+ {
+  "id": "R60",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Ordering onto a line the customer hasn't approved",
+  "holds": []
+ },
+ {
+  "id": "R61",
+  "owner": "2",
+  "status": "NEW",
+  "title": "Where alternate part numbers are linked",
+  "holds": []
+ },
+ {
+  "id": "R40",
+  "owner": "1",
+  "status": "NEW",
+  "title": "When the design differs from a clear PRD rule",
+  "holds": []
+ },
+ {
+  "id": "R63",
+  "owner": "2",
+  "status": "NEW",
+  "title": "An unapplied credit on Returns › Credits",
+  "holds": []
+ },
+ {
+  "id": "R65",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Is the Group By choice remembered?",
+  "holds": []
+ },
+ {
+  "id": "R66",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Wording and layout where the design and the PRD differ",
+  "holds": []
+ },
+ {
+  "id": "R67",
+  "owner": "1",
+  "status": "NEW",
+  "title": "The PO page no longer shows costs",
+  "holds": []
+ },
+ {
+  "id": "R68",
+  "owner": "3",
+  "status": "REWORDED",
+  "title": "Changing the quantity on a stock PO",
+  "holds": []
+ },
+ {
+  "id": "R69",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Changing an ordered part's quantity on the work order",
+  "holds": []
+ },
+ {
+  "id": "R70",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Closing Receive Parts after typing details",
+  "holds": []
+ },
+ {
+  "id": "R71",
+  "owner": "5",
+  "status": "NEW",
+  "title": "A received cost loses its last three decimals",
+  "holds": []
+ },
+ {
+  "id": "R9",
+  "owner": "5",
+  "status": "REWORDED",
+  "title": "Tax on QuickBooks bills",
+  "holds": []
+ },
+ {
+  "id": "R74",
+  "owner": "1",
+  "status": "REWORDED",
+  "title": "Cancelled parts on a line the customer hasn't approved",
+  "holds": []
+ },
+ {
+  "id": "R75",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Searching while parts are ticked",
+  "holds": []
+ },
+ {
+  "id": "R77",
+  "owner": "4",
+  "status": "NEW",
+  "title": "Cancelling a duplicate invoice made with Quick Receive",
+  "holds": []
+ },
+ {
+  "id": "R79",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Select all on the Receive tab with several vendors",
+  "holds": []
+ },
+ {
+  "id": "R80",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Changing the vendor of one part on a stock PO",
+  "holds": []
+ },
+ {
+  "id": "R81",
+  "owner": "1",
+  "status": "NEW",
+  "title": "A placed PO with one part still in Draft",
+  "holds": []
+ },
+ {
+  "id": "RT1",
+  "owner": "5",
+  "status": "NEW",
+  "title": "Section 2, \"Changes from today\" (Story 17)",
+  "holds": []
+ },
+ {
+  "id": "RT2",
+  "owner": "2",
+  "status": "NEW",
+  "title": "Section 2, \"Changes from today\" (Story 3)",
+  "holds": []
+ },
+ {
+  "id": "RT3",
+  "owner": "1",
+  "status": "NEW",
+  "title": "Section 2, inventory PO lines",
+  "holds": []
+ },
+ {
+  "id": "RT4",
+  "owner": "2",
+  "status": "NEW",
+  "title": "S8-R4",
+  "holds": []
+ },
+ {
+  "id": "RT5",
+  "owner": "3",
+  "status": "NEW",
+  "title": "Section 2, \"Changes from today\" (Story 6): typing the sell price",
+  "holds": []
+ },
+ {
+  "id": "RT6",
+  "owner": "3",
+  "status": "NEW",
+  "title": "Section 2, \"Changes from today\" (Story 6): choosing the bin",
+  "holds": []
+ },
+ {
+  "id": "RT7",
+  "owner": "3",
+  "status": "NEW",
+  "title": "Section 2, \"Changes from today\" (Story 6): who can change Tax",
+  "holds": []
+ },
+ {
+  "id": "RT8",
+  "owner": "3",
+  "status": "NEW",
+  "title": "Section 2, \"Changes from today\" (Story 6): one vendor at a time",
+  "holds": []
+ }
+]

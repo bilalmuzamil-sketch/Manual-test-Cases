@@ -4257,3 +4257,23 @@ His words: *"correct the midnight test (but forst check 9f the other session has
 5. The report says for each approved change: made by me, or already made by the other session.
 
 Why: on 27 Dec 2026 the other session had corrected the midnight test (C10008084) at 06:14 UTC, between my proposal and his yes.
+
+## Rule 162 — READ THE PRD'S COMMENTS FOR THE PO'S ANSWERS, AND WORK OUT WHICH STATEMENT STILL HOLDS (QA lead, 28 Dec 2026, PERMANENT)
+
+His words: *"ALso make a rule to answer see the PRD comments too specially for the answers to the question we ask to the PO. However you have to be very careful to understand if any comment becomes outdated or bypassed or ruled out by a later comment or answer/source."* He added why: the PRD itself may be locked, so the PO answers in comments instead of changing the text.
+
+1. **Where I look for an answer, every time** (before a report, a "Waiting on the PO" list, a new question, a source check and a TMS write): our question page or sheet, the PRD Review page, and **every comment on the PRD page and its child pages**: footer and inline, open, resolved, reopened and left behind (dangling), with all replies. An unchanged PRD version number says nothing about new comments.
+2. **Every comment is read in full** (119) and saved with its id, author, date and time, and the text it is attached to.
+3. **For each point, I find the statement that still holds before I use any of them:**
+   a. List every statement on that point from every source: PRD text and version, PO comments and replies, question page, PRD Review page, design, tech plan, Slack message he points to.
+   b. Date each by when that statement was **made**. An edited comment or answer counts from its last edit; a page answer from its own save time, not the page's.
+   c. The latest statement by someone who can decide it (the PO; a later PRD version) wins on what it actually says (32). It replaces only that part; the rest of an older comment stays in force.
+   d. A comment that says how it ranks ("where this differs from the PRD, follow this comment") is followed for the sources it names, and only for those made before it.
+   e. **An engineer's comment is not a PO decision.** It counts only once the PO agrees; a proposal, a question or "please confirm" settles nothing.
+   f. A resolved comment, or one whose text is gone from the PRD, may be done or dropped: I check the PRD text to see which.
+   g. Two PO statements that disagree and whose order or meaning is not clear: no guess. The tests wait and he is asked, with both sentences quoted (58, 139).
+4. **It is written down.** Each suite keeps the points in its answer ledger with the statement in force, where it was made, its date, and what it replaces ("replaced by …, date"). A replaced statement is never deleted from the ledger and never used in a test.
+5. **The tests quote the statement in force** and its source line names the comment (PRD comment, author, date). Every test built on a replaced statement is found and put on the change list, whole test (134).
+6. Before a write I read the comments and pages again; anything newer than my list stops that part of the write (59).
+
+Why: on 27 Dec 2026 at 21:59 UTC Ammar put 62 decisions for PO and Receiving in one PRD comment. The PRD stayed at version 146, and my list still showed 32 questions as open although he had answered them on 26 Dec (L-35, L-44).
