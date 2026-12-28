@@ -20,7 +20,8 @@ Fix: shopview-portal PR #595 (merge 1d00cc85, 28 Dec 08:39 UTC). Proof it is on 
 | w1 | Never-saved setting lets a customer add a card | WITHDRAWN by Stefan (84971): his note was wrong, a never-saved shop still refuses; only old records can be in that state, covered by an automated test |
 | w2 | Activity entries with the person's name | PASS: Stefan read Audit Logs (84971); the shop's tries show Uma UsShop, Pia's show Pia |
 
-Side note, NOT raised (ask QA lead): the refusal message shows at the very top of the page. With several saved cards, a customer clicking the lower location's button doesn't see it (measured 264 px above the visible area at a 760 px high window). Old page behaviour, not this fix.
+Side note, RAISED as SV-15087 on the QA lead's yes (28 Dec): the refusal message shows at the very top of the page. With several saved cards, a customer clicking the lower location's button doesn't see it (measured 264 px above the visible area at a 760 px high window). Old page behaviour, not this fix.
 Data left: Hal is now also a contact of ZZAUTOTEST SV12577 US P (login name shows "Hal TwoShops"). Pia's test cards were cleared and re-added for the film.
 Annotation check: 5 marks, 5 review crops viewed, all clean. Film 42.6 s -> 26.6 s, 16.0 s idle removed; email blurred on Stripe's page.
 My slip: running set14.mjs with a word other than on/off switched cards OFF at ZZ US California for a few minutes; put back on, and the script now accepts only on/off.
+SV-15087 measurements (5 cards, 2 of 2 each): hidden at 1366x650 and 390x664; visible at 1440x700, 1440x800, 1440x900, 1920x1080, 390x844. 7 cards at 1440x760: hidden. Production not possible: our shop there can't take card payments (locationCanTakePayments false).

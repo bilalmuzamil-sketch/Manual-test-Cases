@@ -6863,3 +6863,4 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - **Same jobs on staging and production in under a minute:** `build/sv14735-bill-to-capitals-2026-12-28/scripts/seed.py staging|prod`.
 - **Film a small field:** record at 1280x800, crop to 800x500 with ffmpeg and scale back, then `finish_recording.py`; move the caption into the crop.
 - **Post to Jira with the saved token:** `build/testing-tools/jira_post_token.py <KEY> <comment.txt> <staging build> <files...>` (build check, uploads, posts, reads back).
+- **Powertools test plans:** the key is an environment network secret, so plain `curl https://powertools.shopview.com/api/v1/test-plans/<uuid>` works with no header. Deposit on a work order by API: `POST /api/deposits {work_order_id, amount, payment_method:'CASH', deposit_date}` (locks Bill To).
