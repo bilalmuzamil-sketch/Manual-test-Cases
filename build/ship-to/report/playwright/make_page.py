@@ -6,7 +6,7 @@ def r(a, b, n=1):
     assert s.count(a) >= 1, a[:80]; s = s.replace(a, b)
 r('Bill To', 'Ship To')
 r('What the percentage means: <b>this share of the tests has been tested and verified to run successfully in the nightly cloud run, both without a screen and with the browser on screen.</b> A test counts only when (1) it passed in a whole run with the browser on screen, (2) it passed in a whole run without a screen, (3) both runs were of the tests exactly as they will be handed over (a test run before its last change, or before a change to the shared code, does not count), and (4) it has not failed in any such run. A test that has failed even once on the final tests is not counted until it is fixed and passes both runs again.',
-  'What the percentage means: <b>this share of the tests is proved steady.</b> A test counts only when it passed two whole runs without a screen and two whole runs with the browser on screen, all four after its last change, and never failed since. A test that failed once is not counted until its cause is found, fixed, and it passes all four again.')
+  'What the percentage means: <b>this share of the tests is proved steady.</b> A test counts only when it passed two runs without a screen and two whole runs with the browser on screen, all four after its last change, and never failed since. Run 3 goes only through the tests that were added or repaired since Run 1, twice, so that they too get two runs without a screen. A test that failed once is not counted until its cause is found, fixed, and it passes all four again.')
 r('Passed a whole run on screen and a whole run without a screen, on the final tests, and never failed on them.', 'Passed two runs without a screen and two with the browser on screen since its last change, and never failed since.')
 r('<div class="l">Half proved</div><div class="s">Passed on the final tests in one of the two ways; waiting for the other run.</div>', '<div class="l">Partly proved</div><div class="s">Passed every run so far, but not all four yet.</div>')
 r('Has not run since the tests last changed; the runs in the queue will reach it.', 'Has not run since it last changed; the next run will reach it.')
@@ -64,7 +64,7 @@ r('  <section class="card big" id="overall" data-embeddable>', '''  <section cla
       <div class="kpi k-pass"><div class="n" data-draw="p-pass" data-source="progress" data-field="passed" data-row="0">—</div><div class="l">Passed in this run</div></div>
       <div class="kpi k-fail"><div class="n" data-draw="p-fail" data-source="progress" data-field="failed" data-row="0">—</div><div class="l">Failed in this run</div></div>
       <div class="kpi k-todo"><div class="n" data-draw="p-end" data-source="progress" data-field="run_end" data-row="0">—</div><div class="l">This run should end about</div></div>
-      <div class="kpi k-todo"><div class="n" data-draw="p-all" data-source="progress" data-field="all_end" data-row="0">—</div><div class="l">All four runs should end about</div></div>
+      <div class="kpi k-todo"><div class="n" data-draw="p-all" data-source="progress" data-field="all_end" data-row="0">—</div><div class="l">All runs should end about</div></div>
     </div>
     <h3>Every update, newest first</h3>
     <p class="sub">Updated about every 20 minutes while the runs go on. Times are in your own time zone.</p>
