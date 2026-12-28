@@ -103,23 +103,40 @@ export function startRelay(): Promise<string> {
     if (!via) { reject(new Error('relay needs HTTPS_PROXY')); return; }
     const ca = [...tls.rootCertificates, ...(caFile ? [fs.readFileSync(caFile)] : [])];
     const agent = new TunnelAgent(via, ca);
+    const fresh = new TunnelAgent(via, ca); fresh.maxFreeSockets = 0;   // never keeps a connection: every second try gets a new one
     const { key, cert } = throwawayCert();
 
     const inner = https.createServer({ key, cert }, (req, res) => {
       const host = req.headers.host || '';
       const headers: Record<string, any> = {};
       for (const [k, v] of Object.entries(req.headers)) if (!HOP.has(k.toLowerCase())) headers[k] = v;
-      const up = https.request({ host: host.split(':')[0], port: Number(host.split(':')[1] || 443),
-        method: req.method, path: req.url, headers, agent }, (r) => {
-        const out: Record<string, any> = {};
-        for (const [k, v] of Object.entries(r.headers)) if (!HOP.has(k.toLowerCase())) out[k] = v;
-        res.writeHead(r.statusCode || 502, out);
-        r.pipe(res);
-      });
-      up.on('error', (e) => {
-        try { res.writeHead(502, { 'content-type': 'text/plain' }); res.end(`relay: ${e.message}`); } catch { /* gone */ }
-      });
-      req.pipe(up);
+      const what = `${req.method} ${host}${(req.url || '').split('?')[0].replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, '<id>')}`;
+      const ask = (again: boolean) => {
+        const up = https.request({ host: host.split(':')[0], port: Number(host.split(':')[1] || 443),
+          method: req.method, path: req.url, headers, agent: again ? fresh : agent }, (r) => {
+          clearTimeout(quiet);
+          const out: Record<string, any> = {};
+          for (const [k, v] of Object.entries(r.headers)) if (!HOP.has(k.toLowerCase())) out[k] = v;
+          res.writeHead(r.statusCode || 502, out);
+          // 28 Dec 2026: an answer that is cut half-way must end on the browser's side too; before, the page waited for the rest for ever
+          r.on('aborted', () => res.destroy()); r.on('error', () => res.destroy());
+          r.pipe(res);
+        });
+        // a connection that died without a word: a question without changes (GET) is asked once more on a new connection
+        const quiet = setTimeout(() => {
+          if (again || req.method !== 'GET' || res.headersSent) return;
+          console.log(`RELAY: no answer in 25 s, asked again on a new connection: ${what}`);
+          up.removeAllListeners('error'); up.on('error', () => {}); up.destroy(); ask(true);
+        }, 25000);
+        up.on('error', (e) => {
+          clearTimeout(quiet);
+          if (res.headersSent) { res.destroy(); return; }
+          try { res.writeHead(502, { 'content-type': 'text/plain' }); res.end(`relay: ${e.message}`); } catch { /* gone */ }
+        });
+        res.on('close', () => clearTimeout(quiet));
+        if (again) up.end(); else req.pipe(up);
+      };
+      ask(false);
     });
     inner.on('clientError', () => {});
 
