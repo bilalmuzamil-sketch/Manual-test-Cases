@@ -1,0 +1,778 @@
+[
+ {
+  "id": "R96",
+  "statements": [
+   {
+    "text": "Unpaid vendor invoice in an open period: the cost changes in place, with no separate credit (S13-R61).",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-81",
+     "PR-INV-048"
+    ],
+    "note": "PR-S13-81 step 4 (no linked credit), PR-INV-048 steps 5 and 7 (stock stays 4, Avg Cost follows)."
+   },
+   {
+    "text": "Paid, partly paid or in a closed period: it saves a linked credit for $1.00, plus its tax. Staff can type the vendor's own credit memo number (S13-R16).",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-01",
+     "PR-S9-41",
+     "PR-S13-105"
+    ],
+    "note": "Paid with tax and own number: new test. Partly paid is corrected like paid: PR-S9-41 step 8."
+   },
+   {
+    "text": "Stock stays at 12, and Avg Cost follows.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-01"
+    ],
+    "note": ""
+   },
+   {
+    "text": "In a closed period, it first waits for Confirm Correction where S9-R13 applies, and Avg Cost changes then.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S9-42",
+     "PR-S9-43",
+     "PR-S13-108"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If the vendor lowers the price of only some units on a line, staff lower the line's unit cost until the total drops by the vendor's credit.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-01"
+    ],
+    "note": "2 of 4 units, $0.50 each: 4 × $9.75 = $39.00, $1.00 lower."
+   },
+   {
+    "text": "Create Credit still takes parts out of stock, as today. It is for parts that went back and have no return yet",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S7-10",
+     "PR-S7-07",
+     "PR-F5-4-31",
+     "PR-F6-3-57",
+     "PR-F8-3-02"
+    ],
+    "note": "Two live tests used a price-only credit made with Create Credit, one set it up in its preconditions; the stock effect itself was not tested, so a new test does that."
+   },
+   {
+    "text": "A credit recorded on an existing return, from Returns, doesn't take stock off again",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S7-10"
+    ],
+    "note": "PR-S7-10 is rewritten to prove exactly this."
+   },
+   {
+    "text": "and for freight, vendor charges and discounts (questions 55 and 147), which move no stock.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-14",
+     "PR-F8-3-16",
+     "PR-F6-3-30"
+    ],
+    "note": "Vendor charge: PR-F6-3-30 step 10. Freight and discount: checked at the end of the two new tax tests."
+   }
+  ]
+ },
+ {
+  "id": "R97",
+  "statements": [
+   {
+    "text": "the part's cost on the job changes too, even when the job is invoiced, paid or closed.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-03",
+     "PR-F8-3-04",
+     "PR-F8-3-06",
+     "PR-S13-102",
+     "PR-S9-38"
+    ],
+    "note": "Invoiced: new and PR-S13-102 step 5. Paid: new part sale test. Closed: new Internal work order test."
+   },
+   {
+    "text": "It works the same on work orders and part sales.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-04"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the part's cost becomes $93.00 and its profit goes from $40.00 to $27.00, on the job and in the profit reports.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-03",
+     "PR-F8-3-28"
+    ],
+    "note": "$120.00 − $93.00 = $27.00, 22.5%."
+   },
+   {
+    "text": "The $120.00 sell price, the customer's invoice and its payments don't change.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-03",
+     "PR-F8-3-04",
+     "PR-S13-102",
+     "PR-S17-20",
+     "PR-S18-27"
+    ],
+    "note": ""
+   },
+   {
+    "text": "It is the same if the vendor invoice is paid: the $13.00 goes on the linked additional invoice.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-102"
+    ],
+    "note": "Step 4: \"PR-S13-102-INV-A1\" for $13.00."
+   },
+   {
+    "text": "A correction waiting for Confirm Correction changes the job only once it is confirmed.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-05"
+    ],
+    "note": ""
+   },
+   {
+    "text": "S9-R30 is about receiving [...] stay as they are.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F6-1-15",
+     "PR-F6-1-16",
+     "PR-F6-1-17",
+     "PR-S9-32"
+    ],
+    "note": ""
+   },
+   {
+    "text": "S13-R59 is about deleting or crediting in full. Both stay as they are.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-140",
+     "PR-F6-1-20"
+    ],
+    "note": ""
+   },
+   {
+    "text": "US and Canada",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S17-20",
+     "PR-S18-27"
+    ],
+    "note": "The job's cost is ShopView's own figure and nothing new goes to the books, so the country can't change it. What is sent for the correction is in PR-F5-5-36 to PR-F5-5-39 (Canada and US)."
+   }
+  ]
+ },
+ {
+  "id": "R104",
+  "statements": [
+   {
+    "text": "Price: the cost billed on that line, not Avg Cost. Staff can change it, as today.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-07",
+     "PR-F8-3-08"
+    ],
+    "note": "Billed $10.00, Avg Cost $8.00."
+   },
+   {
+    "text": "Quantity: what isn't returned or credited yet on that line. This is also the most they can enter, and they can lower it.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S7-07",
+     "PR-S7-11",
+     "PR-S7-10",
+     "PR-F5-4-31",
+     "PR-F6-3-57",
+     "PR-F8-3-07",
+     "PR-F8-3-08",
+     "PR-F8-3-09"
+    ],
+    "note": "Four live tests typed an amount as if the row started empty or at 1."
+   },
+   {
+    "text": "If the line was corrected, both use the corrected figures.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-10"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A line with nothing left can't be chosen.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-09"
+    ],
+    "note": ""
+   },
+   {
+    "text": "2 filters billed at $10.00 fill in as 2 at $10.00, so $20.00.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-07",
+     "PR-F8-3-08"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Above the limit, nothing saves and Quantity shows \"Only [N] left to return or credit on this line.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-07",
+     "PR-F8-3-08",
+     "PR-F8-3-09",
+     "PR-F8-3-11",
+     "PR-F8-3-12"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A line staff don't choose isn't returned or credited.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-11"
+    ],
+    "note": "The belt."
+   },
+   {
+    "text": "If the same part is on two lines, both can be chosen, each with its own cost and limit.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-11"
+    ],
+    "note": "Seen on both pages, saved with Create Return."
+   },
+   {
+    "text": "A core row works the same way, with its billed core charge.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-12"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Create Return and Create Credit started from Returns stay as today.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-13"
+    ],
+    "note": "The question only says \"we read in the code that it starts the same way\" for Create Return: see NOTES-3.md."
+   }
+  ]
+ },
+ {
+  "id": "R105",
+  "statements": [
+   {
+    "text": "Tax is filled in from the part rows only, including their cores.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-15",
+     "PR-F8-3-12"
+    ],
+    "note": "Core: 10% × 2 × $50.00 = $10.00."
+   },
+   {
+    "text": "Freight, vendor charge and discount rows don't change it.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-14",
+     "PR-F8-3-15",
+     "PR-F8-3-16"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A $10.00 freight credit alone fills in $0.00 of tax, so the total is $10.00.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-14"
+    ],
+    "note": ""
+   },
+   {
+    "text": "$5.00 of parts plus $10.00 of freight fills in $0.50 of tax, so the total is $15.50.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-15"
+    ],
+    "note": "Step 4."
+   },
+   {
+    "text": "Staff can still type the tax, as today, if the vendor's credit shows a different amount.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-15"
+    ],
+    "note": "Step 6."
+   },
+   {
+    "text": "US and Canada",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-5-38",
+     "PR-F5-5-39"
+    ],
+    "note": "The tax filled in comes from the vendor's rate in ShopView, in every country. What is then sent with a vendor credit is tested for Canada and the US in these two."
+   }
+  ]
+ },
+ {
+  "id": "R107",
+  "statements": [
+   {
+    "text": "While 88421-A1 exists, Delete Vendor Invoice isn't in the ⋮ menu of 88421, even when 88421 is unpaid again.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-17"
+    ],
+    "note": ""
+   },
+   {
+    "text": "It isn't offered on 88421-A1 either (S13-R56).",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-4-32"
+    ],
+    "note": "Step 3."
+   },
+   {
+    "text": "they set every line's Qty Received to 0, and any freight and vendor charges to $0.00. The stock comes off and the parts go back to Receive.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-18",
+     "PR-S13-99"
+    ],
+    "note": "PR-S13-99 (wrong vendor on a paid invoice) gets the same two steps for the freight and the charge."
+   },
+   {
+    "text": "88421 becomes $0.00, and the $20.00 on 88421-A1 is saved as a linked credit, suggested as 88421-C1.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-18"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If 88421-A1 is unpaid, staff settle it and 88421-C1 with a $0.00 vendor payment, as today.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-19",
+     "PR-INV-060"
+    ],
+    "note": "PR-INV-060 shows the $0.00 payment for an ordinary credit, with QuickBooks."
+   },
+   {
+    "text": "If it is paid, the credit stays open on Returns › Credits.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-20"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "R108",
+  "statements": [
+   {
+    "text": "Edit Vendor Invoice opens with the corrected figures, and each new correction covers only the new difference.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S13-86",
+     "PR-F8-3-21"
+    ],
+    "note": ""
+   },
+   {
+    "text": "When staff set it to 0, a second credit saves for $200.00, suggested as 88421-C2.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-21"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The two credits add up to $400.00, the full amount of 88421, and never more.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-21"
+    ],
+    "note": ""
+   },
+   {
+    "text": "One radiator comes off stock or the job this time, not two.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-21",
+     "PR-F8-3-49"
+    ],
+    "note": "Stock and job each have a test."
+   },
+   {
+    "text": "If the first correction was an additional vendor invoice, the page starts from the higher figures.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S13-86"
+    ],
+    "note": "Cost $105.00, then $115.00 gives $10.00."
+   },
+   {
+    "text": "The saved vendor invoice itself doesn't change. Its page lists 88421-C1 and 88421-C2.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-21"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "R110",
+  "statements": [
+   {
+    "text": "Qty Received can't go below the quantity already sent back on that line, with Create Return",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-22"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Create Credit",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-23"
+    ],
+    "note": ""
+   },
+   {
+    "text": "or a return from the work order.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-24"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If staff type 0, nothing saves and this shows under Qty Received: \"[N] already sent back. Qty Received can't be lower than that.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-22",
+     "PR-F8-3-23",
+     "PR-F8-3-24",
+     "PR-F8-3-27"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A linked credit from an earlier correction, such as 88421-C1 in question 108, doesn't count as sent back.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-21",
+     "PR-F8-3-49"
+    ],
+    "note": "1 was already credited by -C1, and 0 still saves."
+   },
+   {
+    "text": "A credit for only freight or a vendor charge doesn't count either.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-25"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If the return's credit isn't posted yet, staff can cancel the return first [...] then enter 0.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-26"
+    ],
+    "note": ""
+   },
+   {
+    "text": "staff set this line to 1, and any other line to 0 or its own lowest quantity. They also take off any freight and vendor charges not credited yet.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-27",
+     "PR-S13-99"
+    ],
+    "note": "PR-S13-99 now takes the freight and the charge off in its own steps."
+   },
+   {
+    "text": "The linked credit covers the other 3, and the fourth is already credited. The 3 go back to Receive, to be received under the right vendor (S13-R60).",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-27",
+     "PR-F6-1-20"
+    ],
+    "note": "Receiving under the right vendor: PR-F6-1-20."
+   }
+  ]
+ },
+ {
+  "id": "R111",
+  "statements": [
+   {
+    "text": "Once the job is invoiced, paid or closed, the shares stay as they were on the customer's invoice.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-28"
+    ],
+    "note": "Invoiced and paid."
+   },
+   {
+    "text": "Typing a missing cost [...] later doesn't move them.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-29"
+    ],
+    "note": ""
+   },
+   {
+    "text": "they still show $100.00 each after one cost is corrected to $30.00. The line stays at $300.00, with $100.00 for labor. Only that part's cost and profit change.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-28"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Before the job is invoiced, the shares follow the costs, as in question 150",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-5-02"
+    ],
+    "note": "Step 8. PR-F5-1-13 shows the same on Tasks and stays on HOLD for SV-14295."
+   },
+   {
+    "text": "If staff reverse the invoice, they follow the costs again.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-30"
+    ],
+    "note": "$200.00 × 30/40 = $150.00 and × 10/40 = $50.00."
+   }
+  ]
+ },
+ {
+  "id": "R118",
+  "statements": [
+   {
+    "text": "Beside its Unapplied or Applied marker, staff see \"The vendor credit could not be sent to Accounting Hub.\" with Retry under it and no badge.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-31",
+     "PR-F8-3-37"
+    ],
+    "note": "Unapplied and Applied each have a test."
+   },
+   {
+    "text": "After Retry works, staff see \"Vendor credit [number] was sent to Accounting Hub.\" [...] and the failure message and Retry go.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-32"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If it fails again, both stay.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-32"
+    ],
+    "note": "Step 3."
+   },
+   {
+    "text": "Retry needs See Financial Data and Vendor and order management › Create & Edit at that location. Other staff see the message but not the button.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-33",
+     "PR-F8-3-34"
+    ],
+    "note": "One test for each missing right."
+   },
+   {
+    "text": "This is the same for every vendor credit, including one from a return.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-35"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The original vendor invoice doesn't show the credit's problem.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-31"
+    ],
+    "note": "Page in step 4, list row in step 6."
+   },
+   {
+    "text": "An additional vendor invoice has its own row on Vendor Invoices, so its problem shows there.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-36"
+    ],
+    "note": "The message for a vendor invoice is the one PR-F5-1-50 already uses."
+   },
+   {
+    "text": "The message after saving stays \"Correction 88421-C1 saved.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-31"
+    ],
+    "note": ""
+   },
+   {
+    "text": "US and Canada",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F6-3-41"
+    ],
+    "note": "This is Accounting Hub only, not QuickBooks. The QuickBooks side is question 148 and has its own tests."
+   }
+  ]
+ },
+ {
+  "id": "t15",
+  "statements": [
+   {
+    "text": "At a US QuickBooks company, when only the tax of a paid vendor invoice changes [...] Tax goes up: \"Saving creates additional vendor invoice [number].\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-38"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Tax goes down: \"Saving creates vendor credit [number].\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-38"
+    ],
+    "note": ""
+   },
+   {
+    "text": "nothing is sent in that case.",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F5-5-40",
+     "PR-F6-3-02"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If a cost, quantity, freight or vendor charge changes too, the full message with \"and sends it to QuickBooks\" shows.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-39"
+    ],
+    "note": "Each of the four is tried."
+   },
+   {
+    "text": "Accounting Hub shops [...] keep today's PRD messages.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-41",
+     "PR-S13-107"
+    ],
+    "note": "PR-S13-107 covers the message on an unpaid vendor invoice, the new test the tax-only change on a paid one."
+   },
+   {
+    "text": "QuickBooks companies outside the US keep today's PRD messages.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-40",
+     "PR-S13-105"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q155",
+  "statements": [
+   {
+    "text": "The row shows the known amount with \"Cost Pending\" beside it, the same as the report's total (question 53).",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-42",
+     "PR-F5-5-23"
+    ],
+    "note": "Total: PR-F5-5-23."
+   },
+   {
+    "text": "Cost, profit and margin leave out only the parts with no known cost. Revenue counts everything.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-42",
+     "PR-F8-3-47",
+     "PR-F8-3-44"
+    ],
+    "note": ""
+   },
+   {
+    "text": "In Sales By Customer, that profit is in the Parts Margin and Margin columns.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-42"
+    ],
+    "note": ""
+   },
+   {
+    "text": "$100.00 of $300.00, so 33.3%, with \"Cost Pending\" beside it.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-42"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This applies to every report row that adds up several parts.",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-3-43",
+     "PR-F8-3-44",
+     "PR-F8-3-45",
+     "PR-F8-3-46",
+     "PR-F8-3-47",
+     "PR-F8-3-48"
+    ],
+    "note": "One test for each report with such rows. Parts Velocity and Inventory Value: see NOTES-3.md."
+   },
+   {
+    "text": "If none of its parts has a known cost, the columns for parts only, such as Parts Margin, show just \"Cost Pending\".",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F5-5-24",
+     "PR-F5-5-25",
+     "PR-F5-5-26",
+     "PR-F5-5-27",
+     "PR-F5-5-28",
+     "PR-F5-5-31",
+     "PR-F6-3-04"
+    ],
+    "note": "The last four are already right and stay as they are."
+   },
+   {
+    "text": "A column that also includes labor, such as Margin, keeps the labor amount with \"Cost Pending\" beside it.",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F5-5-24",
+     "PR-F5-5-25",
+     "PR-F5-5-26"
+    ],
+    "note": "The three live tests expected only \"Cost Pending\" in those columns."
+   }
+  ]
+ }
+]

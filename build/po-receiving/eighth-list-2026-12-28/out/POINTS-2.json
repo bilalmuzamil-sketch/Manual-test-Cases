@@ -1,0 +1,694 @@
+[
+ {
+  "id": "R100",
+  "statements": [
+   {
+    "text": "Staff delete the payment, so invoice 88210 is unpaid again",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-01",
+     "PR-F8-2-02"
+    ],
+    "note": "steps 1-7"
+   },
+   {
+    "text": "They receive the pads on it with Continue Receiving (S13-N3)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-01",
+     "PR-F8-2-02"
+    ],
+    "note": ""
+   },
+   {
+    "text": "then pay it again for the new total",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-01",
+     "PR-F8-2-02"
+    ],
+    "note": "$60.00 + 2 × $30.00 = $120.00"
+   },
+   {
+    "text": "The pads' stock or job cost is added then",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-01",
+     "PR-F8-2-02"
+    ],
+    "note": "stock in 01, job cost in 02"
+   },
+   {
+    "text": "If that payment also covered other vendor invoices, those open again too, and staff pay them again",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-02"
+    ],
+    "note": ""
+   },
+   {
+    "text": "a different part can't be received while the invoice is paid",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-15",
+     "PR-S13-20"
+    ],
+    "note": "PR-S13-15 step 8, PR-S13-20 step 3"
+   },
+   {
+    "text": "If ... the invoice's period is closed, the pads can't be received on 88210 in this release",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-03",
+     "PR-S13-138"
+    ],
+    "note": "Accounting Hub closed month in 03. PR-S13-138 already covers the QuickBooks closing date"
+   },
+   {
+    "text": "If the payment can't be deleted ... the pads can't be received",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-20"
+    ],
+    "note": "The invoice then stays paid, and Continue Receiving is not in the menu (step 3). The way round is the same as in 03 and 04"
+   },
+   {
+    "text": "Staff cancel them on the PO (S5-R5): For stock, they add the quantity by hand in Inventory, as today",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-03"
+    ],
+    "note": ""
+   },
+   {
+    "text": "For a job, they untick \"The job still needs this 1\" ..., add the quantity by hand in Inventory, then add the pads to the job from stock",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-04"
+    ],
+    "note": ""
+   },
+   {
+    "text": "On an invoiced, paid or closed job, that box can't be cleared (S5-R6)",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S5-14",
+     "PR-F8-2-05",
+     "PR-F8-2-06"
+    ],
+    "note": "Paid job: PR-S5-14 step 2. Invoiced and closed: new"
+   },
+   {
+    "text": "so staff first reverse the invoice or reopen the job, as today",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-05",
+     "PR-F8-2-06"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Staff don't add -1 or -2 to the number",
+    "verdict": "NOT-BY-HAND",
+    "tests": [],
+    "note": "Guidance for staff. ShopView does not block such a number, and no source says it should"
+   }
+  ]
+ },
+ {
+  "id": "R109",
+  "statements": [
+   {
+    "text": "Received for stock with New PO ... the 4 count as AB-123, so stock becomes 9",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-07"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Add Part on a PO",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-08"
+    ],
+    "note": ""
+   },
+   {
+    "text": "or Quick Receive",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S14-27",
+     "PR-F8-2-09"
+    ],
+    "note": "PR-S14-27 steps 13-15"
+   },
+   {
+    "text": "No second part is created (S14-N2)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-07",
+     "PR-F8-2-08",
+     "PR-F8-2-09"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The PO and the vendor invoice keep AB-456",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-07",
+     "PR-F8-2-08",
+     "PR-F8-2-09"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Last received number shows AB-456",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S14-27",
+     "PR-F8-2-07",
+     "PR-F8-2-08"
+    ],
+    "note": "PR-S14-27 step 15 for Quick Receive"
+   },
+   {
+    "text": "Add Part for Inventory, on Tasks ... is refused ... \"AB-123 already exists at this location.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-10"
+    ],
+    "note": ""
+   },
+   {
+    "text": "or on the Inventory page, is refused",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-11"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The import ... AB-456 means AB-123, and neither creates a second part",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-12"
+    ],
+    "note": "The quantity an import row sets is not claimed, see NOTES"
+   },
+   {
+    "text": "The Open API ... AB-456 means AB-123",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-13"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "R113",
+  "statements": [
+   {
+    "text": "Edmonton's duplicate hold clears by itself ... when Calgary deletes its invoice",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-14"
+    ],
+    "note": ""
+   },
+   {
+    "text": "or corrects its number",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-15"
+    ],
+    "note": ""
+   },
+   {
+    "text": "or vendor",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-16"
+    ],
+    "note": ""
+   },
+   {
+    "text": "\"Duplicate invoice number hold cleared. No other location uses this number now.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-14",
+     "PR-F8-2-15",
+     "PR-F8-2-16"
+    ],
+    "note": ""
+   },
+   {
+    "text": "It doesn't show details of Calgary's invoice",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-14",
+     "PR-F8-2-15",
+     "PR-F8-2-16"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If a third location still has Napa 123, the hold stays",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-17"
+    ],
+    "note": ""
+   },
+   {
+    "text": "only the duplicate reason goes and the badge stays",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-18"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Otherwise the invoice goes to accounting as usual",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-19",
+     "PR-F8-2-20",
+     "PR-F8-2-21"
+    ],
+    "note": "US QuickBooks, Canada QuickBooks, Accounting Hub"
+   }
+  ]
+ },
+ {
+  "id": "R114",
+  "statements": [
+   {
+    "text": "The receipt and its stock save, and Edmonton's new vendor invoice is held as a possible duplicate. The call succeeds",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-22"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the vendor invoice API shows the invoice with its hold status (S19-R9)",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-22",
+     "PR-S19-08"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Staff clear the hold in ShopView",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-22"
+    ],
+    "note": ""
+   },
+   {
+    "text": "A repeated number is refused only when the same vendor and number are already saved at the same location",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S19-04"
+    ],
+    "note": "step 2"
+   },
+   {
+    "text": "The message then names that vendor invoice and Continue Receiving in ShopView",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S19-04"
+    ],
+    "note": "step 2"
+   },
+   {
+    "text": "If the two locations are on different books, the receipt saves with no duplicate hold",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-23"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "R115",
+  "statements": [
+   {
+    "text": "A location with no connection is compared with every location in the same organization, connected or not",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-24",
+     "PR-F8-2-25"
+    ],
+    "note": "Both unconnected: PR-S13-44 step 7, PR-F6-2-26 step 8"
+   },
+   {
+    "text": "held at whichever location receives it second",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-24",
+     "PR-F8-2-25"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Two connected locations are compared only when they share the same Accounting Hub workspace or QuickBooks company",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F6-2-27",
+     "PR-S17-12"
+    ],
+    "note": "PR-F6-2-27 step 7, PR-S17-12 step 4"
+   },
+   {
+    "text": "If each is connected to a different one, they aren't compared",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-C-15",
+     "PR-F8-2-26"
+    ],
+    "note": "Two QuickBooks companies: PR-TP-C-15 step 9. QuickBooks and Accounting Hub: new"
+   },
+   {
+    "text": "Locations in different organizations are never compared",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F6-2-28"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The same locations are compared when staff change a saved vendor invoice's number or vendor, but then a match is blocked, not held",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-27",
+     "PR-F8-2-28",
+     "PR-F8-2-29"
+    ],
+    "note": "Both unconnected: PR-F5-4-24 step 5, PR-F5-4-25 step 5"
+   }
+  ]
+ },
+ {
+  "id": "R116",
+  "statements": [
+   {
+    "text": "corrected from 5 to 4, the job goes back to 4 filters at $8.00, $32.00",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-30"
+    ],
+    "note": "4 × $8.00"
+   },
+   {
+    "text": "The PO shows Ordered 4 and Received 4, and nothing waits on Receive",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-30"
+    ],
+    "note": ""
+   },
+   {
+    "text": "the same if the vendor invoice is paid and the correction saves as a linked credit",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-31"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If staff correct 5 to 3, the job keeps 4 and 1 goes back to Receive",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-32"
+    ],
+    "note": ""
+   },
+   {
+    "text": "If the vendor invoice is deleted, the job also goes back to 4, and only those 4 go back to Receive",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-33"
+    ],
+    "note": ""
+   },
+   {
+    "text": "On an invoiced, paid or closed job, the quantity and price on the job don't change, and the extra still doesn't go to Receive",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-34",
+     "PR-F8-2-35"
+    ],
+    "note": "Invoiced job, for a correction and for a deletion. Paid and closed follow the same rule"
+   },
+   {
+    "text": "If the fifth filter really arrived ... staff return it",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-F6-2-15"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t12",
+  "statements": [
+   {
+    "text": "\"... can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" under Vendor Invoice #",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S13-15",
+     "PR-S13-16",
+     "PR-S6-29",
+     "PR-S9-54"
+    ],
+    "note": ""
+   },
+   {
+    "text": "in the tooltip on the disabled Receive Parts button",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S13-15",
+     "PR-S6-29",
+     "PR-S9-54"
+    ],
+    "note": ""
+   },
+   {
+    "text": "on the bulk receive page",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-S13-17"
+    ],
+    "note": ""
+   },
+   {
+    "text": "in Quick Receive",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F5-3-15"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Everyone sees the same message",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-36"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Raising Qty Received needs See Financial Data and Vendor and order management › Create & Edit",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-67",
+     "PR-S13-90",
+     "PR-S13-91",
+     "PR-TP-C-10"
+    ],
+    "note": "Refused without the rights in the first three, allowed in PR-TP-C-10"
+   },
+   {
+    "text": "The message doesn't cover a different part billed on that invoice. For that, staff follow question 100",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S13-15",
+     "PR-F8-2-01"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "t14",
+  "statements": [
+   {
+    "text": "Tax: changing it on a receipt needs See Financial Data and ... Create & Edit",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-52",
+     "PR-F6-3-61"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Staff with See Financial Data only see it locked",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-54"
+    ],
+    "note": ""
+   },
+   {
+    "text": "staff without it don't see it",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-53"
+    ],
+    "note": ""
+   },
+   {
+    "text": "on Receive Parts, staff choose the bin when a stock part has more than one. It starts on the default bin",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-40"
+    ],
+    "note": ""
+   },
+   {
+    "text": "The bulk receive page and Quick Receive use the default bin, with no choice",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-TP-B-07",
+     "PR-F6-2-20"
+    ],
+    "note": ""
+   },
+   {
+    "text": "Receive Parts handles one vendor, also from a work order",
+    "verdict": "COVERED",
+    "tests": [
+     "PR-S6-01",
+     "PR-F5-3-06",
+     "PR-S6-32",
+     "PR-F5-2-15"
+    ],
+    "note": ""
+   }
+  ]
+ },
+ {
+  "id": "Q153",
+  "statements": [
+   {
+    "text": "a part with no part number has a box in its row, and staff type the number there",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F6-2-03",
+     "PR-F8-2-37",
+     "PR-F8-2-38"
+    ],
+    "note": ""
+   },
+   {
+    "text": "This covers work order, part sale and stock lines",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F6-2-03",
+     "PR-F8-2-37",
+     "PR-F8-2-38"
+    ],
+    "note": "Stock: PR-F6-2-03, job: 37, part sale: 38"
+   },
+   {
+    "text": "the number is saved on the PO line. For a job's part, it is saved on the job too",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-37",
+     "PR-F8-2-38",
+     "PR-F6-2-03"
+    ],
+    "note": ""
+   },
+   {
+    "text": "While a ticked part has no number, the save button is disabled with the tooltip \"Enter a part number for every ticked part.\"",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F6-2-03",
+     "PR-F8-2-37",
+     "PR-F8-2-38"
+    ],
+    "note": "step 6"
+   },
+   {
+    "text": "An unticked part doesn't block saving",
+    "verdict": "CHANGE",
+    "tests": [
+     "PR-F6-2-03"
+    ],
+    "note": "steps 8, 9 and 11"
+   }
+  ]
+ },
+ {
+  "id": "Q154",
+  "statements": [
+   {
+    "text": "a ticked part with quantity 0 or an empty quantity can't be saved ... tooltip \"Quantity must be above 0.\"",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-39"
+    ],
+    "note": "Receive Parts: PR-F6-2-04, Continue Receiving: PR-F6-2-05"
+   },
+   {
+    "text": "It shows after the other messages",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-39"
+    ],
+    "note": "step 6"
+   },
+   {
+    "text": "An unticked part stays on order and doesn't block saving",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-39"
+    ],
+    "note": ""
+   },
+   {
+    "text": "applies to Receive this PO on that PO and to Receive selected",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-40"
+    ],
+    "note": ""
+   },
+   {
+    "text": "It doesn't block Receive this PO on the other Napa PO",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-40"
+    ],
+    "note": ""
+   },
+   {
+    "text": "unless both have the same invoice number, because those save together",
+    "verdict": "NEW",
+    "tests": [
+     "PR-F8-2-41"
+    ],
+    "note": ""
+   }
+  ]
+ }
+]

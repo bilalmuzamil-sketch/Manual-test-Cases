@@ -1,0 +1,5371 @@
+[
+ {
+  "key": "PR-F8-2-01",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "Deleting the payment lets a part that came later join its vendor invoice",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View', 'Invoicing & payments → Create & Edit', 'Invoicing & payments → Delete', 'See AP / AR Data' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-01 Napa\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-F8-2-01 Pads\", with 0 in stock.",
+   "Have a placed inventory PO for \"PR-F8-2-01 Napa\" with \"PR-F8-2-01 Rotor\" (quantity 1, cost $60.00) and \"PR-F8-2-01 Pads\" (quantity 2, cost $30.00).",
+   "Have the rotor received on vendor invoice \"PR-F8-2-01-INV\", total $60.00, paid in full with a vendor payment of $60.00. The pads are not received."
+  ],
+  "steps": [
+   "Click \"Vendors\" in the Parts left navigation (top menu \"Parts\").",
+   "Open \"PR-F8-2-01 Napa\".",
+   "Click the \"Payments\" tab.",
+   "Click the trash icon on the payment's row.",
+   "Click \"Reverse\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-01-INV\" in the search box.",
+   "Click the \"⋮\" on the \"PR-F8-2-01-INV\" row.",
+   "Click \"Continue Receiving\".",
+   "Click \"Save to Saved Invoice (1)\".",
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-01 Pads\" in \"Search\".",
+   "Click \"Vendors\" in the Parts left navigation (top menu \"Parts\").",
+   "Open \"PR-F8-2-01 Napa\".",
+   "Click the \"Unpaid Invoices\" tab.",
+   "Tick \"PR-F8-2-01-INV\".",
+   "Click \"New payment\".",
+   "Choose a payment method in \"Payment method\".",
+   "Click \"Make payment\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-01-INV\" in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendors page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The vendor opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The $60.00 payment is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A confirmation says the payment will be reversed for all invoices on it."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The payment is reversed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "One row shows: Unpaid, $60.00."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The menu lists \"Continue Receiving\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Receive Parts opens for \"PR-F8-2-01-INV\" with \"PR-F8-2-01 Pads\", 2 still to receive."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"PR-F8-2-01 Pads\" is listed with 2 in stock (0 + 2)."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Vendors page opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The vendor opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"PR-F8-2-01-INV\" is listed at $120.00 ($60.00 + 2 × $30.00)."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "\"PR-F8-2-01-INV\" is ticked."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "The payment window opens for $120.00."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "The payment method shows."
+    ]
+   },
+   {
+    "step": 19,
+    "results": [
+     "The payment is recorded."
+    ]
+   },
+   {
+    "step": 20,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 21,
+    "results": [
+     "One row shows: Paid, $120.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-N3 S13-N5 S13-R72)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R100"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R100"
+  ],
+  "source": "\"Staff delete the payment, so invoice 88210 is unpaid again. They receive the pads on it with Continue Receiving (S13-N3), then pay it again for the new total. The pads' stock or job cost is added then.\" — R100 (q118) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "A part billed on a vendor invoice that was already paid needs a way to be received on that invoice."
+ },
+ {
+  "key": "PR-F8-2-02",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "Deleting a payment opens every vendor invoice it covered again",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Invoicing & payments → Create & Edit', 'Invoicing & payments → Delete', 'See AP / AR Data' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-02 Napa\", with no default tax.",
+   "Have a work order for customer \"PR-F8-2-02 Customer\" with one approved line holding \"PR-F8-2-02 Rotor\" (quantity 1, cost $60.00) and \"PR-F8-2-02 Pads\" (quantity 1, cost $30.00), both ordered from \"PR-F8-2-02 Napa\" on its PO.",
+   "Have the rotor received on vendor invoice \"PR-F8-2-02-1\", total $60.00. The pads are not received.",
+   "Have a second vendor invoice \"PR-F8-2-02-2\" from \"PR-F8-2-02 Napa\" for any other part, total $40.00.",
+   "Have both vendor invoices paid with one vendor payment of $100.00 ($60.00 + $40.00)."
+  ],
+  "steps": [
+   "Click \"Vendors\" in the Parts left navigation (top menu \"Parts\").",
+   "Open \"PR-F8-2-02 Napa\".",
+   "Click the \"Payments\" tab.",
+   "Click the trash icon on the payment's row.",
+   "Click \"Reverse\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-02-\" in the search box.",
+   "Click the \"⋮\" on the \"PR-F8-2-02-1\" row.",
+   "Click \"Continue Receiving\".",
+   "Click \"Save to Saved Invoice (1)\".",
+   "Open the work order for \"PR-F8-2-02 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab.",
+   "Click \"Vendors\" in the Parts left navigation (top menu \"Parts\").",
+   "Open \"PR-F8-2-02 Napa\".",
+   "Click the \"Unpaid Invoices\" tab.",
+   "Tick \"PR-F8-2-02-1\".",
+   "Tick \"PR-F8-2-02-2\".",
+   "Click \"New payment\".",
+   "Choose a payment method in \"Payment method\".",
+   "Click \"Make payment\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-02-\" in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendors page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The vendor opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The $100.00 payment is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "A confirmation says the payment will be reversed for all invoices on it."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The payment is reversed."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-F8-2-02-1\" reads Unpaid, $60.00, and \"PR-F8-2-02-2\" reads Unpaid, $40.00."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The menu lists \"Continue Receiving\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "Receive Parts opens for \"PR-F8-2-02-1\" with \"PR-F8-2-02 Pads\", 1 still to receive."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The receipt saves."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"PR-F8-2-02 Pads\" shows as received with cost $30.00."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Vendors page opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The vendor opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"PR-F8-2-02-1\" is listed at $90.00 ($60.00 + $30.00) and \"PR-F8-2-02-2\" at $40.00."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "\"PR-F8-2-02-1\" is ticked."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "\"PR-F8-2-02-2\" is ticked."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "The payment window opens for $130.00 ($90.00 + $40.00)."
+    ]
+   },
+   {
+    "step": 19,
+    "results": [
+     "The payment method shows."
+    ]
+   },
+   {
+    "step": 20,
+    "results": [
+     "The payment is recorded."
+    ]
+   },
+   {
+    "step": 21,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 22,
+    "results": [
+     "\"PR-F8-2-02-1\" reads Paid, $90.00, and \"PR-F8-2-02-2\" reads Paid, $40.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-N3 S13-N5)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R100"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R100"
+  ],
+  "source": "\"If that payment also covered other vendor invoices, those open again too, and staff pay them again.\" — R100 (q118) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Deleting one payment touches every vendor invoice it paid, so staff must see all of them as unpaid and pay them again."
+ },
+ {
+  "key": "PR-F8-2-03",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A stock part late for a closed-month invoice is cancelled and added by hand",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.",
+   "Have a vendor created for this test, \"PR-F8-2-03 Napa\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-F8-2-03 Pads\", with one bin and 0 in stock.",
+   "Have a placed inventory PO for \"PR-F8-2-03 Napa\" with \"PR-F8-2-03 Rotor\" (quantity 1, cost $60.00) and \"PR-F8-2-03 Pads\" (quantity 2, cost $30.00).",
+   "Have the rotor received on vendor invoice \"PR-F8-2-03-INV\", dated in a month that has since been closed in Accounting Hub. The pads are not received."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-03-INV\" in the search box.",
+   "Click the \"⋮\" on the \"PR-F8-2-03-INV\" row.",
+   "Type \"PR-F8-2-03 Pads\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Click \"Cancel\" on the \"PR-F8-2-03 Pads\" line.",
+   "Click \"Cancel\" in the confirmation.",
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-03 Pads\" in \"Search\".",
+   "Click \"PR-F8-2-03 Pads\" in the list.",
+   "Change \"Quantity\" beside its bin to 2.",
+   "Click \"Save\".",
+   "Type \"PR-F8-2-03 Pads\" in \"Search\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "One row shows, $60.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu does not list \"Continue Receiving\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-03 Pads\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "PO detail shows \"PR-F8-2-03 Pads\" with 2 still to be received."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "A confirmation titled \"Cancel the 2 PR-F8-2-03 Pads not yet received?\" opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The line shows 2 cancelled."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-F8-2-03 Pads\" is listed with 0 in stock."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Edit Inventory Part opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The quantity reads 2."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The part saves."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "\"PR-F8-2-03 Pads\" is listed with 2 in stock."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-N3) SV-13718 (S5-R5)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R100"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R100"
+  ],
+  "source": "\"If the payment can't be deleted, or the invoice's period is closed, the pads can't be received on 88210 in this release. Staff cancel them on the PO (S5-R5): For stock, they add the quantity by hand in Inventory, as today.\" — R100 (q118) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "When the month is closed the part cannot join the vendor invoice, so staff need the other way to get the stock right."
+ },
+ {
+  "key": "PR-F8-2-04",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+  "title": "A job's part late for a closed-month invoice goes on the job from stock",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Work order lines → Create & Edit', 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-04 Napa\", with no default tax.",
+   "Have an inventory part created for this test, \"PR-F8-2-04 Pads\", with one bin and 0 in stock.",
+   "Have an open work order for customer \"PR-F8-2-04 Customer\" with one approved line holding \"PR-F8-2-04 Rotor\" (quantity 1, cost $60.00) and \"PR-F8-2-04 Pads\" (quantity 1, cost $30.00), both ordered from \"PR-F8-2-04 Napa\" on its PO.",
+   "Have the rotor received on vendor invoice \"PR-F8-2-04-INV\", dated in a month that has since been closed in Accounting Hub. The pads are not received.",
+   "Start on the work order's PO detail page."
+  ],
+  "steps": [
+   "Click \"Cancel\" on the \"PR-F8-2-04 Pads\" line.",
+   "Clear the tick box \"The job still needs this 1\".",
+   "Click \"Cancel\" in the confirmation.",
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-04 Pads\" in \"Search\".",
+   "Click \"PR-F8-2-04 Pads\" in the list.",
+   "Change \"Quantity\" beside its bin to 1.",
+   "Click \"Save\".",
+   "Open the work order for \"PR-F8-2-04 Customer\" from \"Work Orders\" in the top menu.",
+   "Click \"Add Part\" on the line.",
+   "Type \"PR-F8-2-04 Pads\" in \"Part number\".",
+   "Choose \"PR-F8-2-04 Pads\" from the suggestions.",
+   "Type 1 as the quantity.",
+   "Click \"Save\" on the add-part row.",
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-04 Pads\" in \"Search\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The confirmation opens with the tick box \"The job still needs this 1\" ticked."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The tick box is cleared."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The confirmation closes."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"PR-F8-2-04 Pads\" is listed with 0 in stock."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Edit Inventory Part opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The quantity reads 1."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The part saves."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-F8-2-04 Pads\" is not on the work order."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The add-part row opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"PR-F8-2-04 Pads\" is suggested."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The part fills in."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The quantity reads 1."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "\"PR-F8-2-04 Pads\" is on the line, quantity 1."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "\"PR-F8-2-04 Pads\" is listed with 0 in stock (1 − 1)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13718 (S5-R5 S5-R6) SV-13726 (S13-N3)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R100"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R100"
+  ],
+  "source": "\"For a job, they untick \"The job still needs this 1\" when cancelling, add the quantity by hand in Inventory, then add the pads to the job from stock.\" — R100 (q118) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The job must end with one set of pads, taken from stock, and nothing left on order."
+ },
+ {
+  "key": "PR-F8-2-05",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+  "title": "After the invoice is reversed, a late part can be taken off the job",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Invoicing & payments → Create & Edit', 'Invoicing & payments → Delete' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+   "Have a vendor created for this test, \"PR-F8-2-05 Vendor\".",
+   "Have a work order for customer \"PR-F8-2-05 Customer\" with one approved line holding \"PR-F8-2-05 Pads\" (quantity 1, cost $30.00, sell price $50.00), ordered from \"PR-F8-2-05 Vendor\" and not received. Have the work order invoiced and not paid.",
+   "Start on the work order's PO detail page."
+  ],
+  "steps": [
+   "Click \"Cancel\" on the \"PR-F8-2-05 Pads\" line.",
+   "Click the tick box.",
+   "Click \"Keep on Order\".",
+   "Open the work order for \"PR-F8-2-05 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Finance\" tab.",
+   "Click the \"⋮\" of the invoice.",
+   "Click \"Reverse\".",
+   "Confirm.",
+   "Type \"PR-F8-2-05 Pads\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Click \"Cancel\" on the \"PR-F8-2-05 Pads\" line.",
+   "Clear the tick box \"The job still needs this 1\".",
+   "Click \"Cancel\" in the confirmation.",
+   "Open the work order for \"PR-F8-2-05 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The confirmation opens with the tick box \"The job still needs this 1\" ticked."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It stays ticked."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The confirmation closes and the pads stay on order."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The work order opens, invoiced."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Finance tab opens and lists the invoice."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "A menu opens with \"Reverse\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "A confirmation opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The invoice is reversed."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-05 Pads\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "PO detail shows \"PR-F8-2-05 Pads\", not received."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The confirmation opens with the tick box ticked."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The tick box is cleared."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The confirmation closes."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"PR-F8-2-05 Pads\" is no longer on the work order."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13718 (S5-R6 S5-R5)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R100"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R100"
+  ],
+  "source": "\"On an invoiced, paid or closed job, that box can't be cleared (S5-R6), so staff first reverse the invoice or reopen the job, as today.\" — R100 (q118) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "On an invoiced job the box is locked, so staff need to see that reversing the customer invoice unlocks it."
+ },
+ {
+  "key": "PR-F8-2-06",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Correct preparation and resolve actual commitments",
+  "title": "After a closed job is reopened, a late part can be taken off it",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Work orders → Order parts', 'Invoicing & payments → View' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Make sure Settings → Work Orders → 'Require Receiving Parts Before Completion' is off.",
+   "Make sure Settings → Work Orders → 'Internal Work Orders' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-06 Vendor\".",
+   "Have an Internal work order for customer \"PR-F8-2-06 Customer\" with one approved line holding \"PR-F8-2-06 Pads\" (quantity 1, cost $30.00), ordered from \"PR-F8-2-06 Vendor\" and not received. Have the work order closed.",
+   "Start on the work order's PO detail page."
+  ],
+  "steps": [
+   "Click \"Cancel\" on the \"PR-F8-2-06 Pads\" line.",
+   "Click the tick box.",
+   "Click \"Keep on Order\".",
+   "Open the work order for \"PR-F8-2-06 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Finance\" tab.",
+   "Click the \"⋮\" menu button on the Finance tab.",
+   "Click \"Reopen Work Order\".",
+   "Click \"Reopen Work Order\" in the dialog.",
+   "Type \"PR-F8-2-06 Pads\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Click \"Cancel\" on the \"PR-F8-2-06 Pads\" line.",
+   "Clear the tick box \"The job still needs this 1\".",
+   "Click \"Cancel\" in the confirmation.",
+   "Open the work order for \"PR-F8-2-06 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The confirmation opens with the tick box \"The job still needs this 1\" ticked."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It stays ticked."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The confirmation closes and the pads stay on order."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The work order shows as closed."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Finance tab opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "A menu opens with \"Reopen Work Order\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "A dialog asks to reopen the work order."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The work order no longer shows as closed."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-06 Pads\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "PO detail shows \"PR-F8-2-06 Pads\", not received."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The confirmation opens with the tick box ticked."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The tick box is cleared."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The confirmation closes."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"PR-F8-2-06 Pads\" is no longer on the work order."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13718 (S5-R6 S5-R5)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R100"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R100"
+  ],
+  "source": "\"On an invoiced, paid or closed job, that box can't be cleared (S5-R6), so staff first reverse the invoice or reopen the job, as today.\" — R100 (q118) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "On a closed job the box is locked, so staff need to see that reopening the job unlocks it."
+ },
+ {
+  "key": "PR-F8-2-07",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+  "title": "Stock ordered on a new PO under an alternate number joins the same part",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-F8-2-07 Napa\", with no default tax.",
+   "Have an inventory part created for this test at this location, part number \"PR-F8-2-07-123\", description \"PR-F8-2-07 Filter\", with 5 in stock.",
+   "Have \"PR-F8-2-07-456\" saved as an alternate number of that part, with \"PR-F8-2-07-123\" still its Current number."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"New PO\".",
+   "Choose \"PR-F8-2-07 Napa\" in the Vendor box.",
+   "Type \"PR-F8-2-07-456\" in the part number box, without choosing a suggestion.",
+   "Type \"PR-F8-2-07 Filter\" in \"Description\".",
+   "Type 4 in \"Quantity\".",
+   "Type 10.00 in the cost box of the line.",
+   "Click \"Add\".",
+   "Click \"Save & Close\".",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick \"PR-F8-2-07-456\".",
+   "Click \"Receive\".",
+   "Type \"PR-F8-2-07-INV\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-07\" in \"Search\".",
+   "Click the blue part number on the row.",
+   "Click \"Close\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-07-INV\".",
+   "Type \"PR-F8-2-07-456\" in the search box at the top of the page.",
+   "Click the purchase order in the search results."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"New Purchase Order\" window opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Vendor box shows \"PR-F8-2-07 Napa\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The part number reads \"PR-F8-2-07-456\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The description shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Quantity reads 4."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The line cost reads $10.00."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The \"PR-F8-2-07-456\" line, quantity 4, moves into the parts table."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The window closes and a message says the PO is saved as ordered with \"PR-F8-2-07 Napa\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"PR-F8-2-07-456\" is listed with 4 to receive."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "\"PR-F8-2-07-456\" is ticked."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "Receive Parts opens with \"Qty Received\" 4."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-F8-2-07-INV\"."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "The receipt saves and Tasks shows again."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 18,
+    "results": [
+     "One part is listed, \"PR-F8-2-07-123\", with 9 in stock (5 + 4)."
+    ]
+   },
+   {
+    "step": 19,
+    "results": [
+     "The dialog shows \"Last received: PR-F8-2-07-456\".",
+     "It still shows \"Current: PR-F8-2-07-123\"."
+    ]
+   },
+   {
+    "step": 20,
+    "results": [
+     "The dialog closes."
+    ]
+   },
+   {
+    "step": 21,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 22,
+    "results": [
+     "The part line shows part number \"PR-F8-2-07-456\", quantity 4."
+    ]
+   },
+   {
+    "step": 23,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-07-456\"."
+    ]
+   },
+   {
+    "step": 24,
+    "results": [
+     "PO detail shows the line as \"PR-F8-2-07-456\", with 4 received."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13727 (S14-R2 S14-R3 S14-R5 S14-N2) SV-6941 (S3-R14)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R109"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R109"
+  ],
+  "source": "\"Received for stock with New PO, Add Part on a PO or Quick Receive, the 4 count as AB-123, so stock becomes 9. No second part is created (S14-N2). The PO and the vendor invoice keep AB-456, and Last received number shows AB-456 (S14-R3, S14-R5).\" — R109 (q127) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "An alternate number means the same part, so its stock must land on that part and not on a second one."
+ },
+ {
+  "key": "PR-F8-2-08",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+  "title": "A part added to a PO under an alternate number joins the same part",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-F8-2-08 Napa\", with no default tax.",
+   "Have an inventory part created for this test at this location, part number \"PR-F8-2-08-123\", description \"PR-F8-2-08 Filter\", with 5 in stock.",
+   "Have \"PR-F8-2-08-456\" saved as an alternate number of that part, with \"PR-F8-2-08-123\" still its Current number.",
+   "Have a draft inventory PO for \"PR-F8-2-08 Napa\" with \"PR-F8-2-08 Clamp\" (quantity 1, cost $2.00).",
+   "Start on that PO's detail page."
+  ],
+  "steps": [
+   "Click \"Add Part\".",
+   "Type \"PR-F8-2-08-456\" in \"Part Number\", without choosing a suggestion.",
+   "Type \"PR-F8-2-08 Filter\" in \"Description\".",
+   "Type 4 in \"Quantity\".",
+   "Click \"Add\".",
+   "Click \"Save & Close\".",
+   "Click \"Receive\".",
+   "Tick \"PR-F8-2-08-456\".",
+   "Type 10.00 in the Cost box of \"PR-F8-2-08-456\".",
+   "Type \"PR-F8-2-08-INV\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-08\" in \"Search\".",
+   "Click the blue part number on the row.",
+   "Click \"Close\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-08-INV\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Add Part window opens with \"Destination\" reading \"Inventory\"."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Part Number\" reads \"PR-F8-2-08-456\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Description\" reads \"PR-F8-2-08 Filter\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Quantity\" reads 4."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The part moves into the parts list of the window."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "No message says the part already exists. PO detail shows the line \"PR-F8-2-08-456\", quantity 4."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receive window opens with the PO's parts."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"PR-F8-2-08-456\" is ticked and \"PR-F8-2-08 Clamp\" is not."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The cost reads $10.00."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-F8-2-08-INV\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The receipt saves.",
+     "The PO still shows the line as \"PR-F8-2-08-456\", with 4 received."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "One part is listed, \"PR-F8-2-08-123\", with 9 in stock (5 + 4)."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The dialog shows \"Last received: PR-F8-2-08-456\".",
+     "It still shows \"Current: PR-F8-2-08-123\"."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "The dialog closes."
+    ]
+   },
+   {
+    "step": 16,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 17,
+    "results": [
+     "The part line shows part number \"PR-F8-2-08-456\", quantity 4."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13727 (S14-R2 S14-R3 S14-R5 S14-N2) SV-13716 (S2-R4)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R109"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R109"
+  ],
+  "source": "\"Received for stock with New PO, Add Part on a PO or Quick Receive, the 4 count as AB-123, so stock becomes 9. No second part is created (S14-N2). The PO and the vendor invoice keep AB-456, and Last received number shows AB-456 (S14-R3, S14-R5).\" — R109 (q127) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Add Part on a PO must treat an alternate number as the same part, like New PO does."
+ },
+ {
+  "key": "PR-F8-2-09",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+  "title": "Quick Receive keeps the alternate number on the PO and vendor invoice",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-F8-2-09 Napa\", with no default tax.",
+   "Have an inventory part created for this test at this location, part number \"PR-F8-2-09-123\", description \"PR-F8-2-09 Filter\", with 5 in stock.",
+   "Have \"PR-F8-2-09-456\" saved as an alternate number of that part, with \"PR-F8-2-09-123\" still its Current number."
+  ],
+  "steps": [
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"Quick Receive\".",
+   "Choose \"PR-F8-2-09 Napa\" in \"Vendor\".",
+   "Type \"PR-F8-2-09-INV\" in \"Vendor Invoice #\".",
+   "Type \"PR-F8-2-09-456\" in \"Part Number\", without choosing a suggestion.",
+   "Type \"PR-F8-2-09 Filter\" in \"Description\".",
+   "Type 10.00 in \"Cost\".",
+   "Change \"Qty\" to 4.",
+   "Click \"Receive Parts\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-09-INV\".",
+   "Type \"PR-F8-2-09-456\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-09\" in \"Search\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Quick Receive window opens with one part row, \"Destination\" reading \"Inventory\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Vendor\" reads \"PR-F8-2-09 Napa\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-F8-2-09-INV\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Part Number\" reads \"PR-F8-2-09-456\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The description shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Cost\" reads 10.00."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Total\" of the row reads $40.00 (4 × $10.00)."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The window closes and the receipt is saved."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The part line shows part number \"PR-F8-2-09-456\", quantity 4."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-09-456\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "PO detail shows the line as \"PR-F8-2-09-456\", with 4 received."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "One part is listed, \"PR-F8-2-09-123\", with 9 in stock (5 + 4)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13727 (S14-R2 S14-R3 S14-R5) SV-13719 (S6-R42)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R109"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R109"
+  ],
+  "source": "\"The PO and the vendor invoice keep AB-456, and Last received number shows AB-456 (S14-R3, S14-R5).\" — R109 (q127) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The PO and vendor invoice must show the number that was really received, although the stock goes to the main part."
+ },
+ {
+  "key": "PR-F8-2-10",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+  "title": "Tasks Add Part to Inventory refuses an alternate number of a stocked part",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-F8-2-10 Napa\", with no default tax.",
+   "Have an inventory part created for this test at this location, part number \"PR-F8-2-10-123\", description \"PR-F8-2-10 Filter\", with 5 in stock.",
+   "Have \"PR-F8-2-10-456\" saved as an alternate number of that part, with \"PR-F8-2-10-123\" still its Current number."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the blue \"Add Part\" button.",
+   "Choose \"Inventory\" in Destination.",
+   "Type \"PR-F8-2-10-456\" in Part number, without choosing a suggestion.",
+   "Type \"PR-F8-2-10 Filter\" in Description.",
+   "Choose \"PR-F8-2-10 Napa\" as the Vendor.",
+   "Type 4 as the quantity.",
+   "Type 10.00 in Cost.",
+   "Click \"Save\" on the add-part row.",
+   "Click the \"Inventory\" tab.",
+   "Type \"PR-F8-2-10\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The add-part row opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Inventory\" shows."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The part number reads \"PR-F8-2-10-456\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The description shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"PR-F8-2-10 Napa\" shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The quantity reads 4."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The cost reads $10.00."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The message \"PR-F8-2-10-123 already exists at this location.\" shows and nothing is added."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Inventory tab opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "No row reads \"PR-F8-2-10-456\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13727 (S14-R12 S14-N3) SV-13715 (S1-R48)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R109"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R109"
+  ],
+  "source": "\"Add Part for Inventory, on Tasks or on the Inventory page, is refused when AB-123 is already in Inventory at this location (S1-R48). The message names the existing part: \"AB-123 already exists at this location.\"\" — R109 (q127) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Staff who type an old number must learn which part it already is."
+ },
+ {
+  "key": "PR-F8-2-11",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+  "title": "New Inventory Part refuses an alternate number of a stocked part",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part Library and Inventory → View' and 'Part Library and Inventory → Create & Edit'.",
+   "Work at one location for the whole test.",
+   "Have an inventory part created for this test at this location, part number \"PR-F8-2-11-123\", description \"PR-F8-2-11 Filter\", with 5 in stock.",
+   "Have \"PR-F8-2-11-456\" saved as an alternate number of that part, with \"PR-F8-2-11-123\" still its Current number."
+  ],
+  "steps": [
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Click \"New Inventory Part\".",
+   "Type \"PR-F8-2-11-456\" as the part number.",
+   "Type \"PR-F8-2-11 Filter Copy\" as the description.",
+   "Save the part.",
+   "Close the form.",
+   "Type \"PR-F8-2-11\" in \"Search\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The form opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The part number reads \"PR-F8-2-11-456\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The description shows."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The message \"PR-F8-2-11-123 already exists at this location.\" shows and the part is not saved."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Inventory list shows again."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Only one part, \"PR-F8-2-11-123\", is listed, with 5 in stock."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13727 (S14-N3 S14-R12 S14-N2)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R109"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R109"
+  ],
+  "source": "\"Add Part for Inventory, on Tasks or on the Inventory page, is refused when AB-123 is already in Inventory at this location (S1-R48). The message names the existing part: \"AB-123 already exists at this location.\"\" — R109 (q127) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Making a second part from an old number would split the stock in two."
+ },
+ {
+  "key": "PR-F8-2-12",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep confirmed alternate part numbers searchable",
+  "title": "The inventory import makes no second part from an alternate number",
+  "preconditions": [
+   "Sign in as a user whose role has 'Part Library and Inventory → View', 'Part Library and Inventory → Create & Edit' and 'Settings — Data Import'.",
+   "Work at one location for the whole test.",
+   "Have an inventory part created for this test at this location, part number \"PR-F8-2-12-123\", description \"PR-F8-2-12 Filter\", with 5 in stock.",
+   "Have \"PR-F8-2-12-456\" saved as an alternate number of that part, with \"PR-F8-2-12-123\" still its Current number.",
+   "Have an inventory import file made from the inventory import template with one row: part number \"PR-F8-2-12-456\", description \"PR-F8-2-12 Filter\", quantity 9."
+  ],
+  "steps": [
+   "Click the profile button at the right end of the top bar.",
+   "Click \"Settings\" in the profile menu.",
+   "Click \"Inventory\" under \"Imports\" in the left navigation.",
+   "Upload the import file.",
+   "Run the import.",
+   "Click \"Inventory\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-12\" in \"Search\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The profile menu opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The settings pages open with their left navigation."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The inventory import page opens."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The file is accepted for import."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The import finishes."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Inventory page opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "One part is listed, \"PR-F8-2-12-123\". No part numbered \"PR-F8-2-12-456\" is listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13727 (S14-R12 S14-N2)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R109"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R109"
+  ],
+  "source": "\"The import and the Open API follow the same rule: AB-456 means AB-123, and neither creates a second part.\" — R109 (q127) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "An import file with an old number must not make a second part."
+ },
+ {
+  "key": "PR-F8-2-13",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+  "title": "API: an alternate number on a receipt adds stock to the same part",
+  "preconditions": [
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Have a vendor created for this test, \"PR-F8-2-13 Napa\", with no default tax.",
+   "Have an inventory part created for this test at this location, part number \"PR-F8-2-13-123\", description \"PR-F8-2-13 Filter\", with 5 in stock.",
+   "Have \"PR-F8-2-13-456\" saved as an alternate number of that part, with \"PR-F8-2-13-123\" still its Current number."
+  ],
+  "steps": [
+   "Create a PO for \"PR-F8-2-13 Napa\" with 4 of part number \"PR-F8-2-13-456\" at $10.00 through the Open API.",
+   "Receive the 4 with POST /api/v1/purchase-orders/[id]/receive, vendor invoice number \"PR-F8-2-13-INV\".",
+   "In ShopView, open \"Inventory\" and search \"PR-F8-2-13\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The PO is created."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The receipt is accepted."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "One part is listed, \"PR-F8-2-13-123\", with 9 in stock (5 + 4). No part numbered \"PR-F8-2-13-456\" is listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen",
+  "refs": "SV-13732 (S19-R2) SV-13727 (S14-R12 S14-N2)",
+  "pictures": [],
+  "held": true,
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
+  "basis": [
+   "R109"
+  ],
+  "no_manual": true,
+  "_worker": "F8-2",
+  "points": [
+   "R109"
+  ],
+  "source": "\"The import and the Open API follow the same rule: AB-456 means AB-123, and neither creates a second part.\" — R109 (q127) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "An API receipt under an old number must land on the same part."
+ },
+ {
+  "key": "PR-F8-2-14",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A duplicate hold clears when the other location deletes its invoice",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first location and the second location below, connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-14 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"PR-F8-2-14-88\" from \"PR-F8-2-14 Napa\" for $300.00, unpaid.",
+   "After that, at the second location, have vendor invoice \"PR-F8-2-14-88\" from \"PR-F8-2-14 Napa\" for $200.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\".",
+   "Work at the second location."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-14-88\".",
+   "Switch to the first location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-14-88\" in the search box.",
+   "Click the \"⋮\" on the \"PR-F8-2-14-88\" row.",
+   "Click \"Delete Vendor Invoice\".",
+   "Click \"Delete Vendor Invoice\" in the question.",
+   "Switch to the second location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-14-88\".",
+   "Click \"History\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"Needs Export Review\" badge shows with \"Duplicate invoice number waiting for confirmation\" only."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The first location's records show."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "One row shows, $300.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The menu lists \"Delete Vendor Invoice\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The question \"Delete vendor invoice PR-F8-2-14-88?\" opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-14-88 deleted.\" shows."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The second location's records show."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"Needs Export Review\" is gone and the vendor invoice reads Unpaid, $200.00."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"Duplicate invoice number hold cleared. No other location uses this number now.\" is listed.",
+     "It does not show the first location's name, date or $300.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R19 S13-R57 S13-R18)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R113"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R113"
+  ],
+  "source": "\"Edmonton's duplicate hold clears by itself once no other location on the same company books has Napa 123. That happens when Calgary deletes its invoice, or corrects its number or vendor. Edmonton's vendor invoice history records: \"Duplicate invoice number hold cleared. No other location uses this number now.\" It doesn't show details of Calgary's invoice (S13-R18).\" — R113 (q131) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "With nothing left to compare, staff should not have to confirm a duplicate that no longer exists."
+ },
+ {
+  "key": "PR-F8-2-15",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A duplicate hold clears when the other location corrects its number",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first location and the second location below, connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-15 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"PR-F8-2-15-88\" from \"PR-F8-2-15 Napa\" for $300.00, unpaid.",
+   "After that, at the second location, have vendor invoice \"PR-F8-2-15-88\" from \"PR-F8-2-15 Napa\" for $200.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\".",
+   "Work at the first location."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-15-88\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the invoice number to \"PR-F8-2-15-89\".",
+   "Click \"Save Vendor Invoice\".",
+   "Switch to the second location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-15-88\".",
+   "Click \"History\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads Unpaid, $300.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The number field shows \"PR-F8-2-15-89\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-15-89 saved.\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The second location's records show."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Needs Export Review\" is gone and the vendor invoice reads Unpaid, $200.00."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Duplicate invoice number hold cleared. No other location uses this number now.\" is listed.",
+     "It does not show the first location's name, date or $300.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R19 S13-R61)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R113"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R113"
+  ],
+  "source": "\"Edmonton's duplicate hold clears by itself once no other location on the same company books has Napa 123. That happens when Calgary deletes its invoice, or corrects its number or vendor. Edmonton's vendor invoice history records: \"Duplicate invoice number hold cleared. No other location uses this number now.\" It doesn't show details of Calgary's invoice (S13-R18).\" — R113 (q131) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "A typing mistake fixed at the other location ends the duplicate."
+ },
+ {
+  "key": "PR-F8-2-16",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A duplicate hold clears when the other location corrects its vendor",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first location and the second location below, connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-16 Napa\", with no default tax, used at both locations.",
+   "Have a second vendor created for this test, \"PR-F8-2-16 Valley\", with no default tax.",
+   "At the first location, have vendor invoice \"PR-F8-2-16-88\" from \"PR-F8-2-16 Napa\" for $300.00, unpaid.",
+   "After that, at the second location, have vendor invoice \"PR-F8-2-16-88\" from \"PR-F8-2-16 Napa\" for $200.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\".",
+   "Work at the first location."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-16-88\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the vendor to \"PR-F8-2-16 Valley\".",
+   "Click \"Save Vendor Invoice\".",
+   "Switch to the second location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-16-88\".",
+   "Click \"History\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads \"PR-F8-2-16 Napa\", Unpaid, $300.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The vendor shows \"PR-F8-2-16 Valley\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-16-88 saved.\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The second location's records show."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Needs Export Review\" is gone and the vendor invoice reads Unpaid, $200.00."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Duplicate invoice number hold cleared. No other location uses this number now.\" is listed.",
+     "It does not show the first location's name, date or $300.00."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R19 S13-R61)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R113"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R113"
+  ],
+  "source": "\"Edmonton's duplicate hold clears by itself once no other location on the same company books has Napa 123. That happens when Calgary deletes its invoice, or corrects its number or vendor. Edmonton's vendor invoice history records: \"Duplicate invoice number hold cleared. No other location uses this number now.\" It doesn't show details of Calgary's invoice (S13-R18).\" — R113 (q131) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The number is only a duplicate for the same vendor, so a corrected vendor ends it."
+ },
+ {
+  "key": "PR-F8-2-17",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A duplicate hold stays while a third location still has the number",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at all three locations.",
+   "Use three locations of one organization, called the first, the second and the third location below, connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-17 Napa\", with no default tax, used at all three locations.",
+   "At the first location, have vendor invoice \"PR-F8-2-17-88\" from \"PR-F8-2-17 Napa\" for $300.00, unpaid.",
+   "After that, at the third location, have vendor invoice \"PR-F8-2-17-88\" from \"PR-F8-2-17 Napa\" for $75.00 received.",
+   "After that, at the second location, have vendor invoice \"PR-F8-2-17-88\" from \"PR-F8-2-17 Napa\" for $200.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\".",
+   "Work at the first location."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-17-88\" in the search box.",
+   "Click the \"⋮\" on the \"PR-F8-2-17-88\" row.",
+   "Click \"Delete Vendor Invoice\".",
+   "Click \"Delete Vendor Invoice\" in the question.",
+   "Switch to the second location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-17-88\".",
+   "Click \"History\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "One row shows, $300.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu lists \"Delete Vendor Invoice\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The question \"Delete vendor invoice PR-F8-2-17-88?\" opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-17-88 deleted.\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The second location's records show."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The \"Needs Export Review\" badge shows with \"Duplicate invoice number waiting for confirmation\" only."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Duplicate invoice number hold cleared. No other location uses this number now.\" is not listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R19 S13-R18 S13-R57)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R113"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R113"
+  ],
+  "source": "\"If a third location still has Napa 123, the hold stays.\" — R113 (q131) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "One location deleting its invoice does not end the duplicate while another still has it."
+ },
+ {
+  "key": "PR-F8-2-18",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "When a duplicate hold clears, a missing line cost still holds the invoice",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first location and the second location below, connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-18 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"PR-F8-2-18-88\" from \"PR-F8-2-18 Napa\" for $300.00, unpaid.",
+   "After that, at the second location, have vendor invoice \"PR-F8-2-18-88\" from \"PR-F8-2-18 Napa\" for 2 \"PR-F8-2-18 Filter\" received with a blank cost.",
+   "Work at the second location."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-18-88\".",
+   "Switch to the first location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-18-88\" in the search box.",
+   "Click the \"⋮\" on the \"PR-F8-2-18-88\" row.",
+   "Click \"Delete Vendor Invoice\".",
+   "Click \"Delete Vendor Invoice\" in the question.",
+   "Switch to the second location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-18-88\".",
+   "Click \"History\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "\"Needs Export Review\" shows with two reasons: \"Duplicate invoice number waiting for confirmation\" and \"Line cost missing\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The first location's records show."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "One row shows, $300.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The menu lists \"Delete Vendor Invoice\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The question \"Delete vendor invoice PR-F8-2-18-88?\" opens."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-18-88 deleted.\" shows."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The second location's records show."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"Needs Export Review\" still shows, with \"Line cost missing\" only."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"Duplicate invoice number hold cleared. No other location uses this number now.\" is listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R23 S13-R53 S13-R19)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R113"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R113"
+  ],
+  "source": "\"If Edmonton's invoice is also held for another reason, such as a missing line cost, only the duplicate reason goes and the badge stays (S13-R23, S13-R53).\" — R113 (q131) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Each hold reason stands on its own, so clearing one must not release the invoice."
+ },
+ {
+  "key": "PR-F8-2-19",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+  "title": "US QuickBooks: a bill is sent when its duplicate hold clears by itself",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at both locations.",
+   "Use two US locations on the same US QuickBooks test company, called the first location and the second location below.",
+   "Make sure every account in the Accounts section of Administration › Integrations › QuickBooks is mapped, including the Freight account and Other Vendor Charges.",
+   "Have a vendor created for this test, \"PR-F8-2-19 Napa\", with no default tax, that also exists in the QuickBooks test company.",
+   "At the first location, have vendor invoice \"F8219-88\" from \"PR-F8-2-19 Napa\" for $300.00, unpaid.",
+   "After that, at the second location, have vendor invoice \"F8219-88\" from \"PR-F8-2-19 Napa\" for 1 \"PR-F8-2-19 Compressor\" at $200.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\".",
+   "Work at the first location.",
+   "Have QuickBooks open in a second browser tab."
+  ],
+  "steps": [
+   "In QuickBooks, search for \"F8219-88\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"F8219-88\" in the search box.",
+   "Click the \"⋮\" on the \"F8219-88\" row.",
+   "Click \"Delete Vendor Invoice\".",
+   "Click \"Delete Vendor Invoice\" in the question.",
+   "Switch to the second location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"F8219-88\".",
+   "In QuickBooks, search for \"F8219-88\" again."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "No bill of $200.00 is listed."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "One row shows for the first location."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The menu lists \"Delete Vendor Invoice\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The question \"Delete vendor invoice F8219-88?\" opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice F8219-88 deleted.\" shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The second location's records show."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Needs Export Review\" is gone and the vendor invoice reads Unpaid, $200.00. No \"Retry\" was clicked."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "One bill \"F8219-88\" of $200.00 exists for \"PR-F8-2-19 Napa\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13730 (S17-R3) SV-13726 (S13-R19 S13-R23)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R113"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R113"
+  ],
+  "source": "\"Otherwise the invoice goes to accounting as usual.\" — R113 (q131) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Once the hold clears by itself, the bill must reach the books without anyone clicking anything."
+ },
+ {
+  "key": "PR-F8-2-20",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep QuickBooks bills complete and recoverable",
+  "title": "Canada QuickBooks: a bill is sent when its duplicate hold clears by itself",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at both locations.",
+   "Use two Canadian locations on the same Canadian QuickBooks test company, called the first location and the second location below.",
+   "Make sure every account in the Accounts section of Administration › Integrations › QuickBooks is mapped, including the Freight account and Other Vendor Charges.",
+   "Have a vendor created for this test, \"PR-F8-2-20 Napa\", with a tax rate of 5%, that also exists in the QuickBooks test company.",
+   "At the first location, have vendor invoice \"F8220-88\" from \"PR-F8-2-20 Napa\" for $300.00, unpaid.",
+   "After that, at the second location, have vendor invoice \"F8220-88\" from \"PR-F8-2-20 Napa\" for 1 \"PR-F8-2-20 Compressor\" at $200.00 plus Tax $10.00, total $210.00, received, so it is held with \"Duplicate invoice number waiting for confirmation\".",
+   "Work at the first location.",
+   "Have QuickBooks open in a second browser tab."
+  ],
+  "steps": [
+   "In QuickBooks, search for \"F8220-88\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"F8220-88\" in the search box.",
+   "Click the \"⋮\" on the \"F8220-88\" row.",
+   "Click \"Delete Vendor Invoice\".",
+   "Click \"Delete Vendor Invoice\" in the question.",
+   "Switch to the second location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"F8220-88\".",
+   "In QuickBooks, search for \"F8220-88\" again."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "No bill of $210.00 is listed."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "One row shows for the first location."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The menu lists \"Delete Vendor Invoice\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The question \"Delete vendor invoice F8220-88?\" opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice F8220-88 deleted.\" shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The second location's records show."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Needs Export Review\" is gone and the vendor invoice reads Unpaid, $210.00. No \"Retry\" was clicked."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "One bill \"F8220-88\" of $210.00 exists for \"PR-F8-2-20 Napa\".",
+     "It has $200.00 for the part and $10.00 tax (5% of $200.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13730 (S17-R3) SV-13726 (S13-R19 S13-R23)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R113"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R113"
+  ],
+  "source": "\"Otherwise the invoice goes to accounting as usual.\" — R113 (q131) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Once the hold clears by itself, the bill must reach the books without anyone clicking anything."
+ },
+ {
+  "key": "PR-F8-2-21",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep Accounting Hub bills and credits aligned",
+  "title": "Accounting Hub: a bill is made when its duplicate hold clears by itself",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete' and 'See Financial Data' at both locations.",
+   "Use two locations connected to the same Accounting Hub workspace, called the first location and the second location below.",
+   "Have a vendor created for this test, \"PR-F8-2-21 Napa\", with no default tax.",
+   "At the first location, have vendor invoice \"F8221-88\" from \"PR-F8-2-21 Napa\" for $300.00, unpaid.",
+   "After that, at the second location, have vendor invoice \"F8221-88\" from \"PR-F8-2-21 Napa\" for 1 \"PR-F8-2-21 Compressor\" at $200.00 received, so it is held with \"Duplicate invoice number waiting for confirmation\".",
+   "Work at the first location.",
+   "Have Accounting Hub open in a second browser tab."
+  ],
+  "steps": [
+   "In Accounting Hub, search for \"F8221-88\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"F8221-88\" in the search box.",
+   "Click the \"⋮\" on the \"F8221-88\" row.",
+   "Click \"Delete Vendor Invoice\".",
+   "Click \"Delete Vendor Invoice\" in the question.",
+   "Switch to the second location.",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"F8221-88\".",
+   "In Accounting Hub, search for \"F8221-88\" again."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "No bill of $200.00 is listed."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "One row shows for the first location."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The menu lists \"Delete Vendor Invoice\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The question \"Delete vendor invoice F8221-88?\" opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice F8221-88 deleted.\" shows."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The second location's records show."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"Needs Export Review\" is gone and the vendor invoice reads Unpaid, $200.00. No \"Retry\" was clicked."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "One bill \"F8221-88\" of $200.00 exists for \"PR-F8-2-21 Napa\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13731 (S18-R1) SV-13726 (S13-R19 S13-R23)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R113"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R113"
+  ],
+  "source": "\"Otherwise the invoice goes to accounting as usual.\" — R113 (q131) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Once the hold clears by itself, the bill must reach the books without anyone clicking anything."
+ },
+ {
+  "key": "PR-F8-2-22",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+  "title": "API: a receipt with another location's invoice number is saved and held",
+  "preconditions": [
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Use two locations of one organization, called the first location and the second location below, connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-22 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"PR-F8-2-22-88\" from \"PR-F8-2-22 Napa\" saved for any part.",
+   "At the second location, have an inventory part \"PR-F8-2-22 Filter\" with 0 in stock, on a placed inventory PO for \"PR-F8-2-22 Napa\" (quantity 3, cost $20.00), nothing received."
+  ],
+  "steps": [
+   "Receive the 3 filters on the second location's PO with POST /api/v1/purchase-orders/[id]/receive, vendor invoice number \"PR-F8-2-22-88\".",
+   "In ShopView, open the inventory part \"PR-F8-2-22 Filter\" at the second location.",
+   "Read the new vendor invoice with GET /api/v1/vendor-invoices/[id].",
+   "In ShopView, open vendor invoice \"PR-F8-2-22-88\" at the second location.",
+   "Click \"Confirm Separate Documents\".",
+   "Read the vendor invoice again with GET /api/v1/vendor-invoices/[id]."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The receipt is accepted."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "In Stock reads 3 (0 + 3)."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "It is returned with number \"PR-F8-2-22-88\", total $60.00 (3 × $20.00) and its hold status."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Needs Export Review\" shows with \"Duplicate invoice number waiting for confirmation\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The badge and the reason are gone."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Its hold status shows it is no longer held."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen; the hold status is not in SV-14670 and needs its own ticket",
+  "refs": "SV-13732 (S19-R2 S19-R9) SV-13726 (S13-R18 S13-R19)",
+  "pictures": [],
+  "held": true,
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
+  "basis": [
+   "R114"
+  ],
+  "no_manual": true,
+  "_worker": "F8-2",
+  "points": [
+   "R114"
+  ],
+  "source": "\"The receipt and its stock save, and Edmonton's new vendor invoice is held as a possible duplicate (S13-R18). The call succeeds, and the vendor invoice API shows the invoice with its hold status (S19-R9). Staff clear the hold in ShopView.\" — R114 (q132) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The API must follow the screens: save the receipt and hold the invoice instead of refusing it."
+ },
+ {
+  "key": "PR-F8-2-23",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Expose truthful vendor invoice line destinations",
+  "title": "API: the same invoice number on different company books is not held",
+  "preconditions": [
+   "Have your own Open API key for the test company: open \"Settings\" from the profile menu, click \"Open API\" in the left navigation and, on the \"API Keys\" tab, click \"Create API Key\".",
+   "Use two locations of one organization, called the first and the second location below, each connected to its own QuickBooks company.",
+   "Have a vendor created for this test, \"PR-F8-2-23 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"F8223-88\" from \"PR-F8-2-23 Napa\" saved for any part.",
+   "At the second location, have a placed inventory PO for \"PR-F8-2-23 Napa\" with \"PR-F8-2-23 Filter\" (quantity 3, cost $20.00), nothing received."
+  ],
+  "steps": [
+   "Receive the 3 filters on the second location's PO with POST /api/v1/purchase-orders/[id]/receive, vendor invoice number \"F8223-88\".",
+   "In ShopView, open vendor invoice \"F8223-88\" at the second location."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The receipt is accepted."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads Unpaid, $60.00 (3 × $20.00), with no \"Needs Export Review\" badge."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: HOLD - checked only through the Open API, which needs an API tool rather than a ShopView screen",
+  "refs": "SV-13732 (S19-R2) SV-13726 (S13-R18)",
+  "pictures": [],
+  "held": true,
+  "hold_reason": "API-only behaviour: a manual tester has no API tool.",
+  "basis": [
+   "R114"
+  ],
+  "no_manual": true,
+  "_worker": "F8-2",
+  "points": [
+   "R114"
+  ],
+  "source": "\"\"Another location\" means one on the same company books, as in question 26. If the two locations are on different books, the receipt saves with no duplicate hold.\" — R114 (q132) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Two locations on different books can each have their own invoice with that number."
+ },
+ {
+  "key": "PR-F8-2-24",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "An unconnected location holds a number used at a QuickBooks location",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first location and the second location below: the first is connected to QuickBooks, the second is connected to neither QuickBooks nor Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-24 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"F8224-88\" from \"PR-F8-2-24 Napa\" saved for any part.",
+   "At the second location, have a placed inventory PO for \"PR-F8-2-24 Napa\" with \"PR-F8-2-24 Filter\" (quantity 3, cost $20.00), nothing received. Work at the second location."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick \"PR-F8-2-24 Filter\".",
+   "Click \"Receive\".",
+   "Type \"F8224-88\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"F8224-88\" in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-F8-2-24 Filter\" is listed with 3 to receive."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-F8-2-24 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with \"Qty Received\" 3."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"F8224-88\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"This vendor invoice number is already used at another location.\" shows and the receipt saves."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The row reads Pending/Held, $60.00 (3 × $20.00).",
+     "\"Duplicate invoice number waiting for confirmation\" shows."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R18 S13-R19)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R115"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R115"
+  ],
+  "source": "\"A location with no connection is compared with every location in the same organization, connected or not. So in your example, Napa 123 is held at whichever location receives it second, Calgary or Edmonton (S13-R18).\" — R115 (q133) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The check must also run where the location has no accounting connection."
+ },
+ {
+  "key": "PR-F8-2-25",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "An Accounting Hub location holds a number used at an unconnected location",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first location and the second location below: the first is connected to neither QuickBooks nor Accounting Hub, the second is connected to Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-25 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"F8225-88\" from \"PR-F8-2-25 Napa\" saved for any part.",
+   "At the second location, have a placed inventory PO for \"PR-F8-2-25 Napa\" with \"PR-F8-2-25 Filter\" (quantity 3, cost $20.00), nothing received. Work at the second location."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick \"PR-F8-2-25 Filter\".",
+   "Click \"Receive\".",
+   "Type \"F8225-88\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"F8225-88\" in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-F8-2-25 Filter\" is listed with 3 to receive."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-F8-2-25 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with \"Qty Received\" 3."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"F8225-88\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"This vendor invoice number is already used at another location.\" shows and the receipt saves."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The row reads Pending/Held, $60.00 (3 × $20.00).",
+     "\"Duplicate invoice number waiting for confirmation\" shows."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R18 S13-R19)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R115"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R115"
+  ],
+  "source": "\"A location with no connection is compared with every location in the same organization, connected or not. So in your example, Napa 123 is held at whichever location receives it second, Calgary or Edmonton (S13-R18).\" — R115 (q133) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The result must not depend on which location receives the invoice first."
+ },
+ {
+  "key": "PR-F8-2-26",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "QuickBooks and Accounting Hub locations do not share invoice numbers",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first location and the second location below: the first is connected to QuickBooks, the second is connected to Accounting Hub.",
+   "Have a vendor created for this test, \"PR-F8-2-26 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"F8226-88\" from \"PR-F8-2-26 Napa\" saved for any part.",
+   "At the second location, have a placed inventory PO for \"PR-F8-2-26 Napa\" with \"PR-F8-2-26 Filter\" (quantity 3, cost $20.00), nothing received. Work at the second location."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick \"PR-F8-2-26 Filter\".",
+   "Click \"Receive\".",
+   "Type \"F8226-88\" in \"Vendor Invoice #\".",
+   "Click \"Receive Parts (1)\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"F8226-88\" in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-F8-2-26 Filter\" is listed with 3 to receive."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-F8-2-26 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with \"Qty Received\" 3."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"F8226-88\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The receipt saves with no message about another location."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The row reads Unpaid, $60.00 (3 × $20.00), with no \"Needs Export Review\" badge."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R18)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R115"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R115"
+  ],
+  "source": "\"Two connected locations are compared only when they share the same Accounting Hub workspace or QuickBooks company. If each is connected to a different one, they aren't compared.\" — R115 (q133) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Two locations with different books can each have their own invoice with that number."
+ },
+ {
+  "key": "PR-F8-2-27",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A QuickBooks location cannot change a number to an unconnected one's",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first location and the second location below: the first is connected to neither QuickBooks nor Accounting Hub, the second is connected to QuickBooks.",
+   "Have a vendor created for this test, \"PR-F8-2-27 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"F8227-90\" from \"PR-F8-2-27 Napa\" for $75.00.",
+   "At the second location, have vendor invoice \"F8227-91\" from \"PR-F8-2-27 Napa\" for $60.00, unpaid and not held. Work at the second location."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"F8227-91\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the invoice number to \"F8227-90\".",
+   "Click \"Save Vendor Invoice\".",
+   "Click \"Cancel\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads Unpaid, $60.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The number field shows \"F8227-90\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Invoice number F8227-90 is already recorded for PR-F8-2-27 Napa. Enter a different number.\" shows.",
+     "The message does not name the other location or its $75.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The form closes. The vendor invoice still reads \"F8227-91\", $60.00, with no badge."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R72 S13-R61 S13-R18)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R115"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R115"
+  ],
+  "source": "\"The same locations are compared when staff change a saved vendor invoice's number or vendor, but then a match is blocked, not held (question 65 on the PO and Receiving page).\" — R115 (q133) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "A changed number is compared with the same locations as a new receipt, but it is blocked instead of held."
+ },
+ {
+  "key": "PR-F8-2-28",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "An unconnected location cannot pick a vendor with the number elsewhere",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first location and the second location below: the first is connected to Accounting Hub, the second is connected to neither QuickBooks nor Accounting Hub.",
+   "Have two vendors created for this test, \"PR-F8-2-28 Napa\" and \"PR-F8-2-28 Valley\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"F8228-88\" from \"PR-F8-2-28 Napa\" for $75.00.",
+   "At the second location, have vendor invoice \"F8228-88\" from \"PR-F8-2-28 Valley\" for $60.00, unpaid and not held. Work at the second location."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"F8228-88\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the vendor to \"PR-F8-2-28 Napa\".",
+   "Click \"Save Vendor Invoice\".",
+   "Click \"Cancel\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads \"PR-F8-2-28 Valley\", Unpaid, $60.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The vendor shows \"PR-F8-2-28 Napa\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Invoice number F8228-88 is already recorded for PR-F8-2-28 Napa. Enter a different number.\" shows.",
+     "The message does not name the other location or its $75.00."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The form closes. The vendor invoice still reads \"PR-F8-2-28 Valley\", $60.00, with no badge."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R72 S13-R61 S13-R18)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R115"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R115"
+  ],
+  "source": "\"The same locations are compared when staff change a saved vendor invoice's number or vendor, but then a match is blocked, not held (question 65 on the PO and Receiving page).\" — R115 (q133) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "A changed vendor is compared with the same locations as a new receipt, but it is blocked instead of held."
+ },
+ {
+  "key": "PR-F8-2-29",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A number can be changed to one used on different company books",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data' at both locations.",
+   "Use two locations of one organization, called the first and the second location below, each connected to its own QuickBooks company.",
+   "Have a vendor created for this test, \"PR-F8-2-29 Napa\", with no default tax, used at both locations.",
+   "At the first location, have vendor invoice \"F8229-90\" from \"PR-F8-2-29 Napa\" for $75.00.",
+   "At the second location, have vendor invoice \"F8229-91\" from \"PR-F8-2-29 Napa\" for $60.00, unpaid and in an open period. Work at the second location."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"F8229-91\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change the invoice number to \"F8229-90\".",
+   "Click \"Save Vendor Invoice\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads Unpaid, $60.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The number field shows \"F8229-90\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice F8229-90 saved.\" shows.",
+     "The vendor invoice reads \"F8229-90\", $60.00, with no \"Needs Export Review\" badge."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R72 S13-R61 S13-R18)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R115"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R115"
+  ],
+  "source": "\"Two connected locations are compared only when they share the same Accounting Hub workspace or QuickBooks company. If each is connected to a different one, they aren't compared. […] The same locations are compared when staff change a saved vendor invoice's number or vendor, but then a match is blocked, not held (question 65 on the PO and Receiving page).\" — R115 (q133) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Locations on different books are not compared, so the change must save."
+ },
+ {
+  "key": "PR-F8-2-30",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "Correcting 5 received to the 4 ordered takes the extra off the job",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-30 Napa\", with no default tax.",
+   "The customer named below stays on the Default tier (a new customer starts there).",
+   "Have a work order for customer \"PR-F8-2-30 Customer\" with one approved line holding \"PR-F8-2-30 Filter\" (quantity 4, cost $5.00, sell price $8.00), ordered from \"PR-F8-2-30 Napa\".",
+   "Then have 5 \"PR-F8-2-30 Filter\" received instead of 4 on vendor invoice \"PR-F8-2-30-INV\" ($25.00, 5 × $5.00), unpaid, with the higher quantity confirmed. The job now shows 5 at $40.00 (5 × $8.00)."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-30-INV\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change \"Qty Received\" to 4.",
+   "Click \"Save Vendor Invoice\".",
+   "Open the work order for \"PR-F8-2-30 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab.",
+   "Type \"PR-F8-2-30 Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-F8-2-30 Filter\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads Unpaid, $25.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Total reads $20.00 (4 × $5.00)."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-30-INV saved.\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-F8-2-30 Filter\" shows quantity 4 at $32.00 (4 × $8.00)."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-30 Filter\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-F8-2-30 Filter\" shows Ordered 4 and Received 4."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"No parts match your search.\" shows: nothing waits on Receive."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R61) SV-13719 (S6-R9)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R116"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R116"
+  ],
+  "source": "\"When the vendor invoice is corrected from 5 to 4, the job goes back to 4 filters at $8.00, $32.00. The PO shows Ordered 4 and Received 4, and nothing waits on Receive.\" — R116 (q134) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The customer must not pay for a filter that was only a typing mistake."
+ },
+ {
+  "key": "PR-F8-2-31",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "Correcting a paid invoice from 5 to 4 takes the extra off the job",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-31 Napa\", with no default tax.",
+   "The customer named below stays on the Default tier (a new customer starts there).",
+   "Have a work order for customer \"PR-F8-2-31 Customer\" with one approved line holding \"PR-F8-2-31 Filter\" (quantity 4, cost $5.00, sell price $8.00), ordered from \"PR-F8-2-31 Napa\".",
+   "Then have 5 \"PR-F8-2-31 Filter\" received instead of 4 on vendor invoice \"PR-F8-2-31-INV\" ($25.00, 5 × $5.00), paid in full with a vendor payment, with the higher quantity confirmed. The job now shows 5 at $40.00 (5 × $8.00)."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-31-INV\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change \"Qty Received\" to 4.",
+   "Click \"Save Correction\".",
+   "Open the work order for \"PR-F8-2-31 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab.",
+   "Type \"PR-F8-2-31 Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-F8-2-31 Filter\" in Search.",
+   "Click \"Returns\" in the Parts left navigation.",
+   "Click \"Credits\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads Paid, $25.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Total reads $20.00 (4 × $5.00).",
+     "\"Credit memo number\" shows \"PR-F8-2-31-INV-C1\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Correction PR-F8-2-31-INV-C1 saved.\" shows.",
+     "\"PR-F8-2-31-INV\" still reads Paid."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-F8-2-31 Filter\" shows quantity 4 at $32.00 (4 × $8.00)."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-31 Filter\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-F8-2-31 Filter\" shows Ordered 4 and Received 4."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"No parts match your search.\" shows: nothing waits on Receive."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Returns page opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "Credit \"PR-F8-2-31-INV-C1\" is listed for $5.00 (1 × $5.00)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R16 S13-R61) SV-13719 (S6-R9)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R116"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R116"
+  ],
+  "source": "\"It is the same if the vendor invoice is paid and the correction saves as a linked credit.\" — R116 (q134) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The job must end the same whether the vendor invoice was paid or not."
+ },
+ {
+  "key": "PR-F8-2-32",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "Correcting 5 received to 3 keeps the 4 ordered on the job",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-32 Napa\", with no default tax.",
+   "The customer named below stays on the Default tier (a new customer starts there).",
+   "Have a work order for customer \"PR-F8-2-32 Customer\" with one approved line holding \"PR-F8-2-32 Filter\" (quantity 4, cost $5.00, sell price $8.00), ordered from \"PR-F8-2-32 Napa\".",
+   "Then have 5 \"PR-F8-2-32 Filter\" received instead of 4 on vendor invoice \"PR-F8-2-32-INV\" ($25.00, 5 × $5.00), unpaid, with the higher quantity confirmed. The job now shows 5 at $40.00 (5 × $8.00)."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-32-INV\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change \"Qty Received\" to 3.",
+   "Click \"Save Vendor Invoice\".",
+   "Open the work order for \"PR-F8-2-32 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-F8-2-32 Filter\" in Search.",
+   "Open the group that holds this test's part, with the group's arrow."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads Unpaid, $25.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Total reads $15.00 (3 × $5.00)."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-32-INV saved.\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-F8-2-32 Filter\" shows quantity 4 at $32.00 (4 × $8.00)."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The work order's group is listed."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"PR-F8-2-32 Filter\" is listed with 1 to receive (4 − 3)."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R61) SV-13719 (S6-R9)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R116"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R116"
+  ],
+  "source": "\"S13-R61 still protects what was ordered. If staff correct 5 to 3, the job keeps 4 and 1 goes back to Receive.\" — R116 (q134) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Only the extra unit comes off, never one the job ordered."
+ },
+ {
+  "key": "PR-F8-2-33",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "Deleting an invoice with one too many puts only the ordered 4 on Receive",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-33 Napa\", with no default tax.",
+   "The customer named below stays on the Default tier (a new customer starts there).",
+   "Have a work order for customer \"PR-F8-2-33 Customer\" with one approved line holding \"PR-F8-2-33 Filter\" (quantity 4, cost $5.00, sell price $8.00), ordered from \"PR-F8-2-33 Napa\".",
+   "Then have 5 \"PR-F8-2-33 Filter\" received instead of 4 on vendor invoice \"PR-F8-2-33-INV\" ($25.00, 5 × $5.00), unpaid, with the higher quantity confirmed. The job now shows 5 at $40.00 (5 × $8.00)."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-33-INV\" in the search box.",
+   "Click the \"⋮\" on the \"PR-F8-2-33-INV\" row.",
+   "Click \"Delete Vendor Invoice\".",
+   "Click \"Delete Vendor Invoice\" in the question.",
+   "Open the work order for \"PR-F8-2-33 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab.",
+   "Type \"PR-F8-2-33 Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-F8-2-33 Filter\" in Search.",
+   "Open the group that holds this test's part, with the group's arrow."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "One row shows, Unpaid, $25.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu lists \"Delete Vendor Invoice\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The question \"Delete vendor invoice PR-F8-2-33-INV?\" opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-33-INV deleted.\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-F8-2-33 Filter\" shows quantity 4 at $32.00 (4 × $8.00)."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-33 Filter\"."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "\"PR-F8-2-33 Filter\" shows Ordered 4 and Received 0."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The work order's group is listed."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "\"PR-F8-2-33 Filter\" is listed with 4 to receive."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R57) SV-13719 (S6-R9)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R116"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R116"
+  ],
+  "source": "\"If the vendor invoice is deleted, the job also goes back to 4, and only those 4 go back to Receive.\" — R116 (q134) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The extra unit was never ordered, so it must not wait to be received."
+ },
+ {
+  "key": "PR-F8-2-34",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "On an invoiced job, correcting 5 to 4 leaves the job as invoiced",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-34 Napa\", with no default tax.",
+   "The customer named below stays on the Default tier (a new customer starts there).",
+   "Have a work order for customer \"PR-F8-2-34 Customer\" with one approved line holding \"PR-F8-2-34 Filter\" (quantity 4, cost $5.00, sell price $8.00), ordered from \"PR-F8-2-34 Napa\".",
+   "Then have 5 \"PR-F8-2-34 Filter\" received instead of 4 on vendor invoice \"PR-F8-2-34-INV\" ($25.00, 5 × $5.00), unpaid, with the higher quantity confirmed. The job now shows 5 at $40.00 (5 × $8.00).",
+   "After that, have the work order invoiced to the customer, not paid."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Open vendor invoice \"PR-F8-2-34-INV\".",
+   "Click \"Edit Vendor Invoice\".",
+   "Change \"Qty Received\" to 4.",
+   "Click \"Save Vendor Invoice\".",
+   "Open the work order for \"PR-F8-2-34 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-F8-2-34 Filter\" in Search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "It reads Unpaid, $25.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The page turns into the form."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Total reads $20.00 (4 × $5.00)."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-34-INV saved.\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-F8-2-34 Filter\" shows quantity 5 at $40.00 (5 × $8.00), as before."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "\"No parts match your search.\" shows: nothing waits on Receive."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R61) SV-13718 (S5-R6)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R116"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R116"
+  ],
+  "source": "\"On an invoiced, paid or closed job, the quantity and price on the job don't change, and the extra still doesn't go to Receive.\" — R116 (q134) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "What the customer was invoiced must stay, and the typing mistake must not come back as a part to receive."
+ },
+ {
+  "key": "PR-F8-2-35",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "On an invoiced job, deleting the invoice puts only the 4 ordered on Receive",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Vendor and order management → Delete', 'Work orders → View' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure the location is connected to neither QuickBooks nor Accounting Hub.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-35 Napa\", with no default tax.",
+   "The customer named below stays on the Default tier (a new customer starts there).",
+   "Have a work order for customer \"PR-F8-2-35 Customer\" with one approved line holding \"PR-F8-2-35 Filter\" (quantity 4, cost $5.00, sell price $8.00), ordered from \"PR-F8-2-35 Napa\".",
+   "Then have 5 \"PR-F8-2-35 Filter\" received instead of 4 on vendor invoice \"PR-F8-2-35-INV\" ($25.00, 5 × $5.00), unpaid, with the higher quantity confirmed. The job now shows 5 at $40.00 (5 × $8.00).",
+   "After that, have the work order invoiced to the customer, not paid."
+  ],
+  "steps": [
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-35-INV\" in the search box.",
+   "Click the \"⋮\" on the \"PR-F8-2-35-INV\" row.",
+   "Click \"Delete Vendor Invoice\".",
+   "Click \"Delete Vendor Invoice\" in the question.",
+   "Open the work order for \"PR-F8-2-35 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab.",
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Type \"PR-F8-2-35 Filter\" in Search.",
+   "Open the group that holds this test's part, with the group's arrow."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "One row shows, Unpaid, $25.00."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The menu lists \"Delete Vendor Invoice\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The question \"Delete vendor invoice PR-F8-2-35-INV?\" opens."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor Invoice PR-F8-2-35-INV deleted.\" shows."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"PR-F8-2-35 Filter\" shows quantity 5 at $40.00 (5 × $8.00), as before."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The work order's group is listed."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"PR-F8-2-35 Filter\" is listed with 4 to receive, not 5."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R57) SV-13718 (S5-R6)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "R116"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "R116"
+  ],
+  "source": "\"On an invoiced, paid or closed job, the quantity and price on the job don't change, and the extra still doesn't go to Receive. […] only those 4 go back to Receive.\" — R116 (q134) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The job stays as invoiced, and the extra unit must not wait to be received."
+ },
+ {
+  "key": "PR-F8-2-36",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "Staff without See Financial Data get the same message on a paid number",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Work orders → View' and 'Work orders → Order parts', and does not have 'See Financial Data' or 'Vendor and order management → Create & Edit'.",
+   "Work at one location for the whole test.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-F8-2-36 Napa\".",
+   "Have vendor invoice \"PR-F8-2-36-INV\" from \"PR-F8-2-36 Napa\" saved for any part and paid in full.",
+   "Have a work order for customer \"PR-F8-2-36 Customer\" with one approved line holding \"PR-F8-2-36 Filter\" (quantity 1), ordered from \"PR-F8-2-36 Napa\" and not received."
+  ],
+  "steps": [
+   "Click \"Tasks\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick \"PR-F8-2-36 Filter\".",
+   "Click \"Receive\".",
+   "Type \"PR-F8-2-36-INV\" in \"Vendor Invoice #\".",
+   "Click outside the field.",
+   "Hover over \"Receive Parts (1)\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens on the \"Requested\" tab."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-F8-2-36 Filter\" is listed with 1 to receive."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-F8-2-36 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens with \"Qty Received\" 1."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-F8-2-36-INV\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Under it, \"Vendor invoice PR-F8-2-36-INV from PR-F8-2-36 Napa can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" shows.",
+     "\"Receive Parts (1)\" is disabled."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The tooltip shows the same message, word for word."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13719 (S6-R38) SV-13726 (S13-R72)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "t12"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "t12"
+  ],
+  "source": "\"Everyone sees the same message. Raising Qty Received needs See Financial Data and Vendor and order management › Create & Edit, so staff without those rights ask someone who has them.\" — t12 (t12) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Staff who cannot correct a vendor invoice still need the full message, so they know what to ask for."
+ },
+ {
+  "key": "PR-F8-2-37",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "A job part's number typed on the bulk receive page is saved on the job",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Work orders → View', 'Work orders → Order parts' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Have a vendor created for this test, \"PR-F8-2-37 Napa\", with tax rate 0%.",
+   "Have a work order for customer \"PR-F8-2-37 Customer\" with one approved line holding a part described \"PR-F8-2-37 Gasket\", no part number, quantity 3, cost $4.00, ordered from \"PR-F8-2-37 Napa\" and not received."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Tick the PO that holds \"PR-F8-2-37 Gasket\".",
+   "Click \"Receive Selected\".",
+   "Type \"PR-F8-2-37-INV\" in \"Vendor Invoice #\".",
+   "Type today's date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Hover over \"Receive This PO (1)\".",
+   "Type F8237-GSK in the gasket's part number box.",
+   "Click \"Receive This PO (1)\".",
+   "Type \"PR-F8-2-37 Gasket\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Open the work order for \"PR-F8-2-37 Customer\" from \"Work Orders\" in the top menu.",
+   "Click the \"Parts\" tab."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The bar reads \"1 selected\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The bulk receive page opens with \"PR-F8-2-37 Gasket\" ticked and an empty part number box in its row."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-F8-2-37-INV\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Invoice Date\" shows today's date."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Enter a part number for every ticked part.\""
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The box reads F8237-GSK. \"Receive This PO (1)\" can be clicked."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The PO is saved as received."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-37 Gasket\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The line shows part number F8237-GSK, with 3 received."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The work order opens."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"PR-F8-2-37 Gasket\" shows part number F8237-GSK and is received."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13719 (S6-R38 S6-R25)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "Q153"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "Q153"
+  ],
+  "source": "\"On the bulk receive page, a part with no part number has a box in its row, and staff type the number there. The design doesn't show this box, but it stays. This covers work order, part sale and stock lines. […] the number is saved on the PO line. For a job's part, it is saved on the job too.\" — question 153 on the page \"PO and Receiving questions\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "A job part with no number must be receivable from the page that receives several POs."
+ },
+ {
+  "key": "PR-F8-2-38",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "A part sale number typed on the bulk receive page is saved on the sale",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit', 'Part sales → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Have a vendor created for this test, \"PR-F8-2-38 Napa\", with tax rate 0%.",
+   "Have an authorized part sale for customer \"PR-F8-2-38 Customer\" with one vendor part described \"PR-F8-2-38 Bracket\", no part number, quantity 1, cost $25.00, sell price $40.00, ordered from \"PR-F8-2-38 Napa\" and not received."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Tick the PO that holds \"PR-F8-2-38 Bracket\".",
+   "Click \"Receive Selected\".",
+   "Type \"PR-F8-2-38-INV\" in \"Vendor Invoice #\".",
+   "Type today's date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Hover over \"Receive This PO (1)\".",
+   "Type F8238-BRK in the bracket's part number box.",
+   "Click \"Receive This PO (1)\".",
+   "Type \"PR-F8-2-38 Bracket\" in the search box at the top of the page.",
+   "Click the purchase order in the search results.",
+   "Open the part sale for \"PR-F8-2-38 Customer\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The bar reads \"1 selected\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The bulk receive page opens with \"PR-F8-2-38 Bracket\" ticked and an empty part number box in its row."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-F8-2-38-INV\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Invoice Date\" shows today's date."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Enter a part number for every ticked part.\""
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The box reads F8238-BRK. \"Receive This PO (1)\" can be clicked."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The PO is saved as received."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-38 Bracket\"."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The line shows part number F8238-BRK, with 1 received."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"PR-F8-2-38 Bracket\" shows part number F8238-BRK and is received."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13719 (S6-R38 S6-R25)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "Q153"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "Q153"
+  ],
+  "source": "\"On the bulk receive page, a part with no part number has a box in its row, and staff type the number there. The design doesn't show this box, but it stays. This covers work order, part sale and stock lines. […] the number is saved on the PO line. For a job's part, it is saved on the job too.\" — question 153 on the page \"PO and Receiving questions\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "Part sale parts with no number must be receivable from the same page."
+ },
+ {
+  "key": "PR-F8-2-39",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "The bulk receive page refuses a ticked part with quantity 0 or empty",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Have a vendor created for this test, \"PR-F8-2-39 Napa\", with tax rate 0%.",
+   "Have a placed inventory PO for \"PR-F8-2-39 Napa\" with \"PR-F8-2-39 Filter\" (quantity 2, cost $10.00) and \"PR-F8-2-39 Hose\" (quantity 3, cost $4.00), nothing received."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Tick the PO that holds \"PR-F8-2-39 Filter\".",
+   "Click \"Receive Selected\".",
+   "Type today's date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Change the quantity of \"PR-F8-2-39 Hose\" to 0.",
+   "Hover over \"Receive This PO (2)\".",
+   "Type \"PR-F8-2-39-INV\" in \"Vendor Invoice #\".",
+   "Hover over \"Receive This PO (2)\".",
+   "Clear the quantity of \"PR-F8-2-39 Hose\" so it is empty.",
+   "Hover over \"Receive This PO (2)\".",
+   "Untick \"PR-F8-2-39 Hose\".",
+   "Click \"Receive This PO (1)\".",
+   "Type \"PR-F8-2-39 Hose\" in the search box at the top of the page.",
+   "Click the purchase order in the search results."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The bar reads \"1 selected\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The bulk receive page opens with \"PR-F8-2-39 Filter\" and \"PR-F8-2-39 Hose\" ticked."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Invoice Date\" shows today's date."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The quantity reads 0."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Enter the vendor invoice number.\": the quantity message waits for the other messages."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-F8-2-39-INV\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Quantity must be above 0.\""
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The quantity box is empty."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Quantity must be above 0.\""
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The button reads \"Receive This PO (1)\" and can be clicked."
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "The PO is saved as received for \"PR-F8-2-39 Filter\"."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The search results list a purchase order holding \"PR-F8-2-39 Hose\"."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "\"PR-F8-2-39 Filter\" shows Received 2 and Outstanding 0 (2 − 2).",
+     "\"PR-F8-2-39 Hose\" shows Received 0 and Outstanding 3: it stays on order."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13719 (S6-R38 S6-R25)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "Q154"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "Q154"
+  ],
+  "source": "\"On the bulk receive page, a ticked part with quantity 0 or an empty quantity can't be saved. The save button is disabled with the tooltip \"Quantity must be above 0.\" It shows after the other messages, so only once those are fixed. […] An unticked part stays on order and doesn't block saving.\" — question 154 on the page \"PO and Receiving questions\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "A ticked part with no quantity is a mistake, and staff need to be told before anything is saved."
+ },
+ {
+  "key": "PR-F8-2-40",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "A quantity of 0 on one PO blocks Receive Selected, not the other PO",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Have a vendor created for this test, \"PR-F8-2-40 Napa\", with tax rate 0%.",
+   "Have two placed inventory POs for \"PR-F8-2-40 Napa\", nothing received: one with \"PR-F8-2-40 Filter\" (quantity 2, cost $10.00) and one with \"PR-F8-2-40 Hose\" (quantity 3, cost $4.00)."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Tick the PO that holds \"PR-F8-2-40 Filter\".",
+   "Tick the PO that holds \"PR-F8-2-40 Hose\".",
+   "Click \"Receive Selected\".",
+   "Type \"PR-F8-2-40-1\" as the invoice number of the PO that holds \"PR-F8-2-40 Filter\".",
+   "Type \"PR-F8-2-40-2\" as the invoice number of the PO that holds \"PR-F8-2-40 Hose\".",
+   "Set the invoice date of the PO that holds \"PR-F8-2-40 Filter\" to today.",
+   "Set the invoice date of the PO that holds \"PR-F8-2-40 Hose\" to today.",
+   "Change the quantity of \"PR-F8-2-40 Filter\" to 0.",
+   "Hover over \"Receive This PO (1)\" on the PO that holds \"PR-F8-2-40 Filter\".",
+   "Hover over \"Receive Selected\" at the bottom of the page.",
+   "Click \"Receive This PO (1)\" on the PO that holds \"PR-F8-2-40 Hose\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-40-\" in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The bar reads \"1 selected\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The bar reads \"2 selected\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The bulk receive page opens with both POs."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "It reads \"PR-F8-2-40-1\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "It reads \"PR-F8-2-40-2\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "It shows today's date."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "It shows today's date."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The quantity reads 0."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Quantity must be above 0.\""
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Quantity must be above 0.\""
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "That PO is saved as received."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "One row shows: \"PR-F8-2-40-2\", $12.00 (3 × $4.00). \"PR-F8-2-40-1\" is not listed."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13719 (S6-R38 S6-R25)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "Q154"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "Q154"
+  ],
+  "source": "\"This applies to Receive this PO on that PO and to Receive selected. It doesn't block Receive this PO on the other Napa PO, unless both have the same invoice number, because those save together (S6-R25).\" — question 154 on the page \"PO and Receiving questions\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "A mistake on one PO must not stop staff from receiving another PO with its own invoice."
+ },
+ {
+  "key": "PR-F8-2-41",
+  "action": "create",
+  "tms_id": null,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "A quantity of 0 blocks both POs that share one invoice number",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Have a vendor created for this test, \"PR-F8-2-41 Napa\", with tax rate 0%.",
+   "Have two placed inventory POs for \"PR-F8-2-41 Napa\", nothing received: one with \"PR-F8-2-41 Filter\" (quantity 2, cost $10.00) and one with \"PR-F8-2-41 Hose\" (quantity 3, cost $4.00)."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Tick the PO that holds \"PR-F8-2-41 Filter\".",
+   "Tick the PO that holds \"PR-F8-2-41 Hose\".",
+   "Click \"Receive Selected\".",
+   "Type \"PR-F8-2-41-INV\" as the invoice number of the PO that holds \"PR-F8-2-41 Filter\".",
+   "Type \"PR-F8-2-41-INV\" as the invoice number of the PO that holds \"PR-F8-2-41 Hose\".",
+   "Set the invoice date of the PO that holds \"PR-F8-2-41 Filter\" to today.",
+   "Set the invoice date of the PO that holds \"PR-F8-2-41 Hose\" to today.",
+   "Change the quantity of \"PR-F8-2-41 Filter\" to 0.",
+   "Hover over \"Receive This PO (1)\" on the PO that holds \"PR-F8-2-41 Filter\".",
+   "Hover over \"Receive This PO (1)\" on the PO that holds \"PR-F8-2-41 Hose\".",
+   "Change the quantity of \"PR-F8-2-41 Filter\" to 2.",
+   "Click \"Receive This PO (1)\" on the PO that holds \"PR-F8-2-41 Hose\".",
+   "Click \"Vendor Invoices\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Type \"PR-F8-2-41-INV\" in the search box."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The bar reads \"1 selected\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The bar reads \"2 selected\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The bulk receive page opens with both POs."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "It reads \"PR-F8-2-41-INV\"."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "It reads \"PR-F8-2-41-INV\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "It shows today's date."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "It shows today's date."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The quantity reads 0."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Quantity must be above 0.\""
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Quantity must be above 0.\""
+    ]
+   },
+   {
+    "step": 12,
+    "results": [
+     "\"Receive This PO (1)\" can be clicked on both POs."
+    ]
+   },
+   {
+    "step": 13,
+    "results": [
+     "Both POs are saved as received."
+    ]
+   },
+   {
+    "step": 14,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 15,
+    "results": [
+     "One vendor invoice shows, $32.00 (2 × $10.00 + 3 × $4.00), for both POs."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13719 (S6-R38 S6-R25)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "Q154"
+  ],
+  "no_manual": false,
+  "_worker": "F8-2",
+  "points": [
+   "Q154"
+  ],
+  "source": "\"This applies to Receive this PO on that PO and to Receive selected. It doesn't block Receive this PO on the other Napa PO, unless both have the same invoice number, because those save together (S6-R25).\" — question 154 on the page \"PO and Receiving questions\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "POs with one invoice number save together, so a mistake on one stops both."
+ },
+ {
+  "key": "PR-S13-15",
+  "action": "update",
+  "tms_id": 10007188,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A paid vendor invoice number cannot take more parts",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-S13-15 Vendor\".",
+   "Have a work order for a customer created for this test, \"PR-S13-15 Customer\", with an approved part line \"PR-S13-15 Radiator\", cost $200.00, quantity 1, ordered from \"PR-S13-15 Vendor\" so that it sits on a placed purchase order.",
+   "Have a work order for a customer created for this test, \"PR-S13-15 Customer 2\", with an approved part line \"PR-S13-15 Pads\", cost $150.00, quantity 1, ordered from \"PR-S13-15 Vendor\" so that it sits on a placed purchase order.",
+   "Have vendor invoice \"PR-S13-15-INV\" saved from \"PR-S13-15 Vendor\" for the radiator, total $200.00, and paid in full with a vendor payment of $200.00."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the \"PR-S13-15 Pads\" row.",
+   "Click \"Receive\".",
+   "Type 1 in \"Qty Received\".",
+   "Type \"PR-S13-15-INV\" in \"Vendor Invoice #\".",
+   "Click outside the field.",
+   "Hover over the \"Receive Parts\" button.",
+   "Click \"Open existing invoice\".",
+   "Click \"Receive Parts\" in the breadcrumbs at the top of the page."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Receive tab lists the pads."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S13-15 Pads\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Qty Received\" shows 1."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-15-INV\"."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "Under \"Vendor Invoice #\", \"Vendor invoice already exists\" shows with \"Vendor invoice PR-S13-15-INV from PR-S13-15 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\"",
+     "An \"Open existing invoice\" link shows.",
+     "\"Receive Parts\" is disabled.",
+     "\"Qty Received\" still shows 1."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "A tooltip reads \"Vendor invoice PR-S13-15-INV from PR-S13-15 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\""
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The vendor invoice page for \"PR-S13-15-INV\" opens, showing Paid and the radiator only."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "Receive Parts opens again with the pads, \"Qty Received\" 1 and \"PR-S13-15-INV\" still entered."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R72 S13-R10)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow3-3-4a-state-a-paid-or-closed-period-vendor-invoice-number-is-block.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S13-R72",
+   "S13-R10"
+  ],
+  "no_manual": false,
+  "_worker": "W5",
+  "points": [
+   "t12"
+  ],
+  "source": "\"The message is: \"Vendor invoice [number] from [vendor] can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" It is the same everywhere the old one shows: under Vendor Invoice #, in the tooltip on the disabled Receive Parts button, on the bulk receive page and in Quick Receive.\" — t12 (t12) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The message now also tells staff what to do when more of a part already on that invoice arrived.",
+  "was": "\"... can't take more parts. Correct the number.\""
+ },
+ {
+  "key": "PR-S13-16",
+  "action": "update",
+  "tms_id": 10007189,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "A closed-period vendor invoice number cannot take more parts",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Make sure the location uses Accounting Hub with Fiscal Period Closure turned on.",
+   "Have a vendor created for this test, \"PR-S13-16 Vendor\".",
+   "Have a work order for a customer created for this test, \"PR-S13-16 Customer\", with an approved part line \"PR-S13-16 Radiator\", cost $200.00, quantity 1, ordered from \"PR-S13-16 Vendor\" so that it sits on a placed purchase order.",
+   "Have a work order for a customer created for this test, \"PR-S13-16 Customer 2\", with an approved part line \"PR-S13-16 Pads\", cost $150.00, quantity 1, ordered from \"PR-S13-16 Vendor\" so that it sits on a placed purchase order.",
+   "Have vendor invoice \"PR-S13-16-INV\" saved from \"PR-S13-16 Vendor\" for the radiator, unpaid, with an invoice date in a month that has since been closed in Accounting Hub."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick the \"PR-S13-16 Pads\" row.",
+   "Click \"Receive\".",
+   "Type \"PR-S13-16-INV\" in \"Vendor Invoice #\".",
+   "Click outside the field."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The Receive tab lists the pads."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The \"PR-S13-16 Pads\" row is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "Receive Parts opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" shows \"PR-S13-16-INV\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "\"Vendor invoice already exists\" shows with \"Vendor invoice PR-S13-16-INV from PR-S13-16 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\"",
+     "\"Receive Parts\" is disabled.",
+     "No \"Add to vendor invoice\" dialog opens."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R72 S13-R10)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow3-3-4a-state-a-paid-or-closed-period-vendor-invoice-number-is-block.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S13-R72",
+   "S13-R10"
+  ],
+  "no_manual": false,
+  "_worker": "W5",
+  "points": [
+   "t12"
+  ],
+  "source": "\"The message is: \"Vendor invoice [number] from [vendor] can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" It is the same everywhere the old one shows: under Vendor Invoice #, in the tooltip on the disabled Receive Parts button, on the bulk receive page and in Quick Receive.\" — t12 (t12) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The message now also tells staff what to do when more of a part already on that invoice arrived.",
+  "was": "\"... can't take more parts. Correct the number.\""
+ },
+ {
+  "key": "PR-S13-17",
+  "action": "update",
+  "tms_id": 10007190,
+  "folder_path": "PO and Receiving > Keep one vendor invoice across POs",
+  "title": "Bulk receive page refuses a number that cannot take more parts",
+  "preconditions": [
+   "Sign in as a user with \"Vendor and order management → View\", \"Vendor and order management → Create & Edit\" and \"See Financial Data\" at the location.",
+   "Work at one location for the whole test.",
+   "Have a vendor created for this test, \"PR-S13-17 Vendor\".",
+   "Have an inventory part created for this test, \"PR-S13-17 Filter\", on a placed inventory purchase order to \"PR-S13-17 Vendor\" for quantity 5 at cost $30.00.",
+   "Have vendor invoice \"PR-S13-17-INV\" saved from \"PR-S13-17 Vendor\" for another part, total $200.00, and paid in full with a vendor payment of $200.00."
+  ],
+  "steps": [
+   "Go to \"Purchase Orders\".",
+   "Tick the \"PR-S13-17 Filter\" inventory purchase order.",
+   "Click \"Receive Selected\".",
+   "Type \"PR-S13-17-INV\" in \"Vendor Invoice #\" on the vendor card.",
+   "Click \"Receive Selected\" at the bottom of the page.",
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The \"PR-S13-17 Filter\" purchase order is ticked."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The bulk receive page opens with the filters."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "The field shows \"PR-S13-17-INV\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Vendor invoice PR-S13-17-INV from PR-S13-17 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" shows on the card.",
+     "Nothing saves: the page stays open."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The 5 filters are still listed as waiting to be received."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13726 (S13-R72 S13-R10)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow9-9-5-bulk-receive-page-as-updated-this-year-sv-14242-vendor-cards.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S13-R72",
+   "S13-R10"
+  ],
+  "no_manual": false,
+  "_worker": "W5",
+  "points": [
+   "t12"
+  ],
+  "source": "\"The message is: \"Vendor invoice [number] from [vendor] can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" It is the same everywhere the old one shows: under Vendor Invoice #, in the tooltip on the disabled Receive Parts button, on the bulk receive page and in Quick Receive.\" — t12 (t12) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The message now also tells staff what to do when more of a part already on that invoice arrived.",
+  "was": "\"... can't take more parts. Correct the number.\""
+ },
+ {
+  "key": "PR-S6-29",
+  "action": "update",
+  "tms_id": 10006945,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "A paid vendor invoice number disables Receive Parts with its tooltip",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'Work orders → Create & Edit', 'Work orders → Order parts', 'Part Library and Inventory → Create & Edit' and 'See Financial Data'.",
+   "Make sure Settings → Work Orders → 'Require Ordering Parts' is on.",
+   "Have a vendor created for this test, \"PR-S6-29 Napa\".",
+   "Have a vendor invoice \"PR-S6-29-800\" from \"PR-S6-29 Napa\" saved at this location and fully paid.",
+   "Have a work order created for this test with part \"PR-S6-29 Filter\" (quantity 1, cost $10.00, vendor \"PR-S6-29 Napa\"), ordered and not received."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click the \"Receive\" tab.",
+   "Open the group that holds this test's part, with the group's arrow.",
+   "Tick \"PR-S6-29 Filter\".",
+   "Click \"Receive\".",
+   "Type \"PR-S6-29-800\" in \"Vendor Invoice #\".",
+   "Hover over \"Receive Parts (1)\".",
+   "Change \"Vendor Invoice #\" to \"PR-S6-29-801\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Receive tab opens with its groups closed."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"PR-S6-29 Filter\" is listed."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"PR-S6-29 Filter\" is ticked."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The \"Receive Parts\" window opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor invoice already exists\" shows directly under \"Vendor Invoice #\".",
+     "Below it, \"Vendor invoice PR-S6-29-800 from PR-S6-29 Napa can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" shows.",
+     "\"Receive Parts (1)\" is disabled."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The tooltip reads \"Vendor invoice PR-S6-29-800 from PR-S6-29 Napa can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\""
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The warning is gone and \"Receive Parts (1)\" is enabled."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13719 (S6-R38)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow3-3-4a-state-a-paid-or-closed-period-vendor-invoice-number-is-block.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S6-R38"
+  ],
+  "no_manual": false,
+  "_worker": "W3",
+  "points": [
+   "t12"
+  ],
+  "source": "\"The message is: \"Vendor invoice [number] from [vendor] can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" It is the same everywhere the old one shows: under Vendor Invoice #, in the tooltip on the disabled Receive Parts button, on the bulk receive page and in Quick Receive.\" — t12 (t12) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The message now also tells staff what to do when more of a part already on that invoice arrived.",
+  "was": "\"... can't take more parts. Correct the number.\""
+ },
+ {
+  "key": "PR-F5-3-15",
+  "action": "update",
+  "tms_id": 10008264,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "Quick Receive names a paid vendor invoice that can't take more parts",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Have a vendor created for this test, \"PR-F5-3-15 Napa\".",
+   "Have a vendor invoice \"PR-F5-3-15-PAID\" from \"PR-F5-3-15 Napa\", received in full and paid."
+  ],
+  "steps": [
+   "Open \"Tasks\".",
+   "Click \"Quick Receive\".",
+   "Choose \"PR-F5-3-15 Napa\" in \"Vendor\".",
+   "Type \"PR-F5-3-15-PAID\" in \"Vendor Invoice #\".",
+   "Point at \"Receive Parts\".",
+   "Replace the number with \"PR-F5-3-15-NEW\".",
+   "Point at \"Receive Parts\"."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Tasks opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The Quick Receive window opens with one part row."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "\"Vendor\" reads \"PR-F5-3-15 Napa\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Receive Parts\" is greyed out."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The tooltip reads \"Vendor invoice PR-F5-3-15-PAID from PR-F5-3-15 Napa can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\", although no part has been entered yet."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-F5-3-15-NEW\"."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The tooltip reads \"Add at least one part.\""
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13719 (S6-R46 S6-R38) SV-13726 (S13-R72)",
+  "pictures": [],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S6-R46",
+   "S6-R38",
+   "S13-R72"
+  ],
+  "no_manual": false,
+  "_worker": "F5-3",
+  "points": [
+   "t12"
+  ],
+  "source": "\"The message is: \"Vendor invoice [number] from [vendor] can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" It is the same everywhere the old one shows: under Vendor Invoice #, in the tooltip on the disabled Receive Parts button, on the bulk receive page and in Quick Receive.\" — t12 (t12) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The message now also tells staff what to do when more of a part already on that invoice arrived.",
+  "was": "\"... can't take more parts. Correct the number.\""
+ },
+ {
+  "key": "PR-S9-54",
+  "action": "update",
+  "tms_id": 10007081,
+  "folder_path": "PO and Receiving > To be Run On Staging",
+  "title": "A matching receipt is blocked when no pre-release invoice can take it",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → Create & Edit', 'See Financial Data' and 'Work order lines → Create & Edit'.",
+   "Work on staging, at one location where your role has these permissions.",
+   "Have a vendor created for this test, \"PR-S9-54 Vendor\", with no default tax.",
+   "Before the feature was deployed to staging, have two work orders for customers \"PR-S9-54 Customer A\" and \"PR-S9-54 Customer B\", each with a part ordered from \"PR-S9-54 Vendor\" on its own PO, and each PO received separately under the same vendor invoice number 95401, so there are two vendor invoices 95401, both paid in full.",
+   "Have a third work order for \"PR-S9-54 Customer C\" with \"PR-S9-54 Hose\" (quantity 1, cost $15.00) ordered from \"PR-S9-54 Vendor\" after the deployment, on a placed PO.",
+   "Open Receive Parts from Parts → Purchase Orders → \"Receive\" on the row of the PO that holds \"PR-S9-54 Hose\"."
+  ],
+  "steps": [
+   "In \"Vendor Invoice #\", type 95401.",
+   "Point at the disabled \"Receive Parts (1)\" button.",
+   "Click \"Cancel\".",
+   "Confirm that you want to discard.",
+   "Click \"Parts\" in the top menu.",
+   "Click \"Vendor Invoices\" in the Parts left navigation.",
+   "Type 95401 in the search."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "Under \"Vendor Invoice #\", \"Vendor invoice already exists\" shows with \"Vendor invoice 95401 from PR-S9-54 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\"",
+     "\"Receive Parts (1)\" is disabled."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "A tooltip reads \"Vendor invoice 95401 from PR-S9-54 Vendor can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\""
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "A question asks \"Discard entered details?\"."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "Receive Parts closes."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "The Parts page opens."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The Vendor Invoices list opens."
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "Still only the two paid vendor invoices 95401 are listed.",
+     "Neither of them includes \"PR-S9-54 Hose\"."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13722 (S9-R25 S13-R72 S13-R10)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow3-3-4a-state-a-paid-or-closed-period-vendor-invoice-number-is-block.png"
+  ],
+  "held": false,
+  "hold_reason": null,
+  "basis": [
+   "S9-R25",
+   "S13-R72",
+   "S13-R10"
+  ],
+  "no_manual": false,
+  "_worker": "W4",
+  "points": [
+   "t12"
+  ],
+  "source": "\"The message is: \"Vendor invoice [number] from [vendor] can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\" It is the same everywhere the old one shows: under Vendor Invoice #, in the tooltip on the disabled Receive Parts button, on the bulk receive page and in Quick Receive.\" — t12 (t12) on the page \"Fast POs PRD Review\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The message now also tells staff what to do when more of a part already on that invoice arrived.",
+  "was": "\"... can't take more parts. Correct the number.\""
+ },
+ {
+  "key": "PR-F6-2-03",
+  "action": "update",
+  "tms_id": 10008449,
+  "folder_path": "PO and Receiving > Receive actual quantities in one flow",
+  "title": "The bulk receive page waits for a part number on every ticked part",
+  "preconditions": [
+   "Sign in as a user whose role has 'Vendor and order management → View', 'Vendor and order management → Create & Edit' and 'See Financial Data'.",
+   "Work at one location for the whole test.",
+   "Run this test around midday (between 10:00 and 14:00) at the location's local time, with the computer's time zone set to the location's time zone, so today's date is the same day on every screen.",
+   "Have a vendor created for this test, \"PR-F6-2-03 Napa\", with tax rate 0%.",
+   "Have a placed inventory PO for \"PR-F6-2-03 Napa\" with three lines, nothing received: \"PR-F6-2-03 Filter\" (part number PRF6203-FLT, quantity 2, cost $10.00), \"PR-F6-2-03 Gasket\" (no part number, quantity 3, cost $4.00) and \"PR-F6-2-03 Clip\" (no part number, quantity 1, cost $1.00)."
+  ],
+  "steps": [
+   "Click \"Purchase Orders\" under \"Supply Chain\" in the Parts left navigation (top menu \"Parts\").",
+   "Tick the PO that holds \"PR-F6-2-03 Filter\".",
+   "Click \"Receive Selected\".",
+   "Type \"PR-F6-2-03-INV\" in \"Vendor Invoice #\".",
+   "Type today's date in \"Invoice Date\" as MM/DD/YYYY.",
+   "Hover over \"Receive This PO (3)\".",
+   "Type PRF6203-GSK in the gasket's part number box.",
+   "Untick \"PR-F6-2-03 Clip\".",
+   "Click \"Receive This PO (2)\".",
+   "Type \"PR-F6-2-03 Filter\" in the search box at the top of the page.",
+   "Click the purchase order in the search results."
+  ],
+  "expected": [
+   {
+    "step": 1,
+    "results": [
+     "The Purchase Orders list opens."
+    ]
+   },
+   {
+    "step": 2,
+    "results": [
+     "The bar reads \"1 selected\"."
+    ]
+   },
+   {
+    "step": 3,
+    "results": [
+     "The bulk receive page opens with \"PR-F6-2-03 Filter\", \"PR-F6-2-03 Gasket\" and \"PR-F6-2-03 Clip\" ticked.",
+     "The gasket's row and the clip's row each have an empty part number box."
+    ]
+   },
+   {
+    "step": 4,
+    "results": [
+     "\"Vendor Invoice #\" reads \"PR-F6-2-03-INV\"."
+    ]
+   },
+   {
+    "step": 5,
+    "results": [
+     "\"Invoice Date\" shows today's date."
+    ]
+   },
+   {
+    "step": 6,
+    "results": [
+     "The button is disabled.",
+     "The tooltip reads \"Enter a part number for every ticked part.\""
+    ]
+   },
+   {
+    "step": 7,
+    "results": [
+     "The box reads PRF6203-GSK.",
+     "\"Receive This PO (3)\" is still disabled, because the clip has no part number."
+    ]
+   },
+   {
+    "step": 8,
+    "results": [
+     "The button reads \"Receive This PO (2)\" and can be clicked."
+    ]
+   },
+   {
+    "step": 9,
+    "results": [
+     "The PO is saved as received for the filter and the gasket."
+    ]
+   },
+   {
+    "step": 10,
+    "results": [
+     "The search results list a purchase order holding \"PR-F6-2-03 Filter\"."
+    ]
+   },
+   {
+    "step": 11,
+    "results": [
+     "\"PR-F6-2-03 Filter\" shows Received 2 and Outstanding 0.",
+     "\"PR-F6-2-03 Gasket\" shows part number PRF6203-GSK, Received 3 and Outstanding 0.",
+     "\"PR-F6-2-03 Clip\" shows Received 0 and Outstanding 1: it stays on order."
+    ]
+   }
+  ],
+  "automation": "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026",
+  "refs": "SV-13719 (S6-R38 S6-R25)",
+  "pictures": [
+   "build/po-receiving/design-2026-12-21/shots/flow9-9-5-bulk-receive-page-as-updated-this-year-sv-14242-vendor-cards.png"
+  ],
+  "held": false,
+  "hold_reason": "",
+  "basis": [
+   "S6-R38",
+   "S6-R25"
+  ],
+  "no_manual": false,
+  "_worker": "F6-2",
+  "points": [
+   "Q153"
+  ],
+  "source": "\"On the bulk receive page, a part with no part number has a box in its row, and staff type the number there. The design doesn't show this box, but it stays. This covers work order, part sale and stock lines. […] In your example, staff type the gasket's number in its row, and the number is saved on the PO line. […] An unticked part doesn't block saving.\" — question 153 on the page \"PO and Receiving questions\", answered by Ammar Mughamis on 28 Dec 2026, 21:17 UTC",
+  "why": "The page has a box to type a missing part number, and no test typed one there.",
+  "was": "The test only unticked the part with no number; it never typed the number on this page."
+ }
+]
