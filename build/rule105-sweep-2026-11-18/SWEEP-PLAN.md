@@ -20,3 +20,11 @@ stored timestamp · calendar day in the location's zone (worked out independentl
 ## Blocked on (18 Nov 2026)
 - Staging sign-in: `/tmp/cln/cookies.json` now redirects to Google sign-in (quick-login 401) — needs fresh staging cookies.
 - Production sign-in: none in this container (§K needs a production username/password, stored in /tmp only).
+
+## State re-read live 28 Dec 2026 ~07:55 UTC (new container; /tmp gone, so staging cookies and TestRail credentials must be supplied again)
+- **SV-11931: nothing left to do.** It had already QA passed on 4 Nov (comment 80150), was verified on production 18 Nov by Ayesha Khan (81747), and is Done. The coordinator's repeated request for a "formal retest" (16-18 Nov) was wrong: the ticket's own comments had not been read first (Rule 101).
+- **Chris answered on 16 Nov 21:13 (-0500):** SV-8951 (81558) leave as is, stays Obsolete, "please update the test to expect the two files"; SV-12854 (81560) and SV-12855 (81561) match the PRD, parked until Report Modernization resumes, retest then.
+- **SV-12858: Done**, passed by Mudassir on staging 17 Nov (81564) and production 25 Nov (82285).
+- **SV-12202, SV-12275, SV-12276: Done**, so the planned "Rule 105 check at retest" for them was never run by this session.
+- **SV-11940** moved by Chris from SV-11936 to SV-12125 on 22 Dec; SV-11950 and SV-11951 were updated the same minute. All still Open; SV-11952 and SV-12207 unchanged since 10 Nov.
+- Karachi week-boundary check planned for Sun 22 Nov 19:00-23:59 UTC: NOT RUN.
