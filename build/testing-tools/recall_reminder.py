@@ -10,7 +10,7 @@ T = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, T)
 STORES = {'learning', 'playbook', 'digest', 'map', 'site'}
 FAIL = re.compile(r"(\bError\b\s*:|\bERROR\b|Exception\b|✘|^\s*FAILED|\bHTTP [45]\d\d|\b(?:400|401|403|404|405|409|413|422|429|500|502|503|504)\b.{0,30}(?:\{|error|answer|denied)|\brefused\b|\bnot found\b|\bdenied\b|\btimed? ?out\b|\bTimeout\b|\bexpired\b|\bcannot\b|\bcould not\b|\bdoes not (?:exist|compile)\b|\bNo such\b|\bnot allowed\b|\binvalid\b)", re.I)
 NOISE = re.compile(r"(✘\s+\d+ tests/|\b0 failed\b|errors? \[\]|errors? 0\b|no error|shopchat|shopcoach|^\s*(?:##|\||- |\d+[:-]|>|\*)|\.md[:\-]\d+)", re.I)
-READS = re.compile(r"(recall\.py|recall_reminder|prove_recall|find_ruling|learning_gate|plain_check|waiting_on_you|selftest_workspace)")
+READS = re.compile(r"(recall\.py|recall_reminder|prove_recall|find_ruling|learning_gate|plain_check|waiting_on_you|selftest_workspace|(?:sed -n|cat|head|grep)[^|;&]*\.(?:py|ts|sh|mjs))")
 def clean(t):
     t = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', t); t = re.sub(r'https?://\S+|/[\w./-]{12,}|[0-9a-f]{8}-[0-9a-f-]{20,}|x\d{4,}\b|@c\d+|\b\d[\d.,:]*(?:ms|s|m)?\b|[A-Za-z0-9+/=_-]{36,}', ' ', t); return re.sub(r'[^\w /.\'-]+', ' ', t)
 def look(q, best, least, seen, stores=STORES):
