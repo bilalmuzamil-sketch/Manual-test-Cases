@@ -76,3 +76,24 @@ Filed as **SV-15137** after the QA lead said yes (see below): an hour limit on a
 
 **SV-15137, hour limit (QA lead: "Yes, file the ignored hour limit as a bug").** Re-run before filing showed the diagnosis limit is broken too, so my earlier "it is kept for a diagnosis" was too wide: with "Customer approved 1 hour, no more" 3 of 3 came out at 1.25 h (S2-69841, 69848, 69850), because the older-truck +15% is added after the 1.0 h cap. Kept on S2-69697 ("Max 1 hour.") and S2-69847 (the guide's own QA-09 wording). Repairs: 4 of 4 over (69677, 69695, 69696, 69840). 
 Stefan's thread checked at the QA lead's request: links to SV-15096, 15104, 15105, 15106, 15107, 15108, 15124, 15133 were all there already; SV-15137 added.
+
+## Round 5: regression, Staging v26.52.4-8ce4030 against Production v26.52.4-3673ef5 (28 Dec 2026)
+Recall: "roles permissions reset to template", "order receive part" -> used the Reset To Template two-step and the Receive window steps.
+Test orders: Staging S2-69879 to 69882, Production S11-2306 to 2309 (customer ZZAUTOTEST Regression Dec28).
+
+**Filed: SV-15139** Reset To Template, or a new role from a template, leaves "Build lines with ShopCoach" off although Create & Edit is on (SV-12813 says on by default). Checked on Service Advisor and Parts Manager without saving; throwaway role "ZZAUTOTEST Advisor from template" created. Production has no such switch. Code: FEPermissionMappings.php L811, EditRole.vue L621.
+
+**Same on both sites (nothing to file):**
+- New Line: Save & Add Line, Save & Add Part, Save & Close; tech time 0 / different / estimate 0 saved the same (120/120, 120/210, 0/0). Staging has the extra No Charge box and Ship To (other features).
+- Inline Add Part, full New Part Request window, approve, decline, line menu, top menu, Parts tab, Notes tab, work order audit log (same events, same wording).
+- List, Tech View, Board: no ShopCoach marks (held back on purpose).
+- AI Analyze: same panel, same filters, Accept Story and Add Part work. The deleted Findings/Scores/Summary files were not used on Production.
+- "Parts Guide" lost its ShopCoach name on purpose (PRD section 4).
+
+**ShopCoach lines after Add:** approve, fill part number/cost/vendor (price worked out normally: 100 -> 222.22), Order, Receive, split two lines to a new order S2-72751 (parts and notes follow).
+
+**Looked at, not filed:**
+- ShopCoach note on the Notes tab shows only its line tag, no text: guide says "Notes may show only a tag".
+- After a split the old chat still says "Draft 4 added" and its link just closes the chat: guide says the record "can outlive a deleted line".
+- Chat times use the computer's own time zone; notes and audit log use the shop's. Only visible when the two differ. No written rule found.
+- Empty work order: Production opens New Line by itself, Staging shows the ShopCoach start card (designed).

@@ -85,6 +85,10 @@ export async function open({env='prod', ticket=null, dir='/tmp/qa', user=null, p
   if (env==='staging' && user){   // staging with user+pw = a real sign-in as that person (2026-12-28)
     await p.fill('[data-test-id="login_email_input"]',user); await p.fill('[data-test-id="login_password_input"]',pw); await p.click('[data-test-id="login_submit_button"]');
     await p.waitForURL(u=>!/\/login/.test(u.toString()),{timeout:30000}).catch(()=>{});
+  } else if (env==='prod' && await p.locator('[data-test-id="login_email_input"]').first().waitFor({timeout:8000}).then(()=>true,()=>false)){
+    // new sign-in page (Production since about 28 Dec 2026): same field ids as staging
+    await p.fill('[data-test-id="login_email_input"]',user); await p.fill('[data-test-id="login_password_input"]',pw); await p.click('[data-test-id="login_submit_button"]');
+    await p.waitForURL(u=>!/\/login/.test(u.toString()),{timeout:30000}).catch(()=>{});
   } else if (env==='prod'){
     await p.fill('[data-test-id="input_email"]', user).catch(async()=>{ await p.fill('input[type=email]',user).catch(()=>{}); });
     await p.fill('[data-test-id="input_password"]', pw).catch(async()=>{ await p.fill('input[type=password]',pw).catch(()=>{}); });
