@@ -6,8 +6,8 @@ import { addPart } from '../../bill-to/e2e/fixtures/parts.js';
 import { settleAfterCreateInvoice, clickCreateInvoice, counterSale } from '../../bill-to/e2e/fixtures/ui.js';
 import { X, pre, shipOn, custId, findTax, finals } from './engine.js';
 const Q = '["“]([^"”]+)["”]'; const ok = (r: any, w: string) => { if (r.status >= 300) throw new Error(`${w}: ${r.status} ${JSON.stringify(r.j).slice(0, 250)}`); return r; };
-let labourType = '';
-async function lt(s: any) { if (labourType) return labourType; const d = (await H.call(s, '/api/labour-types')).j?.data; const a = Array.isArray(d) ? d : d?.collection ?? []; labourType = a[0]?.id || 'a2296198-4fdd-4e99-8829-a3bef455939a'; return labourType; }
+const labourTypes: Record<string, string> = {}; /* each location has its own (28 Dec 2026: a test at another location got the first one's) */
+async function lt(s: any) { const at = process.env.BT_WORKPLACE_ID || ''; if (labourTypes[at]) return labourTypes[at]; const d = (await H.call(s, '/api/labour-types')).j?.data; const a = Array.isArray(d) ? d : d?.collection ?? []; return (labourTypes[at] = a[0]?.id || 'a2296198-4fdd-4e99-8829-a3bef455939a'); }
 /** An ordinary line (no labor time) carrying one part at a fixed sell price. */
 export async function partLine(x: X, id: string, price: number, name = 'Part line', o: { labor?: number; status?: string } = {}) {
   const n0 = ((await H.call(x.s, '/api/work-orders/lines/' + id)).j?.data?.collection || []).map((l: any) => l.line_id);

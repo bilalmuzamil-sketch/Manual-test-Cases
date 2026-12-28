@@ -8,15 +8,15 @@ for k, r in enumerate(J['runs'], 1):
     # a run of two parts ("more"): the same tests once more, straight after; both results count
     for m2 in r.get('more', []):
         if os.path.exists(f"{D}/{m2}/log"):
-            s = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', open(f"{D}/{m2}/log", errors='ignore').read()); more.append(({i: {'✓': 'Passed', '✘': 'Failed'}[mk] for mk, i in re.findall(r'^\s*(✓|✘)\s+\d+ .*?› (\d{8}) ·', s, re.M)}, 'SHIP TO SUITE:' in s, os.path.getmtime(f"{D}/{m2}/log")))
+            s = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', open(f"{D}/{m2}/log", errors='ignore').read()); more.append(({i: {'✓': 'Passed', '✘': 'Failed'}[mk] for mk, i in re.findall(r'^\s*(✓|✘)\s+\d+ .*?› (\d{8}) ·', s, re.M)}, 'SHIP TO SUITE:' in s, os.path.getmtime(f"{D}/{m2}/log"), os.path.getmtime(f"{D}/{m2}/started")))
     if os.path.exists(f):
         s = re.sub(r'\x1b\[[0-9;]*[A-Za-z]', '', open(f, errors='ignore').read())
         for mk, i in re.findall(r'^\s*(✓|✘|-)\s+\d+ .*?› (\d{8}) ·', s, re.M): res[i] = {'✓': 'Passed', '✘': 'Failed'}.get(mk, res.get(i, 'Not run'))
-        done = 'SHIP TO SUITE:' in s and len(more) == len(r.get('more', [])) and all(d for _, d, _ in more); t0 = r.get('started') or os.path.getctime(f'{D}/{r["name"]}/started') if os.path.exists(f'{D}/{r["name"]}/started') else os.path.getmtime(f); t1 = max([os.path.getmtime(f)] + [x[2] for x in more]) if done else None
+        done = 'SHIP TO SUITE:' in s and len(more) == len(r.get('more', [])) and all(x[1] for x in more); t0 = r.get('started') or os.path.getctime(f'{D}/{r["name"]}/started') if os.path.exists(f'{D}/{r["name"]}/started') else os.path.getmtime(f); t1 = max([os.path.getmtime(f)] + [x[2] for x in more]) if done else None
         state = 'Finished' if done else 'Running now'
     else: state = 'Waiting'
     each = [res] + [x[0] for x in more]; res = {i: 'Failed' if any(e.get(i) == 'Failed' for e in each) else each[0].get(i) or 'Not run' for i in {i for e in each for i in e}}
-    R.append({**r, 'k': k, 'res': res, 'each': each, 't0': t0, 't1': t1, 'state': state})
+    R.append({**r, 'k': k, 'res': res, 'each': [(t0, each[0])] + [(x[3], x[0]) for x in more], 't0': t0, 't1': t1, 'state': state})
 ch = J['changed']; T = []
 for m in M:
     i = m['case']; c = max([ch[x] for x in ('*', i) if x in ch] or ['']); o = {'test': i, 'file_no': area(m), 'section': m['area'], 'title': m['title']}; newest = ('Not run yet', ''); bad = 0; ok = collections.Counter(); fl = 0
@@ -24,7 +24,7 @@ for m in M:
         v = r['res'].get(i, 'Not run'); o[f"run{r['k']}"] = v
         if v in ('Passed', 'Failed'):
             newest = (v, f"Run {r['k']}"); bad += v == 'Failed'
-            if not c or (r['t0'] and iso(r['t0']) >= c): ok.update((r['mode'], e[i]) for e in r['each'] if e.get(i) in ('Passed', 'Failed'))
+            ok.update((r['mode'], e[i]) for t, e in r['each'] if e.get(i) in ('Passed', 'Failed') and (not c or (t and iso(t) >= c)))
     for k in range(len(R) + 1, 6): o[f'run{k}'] = 'Not run'
     f = sum(n for (_, v), n in ok.items() if v == 'Failed'); h = ok[('Without a screen', 'Passed')]; s = ok[('With the browser on screen', 'Passed')]
     o.update(newest=newest[0], newest_run=newest[1], runs_failed=bad, ready='Failed on the current tests' if f else 'Ready to hand over' if h >= 2 and s >= 2 else 'Partly proved' if h + s else 'Not yet run on the current tests', code_changed=c); T.append(o)
@@ -45,9 +45,9 @@ if '--note' in sys.argv:
     now = datetime.datetime.now(datetime.timezone.utc); cur = next((r for r in R if r['state'] == 'Running now'), None) or next((r for r in reversed(R) if r['state'] == 'Finished'), None)
     v = collections.Counter(cur['res'].values()) if cur else {}; p, f = v.get('Passed', 0), v.get('Failed', 0); n = p + f; N = cur.get('tests', len(M)) if cur else len(M); end = all_end = ''
     done_runs = [r for r in R if r['state'] == 'Finished']; left = sum(r['state'] == 'Waiting' for r in R)
-    W = lambda r: r.get('tests', len(M)) * (1 + len(r.get('more', []))); todo = [r for r in R if r['state'] == 'Waiting']; big = [r for r in done_runs if W(r) > 300]; more_t = lambda per: sum(W(r) * ((big[-1]['t1'] - big[-1]['t0']) / W(big[-1]) if big and W(r) > 300 else per) + 240 for r in todo)  # a small run takes longer per test than a whole one
+    W = lambda r: r.get('tests', len(M)) * (2 if r.get('more') else 1); todo = [r for r in R if r['state'] == 'Waiting']; big = [r for r in done_runs if W(r) > 300]; more_t = lambda per: sum(W(r) * ((big[-1]['t1'] - big[-1]['t0']) / W(big[-1]) if big and W(r) > 300 else per) + 240 for r in todo)  # a small run takes longer per test than a whole one
     if cur and cur['state'] == 'Running now' and n >= 20:
-        el = now.timestamp() - cur['t0']; one = el / n * N; e = cur['t0'] + one; end = iso(e); all_end = iso(e + (el * len(cur.get('more', [])) if n == N or cur.get('more') else 0) + more_t(el / n))
+        el = now.timestamp() - cur['t0']; one = el / n * N; e = cur['t0'] + one; end = iso(e); all_end = iso(e + (el * bool(cur.get('more')) if n == N or cur.get('more') else 0) + more_t(el / n))
     elif done_runs and left: one = done_runs[-1]['t1'] - done_runs[-1]['t0']; all_end = iso(now.timestamp() + more_t(one / W(done_runs[-1])))
     row = {'at': iso(now.timestamp()), 'run': f"Run {cur['k']}" if cur else '', 'mode': cur['mode'] if cur else '', 'state': cur['state'] if cur else '', 'finished': n, 'total': N, 'passed': p, 'failed': f, 'run_started': iso(cur['t0']) if cur and cur['t0'] else '', 'run_end': end, 'all_end': all_end, 'all_finished': sum(x in ('Passed', 'Failed') for r in R for x in r['res'].values()), 'all_total': sum(W(r) for r in R), 'what': sys.argv[sys.argv.index('--note') + 1]}
     F = f'{H}/progress.csv'; old = list(csv.DictReader(open(F))) if os.path.exists(F) else []; w('progress.csv', [row] + old); print(row)
