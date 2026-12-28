@@ -60,7 +60,7 @@ Status: DONE (seen on screen), BUG (key), OPEN (not run yet), EXTERNAL (can't be
 | B8 | Notes: who sees and writes them (NotePermissionResolver, ListedNoteScope) | DONE same for 4 roles |
 | B9 | Audit log, names in history (AuditLogDialog, UserFullName, HistoryEvents) | DONE same entries and names |
 | B10 | Role editor: switches, new role, change role, difference window | BUG SV-15139; difference window same |
-| B11 | Role change signs people out; page reload re-reads rights (user.ts, SessionValidator, security.yaml) | DONE on Staging. Production comparison not possible: it allows one sign-in per user. The code only adds a refresh on page load |
+| B11 | Role change signs people out; page reload re-reads rights (user.ts, SessionValidator, security.yaml) | DONE, same on both. Role changed while the person is signed in: nothing until the next click, then the sign-in page with "Session expired, please log in again." Production (Technician to Service Advisor and back) and Staging. Also from an open ShopCoach chat: a message sent right after the change goes to the sign-in page, no plan is made |
 | B12 | Sign out, expired session, failed request message (axios.ts, main.ts) | DONE same messages (failed request, session ended) |
 | B13 | Page shell: menus, clock, page titles, browser back (Main.vue, router) | DONE same: 11 pages, titles, back and forward |
 | B14 | Building lines from an inspection (Inspections/*) | DONE same: draft, preview, Add Lines, rate = shop default, history entry, "Lines added" |

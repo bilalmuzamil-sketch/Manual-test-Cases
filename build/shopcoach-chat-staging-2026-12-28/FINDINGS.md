@@ -125,3 +125,10 @@ Annotation check: 4 pictures, every mark viewed full size.
 ## SV-15104 re-check after SV-15115 (28 Dec, 18:35 UTC, Staging v26.52.4-8ce4030)
 Still happens: 0 of 4 changes reached the second person, with Technician (S2-73284) and adviser (S2-73285); 0 live events. Direct listen on S2-73287 during a message: 0 events; control (notifications channel, same server): 5 stored events.
 SV-15115 is half in place: `POST /api/shopcoach/events` answers 401 Invalid signature (503 = secret missing), so Core has the secret; nothing arrives from the ShopCoach service. Comment 85099 on SV-15104 asks Milan to check step 3. Scheduled check every 6 h: trig_014cjdWTeqNpeGxbwyLT6AEw.
+
+## Role change while signed in, Production against Staging (28 Dec, 20:40 to 20:47 UTC)
+Same on both sites (3 role changes: Production 2, Staging 1, plus 1 with the ShopCoach chat open). Next click = sign-in page, "Session expired, please log in again."
+Roles reset first: Technician on Production was unchanged (Save stayed grey). Service Advisor had been changed (Save became active): the reset removed "Work Orders - Move Labor". The Tech account is back on Technician.
+This closes B11, the last open line in COVERAGE.md.
+
+**SV-15104:** Joe Lynch, comment 85105 (28 Dec): live updates between people are out of scope for V1 and don't block the release; V1 only has to refuse an outdated plan, which it does. Matches FR-15 in the V1 requirements ("Updates arrive through notifications or refresh"). Follow-up is SV-12817.

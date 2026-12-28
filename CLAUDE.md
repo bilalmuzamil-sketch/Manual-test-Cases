@@ -5451,6 +5451,9 @@ deliver the 7-tab management report.
     being given to a test user, to the staff member a test logs in as, or **back** to someone at the end of a test —
     restoring a person's original role means resetting that role first too. Applies on QA branches, staging AND
     production. If the role drifts again mid-test, reset again and carry on (Rule 26a).
+    **WHAT THE SAVE BUTTON TELLS YOU (QA lead, 28 Dec 2026):** after **Reset to Template**, if **Save** stays grey, nobody had
+    changed the role and it is already right. If **Save** becomes active, someone had changed it: click Save (and confirm),
+    then assign. Write down which of the two it was.
     **WHY:** other testers and sessions change role settings on shared orgs and don't always put them back, so a role
     with the right name can carry the wrong permissions and make a correct build look broken (or a broken one look
     fine). Ties to Standing Rules 5, 12, 26/26a and 68.

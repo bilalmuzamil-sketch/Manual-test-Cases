@@ -1669,3 +1669,6 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 - **28 Dec 2026, ShopCoach round 5:** SV-15139, 15148, 15149, 15150, 15151 filed for Stefan. Waiting on: SV-15115 (missing secret) before SV-15104 can be checked again; Milos/Chris to choose the wording for SV-15148; the QA lead to say what to do with the cloned ShopChat, shopview-shopcoach and shopview-teamtools repositories (since 28 Dec).
 - **28 Dec 2026, ShopCoach round 6:** SV-15156 and SV-15159 filed for Stefan; comments on SV-15105 and SV-15149. Still waiting on: SV-15115 (Code Review) before SV-15104 can be checked again; Milos/Chris wording for SV-15148; the QA lead on the three cloned repositories.
 - **28 Dec 2026, SV-15104:** waiting on Milan Zivanovic for step 3 of SV-15115 (ShopCoach service side); re-check runs every 6 hours.
+- **28 Dec 2026, SV-14903:** CLEARED: PASSED 85104, Ready for Production. Waiting on the QA lead: raise "Location goes blank after saving a service request" (Staging and Production) or not.
+- **28 Dec 2026, SV-14855:** sections 1 to 4 pass; section 5 (Impersonate) needs a sign-in to staging.teamtools.portal.shopview.com from the QA lead. No verdict posted yet.
+- **28 Dec 2026, SV-15104:** Joe Lynch ruled it out of scope for V1 (85105). Waiting on the QA lead: keep or stop the 6-hourly re-check.

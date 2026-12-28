@@ -1,0 +1,25 @@
+# SV-14855 on Staging: portal access ends when the shop removes a staff member (28 Dec 2026)
+Staging app v26.52.4-8ce4030, portal with PR #590 (d27c5e59). Before = Production portal (no fix), 20:38 UTC. API mode, no recording, no technical section. Checklist = comment 84860.
+Recall: "portal staff deactivated", "impersonate portal team tools" -> reused the SV-12577 shops, logins and sign-on route.
+**State: sections 1 to 4 PASS. Section 5 (Team Tools: Impersonate) NOT RUN, so no verdict is posted yet.**
+
+| Check | Result |
+|---|---|
+| 1.1 staff opens Invoices, Payments, Manage Requests | PASS |
+| 1.2 deactivate with the portal open, next click | PASS, login page after 1.6 s |
+| 1.3 activate, open from ShopView again | PASS, 13 menu items |
+| 1.4 deactivate, refresh User Settings, Payments, Payment Methods | PASS, login page on each |
+| 1.5 permission taken off the role, next click; open from ShopView | PASS, signed out; "Login to Customer Portal failed" |
+| 1.6 permission back on | PASS |
+| 1.7 staff member deleted with the portal open | PASS, login page after 1.4 s |
+| 2 staff who is also a customer | PASS: 14 invoices as staff; after deactivation still signed in, 1 invoice (own company), 0 payments, staff menu gone; reactivated = staff view back. Same when only the permission is removed |
+| 3 one company turns portal access off | PASS: its invoices and saved links close at once, badges and lists after 3 to 9 s (2 of 2). The other company's estimate approved (S3001-1024) and a new request made (29) |
+| 4 two shops | PASS: each shop shows only its own; access off at shop A = lands in shop B, A not listed and can't be chosen |
+| Extra: 29 staff-only addresses, 7 changes by a former staff member | PASS: login page or own invoices; every change refused, settings unchanged |
+| Extra: staff at A who is a customer at B | PASS |
+| 5 Team Tools impersonate | NOT RUN: needs a sign-in for staging.teamtools.portal.shopview.com (Google). Cookies held are for staging.teamtools.shopview.com |
+
+**Before (Production):** deactivated staff member refreshed the page and still had all 25 invoices of many customers.
+Ready for section 5: active customer Tia TwoShops; staff ST1 (active) and ST2, ST4 (deactivated) in the shop "ZZAUTOTEST SV12577 US Shop".
+Annotation check: 2 pictures, every mark viewed full size, clean.
+Left on Staging: shop "ZZAUTOTEST Shop B", role "ZZAUTOTEST Portal role", staff ST1, ST2, ST4, customers A Fleet One/Two, B Fleet, B Other. Production test person put back to deactivated.

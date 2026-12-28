@@ -1,0 +1,27 @@
+{panel:title=OVERALL QA STATUS: PASSED|borderColor=#14823C|titleBGColor=#D9F2E0|bgColor=#F3FBF5}
+Tested on Staging ([staging.portal.shopview.com|https://staging.portal.shopview.com]) on 28 December 2026, with a customer who has access at two shops. All 8 main checks and the 3 "still works as before" checks passed.
+{panel}
+
+*What this means:* a customer who uses two shops can no longer change or open one shop's estimates and service requests while the other shop is open. The portal says which shop the page belongs to and offers a button to switch. No email goes to the wrong shop.
+
+h3. The original problem, step by step
+
+!SV-14903-1-old-tab-is-refused.png|width=720,height=1253!
+_An old tab of Shop B, saved while Shop A is open: refused, nothing saved, and "Switch" opens the request with its old text._
+
+h3. What I checked
+
+||#||Check||Result||
+|1|Edit a Shop B request in an old tab while Shop A is open|{color:#14823C}*PASSED*{color}: refused with "Your last action was not saved." Neither shop got an email|
+|2|Click *Switch to Shop B*, edit and save again|{color:#14823C}*PASSED*{color}: it saves, and only Shop B's inbox gets "Service Request Updated" (3 saves, 3 emails, none to Shop A)|
+|3|With Shop A open, open Shop B's request, its attachment, its notes, an estimate, the print preview and a signature|{color:#14823C}*PASSED*{color}: each one shows "This page belongs to Shop B", and the switch button opens it|
+|4|Click *Stay in Shop A*|{color:#14823C}*PASSED*{color}: Shop A's Invoices open|
+|5|Send a note from an old tab|{color:#14823C}*PASSED*{color}: "Access denied.", and the note isn't added|
+|6|*View My Request* and *Review Details* in Shop B's emails|{color:#14823C}*PASSED*{color}: same page, Shop A stays open in the other tabs, and the switch button opens the record|
+|7|*Approve All* in the email, then switch and submit|{color:#14823C}*PASSED*{color}: every line is set to Approve, and ShopView shows the work order Approved (S5001-5007)|
+|8|Save Shop A's settings while a Shop B email link is open in another tab|{color:#14823C}*PASSED*{color}: only Shop A's settings changed|
+|9|Approve one line and decline the other with a reason|{color:#14823C}*PASSED*{color}: ShopView shows the same decisions, and the reason is on the Notes tab (S5001-5002)|
+|10|Shop B staff accept, respond to and close service requests|{color:#14823C}*PASSED*{color}|
+|11|A customer of only one shop opens an estimate and a request, also with the email links|{color:#14823C}*PASSED*{color}: they open as usual, and the new page never shows|
+
+*Not shown:* a "before" picture from Production. It needs one customer at two shops, and I have only one test shop there.

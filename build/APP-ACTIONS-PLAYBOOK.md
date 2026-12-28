@@ -6903,3 +6903,16 @@ Scripts are in `build/shopcoach-chat-staging-2026-12-28/scripts/`.
 - **Mention bell:** type `@Adm` slowly in a note, wait for the list, Enter.
 - **Payment method list:** items are not `.q-item`; click by position.
 - **Is the ShopCoach events secret set?** Signed in, `POST /api/shopcoach/events {}`: 503 = missing, 401 "Invalid signature" = set. Then `lis.py` listens to one chat (`GET /api/shopcoach/work-orders/{id}/live` gives the address), `ctl.py` is the control, `lv.mjs <order> tech|adv` is the two-person check (make `/tmp/qaL<who>` first).
+
+### §CB — Customer Portal: two shops, staff on/off, estimates and requests by script (proven 28 Dec 2026, Staging)
+Helpers: `build/sv14855-portal-staff-access-2026-12-28/scripts/` (`kit.py` signs in to ShopView and the portal; `act.py` staff on/off/delete; `role.py` portal permission; `acc.py` a contact's portal access; `sweep.py` staff-only addresses).
+- **Open the portal as staff:** ShopView `POST /api/token {}`, then portal `POST /sso-login` with that Bearer token. Permission on the role = `customerPortalPageAccess`.
+- **Read a portal page's data:** `<script data-page="app" type="application/json">`. **Switch shop:** `POST /clients/select {client_id}`.
+- **Join from an invite:** `POST /register {token,email,password,password_confirmation}`; a second shop's invite while signed in: `POST /invite/accept {token}`.
+- **Staff on/off:** `POST /api/iam/change-status {id: user_id}` (a toggle, read the state after). Delete: `DELETE /api/staff/{staff_id}`. New department: `POST /api/organization/department/create {name, workplace_id, enable_time_clock:false, display_on_schedule:false}`.
+- **Send an estimate to the portal:** line status `authorization_required` (not "pending"), then `POST /api/work-orders/approvals/create-approval-request {workOrderId, approvalRequestLines:[{lineId,cost}]}`.
+- **New service request on screen:** the date box is a calendar (`#serviceDate`, then `.flatpickr-day`); draw the signature in the middle of the box.
+- **Is the fix on this site?** the page list `/build/manifest.json` names every page (SV-14903 = `WrongShop`).
+- **The portal has its own Team Tools:** staging.teamtools.portal.shopview.com, separate Google sign-in from staging.teamtools.shopview.com. Impersonating a portal user is only there. Ask for that sign-in at the START.
+- After a sign-out test, wait: it takes about 1.5 s after the click.
+- **Production roles page:** `/administration/roles-permissions`; staff `/administration/staff` (row pencil, Role, Save & Close). Production and Staging sign a person out at the first click after their role changes.
