@@ -639,7 +639,7 @@ Step 4:
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
 
-##### 10008152 [Passed] With Technician Production switched off, My Timesheets shows no summary card   (SV-14146, S11-R1)
+##### 10008152 [Skipped] With Technician Production switched off, My Timesheets shows no summary card   (SV-14146, S11-R1)
 PRE:
 - Sign in as the administrator of a second organization, made as below; its role Admin has 'Work orders → View mode → Full View'.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -700,3 +700,26 @@ Step 7:
  - The Total Hours of the two rows add up to the whole time from clock-in to clock-out.
 Last checked against build v26.52.3-5a5b6fa (QA site sv13755) on 12/27/2026.
 AUTOMATION: READY
+
+##### 10008407 [Untested] A new shop sees the My Timesheets summary card with no setting to turn on   (SV-14146, S11-R1, S11-R10, ROLL-ALL)
+PRE:
+- Sign in as the administrator of a second organization, made as below; its role Admin has 'Work orders → View mode → Full View'.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Make a second organization (shop): signed in as Admin, open the address of the test site with /register at its end. Fill Administrator Email (an address whose inbox you can open and that no ShopView user has yet), Administrator First Name, Administrator Last Name, Company Name "TP-S11-30 Organization" and Work Order Start Number 1, then click Register.
+ - Log out of ShopView first (click your initials at the top right, then Logout); while you are signed in as Admin the invitation only opens the Work Orders page. Then open the email that says you have been invited to join that organization, click Accept Invitation, type a password in Password and in Repeat Password, and click Login. You are now signed in as the administrator of the new organization, on its Locations page.
+ - Make its first location: click New Location, fill Name "TP-S11-30 Location", Shop Id "T1", Address 1, City, Country, then State/Province, ZIP/Postal Code, Timezone and Telephone, and click Save & Close.
+ - Make a department in it (Settings → Departments → New Department): a new organization has none.
+ - In Settings → Staff, on your own row, click "0 Department", pick that department in Select Department, click "Enroll" and close the window.
+ - On the same row click the pencil icon, choose "TP-S11-30 Location" in Location, turn Time Clock on and click "Save & Close". ShopView then signs you out: sign in again as the same administrator. My Timesheets is now in your profile menu.
+ - Change nothing else: nobody has changed any setting for this card in a new organization, and nobody has clocked in.
+STEPS:
+- Click your initials at the top right.
+ - Click My Timesheets.
+EXPECTED:
+Step 1:
+ - The profile menu opens.
+Step 2:
+ - My Timesheets opens, with its Date Range chip and its table.
+ - Above the table, one card shows three sections: "Clocked Hours", "Completed Hours" and "Invoiced Hours".
+ - Every figure on the card reads 0.00, because this shop has no hours yet.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026

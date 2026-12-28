@@ -1154,7 +1154,7 @@ Step 4:
 Last checked against build v26.52.3-5a5b6fa (QA site sv13755) on 12/27/2026.
 AUTOMATION: READY
 
-##### 10008394 [Untested] Editing an unfinished line does not put a deleted technician back on it   (SV-13757, SV-15130, S4-E5a, S4-R3)
+##### 10008394 [Failed] SV-15130 - Editing an unfinished line does not put a deleted technician back on it   (SV-13757, SV-15130, S4-E5a, S4-R3)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -1171,11 +1171,11 @@ STEPS:
  - Click "Save & Close".
  - Click Complete on "TP-S4-44 Line 1 edited".
  - Type a short text in Tech Story.
- - Click Complete Line.
+ - Click "Complete All Lines".
  - Wait 30 seconds.
  - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
- - Click the chevron on the "Unassigned" row.
+ - If there is an "Unassigned" row, click its chevron.
  - If there is a "Deleted technician" row, click its chevron.
 EXPECTED:
 Step 1:
@@ -1202,13 +1202,13 @@ Step 11:
  - "TP-S4-44 Line 1 edited" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
 Step 12:
  - "TP-S4-44 Line 1 edited" is not listed under it.
-What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): the line and its $200.00 are under "Deleted technician", not under "Unassigned".
+What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): the line and its $200.00 are under "Deleted technician", not under "Unassigned". There may be no "Unassigned" row at all.
 1. You see exactly that: mark the test Failed and link SV-15130. Do not report a new defect.
 2. It fails in another way: that is a new problem, report it.
 3. It passes: the fix is in. Mark it Passed and write in the comment that SV-15130 is fixed on that version.
 AUTOMATION: READY - EXPECT FAIL (SV-15130)
 
-##### 10008395 [Untested] A new lead technician keeps the line after a deleted technician and an edit   (SV-13757, SV-15130, S4-E5a, S4-R2)
+##### 10008395 [Failed] SV-15130 - A new lead technician keeps the line after a deleted technician and an edit   (SV-13757, SV-15130, S4-E5a, S4-R2)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -1229,11 +1229,11 @@ STEPS:
  - Close the window with its X.
  - Click Complete on "TP-S4-45 Line 1 edited".
  - Type a short text in Tech Story.
- - Click Complete Line.
+ - Click "Complete All Lines".
  - Wait 30 seconds.
  - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
- - Click the chevron on the TP-S4-45 Ana row.
+ - If there is a TP-S4-45 Ana row, click its chevron.
  - If there is a "Deleted technician" row, click its chevron.
 EXPECTED:
 Step 1:
@@ -1266,7 +1266,7 @@ Step 14:
  - "TP-S4-45 Line 1 edited" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
 Step 15:
  - "TP-S4-45 Line 1 edited" is not listed under it.
-What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): after "Save & Close" TP-S4-45 Ana is no longer on the line, and the line and its $200.00 are under "Deleted technician".
+What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): after "Save & Close" TP-S4-45 Ana is no longer on the line (Edit Line may still show the name in step 6), and the line and its $200.00 are under "Deleted technician".
 1. You see exactly that: mark the test Failed and link SV-15130. Do not report a new defect.
 2. It fails in another way: that is a new problem, report it.
 3. It passes: the fix is in. Mark it Passed and write in the comment that SV-15130 is fixed on that version.
@@ -1280,16 +1280,14 @@ PRE:
  - Have a customer named "TP-S4-47 Customer".
  - Have work order 1 for "TP-S4-47 Customer" at this location with two approved lines, "TP-S4-47 Line 1" and "TP-S4-47 Line 2". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.
  - "TP-S4-47 Line 1" is assigned to TP-S4-47 Ana and TP-S4-47 Dan, and nobody clocks into it.
- - "TP-S4-47 Line 1" is marked Complete today. "TP-S4-47 Line 2" is not complete, so the work order stays open.
+ - "TP-S4-47 Line 1" is marked Complete today: click Complete on it, type a short text in Tech Story and click "Complete Line". "TP-S4-47 Line 2" is not complete, so the work order stays open.
  - After that, the staff record of TP-S4-47 Dan is deleted (Settings → Staff, Delete).
 STEPS:
 - Open work order 1.
  - Click the title of "TP-S4-47 Line 1".
- - Set Status to "In Progress".
+ - Set Status to "Authorized".
  - Click "Save & close".
  - Click Complete on "TP-S4-47 Line 1".
- - Type a short text in Tech Story.
- - Click Complete Line.
  - Wait 30 seconds.
  - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
@@ -1300,22 +1298,18 @@ Step 1:
 Step 2:
  - The Edit Line window opens.
 Step 3:
- - Status reads "In Progress".
+ - Status reads "Authorized".
 Step 4:
- - The window closes and "TP-S4-47 Line 1" is In Progress.
+ - The window closes and "TP-S4-47 Line 1" reads Approved.
 Step 5:
- - The "Tech stories" window opens.
+ - No window opens, because the line already has its tech story. The line reads Complete.
 Step 6:
- - The text shows.
-Step 7:
- - The window closes and the line reads Complete.
-Step 8:
  - 30 seconds have passed.
-Step 9:
+Step 7:
  - The Reports menu opens.
-Step 10:
+Step 8:
  - TP-S4-47 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00: half of the line, not all of it.
-Step 11:
+Step 9:
  - "TP-S4-47 Line 1" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the "Not clocked" tag.
 AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)
 
@@ -1327,19 +1321,17 @@ PRE:
  - Have a customer named "TP-S4-48 Customer".
  - Have work order 1 for "TP-S4-48 Customer" at this location with two approved lines, "TP-S4-48 Line 1" and "TP-S4-48 Line 2". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.
  - "TP-S4-48 Line 1" is assigned to TP-S4-48 Ana and TP-S4-48 Dan, and nobody clocks into it.
- - "TP-S4-48 Line 1" is marked Complete today. "TP-S4-48 Line 2" is not complete, so the work order stays open.
+ - "TP-S4-48 Line 1" is marked Complete today: click Complete on it, type a short text in Tech Story and click "Complete Line". "TP-S4-48 Line 2" is not complete, so the work order stays open.
  - After that, the staff record of TP-S4-48 Dan is deleted (Settings → Staff, Delete).
 STEPS:
 - Open work order 1.
  - Click the title of "TP-S4-48 Line 1".
- - Set Status to "In Progress".
+ - Set Status to "Authorized".
  - Click "Save & close".
  - Click the title of "TP-S4-48 Line 1".
  - Click the X on "Deleted technician".
  - Click "Save & close".
  - Click Complete on "TP-S4-48 Line 1".
- - Type a short text in Tech Story.
- - Click Complete Line.
  - Wait 30 seconds.
  - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
@@ -1351,9 +1343,9 @@ Step 1:
 Step 2:
  - The Edit Line window opens.
 Step 3:
- - Status reads "In Progress".
+ - Status reads "Authorized".
 Step 4:
- - The window closes and "TP-S4-48 Line 1" is In Progress.
+ - The window closes and "TP-S4-48 Line 1" reads Approved.
 Step 5:
  - The Edit Line window opens. Under Technicians it shows TP-S4-48 Ana.
  - It shows "Deleted technician" with an X.
@@ -1362,20 +1354,16 @@ Step 6:
 Step 7:
  - The window closes.
 Step 8:
- - The "Tech stories" window opens.
+ - No window opens, because the line already has its tech story. The line reads Complete.
 Step 9:
- - The text shows.
-Step 10:
- - The window closes and the line reads Complete.
-Step 11:
  - 30 seconds have passed.
-Step 12:
+Step 10:
  - The Reports menu opens.
-Step 13:
+Step 11:
  - TP-S4-48 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line.
-Step 14:
+Step 12:
  - "TP-S4-48 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
-Step 15:
+Step 13:
  - "TP-S4-48 Line 1" is not listed under it.
 AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)
 
@@ -1387,19 +1375,17 @@ PRE:
  - Have a customer named "TP-S4-49 Customer".
  - Have work order 1 for "TP-S4-49 Customer" at this location with two approved lines, "TP-S4-49 Line 1" and "TP-S4-49 Line 2". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.
  - "TP-S4-49 Line 1" is assigned to TP-S4-49 Dan, and nobody clocks into it.
- - "TP-S4-49 Line 1" is marked Complete today. "TP-S4-49 Line 2" is not complete, so the work order stays open.
+ - "TP-S4-49 Line 1" is marked Complete today: click Complete on it, type a short text in Tech Story and click "Complete Line". "TP-S4-49 Line 2" is not complete, so the work order stays open.
  - After that, the staff record of TP-S4-49 Dan is deleted (Settings → Staff, Delete).
 STEPS:
 - Open work order 1.
  - Click the title of "TP-S4-49 Line 1".
- - Set Status to "In Progress".
+ - Set Status to "Authorized".
  - Click "Save & close".
  - Click the title of "TP-S4-49 Line 1".
  - Click the X on "Deleted technician".
  - Click "Save & close".
  - Click Complete on "TP-S4-49 Line 1".
- - Type a short text in Tech Story.
- - Click Complete Line.
  - Wait 30 seconds.
  - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
@@ -1411,9 +1397,9 @@ Step 1:
 Step 2:
  - The Edit Line window opens.
 Step 3:
- - Status reads "In Progress".
+ - Status reads "Authorized".
 Step 4:
- - The window closes and "TP-S4-49 Line 1" is In Progress.
+ - The window closes and "TP-S4-49 Line 1" reads Approved.
 Step 5:
  - The Edit Line window opens.
  - Under Technicians it shows "Deleted technician" with an X.
@@ -1422,20 +1408,16 @@ Step 6:
 Step 7:
  - The window closes.
 Step 8:
- - The "Tech stories" window opens.
+ - No window opens, because the line already has its tech story. The line reads Complete.
 Step 9:
- - The text shows.
-Step 10:
- - The window closes and the line reads Complete.
-Step 11:
  - 30 seconds have passed.
-Step 12:
+Step 10:
  - The Reports menu opens.
-Step 13:
+Step 11:
  - There is an "Unassigned" row.
-Step 14:
+Step 12:
  - "TP-S4-49 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
-Step 15:
+Step 13:
  - "TP-S4-49 Line 1" is not listed under it.
 AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)
 
@@ -1447,19 +1429,17 @@ PRE:
  - Have a customer named "TP-S4-50 Customer".
  - Have work order 1 for "TP-S4-50 Customer" at this location with two approved lines, "TP-S4-50 Line 1" and "TP-S4-50 Line 2". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.
  - "TP-S4-50 Line 1" is assigned to TP-S4-50 Dan, and nobody clocks into it.
- - "TP-S4-50 Line 1" is marked Complete today. "TP-S4-50 Line 2" is not complete, so the work order stays open.
+ - "TP-S4-50 Line 1" is marked Complete today: click Complete on it, type a short text in Tech Story and click "Complete Line". "TP-S4-50 Line 2" is not complete, so the work order stays open.
  - After that, the staff record of TP-S4-50 Dan is deleted (Settings → Staff, Delete).
 STEPS:
 - Open work order 1.
  - Click the title of "TP-S4-50 Line 1".
- - Set Status to "In Progress".
+ - Set Status to "Authorized".
  - Click "Save & close".
  - Click the title of "TP-S4-50 Line 1".
  - In "Add technician", pick TP-S4-50 Carl.
  - Click "Save & close".
  - Click Complete on "TP-S4-50 Line 1".
- - Type a short text in Tech Story.
- - Click Complete Line.
  - Wait 30 seconds.
  - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
@@ -1470,9 +1450,9 @@ Step 1:
 Step 2:
  - The Edit Line window opens.
 Step 3:
- - Status reads "In Progress".
+ - Status reads "Authorized".
 Step 4:
- - The window closes and "TP-S4-50 Line 1" is In Progress.
+ - The window closes and "TP-S4-50 Line 1" reads Approved.
 Step 5:
  - The Edit Line window opens.
  - Under Technicians it shows "Deleted technician" with an X.
@@ -1481,18 +1461,14 @@ Step 6:
 Step 7:
  - The window closes.
 Step 8:
- - The "Tech stories" window opens.
+ - No window opens, because the line already has its tech story. The line reads Complete.
 Step 9:
- - The text shows.
-Step 10:
- - The window closes and the line reads Complete.
-Step 11:
  - 30 seconds have passed.
-Step 12:
+Step 10:
  - The Reports menu opens.
-Step 13:
+Step 11:
  - TP-S4-50 Carl reads Estimated Hrs 1.00 and Labor Earned $100.00: half of the line.
-Step 14:
+Step 12:
  - "TP-S4-50 Line 1" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the "Not clocked" tag.
 AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)
 
@@ -1504,12 +1480,12 @@ PRE:
  - Have a customer named "TP-S4-51 Customer".
  - Have work order 1 for "TP-S4-51 Customer" at this location with two approved lines, "TP-S4-51 Line 1" and "TP-S4-51 Line 2". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.
  - "TP-S4-51 Line 1" is assigned to TP-S4-51 Ana and TP-S4-51 Dan, and nobody clocks into it.
- - "TP-S4-51 Line 1" is marked Complete today. "TP-S4-51 Line 2" is not complete, so the work order stays open.
+ - "TP-S4-51 Line 1" is marked Complete today: click Complete on it, type a short text in Tech Story and click "Complete Line". "TP-S4-51 Line 2" is not complete, so the work order stays open.
  - After that, the staff record of TP-S4-51 Dan is deleted (Settings → Staff, Delete).
 STEPS:
 - Open work order 1.
  - Click the title of "TP-S4-51 Line 1".
- - Set Status to "In Progress".
+ - Set Status to "Authorized".
  - Click "Save & close".
  - Click the title of "TP-S4-51 Line 1".
  - Click the X on "Deleted technician".
@@ -1520,8 +1496,6 @@ STEPS:
  - Click the title of "TP-S4-51 Line 1".
  - Close the window with the X in its top right corner.
  - Click Complete on "TP-S4-51 Line 1".
- - Type a short text in Tech Story.
- - Click Complete Line.
  - Wait 30 seconds.
  - Click Reports in the top menu.
  - Click Technician Production in the Performance group.
@@ -1532,9 +1506,9 @@ Step 1:
 Step 2:
  - The Edit Line window opens.
 Step 3:
- - Status reads "In Progress".
+ - Status reads "Authorized".
 Step 4:
- - The window closes and "TP-S4-51 Line 1" is In Progress.
+ - The window closes and "TP-S4-51 Line 1" reads Approved.
 Step 5:
  - The Edit Line window opens. It shows "Deleted technician" with an X.
 Step 6:
@@ -1552,22 +1526,18 @@ Step 11:
 Step 12:
  - The window closes.
 Step 13:
- - The "Tech stories" window opens.
+ - No window opens, because the line already has its tech story. The line reads Complete.
 Step 14:
- - The text shows.
-Step 15:
- - The window closes and the line reads Complete.
-Step 16:
  - 30 seconds have passed.
-Step 17:
+Step 15:
  - The Reports menu opens.
-Step 18:
+Step 16:
  - TP-S4-51 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00: half of the line.
-Step 19:
+Step 17:
  - "TP-S4-51 Line 1" is listed with Estimated Hrs 1.00, Labor Earned $100.00 and the "Not clocked" tag.
 AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)
 
-##### 10008402 [Untested] Clocked hours of a deleted technician stay theirs after the line is reopened   (SV-13757, S4-E5c, S4-R1, S4-E4)
+##### 10008402 [Skipped] Clocked hours of a deleted technician stay theirs after the line is reopened   (SV-13757, S4-E5c, S4-R1, S4-E4)
 PRE:
 - Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.
  - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
@@ -1625,4 +1595,4 @@ Step 14:
  - "TP-S4-52 Line 1" is listed with Clocked Hrs 1.00, Estimated Hrs 2.00 and Labor Earned $200.00: the whole line.
 Step 15:
  - "TP-S4-52 Line 1" is not listed under it.
-AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)
+AUTOMATION: HOLD - retired on 12/28/2026 (QA lead): ShopView does not allow to delete a technician who has clocked hours, so this set-up cannot be made
