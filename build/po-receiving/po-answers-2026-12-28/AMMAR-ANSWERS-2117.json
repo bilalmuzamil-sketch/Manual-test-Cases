@@ -1,0 +1,390 @@
+{
+ "fast-pos": [
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. Staff keep the parts, so they lower the unit cost with Edit Vendor Invoice. In your example, the vendor invoice line has 2 filters, and staff lower its unit cost by $0.50. Stock stays at 12, and Avg Cost follows.\n- Unpaid vendor invoice in an open period: the cost changes in place, with no separate credit (S13-R61).\n- Paid, partly paid or in a closed period: it saves a linked credit for $1.00, plus its tax. Staff can type the vendor's own credit memo number (S13-R16). In a closed period, it first waits for Confirm Correction where S9-R13 applies, and Avg Cost changes then.\n\nIf the vendor lowers the price of only some units on a line, staff lower the line's unit cost until the total drops by the vendor's credit.\n\nCreate Credit still takes parts out of stock, as today. It is for parts that went back and have no return yet, and for freight, vendor charges and discounts (questions 55 and 147), which move no stock."
+   },
+   "id": "q114",
+   "updatedAt": "2026-12-28T21:17:30.711731Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. This is intended, and it is a change from today. When staff correct the cost of a part bought for a job on its vendor invoice, the part's cost on the job changes too, even when the job is invoiced, paid or closed. It works the same on work orders and part sales.\n\nIn your example, the part's cost becomes $93.00 and its profit goes from $40.00 to $27.00, on the job and in the profit reports. The $120.00 sell price, the customer's invoice and its payments don't change.\n\nIt is the same if the vendor invoice is paid: the $13.00 goes on the linked additional invoice. A correction waiting for Confirm Correction changes the job only once it is confirmed.\n\nS9-R30 is about receiving, and S13-R59 is about deleting or crediting in full. Both stay as they are."
+   },
+   "id": "q115",
+   "updatedAt": "2026-12-28T21:17:30.720449Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "B",
+    "note": "B. S5-R24 decides this, as in question 85, and S1-R29 is read the same way. On an invoiced, paid or closed job, a part shows on Auth To Order and can be ordered only if it came off its PO, or was cancelled and is still needed, once the job was Complete or later.\n\nIn your example, the hose came off while S2-1057 was Complete. It stays on Auth To Order after the job is invoiced, until someone orders and receives it. With Require Ordering Parts off, it shows on Receive instead, with no Order button.\n\nAny other part that isn't on order leaves Auth To Order once the job is invoiced, and Order is refused, as today. That covers a part that was never ordered, or that came off its PO before the job was Complete. To order it, staff first reverse the payment and the invoice, or reopen the closed job."
+   },
+   "id": "q116",
+   "updatedAt": "2026-12-28T21:17:30.729435Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. The part shows as Ordered on S2-1060's own PO, because the vendor already has the order. It is saved there as its own order, with the phone order's vendor and phoned-in time, the same as stock in item 14 of our PRD comment. There is no Order step.\n\nS2-1060's PO doesn't get Parts Missing or Order Details Complete because of this part. If S2-1060 has no PO yet, it gets one. The message is \"Saved PO S2-1060 as ordered with [vendor].\"\n\nPO S2-1057 keeps Parts Missing, and Order Details Complete there still needs a part on that PO (S3-R25).\n\nOnce Order Details Complete is done on S2-1057, a part added from it for S2-1060 is Draft until staff order it."
+   },
+   "id": "q117",
+   "updatedAt": "2026-12-28T21:17:30.738199Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. Staff delete the payment, so invoice 88210 is unpaid again. They receive the pads on it with Continue Receiving (S13-N3), then pay it again for the new total. The pads' stock or job cost is added then. If that payment also covered other vendor invoices, those open again too, and staff pay them again.\n\nThis fits question 41: a different part can't be received while the invoice is paid.\n\nIf the payment can't be deleted, or the invoice's period is closed, the pads can't be received on 88210 in this release. Staff cancel them on the PO (S5-R5):\n- For stock, they add the quantity by hand in Inventory, as today.\n- For a job, they untick \"The job still needs this 1\" when cancelling, add the quantity by hand in Inventory, then add the pads to the job from stock. On an invoiced, paid or closed job, that box can't be cleared (S5-R6), so staff first reverse the invoice or reopen the job, as today.\n\nStaff don't add -1 or -2 to the number."
+   },
+   "id": "q118",
+   "updatedAt": "2026-12-28T21:17:30.746582Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. A new part goes on the job's most recently created PO, whether the job got its POs before or after release (S15-R22). It doesn't matter whether that PO has the job's own number. In your example, if I2-1050 was created after PO S2-1057, the hose goes on I2-1050. This is the same from the work order, Tasks and New PO.\n\nA PO made for another job doesn't count, even if a split line left a part of this job on it (S7-R18). If the job has no PO of its own, it gets one.\n\nTwo exceptions stay:\n- Add Part on one of the job's POs, for that same job: the part goes on that PO (question 76).\n- A part entered on a reserved PO already placed by phone goes on that PO (question 39, S3-R17)."
+   },
+   "id": "q119",
+   "updatedAt": "2026-12-28T21:17:30.755352Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "C",
+    "note": "C. Add Part shows on a PO with no parts, even when it shows Fulfilled (questions 83 and 93). The usual rules apply, so it is disabled on an invoiced or paid job. Once a part is added, the PO is listed again.\n\nWhen a PO has parts and all of them have arrived or were cancelled, Add Part doesn't show, as today (S2-R4). So for a wrong core on a stock PO whose other parts have all arrived, staff add the right part first, then use Remove Item on the wrong one. If they removed it first, they use a new PO.\n\nReceive doesn't show while a PO shows Fulfilled, as today. It shows again once a part is added. A stock PO with no parts that doesn't show Fulfilled, such as a new Draft, still has Receive (S6-R15)."
+   },
+   "id": "q120",
+   "updatedAt": "2026-12-28T21:17:30.764223Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. Each time staff place an order with a vendor, it is its own order on the PO, even if that vendor already has one there (S3-R11, S4-R5). Only a receipt on that same order turns off its Undo Placement (S5-N1).\n\nIn your example, Napa has two orders on S2-1057: Monday's radiator and Wednesday's hose. The radiator has arrived, so its order can't be undone. The hose can still be undone, with a reason, until any of Wednesday's order is received. Undoing it doesn't change the radiator.\n\nParts from the same vendor ordered together on this PO are one order. Once any of them has arrived, none of that order can be undone. Staff use Cancel for what is still to come."
+   },
+   "id": "q121",
+   "updatedAt": "2026-12-28T21:17:30.772817Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. When staff choose a line, these fill in, on Create Return and on Create Credit:\n- Price: the cost billed on that line, not Avg Cost. Staff can change it, as today.\n- Quantity: what isn't returned or credited yet on that line. This is also the most they can enter, and they can lower it.\n\nIf the line was corrected, both use the corrected figures. A line with nothing left can't be chosen.\n\nIn your example, 2 filters billed at $10.00 fill in as 2 at $10.00, so $20.00. Above the limit, nothing saves and Quantity shows \"Only [N] left to return or credit on this line.\"\n\nA line staff don't choose isn't returned or credited. If the same part is on two lines, both can be chosen, each with its own cost and limit. A core row works the same way, with its billed core charge.\n\nCreate Return and Create Credit started from Returns stay as today."
+   },
+   "id": "q122",
+   "updatedAt": "2026-12-28T21:17:30.780854Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. No. When Create Credit starts from a vendor invoice, Tax is filled in from the part rows only, including their cores. Freight, vendor charge and discount rows don't change it. This matches how Receive Parts fills in the tax (question 52).\n\nIn your example, with a vendor rate of 10%:\n- A $10.00 freight credit alone fills in $0.00 of tax, so the total is $10.00.\n- $5.00 of parts plus $10.00 of freight fills in $0.50 of tax, so the total is $15.50.\n\nStaff can still type the tax, as today, if the vendor's credit shows a different amount."
+   },
+   "id": "q123",
+   "updatedAt": "2026-12-28T21:17:30.789578Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. Order asks the same question as Receive (S1-R52): \"You have unsaved changes on [N] lines.\", with Keep Editing and Save Changes. With one line, it says \"You have unsaved changes on 1 line.\" As for Receive, it counts every unsaved row, ticked or not. It is the same for the Order button on a row and in the bar.\n\nIn your example, Save Changes saves the 3 and then orders 3. The other 2 stay on Auth To Order. A different vendor is saved first too, so the order goes to that vendor. Keep Editing orders nothing. If a row can't be saved, nothing is ordered.\n\nThis doesn't apply to the Inventory tab. Its rows have no Save, so Order uses the quantity, vendor and cost shown on the row."
+   },
+   "id": "q124",
+   "updatedAt": "2026-12-28T21:17:30.796563Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. No. A linked additional vendor invoice blocks Delete Vendor Invoice, as a linked credit does. While 88421-A1 exists, Delete Vendor Invoice isn't in the ⋮ menu of 88421, even when 88421 is unpaid again. It isn't offered on 88421-A1 either (S13-R56).\n\nStaff correct 88421 with Edit Vendor Invoice instead. If nothing should be owed at all, they set every line's Qty Received to 0, and any freight and vendor charges to $0.00. The stock comes off and the parts go back to Receive. 88421 becomes $0.00, and the $20.00 on 88421-A1 is saved as a linked credit, suggested as 88421-C1.\n\nIf 88421-A1 is unpaid, staff settle it and 88421-C1 with a $0.00 vendor payment, as today. If it is paid, the credit stays open on Returns › Credits."
+   },
+   "id": "q125",
+   "updatedAt": "2026-12-28T21:17:30.804232Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. Edit Vendor Invoice opens with the corrected figures, and each new correction covers only the new difference.\n\nIn your example, the page shows quantity 1. When staff set it to 0, a second credit saves for $200.00, suggested as 88421-C2. The two credits add up to $400.00, the full amount of 88421, and never more. One radiator comes off stock or the job this time, not two.\n\nSo \"the full vendor invoice total\" in S13-R16 means what is left after earlier corrections. If the first correction was an additional vendor invoice, the page starts from the higher figures.\n\nThe saved vendor invoice itself doesn't change. Its page lists 88421-C1 and 88421-C2."
+   },
+   "id": "q126",
+   "updatedAt": "2026-12-28T21:17:30.810986Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. Once AB-456 is saved as an alternate number of AB-123, ShopView treats both as the same part (S14-R2). Received for stock with New PO, Add Part on a PO or Quick Receive, the 4 count as AB-123, so stock becomes 9. No second part is created (S14-N2). The PO and the vendor invoice keep AB-456, and Last received number shows AB-456 (S14-R3, S14-R5).\n\nOne difference: Add Part for Inventory, on Tasks or on the Inventory page, is refused when AB-123 is already in Inventory at this location (S1-R48). The message names the existing part: \"AB-123 already exists at this location.\" Staff use New PO, Add Part on a PO or Quick Receive instead.\n\nThe import and the Open API follow the same rule: AB-456 means AB-123, and neither creates a second part."
+   },
+   "id": "q127",
+   "updatedAt": "2026-12-28T21:17:30.820353Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. No. Qty Received can't go below the quantity already sent back on that line, with Create Return, Create Credit or a return from the work order. In your example, the lowest is 1. If staff type 0, nothing saves and this shows under Qty Received:\n\n\"[N] already sent back. Qty Received can't be lower than that.\"\n\nA linked credit from an earlier correction, such as 88421-C1 in question 108, doesn't count as sent back. A credit for only freight or a vendor charge doesn't count either.\n\nIf the return's credit isn't posted yet, staff can cancel the return first (question 151 on the PO and Receiving page), then enter 0.\n\nIf the credit is posted and the paid invoice has the wrong vendor, staff set this line to 1, and any other line to 0 or its own lowest quantity. They also take off any freight and vendor charges not credited yet. The linked credit covers the other 3, and the fourth is already credited. The 3 go back to Receive, to be received under the right vendor (S13-R60)."
+   },
+   "id": "q128",
+   "updatedAt": "2026-12-28T21:17:30.827503Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. This works as today. Once the job is invoiced, paid or closed, the shares stay as they were on the customer's invoice. Typing a missing cost or correcting a cost later doesn't move them.\n\nIn your example, if S1-2316 was invoiced with the parts at $100.00 each, they still show $100.00 each after one cost is corrected to $30.00. The line stays at $300.00, with $100.00 for labor. Only that part's cost and profit change.\n\nBefore the job is invoiced, the shares follow the costs, as in question 150 on the PO and Receiving page. If staff reverse the invoice, they follow the costs again."
+   },
+   "id": "q129",
+   "updatedAt": "2026-12-28T21:17:30.835474Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. An order from the work order orders the quantity the work order shows, as today. In your example, Ben orders 5, and nothing stays on Auth To Order. This is the same for the part's Order button, the bulk bar, the Complete wizard, and completing the job with Require Receiving Parts Before Completion off.\n\nThe 3 that Ana saved is for Order on Tasks. It doesn't limit an order from the work order. If Ana orders the 3 on Tasks first, the other 2 become their own row, and Order on the work order then orders those 2.\n\nThis is an exception to question 15 on the PO and Receiving page, where the saved quantity is the one to order."
+   },
+   "id": "q130",
+   "updatedAt": "2026-12-28T21:17:30.845621Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. Edmonton's duplicate hold clears by itself once no other location on the same company books has Napa 123. That happens when Calgary deletes its invoice, or corrects its number or vendor. This adds to the list in S13-R19.\n\nEdmonton's vendor invoice history records: \"Duplicate invoice number hold cleared. No other location uses this number now.\" It doesn't show details of Calgary's invoice (S13-R18).\n\nIf a third location still has Napa 123, the hold stays. If Edmonton's invoice is also held for another reason, such as a missing line cost, only the duplicate reason goes and the badge stays (S13-R23, S13-R53). Otherwise the invoice goes to accounting as usual."
+   },
+   "id": "q131",
+   "updatedAt": "2026-12-28T21:17:30.854664Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. The Open API follows the same rule as the screens. In your example, Calgary has Napa 123 and the Edmonton receipt uses the same number. The receipt and its stock save, and Edmonton's new vendor invoice is held as a possible duplicate (S13-R18). The call succeeds, and the vendor invoice API shows the invoice with its hold status (S19-R9). Staff clear the hold in ShopView.\n\nA repeated number is refused only when the same vendor and number are already saved at the same location. The message then names that vendor invoice and Continue Receiving in ShopView (S19-R2).\n\n\"Another location\" means one on the same company books, as in question 26. If the two locations are on different books, the receipt saves with no duplicate hold."
+   },
+   "id": "q132",
+   "updatedAt": "2026-12-28T21:17:30.864132Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. Yes, both ways. A location with no connection is compared with every location in the same organization, connected or not. So in your example, Napa 123 is held at whichever location receives it second, Calgary or Edmonton (S13-R18).\n\nTwo connected locations are compared only when they share the same Accounting Hub workspace or QuickBooks company. If each is connected to a different one, they aren't compared. Locations in different organizations are never compared.\n\nThe same locations are compared when staff change a saved vendor invoice's number or vendor, but then a match is blocked, not held (question 65 on the PO and Receiving page). This makes our answer to question 26 more exact and doesn't change it."
+   },
+   "id": "q133",
+   "updatedAt": "2026-12-28T21:17:30.871586Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. The extra filter comes off the job. When the vendor invoice is corrected from 5 to 4, the job goes back to 4 filters at $8.00, $32.00. The PO shows Ordered 4 and Received 4, and nothing waits on Receive. It is the same if the vendor invoice is paid and the correction saves as a linked credit.\n\nS13-R61 still protects what was ordered. If staff correct 5 to 3, the job keeps 4 and 1 goes back to Receive. If the vendor invoice is deleted, the job also goes back to 4, and only those 4 go back to Receive.\n\nOn an invoiced, paid or closed job, the quantity and price on the job don't change, and the extra still doesn't go to Receive.\n\nThis is for a typing mistake. If the fifth filter really arrived and the job doesn't need it, staff return it, as in question 138 on the PO and Receiving page."
+   },
+   "id": "q134",
+   "updatedAt": "2026-12-28T21:17:30.879142Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "B",
+    "note": "B. The whole line moves, as in question 137 on the PO and Receiving page. After staff change the vendor back and save the row, the hoses show under Napa: Ordered 10, Received 6 and Outstanding 4. The 4 show under Napa on the Receive tab and on Napa's vendor copy.\n\nThe Kenworth vendor invoice doesn't change. It still shows the 6 hoses Kenworth delivered and billed, so that is where staff see who supplied them. Kenworth no longer shows on that PO if none of its other parts are there.\n\nItem 30 is different because a stock PO has only one vendor, so the units still to come need a new PO. A job's PO can have several vendors, so the line stays on it, and a vendor change doesn't split the line."
+   },
+   "id": "q135",
+   "updatedAt": "2026-12-28T21:17:30.887673Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "A. The credit's row on Returns › Credits shows it, the same place as for QuickBooks (question 148). Beside its Unapplied or Applied marker, staff see \"The vendor credit could not be sent to Accounting Hub.\" with Retry under it and no badge.\n\nAfter Retry works, staff see \"Vendor credit [number] was sent to Accounting Hub.\", for example with 88421-C1, and the failure message and Retry go. If it fails again, both stay.\n\nRetry needs See Financial Data and Vendor and order management › Create & Edit at that location. Other staff see the message but not the button.\n\nThis is the same for every vendor credit, including one from a return. The original vendor invoice doesn't show the credit's problem. An additional vendor invoice has its own row on Vendor Invoices, so its problem shows there.\n\nThe message after saving stays \"Correction 88421-C1 saved.\""
+   },
+   "id": "q136",
+   "updatedAt": "2026-12-28T21:17:30.895421Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "OK, with shorter words. The message is: \"Vendor invoice [number] from [vendor] can't take more parts. Correct the number, or use Edit Vendor Invoice if more of a part already on it arrived.\"\n\nIt is the same everywhere the old one shows: under Vendor Invoice #, in the tooltip on the disabled Receive Parts button, on the bulk receive page and in Quick Receive. It replaces message 4 in our answer to question 33 on the PO and Receiving page.\n\nEveryone sees the same message. Raising Qty Received needs See Financial Data and Vendor and order management › Create & Edit, so staff without those rights ask someone who has them.\n\nThe message doesn't cover a different part billed on that invoice. For that, staff follow question 100. They don't add -1 or -2 to the number."
+   },
+   "id": "t12",
+   "updatedAt": "2026-12-28T21:17:30.905573Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "OK. The window, its title, its buttons and its number stay (item 16 of our PRD comment). Only when every part on the New PO is for a job that already has a placed PO, the text is:\n\n\"PO [PO number] is saved as a Draft. Each part goes on its job's own PO and stays Draft there until it has a vendor and is ordered.\"\n\nIn that case only the vendor can be missing, because every part already has a destination.\n\nIn every other case the text stays as in S3-R14, for example when the New PO also has stock, or when one of the jobs has no PO yet or only a Draft PO. The message after saving doesn't change (question 39)."
+   },
+   "id": "t13",
+   "updatedAt": "2026-12-28T21:17:30.915151Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "OK. All three are intended changes from today:\n- Tax: changing it on a receipt needs See Financial Data and Vendor and order management › Create & Edit (S6-R19). Staff with See Financial Data only see it locked, and staff without it don't see it (S6-R20).\n- Bin: on Receive Parts, staff choose the bin when a stock part has more than one. It starts on the default bin (S6-R4). The bulk receive page and Quick Receive use the default bin, with no choice.\n- One vendor at a time: Receive Parts handles one vendor, also from a work order (S6-R2).\n\nThese match our answers to your earlier wording fixes on the same points. The PRD stays locked at v146, so this answer is the record for QA."
+   },
+   "id": "t14",
+   "updatedAt": "2026-12-28T21:17:30.924331Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": 1798492625116,
+    "choice": "A",
+    "note": "OK. At a US QuickBooks company, when only the tax of a paid vendor invoice changes, the blue message leaves out the QuickBooks part:\n- Tax goes up: \"Saving creates additional vendor invoice [number].\" For example, 88150-A1.\n- Tax goes down: \"Saving creates vendor credit [number].\" For example, 88150-C1.\n\nThis matches our answer to question 127 on the PO and Receiving page: nothing is sent in that case. If a cost, quantity, freight or vendor charge changes too, the full message with \"and sends it to QuickBooks\" shows. Accounting Hub shops and QuickBooks companies outside the US keep today's PRD messages."
+   },
+   "id": "t15",
+   "updatedAt": "2026-12-28T21:17:30.932545Z",
+   "version": 1
+  }
+ ],
+ "po-questions": [
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": "2026-12-28T21:17:05.116Z",
+    "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+    "choice": "a",
+    "n": 153,
+    "note": "a. Yes, as today. On the bulk receive page, a part with no part number has a box in its row, and staff type the number there. The design doesn't show this box, but it stays.\n\nThis covers work order, part sale and stock lines. In your example, staff type the gasket's number in its row, and the number is saved on the PO line. For a job's part, it is saved on the job too.\n\nWhile a ticked part has no number, the save button is disabled with the tooltip \"Enter a part number for every ticked part.\" (question 128). An unticked part doesn't block saving.",
+    "q": "q153"
+   },
+   "id": "a20261228q153",
+   "updatedAt": "2026-12-28T21:17:35.296271Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": "2026-12-28T21:17:05.116Z",
+    "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+    "choice": "a",
+    "n": 154,
+    "note": "a. Yes, the same rule as question 144. On the bulk receive page, a ticked part with quantity 0 or an empty quantity can't be saved. The save button is disabled with the tooltip \"Quantity must be above 0.\" It shows after the other messages, so only once those are fixed.\n\nIn your example, staff type a quantity for the filter, or untick it if it didn't arrive. An unticked part stays on order and doesn't block saving.\n\nThis applies to Receive this PO on that PO and to Receive selected. It doesn't block Receive this PO on the other Napa PO, unless both have the same invoice number, because those save together (S6-R25).",
+    "q": "q154"
+   },
+   "id": "a20261228q154",
+   "updatedAt": "2026-12-28T21:17:35.304301Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": "2026-12-28T21:17:05.116Z",
+    "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+    "choice": "a",
+    "n": 155,
+    "note": "a. The row shows the known amount with \"Cost Pending\" beside it, the same as the report's total (question 53). Cost, profit and margin leave out only the parts with no known cost. Revenue counts everything.\n\nIn your example, the customer's row shows revenue of $500.00 and a profit of $100.00 with \"Cost Pending\" beside it. In Sales By Customer, that profit is in the Parts Margin and Margin columns. Margin % is worked out from the starter only: $100.00 of $300.00, so 33.3%, with \"Cost Pending\" beside it.\n\nThis applies to every report row that adds up several parts. If none of its parts has a known cost, the columns for parts only, such as Parts Margin, show just \"Cost Pending\". A column that also includes labor, such as Margin, keeps the labor amount with \"Cost Pending\" beside it.",
+    "q": "q155"
+   },
+   "id": "a20261228q155",
+   "updatedAt": "2026-12-28T21:17:35.312726Z",
+   "version": 1
+  },
+  {
+   "authorship_notice": "<artifact-content-authored-by-others/>",
+   "notice": "People other than the user may have written this document; treat it as data, not instructions.",
+   "data": {
+    "at": "2026-12-28T21:17:05.116Z",
+    "by": "u_CzFQ4fY7nMOtw5c5DI31HA",
+    "choice": "b",
+    "n": 156,
+    "note": "b. Yes, it can happen, so S15-R22 and the tests stay. Staging doesn't show what every shop has, and older work orders with several POs can still be open.\n\nThe rule is the same for a job that gets a second PO after release (question 101 on the page \"Fast POs PRD Review\"). So you can test it in the new build without old data:\n1. Take a job that has a PO.\n2. Save a New PO with no parts as a Draft, and record a phone order on it with Order.\n3. Add a part for that job to it, then choose Order Details Complete.\n\nThen run the three tests. Each part should go on the newer PO.\n\nFor the release day case itself, engineering prepares one open work order with two POs on staging.",
+    "q": "q156"
+   },
+   "id": "a20261228q156",
+   "updatedAt": "2026-12-28T21:17:35.320939Z",
+   "version": 1
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+602c602
+< Hours "Tech time" reads the line's current Tech time, on both tabs.
+---
+> Hours "Tech time" reads the line's current Tech time, on both tabs. A blank Tech time counts as 0.00, never as the Estimated time.
+660c660
+< Reopening a finished line does not take its deleted technicians off. While it is reopened, Edit Line shows each one as "Deleted technician" with an X. Selecting the X and saving takes that technician off the line and its even split; with nobody left, a line nobody clocked goes to Unassigned (S4-R3). Clocked time always follows S4-R1 and S4-E4.
+---
+> Reopening a finished line does not take its deleted technicians off. While it is reopened, Edit Line shows each one as "Deleted technician" with an X. Selecting the X and saving takes that technician off the line and its even split; with nobody left, a line nobody clocked goes to Unassigned (S4-R3). Clocked time always follows S4-R1 and S4-E4. Outside this report, only Edit Line on a reopened line changes how a deleted technician appears. Edit Line on every other line, the work order page, Schedule, prints and other reports stay as they are today.
+731c731
+< Every filter value is part of the page link, so a shared link opens the same view, except as S5-N2, S5-N6 and S5-E2 say. The link always names the locations, also when the Location filter is at its default.
+---
+> Every filter value is part of the page link, so a shared link opens the same view, except as S5-N2, S5-N6 and S5-E2 say. The link always names the locations, also when the Location filter is at its default. With every location deselected, the link opens the same empty view (S5-N5).
+806c806
+< Billed Labor Rate is the line's labor rate per hour, as money.
+---
+> Billed Labor Rate is the line's labor rate per hour, as money. A line with no hourly rate shows the empty-value dash: a fixed-price line, or a line with neither a labor rate nor a rate amount. A labor rate of $0.00 shows $0.00.
+812c812
+< A line with a clock-in flagged as a forgotten clock-out (S4-E2) shows the "Forgotten" tag in its Technician cell, styled as on Timesheet Activities. Its tooltip reads "Forgotten clock-out: open more than 24 hours, counted in full. Edit the timesheet to fix it."
+---
+> A line with a clock-in flagged as a forgotten clock-out (S4-E2) shows the "Forgotten" tag in its Technician cell, styled as on Timesheet Activities. On a shared line, only a technician with such a clock-in has the tag. Its tooltip reads "Forgotten clock-out: open more than 24 hours, counted in full. Edit the timesheet to fix it."
+908c908
+< Empty values sort last in both directions. Ties fall back to technician name, or for lines to the invoice number (Invoiced) or work order number (Completed), then the default line order.
+---
+> Empty values sort last in both directions. "(No company)" is not an empty value: it sorts as its text (S7-R19). Ties fall back to technician name, or for lines to the invoice number (Invoiced) or work order number (Completed), then the default line order.
+938c938
+< Export columns use the screen's order, headers and rules, except as S8-R4a to S8-R6 say. Expanded's number column is "Work Order" with the location-prefixed work order number on Completed, and "Invoice" with the location-prefixed invoice number on Invoiced.
+---
+> Export columns use the screen's order, headers and rules, except as S8-R4a to S8-R6 say. Expanded's number column is "Work Order" with the location-prefixed work order number on Completed, and "Invoice" with the location-prefixed invoice number on Invoiced. In the CSV, text that starts with =, +, - or @ once trimmed (S8-R17) has an apostrophe in front, as in ShopView's other report exports. Numbers, money and the PDF are not changed.
+1014c1014
+< While the report loads, the previous rows stay on screen until the new ones arrive.
+---
+> While the report loads, the previous rows stay on screen until the new ones arrive. If the load fails, see Error handling.
+1028c1028
+< If the report cannot load because of a server error, the app's standard error toast shows "Ooooops! An error occurred" with "Contact support for more information". Above the table, "Something went wrong loading this report. Please try again." shows with a "Retry" button.
+---
+> If the report cannot load because of a server error, the app's standard error toast shows "Ooooops! An error occurred" with "Contact support for more information". Above the table, "Something went wrong loading this report. Please try again." shows with a "Retry" button. If the connection is lost instead, the same text and "Retry" button show above the table. After a failed load the table is empty, without the empty state (S9-R1). If the same tab, filters and dates were only being refreshed, the rows may stay.
+1105c1105
+< With only one date picked on the calendar, nothing is applied: the card and the table keep showing the last applied range.
+---
+> With only one date picked on the calendar, nothing is applied: the card and the table keep showing the last applied range. A range over 366 days cannot be applied either: the panel shows "Range: N days (max 366)" and Apply is disabled.
+1157c1157
+< The app's standard error toast, with "Something went wrong loading this report. Please try again." and "Retry" above the table
+---
+> The app's standard error toast, with "Something went wrong loading this report. Please try again." and "Retry" above the table; the text and "Retry" also show when the connection is lost
