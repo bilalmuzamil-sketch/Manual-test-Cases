@@ -1,0 +1,10 @@
+[
+ {
+  "id": "10008402",
+  "section": "preconditions",
+  "old": "After that, the staff record of TP-S4-52 Dan is deleted (Settings → Staff, Delete).",
+  "new": "After that, the staff record of TP-S4-52 Dan is deleted. This cannot be done by hand: ShopView does not delete a technician who has clocked hours. Ask the QA team to prepare this work order with their script, and use that one.",
+  "why": "No tester can make this state. In Settings → Staff the Delete button of a technician with a clock record cannot be clicked and says \"This staff can't be deleted, they have tasks records history.\" The other way round is refused too: a clock record for a technician who is already deleted is not accepted (\"'Staff' was not found.\"). It worked only when a script sent the clock record and the delete at the same moment (e2e/tests/71-race.spec.ts). If the QA lead does not want a prepared work order, the other choice is to leave this test to the script.",
+  "seen": "/tmp/claude-0/out/tpn-byhand/clocked-3-grey.png"
+ }
+]

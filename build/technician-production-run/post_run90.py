@@ -18,13 +18,17 @@ def c(a):
         return j
     return j
 OFF = []; XP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'extra_pics.json')))
+XM = load(f'{H}/extra_marks.json', {})
 def cut(t, n): return t if len(t) <= n else t[:n].rsplit(' ', 1)[0] + ' …'
 def one(d):
-    j = json.load(open(f'{d}/result.json')); cid = j['id']; cs = CASES[cid]
+    j = json.load(open(f'{d}/result.json')); cid = j['id']
     if ONLY and cid not in ONLY: return
+    if cid not in CASES: return ('not in cases.json yet, run make_cases.py', cid, [])
+    cs = CASES[cid]
     if cid in posted and not FORCE: return
     if cid in HOLD: return ('held', cid, [HOLD[cid]])
     if j.get('stopped'): return ('stopped', cid, [j['stopped'][:120]])
+    for l in j['lines']: l['boxes'] = XM.get(cid, {}).get(f"{l['step']}.{l['k']}") or l.get('boxes')   # places measured on the picture where the runner gave none (extra_marks.json)
     J = judged.get(cid, {}); L = j['lines']; want = sum(len(v) for v in cs['exp'].values()); bad = [f"{l['step']}.{l['k']}" for l in L if l['st'] != 'ok' and f"{l['step']}.{l['k']}" not in J]
     if want != len(L): return ('incomplete', cid, [want, len(L)])
     if bad: return ('open', cid, bad)
@@ -40,7 +44,7 @@ def one(d):
             marks += [(b, f"Step {n}: {cut(l['exp'], 150)}") for b in list(rows.values())[:4]]
             if (l.get('boxes') or []) and not rows: OFF.append((cid, n))
         lab = set(); args = []
-        for b, t in marks[:14]: args += ['--mark', f"{b[0]},{b[1]},{b[2]},{b[3]}:good" + ':' + ('' if t in lab else t.replace(':', ' '))]; lab.add(t)
+        for b, t in marks[:14]: args += ['--mark', f"{b[0]},{b[1]},{b[2]},{b[3]}:good" + ':' + ('' if t in lab else t)]; lab.add(t)
         jobs.append((f, f'{PICS}/{cid}-Screenshot-{k}.png', f"Screenshot {k} · Step {n} · QA site sv13755: " + cut(' '.join(l['exp'] for l in ls), 170), args))
     if any(o[0] == cid for o in OFF): return ('marked place outside the picture', cid, [o[1] for o in OFF if o[0] == cid])
     for f, out, ttl, marks in jobs:

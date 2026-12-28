@@ -1,0 +1,41 @@
+{
+ "case": "10008395",
+ "status": 5,
+ "defects": "SV-15130",
+ "lines": [
+  "**Failed at steps 6, 13, 14 and 15** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-86f0bef, 28 Dec 2026, 16:42 UTC.",
+  "**Fails against:** Technician Production Report PRD, version 43, S4-E5a: \"Deleting a technician takes them off every line that is not finished. If nobody clocks such a line, the technicians still assigned share it evenly (S4-R2); with nobody left, it goes to Unassigned (S4-R3).\"",
+  "- What to set up: put one technician on an unfinished line, with nobody else, and let nobody clock into it. Then delete that technician in Settings, Staff.",
+  "- What to do: pick another technician as Lead Technician of the work order. Open the line, change only its title and save.",
+  "- **Step 6: the new lead technician is gone from the line.** Before the save Edit Line listed TP-S4-45m Ana; after it only the name tag \"Unassigned\" is left. (Screenshot 1)",
+  "- **Steps 13 and 14: after the line is completed, the report has no row for TP-S4-45m Ana.** The test says this technician gets the whole line, 2.00 hours and $200.00. (Screenshot 2)",
+  "- **Step 15: the line is under \"Deleted technician\"**, with 2.00 hours and $200.00. The test says it must not be there. (Screenshot 3)",
+  "- Tried on three new work orders (S13755-20725, S13755-20729, S13755-20742). The report was wrong all three times. In two of them the new lead technician was gone from Edit Line at once; in the third Edit Line still showed the name, but the report was just as wrong.",
+  "- What to do next: nothing new to report. Run this test again when the ticket is fixed.",
+  "Follow the status here https://shopview.atlassian.net/browse/SV-15130"
+ ],
+ "pics": [
+  {
+   "src": "failed/395-1.png",
+   "title": "Steps 3 and 6 · Edit Line before the title was changed (left) and after it was saved (right)",
+   "marks": [
+    "300,486,310,126:good:Before the save, the new lead technician is on the line.",
+    "1364,550,252,60:bad:After saving only a new title, the lead technician is gone from the line."
+   ]
+  },
+  {
+   "src": "failed/395-2.png",
+   "title": "Step 13 · The report after the line was completed",
+   "marks": [
+    "556,535,560,576:bad:There is no row for TP-S4-45m Ana. This technician should have the whole line, 2.00 hours and $200.00."
+   ]
+  },
+  {
+   "src": "failed/395-3.png",
+   "title": "Step 15 · The Deleted technician row is open",
+   "marks": [
+    "556,727,2784,96:bad:The line of work order S13755-20729 is here, with 2.00 hours and $200.00. It should be under the new lead technician."
+   ]
+  }
+ ]
+}

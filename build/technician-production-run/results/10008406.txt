@@ -1,0 +1,15 @@
+Passed - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-86f0bef, 28 Dec 2026, 16:26 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: A download made after a change has the newer figures. → Passed
+- Step 1: The Reports menu opens. Seen: the menu shows Technician Production. → Verified (Screenshot 1)
+- Step 2: TP-S8-31k Ana reads Estimated Hrs 1.00 and Labor Earned $100.00. Seen: TP-S8-31k Ana Estimated Hrs 1.00; TP-S8-31k Ana Labor Earned $100.00. → Verified (Screenshot 2)
+- Step 3: Work order 2 shows. Seen: work order S13755-20722 with "TP-S8-31k Line 2", 0.00 / 2.00 hours, Approved, $200. → Verified (Screenshot 3)
+- Step 4: The "Tech stories" window opens. Seen: the window "Tech stories" with the line and an empty Tech Story field. → Verified (Screenshot 4)
+- Step 5: The text shows. Seen: the text "Checked and finished"; the button at the bottom reads "Complete All Lines", because the work order has only this line. → Verified (Screenshot 5)
+- Step 6: The window closes and the line reads Complete. Seen: the window is closed and the line reads Complete, Closed Dec 28, 2026. → Verified (Screenshot 6)
+- Step 7: 30 seconds have passed. Seen: 30 seconds were waited. → Verified (Screenshot 7)
+- Step 8: The report shows. The table may still show 1.00 and $100.00 for TP-S8-31k Ana: that is right. Seen: the table still shows Estimated Hrs 1.00 and Labor Earned $100.00 for TP-S8-31k Ana, which the test allows. → Verified (Screenshot 8)
+- Step 9: The menu opens. Seen: four choices: Download Summary (PDF), Download Expanded View (PDF), Download Summary (CSV), Download Expanded View (CSV). → Verified (Screenshot 9)
+- Step 10: A CSV downloads. Seen: the file technician-production-summary-this_month.csv. → Verified (Screenshot 10)
+- Step 11: TP-S8-31k Ana reads Estimated Hrs 3.00 and Labor Earned $300.00: both lines. Seen: in the file TP-S8-31k Ana has Estimated Hrs 3.00 and Labor Earned 300.00, although the table on the screen still showed 1.00 and $100.00. → Verified (Screenshot 11)
+- Step 12: TP-S8-31k Ana now reads Estimated Hrs 3.00 and Labor Earned $300.00 on screen, the same as in the file. Seen: after the reload the screen shows Estimated Hrs 3.00 and Labor Earned $300.00. → Verified (Screenshot 12)
+- The records of this run carry the letter "k" after the number in their names (every run makes its own records). They are at the location "TP X8", work orders S13755-20721, S13755-20722.

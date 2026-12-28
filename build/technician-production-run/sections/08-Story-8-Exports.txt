@@ -1141,3 +1141,52 @@ Step 10:
  - Under Invoice, "TP-S8-30 Line 1" shows the number the invoice shows on its own page, with nothing added to it (for example "S-48008").
 Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
 AUTOMATION: READY
+
+##### 10008406 [Untested] A download made after a change has the newer figures   (SV-13761, S8-R3, S9-E1)
+PRE:
+- Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.
+ - Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+ - Have a technician "TP-S8-31 Ana": active staff member at this location with Time Clock on.
+ - Have a customer named "TP-S8-31 Customer".
+ - Have work order 1 for "TP-S8-31 Customer" at this location with one approved line, "TP-S8-31 Line 1": Estimated time 1.00 hours, labor $100.00 and no parts. It is assigned to TP-S8-31 Ana, nobody clocked it, and it is marked Complete today.
+ - Have work order 2 for "TP-S8-31 Customer" at this location with one approved line, "TP-S8-31 Line 2": Estimated time 2.00 hours, labor $200.00 and no parts. It is assigned to TP-S8-31 Ana, nobody clocked it, and it is not complete. The vehicle on it has a VIN.
+ - Have work order 2 open in a second browser tab.
+STEPS:
+- Click Reports in the top menu.
+ - Click Technician Production in the Performance group.
+ - Switch to the second tab.
+ - Click Complete on "TP-S8-31 Line 2".
+ - Type a short text in Tech Story.
+ - Click Complete Line.
+ - Wait 30 seconds.
+ - Go back to the report tab. Do not reload it.
+ - Click the three dots at the top right of the report.
+ - Click "Download Summary (CSV)".
+ - Open the downloaded file.
+ - Reload the report page.
+EXPECTED:
+Step 1:
+ - The Reports menu opens.
+Step 2:
+ - TP-S8-31 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00.
+Step 3:
+ - Work order 2 shows.
+Step 4:
+ - The "Tech stories" window opens.
+Step 5:
+ - The text shows.
+Step 6:
+ - The window closes and the line reads Complete.
+Step 7:
+ - 30 seconds have passed.
+Step 8:
+ - The report shows. The table may still show 1.00 and $100.00 for TP-S8-31 Ana: that is right.
+Step 9:
+ - The menu opens.
+Step 10:
+ - A CSV downloads.
+Step 11:
+ - TP-S8-31 Ana reads Estimated Hrs 3.00 and Labor Earned $300.00: both lines.
+Step 12:
+ - TP-S8-31 Ana now reads Estimated Hrs 3.00 and Labor Earned $300.00 on screen, the same as in the file.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026

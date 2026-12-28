@@ -1,0 +1,9 @@
+**Failed at steps 11 and 12** - Technician Production test site (sv13755.qa.shopview.com), build v26.52.3-86f0bef, 28 Dec 2026, 16:19 UTC.
+**Fails against:** Technician Production Report PRD, version 43, S4-E5a: "Deleting a technician takes them off every line that is not finished. If nobody clocks such a line, the technicians still assigned share it evenly (S4-R2); with nobody left, it goes to Unassigned (S4-R3)."
+- What to set up: put one technician on an unfinished line, with nobody else, and let nobody clock into it. Then delete that technician in Settings, Staff.
+- What to do: open the line, change only its title, save, and complete the line. Then open the Technician Production report.
+- **Step 11: the line is not under "Unassigned".** Only a line of another job is there. (Screenshot 1)
+- **Step 12: the line is under "Deleted technician"**, with Estimated Hrs 2.00 and Labor Earned $200.00. The test says it must not be there. (Screenshot 2)
+- Where it starts: Edit Line still shows somebody under Technicians, a name tag "Unassigned" with an X, although the only technician was deleted. (Screenshot 3)
+- What to do next: nothing new to report. Run this test again when the ticket is fixed.
+Follow the status here https://shopview.atlassian.net/browse/SV-15130

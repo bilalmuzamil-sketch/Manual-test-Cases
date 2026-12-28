@@ -1,0 +1,498 @@
+[
+ {
+  "id": "10008394",
+  "section": "step 7",
+  "old": "Click Complete Line.",
+  "new": "Click \"Complete All Lines\".",
+  "why": "This work order has one line. The button at the bottom of the \"Tech stories\" window then reads \"Complete All Lines\"; there is no \"Complete Line\".",
+  "seen": "/tmp/claude-0/out/tp-tpn-a3-1612517418/10-run-run-10008394-Editin-754e8-leted-technician-back-on-it/step-6.png"
+ },
+ {
+  "id": "10008395",
+  "section": "step 10",
+  "old": "Click Complete Line.",
+  "new": "Click \"Complete All Lines\".",
+  "why": "This work order has one line. The button at the bottom of the \"Tech stories\" window then reads \"Complete All Lines\"; there is no \"Complete Line\".",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008395-A-new--47db0-eted-technician-and-an-edit/step-9.png"
+ },
+ {
+  "id": "10008406",
+  "section": "step 6",
+  "old": "Click Complete Line.",
+  "new": "Click \"Complete All Lines\".",
+  "why": "This work order has one line. The button at the bottom of the \"Tech stories\" window then reads \"Complete All Lines\"; there is no \"Complete Line\".",
+  "seen": "/tmp/claude-0/out/tp-tpn-a3-1612517418/10-run-run-10008406-A-down-df4fa-hange-has-the-newer-figures/step-5.png"
+ },
+ {
+  "id": "10008394",
+  "section": "step 11",
+  "old": "Click the chevron on the \"Unassigned\" row.",
+  "new": "If there is an \"Unassigned\" row, click its chevron.",
+  "why": "Until the defect is fixed the line is not under \"Unassigned\". In a location with no other unassigned line that row is not there, and the tester cannot do the step. In my run the row was there only because of another job.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a3-1612517418/10-run-run-10008394-Editin-754e8-leted-technician-back-on-it/step-11.png"
+ },
+ {
+  "id": "10008394",
+  "section": "expected 12, \"What you should see until defect SV-15130 is fixed\"",
+  "old": "the line and its $200.00 are under \"Deleted technician\", not under \"Unassigned\".",
+  "new": "the line and its $200.00 are under \"Deleted technician\", not under \"Unassigned\". There may be no \"Unassigned\" row at all.",
+  "why": "The same reason: without it a tester could take the missing row for a new problem (outcome 2).",
+  "seen": "/tmp/claude-0/out/tp-tpn-a3-1612517418/10-run-run-10008394-Editin-754e8-leted-technician-back-on-it/step-11.png"
+ },
+ {
+  "id": "10008395",
+  "section": "step 14",
+  "old": "Click the chevron on the TP-S4-45 Ana row.",
+  "new": "If there is a TP-S4-45 Ana row, click its chevron.",
+  "why": "Until the defect is fixed there is no such row, so the step cannot be done.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008395-A-new--47db0-eted-technician-and-an-edit/step-13.png"
+ },
+ {
+  "id": "10008395",
+  "section": "expected 15, \"What you should see until defect SV-15130 is fixed\"",
+  "old": "after \"Save & Close\" TP-S4-45 Ana is no longer on the line, and",
+  "new": "after \"Save & Close\" TP-S4-45 Ana is no longer on the line (Edit Line may still show the name in step 6), and",
+  "why": "In two of three tries the name was gone in step 6; in the third Edit Line still showed it, although the site had already taken the technician off. The report was wrong all three times. Without these words a tester could take that for a new problem.",
+  "seen": "/tmp/claude-0/out/tpn-proposed-p3-17245332554/10-run-run-10008395-A-new--47db0-eted-technician-and-an-edit/step-6.png"
+ },
+ {
+  "id": "10008397",
+  "section": "preconditions",
+  "old": "\"TP-S4-47 Line 1\" is marked Complete today.",
+  "new": "\"TP-S4-47 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\".",
+  "why": "The line must have its tech story, because then no window opens when it is completed again (see the Complete step below). With two lines on the work order this button reads \"Complete Line\".",
+  "seen": "/tmp/claude-0/out/tpn-byhand/line1-complete.png"
+ },
+ {
+  "id": "10008397",
+  "section": "step 3",
+  "old": "Set Status to \"In Progress\".",
+  "new": "Set Status to \"Authorized\".",
+  "why": "The Status list has four choices: Authorization required, Declined, Authorized, Complete. There is no \"In Progress\". \"Authorized\" is the one that opens the line again.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008397-Reopen-f242f--deleted-technician-s-share/status-list.png"
+ },
+ {
+  "id": "10008397",
+  "section": "expected 3",
+  "old": "Status reads \"In Progress\".",
+  "new": "Status reads \"Authorized\".",
+  "why": "Follows step 3.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008397-Reopen-f242f--deleted-technician-s-share/step-3.png"
+ },
+ {
+  "id": "10008397",
+  "section": "expected 4",
+  "old": "The window closes and \"TP-S4-47 Line 1\" is In Progress.",
+  "new": "The window closes and \"TP-S4-47 Line 1\" reads Approved.",
+  "why": "After saving, the Status column of the work order reads \"Approved\" and the Complete button is back.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008397-Reopen-f242f--deleted-technician-s-share/step-4.png"
+ },
+ {
+  "id": "10008397",
+  "section": "expected 5",
+  "old": "The \"Tech stories\" window opens.",
+  "new": "No window opens, because the line already has its tech story. The line reads Complete.",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008397-Reopen-f242f--deleted-technician-s-share/step-5.png"
+ },
+ {
+  "id": "10008397",
+  "section": "step 6",
+  "old": "Type a short text in Tech Story.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008397-Reopen-f242f--deleted-technician-s-share/step-5.png"
+ },
+ {
+  "id": "10008397",
+  "section": "expected 6",
+  "old": "The text shows.",
+  "new": "",
+  "why": "Goes out with its step.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008397-Reopen-f242f--deleted-technician-s-share/step-5.png"
+ },
+ {
+  "id": "10008397",
+  "section": "step 7",
+  "old": "Click Complete Line.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008397-Reopen-f242f--deleted-technician-s-share/step-5.png"
+ },
+ {
+  "id": "10008397",
+  "section": "expected 7",
+  "old": "The window closes and the line reads Complete.",
+  "new": "",
+  "why": "Goes out with its step; the line reading Complete is now checked one step earlier.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008397-Reopen-f242f--deleted-technician-s-share/step-5.png"
+ },
+ {
+  "id": "10008398",
+  "section": "preconditions",
+  "old": "\"TP-S4-48 Line 1\" is marked Complete today.",
+  "new": "\"TP-S4-48 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\".",
+  "why": "The line must have its tech story, because then no window opens when it is completed again (see the Complete step below). With two lines on the work order this button reads \"Complete Line\".",
+  "seen": "/tmp/claude-0/out/tpn-byhand/line1-complete.png"
+ },
+ {
+  "id": "10008398",
+  "section": "step 3",
+  "old": "Set Status to \"In Progress\".",
+  "new": "Set Status to \"Authorized\".",
+  "why": "The Status list has four choices: Authorization required, Declined, Authorized, Complete. There is no \"In Progress\". \"Authorized\" is the one that opens the line again.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008398-Taking-9fd9b--gives-the-others-all-of-it/status-list.png"
+ },
+ {
+  "id": "10008398",
+  "section": "expected 3",
+  "old": "Status reads \"In Progress\".",
+  "new": "Status reads \"Authorized\".",
+  "why": "Follows step 3.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008398-Taking-9fd9b--gives-the-others-all-of-it/step-3.png"
+ },
+ {
+  "id": "10008398",
+  "section": "expected 4",
+  "old": "The window closes and \"TP-S4-48 Line 1\" is In Progress.",
+  "new": "The window closes and \"TP-S4-48 Line 1\" reads Approved.",
+  "why": "After saving, the Status column of the work order reads \"Approved\" and the Complete button is back.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008398-Taking-9fd9b--gives-the-others-all-of-it/step-4.png"
+ },
+ {
+  "id": "10008398",
+  "section": "expected 8",
+  "old": "The \"Tech stories\" window opens.",
+  "new": "No window opens, because the line already has its tech story. The line reads Complete.",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008398-Taking-9fd9b--gives-the-others-all-of-it/step-8.png"
+ },
+ {
+  "id": "10008398",
+  "section": "step 9",
+  "old": "Type a short text in Tech Story.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008398-Taking-9fd9b--gives-the-others-all-of-it/step-8.png"
+ },
+ {
+  "id": "10008398",
+  "section": "expected 9",
+  "old": "The text shows.",
+  "new": "",
+  "why": "Goes out with its step.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008398-Taking-9fd9b--gives-the-others-all-of-it/step-8.png"
+ },
+ {
+  "id": "10008398",
+  "section": "step 10",
+  "old": "Click Complete Line.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008398-Taking-9fd9b--gives-the-others-all-of-it/step-8.png"
+ },
+ {
+  "id": "10008398",
+  "section": "expected 10",
+  "old": "The window closes and the line reads Complete.",
+  "new": "",
+  "why": "Goes out with its step; the line reading Complete is now checked one step earlier.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008398-Taking-9fd9b--gives-the-others-all-of-it/step-8.png"
+ },
+ {
+  "id": "10008399",
+  "section": "preconditions",
+  "old": "\"TP-S4-49 Line 1\" is marked Complete today.",
+  "new": "\"TP-S4-49 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\".",
+  "why": "The line must have its tech story, because then no window opens when it is completed again (see the Complete step below). With two lines on the work order this button reads \"Complete Line\".",
+  "seen": "/tmp/claude-0/out/tpn-byhand/line1-complete.png"
+ },
+ {
+  "id": "10008399",
+  "section": "step 3",
+  "old": "Set Status to \"In Progress\".",
+  "new": "Set Status to \"Authorized\".",
+  "why": "The Status list has four choices: Authorization required, Declined, Authorized, Complete. There is no \"In Progress\". \"Authorized\" is the one that opens the line again.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008399-Taking-fb329-ed-line-makes-it-Unassigned/status-list.png"
+ },
+ {
+  "id": "10008399",
+  "section": "expected 3",
+  "old": "Status reads \"In Progress\".",
+  "new": "Status reads \"Authorized\".",
+  "why": "Follows step 3.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008399-Taking-fb329-ed-line-makes-it-Unassigned/step-3.png"
+ },
+ {
+  "id": "10008399",
+  "section": "expected 4",
+  "old": "The window closes and \"TP-S4-49 Line 1\" is In Progress.",
+  "new": "The window closes and \"TP-S4-49 Line 1\" reads Approved.",
+  "why": "After saving, the Status column of the work order reads \"Approved\" and the Complete button is back.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008399-Taking-fb329-ed-line-makes-it-Unassigned/step-4.png"
+ },
+ {
+  "id": "10008399",
+  "section": "expected 8",
+  "old": "The \"Tech stories\" window opens.",
+  "new": "No window opens, because the line already has its tech story. The line reads Complete.",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008399-Taking-fb329-ed-line-makes-it-Unassigned/step-8.png"
+ },
+ {
+  "id": "10008399",
+  "section": "step 9",
+  "old": "Type a short text in Tech Story.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008399-Taking-fb329-ed-line-makes-it-Unassigned/step-8.png"
+ },
+ {
+  "id": "10008399",
+  "section": "expected 9",
+  "old": "The text shows.",
+  "new": "",
+  "why": "Goes out with its step.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008399-Taking-fb329-ed-line-makes-it-Unassigned/step-8.png"
+ },
+ {
+  "id": "10008399",
+  "section": "step 10",
+  "old": "Click Complete Line.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008399-Taking-fb329-ed-line-makes-it-Unassigned/step-8.png"
+ },
+ {
+  "id": "10008399",
+  "section": "expected 10",
+  "old": "The window closes and the line reads Complete.",
+  "new": "",
+  "why": "Goes out with its step; the line reading Complete is now checked one step earlier.",
+  "seen": "/tmp/claude-0/out/tp-tpn-c4-16331519331/10-run-run-10008399-Taking-fb329-ed-line-makes-it-Unassigned/step-8.png"
+ },
+ {
+  "id": "10008400",
+  "section": "preconditions",
+  "old": "\"TP-S4-50 Line 1\" is marked Complete today.",
+  "new": "\"TP-S4-50 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\".",
+  "why": "The line must have its tech story, because then no window opens when it is completed again (see the Complete step below). With two lines on the work order this button reads \"Complete Line\".",
+  "seen": "/tmp/claude-0/out/tpn-byhand/line1-complete.png"
+ },
+ {
+  "id": "10008400",
+  "section": "step 3",
+  "old": "Set Status to \"In Progress\".",
+  "new": "Set Status to \"Authorized\".",
+  "why": "The Status list has four choices: Authorization required, Declined, Authorized, Complete. There is no \"In Progress\". \"Authorized\" is the one that opens the line again.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008400-A-tech-c29d3-res-it-with-the-deleted-one/status-list.png"
+ },
+ {
+  "id": "10008400",
+  "section": "expected 3",
+  "old": "Status reads \"In Progress\".",
+  "new": "Status reads \"Authorized\".",
+  "why": "Follows step 3.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008400-A-tech-c29d3-res-it-with-the-deleted-one/step-3.png"
+ },
+ {
+  "id": "10008400",
+  "section": "expected 4",
+  "old": "The window closes and \"TP-S4-50 Line 1\" is In Progress.",
+  "new": "The window closes and \"TP-S4-50 Line 1\" reads Approved.",
+  "why": "After saving, the Status column of the work order reads \"Approved\" and the Complete button is back.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008400-A-tech-c29d3-res-it-with-the-deleted-one/step-4.png"
+ },
+ {
+  "id": "10008400",
+  "section": "expected 8",
+  "old": "The \"Tech stories\" window opens.",
+  "new": "No window opens, because the line already has its tech story. The line reads Complete.",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008400-A-tech-c29d3-res-it-with-the-deleted-one/step-8.png"
+ },
+ {
+  "id": "10008400",
+  "section": "step 9",
+  "old": "Type a short text in Tech Story.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008400-A-tech-c29d3-res-it-with-the-deleted-one/step-8.png"
+ },
+ {
+  "id": "10008400",
+  "section": "expected 9",
+  "old": "The text shows.",
+  "new": "",
+  "why": "Goes out with its step.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008400-A-tech-c29d3-res-it-with-the-deleted-one/step-8.png"
+ },
+ {
+  "id": "10008400",
+  "section": "step 10",
+  "old": "Click Complete Line.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008400-A-tech-c29d3-res-it-with-the-deleted-one/step-8.png"
+ },
+ {
+  "id": "10008400",
+  "section": "expected 10",
+  "old": "The window closes and the line reads Complete.",
+  "new": "",
+  "why": "Goes out with its step; the line reading Complete is now checked one step earlier.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a5-1634261769/10-run-run-10008400-A-tech-c29d3-res-it-with-the-deleted-one/step-8.png"
+ },
+ {
+  "id": "10008401",
+  "section": "preconditions",
+  "old": "\"TP-S4-51 Line 1\" is marked Complete today.",
+  "new": "\"TP-S4-51 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\".",
+  "why": "The line must have its tech story, because then no window opens when it is completed again (see the Complete step below). With two lines on the work order this button reads \"Complete Line\".",
+  "seen": "/tmp/claude-0/out/tpn-byhand/line1-complete.png"
+ },
+ {
+  "id": "10008401",
+  "section": "step 3",
+  "old": "Set Status to \"In Progress\".",
+  "new": "Set Status to \"Authorized\".",
+  "why": "The Status list has four choices: Authorization required, Declined, Authorized, Complete. There is no \"In Progress\". \"Authorized\" is the one that opens the line again.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a6-16521420609/10-run-run-10008401-A-dele-33900-ine-when-the-X-is-not-saved/status-list.png"
+ },
+ {
+  "id": "10008401",
+  "section": "expected 3",
+  "old": "Status reads \"In Progress\".",
+  "new": "Status reads \"Authorized\".",
+  "why": "Follows step 3.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a6-16521420609/10-run-run-10008401-A-dele-33900-ine-when-the-X-is-not-saved/step-3.png"
+ },
+ {
+  "id": "10008401",
+  "section": "expected 4",
+  "old": "The window closes and \"TP-S4-51 Line 1\" is In Progress.",
+  "new": "The window closes and \"TP-S4-51 Line 1\" reads Approved.",
+  "why": "After saving, the Status column of the work order reads \"Approved\" and the Complete button is back.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a6-16521420609/10-run-run-10008401-A-dele-33900-ine-when-the-X-is-not-saved/step-4.png"
+ },
+ {
+  "id": "10008401",
+  "section": "expected 13",
+  "old": "The \"Tech stories\" window opens.",
+  "new": "No window opens, because the line already has its tech story. The line reads Complete.",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a6-16521420609/10-run-run-10008401-A-dele-33900-ine-when-the-X-is-not-saved/step-13.png"
+ },
+ {
+  "id": "10008401",
+  "section": "step 14",
+  "old": "Type a short text in Tech Story.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a6-16521420609/10-run-run-10008401-A-dele-33900-ine-when-the-X-is-not-saved/step-13.png"
+ },
+ {
+  "id": "10008401",
+  "section": "expected 14",
+  "old": "The text shows.",
+  "new": "",
+  "why": "Goes out with its step.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a6-16521420609/10-run-run-10008401-A-dele-33900-ine-when-the-X-is-not-saved/step-13.png"
+ },
+ {
+  "id": "10008401",
+  "section": "step 15",
+  "old": "Click Complete Line.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a6-16521420609/10-run-run-10008401-A-dele-33900-ine-when-the-X-is-not-saved/step-13.png"
+ },
+ {
+  "id": "10008401",
+  "section": "expected 15",
+  "old": "The window closes and the line reads Complete.",
+  "new": "",
+  "why": "Goes out with its step; the line reading Complete is now checked one step earlier.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a6-16521420609/10-run-run-10008401-A-dele-33900-ine-when-the-X-is-not-saved/step-13.png"
+ },
+ {
+  "id": "10008402",
+  "section": "preconditions",
+  "old": "\"TP-S4-52 Line 1\" is marked Complete today.",
+  "new": "\"TP-S4-52 Line 1\" is marked Complete today: click Complete on it, type a short text in Tech Story and click \"Complete Line\".",
+  "why": "The line must have its tech story, because then no window opens when it is completed again (see the Complete step below). With two lines on the work order this button reads \"Complete Line\".",
+  "seen": "/tmp/claude-0/out/tpn-byhand/line1-complete.png"
+ },
+ {
+  "id": "10008402",
+  "section": "step 3",
+  "old": "Set Status to \"In Progress\".",
+  "new": "Set Status to \"Authorized\".",
+  "why": "The Status list has four choices: Authorization required, Declined, Authorized, Complete. There is no \"In Progress\". \"Authorized\" is the one that opens the line again.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a7-17004910611/10-run-run-10008402-Clocke-2c943--after-the-line-is-reopened/status-list.png"
+ },
+ {
+  "id": "10008402",
+  "section": "expected 3",
+  "old": "Status reads \"In Progress\".",
+  "new": "Status reads \"Authorized\".",
+  "why": "Follows step 3.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a7-17004910611/10-run-run-10008402-Clocke-2c943--after-the-line-is-reopened/step-3.png"
+ },
+ {
+  "id": "10008402",
+  "section": "expected 4",
+  "old": "The window closes and \"TP-S4-52 Line 1\" is In Progress.",
+  "new": "The window closes and \"TP-S4-52 Line 1\" reads Approved.",
+  "why": "After saving, the Status column of the work order reads \"Approved\" and the Complete button is back.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a7-17004910611/10-run-run-10008402-Clocke-2c943--after-the-line-is-reopened/step-4.png"
+ },
+ {
+  "id": "10008402",
+  "section": "expected 8",
+  "old": "The \"Tech stories\" window opens.",
+  "new": "No window opens, because the line already has its tech story. The line reads Complete.",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a7-17004910611/10-run-run-10008402-Clocke-2c943--after-the-line-is-reopened/step-8.png"
+ },
+ {
+  "id": "10008402",
+  "section": "step 9",
+  "old": "Type a short text in Tech Story.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a7-17004910611/10-run-run-10008402-Clocke-2c943--after-the-line-is-reopened/step-8.png"
+ },
+ {
+  "id": "10008402",
+  "section": "expected 9",
+  "old": "The text shows.",
+  "new": "",
+  "why": "Goes out with its step.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a7-17004910611/10-run-run-10008402-Clocke-2c943--after-the-line-is-reopened/step-8.png"
+ },
+ {
+  "id": "10008402",
+  "section": "step 10",
+  "old": "Click Complete Line.",
+  "new": "",
+  "why": "The line was finished once, so it already has its tech story. Complete then finishes it at once: no window opens, and there is nothing to type or to click. Take the step out; the steps after it move up.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a7-17004910611/10-run-run-10008402-Clocke-2c943--after-the-line-is-reopened/step-8.png"
+ },
+ {
+  "id": "10008402",
+  "section": "expected 10",
+  "old": "The window closes and the line reads Complete.",
+  "new": "",
+  "why": "Goes out with its step; the line reading Complete is now checked one step earlier.",
+  "seen": "/tmp/claude-0/out/tp-tpn-a7-17004910611/10-run-run-10008402-Clocke-2c943--after-the-line-is-reopened/step-8.png"
+ },
+ {
+  "id": "10008402",
+  "section": "preconditions",
+  "old": "After that, the staff record of TP-S4-52 Dan is deleted (Settings → Staff, Delete).",
+  "new": "After that, the staff record of TP-S4-52 Dan is deleted. This cannot be done by hand: ShopView does not delete a technician who has clocked hours. Ask the QA team to prepare this work order with their script, and use that one.",
+  "why": "No tester can make this state. In Settings → Staff the Delete button of a technician with a clock record cannot be clicked and says \"This staff can't be deleted, they have tasks records history.\" The other way round is refused too: a clock record for a technician who is already deleted is not accepted (\"'Staff' was not found.\"). It worked only when a script sent the clock record and the delete at the same moment (e2e/tests/71-race.spec.ts). If the QA lead does not want a prepared work order, the other choice is to leave this test to the script.",
+  "seen": "/tmp/claude-0/out/tpn-byhand/clocked-3-grey.png"
+ }
+]
