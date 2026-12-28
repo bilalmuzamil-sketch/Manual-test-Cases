@@ -1,0 +1,2541 @@
+{
+ "edits": {
+  "10006254": {
+   "id": 10006254,
+   "key": "S4-11",
+   "title": "A labor fee not tied to a line spreads by labor price",
+   "refs": "SV-13757, S4-R11",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports'.",
+    "Work at the location \"TP S4\": click the name at the top right → the button under \"Change Location:\" → TP S4.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.",
+    "Technician \"TP-S4-11 Ana\".",
+    "One invoiced work order for \"TP-S4-11 Customer\" with two lines, \"TP-S4-11 Line A\" (Estimated time 1.00 hours, labor $300.00) and \"TP-S4-11 Line B\" (Estimated time 1.00 hours, labor $100.00), no parts, 1.00 hour clocked into each by TP-S4-11 Ana, both marked Complete. A $40.00 labor fee is on the work order's labor as a whole, not on one line.",
+    "All of them are dated Dec 26, 2026."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "With the arrows beside the month and the year, show December 2026 in the calendar.",
+    "In the calendar, click December 26, 2026.",
+    "In the calendar, click December 26, 2026 again.",
+    "Click \"Apply\".",
+    "Click the Invoiced tab.",
+    "Click the chevron on the TP-S4-11 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The calendar shows December 2026."
+    ],
+    [
+     "The start date is set."
+    ],
+    [
+     "The end date is set."
+    ],
+    [
+     "The report shows December 26, 2026."
+    ],
+    [
+     "The Invoiced tab shows."
+    ],
+    [
+     "\"TP-S4-11 Line A\" reads Labor Invoiced $330.00 (300 + 3/4 of 40) and \"TP-S4-11 Line B\" reads $110.00 (100 + 1/4 of 40)."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-05",
+   "kind": "wording",
+   "why": "The report opens on This month, so from January 2027 the technician does not show: the day is now picked in the steps. The records and the result are the same."
+  },
+  "10006255": {
+   "id": 10006255,
+   "key": "S4-12",
+   "title": "A labor fee spreads evenly when every line has $0.00 labor",
+   "refs": "SV-13757, S4-R12",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports'.",
+    "Work at the location \"Test-SV-13755 Location D\": click the name at the top right → the button under \"Change Location:\" → Test-SV-13755 Location D.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.",
+    "Technician \"Test-SV-13755 Fee Tech\".",
+    "Invoice S-19910 for \"Test-SV-13755 Customer A\" with two lines, \"Test-SV-13755 Fee Line A\" and \"Test-SV-13755 Fee Line B\": each Estimated time 1.00 hours, labor $0.00, no parts, 1.00 hour clocked by Test-SV-13755 Fee Tech, marked Complete. A $40.00 labor fee is on the work order's labor as a whole.",
+    "All of them are dated Dec 26, 2026."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "With the arrows beside the month and the year, show December 2026 in the calendar.",
+    "In the calendar, click December 26, 2026.",
+    "In the calendar, click December 26, 2026 again.",
+    "Click \"Apply\".",
+    "Click the Invoiced tab.",
+    "Click the chevron on the Test-SV-13755 Fee Tech row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The calendar shows December 2026."
+    ],
+    [
+     "The start date is set."
+    ],
+    [
+     "The end date is set."
+    ],
+    [
+     "The report shows December 26, 2026."
+    ],
+    [
+     "The Invoiced tab shows."
+    ],
+    [
+     "\"Test-SV-13755 Fee Line A\" and \"Test-SV-13755 Fee Line B\" each read Labor Invoiced $20.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-05",
+   "kind": "wording",
+   "why": "The report opens on This month, so from January 2027 the technician does not show: the day is now picked in the steps. The records and the result are the same."
+  },
+  "10006269": {
+   "id": 10006269,
+   "key": "S4-26",
+   "title": "A deleted technician's share of a clocked line goes to Deleted technician",
+   "refs": "SV-13757, S4-E4",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports'.",
+    "Work at the location \"Test-SV-13755 Location D\": click the name at the top right → the button under \"Change Location:\" → Test-SV-13755 Location D.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.",
+    "Technician \"Test-SV-13755 Shared Tech\", and a second technician who was deleted after the work below.",
+    "Invoice S-19911 for \"Test-SV-13755 Customer A\" with one line, \"Test-SV-13755 Shared Line\": Estimated time 3.00 hours, labor $300.00, no parts, marked Complete. Test-SV-13755 Shared Tech clocked 2.00 hours on it, the deleted technician 1.00 hour.",
+    "All of them are dated Dec 26, 2026."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>g_deleted.png</p><p><img src=\"/api/v1/attachments/16442\" alt=\"g_deleted.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "With the arrows beside the month and the year, show December 2026 in the calendar.",
+    "In the calendar, click December 26, 2026.",
+    "In the calendar, click December 26, 2026 again.",
+    "Click \"Apply\".",
+    "Click the chevron on the Test-SV-13755 Shared Tech row.",
+    "Click the chevron on the \"Deleted technician\" row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The calendar shows December 2026."
+    ],
+    [
+     "The start date is set."
+    ],
+    [
+     "The end date is set."
+    ],
+    [
+     "The report shows December 26, 2026."
+    ],
+    [
+     "\"Test-SV-13755 Shared Line\" is listed with Estimated Hrs 2.00, Clocked Hrs 2.00 and Labor Earned $200.00."
+    ],
+    [
+     "\"Test-SV-13755 Shared Line\" is listed with Estimated Hrs 1.00, Clocked Hrs 1.00 and Labor Earned $100.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-05, B-06",
+   "kind": "content",
+   "why": "The day is now picked in the steps, and the deleted technician is checked on the line itself: the \"Deleted technician\" row also adds up the work of other deleted technicians."
+  },
+  "10006271": {
+   "id": 10006271,
+   "key": "S4-28",
+   "title": "In an even split each deleted technician counts as one",
+   "refs": "SV-13757, S4-E6",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-28 Ana\", \"TP-S4-28 Dan\", \"TP-S4-28 Dee\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-28 Customer\".",
+    "Have work order 1 for \"TP-S4-28 Customer\" at this location with one approved line, \"TP-S4-28 Line 1\": Estimated time 3.00 hours, labor $300.00 and no parts.",
+    "\"TP-S4-28 Line 1\" is assigned to TP-S4-28 Ana, TP-S4-28 Dan and TP-S4-28 Dee and nobody clocked it.",
+    "\"TP-S4-28 Line 1\" is marked Complete today.",
+    "After that work, the staff record of TP-S4-28 Dan and TP-S4-28 Dee was deleted (Settings → Staff, Delete)."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Deleted technician\" row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "TP-S4-28 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00.",
+     "There is a \"Deleted technician\" row."
+    ],
+    [
+     "\"TP-S4-28 Line 1\" is listed once, with Estimated Hrs 2.00 and Labor Earned $200.00: 1.00 hour and $100.00 for each of the two deleted technicians."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-06",
+   "kind": "content",
+   "why": "The \"Deleted technician\" row adds up every deleted technician at the location, so its total can be higher than this one line. The figures are now read on the line."
+  },
+  "10008057": {
+   "id": 10008057,
+   "key": "S4-30",
+   "title": "Daily reports can add up to a few cents away from the report for both days",
+   "refs": "SV-13757, S4-E10, S4-R19",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports'.",
+    "Work at the location \"TP S4\": click the name at the top right → the button under \"Change Location:\" → TP S4.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "The records below are already on the test site. Do not make them again and do not change them: they cannot be made on the screens.",
+    "Technician \"TP-S4-30a Ana\".",
+    "One invoiced work order for \"TP-S4-30a Customer\" with two lines, \"TP-S4-30a Line A\" and \"TP-S4-30a Line B\": each Estimated time 1.00 hours, labor $100.00, no parts, assigned to TP-S4-30a Ana, nobody clocked into them. A $25.01 labor fee is on the work order's labor as a whole, not on one line.",
+    "\"TP-S4-30a Line A\" was marked Complete on December 26, 2026 and \"TP-S4-30a Line B\" on December 27, 2026."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "With the arrows beside the month and the year, show December 2026 in the calendar.",
+    "In the calendar, click December 26, 2026.",
+    "In the calendar, click December 27, 2026.",
+    "Click \"Apply\".",
+    "Click the Technician chip.",
+    "Click \"Select all\" to untick every technician.",
+    "Tick \"TP-S4-30a Ana\".",
+    "Press Escape to close the panel.",
+    "Click the Date chip.",
+    "In the calendar, click December 26, 2026.",
+    "In the calendar, click December 26, 2026 again.",
+    "Click \"Apply\".",
+    "Click the Date chip.",
+    "In the calendar, click December 27, 2026.",
+    "In the calendar, click December 27, 2026 again.",
+    "Click \"Apply\"."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The calendar shows December 2026."
+    ],
+    [
+     "The start date is set."
+    ],
+    [
+     "The end date is set."
+    ],
+    [
+     "The report shows December 26 to 27, 2026."
+    ],
+    [
+     "The Technician panel opens."
+    ],
+    [
+     "No technician is selected."
+    ],
+    [
+     "Only TP-S4-30a Ana is selected."
+    ],
+    [
+     "Only the TP-S4-30a Ana row and Totals show.",
+     "TP-S4-30a Ana reads Labor Earned $225.01, exactly the two lines plus the whole fee ($200.00 + $25.01)."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The start date is set."
+    ],
+    [
+     "The end date is set."
+    ],
+    [
+     "TP-S4-30a Ana reads Labor Earned $112.50 or $112.51. Note it."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The start date is set."
+    ],
+    [
+     "The end date is set."
+    ],
+    [
+     "TP-S4-30a Ana reads Labor Earned $112.50 or $112.51. Note it.",
+     "The two amounts you noted add up to $225.00, $225.01 or $225.02: at most one cent away from $225.01."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-04",
+   "kind": "content",
+   "why": "The work is from December 2026. From January 2027 the technician is not in the Technician list until the date is set, so the date now comes first. Both days together are read first, then each day alone."
+  },
+  "10008099": {
+   "id": 10008099,
+   "key": "S4-34",
+   "title": "A long entry from before ShopView kept the Forgotten mark shows no tag",
+   "refs": "SV-13757, SV-13759, S4-E2, S6-R14a",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports' and 'Work Orders → Create & Edit', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+    "Use work order S2-15119 (Villa Park Diesel & Fleet Repair) and its line \"Diagnose - Engine\". Admin Shopview clocked into that line on Sep 18, 2026 at 12:40 PM and out on Sep 20, 2026 at 7:06 PM, 54.43 hours, before ShopView started to keep the \"Forgotten\" mark.",
+    "Do not edit that clock entry: it cannot be made again.",
+    "Mark the line \"Diagnose - Engine\" Complete today (the line's green Complete button), if it is not Complete yet. A finished line shows \"Closed\" and its date under its status.",
+    "Note the day the line was completed."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "With the arrows beside the month and the year, show the month in which the line was completed.",
+    "In the calendar, click the day the line was completed.",
+    "In the calendar, click the same day again.",
+    "Click \"Apply\".",
+    "Click the chevron on the Admin Shopview row.",
+    "Find the line with Work Order \"S2-15119\"."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The calendar shows that month."
+    ],
+    [
+     "The start date is set."
+    ],
+    [
+     "The end date is set."
+    ],
+    [
+     "The report shows that day."
+    ],
+    [
+     "The lines of Admin Shopview show."
+    ],
+    [
+     "It reads Clocked Hrs 54.43.",
+     "Its Technician cell shows no tag."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "B-32, B-29",
+   "kind": "content",
+   "why": "The steps now set the report to the day the line was completed, and the test is marked as waiting: staging does not have the report yet."
+  },
+  "10008100": {
+   "id": 10008100,
+   "key": "S11-26",
+   "title": "My Timesheets counts a long entry from before the Forgotten mark existed",
+   "refs": "SV-13757, SV-14146, S4-E2, S11-E1, S11-R5, S11-R5a",
+   "pre": [
+    "Sign in as Admin Shopview, whose role has 'Work Orders → View mode → Full View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+    "Admin Shopview clocked into line \"1\" of work order S2-33016 (4 Star Truck Repair) on Sep 10, 2026 at 5:17 AM and out on Sep 14, 2026 at 4:04 AM, 94.79 hours, before ShopView started to keep the \"Forgotten\" mark. It is the only entry of Admin Shopview from Sep 8 to Sep 15, 2026.",
+    "Do not edit that clock entry: it cannot be made again."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "With the arrows beside the month and the year, show September 2026 in the calendar.",
+    "In the calendar, click September 8, 2026.",
+    "In the calendar, click September 15, 2026.",
+    "Click \"Apply\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The date panel opens."
+    ],
+    [
+     "The calendar shows September 2026."
+    ],
+    [
+     "September 8 is marked."
+    ],
+    [
+     "September 8 to September 15 is marked."
+    ],
+    [
+     "Work order S2-33016 is listed five times, once for each day: Sep 10 (18.70 to 18.72 hours), Sep 11, Sep 12 and Sep 13 (24.00 hours each) and Sep 14 (4.07 or 4.08 hours).",
+     "None of the five has a \"Forgotten\" tag, hours that are struck through or the words \"Not counted\".",
+     "WO Hours on the card and in the Totals row read 94.79."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "B-07, B-29",
+   "kind": "content",
+   "why": "A clock-in that runs over midnight shows one row for each day, so this entry shows as five rows, not one. The test is marked as waiting: staging does not have the report yet."
+  },
+  "10006262": {
+   "id": 10006262,
+   "key": "S4-19",
+   "title": "Invoiced totals match Sales By Customer for the same day",
+   "refs": "SV-13757, S4-R20, REL-SBC",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View', 'See Financial Data', 'Work orders → View' and 'Customers → View', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-19 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-19 Customer\".",
+    "Have work order 1 for \"TP-S4-19 Customer\" at this location with one approved line, \"TP-S4-19 Line 1\": Estimated time 2.00 hours, labor $300.00 and one $100.00 part.",
+    "TP-S4-19 Ana clocked into \"TP-S4-19 Line 1\" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S4-19 Line 1\" is marked Complete today.",
+    "Before it is invoiced, work order 1 gets a $50.00 labor discount on \"TP-S4-19 Line 1\" (the three-dot menu on the line's Labor row → Add Labor Fee / Discount, Flat Amount), a $25.00 part fee on its part (the part's three-dot menu → Add Part Fee / Discount, Flat Amount) and $15.00 of shop supplies (the pencil on Financial Info).",
+    "Work order 1 is invoiced today (status Invoiced).",
+    "Technician Production is set to this location only, and Sales By Customer shows this same location in the same sitting."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Sales By Customer.",
+    "Set its date to \"Today\".",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Invoiced tab.",
+    "Click the Date chip.",
+    "Click \"Today\".",
+    "Click the chevron on the TP-S4-19 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "Sales By Customer opens."
+    ],
+    [
+     "Note its Labor and Parts totals for today. If it lists any part sales, take their parts off its Parts total."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "Technician Production opens."
+    ],
+    [
+     "The Invoiced tab shows."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The report shows today.",
+     "Totals Labor Invoiced equals the Sales By Customer Labor total, to the cent.",
+     "Totals Parts Invoiced equals its Parts total less any part sales, to the cent.",
+     "Work order 1 is in both: $250.00 labor ($300.00 less $50.00) and $125.00 parts ($100.00 plus $25.00). The $15.00 of shop supplies is in neither."
+    ],
+    [
+     "\"TP-S4-19 Line 1\" reads Labor Invoiced $250.00 and Parts Invoiced $125.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-01",
+   "kind": "content",
+   "why": "One report was set to Today and the other stayed on This month, so the totals could not agree. Both are now on Today, and the work order carries a discount, a fee and shop supplies."
+  },
+  "10006261": {
+   "id": 10006261,
+   "key": "S4-18",
+   "title": "A three-way split rounds so the shares add back exactly",
+   "refs": "SV-13757, S4-R19",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-18 Ana\", \"TP-S4-18 Ben\", \"TP-S4-18 Cal\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-18 Customer\".",
+    "Have work order 1 for \"TP-S4-18 Customer\" at this location with one approved line, \"TP-S4-18 Line 1\": Estimated time 1.00 hours, labor $100.00 and one $50.00 part.",
+    "\"TP-S4-18 Line 1\" is assigned to TP-S4-18 Ana, TP-S4-18 Ben and TP-S4-18 Cal and nobody clocked it.",
+    "\"TP-S4-18 Line 1\" is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-18 Ana row.",
+    "Click the chevron on the TP-S4-18 Ben row.",
+    "Click the chevron on the TP-S4-18 Cal row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-18 Line 1\" is listed under TP-S4-18 Ana."
+    ],
+    [
+     "\"TP-S4-18 Line 1\" is listed under TP-S4-18 Ben."
+    ],
+    [
+     "\"TP-S4-18 Line 1\" is listed under TP-S4-18 Cal.",
+     "One of the three reads Estimated Hrs 0.34, the other two read 0.33.",
+     "One of the three reads Labor Earned $33.34, the other two read $33.33. It may be another technician than the one with 0.34.",
+     "Two of the three read Parts Earned $16.67, the third reads $16.66.",
+     "The three add back to 1.00 hour, $100.00 labor and $50.00 parts."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-02",
+   "kind": "content",
+   "why": "The PRD does not say that the technician with 0.34 hours also gets the extra cent, so a right app could fail. The line now also has a part, so the split of parts is checked too."
+  },
+  "10008402": {
+   "id": 10008402,
+   "key": "S4-52",
+   "title": "Clocked hours of a deleted technician stay theirs after the line is reopened",
+   "refs": "SV-13757, S4-E5c, S4-R1, S4-E4",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "The records below are put on the test site ready-made, new ones for each run. They cannot be made on the screens: ShopView does not delete a technician who has clock entries.",
+    "Technician \"TP-S4-52 Ana\": active staff member at this location with Time Clock on. A second technician, deleted after the work below.",
+    "Work order 1 for \"TP-S4-52 Customer\" at this location with two approved lines, \"TP-S4-52 Line 1\" and \"TP-S4-52 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-52 Line 1\" is assigned to TP-S4-52 Ana and the deleted technician. The deleted technician clocked into it for exactly 1.00 hour today. TP-S4-52 Ana did not clock into it.",
+    "\"TP-S4-52 Line 1\" was marked Complete today, before the technician was deleted. \"TP-S4-52 Line 2\" is not complete, so the work order stays open."
+   ],
+   "pics": "",
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-52 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-52 Line 1\".",
+    "Click the X on \"Deleted technician\".",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-52 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Deleted technician\" row.",
+    "If there is a TP-S4-52 Ana row, click its chevron."
+   ],
+   "exp": [
+    [
+     "The work order opens with its two lines."
+    ],
+    [
+     "The Edit Line window opens."
+    ],
+    [
+     "Status reads \"In Progress\"."
+    ],
+    [
+     "The window closes and \"TP-S4-52 Line 1\" is In Progress."
+    ],
+    [
+     "The Edit Line window opens. Under Technicians it shows TP-S4-52 Ana.",
+     "It shows \"Deleted technician\" with an X."
+    ],
+    [
+     "\"Deleted technician\" is no longer listed. TP-S4-52 Ana still is."
+    ],
+    [
+     "The window closes."
+    ],
+    [
+     "The \"Tech stories\" window opens."
+    ],
+    [
+     "The text shows."
+    ],
+    [
+     "The window closes and the line reads Complete."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "There is a \"Deleted technician\" row."
+    ],
+    [
+     "\"TP-S4-52 Line 1\" is listed with Clocked Hrs 1.00, Estimated Hrs 2.00 and Labor Earned $200.00: the whole line."
+    ],
+    [
+     "\"TP-S4-52 Line 1\" is not listed under it."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)"
+   ],
+   "finding": "B-03",
+   "kind": "content",
+   "why": "The old setup deleted a technician who had clocked time, which ShopView refuses, so the record must be ready-made. A missing X no longer passes: the PRD says every deleted technician on a reopened line has one."
+  },
+  "10006247": {
+   "id": 10006247,
+   "key": "S4-04",
+   "title": "A line clocked for under 36 seconds in all splits evenly, untagged",
+   "refs": "SV-13757, S4-R4, T-FLOOR",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-4 Ana\", \"TP-S4-4 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-4 Customer\".",
+    "Have work order 1 for \"TP-S4-4 Customer\" at this location with one approved line, \"TP-S4-4 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "Two clock-ins into \"TP-S4-4 Line 1\" today, one after the other (Clock In in the top bar, then Clock Out): TP-S4-4 Ana for about 5 seconds and TP-S4-4 Ben for about 20 seconds, less than 36 seconds together.",
+    "\"TP-S4-4 Line 1\" is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-4 Ana row.",
+    "Click the chevron on the TP-S4-4 Ben row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-4 Line 1\" is listed under TP-S4-4 Ana with Estimated Hrs 1.00 and Labor Earned $100.00.",
+     "It has no \"Not clocked\" tag."
+    ],
+    [
+     "\"TP-S4-4 Line 1\" is listed under TP-S4-4 Ben with Estimated Hrs 1.00 and Labor Earned $100.00, also with no \"Not clocked\" tag."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-12",
+   "kind": "content",
+   "why": "With two almost equal clock times a split by the clock looks the same as an even split. Now Ben clocks four times as long as Ana, so 1.00 for each proves the even split."
+  },
+  "10006266": {
+   "id": 10006266,
+   "key": "S4-23",
+   "title": "A clock still running counts 0.00 hours until clock-out",
+   "refs": "SV-13757, S4-E1, T-RUNNING",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports' and 'Timesheets → View', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-23 Ana\", \"TP-S4-23 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-23 Customer\".",
+    "Have work order 1 for \"TP-S4-23 Customer\" at this location with one approved line, \"TP-S4-23 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S4-23 Line 1\" is assigned to TP-S4-23 Ben, who does not clock into it.",
+    "\"TP-S4-23 Line 1\" is marked Complete today.",
+    "TP-S4-23 Ana has been clocked into \"TP-S4-23 Line 1\" for at least 10 minutes and has not clocked out.",
+    "TP-S4-23 Ana is signed in in a second browser."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-23 Ana row.",
+    "In the second browser, click the running time in the top bar.",
+    "Click Clock Out.",
+    "Wait 30 seconds.",
+    "In the first browser, click Reports in the top menu.",
+    "Click Timesheet Activities.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-23 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-23 Line 1\" reads Clocked Hrs 0.00, Estimated Hrs 1.00 and Labor Earned $100.00 under TP-S4-23 Ana.",
+     "It has no \"Not clocked\" tag.",
+     "There is no TP-S4-23 Ben row: the line goes to the technician who clocked it."
+    ],
+    [
+     "Clock Out shows. If the work order opens instead, click the running time once more."
+    ],
+    [
+     "TP-S4-23 Ana is clocked out."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The record of TP-S4-23 Ana on \"TP-S4-23 Line 1\" is listed. Note its Total Hours."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-23 Line 1\" now reads the hours you noted in Clocked Hrs."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-13",
+   "kind": "content",
+   "why": "While the clock runs the test now also checks that the line belongs to the technician who is clocked in, with no \"Not clocked\" tag. After clock-out the hours are compared with Timesheet Activities."
+  },
+  "10008155": {
+   "id": 10008155,
+   "key": "S4-37",
+   "title": "A technician deleted before the line is finished leaves it to the others",
+   "refs": "SV-13757, S4-E5a",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S4-37 Ana\", \"TP-S4-37 Ben\", \"TP-S4-37 Cal\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-37 Customer\".",
+    "Have work order 1 for \"TP-S4-37 Customer\" at this location with one approved line, \"TP-S4-37 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "\"TP-S4-37 Line 1\" is assigned to TP-S4-37 Ana first, then TP-S4-37 Cal, then TP-S4-37 Ben, and nobody clocks into it.",
+    "While \"TP-S4-37 Line 1\" is still not complete, the staff record of TP-S4-37 Ben is deleted (Settings → Staff, Delete).",
+    "After that, \"TP-S4-37 Line 1\" is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-37 Ana row.",
+    "If there is a \"Deleted technician\" row, click its chevron."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "TP-S4-37 Ana and TP-S4-37 Cal each read Estimated Hrs 1.00 and Labor Earned $100.00: half of the line each, not a third."
+    ],
+    [
+     "\"TP-S4-37 Line 1\" is listed with Estimated Hrs 1.00 and the \"Not clocked\" tag."
+    ],
+    [
+     "\"TP-S4-37 Line 1\" is not listed under it."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-16",
+   "kind": "content",
+   "why": "Two technicians now stay on the line after the delete, so the test checks that they share it evenly."
+  },
+  "10006264": {
+   "id": 10006264,
+   "key": "S4-21",
+   "title": "A no-charge line counts no hours but keeps its clocked time",
+   "refs": "SV-13757, S4-R21, S4-R13",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-21 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-21 Customer\".",
+    "Have work order 1 for \"TP-S4-21 Customer\" at this location with one approved line, \"TP-S4-21 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 2.00 hours, marked no-charge.",
+    "TP-S4-21 Ana clocked into \"TP-S4-21 Line 1\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S4-21 Line 1\" is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-21 Ana row.",
+    "Click the Hours chip.",
+    "Click \"Tech time\".",
+    "Click the chevron on the TP-S4-21 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-21 Line 1\" reads Estimated Hrs 0.00, Clocked Hrs 1.50 and Labor Delta -1.50.",
+     "It reads Labor Earned $0.00: a no-charge line bills nothing."
+    ],
+    [
+     "The Hours panel opens."
+    ],
+    [
+     "The hours column reads \"Tech Hrs\"."
+    ],
+    [
+     "\"TP-S4-21 Line 1\" reads Tech Hrs 0.00, Clocked Hrs 1.50 and Labor Delta -1.50.",
+     "It reads Labor Earned $0.00: a no-charge line bills nothing."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-18",
+   "kind": "content",
+   "why": "The line has a labor price of $200.00 but bills nothing. The test now also checks that no labor is paid for it."
+  },
+  "10008158": {
+   "id": 10008158,
+   "key": "S6-43",
+   "title": "Expand all shows every line within 10 seconds, up to 10,000 lines",
+   "refs": "SV-13759, S6-R18a, S6-R2b, S6-R18, S6-R18c",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Pick a location and a range of dates of not more than one year with 8,000 to 10,000 lines in all. To check: \"Download Expanded View (CSV)\" for that range and count the line rows. If there are more than 10,000, pick an earlier end date.",
+    "Have a stopwatch or a clock with seconds."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "In the calendar, click the first day of your range.",
+    "In the calendar, click the last day of your range.",
+    "Click \"Apply\".",
+    "Click the double chevron in the column header row and start the stopwatch.",
+    "When the stopwatch reads 10 seconds, scroll down to the last technician."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The day is picked."
+    ],
+    [
+     "The range is picked."
+    ],
+    [
+     "The table shows that range."
+    ],
+    [
+     "Every technician opens, with a loading indicator under each one until its lines show."
+    ],
+    [
+     "Every technician you pass already shows its lines.",
+     "No loading indicator is left under any technician."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "B-31",
+   "kind": "content",
+   "why": "Most technicians are below the screen, so nobody can see whether all of them loaded in time. Now the tester scrolls at 10 seconds and looks."
+  },
+  "10006251": {
+   "id": 10006251,
+   "key": "S4-08",
+   "title": "A line counts at its work order's location, not where its clock was ended",
+   "refs": "SV-13757, S4-R8",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at two locations, TP-S4-8 Location-A and TP-S4-8 Location-B.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-8 Ana\": an active staff member at both locations with Time Clock on.",
+    "Have a customer named \"TP-S4-8 Customer\".",
+    "Have work order 1 for \"TP-S4-8 Customer\" at TP-S4-8 Location-A with one approved line, \"TP-S4-8 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "TP-S4-8 Ana clocked in at TP-S4-8 Location-A and out while switched to TP-S4-8 Location-B: signed in as TP-S4-8 Ana at TP-S4-8 Location-A, click Clock In on \"TP-S4-8 Line 1\"; click the name at the top right → the button under \"Change Location:\" → TP-S4-8 Location-B; click the name at the top right → Clock Out & Logout → Clock Out.",
+    "Then, back at TP-S4-8 Location-A, that clock record is set to exactly 2.00 hours today (Reports → Timesheet Activities → the record's pencil, with Start and End exactly 2 hours apart).",
+    "\"TP-S4-8 Line 1\" is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Location chip.",
+    "Make sure only TP-S4-8 Location-A is ticked.",
+    "Press Escape to close the panel.",
+    "Click the Location chip.",
+    "Tick TP-S4-8 Location-B.",
+    "Clear TP-S4-8 Location-A.",
+    "Press Escape to close the panel."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Location panel opens."
+    ],
+    [
+     "Only TP-S4-8 Location-A is ticked."
+    ],
+    [
+     "TP-S4-8 Ana reads Estimated Hrs 2.00, Clocked Hrs 2.00 and Labor Earned $200.00 under TP-S4-8 Location-A."
+    ],
+    [
+     "The Location panel opens."
+    ],
+    [
+     "Both locations are ticked."
+    ],
+    [
+     "Only TP-S4-8 Location-B is ticked."
+    ],
+    [
+     "There is no TP-S4-8 Ana row from work order 1 under TP-S4-8 Location-B."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-14",
+   "kind": "wording",
+   "why": "The technician clocks out at the other location, but does not clock in there, so the title now says what is tested. One step with two clicks became two steps."
+  },
+  "10006250": {
+   "id": 10006250,
+   "key": "S4-07",
+   "title": "Tech Hrs shows the line's current Tech time after it is changed",
+   "refs": "SV-13757, S4-R6",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-7 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-7 Customer\".",
+    "Have work order 1 for \"TP-S4-7 Customer\" at this location with one approved line, \"TP-S4-7 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+    "TP-S4-7 Ana clocked into \"TP-S4-7 Line 1\" for exactly 2.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S4-7 Line 1\" is marked Complete today.",
+    "Have work order 1 open in a second browser tab."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Hours chip.",
+    "Click \"Tech time\".",
+    "Switch to the second tab.",
+    "Click the \"TP-S4-7 Line 1\" row.",
+    "Change Tech Time to 1.75.",
+    "Click \"Save & close\".",
+    "Wait 30 seconds.",
+    "Go back to the report tab.",
+    "Reload the page."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Hours panel opens."
+    ],
+    [
+     "TP-S4-7 Ana's Tech Hrs reads 1.50."
+    ],
+    [
+     "Work order 1 shows."
+    ],
+    [
+     "The Edit Line dialog for \"TP-S4-7 Line 1\" opens."
+    ],
+    [
+     "Tech time reads 1.75."
+    ],
+    [
+     "The dialog closes and the line saves."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The report shows."
+    ],
+    [
+     "TP-S4-7 Ana's Tech Hrs now reads 1.75."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-22",
+   "kind": "wording",
+   "why": "The button in the Edit Line window reads \"Save & close\"."
+  },
+  "10008153": {
+   "id": 10008153,
+   "key": "S4-35",
+   "title": "Saving a finished line again keeps a deleted technician's share",
+   "refs": "SV-13757, S4-E6, S2-R4",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work orders → View mode → Full View' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Use a location where no other deleted technician has a line completed this month (a location made for this test, if yours has one).",
+    "Have technicians \"TP-S4-35 Ana\", \"TP-S4-35 Dan\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-35 Customer\".",
+    "Have work order 1 for \"TP-S4-35 Customer\" at this location with two approved lines, \"TP-S4-35 Line 1\" and \"TP-S4-35 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "\"TP-S4-35 Line 1\" is assigned to TP-S4-35 Ana and TP-S4-35 Dan and nobody clocked it.",
+    "\"TP-S4-35 Line 1\" is marked Complete today. \"TP-S4-35 Line 2\" is not complete, so the work order stays open.",
+    "After that work, the staff record of TP-S4-35 Dan was deleted (Settings → Staff, Delete)."
+   ],
+   "pics": "",
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-35 Line 1\".",
+    "In Description, type \"Checked again\".",
+    "Click \"Save & close\".",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group."
+   ],
+   "exp": [
+    [
+     "The work order opens with its two lines."
+    ],
+    [
+     "The Edit Line window opens."
+    ],
+    [
+     "The text shows."
+    ],
+    [
+     "The window closes and the line stays Complete."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "TP-S4-35 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00, half of the line and not all of it.",
+     "The \"Deleted technician\" row reads Estimated Hrs 1.00 and Labor Earned $100.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-22, G-19",
+   "kind": "wording",
+   "why": "The button reads \"Save & close\". The PRD does not say which names this window lists for a finished line, so that sentence is gone."
+  },
+  "10008394": {
+   "id": 10008394,
+   "key": "S4-44",
+   "title": "SV-15130 - Editing an unfinished line does not bring back a deleted technician",
+   "refs": "SV-13757, SV-15130, S4-E5a, S4-R3",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-44 Ben\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-44 Customer\".",
+    "Have work order 1 for \"TP-S4-44 Customer\" at this location with one approved line, \"TP-S4-44 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on it has a VIN.",
+    "\"TP-S4-44 Line 1\" is assigned to TP-S4-44 Ben only, and nobody clocks into it.",
+    "While \"TP-S4-44 Line 1\" is still not complete, the staff record of TP-S4-44 Ben is deleted (Settings → Staff, Delete).",
+    "After the delete, nobody has opened or edited \"TP-S4-44 Line 1\"."
+   ],
+   "pics": "",
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-44 Line 1\".",
+    "Change Title to \"TP-S4-44 Line 1 edited\". Change nothing else.",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-44 Line 1 edited\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Unassigned\" row.",
+    "If there is a \"Deleted technician\" row, click its chevron."
+   ],
+   "exp": [
+    [
+     "The work order opens with one line, \"TP-S4-44 Line 1\"."
+    ],
+    [
+     "The Edit Line window opens."
+    ],
+    [
+     "Title reads \"TP-S4-44 Line 1 edited\"."
+    ],
+    [
+     "The window closes and the line is now called \"TP-S4-44 Line 1 edited\"."
+    ],
+    [
+     "The \"Tech stories\" window opens."
+    ],
+    [
+     "The text shows."
+    ],
+    [
+     "The window closes and the line reads Complete."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The first row is \"Unassigned\"."
+    ],
+    [
+     "\"TP-S4-44 Line 1 edited\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ],
+    [
+     "\"TP-S4-44 Line 1 edited\" is not listed under it."
+    ]
+   ],
+   "tail": [
+    "",
+    "What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): the line and its $200.00 are under \"Deleted technician\", not under \"Unassigned\".",
+    "1. You see exactly that: mark the test Failed and link SV-15130. Do not report a new defect.",
+    "2. It fails in another way: that is a new problem, report it.",
+    "3. It passes: the fix is in. Mark it Passed and write in the comment that SV-15130 is fixed on that version.",
+    "",
+    "AUTOMATION: READY - EXPECT FAIL (SV-15130)"
+   ],
+   "finding": "B-22, B-23",
+   "kind": "wording",
+   "why": "The title was longer than 80 characters, and the button reads \"Save & close\"."
+  },
+  "10008395": {
+   "id": 10008395,
+   "key": "S4-45",
+   "title": "SV-15130 - A new lead technician keeps an edited line of a deleted technician",
+   "refs": "SV-13757, SV-15130, S4-E5a, S4-R2",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-45 Ben\": active staff member at this location with Time Clock on.",
+    "Have a second technician \"TP-S4-45 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-45 Customer\".",
+    "Have work order 1 for \"TP-S4-45 Customer\" at this location with one approved line, \"TP-S4-45 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on it has a VIN.",
+    "\"TP-S4-45 Line 1\" is assigned to TP-S4-45 Ben only, and nobody clocks into it.",
+    "While \"TP-S4-45 Line 1\" is still not complete, the staff record of TP-S4-45 Ben is deleted (Settings → Staff, Delete).",
+    "After the delete, nobody has opened or edited \"TP-S4-45 Line 1\"."
+   ],
+   "pics": "",
+   "steps": [
+    "Open work order 1.",
+    "In the Lead technician field of the work order, pick TP-S4-45 Ana.",
+    "Click the title of \"TP-S4-45 Line 1\".",
+    "Change Title to \"TP-S4-45 Line 1 edited\". Change nothing else.",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-45 Line 1 edited\".",
+    "Close the window with its X.",
+    "Click Complete on \"TP-S4-45 Line 1 edited\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-45 Ana row.",
+    "If there is a \"Deleted technician\" row, click its chevron."
+   ],
+   "exp": [
+    [
+     "The work order opens with one line, \"TP-S4-45 Line 1\"."
+    ],
+    [
+     "Lead technician reads TP-S4-45 Ana."
+    ],
+    [
+     "The Edit Line window opens. Under Technicians it lists TP-S4-45 Ana."
+    ],
+    [
+     "Title reads \"TP-S4-45 Line 1 edited\"."
+    ],
+    [
+     "The window closes and the line is now called \"TP-S4-45 Line 1 edited\"."
+    ],
+    [
+     "The Edit Line window opens. Under Technicians it still lists TP-S4-45 Ana."
+    ],
+    [
+     "The window closes. Nothing was changed."
+    ],
+    [
+     "The \"Tech stories\" window opens."
+    ],
+    [
+     "The text shows."
+    ],
+    [
+     "The window closes and the line reads Complete."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "TP-S4-45 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line."
+    ],
+    [
+     "\"TP-S4-45 Line 1 edited\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ],
+    [
+     "\"TP-S4-45 Line 1 edited\" is not listed under it."
+    ]
+   ],
+   "tail": [
+    "",
+    "What you should see until defect SV-15130 is fixed (it was open on 12/28/2026): after \"Save & close\" TP-S4-45 Ana is no longer on the line, and the line and its $200.00 are under \"Deleted technician\".",
+    "1. You see exactly that: mark the test Failed and link SV-15130. Do not report a new defect.",
+    "2. It fails in another way: that is a new problem, report it.",
+    "3. It passes: the fix is in. Mark it Passed and write in the comment that SV-15130 is fixed on that version.",
+    "",
+    "AUTOMATION: READY - EXPECT FAIL (SV-15130)"
+   ],
+   "finding": "B-22, B-23",
+   "kind": "wording",
+   "why": "The title was longer than 80 characters, and the button reads \"Save & close\"."
+  },
+  "10006252": {
+   "id": 10006252,
+   "key": "S4-09",
+   "title": "A labor discount on one line comes off that line only",
+   "refs": "SV-13757, S4-R10, SC-3",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-9 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-9 Customer\".",
+    "Have work order 1 for \"TP-S4-9 Customer\" at this location with two approved lines: \"TP-S4-9 Line A\" (Estimated time 1.00 hours, labor $300.00) and \"TP-S4-9 Line B\" (Estimated time 1.00 hours, labor $100.00), both with no parts.",
+    "TP-S4-9 Ana clocked into each line for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S4-9 Line A\" and \"TP-S4-9 Line B\" are marked Complete today.",
+    "A $50.00 labor discount is put on \"TP-S4-9 Line A\" (the three-dot menu on the line's Labor row → Add Labor Fee / Discount, Flat Amount).",
+    "Work order 1 is invoiced today (status Invoiced)."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Invoiced tab.",
+    "Click the chevron on the TP-S4-9 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Invoiced tab shows."
+    ],
+    [
+     "\"TP-S4-9 Line A\" reads Labor Invoiced $250.00 and \"TP-S4-9 Line B\" reads $100.00.",
+     "TP-S4-9 Ana's Labor Invoiced reads $350.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-24",
+   "kind": "wording",
+   "why": "The setup did not say where to add the fee or discount. ShopView has three places for it, and another place gives other figures."
+  },
+  "10006253": {
+   "id": 10006253,
+   "key": "S4-10",
+   "title": "A labor fee on one line is added to that line",
+   "refs": "SV-13757, S4-R10",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-10 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-10 Customer\".",
+    "Have work order 1 for \"TP-S4-10 Customer\" at this location with two approved lines: \"TP-S4-10 Line A\" (Estimated time 1.00 hours, labor $300.00) and \"TP-S4-10 Line B\" (Estimated time 1.00 hours, labor $100.00), both with no parts.",
+    "TP-S4-10 Ana clocked into each line for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S4-10 Line A\" and \"TP-S4-10 Line B\" are marked Complete today.",
+    "A $20.00 labor fee is put on \"TP-S4-10 Line B\" (the three-dot menu on the line's Labor row → Add Labor Fee / Discount, Flat Amount).",
+    "Work order 1 is invoiced today (status Invoiced)."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Invoiced tab.",
+    "Click the chevron on the TP-S4-10 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Invoiced tab shows."
+    ],
+    [
+     "\"TP-S4-10 Line A\" reads Labor Invoiced $300.00 and \"TP-S4-10 Line B\" reads $120.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-24",
+   "kind": "wording",
+   "why": "The setup did not say where to add the fee or discount. ShopView has three places for it, and another place gives other figures."
+  },
+  "10006256": {
+   "id": 10006256,
+   "key": "S4-13",
+   "title": "A line not yet invoiced earns the labor it would bill now",
+   "refs": "SV-13757, S4-R13",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-13 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-13 Customer\".",
+    "Have work order 1 for \"TP-S4-13 Customer\" at this location with two approved lines: \"TP-S4-13 Line A\" (Estimated time 1.00 hours, labor $300.00) and \"TP-S4-13 Line B\" (Estimated time 1.00 hours, labor $100.00), both with no parts.",
+    "TP-S4-13 Ana clocked into each line for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S4-13 Line A\" and \"TP-S4-13 Line B\" are marked Complete today.",
+    "A $50.00 labor discount is put on \"TP-S4-13 Line A\" (the three-dot menu on the line's Labor row → Add Labor Fee / Discount, Flat Amount).",
+    "Work order 1 is not invoiced."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-13 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-13 Line A\" reads Labor Earned $250.00 and \"TP-S4-13 Line B\" reads $100.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-24",
+   "kind": "wording",
+   "why": "The setup did not say where to add the fee or discount. ShopView has three places for it, and another place gives other figures."
+  },
+  "10006258": {
+   "id": 10006258,
+   "key": "S4-15",
+   "title": "A part discount on one line stays on that line",
+   "refs": "SV-13757, S4-R15, S4-R17, S4-E9",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-15 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-15 Customer\".",
+    "Have work order 1 for \"TP-S4-15 Customer\" at this location with two approved lines: \"TP-S4-15 Line A\" (Estimated time 1.00 hours, no labor, one $300.00 part) and \"TP-S4-15 Line B\" (Estimated time 1.00 hours, no labor, one $100.00 part).",
+    "TP-S4-15 Ana clocked into each line for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S4-15 Line A\" and \"TP-S4-15 Line B\" are marked Complete today.",
+    "A $40.00 part discount is put on \"TP-S4-15 Line A\"'s part (the part's three-dot menu → Add Part Fee / Discount, Flat Amount).",
+    "Work order 1 is invoiced today (status Invoiced)."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Invoiced tab.",
+    "Click the chevron on the TP-S4-15 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Invoiced tab shows."
+    ],
+    [
+     "\"TP-S4-15 Line A\" reads Parts Invoiced $260.00 ($300.00 less its own $40.00 discount) and \"TP-S4-15 Line B\" reads $100.00: the discount stays on Line A."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-24",
+   "kind": "wording",
+   "why": "The setup did not say where to add the fee or discount. ShopView has three places for it, and another place gives other figures. It also says now that each line has one part: a flat discount counts for each piece."
+  },
+  "10008056": {
+   "id": 10008056,
+   "key": "S4-29",
+   "title": "A part fee on one line stays on that line once it is invoiced",
+   "refs": "SV-13757, S4-R15, S4-R17, S4-E9",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data' and 'Invoicing & payments → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-29 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-29 Customer\".",
+    "Have work order 1 for \"TP-S4-29 Customer\" at this location with two approved lines: \"TP-S4-29 Line A\" (Estimated time 1.00 hours, no labor, one $300.00 part) and \"TP-S4-29 Line B\" (Estimated time 1.00 hours, no labor, one $100.00 part).",
+    "TP-S4-29 Ana clocked into each line for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S4-29 Line A\" and \"TP-S4-29 Line B\" are marked Complete today.",
+    "A $25.00 part fee is put on \"TP-S4-29 Line A\"'s part (the part's three-dot menu → Add Part Fee / Discount, Flat Amount).",
+    "Work order 1 is reviewed: on its Finance tab, \"Mark Reviewed\" has been clicked.",
+    "Work order 1 is not invoiced yet.",
+    "Have work order 1 open in a second browser tab."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-29 Ana row.",
+    "Switch to the second tab.",
+    "Open the Finance tab.",
+    "Click \"Create Invoice\".",
+    "Leave the \"New Customer Payment\" window open.",
+    "Wait 30 seconds.",
+    "Go back to the report tab.",
+    "Click the Invoiced tab.",
+    "Reload the page.",
+    "Click the chevron on the TP-S4-29 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-29 Line A\" reads Parts Earned $325.00 ($300.00 plus its own $25.00 fee) and \"TP-S4-29 Line B\" reads $100.00."
+    ],
+    [
+     "Work order 1 shows."
+    ],
+    [
+     "The Finance tab opens."
+    ],
+    [
+     "Work order 1 is invoiced."
+    ],
+    [
+     "Work order 1 stays invoiced. Closing that window with the X would take the invoice back."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The report shows."
+    ],
+    [
+     "The Invoiced tab shows."
+    ],
+    [
+     "The Invoiced tab shows again with the new invoice."
+    ],
+    [
+     "\"TP-S4-29 Line A\" reads Parts Invoiced $325.00 and \"TP-S4-29 Line B\" reads $100.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-24, B-25",
+   "kind": "wording",
+   "why": "The setup did not say where to add the fee or discount. ShopView has three places for it, and another place gives other figures. The role can now also open the work order, which the test needs."
+  },
+  "10006259": {
+   "id": 10006259,
+   "key": "S4-16",
+   "title": "Parts Earned does not change when the work order is invoiced",
+   "refs": "SV-13757, S4-R16, S4-R17",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data' and 'Invoicing & payments → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S4-16 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-16 Customer\".",
+    "Have work order 1 for \"TP-S4-16 Customer\" at this location with one approved line, \"TP-S4-16 Line 1\": Estimated time 1.00 hours, no labor, and 2 of one part at a sell price of $50.00 each.",
+    "A $10.00 part discount and a $5.00 part fee are put on that part (the part's three-dot menu → Add Part Fee / Discount, Flat Amount). Each counts for both pieces, so the parts come to $90.00 ($100.00, plus 2 × $5.00, less 2 × $10.00).",
+    "TP-S4-16 Ana clocked into \"TP-S4-16 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S4-16 Line 1\" is marked Complete today.",
+    "Work order 1 is reviewed: on its Finance tab, \"Mark Reviewed\" has been clicked.",
+    "Work order 1 is not invoiced yet.",
+    "Have work order 1 open in a second browser tab."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-16 Ana row.",
+    "Switch to the second tab.",
+    "Open the Finance tab.",
+    "Click \"Create Invoice\".",
+    "Leave the \"New Customer Payment\" window open.",
+    "Wait 30 seconds.",
+    "Go back to the report tab.",
+    "Reload the page.",
+    "Click the chevron on the TP-S4-16 Ana row.",
+    "Click the Invoiced tab."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-16 Line 1\" reads Parts Earned $90.00 (2 × $50.00, plus 2 × $5.00, less 2 × $10.00)."
+    ],
+    [
+     "Work order 1 shows."
+    ],
+    [
+     "The Finance tab opens."
+    ],
+    [
+     "Work order 1 is invoiced."
+    ],
+    [
+     "Work order 1 stays invoiced. Closing that window with the X would take the invoice back."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The report shows."
+    ],
+    [
+     "The report shows on Completed."
+    ],
+    [
+     "\"TP-S4-16 Line 1\" still reads Parts Earned $90.00 on Completed."
+    ],
+    [
+     "On Invoiced, TP-S4-16 Ana's Parts Invoiced reads $90.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "B-24, G-20, B-25",
+   "kind": "wording",
+   "why": "The setup now says where to add the fee and discount and that they count for each of the 2 pieces. The role can now also open the work order, which the test needs."
+  },
+  "10006416": {
+   "id": 10006416,
+   "key": "INV-02",
+   "title": "Technician Efficiency shows the same figures once the feature is on staging",
+   "refs": "SV-12778, NO-OTHER, RO",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+    "The attached pictures show Technician Efficiency on staging on 14 Dec 2026, before this feature was deployed there (read again on 25 Dec 2026: the same figures): location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.",
+    "Other people also work on staging. If a figure differs, look in that row for a work order, invoice or clock record that was changed after 25 Dec 2026. A difference that comes from exactly that record does not count. If you find no such record, mark the test Failed."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>INV-02-before-Technician-Efficiency-part01.png</p><p><img src=\"/api/v1/attachments/9095\" alt=\"INV-02-before-Technician-Efficiency-part01.png\" /></p><p>INV-02-before-Technician-Efficiency-part02.png</p><p><img src=\"/api/v1/attachments/9096\" alt=\"INV-02-before-Technician-Efficiency-part02.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Efficiency.",
+    "Set its date to November 1, 2026 to November 30, 2026.",
+    "Open the attached pictures side by side with the report.",
+    "Take a screenshot of the report."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "Technician Efficiency opens."
+    ],
+    [
+     "Technician Efficiency shows November 1, 2026 to November 30, 2026."
+    ],
+    [
+     "Its rows, figures and totals match the attached pictures, row for row."
+    ],
+    [
+     "The screenshot is saved for the record."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "B-28, B-29",
+   "kind": "wording",
+   "why": "It now says how to tell a defect from a change that somebody made on staging, and it is marked as waiting: staging does not have the feature yet."
+  },
+  "10006417": {
+   "id": 10006417,
+   "key": "INV-03",
+   "title": "Sales By Customer shows the same figures once the feature is on staging",
+   "refs": "SV-12778, NO-OTHER, RO",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+    "The attached pictures show Sales By Customer on staging on 14 Dec 2026, before this feature was deployed there (read again on 25 Dec 2026: the same figures): location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.",
+    "Other people also work on staging. If a figure differs, look in that row for a work order, invoice or clock record that was changed after 25 Dec 2026. A difference that comes from exactly that record does not count. If you find no such record, mark the test Failed."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>INV-03-before-Sales-By-Customer-part01.png</p><p><img src=\"/api/v1/attachments/9097\" alt=\"INV-03-before-Sales-By-Customer-part01.png\" /></p><p>INV-03-before-Sales-By-Customer-part02.png</p><p><img src=\"/api/v1/attachments/9098\" alt=\"INV-03-before-Sales-By-Customer-part02.png\" /></p><p>INV-03-before-Sales-By-Customer-part03.png</p><p><img src=\"/api/v1/attachments/9099\" alt=\"INV-03-before-Sales-By-Customer-part03.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Sales By Customer.",
+    "Set its date to November 1, 2026 to November 30, 2026.",
+    "Open the attached pictures side by side with the report.",
+    "Take a screenshot of the report."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "Sales By Customer opens."
+    ],
+    [
+     "Sales By Customer shows November 1, 2026 to November 30, 2026."
+    ],
+    [
+     "Its rows, figures and totals match the attached pictures, row for row."
+    ],
+    [
+     "The screenshot is saved for the record."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "B-28, B-29",
+   "kind": "wording",
+   "why": "It now says how to tell a defect from a change that somebody made on staging, and it is marked as waiting: staging does not have the feature yet."
+  },
+  "10006418": {
+   "id": 10006418,
+   "key": "INV-04",
+   "title": "Technician Utilization shows the same figures once the feature is on staging",
+   "refs": "SV-12778, NO-OTHER, RO",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+    "The attached pictures show Technician Utilization on staging on 14 Dec 2026, before this feature was deployed there (read again on 25 Dec 2026: the same figures): location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.",
+    "Other people also work on staging. If a figure differs, look in that row for a work order, invoice or clock record that was changed after 25 Dec 2026. A difference that comes from exactly that record does not count. If you find no such record, mark the test Failed."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>INV-04-before-Technician-Utilization-part01.png</p><p><img src=\"/api/v1/attachments/9100\" alt=\"INV-04-before-Technician-Utilization-part01.png\" /></p><p>INV-04-before-Technician-Utilization-part02.png</p><p><img src=\"/api/v1/attachments/9101\" alt=\"INV-04-before-Technician-Utilization-part02.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Utilization.",
+    "Set its date to November 1, 2026 to November 30, 2026.",
+    "Open the attached pictures side by side with the report.",
+    "Take a screenshot of the report."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "Technician Utilization opens."
+    ],
+    [
+     "Technician Utilization shows November 1, 2026 to November 30, 2026."
+    ],
+    [
+     "Its rows, figures and totals match the attached pictures, row for row."
+    ],
+    [
+     "The screenshot is saved for the record."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "B-28, B-29",
+   "kind": "wording",
+   "why": "It now says how to tell a defect from a change that somebody made on staging, and it is marked as waiting: staging does not have the feature yet."
+  },
+  "10006419": {
+   "id": 10006419,
+   "key": "INV-05",
+   "title": "Sales By Representative shows the same figures once the feature is on staging",
+   "refs": "SV-12778, NO-OTHER, RO",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+    "The attached pictures show Sales By Representative on staging on 14 Dec 2026, before this feature was deployed there (read again on 25 Dec 2026: the same figures): location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.",
+    "Other people also work on staging. If a figure differs, look in that row for a work order, invoice or clock record that was changed after 25 Dec 2026. A difference that comes from exactly that record does not count. If you find no such record, mark the test Failed."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>INV-05-before-Sales-By-Representative-part01.png</p><p><img src=\"/api/v1/attachments/9102\" alt=\"INV-05-before-Sales-By-Representative-part01.png\" /></p><p>INV-05-before-Sales-By-Representative-part02.png</p><p><img src=\"/api/v1/attachments/9103\" alt=\"INV-05-before-Sales-By-Representative-part02.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Sales By Representative.",
+    "Set its date to November 1, 2026 to November 30, 2026.",
+    "Open the attached pictures side by side with the report.",
+    "Take a screenshot of the report."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "Sales By Representative opens."
+    ],
+    [
+     "Sales By Representative shows November 1, 2026 to November 30, 2026."
+    ],
+    [
+     "Its rows, figures and totals match the attached pictures, row for row."
+    ],
+    [
+     "The screenshot is saved for the record."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "B-28, B-29",
+   "kind": "wording",
+   "why": "It now says how to tell a defect from a change that somebody made on staging, and it is marked as waiting: staging does not have the feature yet."
+  },
+  "10006420": {
+   "id": 10006420,
+   "key": "INV-06",
+   "title": "Timesheet Activities shows the same records once the feature is on staging",
+   "refs": "SV-12778, NO-OTHER, RO",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.",
+    "The attached pictures show Reports → Timesheet Activities on staging on 25 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.",
+    "A clock record that somebody adds or edits in these dates after 25 Dec 2026 does not count (Modified By and Modified Date show it): the totals then differ by exactly the hours of those records."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>INV-06-before-Timesheet-Activities-2026-12-25-part01.png</p><p><img src=\"/api/v1/attachments/16545\" alt=\"INV-06-before-Timesheet-Activities-2026-12-25-part01.png\" /></p><p>INV-06-before-Timesheet-Activities-2026-12-25-part02.png</p><p><img src=\"/api/v1/attachments/16546\" alt=\"INV-06-before-Timesheet-Activities-2026-12-25-part02.png\" /></p><p>INV-06-before-Timesheet-Activities-2026-12-25-part03.png</p><p><img src=\"/api/v1/attachments/16547\" alt=\"INV-06-before-Timesheet-Activities-2026-12-25-part03.png\" /></p><p>INV-06-before-Timesheet-Activities-2026-12-25-part04.png</p><p><img src=\"/api/v1/attachments/16548\" alt=\"INV-06-before-Timesheet-Activities-2026-12-25-part04.png\" /></p><p>INV-06-before-Timesheet-Activities-2026-12-25-part05.png</p><p><img src=\"/api/v1/attachments/16549\" alt=\"INV-06-before-Timesheet-Activities-2026-12-25-part05.png\" /></p><p>INV-06-before-Timesheet-Activities-2026-12-25-part06.png</p><p><img src=\"/api/v1/attachments/16550\" alt=\"INV-06-before-Timesheet-Activities-2026-12-25-part06.png\" /></p><p>INV-06-before-Timesheet-Activities-2026-12-25-part07.png</p><p><img src=\"/api/v1/attachments/16551\" alt=\"INV-06-before-Timesheet-Activities-2026-12-25-part07.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Timesheet Activities.",
+    "Set its Date Range to November 1, 2026 to November 30, 2026.",
+    "Open the attached pictures side by side with the report.",
+    "Take a screenshot of the report."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "Timesheet Activities opens."
+    ],
+    [
+     "Timesheet Activities shows November 1, 2026 to November 30, 2026."
+    ],
+    [
+     "Its rows and totals match the attached pictures, row for row."
+    ],
+    [
+     "The screenshot is saved for the record."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "B-29",
+   "kind": "wording",
+   "why": "It is marked as waiting: staging does not have the feature yet."
+  }
+ },
+ "new": [
+  {
+   "key": "S4-53",
+   "folder": "STAGING",
+   "title": "A part credited back on its own keeps its minus amount",
+   "refs": "SV-13757, S4-R18, SC-4",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.",
+    "Switch to the location \"Staging Lethbridge - 4310\" (your name at the top right → the button under \"Change Location:\").",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Work order S3-11305 of Nov 13, 2025 is already on staging. Its only line, \"CREDIT WIPER BLADE 22\"\", has no technician, no labor and a credited part of -$19.09, so the work order as a whole is below $0.00. Do not change it."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "With the arrows beside the month and the year, show November 2025 in the calendar.",
+    "In the calendar, click November 13, 2025.",
+    "In the calendar, click November 14, 2025.",
+    "Click \"Apply\".",
+    "Click the chevron on the \"Unassigned\" row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The calendar shows November 2025."
+    ],
+    [
+     "The start date is set."
+    ],
+    [
+     "The end date is set."
+    ],
+    [
+     "The report shows November 13 to 14, 2025."
+    ],
+    [
+     "The line of S3-11305 is listed with Labor Earned $0.00, Parts Earned (-$19.09) and Subtotal (-$19.09)."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: HOLD - waiting on the PO (question 35)"
+   ],
+   "pics": [
+    "build/technician-production/sources/design-7XW1BTKe-2026-12-14b/img/e_negative.png"
+   ],
+   "finding": "B-08",
+   "why": "All tests with negative parts have a second line that keeps the work order above $0.00. This one uses a work order that is below $0.00 as a whole, as in the design."
+  },
+  {
+   "key": "S4-54",
+   "folder": "S4",
+   "title": "Negative parts split between technicians keep their minus amounts",
+   "refs": "SV-13757, S4-R18, S4-R1, S4-R19",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-S4-54 Ana\", \"TP-S4-54 Ben\", \"TP-S4-54 Cal\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-54 Customer\".",
+    "Have work order 1 for \"TP-S4-54 Customer\" at this location with two approved lines. \"TP-S4-54 Line 1\": Estimated time 3.00 hours, no labor, and one $100.00 part with a $117.61 discount on it (the part's three-dot menu → Add Part Fee / Discount, Flat Amount), so its parts come to -$17.61. \"TP-S4-54 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts, so the work order as a whole stays above $0.00.",
+    "\"TP-S4-54 Line 2\" is assigned to TP-S4-54 Cal and nobody clocks into it.",
+    "TP-S4-54 Ana clocked into \"TP-S4-54 Line 1\" for exactly 2.00 hours and TP-S4-54 Ben for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S4-54 Line 1\" and \"TP-S4-54 Line 2\" are marked Complete today. Work order 1 is not invoiced."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-54 Ana row.",
+    "Click the chevron on the TP-S4-54 Ben row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-54 Line 1\" reads Parts Earned (-$11.74): 2/3 of -$17.61."
+    ],
+    [
+     "\"TP-S4-54 Line 1\" reads Parts Earned (-$5.87): 1/3 of -$17.61.",
+     "The two add back to -$17.61."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "B-09",
+   "why": "Every test with negative parts has one technician on the line. This one checks that a minus amount is split between two and adds back to the cent."
+  },
+  {
+   "key": "S4-55",
+   "folder": "S4",
+   "title": "A technician deleted after invoicing keeps the line on both tabs",
+   "refs": "SV-13757, S4-E5, S2-R4",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S4-55 Ben\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-55 Customer\".",
+    "Have work order 1 for \"TP-S4-55 Customer\" at this location with one approved line, \"TP-S4-55 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "\"TP-S4-55 Line 1\" is assigned to TP-S4-55 Ben and nobody clocks into it.",
+    "\"TP-S4-55 Line 1\" is marked Complete today, and work order 1 is invoiced today (status Invoiced).",
+    "After that, the staff record of TP-S4-55 Ben is deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the \"Deleted technician\" row.",
+    "Click the Invoiced tab.",
+    "If the \"Deleted technician\" row is closed, click its chevron.",
+    "If there is a closed \"Unassigned\" row, click its chevron."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-55 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag."
+    ],
+    [
+     "The Invoiced tab shows, with a \"Deleted technician\" row."
+    ],
+    [
+     "\"TP-S4-55 Line 1\" is listed with Estimated Hrs 2.00, Labor Invoiced $200.00 and the \"Not clocked\" tag."
+    ],
+    [
+     "\"TP-S4-55 Line 1\" is not listed under it."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "B-10",
+   "why": "No test looks at a deleted technician on the Invoiced tab, and none deletes a technician after the work order was invoiced."
+  },
+  {
+   "key": "S4-56",
+   "folder": "S4",
+   "title": "A technician who clocks a line twice gets both times, on both tabs",
+   "refs": "SV-13757, S4-R1, S4-R7, S4-R15",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-S4-56 Ana\", \"TP-S4-56 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-56 Customer\".",
+    "Have work order 1 for \"TP-S4-56 Customer\" at this location with one approved line, \"TP-S4-56 Line 1\": Estimated time 3.00 hours, labor $360.00 and one $200.00 part.",
+    "TP-S4-56 Ana clocked into \"TP-S4-56 Line 1\" twice today, once for exactly 1.25 hours and later for exactly 0.75 hours. TP-S4-56 Ben clocked into it once today, for exactly 1.00 hour. Make them in Reports → Timesheet Activities → New, with Start and End exactly that long apart. None of them overlap.",
+    "\"TP-S4-56 Line 1\" is marked Complete today, and work order 1 is invoiced today (status Invoiced)."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-56 Ana row.",
+    "Click the Invoiced tab."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-56 Line 1\" is listed once, with Estimated Hrs 2.00, Clocked Hrs 2.00 (1.25 + 0.75), Labor Earned $240.00 and Parts Earned $133.33."
+    ],
+    [
+     "TP-S4-56 Ana reads Estimated Hrs 2.00, Clocked Hrs 2.00, Labor Invoiced $240.00 and Parts Invoiced $133.33.",
+     "TP-S4-56 Ben reads Estimated Hrs 1.00, Clocked Hrs 1.00, Labor Invoiced $120.00 and Parts Invoiced $66.67.",
+     "The two add back to the line: 3.00 hours, $360.00 labor and $200.00 parts."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "B-11",
+   "why": "No test has a technician who clocks the same line twice (a lunch break), and none checks the split of a clocked line on the Invoiced tab."
+  },
+  {
+   "key": "S4-57",
+   "folder": "S4",
+   "title": "A line clocked for a few minutes splits by the clock, not evenly",
+   "refs": "SV-13757, S4-R1, S4-R4, T-FLOOR",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-S4-57 Ana\", \"TP-S4-57 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-57 Customer\".",
+    "Have work order 1 for \"TP-S4-57 Customer\" at this location with one approved line, \"TP-S4-57 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "TP-S4-57 Ana clocked into \"TP-S4-57 Line 1\" for exactly 1 minute and TP-S4-57 Ben for exactly 3 minutes today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S4-57 Line 1\" is marked Complete today."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-57 Ana row.",
+    "Click the chevron on the TP-S4-57 Ben row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-57 Line 1\" reads Estimated Hrs 0.50 and Labor Earned $50.00: 1 of the 4 minutes."
+    ],
+    [
+     "\"TP-S4-57 Line 1\" reads Estimated Hrs 1.50 and Labor Earned $150.00: 3 of the 4 minutes."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "B-12",
+   "why": "The even split is only for lines clocked for less than 36 seconds in all. No test checked that a line just above that goes by the clock again."
+  },
+  {
+   "key": "S4-58",
+   "folder": "S4",
+   "title": "Taking one of two deleted technicians off a line leaves the other on it",
+   "refs": "SV-13757, S4-E5c, S4-E6",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-S4-58 Ana\", \"TP-S4-58 Dan\", \"TP-S4-58 Dee\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-58 Customer\".",
+    "Have work order 1 for \"TP-S4-58 Customer\" at this location with two approved lines, \"TP-S4-58 Line 1\" and \"TP-S4-58 Line 2\". Line 1 has Estimated time 3.00 hours, labor $300.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-58 Line 1\" is assigned to TP-S4-58 Ana, TP-S4-58 Dan and TP-S4-58 Dee, and nobody clocks into it.",
+    "\"TP-S4-58 Line 1\" is marked Complete today. \"TP-S4-58 Line 2\" is not complete, so the work order stays open.",
+    "After that, the staff records of TP-S4-58 Dan and TP-S4-58 Dee are deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-58 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-58 Line 1\".",
+    "Click the X on one \"Deleted technician\".",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-58 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-58 Ana row.",
+    "Click the chevron on the \"Deleted technician\" row."
+   ],
+   "exp": [
+    [
+     "The work order opens with its two lines."
+    ],
+    [
+     "The Edit Line window opens."
+    ],
+    [
+     "Status reads \"In Progress\"."
+    ],
+    [
+     "The window closes and \"TP-S4-58 Line 1\" is In Progress."
+    ],
+    [
+     "The Edit Line window opens. Under Technicians it shows TP-S4-58 Ana.",
+     "It shows \"Deleted technician\" twice, each with an X."
+    ],
+    [
+     "TP-S4-58 Ana and one \"Deleted technician\" are left."
+    ],
+    [
+     "The window closes."
+    ],
+    [
+     "The \"Tech stories\" window opens."
+    ],
+    [
+     "The text shows."
+    ],
+    [
+     "The window closes and the line reads Complete."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-58 Line 1\" is listed with Estimated Hrs 1.50 and Labor Earned $150.00: half of the line, not a third and not all of it."
+    ],
+    [
+     "\"TP-S4-58 Line 1\" is listed with Estimated Hrs 1.50 and Labor Earned $150.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)"
+   ],
+   "pics": [],
+   "finding": "B-15",
+   "why": "Every test on a reopened line has one deleted technician. With two, both read \"Deleted technician\", and taking one off could take both off, or none."
+  },
+  {
+   "key": "S4-59",
+   "folder": "S4",
+   "title": "A technician who replaces the deleted one on a reopened line gets all of it",
+   "refs": "SV-13757, S4-E5c, S4-R2",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-S4-59 Carl\", \"TP-S4-59 Dan\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-59 Customer\".",
+    "Have work order 1 for \"TP-S4-59 Customer\" at this location with two approved lines, \"TP-S4-59 Line 1\" and \"TP-S4-59 Line 2\". Line 1 has Estimated time 3.00 hours, labor $300.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-59 Line 1\" is assigned to TP-S4-59 Dan, and nobody clocks into it.",
+    "\"TP-S4-59 Line 1\" is marked Complete today. \"TP-S4-59 Line 2\" is not complete, so the work order stays open.",
+    "After that, the staff record of TP-S4-59 Dan is deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-59 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click \"Save & close\".",
+    "Click the title of \"TP-S4-59 Line 1\".",
+    "In \"Add technician\", pick TP-S4-59 Carl.",
+    "Click the X on \"Deleted technician\".",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-59 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-59 Carl row.",
+    "If there is a \"Deleted technician\" row, click its chevron."
+   ],
+   "exp": [
+    [
+     "The work order opens with its two lines."
+    ],
+    [
+     "The Edit Line window opens."
+    ],
+    [
+     "Status reads \"In Progress\"."
+    ],
+    [
+     "The window closes and \"TP-S4-59 Line 1\" is In Progress."
+    ],
+    [
+     "The Edit Line window opens.",
+     "Under Technicians it shows \"Deleted technician\" with an X."
+    ],
+    [
+     "TP-S4-59 Carl and \"Deleted technician\" are both listed."
+    ],
+    [
+     "Only TP-S4-59 Carl is listed."
+    ],
+    [
+     "The window closes."
+    ],
+    [
+     "The \"Tech stories\" window opens."
+    ],
+    [
+     "The text shows."
+    ],
+    [
+     "The window closes and the line reads Complete."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-59 Line 1\" is listed with Estimated Hrs 3.00, Labor Earned $300.00 and the \"Not clocked\" tag: the whole line."
+    ],
+    [
+     "\"TP-S4-59 Line 1\" is not listed under it."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: HOLD - waiting for the version that has this change on the QA site (Chris Ward, 28 Dec 2026)"
+   ],
+   "pics": [],
+   "finding": "G-11",
+   "why": "This is the PO's own example (28 Dec 2026): a manager adds Carl and takes the deleted technician off, and Carl gets all 3.00 hours. No test did both in one go."
+  },
+  {
+   "key": "S4-60",
+   "folder": "S4",
+   "title": "Parts Earned follows a part price changed before invoicing",
+   "refs": "SV-13757, S4-R16, S9-E1",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S4-60 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-60 Customer\".",
+    "Have work order 1 for \"TP-S4-60 Customer\" at this location with two approved lines, \"TP-S4-60 Line 1\" and \"TP-S4-60 Line 2\". Line 1 has Estimated time 1.00 hours, no labor, and 2 of one part at a sell price of $50.00 each.",
+    "TP-S4-60 Ana clocked into \"TP-S4-60 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S4-60 Line 1\" is marked Complete today. \"TP-S4-60 Line 2\" is not complete, so the work order stays open and its parts can still be changed.",
+    "Have work order 1 open in a second browser tab."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-60 Ana row.",
+    "Switch to the second tab.",
+    "Click the part on \"TP-S4-60 Line 1\".",
+    "Change Sell price to 60.00.",
+    "Click \"Save & close\".",
+    "Wait 30 seconds.",
+    "Go back to the report tab.",
+    "Reload the page.",
+    "Click the chevron on the TP-S4-60 Ana row."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-60 Line 1\" reads Parts Earned $100.00 (2 × $50.00)."
+    ],
+    [
+     "Work order 1 shows."
+    ],
+    [
+     "The window with the part opens."
+    ],
+    [
+     "Sell price reads 60.00."
+    ],
+    [
+     "The window closes and the part is saved."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The report shows."
+    ],
+    [
+     "The report shows on Completed."
+    ],
+    [
+     "\"TP-S4-60 Line 1\" now reads Parts Earned $120.00 (2 × $60.00)."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "B-17",
+   "why": "No test changes a part price after the line was made. A report that keeps the first price would pass every test."
+  },
+  {
+   "key": "S4-61",
+   "folder": "S4",
+   "title": "Changing the technician on a finished line moves its credit",
+   "refs": "SV-13757, S4-R2, S9-E1",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-S4-61 Ana\", \"TP-S4-61 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S4-61 Customer\".",
+    "Have work order 1 for \"TP-S4-61 Customer\" at this location with two approved lines, \"TP-S4-61 Line 1\" and \"TP-S4-61 Line 2\". Line 1 has Estimated time 2.00 hours, labor $200.00 and no parts. The vehicle on the work order has a VIN.",
+    "\"TP-S4-61 Line 1\" is assigned to TP-S4-61 Ana, and nobody clocks into it. Nobody is assigned to \"TP-S4-61 Line 2\".",
+    "\"TP-S4-61 Line 1\" is marked Complete today. \"TP-S4-61 Line 2\" is not complete, so the work order stays open."
+   ],
+   "steps": [
+    "Open work order 1.",
+    "Click the title of \"TP-S4-61 Line 1\".",
+    "Set Status to \"In Progress\".",
+    "Click the X beside TP-S4-61 Ana under Technicians.",
+    "In \"Add technician\", pick TP-S4-61 Ben.",
+    "Click \"Save & close\".",
+    "Click Complete on \"TP-S4-61 Line 1\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the chevron on the TP-S4-61 Ben row."
+   ],
+   "exp": [
+    [
+     "The work order opens with its two lines."
+    ],
+    [
+     "The Edit Line window opens."
+    ],
+    [
+     "Status reads \"In Progress\"."
+    ],
+    [
+     "TP-S4-61 Ana is no longer listed."
+    ],
+    [
+     "TP-S4-61 Ben is listed."
+    ],
+    [
+     "The window closes and \"TP-S4-61 Line 1\" is In Progress."
+    ],
+    [
+     "The \"Tech stories\" window opens."
+    ],
+    [
+     "The text shows."
+    ],
+    [
+     "The window closes and the line reads Complete."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "\"TP-S4-61 Line 1\" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the \"Not clocked\" tag.",
+     "There is no TP-S4-61 Ana row."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "B-19",
+   "why": "A manager who corrects a wrong name on a finished line expects the credit to move. No test changed the technician of a line that was already Complete."
+  }
+ ],
+ "NOTES": [
+  {
+   "test": 10006388,
+   "finding": "B-22",
+   "owner": "W1",
+   "change": [
+    {
+     "where": "step 7",
+     "old": "Click \"Save & Close\".",
+     "new": "Click \"Save & close\"."
+    },
+    {
+     "where": "step 10",
+     "old": "Click \"Save & Close\".",
+     "new": "Click \"Save & close\"."
+    }
+   ],
+   "kind": "wording"
+  },
+  {
+   "test": 10006301,
+   "finding": "B-22",
+   "owner": "W3",
+   "change": [
+    {
+     "where": "step 16",
+     "old": "Click \"Save & Close\".",
+     "new": "Click \"Save & close\"."
+    }
+   ],
+   "kind": "wording",
+   "keep": "Step 11 stays \"Save & Close\": that is the New Labor Rate window, whose button really has a capital C."
+  },
+  {
+   "test": 10006262,
+   "finding": "B-01 = A-09",
+   "note": "REPORT-A names the same fault. If W1 also drafts this test, use this draft: it has the A-09 change plus the fee, discount and supplies of B-01."
+  },
+  {
+   "test": 10008402,
+   "finding": "B-03",
+   "note": "The record needs a developer (or a script) to make it. The app of 14 Dec shows a lock, not an X, on a technician who has clocked time on the line (\"This technician has logged time on the line and cannot be removed.\"). The PRD says each deleted technician has an X; the test follows the PRD."
+  },
+  {
+   "test": "S4-53",
+   "finding": "B-08",
+   "note": "S3-11305 comes from the design board; it was not looked up on staging. Confirm the record before the hold is lifted."
+  },
+  {
+   "test": 10008100,
+   "finding": "B-07",
+   "note": "The report's day figures 18.72 and 4.07 leave out the seconds. 5:17 AM to 4:04 AM is 94.78 hours to the minute and the entry reads 94.79, so the first day can read 18.70 to 18.72 and the last 4.07 or 4.08. The draft allows that."
+  },
+  {
+   "test": "none",
+   "finding": "B-14",
+   "note": "For NOT_TESTABLE: S4-R8 \"whatever location they clocked in at\". In the app of 14 Dec a clock-in is stored with the work order's location, and Timesheet Activities → New lists only work orders of the location you are in, so no screen makes such a record."
+  },
+  {
+   "test": "none",
+   "finding": "B-10",
+   "note": "For NOT_TESTABLE or the automated tests: S4-E5 for a line never marked Complete whose work order is Invoiced, with a technician deleted afterwards. Such a line cannot be made on the screens (as in 10006229), so S4-55 uses a Complete line."
+  }
+ ],
+ "REJECTED": [
+  {
+   "finding": "B-14 (the new setup)",
+   "reason": "Entering the time from Location-B through Timesheet Activities → New is not possible: that window lists only work orders of the location you are in. The other half of the finding, the title, is drafted."
+  },
+  {
+   "finding": "B-10 (the never-Complete line)",
+   "reason": "It cannot be made on the screens. The rest of the finding is drafted as S4-55."
+  },
+  {
+   "finding": "B-08 (a), the four existing tests",
+   "reason": "Not touched, as you decided."
+  }
+ ]
+}

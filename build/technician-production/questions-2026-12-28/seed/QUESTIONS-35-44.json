@@ -1,0 +1,272 @@
+[
+ {
+  "n": 35,
+  "story": "Story 4 (How a line is credited)",
+  "title": "Does a work order worth less than $0.00 show its full minus amount?",
+  "stem": "A work order holds only a credited part of -$17.61, so the whole work order is worth less than $0.00. Its invoice can then read $0.00. Must the report still show (-$17.61) for the technician?",
+  "options": [
+   [
+    "a",
+    "Yes, show the full minus amount, also when the invoice reads $0.00.",
+    true,
+    "It is what Scenario 4 and the design picture \"Negative parts are kept\" (S3-11305) show."
+   ],
+   [
+    "b",
+    "No, show $0.00 so the report equals the invoice and Sales By Customer.",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "S4-R18: \"A work order whose parts net below $0.00 keeps the negative amount\". S4-R20 also wants the totals to equal Sales By Customer to the cent. One new test waits for this answer."
+ },
+ {
+  "n": 36,
+  "story": "Story 9 (Edge and permission states)",
+  "title": "What shows when the internet connection is lost while the report loads?",
+  "stem": "The PRD gives the message for a server error only. A user loses the connection while Technician Production, or a technician's lines, are loading. Do they see the same message with \"Retry\", and does the table stay empty until it loads?",
+  "options": [
+   [
+    "a",
+    "Yes: the same message and \"Retry\", and an empty table, as in the design picture.",
+    true,
+    "A lost connection is what a user meets most often, and old figures beside an error could be read as the new ones."
+   ],
+   [
+    "b",
+    "No, something else (please describe it).",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "Story 9: \"If the report cannot load because of a server error ... \"Something went wrong loading this report. Please try again.\" shows with a \"Retry\" button.\" No test waits for this answer."
+ },
+ {
+  "n": 37,
+  "story": "Story 6 (Technician lines)",
+  "title": "Who gets the \"Forgotten\" tag on a shared line?",
+  "stem": "Two technicians clocked the same line. Only one of them forgot to clock out. The line shows under both. Does the \"Forgotten\" tag show under both, or only under the one who forgot?",
+  "options": [
+   [
+    "a",
+    "Only under the technician who forgot.",
+    true,
+    "The tooltip says \"Edit the timesheet to fix it\", and only that technician's timesheet needs fixing."
+   ],
+   [
+    "b",
+    "Under both.",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "S6-R14a: \"A line with a clock-in flagged as a forgotten clock-out (S4-E2) shows the \"Forgotten\" tag in its Technician cell\". No test waits for this answer."
+ },
+ {
+  "n": 38,
+  "story": "Story 7 (Columns and sorting)",
+  "title": "Where does \"(No company)\" go when the lines are sorted by Customer?",
+  "stem": "A line without a customer shows \"(No company)\". When a manager sorts by Customer, is that an empty value, which always goes last, or a text, which goes first from A to Z because it starts with a bracket?",
+  "options": [
+   [
+    "a",
+    "Last, in both directions.",
+    true,
+    "There is no customer, so it is an empty value."
+   ],
+   [
+    "b",
+    "First from A to Z and last from Z to A, like any text.",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "S6-N6: a work order with no customer \"shows \"(No company)\" in Customer\". S7-R21: \"Empty values sort last in both directions.\" No test waits for this answer."
+ },
+ {
+  "n": 39,
+  "story": "Story 6 (Technician lines)",
+  "title": "What does Billed Labor Rate show for a line without a labor rate?",
+  "stem": "A line can have no labor rate. With the Billed Labor Rate column turned on, what does its cell show?",
+  "options": [
+   [
+    "a",
+    "The long dash, sorted last.",
+    true,
+    "The report shows that dash for every other cell without a value."
+   ],
+   [
+    "b",
+    "$0.00/hr.",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "S6-R12 says only that Billed Labor Rate is the line's labor rate per hour, as money. No test waits for this answer."
+ },
+ {
+  "n": 40,
+  "story": "Story 5 (Filters)",
+  "title": "What does a link open when every location was unticked?",
+  "stem": "A manager unticks every location, so the chip reads \"No locations\", and copies the link. What does the reader see?",
+  "options": [
+   [
+    "a",
+    "The same: \"No locations\" and the empty state.",
+    true,
+    "A link opens what the sender saw, and nothing wrong can be read from an empty report."
+   ],
+   [
+    "b",
+    "The reader's own active location.",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "S5-R21: \"The link always names the locations\". S5-N5: \"With every location deselected, the Location chip reads \"No locations\".\" With none ticked there is no location to name. No test waits for this answer."
+ },
+ {
+  "n": 41,
+  "story": "Story 4 (How a line is credited)",
+  "title": "What does Tech Hrs show for a line where Tech time was never filled in?",
+  "stem": "A line has Estimated time 2.00 and nobody ever filled in Tech time. A manager sets Hours to \"Tech time\". Does the technician get 0.00 hours for it?",
+  "options": [
+   [
+    "a",
+    "Yes, 0.00.",
+    true,
+    "The report reads that field and nothing else, so an empty field counts as no hours."
+   ],
+   [
+    "b",
+    "No, use the Estimated time (2.00).",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "S4-R6: \"Hours \"Tech time\" reads the line's current Tech time, on both tabs.\" No test waits for this answer."
+ },
+ {
+  "n": 42,
+  "story": "Story 8 (Exports)",
+  "title": "May the CSV put a sign in front of a name that starts with =, +, - or @?",
+  "stem": "A customer is called \"+1 Trucking\". The technical plan protects the CSV so that a spreadsheet app does not run such a name as a formula. The name in the file then differs a little from the screen. Is that right?",
+  "options": [
+   [
+    "a",
+    "Yes, protect it. The PRD gets one line that says so.",
+    true,
+    "It is a common safety measure, and the name can still be read."
+   ],
+   [
+    "b",
+    "No, the file shows the name exactly as on the screen.",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "Plan, section 9: \"CSV text cells are protected against spreadsheet formulas.\" PRD S8-R4: \"Export columns use the screen's order, headers and rules\". One new test waits for this answer."
+ },
+ {
+  "n": 43,
+  "story": "Story 11 (My Timesheets)",
+  "title": "What does a technician see on My Timesheets for a range longer than 366 days?",
+  "stem": "On 14 December (question 9) you said that both the report and My Timesheets refuse 367 days. The PRD says what the report shows then, but not what My Timesheets shows.",
+  "options": [
+   [
+    "a",
+    "The same as the report: \"Range: 367 days (max 366)\" and Apply cannot be clicked.",
+    true,
+    "One rule for both pages, and the technician sees why."
+   ],
+   [
+    "b",
+    "Something else on My Timesheets (please describe it).",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "S5-N4 (report): \"A Custom range over 366 days is not applied; the panel shows \"Range: N days (max 366)\"\". Story 11 says nothing about it. No test waits for this answer."
+ },
+ {
+  "n": 44,
+  "story": "Story 4 (How a line is credited)",
+  "title": "What do other screens show for a deleted technician on a finished line?",
+  "stem": "A technician finished a line and is then deleted from Staff. The report shows \"Deleted technician\". What does the finished line show in place of the name on the work order page, in the Edit Line window, on the Schedule, on prints and in the other reports?",
+  "options": [
+   [
+    "a",
+    "\"Deleted technician\" everywhere.",
+    true,
+    "A blank or an old name on one screen and \"Deleted technician\" on another would look like an error."
+   ],
+   [
+    "b",
+    "Those screens stay exactly as they are today.",
+    false,
+    ""
+   ],
+   [
+    "d",
+    "Something else (please say).",
+    false,
+    ""
+   ]
+  ],
+  "context": "S4-E5c covers only a reopened line: \"While it is reopened, Edit Line shows each one as \"Deleted technician\" with an X.\" No test waits for this answer."
+ }
+]

@@ -1,0 +1,2546 @@
+{
+ "edits": {
+  "10008406": {
+   "id": 10008406,
+   "key": "S8-31",
+   "title": "A download made after a change has the newer figures",
+   "refs": "SV-13761, S8-R3, S9-E1",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S8-31 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-31 Customer\".",
+    "Have work order 1 for \"TP-S8-31 Customer\" at this location with one approved line, \"TP-S8-31 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts. It is assigned to TP-S8-31 Ana, nobody clocked it, and it is marked Complete today.",
+    "Have work order 2 for \"TP-S8-31 Customer\" at this location with one approved line, \"TP-S8-31 Line 2\": Estimated time 2.00 hours, labor $200.00 and no parts. It is assigned to TP-S8-31 Ana, nobody clocked it, and it is not complete. The vehicle on it has a VIN.",
+    "Have work order 2 open in a second browser tab."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Switch to the second tab.",
+    "Click Complete on \"TP-S8-31 Line 2\".",
+    "Type a short text in Tech Story.",
+    "Click Complete Line.",
+    "Wait 30 seconds.",
+    "Go back to the report tab. Do not reload it.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Open the downloaded file in a plain text editor (for example Notepad or TextEdit).",
+    "Reload the report page."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "TP-S8-31 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00."
+    ],
+    [
+     "Work order 2 shows."
+    ],
+    [
+     "The \"Tech stories\" window opens."
+    ],
+    [
+     "The text shows."
+    ],
+    [
+     "The window closes and the line reads Complete."
+    ],
+    [
+     "30 seconds have passed."
+    ],
+    [
+     "The report shows. The table may still show 1.00 and $100.00 for TP-S8-31 Ana: that is right."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "TP-S8-31 Ana reads Estimated Hrs 3.00 and Labor Earned 300.00 (plain numbers, no \"$\"): both lines."
+    ],
+    [
+     "TP-S8-31 Ana now reads Estimated Hrs 3.00 and Labor Earned $300.00 on screen, the same as in the file."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "E-01, E-03",
+   "kind": "content",
+   "why": "A CSV holds plain numbers, so the old \"$300.00\" would have failed a correct file. Opened in a text editor, 3.00 and 300.00 show exactly as saved."
+  },
+  "10006361": {
+   "id": 10006361,
+   "key": "S8-05",
+   "title": "An export follows the screen's filters, sort and shown columns",
+   "refs": "SV-13761, S8-R3, S8-R4, S8-R9",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S8-5 Ana\", \"TP-S8-5 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-5 Customer\".",
+    "Have work order 1 for \"TP-S8-5 Customer\" at this location with one approved line, \"TP-S8-5 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
+    "TP-S8-5 Ben clocked into \"TP-S8-5 Line 1\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-5 Line 1\" is marked Complete today.",
+    "Have work order 2 for \"TP-S8-5 Customer\" at this location with one approved line, \"TP-S8-5 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-5 Ana clocked into \"TP-S8-5 Line 2\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-5 Line 2\" is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Hours chip.",
+    "Click \"Tech time\".",
+    "Click Column Selection.",
+    "Turn off Labor Delta.",
+    "Press Escape to close the panel.",
+    "Click the Subtotal column header.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Hours panel opens."
+    ],
+    [
+     "The hours column reads \"Tech Hrs\"."
+    ],
+    [
+     "The Column Selection list opens."
+    ],
+    [
+     "Labor Delta disappears."
+    ],
+    [
+     "The list closes."
+    ],
+    [
+     "The table sorts by Subtotal, highest first: TP-S8-5 Ben ($250.00) comes before TP-S8-5 Ana ($100.00)."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "The CSV has a \"Tech Hrs\" column and no Labor Delta column, with the rest in the screen's order.",
+     "TP-S8-5 Ben's row comes before TP-S8-5 Ana's, as on screen.",
+     "Its header lines include \"Hours: Tech time\"."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-02",
+   "kind": "content",
+   "why": "Ana came first both by Subtotal and by name, so a file that ignored the sort still passed. Now Ben has the higher Subtotal, and only a sorted file lists Ben first."
+  },
+  "10006370": {
+   "id": 10006370,
+   "key": "S8-14",
+   "title": "The CSV holds plain numbers with signed Labor Delta",
+   "refs": "SV-13761, S8-R15",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S8-14 Ana\", \"TP-S8-14 Ben\", \"TP-S8-14 Cal\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-14 Customer\".",
+    "Have work order 1 for \"TP-S8-14 Customer\" at this location with one approved line, \"TP-S8-14 Line 1\": Estimated time 2.00 hours, labor $1500.00 and parts $50.00.",
+    "TP-S8-14 Ana clocked into \"TP-S8-14 Line 1\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-14 Line 1\" is marked Complete today.",
+    "Have work order 2 for \"TP-S8-14 Customer\" at this location with one approved line, \"TP-S8-14 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-14 Ben clocked into \"TP-S8-14 Line 2\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-14 Line 2\" is marked Complete today.",
+    "Have work order 3 for \"TP-S8-14 Customer\" at this location with one approved line, \"TP-S8-14 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-14 Cal clocked into \"TP-S8-14 Line 3\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-14 Line 3\" is marked Complete today."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>x_csv_summary.png</p><p><img src=\"/api/v1/attachments/16458\" alt=\"x_csv_summary.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Open the downloaded file in a plain text editor (for example Notepad or TextEdit)."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "TP-S8-14 Ana's Labor Earned reads 1500.00 with no \"$\" and no thousands separator; ELR reads 1000.00 with no \"/hr\".",
+     "Labor Delta reads +0.50 for TP-S8-14 Ana, -0.50 for TP-S8-14 Ben and 0.00 for TP-S8-14 Cal."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-03",
+   "kind": "content",
+   "why": "A spreadsheet app shows +0.50 as 0.5 and 1500.00 as 1500, so a correct file looked wrong. A text editor shows the file as it was saved."
+  },
+  "10006452": {
+   "id": 10006452,
+   "key": "D-27",
+   "title": "Design: The CSV files are plain grids with the filter lines on top",
+   "refs": "SV-13761, S8-R13, S8-R15, S8-R16",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Column Selection is on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-D-27 Ana\", \"TP-D-27 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-D-27 Customer\".",
+    "Have work order 1 for \"TP-D-27 Customer\" at this location with one approved line, \"TP-D-27 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
+    "TP-D-27 Ana clocked into \"TP-D-27 Line 1\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-D-27 Line 1\" is marked Complete today.",
+    "Have work order 2 for \"TP-D-27 Customer\" at this location with one approved line, \"TP-D-27 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-D-27 Ben clocked into \"TP-D-27 Line 2\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-D-27 Line 2\" is marked Complete today.",
+    "Have work order 3 for \"TP-D-27 Customer\" at this location with one approved line, \"TP-D-27 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts, with no technician assigned and nobody clocked into it.",
+    "\"TP-D-27 Line 3\" is marked Complete today."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>x_csv_summary.png</p><p><img src=\"/api/v1/attachments/16458\" alt=\"x_csv_summary.png\" /></p><p>x_csv_expanded.png</p><p><img src=\"/api/v1/attachments/16457\" alt=\"x_csv_expanded.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Open the downloaded file in a plain text editor (for example Notepad or TextEdit)."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "The first line starts with \"Date Range:\", then \"Tab: Completed\", \"Hours: Estimated time\", \"Lines: All lines\" and \"Locations:\"; there is no title, company or logo line.",
+     "The column headers follow, then the rows as plain numbers: no $, no /hr, no thousands separators, no colour and no bold.",
+     "Labor Delta keeps its sign (+0.50, -0.50); Unassigned's ELR is empty (nothing between its two commas)."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-03",
+   "kind": "content",
+   "why": "A spreadsheet app shows +0.50 as 0.5, so a correct file looked wrong. A text editor shows the file as it was saved."
+  },
+  "10006372": {
+   "id": 10006372,
+   "key": "S8-16",
+   "title": "Exports trim spaces around text values",
+   "refs": "SV-13761, S8-R17",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S8-16 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"  TP-S8-16 Spaced Customer  \" (with two spaces before and after the name).",
+    "Have work order 1 for \"TP-S8-16 Spaced Customer\" at this location with one approved line, \"TP-S8-16 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-16 Ana clocked into \"TP-S8-16 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S8-16 Line 1\" is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (CSV)\".",
+    "Open the downloaded file in a plain text editor (for example Notepad or TextEdit)."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "On the \"TP-S8-16 Line 1\" row the customer reads TP-S8-16 Spaced Customer, with no space between the name and the comma or quote mark on either side."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-03",
+   "kind": "content",
+   "why": "Spaces before or after a name cannot be seen in a spreadsheet cell, so a wrong file passed. In a text editor they can be seen."
+  },
+  "10006364": {
+   "id": 10006364,
+   "key": "S8-08",
+   "title": "Export header lines name the range, tab, hours, lines and locations",
+   "refs": "SV-13761, S8-R9, S8-R12",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location. This user can also open at least one other location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Every clock record, Complete mark and invoice named below is made at about midday (12:00) test location time, so none can fall on the day before or after. Every day named below is the test location's own date, in its time zone.",
+    "Have technicians \"TP-S8-8 Ana\", \"TP-S8-8 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-8 Customer\".",
+    "Have work order 1 for \"TP-S8-8 Customer\" at this location with one approved line, \"TP-S8-8 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
+    "TP-S8-8 Ana clocked into \"TP-S8-8 Line 1\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-8 Line 1\" is marked Complete today.",
+    "Have work order 2 for \"TP-S8-8 Customer\" at this location with one approved line, \"TP-S8-8 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-8 Ben clocked into \"TP-S8-8 Line 2\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-8 Line 2\" is marked Complete today."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>x_pdf_completed_summary-1.png</p><p><img src=\"/api/v1/attachments/16462\" alt=\"x_pdf_completed_summary-1.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (PDF)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A PDF downloads."
+    ],
+    [
+     "The header lines read, in order: \"Date Range:\" with this month's first and last day (in January 2026 it would read \"Date Range: Jan 1, 2026 - Jan 31, 2026\"), \"Tab: Completed\", \"Hours: Estimated time\", \"Lines: All lines\", then the Locations line naming this location."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-05",
+   "kind": "wording",
+   "why": "For a user with only one location that location is also \"All locations\", so the setup now says the user can open a second one."
+  },
+  "10006363": {
+   "id": 10006363,
+   "key": "S8-07",
+   "title": "Unassigned is the first row in an export, then Deleted technician",
+   "refs": "SV-13761, S8-R7",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S8-7 Ana\", \"TP-S8-7 Dan\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-7 Customer\".",
+    "Have work order 1 for \"TP-S8-7 Customer\" at this location with one approved line, \"TP-S8-7 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-7 Ana clocked into \"TP-S8-7 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S8-7 Line 1\" is marked Complete today.",
+    "Have work order 2 for \"TP-S8-7 Customer\" at this location with one approved line, \"TP-S8-7 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-7 Line 2\" is assigned to nobody and nobody clocked it.",
+    "\"TP-S8-7 Line 2\" is marked Complete today.",
+    "Have work order 3 for \"TP-S8-7 Customer\" at this location with one approved line, \"TP-S8-7 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "Only TP-S8-7 Dan is assigned to \"TP-S8-7 Line 3\", and nobody clocks into it.",
+    "\"TP-S8-7 Line 3\" is marked Complete today.",
+    "After that work, the staff record of TP-S8-7 Dan was deleted (Settings → Staff, Delete)."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>g_deleted_lines.png</p><p><img src=\"/api/v1/attachments/16444\" alt=\"g_deleted_lines.png\" /></p><p>g_deleted_filter.png</p><p><img src=\"/api/v1/attachments/16443\" alt=\"g_deleted_filter.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (PDF)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A PDF downloads."
+    ],
+    [
+     "The first row is \"Unassigned\" and the second is \"Deleted technician\", labelled as on screen.",
+     "The other technicians follow A to Z, with TP-S8-7 Ana among them."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-12",
+   "kind": "wording",
+   "why": "On a shared test site other technicians stand between \"Deleted technician\" and TP-S8-7 Ana. That is right and no longer looks like a fault."
+  },
+  "10006365": {
+   "id": 10006365,
+   "key": "S8-09",
+   "title": "A narrowed Technician filter adds a Technicians line",
+   "refs": "SV-13761, S8-R10, S8-R13",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S8-9 Ana\", \"TP-S8-9 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-9 Customer\".",
+    "Have work order 1 for \"TP-S8-9 Customer\" at this location with one approved line, \"TP-S8-9 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
+    "TP-S8-9 Ana clocked into \"TP-S8-9 Line 1\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-9 Line 1\" is marked Complete today.",
+    "Have work order 2 for \"TP-S8-9 Customer\" at this location with one approved line, \"TP-S8-9 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-9 Ben clocked into \"TP-S8-9 Line 2\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-9 Line 2\" is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Technician chip.",
+    "Click \"Select all\" to untick every technician.",
+    "Tick TP-S8-9 Ben.",
+    "Press Escape to close the panel.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Technician panel opens with every technician selected."
+    ],
+    [
+     "No technician is selected."
+    ],
+    [
+     "Only TP-S8-9 Ben is selected."
+    ],
+    [
+     "The table shows only the TP-S8-9 Ben row and the Totals row."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "After the Lines line the header has a \"Technicians:\" line naming TP-S8-9 Ben only.",
+     "The file has a TP-S8-9 Ben row and a Totals row with the same figures. There is no TP-S8-9 Ana row."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-15",
+   "kind": "content",
+   "why": "Only the header line was read, so a file that still held Ana's row passed. The rows are now read too."
+  },
+  "10006366": {
+   "id": 10006366,
+   "key": "S8-10",
+   "title": "A narrowed Labor Rate filter adds a Labor Rates line",
+   "refs": "SV-13761, S8-R11",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S8-10 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-10 Customer\".",
+    "Have a labor rate named \"TP-S8-10 Rate-B\" at $100.00 per hour at this location.",
+    "Have a labor rate named \"TP-S8-10 Rate-A\" at $150.00 per hour at this location.",
+    "Have a labor rate named \"TP-S8-10 Rate-C\" at $90.00 per hour at this location.",
+    "Have work order 1 for \"TP-S8-10 Customer\" at this location with one approved line, \"TP-S8-10 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts, on labor rate TP-S8-10 Rate-B.",
+    "TP-S8-10 Ana clocked into \"TP-S8-10 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S8-10 Line 1\" is marked Complete today.",
+    "Have work order 2 for \"TP-S8-10 Customer\" at this location with one approved line, \"TP-S8-10 Line 2\": Estimated time 1.00 hours, labor $90.00 and no parts, on labor rate TP-S8-10 Rate-C. It is assigned to TP-S8-10 Ana, nobody clocked it, and it is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Labor Rate chip.",
+    "Untick TP-S8-10 Rate-C.",
+    "Press Escape to close the panel.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (PDF)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Labor Rate panel opens."
+    ],
+    [
+     "TP-S8-10 Rate-C is not selected."
+    ],
+    [
+     "The panel closes."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A PDF downloads."
+    ],
+    [
+     "A \"Labor Rates:\" line lists \"No labor rate\" first and then the other rates A to Z. It names TP-S8-10 Rate-A before TP-S8-10 Rate-B and does not name TP-S8-10 Rate-C.",
+     "TP-S8-10 Ana reads Estimated Hrs 1.00 and Labor Earned $100.00, not 2.00 and $190.00: the Rate-C line is left out."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-12, E-16",
+   "kind": "content",
+   "why": "No work used the unticked labor rate, so nothing showed that the file leaves its work out. Now a line on that rate must be missing from the figures."
+  },
+  "10006359": {
+   "id": 10006359,
+   "key": "S8-03",
+   "title": "The Expanded PDF holds every line under its technician",
+   "refs": "SV-13761, S8-R2, S8-R4",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have technicians \"TP-S8-3 Ana\", \"TP-S8-3 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-3 Customer\".",
+    "Have work order 1 for \"TP-S8-3 Customer\" at this location with one approved line, \"TP-S8-3 Line 1\": Estimated time 2.00 hours, labor $200.00 and parts $50.00.",
+    "TP-S8-3 Ana clocked into \"TP-S8-3 Line 1\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-3 Line 1\" is marked Complete today.",
+    "Have work order 2 for \"TP-S8-3 Customer\" at this location with one approved line, \"TP-S8-3 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-3 Ben clocked into \"TP-S8-3 Line 2\" for exactly 1.50 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S8-3 Line 2\" is marked Complete today."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>x_pdf_completed_expanded-1.png</p><p><img src=\"/api/v1/attachments/16461\" alt=\"x_pdf_completed_expanded-1.png\" /></p><p>x_csv_expanded.png</p><p><img src=\"/api/v1/attachments/16457\" alt=\"x_csv_expanded.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (PDF)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A PDF downloads."
+    ],
+    [
+     "\"TP-S8-3 Line 1\" is under TP-S8-3 Ana and \"TP-S8-3 Line 2\" under TP-S8-3 Ben, with the same figures as the screen when expanded.",
+     "The number column is headed \"Work Order\" and shows each work order's location-prefixed number.",
+     "The last row is Totals, with the same figures as the Totals row on screen."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-17",
+   "kind": "content",
+   "why": "The Totals row of the Expanded file was never checked."
+  },
+  "10006377": {
+   "id": 10006377,
+   "key": "S8-21",
+   "title": "A PDF over 1,000 rows is refused",
+   "refs": "SV-13761, S8-N2, MSG-4",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Use a location with about a year of work (well over 1,000 technician and line rows when expanded)."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>x_expanded_cap.png</p><p><img src=\"/api/v1/attachments/16459\" alt=\"x_expanded_cap.png\" /></p>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "Click \"Last year\".",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (PDF)\".",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (PDF)\"."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The report shows last year."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "No file downloads. A red toast shows \"This report is too large for PDF. Export it as CSV, or narrow the filters, then try again.\" and fades after about 5 seconds."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A PDF downloads: the Summary of the same year has fewer than 1,000 rows."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-22",
+   "kind": "content",
+   "why": "The limit counts the rows of the file you ask for, so the short Summary of the same year must still download. That was not checked."
+  },
+  "10006378": {
+   "id": 10006378,
+   "key": "S8-22",
+   "title": "A CSV over 50,000 rows is refused",
+   "refs": "SV-13761, S8-N3, MSG-5",
+   "pre": [
+    "RUN THIS TEST AT THE END. Before you run it, discuss with Bilal what is needed to run it.",
+    "Sign in as a user whose role has 'Page Access → Reports'.",
+    "Work at the location \"Test-SV-13755 Location C\": click the name at the top right → the button under \"Change Location:\" → Test-SV-13755 Location C.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "The data is already on the test site: over 50,000 rows on the Completed tab for the year 2026 with every location chosen (50,613 on 12/26/2026). Do not add or delete any of it."
+   ],
+   "pics": "<p><strong>What the data is, in case the test site is ever emptied</strong></p><ul><li>One row is one technician on one finished work order line, so a line shared by two technicians makes two rows.</li><li>About 20,400 rows are the site&#039;s own. The other 30,000 are about 1,000 finished lines at Test-SV-13755 Location C, each shared by the 30 technicians Test-SV-13755 Load 01 to Test-SV-13755 Load 30.</li><li>The build verification session added them in bulk; it takes about 6 minutes.</li></ul>",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "Click \"This year\" (if you run this in 2027, click \"Last year\").",
+    "Click the Location chip.",
+    "Click \"Select all\".",
+    "Press Escape to close the panel.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (CSV)\"."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The report shows the year 2026."
+    ],
+    [
+     "The Location panel opens."
+    ],
+    [
+     "Every location is selected."
+    ],
+    [
+     "The panel closes and the Location chip reads \"All locations\"."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "No file downloads. An error toast shows \"This report is too large to export. Narrow the date range or filters, then try again.\" and fades after about 5 seconds."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-08, G-15",
+   "kind": "content",
+   "why": "The clicks that make the file too large stood in the preconditions, so the numbered steps alone downloaded a small file. They are now steps, and the message is checked to fade."
+  },
+  "10006411": {
+   "id": 10006411,
+   "key": "S11-16",
+   "title": "With only one date picked the card and table keep the last range",
+   "refs": "SV-14146, S11-N3",
+   "pre": [
+    "Sign in as \"TP-S11-16 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-16 Customer\".",
+    "Have work order 1 for \"TP-S11-16 Customer\" at this location with one approved line, \"TP-S11-16 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+    "TP-S11-16 Ana clocked into \"TP-S11-16 Line 1\" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S11-16 Line 1\" is marked Complete today.",
+    "TP-S11-16 Ana has no other clocked work this month."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\".",
+    "Click the Date Range chip.",
+    "With the arrow beside the month, show last month in the calendar.",
+    "Click one day of last month.",
+    "Press Escape to close the panel."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours on the card and in the Totals row read 2.25."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The calendar shows last month."
+    ],
+    [
+     "Nothing is applied: the card and the table still show this month."
+    ],
+    [
+     "The Date Range chip still reads \"This month\".",
+     "WO Hours on the card and in the Totals row still read 2.25."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-06",
+   "kind": "wording",
+   "why": "The calendar opens on this month, so the tester first has to go back one month."
+  },
+  "10008084": {
+   "id": 10008084,
+   "key": "S11-21",
+   "title": "Totals count only the hours inside the range of a clock-in over midnight",
+   "refs": "SV-14146, S11-R5, S11-R4",
+   "pre": [
+    "Sign in as \"TP-S11-21 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Have a customer named \"TP-S11-21 Customer\".",
+    "Have work order 1 for \"TP-S11-21 Customer\" at this location with one approved line, \"TP-S11-21 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S11-21 Ana has one clock record on \"TP-S11-21 Line 1\" that starts yesterday at 11:00 PM and ends today at 1:00 AM, 2.00 hours in all (Reports → Timesheet Activities → New, with this Start and End).",
+    "TP-S11-21 Ana has no other clock record yesterday or today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"Today\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "Only today's part of the clock-in is listed: Clock In 12:00 AM, Total Hours 1.00 and WO Hours 1.00.",
+     "The Totals row reads WO Hours 1.00 and Total Hours 1.00: only the hour after midnight.",
+     "WO Hours on the card reads 1.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-07",
+   "kind": "wording",
+   "why": "The day changes at the midnight of the location. On a computer set to another time zone the typed times would fall on other days."
+  },
+  "10008094": {
+   "id": 10008094,
+   "key": "S11-24",
+   "title": "My Timesheets counts a 26-hour entry typed in by hand, with no tag",
+   "refs": "SV-13757, SV-14146, S4-E2, S11-E1",
+   "pre": [
+    "Sign in as \"TP-S11-24 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Have a customer named \"TP-S11-24 Customer\".",
+    "Have work order 1 for \"TP-S11-24 Customer\" at this location with one approved line, \"TP-S11-24 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "Prepare this case on the 4th of the month or later, so every time below falls in the same month.",
+    "In Reports → Timesheet Activities, a manager clicked New and typed in one entry for TP-S11-24 Ana on \"TP-S11-24 Line 1\" that starts at 8:00 AM two days ago and ends at 10:00 AM yesterday, 26.00 hours in all.",
+    "TP-S11-24 Ana has no other clocked work this month."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The \"TP-S11-24 Line 1\" entry is listed on two rows, one for each day, with no \"Forgotten\" tag. The two rows read 16.00 and 10.00 Total Hours (8:00 AM to midnight, and midnight to 10:00 AM), 26.00 together. They are not struck through and there is no \"Not counted\".",
+     "WO Hours on the card and in the Totals row read 26.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-07",
+   "kind": "content",
+   "why": "The split of the entry over the two days depends on the location's midnight, so the computer needs the same time zone. The hours of each row are now stated."
+  },
+  "10008161": {
+   "id": 10008161,
+   "key": "S11-28",
+   "title": "A clock still running past midnight stays one row until the clock-out",
+   "refs": "SV-14146, S11-R5a",
+   "pre": [
+    "Sign in as \"TP-S11-28 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work Orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-28 Customer\".",
+    "Have work order 1 for \"TP-S11-28 Customer\" at this location with one approved line, \"TP-S11-28 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Prepare this case the evening before you run it, on two days of the same month.",
+    "TP-S11-28 Ana clocked into \"TP-S11-28 Line 1\" yesterday evening (for example at 6:00 PM) with Clock In in the top bar and has not clocked out. Run the test less than 24 hours after that.",
+    "TP-S11-28 Ana has no other clock record yesterday or today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\".",
+    "Click the running time in the top bar.",
+    "Click Clock Out.",
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The clock-in shows as one row: the Date and Clock In are yesterday's, and it has no clock-out time.",
+     "Its Total Hours are the whole time since the clock-in, for example about 15.00 at 9:00 AM. There is no second row for today."
+    ],
+    [
+     "The Clock Out window opens. If the work order opens instead, click the running time once more."
+    ],
+    [
+     "TP-S11-28 Ana is clocked out."
+    ],
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets shows again."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The clock-in now shows as two rows, one for yesterday and one for today.",
+     "The row for today starts at 12:00 AM.",
+     "The Total Hours of the two rows add up to the whole time from clock-in to clock-out."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-5a5b6fa (QA site sv13755) on 12/27/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-09",
+   "kind": "wording",
+   "why": "The clock-in started yesterday, so the page is first set to dates that show it. The clock-out is now one click per step."
+  },
+  "10006413": {
+   "id": 10006413,
+   "key": "S11-18",
+   "title": "A clock running for less than 24 hours counts up to now",
+   "refs": "SV-14146, S11-E1b",
+   "pre": [
+    "Sign in as \"TP-S11-18 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-18 Customer\".",
+    "Have work order 1 for \"TP-S11-18 Customer\" at this location with one approved line, \"TP-S11-18 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+    "TP-S11-18 Ana clocked into \"TP-S11-18 Line 1\" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "TP-S11-18 Ana has no other clocked work this month.",
+    "TP-S11-18 Ana clocked into \"TP-S11-18 Line 1\" again 30 minutes ago and has not clocked out."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Wait 12 minutes without clicking anything.",
+    "Reload the page."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "The running clock-in is listed in the table.",
+     "WO Hours on the card reads 2.25 plus the time since the clock-in: about 2.75 after 30 minutes.",
+     "The Totals row shows the same WO Hours. Note the figure."
+    ],
+    [
+     "12 minutes have passed."
+    ],
+    [
+     "WO Hours on the card and in the Totals row is about 0.20 higher than the figure you noted."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-10",
+   "kind": "wording",
+   "why": "The line does not need to be finished for this test, and clocking into a finished line is an odd thing to set up."
+  },
+  "10008085": {
+   "id": 10008085,
+   "key": "S11-22",
+   "title": "A forgotten clock-out is listed as Not counted and left out of the totals",
+   "refs": "SV-14146, S11-E1, S11-E1a",
+   "pre": [
+    "Sign in as \"TP-S11-22 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-22 Customer\".",
+    "Have work order 1 for \"TP-S11-22 Customer\" at this location with one approved line, \"TP-S11-22 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "Have work order 2 for \"TP-S11-22 Customer\" at this location with one approved line, \"TP-S11-22 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "Prepare this case over two days of the same month.",
+    "TP-S11-22 Ana clocked into \"TP-S11-22 Line 1\" yesterday with Clock In in the top bar, and clocked out herself today with Clock Out in the top bar, at least 24 hours after clocking in.",
+    "Nobody edited that record: in Reports → Timesheet Activities it carries the \"Forgotten\" tag. Note its hours there (for example 25.50).",
+    "\"TP-S11-22 Line 1\" is marked Complete today, after that clock-out. \"TP-S11-22 Line 2\" is not complete.",
+    "TP-S11-22 Ana clocked into \"TP-S11-22 Line 2\" yesterday, before that, for exactly 2.25 hours (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "TP-S11-22 Ana has no other clocked work this month."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>ts_forgotten.png</p><p><img src=\"/api/v1/attachments/16531\" alt=\"ts_forgotten.png\" /></p>",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\".",
+    "Point at one of the \"Forgotten\" tags."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The \"TP-S11-22 Line 1\" clock-in is listed on two rows, one for each day, both with the \"Forgotten\" tag. The hours of both rows are struck through, with \"Not counted\" under them.",
+     "WO Hours on the card and in the Totals row read 2.25: the forgotten hours are left out.",
+     "Completed Hours reads Estimated Time 1.00: the finished line still counts there."
+    ],
+    [
+     "A tooltip reads \"Forgotten clock-out: open more than 24 hours, not counted.\""
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-13, E-23",
+   "kind": "content",
+   "why": "A clock-in of 24 hours or more covers two days, so it has two rows. The test now also shows that the forgotten hours are left out of WO Hours while the finished line still counts in Completed Hours."
+  },
+  "10008095": {
+   "id": 10008095,
+   "key": "S11-25",
+   "title": "My Timesheets counts a forgotten clock-out again once it is corrected",
+   "refs": "SV-13757, SV-14146, S4-E2, S11-E1",
+   "pre": [
+    "Sign in as \"TP-S11-25 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-25 Customer\".",
+    "Have work order 1 for \"TP-S11-25 Customer\" at this location with one approved line, \"TP-S11-25 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "Prepare this case on the 4th of the month or later, so every time below falls in the same month.",
+    "TP-S11-25 Ana clocked into \"TP-S11-25 Line 1\" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in.",
+    "After that, in Reports → Timesheet Activities, a manager opened that entry with Edit timesheet and moved its Start one hour earlier, so it is now longer than before. Note its new hours there (for example 26.50).",
+    "TP-S11-25 Ana has no other clocked work this month."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The \"TP-S11-25 Line 1\" entry is listed on two rows, one for each day, with no \"Forgotten\" tag. The hours of the two rows add up to the new hours you noted. They are not struck through and there is no \"Not counted\".",
+     "WO Hours on the card and in the Totals row read the new hours you noted."
+    ]
+   ],
+   "tail": [
+    "",
+    "Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-13",
+   "kind": "wording",
+   "why": "An entry this long covers two days, so it has two rows. A tester could have taken the second row for a fault."
+  },
+  "10008396": {
+   "id": 10008396,
+   "key": "S11-29",
+   "title": "When Completed and Invoiced Hours cannot load, My Timesheets says so",
+   "refs": "SV-14146, S11-R2, S11-R13",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', and whose staff record has Time Clock on, on staging, after this feature is deployed to staging.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Use a location with a year of finished work, so a download takes several seconds (for example Staging Heavy Duty - 9919).",
+    "Have a customer named \"TP-S11-29 Customer\" and a work order for it with one approved line, \"TP-S11-29 Line 1\". You clocked into that line for 0.50 hours today and clocked out.",
+    "Open My Timesheets once, click the Date Range chip, click \"Today\" and leave the page. If the page opens on other dates in step 10, that is fine as long as they include today.",
+    "Be ready to turn off your computer's internet connection quickly (for example the Wi-Fi switch).",
+    "The hours on My Timesheets wait until a running download of the report is finished. Steps 9 to 11 use that time, so do them quickly. If Completed Hours already shows figures in step 10, start again from step 1."
+   ],
+   "pics": "",
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "Click \"Last year\".",
+    "Press Escape to close the panel.",
+    "Reload the page.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (CSV)\".",
+    "Right away, click your name at the top right.",
+    "Click My Timesheets.",
+    "Turn off your internet connection.",
+    "Turn the internet connection on again."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "\"Last year\" is picked and the report starts to load last year."
+    ],
+    [
+     "The panel closes. The table shows last year."
+    ],
+    [
+     "The report shows last year again."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "The download starts."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "The card shows Clocked Hours with WO Hours 0.50 or more.",
+     "Completed Hours and Invoiced Hours are still loading: no figures yet."
+    ],
+    [
+     "The card shows \"Something went wrong loading this report. Please try again.\"",
+     "Completed Hours and Invoiced Hours are not on the card.",
+     "Clocked Hours still shows, with the same WO Hours."
+    ],
+    [
+     "The connection is back."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026"
+   ],
+   "finding": "E-14, G-24",
+   "kind": "wording",
+   "why": "No source says ShopView remembers the dates of My Timesheets, so the test no longer says it. The report starts to load on the click on \"Last year\", not when the panel closes."
+  },
+  "10006402": {
+   "id": 10006402,
+   "key": "S11-07",
+   "title": "A Tech view user sees only Tech Time rows",
+   "refs": "SV-14146, S11-R8",
+   "pre": [
+    "Sign in as \"TP-S11-7 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Tech view'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-7 Customer\".",
+    "Have work order 1 for \"TP-S11-7 Customer\" at this location with one approved line, \"TP-S11-7 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+    "TP-S11-7 Ana clocked into \"TP-S11-7 Line 1\" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S11-7 Line 1\" is marked Complete today. Work order 1 is not invoiced."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>ts-tech-view-figure-59.png</p><p><img src=\"/api/v1/attachments/9052\" alt=\"ts-tech-view-figure-59.png\" /></p>",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "Completed Hours and Invoiced Hours each show one row, \"Tech Time\". There is no \"Estimated Time\" row.",
+     "Completed Hours reads Tech Time 1.50 and Invoiced Hours reads Tech Time 0.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-18",
+   "kind": "content",
+   "why": "Only the label \"Tech Time\" was checked. The card could have shown the 2.00 estimated hours under it."
+  },
+  "10006404": {
+   "id": 10006404,
+   "key": "S11-09",
+   "title": "Changing the Date Range updates every figure",
+   "refs": "SV-14146, S11-R11",
+   "pre": [
+    "Sign in as \"TP-S11-9 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-9 Customer\".",
+    "Have work order 1 for \"TP-S11-9 Customer\" at this location with one approved line, \"TP-S11-9 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+    "TP-S11-9 Ana clocked into \"TP-S11-9 Line 1\" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S11-9 Line 1\" is marked Complete today.",
+    "Work order 1 is invoiced today (status Invoiced).",
+    "TP-S11-9 Ana has no clocked, completed or invoiced work last month."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"Last month\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens.",
+     "WO Hours reads 2.25. Completed Hours and Invoiced Hours each read Tech Time 1.50 and Estimated Time 2.00."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "Every figure on the card now reads \"0.00\"."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-19",
+   "kind": "content",
+   "why": "Invoiced Hours was 0.00 before and after the change and the first figures were not named. Now every figure changes in view."
+  },
+  "10006408": {
+   "id": 10006408,
+   "key": "S11-13",
+   "title": "The card shows only the user's own hours and share",
+   "refs": "SV-14146, S11-R15, S11-E2",
+   "pre": [
+    "Sign in as \"TP-S11-13 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S11-13 Ben\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S11-13 Customer\".",
+    "Have work order 1 for \"TP-S11-13 Customer\" at this location with one approved line, \"TP-S11-13 Replace brake pads\": Estimated time 3.00 hours, labor $360.00 and no parts.",
+    "TP-S11-13 Ana clocked into \"TP-S11-13 Replace brake pads\" for exactly 2.00 hours and TP-S11-13 Ben clocked into \"TP-S11-13 Replace brake pads\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S11-13 Replace brake pads\" is marked Complete today.",
+    "Work order 1 is invoiced today (status Invoiced).",
+    "Have work order 2 for \"TP-S11-13 Customer\" at this location with one approved line, \"TP-S11-13 Line 2\": Estimated time 4.00 hours, labor $400.00 and no parts.",
+    "TP-S11-13 Ben clocked into \"TP-S11-13 Line 2\" for exactly 4.00 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart, no two records of one person overlapping).",
+    "\"TP-S11-13 Line 2\" is marked Complete today."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "WO Hours reads 2.00. Estimated Time reads 2.00 under Completed Hours and under Invoiced Hours: TP-S11-13 Ana's share of the shared line only (3.00 × 2.00 ÷ 3.00).",
+     "None of TP-S11-13 Ben's hours are on the card."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-20",
+   "kind": "content",
+   "why": "The technician's share was checked under Completed Hours only. Invoiced Hours is now checked too."
+  },
+  "10006412": {
+   "id": 10006412,
+   "key": "S11-17",
+   "title": "A user without Time Clock cannot open My Timesheets",
+   "refs": "SV-14146, S11-N4, KD-TIMECLOCK",
+   "pre": [
+    "Sign in as a user whose staff record has Time Clock off.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have the link of My Timesheets ready, copied from the address bar by a user whose staff record has Time Clock on."
+   ],
+   "pics": "",
+   "steps": [
+    "Click your name at the top right.",
+    "Paste the My Timesheets link into the address bar.",
+    "Press Enter."
+   ],
+   "exp": [
+    [
+     "The profile menu has no My Timesheets."
+    ],
+    [
+     "The link is in the address bar."
+    ],
+    [
+     "My Timesheets does not open."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-21, G-14",
+   "kind": "content",
+   "why": "Only the missing menu entry was checked. A saved link must not open the page either."
+  },
+  "10006397": {
+   "id": 10006397,
+   "key": "S11-02",
+   "title": "WO Hours counts only time clocked on work orders",
+   "refs": "SV-14146, S11-R3",
+   "pre": [
+    "Sign in as \"TP-S11-2 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-2 Customer\".",
+    "Have work order 1 for \"TP-S11-2 Customer\" at this location with one approved line, \"TP-S11-2 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+    "TP-S11-2 Ana clocked into \"TP-S11-2 Line 1\" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S11-2 Line 1\" is marked Complete today.",
+    "TP-S11-2 Ana also has exactly 1.00 hour of internal time today, not overlapping (Reports → Timesheet Activities → New, with a department and no work order)."
+   ],
+   "pics": "<p><strong>Attached pictures</strong></p><p>ts-full-light-figure-55.png</p><p><img src=\"/api/v1/attachments/9011\" alt=\"ts-full-light-figure-55.png\" /></p>",
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "Clocked Hours shows one row, \"WO Hours\", reading 2.25. The 1.00 hour of internal time is not in it.",
+     "The table's Totals row reads WO Hours 2.25, Internal Hours 1.00 and Total Hours 3.25 (2.25 + 1.00)."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "finding": "E-24, G-16",
+   "kind": "content",
+   "why": "No test read Internal Hours and Total Hours against known figures. The internal time is now typed in, so it is exactly 1.00 hour."
+  }
+ },
+ "new": [
+  {
+   "key": "S8-32",
+   "folder": "S8",
+   "title": "An export of clocked lines only says so and leaves the other lines out",
+   "refs": "SV-13761, S8-R3, S8-R9",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-S8-32 Ana\", \"TP-S8-32 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-32 Customer\".",
+    "Have work order 1 for \"TP-S8-32 Customer\" at this location with one approved line, \"TP-S8-32 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-32 Ana clocked into \"TP-S8-32 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S8-32 Line 1\" is marked Complete today.",
+    "Have work order 2 for \"TP-S8-32 Customer\" at this location with one approved line, \"TP-S8-32 Line 2\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "\"TP-S8-32 Line 2\" is assigned to TP-S8-32 Ben, nobody clocked it, and it is marked Complete today."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Lines chip.",
+    "Click \"Clocked lines only\".",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (CSV)\".",
+    "Open the downloaded file in a plain text editor (for example Notepad or TextEdit)."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Lines panel opens."
+    ],
+    [
+     "TP-S8-32 Ana's row shows. There is no TP-S8-32 Ben row."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "The header has the line \"Lines: Clocked lines only\".",
+     "\"TP-S8-32 Line 1\" is in the file. \"TP-S8-32 Line 2\" and TP-S8-32 Ben are not."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-25",
+   "why": "No test downloads a file with Lines set to \"Clocked lines only\"."
+  },
+  {
+   "key": "S8-33",
+   "folder": "S8",
+   "title": "The Technicians line starts with Unassigned, then Deleted technician",
+   "refs": "SV-13761, S8-R10",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-S8-33 Ana\", \"TP-S8-33 Ben\", \"TP-S8-33 Cal\", \"TP-S8-33 Dan\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-33 Customer\".",
+    "Have work order 1 for \"TP-S8-33 Customer\" at this location with one approved line, \"TP-S8-33 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-33 Line 1\" is assigned to TP-S8-33 Ben, nobody clocked it, and it is marked Complete today.",
+    "Have work order 2 for \"TP-S8-33 Customer\" at this location with one approved line, \"TP-S8-33 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-33 Line 2\" is assigned to TP-S8-33 Ana, nobody clocked it, and it is marked Complete today.",
+    "Have work order 3 for \"TP-S8-33 Customer\" at this location with one approved line, \"TP-S8-33 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-33 Line 3\" is assigned to TP-S8-33 Cal, nobody clocked it, and it is marked Complete today.",
+    "Have work order 4 for \"TP-S8-33 Customer\" at this location with one approved line, \"TP-S8-33 Line 4\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-33 Line 4\" is assigned to nobody, nobody clocked it, and it is marked Complete today.",
+    "Have work order 5 for \"TP-S8-33 Customer\" at this location with one approved line, \"TP-S8-33 Line 5\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "Only TP-S8-33 Dan is assigned to \"TP-S8-33 Line 5\", nobody clocked it, and it is marked Complete today.",
+    "After that work, the staff record of TP-S8-33 Dan was deleted (Settings → Staff, Delete)."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Technician chip.",
+    "Untick TP-S8-33 Cal.",
+    "Press Escape to close the panel.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Technician panel opens with every technician selected."
+    ],
+    [
+     "TP-S8-33 Cal is not selected."
+    ],
+    [
+     "The panel closes. There is no TP-S8-33 Cal row."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "A \"Technicians:\" line lists \"Unassigned\" first, then \"Deleted technician\", then the other technicians A to Z.",
+     "TP-S8-33 Ana comes before TP-S8-33 Ben. TP-S8-33 Cal is not named and has no row."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-26",
+   "why": "The order of the names on the \"Technicians:\" line, with Unassigned and Deleted technician first, was never checked."
+  },
+  {
+   "key": "S8-34",
+   "folder": "S8",
+   "title": "The Summary leaves out Location and Billed Labor Rate shown on screen",
+   "refs": "SV-13761, S8-R5",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at two locations, TP-S8-34 Location-A and TP-S8-34 Location-B, with TP-S8-34 Location-A active.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S8-34 Ana\": active staff member at TP-S8-34 Location-A with Time Clock on.",
+    "Have a customer named \"TP-S8-34 Customer\".",
+    "Have work order 1 for \"TP-S8-34 Customer\" at TP-S8-34 Location-A with one approved line, \"TP-S8-34 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S8-34 Ana clocked into \"TP-S8-34 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S8-34 Line 1\" is marked Complete today."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click Column Selection.",
+    "Turn on Jobs.",
+    "Turn on Billed Labor Rate.",
+    "Press Escape to close the panel.",
+    "Click the Location chip.",
+    "Click \"Select all\".",
+    "Press Escape to close the panel.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Column Selection list opens."
+    ],
+    [
+     "The Jobs column shows."
+    ],
+    [
+     "The Billed Labor Rate column shows."
+    ],
+    [
+     "The list closes."
+    ],
+    [
+     "The Location panel opens."
+    ],
+    [
+     "Both locations are selected."
+    ],
+    [
+     "The panel closes. The Location column shows."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "The column headers read, in this order: Technician, Jobs, Estimated Hrs, Clocked Hrs, Labor Delta, ELR, Labor Earned, Parts Earned, Subtotal.",
+     "There is no Location and no Billed Labor Rate column."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-27",
+   "why": "The Summary must leave out Location and Billed Labor Rate, but no test has them on screen when it downloads."
+  },
+  {
+   "key": "S8-35",
+   "folder": "S8",
+   "title": "In the Expanded CSV lines have no Jobs and technicians no labor rate",
+   "refs": "SV-13761, S8-R4, S8-R15, S8-R16, S6-R13",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S8-35 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-35 Customer\".",
+    "Have a labor rate named \"TP-S8-35 Rate\" at $100.00 per hour at this location.",
+    "Have work order 1 for \"TP-S8-35 Customer\" at this location with one approved line, \"TP-S8-35 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, on labor rate TP-S8-35 Rate.",
+    "TP-S8-35 Ana clocked into \"TP-S8-35 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S8-35 Line 1\" is marked Complete today."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click Column Selection.",
+    "Turn on Jobs.",
+    "Turn on Billed Labor Rate.",
+    "Press Escape to close the panel.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (CSV)\".",
+    "Open the downloaded file in a spreadsheet app (for example Excel or Google Sheets)."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Column Selection list opens."
+    ],
+    [
+     "The Jobs column shows."
+    ],
+    [
+     "The Billed Labor Rate column shows."
+    ],
+    [
+     "The list closes."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "The TP-S8-35 Ana technician row has 1 under Jobs and an empty cell under Billed Labor Rate.",
+     "The \"TP-S8-35 Line 1\" row has an empty cell under Jobs. Under Billed Labor Rate it has 100, with no \"$\" and no \"/hr\" (the app may show 100 or 100.00)."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-28",
+   "why": "No test downloads the report with Jobs and Billed Labor Rate turned on."
+  },
+  {
+   "key": "S8-36",
+   "folder": "S8",
+   "title": "The Locations line names the two locations picked out of three",
+   "refs": "SV-13761, S8-R12, S8-R3",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at three locations, TP-S8-36 Location-A, TP-S8-36 Location-B and TP-S8-36 Location-C, with TP-S8-36 Location-A active.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S8-36 Ana\": active staff member at the three locations with Time Clock on.",
+    "Have a customer named \"TP-S8-36 Customer\".",
+    "Have work order 1 for \"TP-S8-36 Customer\" at TP-S8-36 Location-A with one approved line, \"TP-S8-36 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-36 Line 1\" is assigned to TP-S8-36 Ana, nobody clocked it, and it is marked Complete today.",
+    "Have work order 2 for \"TP-S8-36 Customer\" at TP-S8-36 Location-B with one approved line, \"TP-S8-36 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-36 Line 2\" is assigned to TP-S8-36 Ana, nobody clocked it, and it is marked Complete today.",
+    "Have work order 3 for \"TP-S8-36 Customer\" at TP-S8-36 Location-C with one approved line, \"TP-S8-36 Line 3\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-36 Line 3\" is assigned to TP-S8-36 Ana, nobody clocked it, and it is marked Complete today."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Location chip.",
+    "Tick TP-S8-36 Location-B.",
+    "Press Escape to close the panel.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (CSV)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Location panel opens. Only TP-S8-36 Location-A is selected."
+    ],
+    [
+     "TP-S8-36 Location-A and TP-S8-36 Location-B are selected."
+    ],
+    [
+     "The panel closes."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "The last header line starts with \"Locations:\" and names TP-S8-36 Location-A and TP-S8-36 Location-B only. It does not read \"All locations\".",
+     "\"TP-S8-36 Line 1\" and \"TP-S8-36 Line 2\" are in the file. \"TP-S8-36 Line 3\" is not."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-29",
+   "why": "The files are tested with one location and with all of them, never with some of them."
+  },
+  {
+   "key": "S8-37",
+   "folder": "S8",
+   "title": "With every technician unticked a download makes no file",
+   "refs": "SV-13761, S8-N1, S5-N5",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S8-37 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-37 Customer\".",
+    "Have work order 1 for \"TP-S8-37 Customer\" at this location with one approved line, \"TP-S8-37 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-37 Line 1\" is assigned to TP-S8-37 Ana, nobody clocked it, and it is marked Complete today."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Technician chip.",
+    "Click \"Select all\" to untick every technician.",
+    "Press Escape to close the panel.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (PDF)\"."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab.",
+     "TP-S8-37 Ana has a row."
+    ],
+    [
+     "The Technician panel opens with every technician selected."
+    ],
+    [
+     "No technician is selected."
+    ],
+    [
+     "The table shows \"No record matches these filters\"."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "No file downloads. A warning toast shows \"Empty export\" with \"Export didn't yield any results\" and fades after about 5 seconds."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "No file downloads. A warning toast shows \"Empty export\" with \"Export didn't yield any results\" and fades after about 5 seconds."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-30",
+   "why": "With no technician selected the report is empty. A mistake here could download a file with everybody in it, and no test looks."
+  },
+  {
+   "key": "S8-38",
+   "folder": "S8",
+   "title": "Negative parts keep their minus amount in the PDF and the CSV",
+   "refs": "SV-13761, S8-R14, S8-R15, S4-R18",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have technicians \"TP-S8-38 Ana\", \"TP-S8-38 Ben\": active staff members at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-38 Customer\".",
+    "Have work order 1 for \"TP-S8-38 Customer\" at this location with a first approved line, \"TP-S8-38 Line 1\": Estimated time 1.00 hours, no labor, and one $100.00 part with a $117.61 discount on it (the part's three-dot menu → Add Part Fee / Discount), so its parts net -$17.61 (100.00 - 117.61).",
+    "Work order 1 also has a second approved line, \"TP-S8-38 Line 2\", assigned to TP-S8-38 Ben: Estimated time 1.00 hours, labor $100.00 and no parts. Nobody clocks into it. It keeps the whole work order above $0.00.",
+    "TP-S8-38 Ana clocked into \"TP-S8-38 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "Both lines are marked Complete today.",
+    "Work order 1 is invoiced today (status Invoiced)."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Invoiced tab.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Open the downloaded file in a plain text editor (for example Notepad or TextEdit).",
+    "Go back to the report.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (PDF)\".",
+    "Open the downloaded PDF."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Invoiced tab shows.",
+     "On the TP-S8-38 Ana row Parts Invoiced and Subtotal both read (-$17.61)."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "On the TP-S8-38 Ana row Parts Invoiced and Subtotal both read -17.61, with no \"$\" and no brackets."
+    ],
+    [
+     "The report shows."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A PDF downloads."
+    ],
+    [
+     "On the TP-S8-38 Ana row Parts Invoiced and Subtotal both read (-$17.61), as on screen."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-31",
+   "why": "Negative money is checked on screen only, never in a downloaded file."
+  },
+  {
+   "key": "S8-39",
+   "folder": "S8",
+   "title": "With Subtotal hidden the PDF shows Parts Earned in bold",
+   "refs": "SV-13761, S8-R14, S7-R7",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S8-39 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-39 Customer\".",
+    "Have work order 1 for \"TP-S8-39 Customer\" at this location with one approved line, \"TP-S8-39 Line 1\": Estimated time 1.00 hours, labor $100.00 and parts $50.00.",
+    "TP-S8-39 Ana clocked into \"TP-S8-39 Line 1\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S8-39 Line 1\" is marked Complete today."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click Column Selection.",
+    "Turn off Subtotal.",
+    "Press Escape to close the panel.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (PDF)\".",
+    "Open the downloaded file."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Column Selection list opens."
+    ],
+    [
+     "Subtotal disappears. Parts Earned is the last column, in bold."
+    ],
+    [
+     "The list closes."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A PDF downloads."
+    ],
+    [
+     "There is no Subtotal column.",
+     "On the \"TP-S8-39 Line 1\" row Parts Earned $50.00 is bold and Labor Earned $100.00 is not.",
+     "The Parts Earned header and its figure in the Totals row are bold."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-32",
+   "why": "Every PDF test has Subtotal as the bold column. With Subtotal off, Parts Earned takes its place."
+  },
+  {
+   "key": "S8-40",
+   "folder": "S8",
+   "title": "A download that fails says so and works again afterwards",
+   "refs": "SV-13761, EH-S8",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S8-40 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S8-40 Customer\".",
+    "Have work order 1 for \"TP-S8-40 Customer\" at this location with one approved line, \"TP-S8-40 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S8-40 Line 1\" is assigned to TP-S8-40 Ana, nobody clocked it, and it is marked Complete today.",
+    "Be ready to turn off your computer's internet connection (for example the Wi-Fi switch)."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the three dots at the top right of the report.",
+    "Turn off your internet connection.",
+    "Click \"Download Summary (CSV)\".",
+    "Turn the internet connection on again.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\"."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab.",
+     "TP-S8-40 Ana has a row."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "The connection is off."
+    ],
+    [
+     "No file downloads. An error toast shows \"This report is too large to export. Narrow the date range or filters, then try again.\" and fades after about 5 seconds."
+    ],
+    [
+     "The connection is back."
+    ],
+    [
+     "The menu opens. \"Download Summary (CSV)\" shows no spinner."
+    ],
+    [
+     "A CSV downloads. A toast shows \"Success\" with \"Data exported successfully.\""
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-33, G-07",
+   "why": "No test makes a download fail, so a failure without any message would go unseen."
+  },
+  {
+   "key": "S8-41",
+   "folder": "S8",
+   "title": "A customer name that looks like a formula shows as text in the CSV",
+   "refs": "SV-13761, Tech plan v11 section 9",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Have a technician \"TP-S8-41 Ana\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"=2+3\".",
+    "Have a customer named \"=1+1 TP-S8-41\".",
+    "Have work order 1 for \"=2+3\" at this location with one approved line, \"TP-S8-41 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "Have work order 2 for \"=1+1 TP-S8-41\" at this location with one approved line, \"TP-S8-41 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "Both lines are assigned to TP-S8-41 Ana, nobody clocked them, and both are marked Complete today."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Expanded View (CSV)\".",
+    "Open the downloaded file in a spreadsheet app (for example Excel or Google Sheets)."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The menu opens."
+    ],
+    [
+     "A CSV downloads."
+    ],
+    [
+     "The Customer cell of \"TP-S8-41 Line 1\" shows the text =2+3, not 5. An added ' in front of the text is fine.",
+     "The Customer cell of \"TP-S8-41 Line 2\" shows the text =1+1 TP-S8-41, not an error. An added ' in front of the text is fine."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: HOLD - waiting on the PO (question 46)"
+   ],
+   "pics": [],
+   "finding": "E-34",
+   "why": "A name that starts with \"=\" can run as a formula when the file is opened. The technical plan promises protection; the PRD does not mention it."
+  },
+  {
+   "key": "S8-42",
+   "folder": "S8",
+   "title": "A download right after a tab change has the new tab's figures",
+   "refs": "SV-13761, S8-R3, S9-R7",
+   "pre": [
+    "Sign in as a user whose role has 'Page Access → Reports', at the test location.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Make sure Technician Production was last left on the Completed tab, sorted by Technician A to Z, with Column Selection on its default (Jobs and Billed Labor Rate off, every other column on).",
+    "Use a location with about a year of finished and invoiced work, so a tab change takes a moment to load, and where last year's Subtotal is not the same on Completed and on Invoiced.",
+    "Do steps 6 to 8 quickly, one right after the other."
+   ],
+   "steps": [
+    "Click Reports in the top menu.",
+    "Click Technician Production in the Performance group.",
+    "Click the Date chip.",
+    "Click \"Last year\".",
+    "Press Escape to close the panel.",
+    "Click the Invoiced tab.",
+    "Click the three dots at the top right of the report.",
+    "Click \"Download Summary (CSV)\".",
+    "Wait until the Invoiced figures show.",
+    "Open the downloaded file in a plain text editor (for example Notepad or TextEdit)."
+   ],
+   "exp": [
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "The \"Technician Production\" report opens on the Completed tab."
+    ],
+    [
+     "The Date panel opens."
+    ],
+    [
+     "The report shows last year."
+    ],
+    [
+     "The panel closes. Note the Subtotal in the Totals row: this is the Completed figure."
+    ],
+    [
+     "The Invoiced tab is selected. The old rows may still show."
+    ],
+    [
+     "The menu opens. If it cannot be opened yet, keep clicking until it opens."
+    ],
+    [
+     "One CSV downloads, at once or after the Invoiced figures have loaded."
+    ],
+    [
+     "The money columns read \"Labor Invoiced\" and \"Parts Invoiced\". Note the Subtotal in the Totals row: this is the Invoiced figure."
+    ],
+    [
+     "The header reads \"Tab: Invoiced\" and the money columns read \"Labor Invoiced\" and \"Parts Invoiced\".",
+     "Subtotal in the Totals row is the Invoiced figure you noted, not the Completed one."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-35, G-09",
+   "why": "The old rows stay on screen while the new tab loads. A download in that moment could carry one tab's name and the other tab's figures."
+  },
+  {
+   "key": "S11-31",
+   "folder": "S11",
+   "title": "The My Timesheets card counts only the location you are signed in to",
+   "refs": "SV-14146, S11-R3, S11-R6, S11-R7, S11-R13",
+   "pre": [
+    "Sign in as \"TP-S11-31 Ana\", a technician at two locations, TP-S11-31 Location-A and TP-S11-31 Location-B, whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-31 Customer\".",
+    "Have work order 1 for \"TP-S11-31 Customer\" at TP-S11-31 Location-A with one approved line, \"TP-S11-31 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+    "Have work order 2 for \"TP-S11-31 Customer\" at TP-S11-31 Location-B with one approved line, \"TP-S11-31 Line 2\": Estimated time 5.00 hours, labor $500.00 and no parts, Tech time 4.00 hours.",
+    "TP-S11-31 Ana clocked into \"TP-S11-31 Line 1\" for exactly 1.00 hour and into \"TP-S11-31 Line 2\" for exactly 3.00 hours today (Reports → Timesheet Activities → New, at each line's own location, with Start and End exactly that long apart, the two records not overlapping).",
+    "Both lines are marked Complete today and both work orders are invoiced today (status Invoiced).",
+    "TP-S11-31 Ana has no other clocked work this month.",
+    "Make sure TP-S11-31 Location-A is the active location."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\".",
+    "Click your name at the top right.",
+    "Click the button under \"Change Location:\".",
+    "Click TP-S11-31 Location-B.",
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours on the card and in the Totals row read 1.00.",
+     "Completed Hours and Invoiced Hours each read Tech Time 1.50 and Estimated Time 2.00."
+    ],
+    [
+     "The profile menu opens."
+    ],
+    [
+     "The list of locations opens."
+    ],
+    [
+     "Work Orders opens at TP-S11-31 Location-B."
+    ],
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens. The figures of TP-S11-31 Location-A do not show."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours on the card and in the Totals row read 3.00.",
+     "Completed Hours and Invoiced Hours each read Tech Time 4.00 and Estimated Time 5.00."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-36, G-08",
+   "why": "No test has work at a second location, so a card that adds up both locations would pass everything."
+  },
+  {
+   "key": "S11-32",
+   "folder": "S11",
+   "title": "The card counts clocked, completed and invoiced work each on its own day",
+   "refs": "SV-14146, S11-R3, S11-R6, S11-R7",
+   "pre": [
+    "Sign in as \"TP-S11-32 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Prepare this case over two days and run it on the second day.",
+    "Have a customer named \"TP-S11-32 Customer\".",
+    "Have work order 1 for \"TP-S11-32 Customer\" at this location with one approved line, \"TP-S11-32 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "TP-S11-32 Ana clocked into \"TP-S11-32 Line 1\" for exactly 2.25 hours yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "\"TP-S11-32 Line 1\" is marked Complete today. Work order 1 is not invoiced.",
+    "Have work order 2 for \"TP-S11-32 Customer\" at this location with one approved line, \"TP-S11-32 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "\"TP-S11-32 Line 2\" is assigned to TP-S11-32 Ana, nobody clocked it, and it was marked Complete yesterday.",
+    "Work order 2 is invoiced today (status Invoiced).",
+    "TP-S11-32 Ana has no other work yesterday or today."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"Today\".",
+    "Click the Date Range chip.",
+    "Click \"Yesterday\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours reads 0.00.",
+     "Estimated Time reads 2.00 under Completed Hours (\"TP-S11-32 Line 1\") and 1.00 under Invoiced Hours (\"TP-S11-32 Line 2\")."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours reads 2.25.",
+     "Estimated Time reads 1.00 under Completed Hours (\"TP-S11-32 Line 2\") and 0.00 under Invoiced Hours."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-37",
+   "why": "In every other test the clocking, the Complete mark and the invoice fall on the same day, so a card that uses the wrong date would pass."
+  },
+  {
+   "key": "S11-33",
+   "folder": "S11",
+   "title": "The card counts lines assigned to the technician that nobody clocked",
+   "refs": "SV-14146, S11-R6, S11-E2, S4-R2",
+   "pre": [
+    "Sign in as \"TP-S11-33 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a technician \"TP-S11-33 Ben\": active staff member at this location with Time Clock on.",
+    "Have a customer named \"TP-S11-33 Customer\".",
+    "Have work order 1 for \"TP-S11-33 Customer\" at this location with one approved line, \"TP-S11-33 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "\"TP-S11-33 Line 1\" is assigned to TP-S11-33 Ana, nobody clocked it, and it is marked Complete today. Work order 1 is not invoiced.",
+    "Have work order 2 for \"TP-S11-33 Customer\" at this location with one approved line, \"TP-S11-33 Line 2\": Estimated time 3.00 hours, labor $300.00 and no parts.",
+    "\"TP-S11-33 Line 2\" is assigned to TP-S11-33 Ana and TP-S11-33 Ben, nobody clocked it, and it is marked Complete today.",
+    "Work order 2 is invoiced today (status Invoiced).",
+    "TP-S11-33 Ana has no other work today."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"Today\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours reads 0.00.",
+     "Estimated Time reads 3.50 under Completed Hours (2.00 + half of 3.00) and 1.50 under Invoiced Hours (half of 3.00)."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-38",
+   "why": "A finished line nobody clocked goes to the technicians assigned to it, shared evenly. No test checks that on the card."
+  },
+  {
+   "key": "S11-34",
+   "folder": "S11",
+   "title": "A clock running since yesterday counts only today's hours for Today",
+   "refs": "SV-14146, S11-R5, S11-R4, S11-E1b",
+   "pre": [
+    "Sign in as \"TP-S11-34 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Prepare this case the evening before you run it.",
+    "Have a customer named \"TP-S11-34 Customer\".",
+    "Have work order 1 for \"TP-S11-34 Customer\" at this location with one approved line, \"TP-S11-34 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts.",
+    "TP-S11-34 Ana clocked into \"TP-S11-34 Line 1\" yesterday at about 6:00 PM with Clock In in the top bar and has not clocked out. Run the test the next morning, less than 24 hours after that.",
+    "TP-S11-34 Ana has no other clock record yesterday or today."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"Today\".",
+    "Click the Date Range chip.",
+    "Click \"Yesterday\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours on the card reads the time since midnight (for example about 9.00 at 9:00 AM), not the whole time since the clock-in (about 15.00).",
+     "WO Hours and Total Hours in the Totals row read the same as the card."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours on the card and in the Totals row read about 6.00 (6:00 PM to midnight)."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-39",
+   "why": "A clock left running over midnight is checked for its row only. The card and the Totals row must count just the hours inside the dates picked."
+  },
+  {
+   "key": "S11-35",
+   "folder": "S11",
+   "title": "The day changes at the location's midnight, not the computer's",
+   "refs": "SV-14146, S11-R5a, S11-R5",
+   "pre": [
+    "Sign in as \"TP-S11-35 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a customer named \"TP-S11-35 Customer\".",
+    "Have work order 1 for \"TP-S11-35 Customer\" at this location with one approved line, \"TP-S11-35 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "With the computer's time zone set to the location's, TP-S11-35 Ana was given one clock record on \"TP-S11-35 Line 1\" from yesterday 11:00 PM to today 1:00 AM, 2.00 hours in all (Reports → Timesheet Activities → New, with this Start and End).",
+    "TP-S11-35 Ana has no other clock record yesterday or today.",
+    "After that, the computer's time zone was set about 5 hours ahead of the location's, and the browser was closed and opened again. Set the time zone back when the test is done.",
+    "Run the test at a time when the computer and the location have the same date."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"Today\".",
+    "Click the Date Range chip.",
+    "Click \"Yesterday\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours on the card and in the Totals row read 1.00, not 2.00: only the hour after midnight at the location."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "WO Hours on the card and in the Totals row read 1.00: only the hour before midnight at the location."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-40",
+   "why": "Technicians and testers often use a computer in another time zone. No test does, so a page that uses the midnight of the computer would pass."
+  },
+  {
+   "key": "S11-36",
+   "folder": "S11",
+   "title": "My Timesheets and Timesheet Activities give the same totals",
+   "refs": "SV-14146, S11-R5, S11-E1, KD-MTS-TOTALS",
+   "pre": [
+    "Sign in as \"TP-S11-36 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Page Access → Reports', 'Timesheets → View' and 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Prepare this case over two days of the same month.",
+    "Have a customer named \"TP-S11-36 Customer\".",
+    "Have work order 1 for \"TP-S11-36 Customer\" at this location with one approved line, \"TP-S11-36 Line 1\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "Have work order 2 for \"TP-S11-36 Customer\" at this location with one approved line, \"TP-S11-36 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts.",
+    "TP-S11-36 Ana clocked into \"TP-S11-36 Line 1\" for exactly 2.25 hours yesterday (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "After that, TP-S11-36 Ana clocked into \"TP-S11-36 Line 2\" yesterday with Clock In in the top bar, and clocked out today with Clock Out in the top bar, at least 24 hours after clocking in. Nobody edited that record.",
+    "TP-S11-36 Ana also has exactly 1.00 hour of internal time today, after that clock-out (Reports → Timesheet Activities → New, with a department and no work order).",
+    "TP-S11-36 Ana has no other clock record this month."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\".",
+    "Click Reports in the top menu.",
+    "Click Timesheet Activities.",
+    "Click the Date Range chip.",
+    "Click \"This month\".",
+    "Click the \"Filter by Staff\" chip.",
+    "Click TP-S11-36 Ana."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The Totals row reads WO Hours 2.25, Internal Hours 1.00 and Total Hours 3.25 (2.25 + 1.00). The forgotten hours are left out.",
+     "WO Hours on the card reads 2.25."
+    ],
+    [
+     "The Reports menu opens."
+    ],
+    [
+     "Timesheet Activities opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The table shows this month."
+    ],
+    [
+     "The staff list opens."
+    ],
+    [
+     "The table lists only TP-S11-36 Ana's records.",
+     "The Totals row reads the same as on My Timesheets: WO Hours 2.25, Internal Hours 1.00 and Total Hours 3.25 (2.25 + 1.00). The forgotten hours are left out."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-41",
+   "why": "The Product Owner changed the My Timesheets totals so that both pages give the same hours. No test puts the two side by side."
+  },
+  {
+   "key": "S11-37",
+   "folder": "S11",
+   "title": "The next user on the same computer sees only their own figures",
+   "refs": "SV-14146, S11-R13, S11-R15",
+   "pre": [
+    "Sign in as \"TP-S11-37 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Have a second technician \"TP-S11-37 Ben\" at this location, whose staff record has Time Clock on, whose role has 'Work orders → View mode → Tech view'. Have that sign-in ready.",
+    "Have a customer named \"TP-S11-37 Customer\".",
+    "Have work order 1 for \"TP-S11-37 Customer\" at this location with one approved line, \"TP-S11-37 Line 1\": Estimated time 2.00 hours, labor $200.00 and no parts, Tech time 1.50 hours.",
+    "TP-S11-37 Ana clocked into \"TP-S11-37 Line 1\" for exactly 2.25 hours today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "Have work order 2 for \"TP-S11-37 Customer\" at this location with one approved line, \"TP-S11-37 Line 2\": Estimated time 1.00 hours, labor $100.00 and no parts, Tech time 0.75 hours.",
+    "TP-S11-37 Ben clocked into \"TP-S11-37 Line 2\" for exactly 1.00 hour today (Reports → Timesheet Activities → New, with Start and End exactly that long apart).",
+    "Both lines are marked Complete today."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click your name at the top right.",
+    "Click Logout.",
+    "Sign in as TP-S11-37 Ben in the same browser, within 30 seconds.",
+    "Click your name at the top right.",
+    "Click My Timesheets."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "WO Hours reads 2.25. Completed Hours reads Tech Time 1.50 and Estimated Time 2.00."
+    ],
+    [
+     "The profile menu opens."
+    ],
+    [
+     "The sign-in page shows."
+    ],
+    [
+     "ShopView opens for TP-S11-37 Ben."
+    ],
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens for TP-S11-37 Ben. WO Hours reads 1.00. Completed Hours has one row, Tech Time, reading 0.75.",
+     "The figures of TP-S11-37 Ana (2.25, 1.50 and 2.00) and an \"Estimated Time\" row never show, not even for a moment."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "E-42",
+   "why": "Shop computers are shared. No test signs in a second person in the same browser right after the first."
+  },
+  {
+   "key": "S11-38",
+   "folder": "S11",
+   "title": "A forgotten internal clock-in is left out of the Totals row",
+   "refs": "SV-14146, S11-E1, S11-E1a, S11-R5",
+   "pre": [
+    "Sign in as \"TP-S11-38 Ana\", a technician at this location whose staff record has Time Clock on, whose role has 'Work orders → View mode → Full View'.",
+    "Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.",
+    "Set your computer's time zone to the location's time zone. Every day named below is the location's own date.",
+    "Prepare this case over two days of the same month.",
+    "TP-S11-38 Ana has exactly 1.00 hour of internal time yesterday (Reports → Timesheet Activities → New, with a department and no work order).",
+    "After that, TP-S11-38 Ana clocked in on a department yesterday with Clock In in the top bar and has not clocked out. Run the test more than 24 hours after that clock-in.",
+    "TP-S11-38 Ana has no other clock record this month."
+   ],
+   "steps": [
+    "Click your name at the top right.",
+    "Click My Timesheets.",
+    "Click the Date Range chip.",
+    "Click \"This month\"."
+   ],
+   "exp": [
+    [
+     "The profile menu opens."
+    ],
+    [
+     "My Timesheets opens."
+    ],
+    [
+     "The Date Range panel opens."
+    ],
+    [
+     "The clock-in that is still open is listed with the \"Forgotten\" tag. Its hours are struck through, with \"Not counted\" under them.",
+     "The Totals row reads WO Hours 0.00, Internal Hours 1.00 and Total Hours 1.00: the forgotten hours are left out."
+    ]
+   ],
+   "tail": [
+    "",
+    "AUTOMATION: READY"
+   ],
+   "pics": [],
+   "finding": "G-17",
+   "why": "Every forgotten clock-in in our tests is on a work order. A forgotten internal one could have been added to the Totals row unseen."
+  }
+ ],
+ "REJECTED": [
+  {
+   "finding": "G-16, part about 10006399 (S11-04)",
+   "reason": "No change: 10006397 now reads Internal Hours and Total Hours against known figures. 10006399 is about rows that load later, and 60 typed records with a known sum would only make it harder to set up."
+  },
+  {
+   "finding": "E-26, setup line \"Use a location where no other line was marked Complete this month\"",
+   "reason": "Left out of S8-33: a shared test site has no such location. The result now asks for the order of the names, which holds with other technicians in the list."
+  },
+  {
+   "finding": "E-33, setup with a year of data and the internet cut during the spinner",
+   "reason": "Replaced by the way in G-07 (internet off before the click): same message, no race against the clock."
+  }
+ ],
+ "NOTES": [
+  {
+   "id": 10008169,
+   "finding": "E-01",
+   "kind": "content",
+   "for_": "W3 owns the other parts of this test",
+   "step": "16. Open the downloaded file. (last step)",
+   "old": "The TP-S5-50 Ana row has Labor Earned $100.00.",
+   "new": "The TP-S5-50 Ana row has Labor Earned 100.00, or 100 in a spreadsheet app (a plain number, no \"$\").",
+   "why": "A CSV holds plain numbers, so the old \"$100.00\" would have failed a correct file."
+  },
+  {
+   "ids": [
+    10008089
+   ],
+   "about": "D-104 speaks of one \"Forgotten\" clock-in and one row, the same point as E-13: a clock-in of 24 hours or more, clocked out, has two rows. Not in my list, not drafted."
+  },
+  {
+   "ids": [
+    10006378
+   ],
+   "about": "The line \"RUN THIS TEST AT THE END ...\" was a bold paragraph above the list. fx.dump puts the list first, so it is now the first item of the list (not bold). The paragraph \"What the data is\" and its list stay below, unchanged."
+  }
+ ]
+}
