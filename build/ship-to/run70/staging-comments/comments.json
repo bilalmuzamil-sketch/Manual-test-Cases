@@ -1,0 +1,164 @@
+{
+ "SV-14833": {
+  "build": "v26.52.3-3745d95",
+  "n": 2,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Work order that ships to the Kelowna Yard: in the open Ship To list the Kelowna Yard is the highlighted row and has the check mark. The first row is not highlighted. (Picture 1)",
+   "Enter pressed in the open list: nothing changes. Ship To still reads Kelowna Yard after a reload, and the tax and total stay the same. (Picture 2)"
+  ]
+ },
+ "SV-14834": {
+  "build": "v26.52.3-3745d95",
+  "n": 2,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Edit Asset: Ship To comes right after Licence Plate and Color, and Notes comes after it. (Picture 1)",
+   "New Asset: the same. (Picture 2)"
+  ]
+ },
+ "SV-14835": {
+  "build": "v26.52.3-3745d95",
+  "n": 2,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Ship To window on the customer page: the check mark is at the left of the chosen address, and only the pencil is at the right. (Picture 1)",
+   "Edit Customer: the same. (Picture 2)"
+  ]
+ },
+ "SV-14836": {
+  "build": "v26.52.3-3745d95",
+  "n": 3,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Ship To window on the customer page: the help line is grey. (Picture 1)",
+   "Edit Asset: the help line under Ship To is grey. (Picture 2)",
+   "New Asset: the help line under Ship To is grey, the same grey as in Edit Asset. (Picture 3)"
+  ]
+ },
+ "SV-14837": {
+  "build": "v26.52.3-3745d95",
+  "n": 1,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Older invoice layout, printed with a customer, a payer and a remit address: the Ship To banner is inside a full-width box with a thin grey border. (Picture 1)"
+  ]
+ },
+ "SV-14838": {
+  "build": "v26.52.3-3745d95",
+  "n": 2,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Add Address, a name typed that another customer uses: the heading reads \"FROM OTHER CUSTOMERS\" in capital letters. (Picture 1)",
+   "The customer names in the suggestions are bold. (Picture 1)",
+   "After a suggestion is picked, the customer name in the \"Copied from\" line is bold. (Picture 2)"
+  ]
+ },
+ "SV-14840": {
+  "build": "v26.52.3-3745d95",
+  "n": 2,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Dark mode, Ship To list of a work order: the second lines (city and tax) are light grey and easy to read. (Picture 1)",
+   "The pencils are light grey. (Picture 1)",
+   "Dark mode, Ship To list in Edit Asset: the second lines are light grey there too. (Picture 2)"
+  ]
+ },
+ "SV-14843": {
+  "build": "v26.52.3-b750e6c",
+  "n": 3,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Edit Customer: Suite 200 can be saved beside Suite 100 of the same building, and both are in the Ship To list. (Picture 1)",
+   "Work order: a one-off address in Suite 200 is saved and picked, beside the saved Suite 100. (Picture 2)",
+   "The same suite typed again, in other capitals and with other spaces, is still refused: \"Already saved as … Suite 100\". (Picture 3)"
+  ]
+ },
+ "SV-14844": {
+  "build": "v26.52.3-b750e6c",
+  "n": 5,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Add Address: when another tax is picked, the grey \"Used before\" line shows under Taxes. (Picture 1)",
+   "Edit Address: the grey line shows here too, and the saved \"Default Tax Settings\" is kept. (Picture 2)",
+   "Add Address: when the tax that the grey line names is picked, the line goes away, at the same street and at another street of the same postal code. (Pictures 3 and 4)",
+   "Edit Address of an address that already has that tax: no grey line shows. (Picture 5)"
+  ]
+ },
+ "SV-14845": {
+  "build": "v26.52.3-b750e6c",
+  "n": 7,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Work order, the Ship To change could not be saved: the first click on Create Invoice makes no invoice and shows \"Invoice not created. The Ship To change could not be saved.\" (Picture 1)",
+   "Part sale: the same message on the first click. (Picture 2)",
+   "No internet, work order and part sale: Create Invoice makes no invoice and shows \"Invoice not created. The Ship To change is waiting for a connection.\" (Pictures 3 and 4)",
+   "When the internet is back, the next click makes the invoice with the new Ship To and its tax. (Picture 5)",
+   "After \"could not be saved\", the message does not show again: the next click on Create Invoice makes the invoice with the Ship To the field shows. (Picture 6)",
+   "\"Discount exceeds subtotal\" window: the message shows here too, and the next Create Invoice and Continue makes the invoice. (Picture 7)"
+  ]
+ },
+ "SV-14863": {
+  "build": "v26.52.3-3745d95",
+  "n": 3,
+  "intro": "The fix also works on Staging. The change itself was saved every time.",
+  "checks": [
+   "Ship To: pick an address and open the asset at once. Done 3 times, no red \"Not found\". (Picture 1)",
+   "Bill To: the same, done 3 times, no red \"Not found\". (Picture 2)",
+   "Double-click an address in the Ship To list, so that the asset opens: done 3 times, no red message. (Picture 3)"
+  ]
+ },
+ "SV-14859": {
+  "build": "v26.52.3-3745d95",
+  "n": 4,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Work order: a long Ship To name on the Customer card ends in \"…\", and resting the mouse on it shows the full name. (Picture 1)",
+   "Part sale: the same. (Picture 2)",
+   "Invoiced work order: the same, and the box also says why the Ship To cannot change. (Picture 3)",
+   "Phone, a user who can only view the work order: the name ends in \"…\", and a tap shows the full name. (Picture 4)"
+  ]
+ },
+ "SV-14861": {
+  "build": "v26.52.3-b750e6c (checks 1 and 2) and v26.52.3-3745d95 (check 3)",
+  "n": 5,
+  "intro": "The fix also works on Staging. In each case another user saved first.",
+  "checks": [
+   "Same name: \"Name already used\" shows once and the window stays open. After renaming the address, Save works and both addresses are in the list. (Pictures 1 and 2)",
+   "Same street: \"Already saved as …\" shows once and the window stays open. After correcting the street, Save works and both addresses are in the list. (Pictures 3 and 4)",
+   "Same name, the refused address deleted and added again with another name: Save works and both addresses are in the list. (Picture 5)"
+  ]
+ },
+ "SV-14862": {
+  "build": "v26.52.3-b750e6c (check 1) and v26.52.3-3745d95 (checks 2 and 3)",
+  "n": 4,
+  "intro": "The fix also works on Staging: one refused save shows one red message. For checks 2 and 3 the refusal was made in the test browser, because the app does not give these reasons on request.",
+  "checks": [
+   "Edit Asset, another user saved the same Ship To name first: one message, \"Name already used\", and the window stays open. (Picture 1)",
+   "Edit Asset and New Asset, other reasons for a refusal (another wrong value, a conflict, too many requests, a server error, no connection): one message each time. (Pictures 2 and 3)",
+   "A value that is not valid: the one message \"Failed to save asset.\" still shows. (Picture 4)"
+  ]
+ },
+ "SV-14839": {
+  "build": "v26.52.3-3745d95",
+  "n": 2,
+  "intro": "The fix also works on Staging.",
+  "checks": [
+   "Older layout, credit memo CM-5056: Ship To prints beside Credit To and starts at the left of its column. (Picture 1)",
+   "Older layout, invoices printed together: Ship To prints beside Bill To and starts at the left of its column. (Picture 2)"
+  ]
+ },
+ "SV-15020": {
+  "build": "v26.52.3-3745d95",
+  "n": 7,
+  "intro": "The fix also works on Staging: the phone number in the Ship To banner is no longer cut in two.",
+  "checks": [
+   "Work order invoice, long address: the phone number stays in one piece. It moves to a third line, because it does not fit at the end of the second. (Picture 1)",
+   "Work order invoice, short address: everything stays on one line. (Picture 2)",
+   "Older invoice layout, short address: the phone number stays in one piece, on the second line. (Picture 3)",
+   "Older invoice layout, long address: the phone number stays in one piece. (Picture 4)",
+   "Part sale invoice, both layouts, long address: the phone number stays in one piece. (Pictures 5 and 6)",
+   "Invoices printed together, long and short address: the phone number stays in one piece. The picture shows the long one. (Picture 7)"
+  ]
+ }
+}

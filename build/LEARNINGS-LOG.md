@@ -846,3 +846,11 @@
 **Tags:** #ship-to #invoice #print #banner #remit-to #locations
 - **The Ship To banner on the newer invoice layout prints only with Customer + Bill To + Remit Payment To**: the location's "Remit To" must be another location, not "To this address" (Heavy Duty yes, Lethbridge no). The legacy layout prints the banner with Bill To alone. Read-only look at the field: `tests/121-remit-to-field.spec.ts`.
 - A printed-invoice test that expects "Remit Payment To" or the banner needs a set-up line about that field (asked as W79).
+
+## L1000 — 2026-12-28 — After Staging testing every fixed ticket gets its own Staging result, not only the test's run
+**Tags:** #jira #comments #staging #tickets #ship-to #evidence
+- QA lead, 28 Dec: *"the tickets related to those tests are not showing the results from your testig on staging"*. The tickets had only the comment from the test site. So when a feature is tested on Staging: every ticket that was passed on the test site gets a second "→ QA Status: Passed" comment with the Staging link, build, date, the same checks and new pictures. Status, label and fields stay as they are (they are already past QA Complete).
+- Tools: `build/ship-to/run70/staging-comments/`: `raw.py` (sheets of the raw step pictures), `pics.json` + `pics.py` (one clear mark per check), `comments.json` + `post.py` (comment gate, his own Jira key, every picture opened, ledger). 16 tickets, comments 84941 to 84956.
+- Checks no test of the run covers had their own specs (43, 56, 57, 60, 62, 67, 68, 71, 123, cases 98): run those on Staging too, else the comment claims less than the first one.
+- Two false signs: a red message stays on screen for 10 s, so the next try seems to show two (run that row alone: `ROWS=no-connection` in spec 67); a PDF picture in /tmp can be an old one from the test site: look at the location name on it before using it.
+
