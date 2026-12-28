@@ -2,6 +2,7 @@
 import glob,json,os,sys
 S='/home/user/Manual-test-Cases/build/ship-to/';t0=float(open('/tmp/claude-0/shipto/r29.start').read());L=json.load(open(S+'stg/run-lists.json'));W=sum((L.get(a,[a]) for a in sys.argv[1:]),[]);b={}
 for f in glob.glob('/tmp/claude-0/out/st-*/*/result.json'):
+    if '/st-g91' in f or '/st-g92' in f: continue   # the control runs with one wrong letter on purpose
     m=os.path.getmtime(f)
     if m>t0:
         j=json.load(open(f))
