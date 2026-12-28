@@ -3,8 +3,9 @@
 ## 28 Dec 2026, 04:50 UTC: repeat run on Staging v26.52.3-b750e6c before the release of 29 Dec (his question: ready to ship tomorrow?)
 - Main list (365): 350 as on 26 Dec; the other 15 run again: site slow under 6 lanes, credits of 26 Dec used up, special methods (ST_OLDWAY, spare location, second organization signed in again with tests/11 without PHASE).
 - 05:40 UTC: main 365 + solo 10 complete, nothing new. SV-15020 on Staging (v26.52.3-3745d95): 10005732 Passed (123301), 10005730 waits for W79. QuickBooks sign-in 05:07, Canada read, US being read.
-- 06:55 UTC: STAGING SIGN-IN ENDED 06:40 UTC (W81 asked). When a new one is saved in /tmp/qa-cookies/staging-sso.txt: `bash build/ship-to/stg/repeat-1228/rest28.sh` (ends "REST28 DONE"): 10005730 + 10005936 alone (then post hand/stg-10005730.json with the new pictures), 10008140, 10005872, 10005899, ten extra tests, 10005769, address suggestions, portal, eight before/after checks.
-- Done: main 365 + solo 10, design 73 of 75, late tests 20 of 21, QuickBooks all records of both companies match (tax, total, address); Las Goku settings put back; 16 tickets have a Staging comment (L1000). QuickBooks tax report split (10005767/68, 10007835, 10007902) not repeated, their invoices match.
+- **FINISHED 28 Dec 08:15 UTC.** Run 70: 521 Passed, 4 Skipped (retired), nothing else. Repeat run on v26.52.3-3745d95 complete: main 365 + solo 10, design 75, late tests 21, address suggestions, portal, eight before/after checks, QuickBooks records of both companies, and the tax report before/after for 10005767 (+12 California), 10005768 (+12 No Tax Agency), 10007835 (+5 California), 10007902 (+12 California, needs ST_USRATE="California Dept rate"). Las Goku settings, "Internal Work Orders" and the invoice layout put back.
+- 16 tickets have a Staging comment (L1000) and are Ready for Production (his yes, 28 Dec 07:15 UTC); all stories Ready for Production. Hourly page refresh deleted (trig_01MCN87AceRn4uh6SCwyT9pZ).
+- Open: Wed 30 Dec, the list of ~105 tests with fixed values (IN-FLIGHT row 24).
 
 ## 26 Dec 2026, 22:20 UTC: PAUSED for Technician Production (QA lead: "Ok save the state. We. An come back but in the meantime we need to start running the test cases for the Technician production")
 
