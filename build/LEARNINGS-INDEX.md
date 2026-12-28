@@ -72,6 +72,10 @@ Learned something new? Save it in the same pass: a mistake → `build/LESSONS-RE
 
 ## The app, for steps and set-up
 
+- PO and receiving records by script (PO with no vendor, two invoices with one number saved separately, $0.00 cost job, dollars or cents, what cannot be made) → `build/APP-ACTIONS-PLAYBOOK.md` "PO and receiving records by script" and "Two or more vendor invoices with the same number".
+- Before writing "cannot be made on staging", try the other kind of the record too: a PO without a vendor was refused as an inventory PO but works on a work order (28 Dec 2026) → same section.
+- A fresh staging sign-in that looks expired in scripts: the helper picked up `PHPSESSID=deleted` → `build/APP-ACTIONS-PLAYBOOK.md` "A good staging sign-in that looks expired in scripts".
+
 - Deleting a technician before Technician Production is released also removes them from every line's technician list (shared line: only the others stay stored; screen still shows "Deleted user"; a line only they had shows "Unassigned"). Making such lines by script, and what Complete asks (tech story, then VIN/Serial #) → `build/technician-production/staging-records-2026-12-27/S4-E5b-DRAFTS-AND-QUESTION-34.md` and `make1.mjs`, `make2.mjs`, `make3.mjs`, `del.mjs` there. Work order page address: `/workorders/<id>/lines`.
 - Complete on a work order line asks for VIN/Serial # ("Missing Details") when the unit has none, so give a prepared work order its VIN first: `POST /api/work-orders/change-required-data {work_order_id, data:{vin}}`; the VIN is kept per work order, not per unit (27 Dec 2026) → `build/technician-production/staging-records-2026-12-27/vin.mjs`.
 - A record that must be finished before a release: `make4.mjs` (staff, work order, line, VIN), `finish.mjs` (completes the line on screen), then the delete and `shots.mjs` pictures → `build/technician-production/staging-records-2026-12-27/make4.mjs`. In its test avoid "before the release … pictures" (the Rule 141 check reads that as a comparison) and name the time zone.

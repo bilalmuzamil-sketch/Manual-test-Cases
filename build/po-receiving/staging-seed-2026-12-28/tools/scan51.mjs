@@ -1,0 +1,7 @@
+// read only: work-order POs that are Fulfilled although a line arrived short
+import { login, api, changeLocation } from '/home/user/Manual-test-Cases/build/testing-tools/staging-admin.mjs'; import fs from 'fs';
+const [n,id]=process.argv.slice(2); const out='/tmp/claude-0/s/009377708766/scratchpad/pr28/scan51-'+n+'.json'; const s=(await login('admin')).sessCookie; await changeLocation(s,id);
+const ids=new Map(); for(let p=1;p<200;p++){ const L=(await api(s,'GET',`/api/inventory/deliveries?pagination[page]=${p}&pagination[rowsPerPage]=100`)).body?.data?.collection||[]; for(const x of L) if(x.work_order_number) ids.set(x.order_id,[x.order_number,x.work_order_display_number,x.vendor_name,x.date_received,x.invoice_number]); if(L.length<100) break; }
+const A=[...ids]; const hit=[]; let done=0,bad=0; console.log(n,'orders',A.length);
+await Promise.all([...Array(6)].map(async()=>{ while(A.length){ const [oid,m]=A.shift(); const o=(await api(s,'GET','/api/inventory/orders/'+oid)).body?.data?.order; done++; if(!o){bad++;continue;} if(o.status==='fulfilled'&&(o.items||[]).some(i=>!i.is_core&&Number(i.already_received)<Number(i.quantity_ordered))) { hit.push({oid,m,items:o.items.map(i=>[i.part_number,i.quantity_ordered,i.already_received,i.part_request_id,i.work_order_id])}); } if(done%500===0) fs.writeFileSync(out,JSON.stringify({done,bad,left:A.length,hit},null,1)); } }));
+fs.writeFileSync(out,JSON.stringify({done,bad,left:0,finished:true,hit},null,1)); console.log(n,'done',done,'bad',bad,'hits',hit.length);

@@ -136,3 +136,8 @@ QA lead: "Filter now, update TMS". 150 questions checked: 111 kept (renumbered 1
 - Not written: PR-F5-1-51 (needs a staging record that today's app may refuse to make; Ammar says skip it then). `write_fifth.py --later --apply` writes it.
 - Question page: 127 to 131 added, nobody told Ammar yet. PRD and tech plan differences sheet: the last four open rows (46, 50, 52, 55) settled.
 - **STILL TO DO before the feature reaches staging:** "before" records for C10008113 (PR-S9-62), C10007307 (PR-S13-134), PR-F5-3-30, PR-F5-3-31, PR-F5-5-33, PR-F5-1-51, also PR-INV-062, PR-INV-074, PR-INV-083. Stopped 28 Dec: every saved staging sign-in is expired. Scripts: staging-seed-2026-12-28/tools/.
+
+## Staging "before" records made (28 Dec 2026)
+- Records and pictures: `staging-seed-2026-12-28/SEED-MANIFEST.json`. Six tests updated in TMS by `tms-2026-12-28/write_seed.py` (10008113, 10007307, 10008279, 10008280, 10008356 held, 10007637). The live text is newer than `FIFTH-LIST.json` for these.
+- PR-F5-1-51 is not written: its record cannot be made and no old one exists (Ammar: then skip it).
+- Waiting for the QA lead's yes: `staging-seed-2026-12-28/PROPOSALS.md` (10007646 on work order S2-62724; 10007617 to "Developer or automated checks").

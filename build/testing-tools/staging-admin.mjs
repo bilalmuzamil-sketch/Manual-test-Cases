@@ -25,7 +25,8 @@ export async function login(key = 'admin') {
   const r = await fetch(BASE + '/api/quick-login', { method: 'POST', redirect: 'manual',
     headers: { ...hdrs(baseCookie), 'Content-Type': 'application/json' }, body: JSON.stringify({ key }) });
   const sc = r.headers.get('set-cookie') || '';
-  const m = sc.match(/PHPSESSID=([^;]+)/);
+  // since 28 Dec 2026 staging first sends PHPSESSID=deleted (old domains), then the real one
+  const m = sc.match(/PHPSESSID=(?!deleted)([^;]+)/);
   const j = await r.json();
   // rebuild cookie: replace PHPSESSID with the fresh one, keep cf_clearance & sv_sso_session
   const parts = baseCookie.split('; ').filter(p => !p.startsWith('PHPSESSID='));

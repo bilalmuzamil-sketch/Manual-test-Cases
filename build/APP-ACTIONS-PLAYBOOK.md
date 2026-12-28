@@ -3413,8 +3413,19 @@ Re-measure with `qb_link_map.mjs` before relying on a row older than a week — 
 - Return from a work order: `POST /api/work-orders/part/make-return-request {partId, quantity, returnReason}`; partId is the id in the line's `parts` list, which appears only after the part is received. The return is then on Parts → Returns with its vendor invoice number.
 - Pictures: set `localStorage.location` with `addInitScript` BEFORE the first page opens, and stop if the header does not read the right location; at most three scripted sign-ins at once (four made two fail).
 
+### A good staging sign-in that looks expired in scripts (28 Dec 2026)
+- `quick-login` answers 200 but the next call answers 401: staging now sends `PHPSESSID=deleted` first and the real one last. Take the one that is not "deleted" (`staging-admin.mjs` and `staging-seed-2026-12-28/tools/sv.mjs` do). Truly expired = `quick-login` itself answers 401 "sso_required".
+
+### PO and receiving records by script: what works (staging, 28 Dec 2026)
+- A PO with NO vendor: only on a work order. Make the part request without a vendor, then `perform-request-status-action {action:'order'}`; the list shows "Vendor missing on 1 part". An inventory PO without a vendor is refused. Tool: `build/po-receiving/staging-seed-2026-12-28/tools/mk83.mjs`.
+- Receive a work order's PO with `POST /api/orders/receive-requested-parts` (`receiveMulti`), never `/api/inventory/orders/accept` (answers 500). `sell_price` is in dollars in `make-request` and `change-request`, in CENTS in `receive-requested-parts`.
+- A work order PO cannot be closed as Fulfilled with units still missing (500). A vendor invoice with no receiver cannot be made.
+- An invoiced work order with only a part (no labor, no tax): line from canned line `0e001bd0-a948-4efc-971d-1a29ce84e883`, `lines/change` with `total_labour_time:0, time_estimate:0`, tax off with `POST /api/work-orders/{id}/tax`, contact, VIN, mileage and story, complete the line, `POST /api/invoices/create`. Tool: `f33d.mjs` in the same folder.
+- Vendor Bill file: Reports, "Export Reports" in the left menu, "Vendor Bill"; it lists vendor invoices by invoice date in the location's time zone.
+
 ### Two or more vendor invoices with the same number (proven on staging 25 Dec 2026, v26.52.3-1bd91f7)
-- Today's app refuses a second vendor invoice with a number the vendor already has, on receive and on edit ("There is already invoice with number"). The only way to get several: ONE receipt over several work-order POs of the same vendor with one number; it saves one vendor invoice per PO. Tool: `build/po-receiving/staging-seed-2026-12-25c/tools/s62b.mjs` (`receiveMulti`).
+- Today's app refuses a second vendor invoice with a number the vendor already has, on receive and on edit ("There is already invoice with number"). Way 1 (all first saved together): ONE receipt over several work-order POs of the same vendor with one number; it saves one vendor invoice per PO. Tool: `build/po-receiving/staging-seed-2026-12-25c/tools/s62b.mjs` (`receiveMulti`).
+- Way 2 (each first saved in its OWN receipt, so one is really "the newest", 28 Dec 2026): receive each under its own number, then rename all to the shared number at the same moment, one sign-in session each. The number check runs before the save with no lock. Worked first time, twice. Tool: `build/po-receiving/staging-seed-2026-12-28/tools/samenumber.mjs`.
 - Then set each one's date with `POST /api/inventory/deliveries/change {delivery_id, invoice_number, vendor_id, tax, invoice_date, note}` (snake_case names). Saving again also decides which one is "saved last". Find them with `GET /api/inventory/deliveries?search=`.
 - The date sent shows one day earlier on screen in America/Edmonton (sent 12/25, the list shows Dec 24): write the date the screen shows into the test.
 - `net::ERR_PROXY_CONNECTION_FAILED` in the browser while API calls work: the local bridge has stopped. Run `bash build/testing-tools/ensure_bridge.sh` from the repository's main folder.

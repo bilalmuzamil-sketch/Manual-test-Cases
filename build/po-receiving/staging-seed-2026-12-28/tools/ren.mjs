@@ -1,0 +1,2 @@
+import * as S from './seedlib.mjs'; await S.sess(); const [wo,num,date]=process.argv.slice(2); const d=(await S.deliveries(wo)).find(z=>z.work_order_display_number===wo);
+const r=await S.call('POST','/api/inventory/deliveries/change',{delivery_id:d.id,invoice_number:num,vendor_id:d.vendor_id,tax:Number(d.tax||0),invoice_date:date||d.invoice_date.slice(0,10),note:d.note}); console.log(wo,d.invoice_number,'->',num,r.status,JSON.stringify(r.body).slice(0,150)); console.log(d.vendor_id);

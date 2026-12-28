@@ -1,62 +1,173 @@
 {
- "_about": "PO and Receiving (SV-13714) staging 'before' records, attempt of 28 Dec 2026. NOTHING WAS MADE on staging: every saved staging sign-in is refused, so the run stopped before the first record.",
- "signIn": {
-  "checkedAtUTC": "2026-12-28",
-  "result": "HTTP 401 sso_required (sent back to auth.staging.shopview.com/login)",
-  "tried": [
-   "login helper (its cookie file holds the same value as staging-2026-12-27-sso.txt)",
-   "staging-2026-12-15.txt",
-   "staging-2026-12-21.txt",
-   "staging-2026-12-21-sso.txt",
-   "staging-2026-12-25-sso.txt",
-   "staging-2026-12-25-php.txt",
-   "staging-2026-12-25 sso and php together",
-   "staging-2026-12-27-sso.txt"
-  ],
-  "calls": [
-   "POST /api/quick-login",
-   "GET /api/auth/me/fe-permissions"
-  ]
- },
+ "_about": "PO and Receiving (SV-13714): staging 'before' records and pictures made 28 Dec 2026 at Staging Heavy Duty - 9919, before the feature reached staging. Do not edit, receive or invoice these records before the tests are run.",
  "appVersion": "v26.52.3-11911a6",
- "featureOnStaging": "NOT CONFIRMED ON SCREEN (no sign-in, no picture). The app's public main script has no 'tasks' page among its Parts pages, which points to the feature not being there yet.",
+ "featureOnStaging": "No: there is no 'Tasks' under Supply Chain (_deployment-check/01-parts-left-navigation.png).",
+ "browserTimeZone": "America/Edmonton",
+ "tms": "tms-2026-12-28/write_seed.py (six tests updated 28 Dec 2026)",
  "tests": {
-  "PR-F5-1-51": {
-   "status": "not made - staging sign-in refused; nothing tried",
-   "records": {},
-   "pictures": [],
-   "preconditionChanges": [],
-   "knownFrom22Dec": "staging-seed-2026-12-22/SEED-MANIFEST.md, PR-S15-S20: the Receive screen asks 'Receive As Order Fulfilled' only for a PO with no work order; for a work-order PO the save answered 500 twice and changed nothing. Not rechecked today."
-  },
-  "PR-F5-3-30": {
-   "status": "not made - staging sign-in refused; nothing tried",
-   "records": {},
-   "pictures": [],
-   "preconditionChanges": []
-  },
-  "PR-F5-3-31": {
-   "status": "not made - staging sign-in refused; nothing tried",
-   "records": {},
-   "pictures": [],
-   "preconditionChanges": []
-  },
   "PR-S9-62": {
-   "status": "not made - staging sign-in refused; nothing tried",
-   "records": {},
-   "pictures": [],
-   "preconditionChanges": []
+   "tms": 10008113,
+   "status": "made",
+   "records": [
+    "vendor invoices 96202: PO S2-62698 (F, first saved first, edited last, unpaid), S2-62699 (G, unpaid), S2-62701 (H, paid in full)"
+   ],
+   "ids": {
+    "S9F": {
+     "wo": "650a5540-7481-4aa4-8bce-a7e5d9ef420d",
+     "number": "S2-62698",
+     "vendorId": "fabd29ea-6603-4cf6-8956-2a13d481942f",
+     "line": "64eeec81-ad3a-4911-bb15-56d99f423707",
+     "pr": "d5fd05dc-5a8b-4c2b-a312-2a210fba0940",
+     "cust": "PR-S9-62b Customer F",
+     "ven": "PR-S9-62b Vendor",
+     "orderId": "b621f773-b60b-4349-8508-9e3c0a972cd7",
+     "inv": "96202",
+     "at": "2026-12-28T11:56:25.919Z"
+    },
+    "S9G": {
+     "wo": "dd98d6d8-79f1-47dd-bad5-dfc4d5916105",
+     "number": "S2-62699",
+     "vendorId": "fabd29ea-6603-4cf6-8956-2a13d481942f",
+     "line": "12e55618-6ece-4ee2-985b-769f238dc8b6",
+     "pr": "8f7cf71a-8b6a-45c3-8847-fdf746587393",
+     "cust": "PR-S9-62b Customer G",
+     "ven": "PR-S9-62b Vendor",
+     "orderId": "cccceae7-69a7-4615-94d5-c93f63c8541e",
+     "inv": "96202-G",
+     "at": "2026-12-28T11:57:12.773Z"
+    },
+    "S9H": {
+     "wo": "975fe84f-3e00-4ebb-aab1-3b651eefe3bc",
+     "number": "S2-62701",
+     "vendorId": "fabd29ea-6603-4cf6-8956-2a13d481942f",
+     "line": "fdb14e9d-ee58-4649-8b23-856f644973ed",
+     "pr": "dacfacfb-6dd9-41c8-9c41-bbab9a4e4a7a",
+     "cust": "PR-S9-62b Customer H",
+     "ven": "PR-S9-62b Vendor",
+     "orderId": "2377f7ee-ffff-48d2-b725-d66e65e00501",
+     "inv": "96202-H",
+     "at": "2026-12-28T11:57:57.852Z"
+    }
+   }
   },
   "PR-S13-134": {
-   "status": "not made - staging sign-in refused; nothing tried",
-   "records": {},
-   "pictures": [],
-   "preconditionChanges": []
+   "tms": 10007307,
+   "status": "made",
+   "records": [
+    "vendor invoices PR-S13-134-PRE: PO S2-62702 (Customer A, first saved first, edited last), S2-62703 (Customer B)"
+   ],
+   "ids": {
+    "A": {
+     "wo": "92673946-5444-45b6-8166-a521a76d9327",
+     "number": "S2-62702",
+     "vendorId": "4ae9088b-6978-4420-a3a3-deeeda72aa98",
+     "line": "7d3c8c9f-d8bd-47c4-8865-2161655bf234",
+     "pr": "0413d23d-d1b3-4624-8f28-11cb942b471f",
+     "cust": "PR-S13-134 Customer A",
+     "ven": "PR-S13-134 Vendor",
+     "orderId": "b8ca3fe6-38d5-4c03-875b-8635b9be3c21",
+     "inv": "PR-S13-134-PRE",
+     "at": "2026-12-28T11:56:28.679Z"
+    },
+    "B": {
+     "wo": "904a9f59-7495-4ee6-a6c6-4cbc7f59b34e",
+     "number": "S2-62703",
+     "vendorId": "4ae9088b-6978-4420-a3a3-deeeda72aa98",
+     "line": "389ed7a8-870e-40ee-9474-8db18c299e32",
+     "pr": "1c1207ba-0bc4-43fe-a0c7-1e3a837ca9e8",
+     "cust": "PR-S13-134 Customer B",
+     "ven": "PR-S13-134 Vendor",
+     "orderId": "75511a8a-c4ee-4076-bef0-1932b2f3044b",
+     "inv": "PR-S13-134-PRE-B",
+     "at": "2026-12-28T11:57:35.252Z"
+    }
+   }
+  },
+  "PR-F5-3-30": {
+   "tms": 10008279,
+   "status": "made",
+   "records": [
+    "part PR-F5-3-30-332.34",
+    "work order S2-62704",
+    "vendor invoice PR-F5-3-30-INV"
+   ],
+   "ids": {
+    "F30": {
+     "wo": "a7086210-cd61-4f7a-8778-44d2f576c30a",
+     "number": "S2-62704",
+     "vendorId": "7059d5c6-4dd4-4641-9ad8-1ce08168cc3b",
+     "line": "e39905a3-fada-463a-a28b-24166a4ff502",
+     "pr": "58df8039-e1d8-41c5-b854-a97450102ac5",
+     "cust": "PR-F5-3-30 Customer",
+     "ven": "PR-F5-3-30 Napa",
+     "orderId": "5f2db548-ad6c-467a-b726-fd8cd4eef7fd",
+     "inv": "PR-F5-3-30-INV",
+     "at": "2026-12-28T11:56:33.244Z"
+    }
+   }
+  },
+  "PR-F5-3-31": {
+   "tms": 10008280,
+   "status": "made",
+   "records": [
+    "part PR-F5-3-31-332.34, 5 on hand",
+    "PO I2-1729",
+    "vendor invoice PR-F5-3-31-INV"
+   ]
   },
   "PR-F5-5-33": {
-   "status": "not made - staging sign-in refused; nothing tried",
-   "records": {},
-   "pictures": [],
-   "preconditionChanges": []
+   "tms": 10008356,
+   "status": "made (test held: PRD comment item 59)",
+   "records": [
+    "work order S2-62710, invoiced $40.00, part cost $0.00, vendor invoice PR-F5-5-33-INV2"
+   ],
+   "doNotUse": "S2-62696 / PR-F5-5-33-INV: first try, has labor and tax",
+   "ids": {
+    "F33n": {
+     "wo": "e65e473c-abf5-43aa-be50-067a6e31c005",
+     "number": "S2-62710",
+     "line": "1b651611-3f2d-47d2-b293-6723faff9dda",
+     "pr": "3e997fa2-0d2d-4d1e-9448-ee854cec9b6d",
+     "ordered": 1,
+     "orderId": "0755c449-ed62-44df-991a-d595cb704587",
+     "po": "S-62710",
+     "inv": "PR-F5-5-33-INV2"
+    }
+   }
+  },
+  "PR-INV-074": {
+   "tms": 10007637,
+   "status": "made",
+   "records": [
+    "POs I2-1730 (12/28), I2-1705, I2-1704, I2-1703 (12/21)"
+   ]
+  },
+  "PR-INV-083": {
+   "tms": 10007646,
+   "status": "record and pictures made; test text NOT changed yet (needs the QA lead's yes): draft in PROPOSALS.md",
+   "records": [
+    "work order S2-62724: its PO has no vendor, part PRINV83-FLT, $8.00, not received"
+   ],
+   "control": "The Vendor Bill export of 12/28/2026 (Today) had 17 rows, none for S2-62724; PR-F5-3-31-INV (I2-1729) is on it",
+   "ids": {
+    "INV83": {
+     "wo": "ffe871c8-0e1d-4fb9-9d45-775d9659f9bf",
+     "number": "S2-62724",
+     "line": "09d33170-19b9-4640-a3f2-44019454c47f",
+     "pr": "74c249a9-6e78-437b-84ed-02d980901b79",
+     "orderId": "eaa983d3-9942-4264-953f-a0ba09ffc5e6"
+    }
+   }
+  },
+  "PR-INV-062": {
+   "tms": 10007617,
+   "status": "cannot be made",
+   "why": "every receive path records the signed-in user; 13,764 vendor invoices at 12 staging locations all have a receiver"
+  },
+  "PR-F5-1-51": {
+   "tms": null,
+   "status": "cannot be made; test not written (Ammar: skip it when the record cannot be made)",
+   "why": "closing a work order PO as Fulfilled with units left answers 500 (four payload variants). Scan of all closed POs at Heavy Duty (2,481) and Lethbridge (1,774): two closed short (P2-160, S3-8520), both on paid orders with nothing Awaiting. First 100 vendor invoices of the other ten locations: none."
   }
  }
 }

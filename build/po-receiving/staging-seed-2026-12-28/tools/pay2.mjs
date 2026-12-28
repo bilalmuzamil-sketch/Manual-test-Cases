@@ -1,0 +1,6 @@
+import * as S from './seedlib.mjs'; await S.sess(); const ven='fabd29ea-6603-4cf6-8956-2a13d481942f';
+const v=await S.call('GET',`/api/parts-catalogue/vendor/${ven}`); const acc=v.body?.data?.vendor?.vendor_account_id; const U=`/api/parts-catalogue/vendor/transactions/list-unpaid-by-vendor-account?accountId=${acc}&pagination[page]=1&pagination[rowsPerPage]=100`;
+const row=((await S.call('GET',U)).body?.data?.response?.collection||[]).find(x=>x.reference_id==='df2d2fb1-c02e-4532-8f22-ec7fb2b67acc'); 
+if(row){ const pm=(await S.call('GET','/api/parts-catalogue/vendor/transactions/payment-methods')).body?.data?.collection||[];
+const r=await S.call('POST','/api/parts-catalogue/vendor/payment/create',{account_id:acc,primary_id:null,ibs_batch_id:null,payment_date:new Date().toISOString().slice(0,10),payment_method:pm[0]?.code||pm[0]?.id,reference_number:'ZZAUTOTEST-96202-H',description:'ZZAUTOTEST seed payment',new_credit:0,new_deposit:0,payment_amount:8,transactions:[{...row,transaction_payment_amount:8,index:0}],applied_deposits:[],applied_credits:[]}); console.log('pay H',r.status,JSON.stringify(r.body).slice(0,200)); }
+console.log(((await S.call('GET',U)).body?.data?.response?.collection||[]).map(x=>[x.invoice_number,x.balance,x.date]));

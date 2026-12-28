@@ -1,0 +1,4 @@
+import * as S from './seedlib.mjs'; await S.sess(); const pm=await S.permMap(); const ids=['vendorOrderManagementView','catalogInventoryView'].map(c=>pm[c]);
+for(const n of ['PR-F5-3-30 Role','PR-F5-3-31 Role']){ const r=(await S.call('GET',`/api/organizations/${S.ORG}/roles?search=${encodeURIComponent(n)}`)).body?.data; const h=(r?.collection||r).find(x=>x.name===n); const b={name:n,description:'ZZAUTOTEST PO and Receiving staging before pictures',fePermissions:ids,organization:S.ORG,viewMode:null,crossToggles:{seeFinancialData:true,seeApArData:false,viewHistoryLogs:false},templateId:null};
+ for(const [m,p] of [['PUT','/api/roles/'+h.id],['PATCH','/api/roles/'+h.id],['POST','/api/roles/'+h.id]]){ const x=await S.call(m,p,b); console.log(n,m,x.status,JSON.stringify(x.body).slice(0,120)); if(x.status<300) break; }
+ const d=(await S.call('GET','/api/roles/'+h.id)).body?.data; console.log(n,(d.fe_permissions||d.fePermissions||[]).map(p=>p.code||p.name)); }

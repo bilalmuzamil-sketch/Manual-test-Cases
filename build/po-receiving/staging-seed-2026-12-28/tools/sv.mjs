@@ -7,7 +7,7 @@ export function must(r, label){ if(r.status>=300) { throw new Error(label+' -> '
 // impersonate: POST switch-user and adopt any rotated PHPSESSID
 export async function switchUser(userId){
   const r=await fetch('https://api.staging.shopview.com/api/switch-user',{method:'POST',redirect:'manual',headers:{Cookie:S,'Content-Type':'application/json',Accept:'application/json',Origin:'https://app.staging.shopview.com',Referer:'https://app.staging.shopview.com/','User-Agent':'Mozilla/5.0'},body:JSON.stringify({user_id:userId})});
-  const sc=r.headers.get('set-cookie')||''; const m=sc.match(/PHPSESSID=([^;]+)/); if(m){ S=S.split('; ').filter(p=>!p.startsWith('PHPSESSID=')).concat('PHPSESSID='+m[1]).join('; '); }
+  const sc=r.headers.get('set-cookie')||''; const m=sc.match(/PHPSESSID=(?!deleted)([^;]+)/); if(m){ S=S.split('; ').filter(p=>!p.startsWith('PHPSESSID=')).concat('PHPSESSID='+m[1]).join('; '); }
   return {status:r.status, rotated:!!m};
 }
 export async function raw(method,path,body){ return api(S,method,path,body); }
