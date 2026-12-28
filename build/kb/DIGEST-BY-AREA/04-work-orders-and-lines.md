@@ -40,3 +40,4 @@ tables in that script, never this file.
 - A row can carry several three-dot menus, and .first() picks the wrong one · The fix that generalises: never take .first() of a control that a row may have several of. (L0204)
 - prove the search before trusting its zero · /api/work-orders?search= returns 78 rows for a customer name and 0 for a real work-order number. (L0077)
 - strip <style> before matching anything in a rendered document · It did not: my marks() helper stripped tags but not the <style> block, and the two designs ship different CSS. (L0072)
+- Closed work orders (No Charge, Internal): ids, log entries after Reopen, the category fills itself on the screen; new tests done by workers in a git worktree beside a running proof, pictures checked and posted by me (L1011)
