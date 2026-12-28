@@ -1,6 +1,6 @@
 # PO and Receiving: changes from Ammar's 28 December answers
 
-Nothing here is in TMS yet. Existing tests link to their TMS page and show the title they would have after the change.
+Nothing here is in TMS yet. Existing tests link to their TMS page and show the title they would have after the change. In total: 99 existing tests to update, 168 new, none removed.
 
 ## Tests that no longer need to wait (14)
 Ammar answered the question each one was waiting for.
@@ -237,3 +237,81 @@ That ticket changes when a part is Requested or Quoted, and it is not built yet.
 - Vendor Credit Memo export lists a linked credit
 - Vendor Bill Export lists a linked additional vendor invoice
 - The first cost typed in Edit Vendor Invoice replaces a typed price
+
+## Changed because of cards 86 to 95 (15)
+Answers saved on "Fast POs PRD Review" on 28 December 2026, 16:55 UTC.
+
+- [On a closed Internal work order only a filled part number is locked](https://tms.shopview.com/cases/10007326): On a closed job only a filled number is locked now; an empty one can be typed
+- [On a closed Internal work order a filled part number is read-only](https://tms.shopview.com/cases/10007625): The title says it is about a filled number
+- [From PO detail, staff with Create & Edit can set a missing vendor](https://tms.shopview.com/cases/10006951): Receive on PO detail needs Create & Edit, so the test uses that right
+- [From the Purchase Orders list, staff with Create & Edit set a missing vendor](https://tms.shopview.com/cases/10006953): Receive on the list needs Create & Edit; staff without it have no button there
+- [From Tasks or Work Orders any receiver can change the vendor](https://tms.shopview.com/cases/10008256): Staff without Create & Edit have no Receive button on PO detail
+- [Without Create & Edit, Vendor is read-only when receiving from a work order](https://tms.shopview.com/cases/10008252): Staff without Create & Edit have no Receive button on the Purchase Orders list
+- [Without Create & Edit, staff can still switch between a PO's vendors](https://tms.shopview.com/cases/10008255): Starts from the work order, where staff without Create & Edit can receive
+- [With Order parts only, Receive is not on Purchase Orders or PO detail](https://tms.shopview.com/cases/10007663): Receive on the list and on PO detail needs Create & Edit, as today
+- [Staff who only order for jobs can receive but not add a part on the job's PO](https://tms.shopview.com/cases/10007940): No Receive button on PO detail without Create & Edit; they receive from the work order
+- [Staff who can't open Vendor Invoices return to the work order after receiving](https://tms.shopview.com/cases/10008112): Staff with this role cannot receive from PO detail, so the test receives from the work order
+- [Receive Later lets the work order complete with the receipt still due](https://tms.shopview.com/cases/10007590): This role sees no Receive button on the list
+- [The Open API still creates a placed PO](https://tms.shopview.com/cases/10007647): Says which right is needed to see Receive
+- [Deleting the last part keeps an invoiced PO but takes it off the list](https://tms.shopview.com/cases/10008235): With no lines and nothing left on the vendor invoice, the PO leaves the list
+- [Delete PO keeps a PO whose vendor invoice lines are all 0](https://tms.shopview.com/cases/10008034): The PO is kept but leaves the list, because nothing is left to come and nothing is left on its vendor invoice
+- [A stock PO emptied by a vendor change leaves the lists but can be found](https://tms.shopview.com/cases/10008196): Also checks that the emptied PO leaves the lists and shows Fulfilled
+
+## New tests from cards 86 to 95 (36)
+
+### Card 86: part number on a closed Internal or No Charge job (4)
+- On a closed No Charge job an empty part number can be typed on Tasks
+- On a closed No Charge job a number typed in Receive Parts lets it be received
+- On a closed No Charge job an empty part number can be typed on PO detail
+- On a closed No Charge job an empty number can be typed on Auth To Order
+
+### Card 87: editing a placed stock PO (3)
+- On a placed stock PO only the part number and quantity can be edited
+- A wrong core charge on a stock PO is fixed by removing and adding the part
+- Without See Financial Data, Add Part on a stock PO has no Core field
+
+### Card 88: Avg Cost at or below zero stock (5)
+- A missing cost entered while stock is below zero becomes the Avg Cost
+- A wrong cost corrected while stock is below zero becomes the Avg Cost
+- A missing cost entered while stock is exactly 0 becomes the Avg Cost
+- A later delivery's cost stays the Avg Cost when an older cost comes in
+- A Fixed Sell Price stays when a cost comes in while stock is below zero
+
+### Card 89: who sees Receive on Purchase Orders (2)
+- Part sale staff receive from the part sale, not from Purchase Orders
+- Without Create & Edit a stock PO with no lines has no Receive button
+
+### Card 90: part descriptions (4)
+- In Receive Parts a partly received part's description can be changed
+- A fully received part's description can still be changed on the work order
+- On an invoiced job an empty description cannot be filled in
+- The description of a core row cannot be changed in Receive Parts
+
+### Card 91: receiving on a phone (1)
+- Staff on a phone can receive a part with the Receive Parts window
+
+### Card 92: deleting an ordered part from a part sale (4)
+- Without Part sales Delete an ordered part has no delete icon on a part sale
+- With Part sales Delete, an ordered part can be deleted from a part sale
+- Deleting a partly received part of a part sale keeps what was received
+- Part sale staff without Delete can still cancel what has not arrived
+
+### Card 93: a PO left empty after a full credit (4)
+- After a full credit, a stock PO emptied by the right vendor leaves the lists
+- A stock PO emptied after a full credit is listed again once a part is added
+- A phone-ordered PO emptied after a full credit stays listed
+- Deleting a fully credited part from its job takes the empty PO off the lists
+
+### Card 94: an extra carrier invoice (4)
+- An extra unpaid carrier invoice is cleared by setting it to $0.00
+- Canada QuickBooks: clearing an extra carrier invoice sets its bill to $0.00
+- US QuickBooks: clearing an extra carrier invoice sets its bill to $0.00
+- Accounting Hub: clearing an extra carrier invoice reverses its entry
+
+### Card 95: QuickBooks words on the vendor invoice page (5)
+- The vendor invoice page shows QB Unexported with its reason and Retry
+- Retry on the vendor invoice page sends the bill and shows Posted
+- Without See Financial Data the vendor invoice page has no Retry
+- Without purchasing Create & Edit the vendor invoice page has no Retry
+- A sent vendor invoice whose update fails shows Posted and QB Unexported
+

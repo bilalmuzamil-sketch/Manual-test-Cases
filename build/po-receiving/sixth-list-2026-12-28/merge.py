@@ -7,11 +7,14 @@ for c in F['cases']: A[c['key']]=dict(c,action='update')
 for r in F['remove']: A.pop(r['key'],None)
 M=json.load(open('../TMS-ID-MAP.json')); live=json.load(open('live-cases.json')); bad=[]
 C={}
-for g in '123':
+for g in '1234':
     for d in json.load(open(f'out/DRAFTS-{g}.json')):
         if d['key'] in C: bad.append((d['key'],'in two groups'))
         if (d['action']=='create')==(d['key'] in A): bad.append((d['key'],'create/update against the live list'))
         C[d['key']]=dict(d,group=g)
+d4=C.pop('PR-F6-4-37'); d=C['PR-F6-3-47'] # one test for the list and the page
+d['title']='After Mark as Exported a vendor invoice shows no QB Unexported or Posted'
+d['steps'].append('Open vendor invoice "PR-F6-3-47-INV".'); d['expected'].append({'step':6,'results':['The page also shows no "QB Unexported", no reason and no "Retry".','Its status reads Unpaid, with no "Posted" beside it.']})
 def old(k): # a live test that joins the list as an update
     if k not in C: C[k]=dict(copy.deepcopy(A[k]),action='update',group='mine')
     return C[k]
