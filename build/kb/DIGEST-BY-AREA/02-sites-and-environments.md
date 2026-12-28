@@ -7,8 +7,12 @@ tables in that script, never this file.
 
 **See also:** build/SITE-FACTS.md (read before any probe, Rule 156) · playbook §B. Environment / location · playbook §K. PRODUCTION access · playbook "CREATING A SECOND ORGANISATION ON A QA BRANCH" · playbook "HOW SHOPVIEW WORKS ON v26.50.x" · build/PROD-VS-STAGING-COMPARE-METHOD.md
 
-## Facts (44)
+## Facts (48)
 
+- "Internal customer" box missing from the Edit Customer window on Staging: a test that switches a site setting must put back what it FOUND, not a fixed value · So: read the setting first, restore that value; and at the end of a repeat run compare the before/after checks line by line with the earlier run (diff of the "DIFF/SAME" lines), a new "gone" line is looked into before it is called anything. (L1002 · 2026-12-28)
+- After Staging testing every fixed ticket gets its own Staging result, not only the test's run · Checks no test of the run covers had their own specs (43, 56, 57, 60, 62, 67, 68, 71, 123, cases 98): run those on Staging too, else the comment claims less than the first one. (L1000 · 2026-12-28)
+- Repeating a whole Staging run on a newer version before a release: how, and the seven false differences (L0998 · 2026-12-28)
+- Completeness check: was every test of the run tested on Staging or the QA branch? Read each newest result, not the Passed count · Skipped = retired tests: their only comment names the QA lead's decision; count them apart, not as "not tested". (L0995 · 2026-12-27)
 - sv13755: every new version sets the Shop Id of all locations to 13755, and other facts of the Technician Production test site · A clock-in keeps its seconds although Edit Timesheet shows minutes only, so "exactly 2 hours" can read 1.99. (L0987 · 2026-12-27)
 - Regression check before a release: do the same steps on Production and Staging and let a script compare the words · Ten areas, 100+ screens, 50 minutes. run.sh prod signs in on Production (one lane only: a second sign-in ends the first; shop "Truck Hill 1"). (L0985 · 2026-12-26)
 - Ship To on Staging, the end: reply to Stefan, a new Staging build during the run, and five traps · A result must name the build ITS OWN run saw (app-version in the run's log), never the one read at posting time. (L0981 · 2026-12-26)

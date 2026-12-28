@@ -39,7 +39,9 @@ export async function step(page: Page, n: number, fn: () => Promise<unknown>) { 
 // ---- customer page
 export const card = (page: Page) => page.locator('[data-test-id=text_customer_ship_to]');
 export const editIcon = (page: Page) => page.locator('i:visible, button:visible').filter({ hasText: /^\s*edit_note\s*$/ }).first();
-export async function openEdit(page: Page) { await editIcon(page).click(); await expect(title(page)).toHaveText(/Edit Customer/i); await page.waitForTimeout(900); }
+export async function openEdit(page: Page) { await editIcon(page).click(); await expect(title(page)).toHaveText(/Edit Customer/i); await loaded(page); await page.waitForTimeout(900); }
+/** 28 Dec 2026: while a window still loads, it is greyed out with a turning circle and its buttons do nothing: a person waits, so do we. */
+export async function loaded(page: Page) { await expect.poll(() => dlg(page).locator('.q-spinner').filter({ visible: true }).count().catch(() => 0), { timeout: 30000 }).toBe(0).catch(() => {}); }
 export async function openNew(page: Page) { await page.locator('button:visible').filter({ hasText: /new customer/i }).first().click(); await expect(title(page)).toHaveText(/New Customer/i); await page.waitForTimeout(900); }
 export const title = (page: Page) => dlg(page).locator('[data-test-id=dialog_title]').last();
 export const x = (page: Page) => dlg(page).locator('[data-test-id=button_close_dialog]').last();
@@ -63,8 +65,10 @@ export async function rows(page: Page): Promise<Row[]> { return menu(page).locat
   return { name: (e.querySelector('.short-text-content')?.textContent || '').trim(), detail: (e.querySelector('.ship-to-select__detail')?.textContent || '').trim(), picked: ic.includes('check'), edit: ic.some((t) => /edit/.test(t)) }; })); }
 export const row = (page: Page, name: string) => menu(page).locator('.ship-to-select__option').filter({ has: page.locator('.short-text-content', { hasText: name }) }).first();
 export async function pickRow(page: Page, name: string) { await openList(page); if (/^this customer$/i.test(name) && !(await names(page)).includes(name)) { await menu(page).locator('.ship-to-select__option').filter({ hasText: /This customer/ }).first().locator('.short-text-content').first().click(); await page.waitForTimeout(60); return; } await row(page, name).locator('.short-text-content').first().click(); await page.waitForTimeout(60); }
-export async function clickAdd(page: Page) { await openList(page); await menu(page).getByText('Add Address', { exact: true }).click(); await expect(title(page)).toHaveText('Add Address'); await page.waitForTimeout(600); }
-export async function clickRowEdit(page: Page, name: string) { await openList(page); await row(page, name).locator('i').filter({ hasText: /edit/ }).first().click(); await expect(title(page)).toHaveText('Edit Address'); await page.waitForTimeout(600); }
+/** 28 Dec 2026: right after it opens, the address window can be drawn a second time (once the customer's addresses have loaded): it counts as open when its title and its Save button stay for a second and a half. */
+async function settled(page: Page, t: string) { let since = 0; const t0 = Date.now(); for (;;) { const d = dlg(page); const ok = (await title(page).innerText({ timeout: 500 }).catch(() => '')).trim() === t && (await d.locator('button:visible').filter({ hasText: /^\s*Save\s*$/ }).count()) > 0; if (!ok) since = 0; else if (!since) since = Date.now(); else if (Date.now() - since > 1500) return; if (Date.now() - t0 > 45000) throw new Error(`the ${t} window did not stay open`); await page.waitForTimeout(150); } }
+export async function clickAdd(page: Page) { await openList(page); await menu(page).getByText('Add Address', { exact: true }).click(); await expect(title(page)).toHaveText('Add Address'); await settled(page, 'Add Address'); }
+export async function clickRowEdit(page: Page, name: string) { await openList(page); await row(page, name).locator('i').filter({ hasText: /edit/ }).first().click(); await expect(title(page)).toHaveText('Edit Address'); await settled(page, 'Edit Address'); }
 export async function names(page: Page) { return (await rows(page)).map((r) => r.name); }
 export async function closeList(page: Page) { if (await page.locator('.q-menu:visible').count()) { await title(page).click().catch(() => {}); await page.waitForTimeout(400); } }
 
@@ -98,3 +102,7 @@ export async function vendor(s: Session, name: string) { const T = (await call(s
 
 /** Staging has Google's address suggestions: the list opens over City, State and ZIP a moment after the street is typed. A person presses Tab to go to the next box; the list closes and nothing is picked. */
 export async function closePlaces(p: Page) { for (let i = 0; i < 3 && (await p.locator('.sv-places-dropdown__item:visible').count()); i++) { await p.keyboard.press('Tab'); await p.waitForTimeout(500); } }
+/** 28 Dec 2026: a document that cannot be deleted (parts received, completed, invoiced) lets go of the taxes a test made: tax set by hand cleared, Ship To back to the customer. */
+export async function letGo(s: Session, job: string): Promise<string> { const a = await call(s, `/api/work-orders/${job}/tax`, { tax: null }).catch(() => ({ status: 0 })); const b = await shipJob(s, job, { mode: 'customer' }).catch(() => ({ status: 0 })); return `${a.status}/${b.status}`; }
+/** The customer's work orders and part sales, by the run code in its name. */
+export async function jobsOf(s: Session, code: string): Promise<{ id: string; status: string }[]> { const d = (await call(s, `/api/work-orders?search=${encodeURIComponent(code)}&pagination%5BrowsPerPage%5D=50&pagination%5Bpage%5D=1`)).j?.data; const l: any[] = Array.isArray(d) ? d : d?.work_orders ?? d?.collection ?? []; return l.filter((w) => JSON.stringify(w).includes(code)).map((w) => ({ id: w.id ?? w.work_order_id, status: String(w.status?.key ?? w.status ?? '') })); }

@@ -661,3 +661,10 @@ export async function apiJson(s: Session, path: string): Promise<any> {
 /** The rows out of whichever shape this endpoint answers with. */
 export const collectionOf = (j: any): any[] =>
   j?.data?.collection || j?.collection || j?.data?.partSales || j?.data?.items || [];
+
+/** Sign the same browser context in again (28 Dec 2026): the ShopView session cookies are dropped, the Google session stays, quick-login makes a fresh one. */
+export async function relogin(ctx: BrowserContext): Promise<void> {
+  const keep = (await ctx.cookies()).filter((c) => c.name === 'sv_sso_session'); await ctx.clearCookies(); await ctx.addCookies(keep);
+  const r = await ctx.request.post(`https://${APIH}/api/quick-login`, { data: { key: process.env.BT_LOGIN_AS || 'admin' }, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, ignoreHTTPSErrors: true });
+  if (r.status() !== 200) throw new Error(`signing in again answered HTTP ${r.status()}`); await selectWorkplace(ctx);
+}

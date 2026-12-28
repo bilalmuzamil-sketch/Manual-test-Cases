@@ -7,8 +7,10 @@ tables in that script, never this file.
 
 **See also:** playbook §I. UI automation (Quasar) · playbook HEADLESS-AUTOMATION TECHNIQUES · playbook §L. Git practice with parallel workers · build/testing-tools/probe_lib.mjs, probe_guard.mjs, run_queue.sh · Rules 104, 105, 115
 
-## Facts (42)
+## Facts (44)
 
+- Making a sentence-driven suite stand-alone for another engineer (Ship To hand-over package) · Never edit the output; never rebuild while a proof run uses it. (L1004 · 2026-12-28)
+- A set-up line added to a test shifts the script's numbered set-up steps; "SHIP TO" in history can be the invoice's, not the card's · Rule 169 check after any added or removed set-up line or step: grep -n "'<case id>'" build/ship-to/e2e/rules.ts for P('…', n and C('…').step = { n: and move the number. (L1001 · 2026-12-28)
 - Playwright: a browser tab in the background makes every click slow (bringToFront), and the location button in the name menu has its name cut ("Service Cent..", use select_location) · Read a page only when its content is there: the Finance page shows "Total Hours" at once while the invoice is still loading; wait for a dollar amount and no spinner. (L0988 · 2026-12-27)
 - After rewording tests run gaps.sh: it lists every step the scripts can no longer follow (L0968 · 2026-12-25)
 - Ship To run 70, evening: eight ways my own script nearly made a false fault, and how each was caught · A check that opens something must never run on a line that says the thing is closed. (L0931 · 2026-12-23)

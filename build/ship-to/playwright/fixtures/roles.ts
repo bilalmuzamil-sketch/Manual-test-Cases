@@ -101,7 +101,7 @@ export async function asUser<T>(s: Session, key: RoleKey, fn: (q: Page, info: { 
   let sw = await call(s, '/api/switch-user', { user_id: row.id });
   if (sw.status >= 300) { await call(s, '/api/exit-switch-user', {}); sw = await call(s, '/api/switch-user', { user_id: row.id }); }
   if (sw.status >= 300) throw new Error(`switch-user to ${ROLE_USERS[key].email}: HTTP ${sw.status} ${JSON.stringify(sw.j).slice(0, 160)}`);
-  let ctx: BrowserContext | undefined;
+  (s as any).switched = true; let ctx: BrowserContext | undefined;
   try {
     const fe = (await call(s, '/api/auth/me/fe-permissions')).j?.data ?? null; const user = sw.j?.data ?? null; const wp = process.env.BT_WORKPLACE_ID;
     ctx = await s.browser.newContext({ storageState: await s.ctx.storageState(), viewport: opt.phone ? { width: 390, height: 844 } : { width: 1440, height: 900 }, hasTouch: !!opt.phone, isMobile: !!opt.phone, ...(process.env.BT_PHONE_DPR ? { deviceScaleFactor: +process.env.BT_PHONE_DPR } : {}), ignoreHTTPSErrors: true });
@@ -110,7 +110,7 @@ export async function asUser<T>(s: Session, key: RoleKey, fn: (q: Page, info: { 
     const q = await ctx.newPage(); q.setDefaultTimeout(20_000);
     const perms: string[] = (fe?.fe_permissions || []).map((x: any) => x.name || x.slug || x);
     return await fn(q, { perms });
-  } finally { await ctx?.close().catch(() => {}); await call(s, '/api/exit-switch-user', {}); }
+  } finally { await ctx?.close().catch(() => {}); await call(s, '/api/exit-switch-user', {}); (s as any).switched = false; }
 }
 export const go = async (q: Page, path: string) => { await q.goto(`${APP}${path}`, { waitUntil: 'domcontentloaded' }); await q.waitForTimeout(4000); };
 export { APIH };

@@ -7,8 +7,9 @@ tables in that script, never this file.
 
 **See also:** build/printer-friendly-wo/PROJECT-STATE.md · playbook "INVOICE-DESIGN LANE — ROUTES AND CONTROLS"
 
-## Facts (14)
+## Facts (15)
 
+- The Ship To banner does not print on the invoice at Lethbridge: the location's "Remit To" says "To this address" · The Ship To banner on the newer invoice layout prints only with Customer + Bill To + Remit Payment To: the location's "Remit To" must be another location, not "To this address" (Heavy Duty yes, Lethbridge no). (L0999 · 2026-12-28)
 - Before posting: does each picture itself show the claim? Four kinds that did not, and their fixes · "Is listed" on the Taxes page was never asserted (taxRow only returns the row, it does not check it), and the picture could show an empty loading table. rules.ts now waits for the row. (L0955 · 2026-12-24)
 - A right result with a wrong picture: the comparison print wrote over the evidence picture (10005893) · Caught by looking at the picture before posting. rules11.ts now copies the first picture before the second print. (L0953 · 2026-12-24)
 - A claim carried from an old result went into a PO question unchecked; the QA lead caught it ("I doubt it") (L0900 · 2026-12-17)

@@ -2,7 +2,7 @@
 // Every call goes through the signed-in browser context (cookies + x-location-id of the shop picked at sign-in). Records are named "BT-…"
 // plus a run stamp so each run makes its own data and never depends on what an earlier run left (the QA site's data drifts, L0836).
 import type { Session } from './boot.js';
-import { APIH } from './boot.js';
+import { APIH, relogin } from './boot.js';
 import { record as paceRecord } from './pace.js';
 
 export const STAMP = process.env.BT_STAMP || String(Date.now() % 100000);   // one stamp per run; names stay unique
@@ -25,6 +25,10 @@ export async function call(s: Session, path: string, body?: unknown, method?: st
       break;
     } catch (e) { if (m !== 'GET' || i >= 2 || !/Timeout/i.test(String(e))) throw e; console.log(`GET ${path}: no answer in 30 s — asking again (${i + 2}/3)`); }
   }
+  // 28 Dec 2026 (Ship To hand-over proof h1, 10005626): after a test that worked as another user, the first call of the next test answered 401 although the
+  // permission check before it was right (the session cookie was set twice when switching back). 401 means nothing was done, so any call may be repeated:
+  // sign in again in the same browser, once. Not while another user is switched on (the repeat would then run as the admin).
+  if (r.status() === 401 && !(s as any).switched && !(s as any).relogging) { (s as any).relogging = true; try { console.log(`sign-in guard: ${m} ${path} answered 401 — signing in again in the same browser and asking once more`); await relogin(s.ctx); r = await s.ctx.request.fetch(`https://${APIH}${path}`, { method: m, headers, data: body === undefined ? undefined : JSON.stringify(body), ignoreHTTPSErrors: true, timeout: 60_000 }); } finally { (s as any).relogging = false; } }
   const t = await r.text(); let j: any = null; try { j = JSON.parse(t); } catch { j = t.slice(0, 300); }
   return { status: r.status(), j };
 }

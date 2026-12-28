@@ -893,3 +893,4 @@
 - The table `build/WORKED-AROUND.md` lists every way round built into the scripts, with its ticket or decision; a row without one is put to the QA lead.
 - The clean-up also makes a fix look good that is not there yet: when SV-15078 comes to testing, first make several hundred taxes again (`ST-…x1234` names), then measure.
 - Before saying "not reported yet", search Jira by the CAUSE too (merged, left behind, tax refresh): the two red "Not found" messages were already in SV-14886.
+- In search words: I worked around a product fault to keep testing; must it still be reported? Yes: product fault, workaround, bypass, went round it, keep testing, reported with evidence, defect the same day.
