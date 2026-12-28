@@ -1,5 +1,5 @@
 # Ammar's PRD comment of 28 Dec 2026, 22:05 UTC (1105920184, items 59 to 153): verdict per item
-Read in full (39,524 characters). Latest statement of the PO: "Where this comment differs from any of them, including our December 27 comment, follow this one." It mostly writes down his page answers (15:18 to 21:17 UTC), so the sixth, seventh and eighth lists already carry them. Method: every quoted text searched in all 1,834 tests (quotes_check.py), then the behaviour of each item searched and the doubtful tests read (find.py).
+Read in full (39,524 characters). Latest statement of the PO: "Where this comment differs from any of them, including our December 27 comment, follow this one." It mostly writes down his page answers (15:18 to 21:17 UTC), so the sixth, seventh and eighth lists already carry them. Method: every quoted text searched in all 1,833 tests (1,714 live and 119 new drafts) (quotes_check.py), then the behaviour of each item searched and the doubtful tests read (find.py).
 
 ## New tests or changes (added to the eighth list, group 4)
 | Item | What was missing | Now |
