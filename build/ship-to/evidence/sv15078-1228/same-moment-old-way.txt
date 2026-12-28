@@ -5,3 +5,17 @@ control, one by one: A in use → false,true,true
 control, A let go → true,false,true (rule true,false,true)
   screen: A is grey ("Cannot delete currently used tax")
   after the next save of another customer: true,false,false
+both leave A at the same moment: 10 rounds, wrong 9; rule A,B,C deletable = true,false,false; seen {"false,false,false":9,"true,false,false":1}; answers 200
+control, second save 0.6 s later: 10 rounds, wrong 0; rule A,B,C deletable = true,false,false; seen {"true,false,false":10}; answers 200
+control, second save 6 s later: 10 rounds, wrong 0; rule A,B,C deletable = true,false,false; seen {"true,false,false":10}; answers 200
+  screen: A (in use) is red ("Delete Tax")
+  real delete of A answers 400 {"errors":[{"error":"Tax is not deletable as it is used by one or more workplaces, companies, work orders, or vendors"}]}
+  after the next save of another customer: false,false,true
+one leaves A while the other takes it: 10 rounds, wrong 10; rule A,B,C deletable = false,false,true; seen {"true,false,true":10}; answers 200
+tidy tax ZZ78 Old A 930918: 204
+tidy tax ZZ78 Old B 930918: 204
+tidy tax ZZ78 Old C 930918: 204
+tidy customer ZZ78 Old One 930918: 201
+tidy customer ZZ78 Old Two 930918: 201
+tidy customer ZZ78 Old Else 930918: 201
+taxes now 11, before 11; flags of the others changed: none; mine left: 0
