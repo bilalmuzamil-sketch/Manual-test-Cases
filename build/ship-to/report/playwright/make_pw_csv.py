@@ -45,9 +45,9 @@ if '--note' in sys.argv:
     now = datetime.datetime.now(datetime.timezone.utc); cur = next((r for r in R if r['state'] == 'Running now'), None) or next((r for r in reversed(R) if r['state'] == 'Finished'), None)
     v = collections.Counter(cur['res'].values()) if cur else {}; p, f = v.get('Passed', 0), v.get('Failed', 0); n = p + f; N = cur.get('tests', len(M)) if cur else len(M); end = all_end = ''
     done_runs = [r for r in R if r['state'] == 'Finished']; left = sum(r['state'] == 'Waiting' for r in R)
-    W = lambda r: r.get('tests', len(M)) * (1 + len(r.get('more', []))); todo = [r for r in R if r['state'] == 'Waiting']; more_t = lambda per: sum(W(r) * per * r.get('slow', 1) + 480 for r in todo)
+    W = lambda r: r.get('tests', len(M)) * (1 + len(r.get('more', []))); todo = [r for r in R if r['state'] == 'Waiting']; big = [r for r in done_runs if W(r) > 300]; more_t = lambda per: sum(W(r) * ((big[-1]['t1'] - big[-1]['t0']) / W(big[-1]) if big and W(r) > 300 else per) + 240 for r in todo)  # a small run takes longer per test than a whole one
     if cur and cur['state'] == 'Running now' and n >= 20:
-        el = now.timestamp() - cur['t0']; one = el / n * N; e = cur['t0'] + one; end = iso(e); all_end = iso(e + more_t(el / n))
+        el = now.timestamp() - cur['t0']; one = el / n * N; e = cur['t0'] + one; end = iso(e); all_end = iso(e + (el * len(cur.get('more', [])) if n == N or cur.get('more') else 0) + more_t(el / n))
     elif done_runs and left: one = done_runs[-1]['t1'] - done_runs[-1]['t0']; all_end = iso(now.timestamp() + more_t(one / W(done_runs[-1])))
     row = {'at': iso(now.timestamp()), 'run': f"Run {cur['k']}" if cur else '', 'mode': cur['mode'] if cur else '', 'state': cur['state'] if cur else '', 'finished': n, 'total': N, 'passed': p, 'failed': f, 'run_started': iso(cur['t0']) if cur and cur['t0'] else '', 'run_end': end, 'all_end': all_end, 'all_finished': sum(x in ('Passed', 'Failed') for r in R for x in r['res'].values()), 'all_total': sum(W(r) for r in R), 'what': sys.argv[sys.argv.index('--note') + 1]}
     F = f'{H}/progress.csv'; old = list(csv.DictReader(open(F))) if os.path.exists(F) else []; w('progress.csv', [row] + old); print(row)
