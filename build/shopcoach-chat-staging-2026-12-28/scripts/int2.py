@@ -1,0 +1,4 @@
+import sys; sys.argv=['x','[]']; exec(open('/tmp/coach/say.py').read().split("if __name__")[0])
+D=json.load(open('/tmp/coach/wo.json')); wp='b3c8c820-f815-4cf1-8938-10956c5ee71a'
+v=api('POST','/api/vehicles/create',{'company_id':D['co'],'unit':'SCI-nc','make':'Freightliner','model':'Cascadia','year':'2019','customer_id':D['ct']})[1]['data']['id']
+r=api('POST','/api/work-orders/create',{'company_id':D['co'],'vehicle_id':v,'workplace_id':wp,'start_date':time.strftime('%Y-%m-%d'),'is_vehicle_here':True,'customer_id':D['ct'],'no_charge':True,'no_charge_category_key':'goodwill'}); print(r[0],str(r[1])[:200]); i=r[1]['data']['work_order_id']; x=api('GET','/api/work-orders/view/'+i)[1]['data']['work_order']; D['wo'].append({'id':i,'n':x['display_number'],'veh':v}); print(len(D['wo'])-1,x['display_number'],x.get('classification')); json.dump(D,open('/tmp/coach/wo.json','w'))

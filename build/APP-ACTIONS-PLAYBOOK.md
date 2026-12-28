@@ -6890,3 +6890,15 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - **Order and receive from the Parts tab:** fill `input_part_number_*`, `input_cost_*`, `select_vendor_*`, approve the line, `button_part_request_action` (Order, then Receive), tick Select All, `input_invoice_number_*`, `button_receive_vendor_*`.
 - **Production opens New Line by itself on an empty work order;** Staging shows the ShopCoach start card there.
 - **Find where a merge can break old behaviour:** `git diff --diff-filter=MD <merge>^1 <merge>` and read only the removed lines of existing screens first.
+
+### §CA — ShopCoach full-coverage helpers (proven 28 Dec 2026, Staging)
+Scripts are in `build/shopcoach-chat-staging-2026-12-28/scripts/`.
+- **Many chats at once, no browser:** `say.py '[[k,"message 1","message 2"],…]'` sends messages by API to several orders in parallel; `sh.py k…` prints chat and plan. Keep a run to 4 chats of 1–2 messages (about a minute).
+- **Read a plan:** `GET /api/shopcoach/work-orders/{id}/thread` → `plans[].proposal.lines[]` (name, `description` = what the customer reads, estimate, `tech_time_hours`, `parts[].selected`) and `plans[].added.lines[]` (plan line → saved `line_id`, number). `cmpr3.py` compares every added line and part with the work order.
+- **Internal / no-charge order:** `POST /api/work-orders/create` with an internal customer gives an internal order; `no_charge:true, no_charge_category_key:'goodwill'` gives a no-charge one. Categories: `GET /api/internal-work-orders/categories/options?list=internal|no_charge`. $0.00 on these is normal.
+- **Past job for history checks:** create the line, `change-status` authorized → `change-story` → `change-status` complete, then a new order on the same truck (`hx.py`).
+- **Approval off for the shop:** organization setting `autoApproveLines`; send the whole settings object, put it back in a `finally` (`aa.py`).
+- **Act as another user:** `/impersonate-user/<user_id>`; on Production press Exit first, and only one sign-in per user works at a time (a script sign-in throws the browser out).
+- **Printed estimate as text:** `POST /api/work-orders/invoices/estimate {work_order_id, type:'html', isEstimate:1, includeDeclined:0, issueDate, dueDate, historyEvent:null}`. Read it after Add: descriptions are printed there.
+- **Mention bell:** type `@Adm` slowly in a note, wait for the list, Enter.
+- **Payment method list:** items are not `.q-item`; click by position.

@@ -109,3 +109,15 @@ Production has no canned lines at Inventory 2, so the canned line add was only r
 **Seen once, not filed:** "add 2 cans of brake cleaner" when 1 is listed: made it 2 twice and 3 once.
 Note: the role list request returns at most 100 roles, so "no role lost the permission" covers those 100.
 Learning check: standing browser tool, Production sign-in ids, box placement on blank rows, "check the test plan for the exact rule" saved.
+
+## Round 6 (28 Dec, unattended; Staging v26.52.4-8ce4030, Production v26.52.4-3673ef5)
+Goal: every open item in COVERAGE.md. Result per item is in that file.
+
+New tickets: **SV-15156** long link in your own message runs off the screen (S2-73041 phone and computer, S2-73032). **SV-15159** ShopCoach's assumptions printed on the customer's estimate after a draft is changed (4 of 4 repeats: S2-73042..73045; 12 of 327 drafts overall, all after a change by message; PRD S8-R3, S10-R6). Both links posted in Stefan's thread.
+Added to older tickets: SV-15105 comment 85089 (typed hours also lost when a guess is changed, 4 of 4), SV-15149 comment 85094 (hose and cable left off, 4 of 4).
+
+Looked at and not a bug: the guess answer in the line name (PRD S2-R7 asks for it); $0.00 on internal and no-charge orders (a hand-made line is the same); Add takes over 6 s for 6 lines but goes through (S2-72981).
+Not checkable: no labor type (cannot be made); role change on Production (one sign-in per user); live updates between two people (SV-15104) until SV-15115 is on Staging.
+
+Changed for the test: organization setting "auto approve lines" on for 27 s, then put back and compared equal. Left behind: orders S2-73029..73045, S2-73088, S2-73091, S2-73117..73127, invoice INV-S2-73033 paid in cash, one mention note on S2-73024, two "Tab check" lines (S2-72981, Production S11-2308).
+Annotation check: 4 pictures, every mark viewed full size.

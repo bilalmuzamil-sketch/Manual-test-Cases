@@ -19,33 +19,33 @@ Status: DONE (seen on screen), BUG (key), OPEN (not run yet), EXTERNAL (can't be
 | A12 | 2.5 h / tech 2 h; make it 14 hours; tech 1.5 | DONE S2-72984 | |
 | A13 | Remove by message, put it back with labor | DONE S2-72985 | |
 | A14 | QA-09 two symptoms in one hour, then cause named | DONE: 1.0 h first, both symptoms; merged with the repair after the cause was named (known) S2-72983 | |
-| A15 | QA-05 guess changed in Details | OPEN | |
+| A15 | QA-05 guess changed in Details | DONE: guess changed in Details; name carries the answer on purpose (PRD S2-R7); typed hours lost = SV-15105 comment 85089 | |
 | A16 | QA-06 leave, reopen, Stop, new request | DONE | round 3 |
-| A17 | QA-07 long chat: load older, folded results, Jump to latest | OPEN | |
+| A17 | QA-07 long chat: load older, folded results, Jump to latest | DONE: older messages load with no jump (S2-73028), See the plan works; BUG SV-15156 long link runs off the screen | |
 | A18 | QA-08 cancelled work; unsupported work alone and next to a real job | DONE: hotel refused; wiper kept, lunch ignored (S2-72990, 72991) | |
 | A19 | QA-12 age time, cap, rounding, shared time | DONE / SV-15124 | |
-| A20 | QA-13 history from past work | DONE (cap on tech not run) | |
-| A21 | QA-14/15 hours limits, 3.12, zero, -1, 1.234, 1000; type then Add at once | OPEN (limits DONE) | |
+| A20 | QA-13 history from past work | DONE: Tech 2.4 used over estimate 4 (S2-73118); 3 h past job (S2-73122); declined and waiting jobs ignored (S2-73124, S2-73127) | |
+| A21 | QA-14/15 hours limits, 3.12, zero, -1, 1.234, 1000; type then Add at once | DONE: 3.37 h typed then Add at once is saved (S2-73015) | |
 | A22 | QA-16 quantity/name + Enter, remove, Undo | DONE | |
-| A23 | QA-17 part quantity 0, 1.5, 1000; fractional fluid; duplicate; 256 letters | OPEN (part) | |
-| A24 | QA-19 part numbers: exact, missing, several matches, unit mismatch | OPEN / SV-15107 | |
-| A25 | QA-22 review list, Edit selection, Add, reload | OPEN (re-run) | |
-| A26 | QA-23 approve on Add; marks personal; setting off; can't approve | OPEN (part) | |
-| A27 | QA-24 one of two added, then a new job | OPEN | |
+| A23 | QA-17 part quantity 0, 1.5, 1000; fractional fluid; duplicate; 256 letters | DONE: 0, 1.5, 1000, -3 refused; 7 saved (S2-73018) | |
+| A24 | QA-19 part numbers: exact, missing, several matches, unit mismatch | DONE: known, unknown, 72-character number, feet; number not kept = SV-15107; hose and cable left off = SV-15149 comment 85094 | |
+| A25 | QA-22 review list, Edit selection, Add, reload | DONE: review list and Edit Selection (S2-73016) | |
+| A26 | QA-23 approve on Add; marks personal; setting off; can't approve | DONE: marks are personal, change clears the mark and Add is refused, re-mark adds as Approved (S2-73030); approval setting off: no box, line approved (S2-73032, setting on for 27 s and put back) | |
+| A27 | QA-24 one of two added, then a new job | DONE: one of two added, the other Not added | |
 | A28 | QA-25/26 line added meanwhile; two people same change, Add together | DONE | round 3 |
 | A29 | QA-27/28 lost answers, offline send | DONE | round 3 |
-| A30 | QA-29 no labor type; invoiced; status change after review | OPEN (no labor type) | |
+| A30 | QA-29 no labor type; invoiced; status change after review | DONE except no labor type: every shop has a default one that cannot be deleted, so the case cannot be made on screen. Closed, invoiced, paid, imported: no ShopCoach. In progress, Approved, Review, internal and no-charge orders: Add works | |
 | A31 | QA-30 roles: advisor, reader (View only), manual editor, no approve; revoked | DONE: advisor, view only, manual editor, Tech View, no prices, all by a real user of that role | |
 | A32 | QA-31 other location user opens the chat address | DONE: lands on the list, server says not found | |
 | A33 | QA-32 no prices: chat, Details, review, notes, history | DONE: no money for the no-prices and Tech View users in chat, Details, Lines, Notes, Audit Log | SV-15069 |
-| A34 | QA-33 phone, 1024 resize, Tab, Escape | DONE except Tab order OPEN | |
-| A35 | QA-34 old builder, AI Analyze, inspection | DONE; old builder in New Line for a Build user OPEN | |
-| A36 | QA-35 re-open everything saved and compare | OPEN | |
-| A37 | How I split the work; Details next/previous | OPEN | |
-| A38 | Double click Add | OPEN | |
-| A39 | On Hold and other statuses | OPEN | |
-| A40 | Second location (Lethbridge) | OPEN | |
-| A41 | Live updates | BUG SV-15104, waits for SV-15115 | |
+| A34 | QA-33 phone, 1024 resize, Tab, Escape | DONE: Tab order stays inside the chat | |
+| A35 | QA-34 old builder, AI Analyze, inspection | DONE: chat shops have no old builder in New Line (Admin and Build user), on purpose | |
+| A36 | QA-35 re-open everything saved and compare | DONE: 80 added lines and 100 parts re-read and compared with their plans: all match. 2 moved lines were my own split, 1 extra part my own | |
+| A37 | How I split the work; Details next/previous | DONE | |
+| A38 | Double click Add | DONE: double click adds once (S2-73017) | |
+| A39 | On Hold and other statuses | DONE: there is no On Hold status; every other status checked | |
+| A40 | Second location (Lethbridge) | DONE: Lethbridge and US Location | |
+| A41 | Live updates | BUG SV-15104, waits for SV-15115 (Code Review) | |
 
 ## B. Regression, Staging against Production, by changed file
 | # | Area (files) | Status |
@@ -59,14 +59,15 @@ Status: DONE (seen on screen), BUG (key), OPEN (not run yet), EXTERNAL (can't be
 | B7 | Amount hiding (DollarAmountMasker, sanitizer): Story and Analyze without prices | DONE: no amounts in Analyze; torque, km and part numbers not hidden |
 | B8 | Notes: who sees and writes them (NotePermissionResolver, ListedNoteScope) | DONE same for 4 roles |
 | B9 | Audit log, names in history (AuditLogDialog, UserFullName, HistoryEvents) | DONE same entries and names |
-| B10 | Role editor: switches, new role, change role, difference window | BUG SV-15139; difference window OPEN |
-| B11 | Role change signs people out; page reload re-reads rights (user.ts, SessionValidator, security.yaml) | OPEN against Production |
+| B10 | Role editor: switches, new role, change role, difference window | BUG SV-15139; difference window same |
+| B11 | Role change signs people out; page reload re-reads rights (user.ts, SessionValidator, security.yaml) | DONE on Staging. Production comparison not possible: it allows one sign-in per user. The code only adds a refresh on page load |
 | B12 | Sign out, expired session, failed request message (axios.ts, main.ts) | DONE same messages (failed request, session ended) |
 | B13 | Page shell: menus, clock, page titles, browser back (Main.vue, router) | DONE same: 11 pages, titles, back and forward |
 | B14 | Building lines from an inspection (Inspections/*) | DONE same: draft, preview, Add Lines, rate = shop default, history entry, "Lines added" |
 | B15 | Keyboard shortcuts (keyboard.ts) | DONE same (Ctrl+K, Ctrl+Enter in a note) |
 | B16 | Dashboard, date ranges, report links, search | DONE same |
-| B17 | Old ShopCoach tools: Parts Guide, Estimate, Story, vehicle lines (shopcoach/*.vue) | OPEN against Production |
-| B18 | Colours and icons (tokens.scss, icons) | OPEN, side by side |
-| B19 | Switching a feature flag, queues, events (FeatureFlag/Change, messenger, mercure) | flag DONE own shop; other live updates OPEN |
-| B20 | Quick actions that open New Line (work order list, board, inspections) | OPEN |
+| B17 | Old ShopCoach tools: Parts Guide, Estimate, Story, vehicle lines (shopcoach/*.vue) | DONE same |
+| B18 | Colours and icons (tokens.scss, icons) | DONE same: all 587 colour settings identical on both sites |
+| B19 | Switching a feature flag, queues, events (FeatureFlag/Change, messenger, mercure) | DONE: mention bell updates live; a second tab does not update lines on either site |
+| B20 | Quick actions that open New Line (work order list, board, inspections) | DONE same: New Line opens from the header only; return to a line scrolls and highlights the same |
+| B21 | Printed estimate, invoice and payment of a ShopCoach line | BUG SV-15159 (assumptions printed). Invoice INV-S2-73033: 232.43 + 24.41 + 12.84 = 269.68, cash payment, balance 0.00 |

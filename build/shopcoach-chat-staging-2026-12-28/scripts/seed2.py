@@ -6,4 +6,4 @@ for k in range(n):
 json.dump(D,open('/tmp/coach/wo.json','w'))
 for rid in ('50bf6a0d',):
     pass
-s=api('GET','/api/staff?limit=2000&search=tech@shopview.com')[1]; print(json.dumps(s)[:700])
+s=api('GET','/api/staff?limit=2000&search=<email>')[1]; print(json.dumps(s)[:700])
