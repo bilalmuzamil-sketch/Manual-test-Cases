@@ -1,0 +1,38 @@
+{panel:borderColor=#14823C|bgColor=#E3FCEF}
+*OVERALL QA STATUS: PASSED ON STAGING*
+{panel}
+Bill To names now show exactly as they're saved, everywhere Bill To appears. I tested this on [app.staging.shopview.com|https://app.staging.shopview.com] (build v26.52.3-2d406f1) on 28 December 2026. Production (build v26.52.3-3072461) doesn't have the fix yet, so the before pictures come from there, with the same customer names.
+
+h3. Before and after
+!SV-14735-1-work-order.png|width=1085,height=381!
+_Work orders: "zz a1 towing qa14735" and "This customer" no longer get extra capital letters._
+
+!SV-14735-2-customer-page-and-part-sale.png|width=1085,height=303!
+_The same on the customer page and on an invoiced part sale._
+
+h3. What was checked on staging
+||#||Check||Result||
+|1|Work order: pick "zz a1 towing qa14735" in the list. The list and the field match, also after a page reload|{color:#14823C}*PASSED*{color}|
+|2|Work order with no other payer reads "This customer"|{color:#14823C}*PASSED*{color}|
+|3|A name with a capital in the middle ("zz eParts supply QA") stays as saved|{color:#14823C}*PASSED*{color}|
+|4|A long name that is cut off: the full name in the hover box is also as saved|{color:#14823C}*PASSED*{color}|
+|5|Invoiced work orders, with another payer and with none, and one whose invoice was reversed|{color:#14823C}*PASSED*{color}|
+|6|Part sale, before and after invoicing|{color:#14823C}*PASSED*{color}|
+|7|Customer page, under Bill Invoices To|{color:#14823C}*PASSED*{color}|
+|8|Bill Invoices To window: open it, pick another payer and save|{color:#14823C}*PASSED*{color}|
+|9|New Customer and Edit Customer windows|{color:#14823C}*PASSED*{color}|
+|10|A technician who can only read Bill To, on an open and an invoiced work order|{color:#14823C}*PASSED*{color}|
+|11|Part sale at phone width|{color:#14823C}*PASSED*{color}|
+|12|Ship To, on the same card: a typed name ("zz a1 north yard") still shows as typed|{color:#14823C}*PASSED*{color}|
+
+Contact and the Customer field in New Work Order still capitalize names. As Dipesh noted, they aren't part of this ticket.
+
+h3. How to see it
+# Open work order [S2-58682|https://app.staging.shopview.com/workorders/9dddcd61-277f-4559-8534-2f4f28f8321f/lines] on staging, at Staging Heavy Duty - 9919.
+# On the left, find the customer card ("zz qa14735 customer"). Its *Bill To* field reads "This customer".
+# Click the *Bill To* field and type {{zz a1 towing qa}}. The list shows "zz a1 towing qa14735".
+# Click that name. The field shows "zz a1 towing qa14735", the same as the list.
+
+h3. Screen recording
+!SV-14735-bill-to-name-as-saved.mp4|width=1280,height=800!
+_Staging, 28 December 2026: picking a payer in lower case, then going back to "This customer". 20 seconds, no sound._

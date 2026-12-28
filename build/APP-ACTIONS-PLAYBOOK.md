@@ -6850,3 +6850,16 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - **Pay by bank (ACH) on the portal:** in the pay dialog click **Bank**, then on Stripe fill the name, pick **Test (Non-OAuth)** → Agree → *Success* is already ticked (don't click it) → Connect account → Finish without saving → Continue to ShopView Inc sandbox → Pay. Clears in about a minute. Script: `build/sv12577-portal-wrong-login-2026-12-24/scripts/ach.mjs`. A checkout left open blocks the invoice ("A payment is already in progress"): use a fresh invoice for each try.
 - **Portal location for the shop's login follows ShopView:** change location in ShopView (`/api/iam/change-location`), then sign in to the portal again. The portal's own menu lists only the current one.
 - **Is the invoice Paid in ShopView after a portal payment:** check `status: paid` in `GET /api/work-orders`.
+
+### §BX — Portal saved cards, and Bill To test jobs on staging and production (proven 28 Dec 2026, SV-14883 / SV-14735)
+- **Portal customer login after the session ends:** plain email + password on `/login` works, no staging cookie needed (`li.mjs`). The shop's own login needs a fresh `sv_sso_session`, then `/api/login`, `/api/iam/change-location`, `/api/token`, portal `/sso-login`. Keep one saved session per location so both can be open at once (`us14.py`).
+- **Shop picks a contact on Payment Methods:** click **Select Contact**, type the first name, click the exact name.
+- **Which saved cards an invoice offers:** on Stripe's page click **See more**. Put a card brand at only one location (Amex 3782 822463 10005, Discover 6011 1111 1111 1117) so a wrong location is obvious.
+- **Declined card on the save form:** 4000 0000 0000 0002.
+- **Portal log (payments and cards):** Team Tools > **Audit Logs**; ask the developer, we have no access.
+- **An empty work order opens New Line by itself, an empty part sale opens Add Part.** Add a line by API first, or close it with `button_close_dialog` (Escape doesn't close it).
+- **Bill To by API:** `POST /api/work-orders/change-bill-to {work_order_id, bill_to_company_id|null}`; customer default `POST /api/customers/{id}/default-bill-to {default_bill_to_company_id}`; search `GET /api/customers/bill-to-options?search=`; one-off Ship To `POST /api/work-orders/{id}/ship-to {mode:'one_off', name, address_1, city, state_or_province, postal_code, country_code, company_id}`.
+- **Invoiced part sale with no parts:** `POST /api/part-sales` → status approved → complete → `invoices/create` works (ends as Paid at $0). Reverse: `POST /api/invoices/reverse-invoice {id}`.
+- **Same jobs on staging and production in under a minute:** `build/sv14735-bill-to-capitals-2026-12-28/scripts/seed.py staging|prod`.
+- **Film a small field:** record at 1280x800, crop to 800x500 with ffmpeg and scale back, then `finish_recording.py`; move the caption into the crop.
+- **Post to Jira with the saved token:** `build/testing-tools/jira_post_token.py <KEY> <comment.txt> <staging build> <files...>` (build check, uploads, posts, reads back).

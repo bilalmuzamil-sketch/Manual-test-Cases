@@ -1,0 +1,43 @@
+{panel:borderColor=#14823C|bgColor=#E3FCEF}
+*OVERALL QA STATUS: PASSED*
+{panel}
+In a shop with one Stripe account per location, a customer can now add a card at each location. I tested this on [staging.portal.shopview.com|https://staging.portal.shopview.com] with PR #595 on 28 December 2026, in ZZAUTOTEST SV12577 US Shop and Staging Heavy Duty, with Stripe test cards. ShopView was on build v26.52.3-2d406f1.
+
+h3. Before and after
+!SV-14883-1-before-and-after.png|width=900,height=955!
+_Before, the customer got a red message at both locations. Now each card is saved, and it shows only under the location it was added to._
+
+h3. What was checked
+||#||Check||Result||
+|1|Pia adds a Visa at ZZ US Texas and a Mastercard at ZZ US California. The card form opens both times, "Payment method added successfully." shows, and each card is listed only under its own location|{color:#14823C}*PASSED*{color}|
+|2|Cards off at ZZ US Texas only: Pia and the shop's own login are refused there with "No payment methods are enabled for this shop. Contact support.", and ZZ US California still opens the card form. The same works the other way round|{color:#14823C}*PASSED*{color}|
+|3|Cards back on at ZZ US Texas: the card form opens again|{color:#14823C}*PASSED*{color}|
+|4|The shop adds a card for Pia at ZZ US California: it's saved, and only under ZZ US California|{color:#14823C}*PASSED*{color}|
+|5|Pia pays invoices with saved cards: each location offers only its own cards, and all 4 invoices show as Paid in ShopView|{color:#14823C}*PASSED*{color}|
+|6|Shop with one Stripe account for all locations (Staging Heavy Duty): a card is saved with cards on, and refused with the same message with cards off. Cards are back on|{color:#14823C}*PASSED*{color}|
+|7|One customer in two shops: only the location with cards off refuses|{color:#14823C}*PASSED*{color}|
+|8|Closing the card form, or a card Stripe declines, saves nothing|{color:#14823C}*PASSED*{color}|
+|9|Someone who isn't signed in is sent to the sign-in page|{color:#14823C}*PASSED*{color}|
+|10|Each try is logged under the name of the person who did it (Stefan read the log, see [his comment|https://shopview.atlassian.net/browse/SV-14883?focusedCommentId=84971])|{color:#14823C}*PASSED*{color}|
+
+This matches the [guide for this feature|https://shopview.atlassian.net/wiki/spaces/PM/pages/887521306]:
+{quote}An admin changes them per location in Settings: Payments, and a change applies only to the selected location.{quote}
+
+h3. Cards off at one location
+!SV-14883-2-cards-off-at-one-location.png|width=900,height=799!
+_Cards are switched off at ZZ US Texas only, so the customer is refused there and not at ZZ US California._
+
+h3. Paying with a saved card
+!SV-14883-3-paying-an-invoice.png|width=900,height=434!
+_Each location offers only the cards saved there._
+
+h3. How to see it
+# Open [staging.portal.shopview.com|https://staging.portal.shopview.com] and sign in as customer *Pia UsOne* (ask me for the login).
+# In the left menu, under *Payments by ShopView*, click *Payment Methods*. There is one group per location.
+# Under *ZZ US Texas*, click the blue *Add Payment Method* button. Stripe's card form opens.
+# Type test card {{4242 4242 4242 4242}}, any future date and any security code, then click *Save*.
+# You're back on Payment Methods. A green message says "Payment method added successfully.", and the Visa is listed under *ZZ US Texas* only.
+
+h3. Screen recording
+!SV-14883-adding-a-card-at-both-locations.mp4|width=1280,height=800!
+_Staging, 28 December 2026: Pia adds a Visa at ZZ US Texas and a Mastercard at ZZ US California. 27 seconds, no sound._

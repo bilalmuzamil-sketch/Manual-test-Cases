@@ -20,6 +20,8 @@ different feature entirely.
 
 | Skill | What it is for | When to read it |
 |---|---|---|
+| 2026-12-28 SV-14883 | A "just look" run of a script that sets a switch treated an unknown word as "off" and switched card payments off on the test shop | A script that changes a setting accepts only its exact values and refuses anything else; reading has its own script | `build/sv14883-add-card-per-location-2026-12-28/scripts/set14.mjs` |
+| 2026-12-28 SV-14735 | Bill To's list search looked broken and the part sale field looked stale: on an EMPTY work order or part sale the New Line / Add Part window opens by itself and takes the typing, and the field updates 1 to 3 seconds after saving | Before calling a field broken, check no window is open over it (`.q-dialog__backdrop`), give the job a line first, and watch the field for 10 seconds | playbook §BX |
 | **`build/skills/19-HOW-NOT-TO-TEST.md`** | The **single root cause** under most of our wrong calls: *I judged the product from a proxy instead of from the screen*. Five real wrong calls, the eight forbidden moves, the 13-step drill, and what a challenge triggers (**re-measure before replying — never answer a challenge in the turn it arrives**). | **Before the first observation of any pass.** |
 | **`build/skills/20-API-VALUES-VS-WHAT-THE-USER-SEES.md`** | The specific case of that habit. **A value read from an endpoint is evidence about the endpoint, never a pass or a fail about what a person sees.** Twelve real cases, the three mechanisms that make the two disagree (different SURFACE / LAYER / MOMENT), when an API read *is* admissible, and the five questions to ask before trusting one. | **Before the first probe of any pass.** |
 

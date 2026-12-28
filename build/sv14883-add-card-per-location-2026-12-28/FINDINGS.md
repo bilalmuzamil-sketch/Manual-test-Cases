@@ -1,5 +1,5 @@
 # SV-14883 - Customer Portal: can't add a card when a shop has one Stripe account per location
-Status 28 Dec 2026 09:05 UTC: all 6 handoff tests PASS on staging; WAITING on Stefan (comment 84968) for 2 set-ups, then post the full result.
+Status 28 Dec 2026: PASSED, posted as comment 84972, moved to QA Complete, QAcomplete label, QA assignee Bilal.
 API mode, recording YES (silent), no technical section (QA lead, 28 Dec). No QA branch exists; QA lead approved staging.
 Recall: portal per location, saved card, staging sign-in -> used playbook BU/BV/BW and the SV-12577 scripts.
 
@@ -17,9 +17,10 @@ Fix: shopview-portal PR #595 (merge 1d00cc85, 28 Dec 08:39 UTC). Proof it is on 
 | x2 | Card declined by Stripe | "Your card was declined", nothing saved |
 | x3 | One customer in two shops (Hal), California off | Texas + shared shop open, California refused; all open when on |
 | x4 | Not signed in | sent to the sign-in page |
-| w1 | Never-saved setting lets a customer add a card | WAITING Stefan (screen can only save on/off) |
-| w2 | Activity entries with the person's name | WAITING Stefan (Team Tools, no access) |
+| w1 | Never-saved setting lets a customer add a card | WITHDRAWN by Stefan (84971): his note was wrong, a never-saved shop still refuses; only old records can be in that state, covered by an automated test |
+| w2 | Activity entries with the person's name | PASS: Stefan read Audit Logs (84971); the shop's tries show Uma UsShop, Pia's show Pia |
 
 Side note, NOT raised (ask QA lead): the refusal message shows at the very top of the page. With several saved cards, a customer clicking the lower location's button doesn't see it (measured 264 px above the visible area at a 760 px high window). Old page behaviour, not this fix.
 Data left: Hal is now also a contact of ZZAUTOTEST SV12577 US P (login name shows "Hal TwoShops"). Pia's test cards were cleared and re-added for the film.
 Annotation check: 5 marks, 5 review crops viewed, all clean. Film 42.6 s -> 26.6 s, 16.0 s idle removed; email blurred on Stripe's page.
+My slip: running set14.mjs with a word other than on/off switched cards OFF at ZZ US California for a few minutes; put back on, and the script now accepts only on/off.

@@ -1663,3 +1663,6 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 | SV-12135..12141, SV-11688 | QA assignee Mudassir — left to him (QA lead 10 Nov) | — |
 
 - **SV-12577 (24 Dec 2026): nothing outstanding.** Every check passed on staging (84792), Ready for Production. Separate tickets: SV-14855 (Code Review), SV-14883 (Open, new: can't add a card with one Stripe account per location).
+
+- **28 Dec 2026, SV-14883 (portal Payment Methods):** ask to the QA lead: raise a ticket for the refusal message showing out of sight at the top of a long page? Needed from: QA lead, yes or no.
+- **28 Dec 2026, Powertools key:** needed to read QA test plans; the saved one is gone. Needed from: QA lead (environment network secrets, host powertools.shopview.com).
