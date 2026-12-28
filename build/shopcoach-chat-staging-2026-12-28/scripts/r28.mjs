@@ -1,0 +1,1 @@
+import {boot,W} from './cl.mjs'; const s=await boot(); for(const k of [51,52,53,54]){ const t=JSON.stringify((await s.api('/api/shopcoach/work-orders/'+W[k].id+'/thread')).json); const i=t.search(/"parts":\[\{/); console.log(k,t.slice(i,i+700)); } await s.browser.close();

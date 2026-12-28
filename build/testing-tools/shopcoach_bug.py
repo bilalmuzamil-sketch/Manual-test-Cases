@@ -5,7 +5,7 @@ Prints ShopCoach tickets of the last 45 days containing any dup word and STOPS u
 import json,subprocess,sys,re
 B='https://shopview.atlassian.net/rest/api/2'; ST='557058:17189c93-b223-4b4c-8efe-c508356d0492'; CH,TS='C09C14ESM6Z','1798456546.825439'
 def c(*a):
-    o=subprocess.run(['curl','-s','-m','90','-w','\n%{http_code}',*a],capture_output=True,text=True).stdout; b,_,s=o.rpartition('\n'); return s,(json.loads(b) if b.strip() else {})
+    o=subprocess.run(['curl','-s','--compressed','-m','90','-w','\n%{http_code}',*a],capture_output=True,text=True).stdout; b,_,s=o.rpartition('\n'); return s,(json.loads(b) if b.strip() else {})
 J=lambda m,u,b: c('-X',m,'-H','Content-Type: application/json; charset=utf-8','-d',json.dumps(b),u)
 d=json.load(open(sys.argv[1])); t='Shop Coach: '+re.sub(r'^shop ?coach:? *','',d['title'],flags=re.I)
 r=c('-G',B+'/search/jql','--data-urlencode','jql=project=SV AND created >= -45d AND (summary ~ "ShopCoach" OR summary ~ "\\"Shop Coach\\"" OR parent=SV-13623 OR text ~ "ShopCoach") ORDER BY created DESC','--data-urlencode','fields=summary,description,status,created','--data-urlencode','maxResults=100')[1]

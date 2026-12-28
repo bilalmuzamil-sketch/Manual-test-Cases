@@ -1,0 +1,7 @@
+import {boot,run,W} from './cl.mjs'; const s=await boot(); const flat=x=>x.replace(/\s+/g,' '); 
+await run([
+['slow connection check',async()=>{ const o=await s.tab(40,false); const {p,T}=o; const c=await s.ctx.newCDPSession(p); await T('button_shopcoach_chat').waitFor({timeout:15000}); await p.waitForTimeout(4000); await c.send('Network.enable'); await c.send('Network.emulateNetworkConditions',{offline:false,latency:560,downloadThroughput:180000,uploadThroughput:84000}); await T('button_shopcoach_chat').click(); const t0=Date.now(); let a=null,b=null; while(Date.now()-t0<15000){ const x=flat(await T('shopcoach_chat_page').innerText({timeout:200}).catch(()=>'')); if(/What do you need/.test(x)){a??=Date.now()-t0;} else if(a&&x.length>60){b=Date.now()-t0;break;} await p.waitForTimeout(60);} return 'start screen from '+a+' to '+b+' ms'; }],
+['55 what happened',async()=>{ const o=await s.tab(55); return [(await o.txt()).slice(0,900)]; }],
+['51 second request on same WO: existing line known',async()=>{ const o=await s.tab(51); const R=[]; await o.send('Replace the serpentine belt'); await o.idle(26000); R.push((await o.txt()).slice(-420)); return R; }],
+['53 correct saved line by chat',async()=>{ const o=await s.tab(53); const R=[]; await o.send('Also check the belt tensioner and replace it if it is worn'); await o.idle(28000); R.push((await o.txt()).slice(-620)); await o.p.screenshot({path:'r34-53.png'}); return R; }],
+]); await s.browser.close();

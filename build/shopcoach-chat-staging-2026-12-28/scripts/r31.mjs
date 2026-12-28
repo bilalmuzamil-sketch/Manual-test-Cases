@@ -1,0 +1,2 @@
+import {boot,run,W} from './cl.mjs'; const s=await boot(); for(const k of [47,51,52,53,54]) { const t=JSON.stringify((await s.api('/api/work-orders/lines/'+W[k].id)).json); console.log(W[k].n,[...t.matchAll(/"description":"([^"]*)","part_number":("[^"]*"|null),"part_source_type":"([^"]*)".{0,700}?"sell_price":([^,]*)/g)].map(m=>m.slice(1).join(' / ')).join(' || ')); } 
+const p=(await s.tab(47)); console.log((await p.plan()).slice(0,300)); await s.browser.close();
