@@ -5,3 +5,4 @@ cd /home/user/Manual-test-Cases/build/ship-to/e2e; export ST_LITERAL=1 SITE=stag
 ST_OLDWAY=1 LANES=1 ./lanes_new_tester.sh r28o "10005594 10005698 10006539" > /tmp/claude-0/shipto/r28o.log 2>&1
 LANES=1 ./lanes_new_tester.sh r28d "10005635" > /tmp/claude-0/shipto/r28d.log 2>&1
 LANES=1 ./lanes_new_tester.sh r28e "10005659" > /tmp/claude-0/shipto/r28e.log 2>&1
+LANES=1 ./lanes_new_tester.sh r28f "10007818" > /tmp/claude-0/shipto/r28f.log 2>&1
