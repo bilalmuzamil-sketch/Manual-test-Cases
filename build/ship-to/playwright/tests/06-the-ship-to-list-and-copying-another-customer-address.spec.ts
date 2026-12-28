@@ -1,4 +1,4 @@
-// The Ship To list and copying another customer's address — 31 tests. The written set-up, steps and expected results are in ../cases/06-the-ship-to-list-and-copying-another-customer-address.json; each sentence is carried out by its step definition in ../steps.
+// The Ship To list and copying another customer's address — 33 tests. The written set-up, steps and expected results are in ../cases/06-the-ship-to-list-and-copying-another-customer-address.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('06-the-ship-to-list-and-copying-another-customer-address');
 
@@ -33,3 +33,5 @@ test('10005888 · Left-out addresses do not use up the five suggestions @c100058
 test('10005921 · A copied address whose Name this customer already uses is refused @c10005921', tms(C['10005921']), written(C['10005921']));
 test('10007882 · A tax that comes with a picked suggestion is not replaced by an earlier tax @c10007882', tms(C['10007882']), written(C['10007882']));
 test('10007892 · Another customer\'s address in a different suite is still suggested @c10007892', tms(C['10007892']), written(C['10007892']));
+test('10008384 · Saved addresses are listed A to Z by name @c10008384', tms(C['10008384']), written(C['10008384']));
+test('10008385 · A new address not saved yet is listed after the saved ones @c10008385', tms(C['10008385']), written(C['10008385']));

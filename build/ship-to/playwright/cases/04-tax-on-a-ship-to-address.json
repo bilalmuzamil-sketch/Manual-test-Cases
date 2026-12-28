@@ -1107,5 +1107,221 @@
     "Taxes still reads \"ST-SM-11 Other (7%)\", not \"Default Tax Settings\" and not \"ST-SM-11 HST (12%)\"."
    ]
   }
+ },
+ {
+  "id": "10008386",
+  "item": "786864",
+  "title": "A tax the app filled in changes when the address matches another job",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have two taxes created for this test: \"ST-V43-17 First\" at 5% and \"ST-V43-17 Second\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-17 Owner\", with two Estimate work orders, each with a one-off Ship To: work order ST-V43-17-1 at 4317 Quarry Lane, Kelowna, British Columbia V1Z 4B8 with Taxes \"ST-V43-17 First\", and work order ST-V43-17-2 at 5317 Quarry Lane, Kelowna, British Columbia V1Z 4B8 with Taxes \"ST-V43-17 Second\". No other document ships to those streets.",
+   "Have another customer created for this test, \"ST-V43-17 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-17 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-17 Yard\" in Name.",
+   "Type \"4317 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 4B8\" in ZIP/Postal Code.",
+   "Change Address 1 to \"5317 Quarry Lane\", then click the City field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-17 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"4317 Quarry Lane\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"ST-V43-17 First (5%)\", filled in by the app."
+   ],
+   "10": [
+    "Taxes now reads \"ST-V43-17 Second (12%)\": the app changed it to the tax used at that address."
+   ]
+  }
+ },
+ {
+  "id": "10008387",
+  "item": "786865",
+  "title": "A tax the app filled in is cleared when the address matches no job",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-V43-18 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-18 Owner\", with an Estimate work order whose one-off Ship To is 4318 Quarry Lane, Kelowna, British Columbia V1Z 4B9 with Taxes \"ST-V43-18 HST\"; it is the only document with a Ship To in V1Z 4B9.",
+   "Have another customer created for this test, \"ST-V43-18 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-18 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-18 Yard\" in Name.",
+   "Type \"4318 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 4B9\" in ZIP/Postal Code.",
+   "Change Address 1 to \"5318 Quarry Lane\", then click the City field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-18 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"4318 Quarry Lane\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"ST-V43-18 HST (12%)\", filled in by the app."
+   ],
+   "10": [
+    "Taxes reads \"Default Tax Settings\" again: no document was shipped to that street.",
+    "A gray line under Taxes reads \"Used before in V1Z 4B9: ST-V43-18 HST (12%)\", because the postal code is the same."
+   ]
+  }
+ },
+ {
+  "id": "10008388",
+  "item": "786866",
+  "title": "The Used before line names the tax of the most recently updated job",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have two taxes created for this test: \"ST-V43-19 Older\" at 5% and \"ST-V43-19 Latest\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-19 Owner\", with two Estimate work orders, ST-V43-19-1 created first and ST-V43-19-2 after it. Then give them their one-off Ship To in this order: first work order ST-V43-19-2, at 4319 Quarry Lane, Kelowna, British Columbia V1Z 5B1 with Taxes \"ST-V43-19 Older\"; last work order ST-V43-19-1, at 5319 Quarry Lane, Kelowna, British Columbia V1Z 5B1 with Taxes \"ST-V43-19 Latest\". Do not change either work order after that. No other document has a Ship To in V1Z 5B1.",
+   "Have another customer created for this test, \"ST-V43-19 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-19 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-19 Yard\" in Name.",
+   "Type \"6319 Water Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 5B1\" in ZIP/Postal Code."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-19 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"6319 Water Street\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"Default Tax Settings\".",
+    "A gray line under Taxes reads \"Used before in V1Z 5B1: ST-V43-19 Latest (12%)\", the tax of work order ST-V43-19-1, which was updated last; it does not name \"ST-V43-19 Older\"."
+   ]
+  }
+ },
+ {
+  "id": "10008389",
+  "item": "786867",
+  "title": "The Used before line skips a deleted tax and names one that still exists",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'App Settings' (to reach Settings → Taxes).",
+   "Have two taxes created for this test: \"ST-V43-20 Kept\" at 5% and \"ST-V43-20 Gone\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-20 Owner\", with two work orders, set up in this order: work order ST-V43-20-1 (an Estimate) with a one-off Ship To at 4320 Quarry Lane, Kelowna, British Columbia V1Z 5B2 with Taxes \"ST-V43-20 Kept\"; then work order ST-V43-20-2 with a one-off Ship To at 5320 Quarry Lane, Kelowna, British Columbia V1Z 5B2 with Taxes \"ST-V43-20 Gone\", invoiced. No other document has a Ship To in V1Z 5B2.",
+   "Delete the tax \"ST-V43-20 Gone\" in Settings → Taxes after work order ST-V43-20-2 is invoiced (while it was open, the tax could not be deleted).",
+   "Have another customer created for this test, \"ST-V43-20 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-20 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-20 Yard\" in Name.",
+   "Type \"6320 Water Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 5B2\" in ZIP/Postal Code."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-20 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"6320 Water Street\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"Default Tax Settings\".",
+    "A gray line under Taxes reads \"Used before in V1Z 5B2: ST-V43-20 Kept (5%)\". The later work order's tax, \"ST-V43-20 Gone\", was deleted, so it is not named."
+   ]
+  }
  }
 ]

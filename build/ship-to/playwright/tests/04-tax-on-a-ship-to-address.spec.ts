@@ -1,4 +1,4 @@
-// Tax on a Ship To address — 21 tests. The written set-up, steps and expected results are in ../cases/04-tax-on-a-ship-to-address.json; each sentence is carried out by its step definition in ../steps.
+// Tax on a Ship To address — 25 tests. The written set-up, steps and expected results are in ../cases/04-tax-on-a-ship-to-address.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('04-tax-on-a-ship-to-address');
 
@@ -23,3 +23,7 @@ test('10007914 · The Used before line goes away when you pick the tax it names 
 test('10007915 · Edit Address hides the Used before line while its own tax is the one named @c10007915', tms(C['10007915']), written(C['10007915']));
 test('10008136 · A pre-selected tax stays when Save follows a postal code in small letters @c10008136', tms(C['10008136']), written(C['10008136']));
 test('10008137 · A tax picked by hand stays when Save follows a postal code in small letters @c10008137', tms(C['10008137']), written(C['10008137']));
+test('10008386 · A tax the app filled in changes when the address matches another job @c10008386', tms(C['10008386']), written(C['10008386']));
+test('10008387 · A tax the app filled in is cleared when the address matches no job @c10008387', tms(C['10008387']), written(C['10008387']));
+test('10008388 · The Used before line names the tax of the most recently updated job @c10008388', tms(C['10008388']), written(C['10008388']));
+test('10008389 · The Used before line skips a deleted tax and names one that still exists @c10008389', tms(C['10008389']), written(C['10008389']));

@@ -1,6 +1,6 @@
 # Ship To: automated tests for Staging
 
-381 tests of the Ship To feature, one per manual test, each named with its case number (`10005730 · A long Ship To banner …`).
+405 tests of the Ship To feature, one per manual test, each named with its case number (`10005730 · A long Ship To banner …`).
 Manual tests: https://tms.shopview.com/runs/70 · Status page: https://claude.ai/artifact/52j1tUzkUM7ug4M6yp6tUR
 
 ## Start (once per computer)
@@ -34,6 +34,7 @@ No test is repeated: a pass is a pass at the first try.
 
 - **Data:** every test makes its own customers, work orders and invoices, with a random code in the names. Nothing has to be prepared or cleaned up.
 - **Location:** the tests work at the location whose name holds `BT_WORKPLACE` (Staging Heavy Duty). It needs its own 5% tax and another location in its "Remit To" field.
+- **"Internal Work Orders"** (Settings, Work Orders) must be on, as it is on Staging. The tests about closed No Charge and Internal work orders only read it; when it is off they stop and say so.
 - **One run at a time.** Two runs at once would switch the older invoice layout under each other. Several workers inside one run are fine.
 - **Slow Staging:** fixed waits grow with the measured speed of the site; the log then says `pace: …`.
 - **Public API tests** (area 14) make their own API key on the first run and keep it in `work/` (not committed).

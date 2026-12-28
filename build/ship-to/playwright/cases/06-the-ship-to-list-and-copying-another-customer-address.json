@@ -1315,5 +1315,97 @@
     "\"ST-V37-4 Quillon Freight · Same Suite\" is not suggested: this customer already has that suite."
    ]
   }
+ },
+ {
+  "id": "10008384",
+  "item": "786871",
+  "title": "Saved addresses are listed A to Z by name",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-15 Shop\", in Canada, with three saved Ship To addresses added in this order: \"ST-V43-15 Cedar Yard\" (4315 Main Street, Vernon, British Columbia V1T 4B6), \"ST-V43-15 Aspen Yard\" (5315 Main Street, Vernon, British Columbia V1T 5B6) and \"ST-V43-15 Birch Yard\" (6315 Main Street, Vernon, British Columbia V1T 6B6).",
+   "Have an Estimate work order for \"ST-V43-15 Shop\" created for this test (work order ST-V43-15)."
+  ],
+  "steps": [
+   "Open work order ST-V43-15 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-15 opens."
+   ],
+   "2": [
+    "The list shows, from top to bottom: \"ST-V43-15 Shop\" with \"This customer\" under it, \"ST-V43-15 Aspen Yard\", \"ST-V43-15 Birch Yard\", \"ST-V43-15 Cedar Yard\", then a divider and \"Add Address\".",
+    "The saved addresses are in A to Z order, not in the order they were added."
+   ]
+  }
+ },
+ {
+  "id": "10008385",
+  "item": "786872",
+  "title": "A new address not saved yet is listed after the saved ones",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-16 Shop\", in Canada, with two saved Ship To addresses: \"ST-V43-16 Birch Yard\" (4316 Main Street, Vernon, British Columbia V1T 4B7) and \"ST-V43-16 Cedar Yard\" (5316 Main Street, Vernon, British Columbia V1T 5B7)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-16 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-16 Aspen Yard\" in Name.",
+   "Type \"6316 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 6B7\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card again.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-16 Aspen Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"6316 Main Street\"."
+   ],
+   "7": [
+    "City shows \"Vernon\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1T 6B7\"."
+   ],
+   "10": [
+    "The Add Address window closes. The Edit Customer window is still open, so the new address is not saved yet."
+   ],
+   "11": [
+    "The addresses are listed in this order: \"ST-V43-16 Birch Yard\", \"ST-V43-16 Cedar Yard\", then the new \"ST-V43-16 Aspen Yard\", with \"Add Address\" last."
+   ],
+   "12": [
+    "The window closes."
+   ],
+   "13": [
+    "The Edit Customer window opens."
+   ],
+   "14": [
+    "Now that it is saved, \"ST-V43-16 Aspen Yard\" is listed first, then \"ST-V43-16 Birch Yard\" and \"ST-V43-16 Cedar Yard\"."
+   ]
+  }
  }
 ]

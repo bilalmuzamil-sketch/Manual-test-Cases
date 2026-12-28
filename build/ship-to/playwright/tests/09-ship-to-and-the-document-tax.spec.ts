@@ -1,4 +1,4 @@
-// Ship To and the document's tax — 34 tests. The written set-up, steps and expected results are in ../cases/09-ship-to-and-the-document-tax.json; each sentence is carried out by its step definition in ../steps.
+// Ship To and the document's tax — 35 tests. The written set-up, steps and expected results are in ../cases/09-ship-to-and-the-document-tax.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('09-ship-to-and-the-document-tax');
 
@@ -36,3 +36,4 @@ test('10007819 · Reversing an invoice whose Ship To tax was deleted falls back 
 test('10007820 · Deleting one of two work orders on a Ship To tax keeps the tax in use @c10007820', tms(C['10007820']), written(C['10007820']));
 test('10007821 · Picking This customer on the only work order frees its Ship To tax @c10007821', tms(C['10007821']), written(C['10007821']));
 test('10007829 · A Ship To tax can be deleted straight after its only part sale is deleted @c10007829', tms(C['10007829']), written(C['10007829']));
+test('10008373 · A closed work order\'s Ship To no longer blocks deleting its tax @c10008373', tms(C['10008373']), written(C['10008373']));

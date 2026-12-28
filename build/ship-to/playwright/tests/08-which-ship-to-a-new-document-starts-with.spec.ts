@@ -1,4 +1,4 @@
-// Which Ship To a new document starts with — 26 tests. The written set-up, steps and expected results are in ../cases/08-which-ship-to-a-new-document-starts-with.json; each sentence is carried out by its step definition in ../steps.
+// Which Ship To a new document starts with — 28 tests. The written set-up, steps and expected results are in ../cases/08-which-ship-to-a-new-document-starts-with.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('08-which-ship-to-a-new-document-starts-with');
 
@@ -28,3 +28,5 @@ test('10006560 · Splitting a work order with a hand-picked tax gives the new on
 test('10007904 · An invoiced part sale has no Change Customer @c10007904', tms(C['10007904']), written(C['10007904']));
 test('10008131 · Change Customer to a default Ship To whose tax was deleted uses the usual tax @c10008131', tms(C['10008131']), written(C['10008131']));
 test('10008144 · Splitting a part sale gives the new one the Ship To\'s tax too @c10008144', tms(C['10008144']), written(C['10008144']));
+test('10008374 · A closed work order allows no Change Customer until it is reopened @c10008374', tms(C['10008374']), written(C['10008374']));
+test('10008378 · Reopening a closed work order whose Ship To tax was deleted shows no message @c10008378', tms(C['10008378']), written(C['10008378']));

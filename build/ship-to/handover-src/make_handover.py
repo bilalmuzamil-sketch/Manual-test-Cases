@@ -10,6 +10,8 @@ R = list(csv.DictReader(open(f'{S}/report/staging-status.csv'))); C = {}; SEC = 
 for f in sorted(glob.glob(f'{E}/cases/*.json')):
     for c in json.load(open(f)):
         if c['id'] not in C or os.path.basename(f) < '90': C.setdefault(c['id'], c); SEC.setdefault(c['id'], os.path.basename(f)[:2])
+# tests written after the last read of the test run (cases/*.json gives them an "area"): in the package at once; from the next read on their row comes from staging-status.csv, which goes first
+R += [{'case': c['id'], 'area': c['area'], 'title': c['title']} for f in sorted(glob.glob(f'{E}/cases/*.json')) for c in json.load(open(f)) if c.get('area') and c['id'] not in {r['case'] for r in R}]
 BEFORE = {k.split()[0] for k in json.load(open(f'{S}/stg/release-day-before.json'))}
 # single tests with their own reason. Rule 183: every way is tried first, then the QA lead is asked; on 28 Dec 2026 the ten tests "by hand" or "needs a developer" could all be automated
 ONE = {
@@ -36,7 +38,7 @@ for r in R:
     if not w: keep.append(r['case'])
 def solo(c):
     p = ' '.join(c['pre']); s = ' '.join(c['steps'])
-    return bool(re.search(r'Legacy invoice layout"? is on', p) or 'Legacy invoice layout' in s or re.search('Require Review', p) or 'Internal Work Orders' in p or 'organization-wide default tax is set to' in p)
+    return bool(re.search(r'Legacy invoice layout"? is on', p) or 'Legacy invoice layout' in s or re.search('Require Review', p) or ('Internal Work Orders' in p and 'Make sure "Internal Work Orders" is on' not in p) or 'organization-wide default tax is set to' in p)
 # ---- copy
 keepdirs = {'node_modules', 'test-results', 'playwright-report', 'work', 'results', '.env'}
 if os.path.isdir(O):

@@ -1,4 +1,4 @@
-// Add Address and Edit Address window — 50 tests. The written set-up, steps and expected results are in ../cases/03-add-address-and-edit-address-window.json; each sentence is carried out by its step definition in ../steps.
+// Add Address and Edit Address window — 54 tests. The written set-up, steps and expected results are in ../cases/03-add-address-and-edit-address-window.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('03-add-address-and-edit-address-window');
 
@@ -52,3 +52,7 @@ test('10008133 · Staging - Save right after a Google pick in Edit Address never
 test('10008134 · Staging - A Quebec address picked from Google is saved with its province @c10008134', tms(C['10008134']), written(C['10008134']));
 test('10008135 · A Quebec address typed by hand is saved with its province @c10008135', tms(C['10008135']), written(C['10008135']));
 test('10008139 · Edit Customer shows a message when a deleted address was already gone @c10008139', tms(C['10008139']), written(C['10008139']));
+test('10008380 · Keep This Address saves the customer\'s own address on a work order @c10008380', tms(C['10008380']), written(C['10008380']));
+test('10008381 · Editing a one-off Ship To into the customer\'s own address asks first @c10008381', tms(C['10008381']), written(C['10008381']));
+test('10008382 · On a part sale, adding the customer\'s own address asks to use This customer @c10008382', tms(C['10008382']), written(C['10008382']));
+test('10008390 · On a work order, an address someone else just saved is refused with a message @c10008390', tms(C['10008390']), written(C['10008390']));

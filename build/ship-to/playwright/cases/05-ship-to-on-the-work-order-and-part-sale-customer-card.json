@@ -1885,5 +1885,114 @@
     "The Ship To box prints \"ST-SM-17 Drop Site\" and \"6317 Water Street\"."
    ]
   }
+ },
+ {
+  "id": "10008370",
+  "item": "786868",
+  "title": "A reopened No Charge work order's Ship To can be changed again",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.",
+   "Have a customer created for this test, \"ST-V43-1 Shop\", with two saved Ship To addresses: \"ST-V43-1 Yard\" at 4301 Ellis Street, Kelowna, British Columbia V1Y 4A1, and \"ST-V43-1 Depot\" at 5301 Ellis Street, Kelowna, British Columbia V1Y 5A1.",
+   "Have a closed No Charge work order for \"ST-V43-1 Shop\" created for this test whose Ship To is \"ST-V43-1 Yard\" (work order ST-V43-1). To make it: create a work order with one line; click its three dots, then \"Convert to No Charge\", pick a category and click \"Convert to No Charge\"; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed."
+  ],
+  "steps": [
+   "Open work order ST-V43-1 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field on the Customer card at the left of the page.",
+   "Click the Finance tab.",
+   "Click the three dots at the top right of the Finance tab, then \"Reopen Work Order\", then \"Reopen Work Order\" in the window that asks.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-V43-1 Depot\" in the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-1 opens with the status Closed and a No Charge badge."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-V43-1 Yard\" and cannot be changed: no list opens when you click it. (If a message shows on that click, its wording is not part of this test.)"
+   ],
+   "3": [
+    "The Finance tab shows the No Charge document."
+   ],
+   "4": [
+    "The work order is back to Complete."
+   ],
+   "5": [
+    "The \"Ship To\" field still reads \"ST-V43-1 Yard\" and can be opened."
+   ],
+   "6": [
+    "The field reads \"ST-V43-1 Depot\"."
+   ]
+  }
+ },
+ {
+  "id": "10008371",
+  "item": "786869",
+  "title": "A reopened Internal work order's Ship To can be changed again",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off).",
+   "Have a customer created for this test, \"ST-V43-2 Fleet\", whose Edit Customer window has \"Internal customer\" ticked (the last field), with two saved Ship To addresses: \"ST-V43-2 Yard\" at 4302 Ellis Street, Kelowna, British Columbia V1Y 4A2, and \"ST-V43-2 Depot\" at 5302 Ellis Street, Kelowna, British Columbia V1Y 5A2.",
+   "Have a closed Internal work order for \"ST-V43-2 Fleet\" created for this test whose Ship To is \"ST-V43-2 Yard\" (work order ST-V43-2). To make it: create a work order for that customer (it is Internal by itself) with one line; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed."
+  ],
+  "steps": [
+   "Open work order ST-V43-2 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field on the Customer card at the left of the page.",
+   "Click the Finance tab.",
+   "Click the three dots at the top right of the Finance tab, then \"Reopen Work Order\", then \"Reopen Work Order\" in the window that asks.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-V43-2 Depot\" in the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-2 opens with the status Closed and an Internal badge."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-V43-2 Yard\" and cannot be changed: no list opens when you click it. (If a message shows on that click, its wording is not part of this test.)"
+   ],
+   "3": [
+    "The Finance tab shows the Internal document."
+   ],
+   "4": [
+    "The work order is back to Complete."
+   ],
+   "5": [
+    "The \"Ship To\" field still reads \"ST-V43-2 Yard\" and can be opened."
+   ],
+   "6": [
+    "The field reads \"ST-V43-2 Depot\"."
+   ]
+  }
+ },
+ {
+  "id": "10008383",
+  "item": "786870",
+  "title": "On an invoiced part sale the Ship To says why it cannot change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-V43-14 Shop\", with a saved Ship To address \"ST-V43-14 Yard\" at 4314 Ellis Street, Kelowna, British Columbia V1Y 4B5.",
+   "Have a part sale for \"ST-V43-14 Shop\" created for this test whose Ship To is \"ST-V43-14 Yard\", invoiced and not paid (part sale ST-V43-14)."
+  ],
+  "steps": [
+   "Open part sale ST-V43-14 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Hover over the \"Ship To\" field.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Part sale ST-V43-14 opens as invoiced."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-V43-14 Yard\", read-only."
+   ],
+   "3": [
+    "A tooltip reads \"This document is invoiced, so its Ship To can no longer change.\""
+   ],
+   "4": [
+    "A red error toast reads \"This document is invoiced, so its Ship To can no longer change.\"",
+    "No list opens and the field still reads \"ST-V43-14 Yard\"."
+   ]
+  }
  }
 ]

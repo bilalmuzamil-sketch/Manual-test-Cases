@@ -522,5 +522,45 @@
     "If no other invoice matches, the list reads \"No record matches the search \"Summerland\".\""
    ]
   }
+ },
+ {
+  "id": "10008393",
+  "item": "786883",
+  "title": "Changing only the Ship To's phone writes a Ship To changed entry",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "That user can also open the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Have a customer created for this test, \"ST-V43-24 Shop\", in Canada.",
+   "Have an Estimate work order for \"ST-V43-24 Shop\" created for this test with a one-off Ship To (not saved to the customer) \"ST-V43-24 Site\" at 4324 Cawston Avenue, Kelowna, British Columbia V1Y 5B6, Contact Phone 250-555-0124 (work order ST-V43-24)."
+  ],
+  "steps": [
+   "Open work order ST-V43-24 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V43-24 Site\".",
+   "Change Contact Phone to \"250-555-0199\".",
+   "Click \"Save\".",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-24 opens and its \"Ship To\" field reads \"ST-V43-24 Site\"."
+   ],
+   "2": [
+    "The one-off row \"ST-V43-24 Site\" shows an edit icon."
+   ],
+   "3": [
+    "The \"Edit Address\" window opens."
+   ],
+   "4": [
+    "Contact Phone shows the new number."
+   ],
+   "5": [
+    "The window closes."
+   ],
+   "6": [
+    "The newest entry is \"Ship To changed\".",
+    "Its details show the same address on both sides: \"ST-V43-24 Site · 4324 Cawston Avenue · Kelowna, British Columbia V1Y 5B6 → ST-V43-24 Site · 4324 Cawston Avenue · Kelowna, British Columbia V1Y 5B6\"."
+   ]
+  }
  }
 ]

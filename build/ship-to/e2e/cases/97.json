@@ -1,0 +1,1118 @@
+[
+ {
+  "id": "10008370",
+  "item": "786868",
+  "title": "A reopened No Charge work order's Ship To can be changed again",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.",
+   "Have a customer created for this test, \"ST-V43-1 Shop\", with two saved Ship To addresses: \"ST-V43-1 Yard\" at 4301 Ellis Street, Kelowna, British Columbia V1Y 4A1, and \"ST-V43-1 Depot\" at 5301 Ellis Street, Kelowna, British Columbia V1Y 5A1.",
+   "Have a closed No Charge work order for \"ST-V43-1 Shop\" created for this test whose Ship To is \"ST-V43-1 Yard\" (work order ST-V43-1). To make it: create a work order with one line; click its three dots, then \"Convert to No Charge\", pick a category and click \"Convert to No Charge\"; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed."
+  ],
+  "steps": [
+   "Open work order ST-V43-1 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field on the Customer card at the left of the page.",
+   "Click the Finance tab.",
+   "Click the three dots at the top right of the Finance tab, then \"Reopen Work Order\", then \"Reopen Work Order\" in the window that asks.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-V43-1 Depot\" in the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-1 opens with the status Closed and a No Charge badge."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-V43-1 Yard\" and cannot be changed: no list opens when you click it. (If a message shows on that click, its wording is not part of this test.)"
+   ],
+   "3": [
+    "The Finance tab shows the No Charge document."
+   ],
+   "4": [
+    "The work order is back to Complete."
+   ],
+   "5": [
+    "The \"Ship To\" field still reads \"ST-V43-1 Yard\" and can be opened."
+   ],
+   "6": [
+    "The field reads \"ST-V43-1 Depot\"."
+   ]
+  },
+  "area": "Ship To on the work order and part sale Customer card"
+ },
+ {
+  "id": "10008371",
+  "item": "786869",
+  "title": "A reopened Internal work order's Ship To can be changed again",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off).",
+   "Have a customer created for this test, \"ST-V43-2 Fleet\", whose Edit Customer window has \"Internal customer\" ticked (the last field), with two saved Ship To addresses: \"ST-V43-2 Yard\" at 4302 Ellis Street, Kelowna, British Columbia V1Y 4A2, and \"ST-V43-2 Depot\" at 5302 Ellis Street, Kelowna, British Columbia V1Y 5A2.",
+   "Have a closed Internal work order for \"ST-V43-2 Fleet\" created for this test whose Ship To is \"ST-V43-2 Yard\" (work order ST-V43-2). To make it: create a work order for that customer (it is Internal by itself) with one line; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed."
+  ],
+  "steps": [
+   "Open work order ST-V43-2 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field on the Customer card at the left of the page.",
+   "Click the Finance tab.",
+   "Click the three dots at the top right of the Finance tab, then \"Reopen Work Order\", then \"Reopen Work Order\" in the window that asks.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-V43-2 Depot\" in the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-2 opens with the status Closed and an Internal badge."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-V43-2 Yard\" and cannot be changed: no list opens when you click it. (If a message shows on that click, its wording is not part of this test.)"
+   ],
+   "3": [
+    "The Finance tab shows the Internal document."
+   ],
+   "4": [
+    "The work order is back to Complete."
+   ],
+   "5": [
+    "The \"Ship To\" field still reads \"ST-V43-2 Yard\" and can be opened."
+   ],
+   "6": [
+    "The field reads \"ST-V43-2 Depot\"."
+   ]
+  },
+  "area": "Ship To on the work order and part sale Customer card"
+ },
+ {
+  "id": "10008372",
+  "item": "786876",
+  "title": "Update All does not list or change a closed work order",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.",
+   "Have a customer created for this test, \"ST-V43-3 Shop\", with a saved Ship To address \"ST-V43-3 Yard\" at 4303 Richter Street, Kelowna, British Columbia V1Y 4A3.",
+   "Have an Estimate work order for \"ST-V43-3 Shop\" created for this test whose Ship To is \"ST-V43-3 Yard\" (work order ST-V43-3-1).",
+   "Have a closed No Charge work order for \"ST-V43-3 Shop\" created for this test whose Ship To is \"ST-V43-3 Yard\" (work order ST-V43-3-2). To make it: create a work order with one line; click its three dots, then \"Convert to No Charge\", pick a category and click \"Convert to No Charge\"; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-3 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V43-3 Yard\".",
+   "Change Address 1 to \"5303 Richter Street\".",
+   "Click \"Save\" in the Edit Address window.",
+   "Click \"Update All\".",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-V43-3-1 (type its number in the search box at the top of the page and click its row in the results).",
+   "Open work order ST-V43-3-2 (type its number in the search box at the top of the page and click its row in the results)."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens."
+   ],
+   "5": [
+    "Address 1 reads \"5303 Richter Street\"."
+   ],
+   "6": [
+    "The question reads \"1 open estimate uses ST-V43-3 Yard. Update it too?\".",
+    "Work order ST-V43-3-1 is listed; the closed work order ST-V43-3-2 is not listed."
+   ],
+   "7": [
+    "The Edit Address window closes."
+   ],
+   "8": [
+    "The window closes."
+   ],
+   "9": [
+    "The line under \"ST-V43-3 Yard\" on the Customer card reads \"5303 Richter Street, Kelowna\"."
+   ],
+   "10": [
+    "It is still Closed and the line under \"ST-V43-3 Yard\" on the Customer card still reads \"4303 Richter Street, Kelowna\"."
+   ]
+  },
+  "area": "Editing or deleting a saved address that documents use"
+ },
+ {
+  "id": "10008373",
+  "item": "786875",
+  "title": "A closed work order's Ship To no longer blocks deleting its tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'App Settings' (to reach Settings → Taxes).",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.",
+   "Have a tax created for this test, \"ST-V43-4 Used\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-4 Shop\", with a saved Ship To address \"ST-V43-4 Yard\" at 4304 Gordon Drive, Kelowna, British Columbia V1Y 4A4, with Taxes \"ST-V43-4 Used\".",
+   "Have a closed No Charge work order for \"ST-V43-4 Shop\" created for this test whose Ship To is \"ST-V43-4 Yard\" (work order ST-V43-4). To make it: create a work order with one line; click its three dots, then \"Convert to No Charge\", pick a category and click \"Convert to No Charge\"; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed.",
+   "No other work order or part sale uses \"ST-V43-4 Used\"."
+  ],
+  "steps": [
+   "Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).",
+   "Click \"ST-V43-4 Used\".",
+   "Click \"Delete\", then \"Delete\" again in the window that asks \"Are you sure you want to delete this tax?\".",
+   "Open work order ST-V43-4 (type its number in the search box at the top of the page and click its row in the results)."
+  ],
+  "exp": {
+   "1": [
+    "\"ST-V43-4 Used\" is listed."
+   ],
+   "2": [
+    "The \"Edit Tax\" window opens and its \"Delete\" button can be clicked (it is not greyed out)."
+   ],
+   "3": [
+    "The tax is deleted and is no longer listed."
+   ],
+   "4": [
+    "Work order ST-V43-4 opens, still Closed, and its \"Ship To\" field still reads \"ST-V43-4 Yard\"."
+   ]
+  },
+  "area": "Ship To and the document's tax"
+ },
+ {
+  "id": "10008374",
+  "item": "786873",
+  "title": "A closed work order allows no Change Customer until it is reopened",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.",
+   "Have two customers created for this test: \"ST-V43-5 Old\", with a saved Ship To address \"ST-V43-5 Old Yard\" (4305 Harvey Avenue, Kelowna, British Columbia V1Y 4A5), and \"ST-V43-5 New\", with a saved Ship To address \"ST-V43-5 New Yard\" (5305 Harvey Avenue, Kelowna, British Columbia V1Y 5A5), its default Ship To, and with a contact (the \"Change Customer\" window lists only customers that have a contact).",
+   "Have a closed No Charge work order for \"ST-V43-5 Old\" created for this test whose Ship To is \"ST-V43-5 Old Yard\" (work order ST-V43-5). To make it: create a work order with one line; click its three dots, then \"Convert to No Charge\", pick a category and click \"Convert to No Charge\"; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed."
+  ],
+  "steps": [
+   "Open work order ST-V43-5 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the Finance tab.",
+   "Click the three dots at the top right of the Finance tab, then \"Reopen Work Order\", then \"Reopen Work Order\" in the window that asks.",
+   "Click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+   "Pick \"ST-V43-5 New\" in the Customer field of the \"Change Customer\" window.",
+   "Click \"Update Customer\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-5 opens as Closed."
+   ],
+   "2": [
+    "\"Change Customer\" (the two arrows at the top right of the card) is missing, or is greyed out and does nothing when clicked.",
+    "The \"Ship To\" field reads \"ST-V43-5 Old Yard\"."
+   ],
+   "3": [
+    "The Finance tab shows the No Charge document."
+   ],
+   "4": [
+    "The work order is back to Complete."
+   ],
+   "5": [
+    "The \"Change Customer\" window opens."
+   ],
+   "6": [
+    "\"ST-V43-5 New\" is picked."
+   ],
+   "7": [
+    "The customer reads \"ST-V43-5 New\".",
+    "The \"Ship To\" field reads \"ST-V43-5 New Yard\", the new customer's default."
+   ]
+  },
+  "area": "Which Ship To a new document starts with"
+ },
+ {
+  "id": "10008375",
+  "item": "786878",
+  "title": "A modern No Charge work order document prints the Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.",
+   "Have a customer created for this test, \"ST-V43-6 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-V43-6 Yard\" at 4306 Water Street, Kelowna, British Columbia V1Y 4A6, Contact Phone 250-555-0143.",
+   "Have a closed No Charge work order for \"ST-V43-6 Shop\" created for this test whose Ship To is \"ST-V43-6 Yard\" (work order ST-V43-6). To make it: create a work order with one line; click its three dots, then \"Convert to No Charge\", pick a category and click \"Convert to No Charge\"; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed."
+  ],
+  "steps": [
+   "Open work order ST-V43-6's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The work order is Closed and its No Charge document shows."
+   ],
+   "2": [
+    "The document is headed \"No Charge Work Order\" and its number.",
+    "A block headed \"Ship To\" prints \"ST-V43-6 Yard\", \"4306 Water Street\", a city line with \"Kelowna\", \"British Columbia\" and \"V1Y 4A6\", and the phone \"250-555-0143\".",
+    "No printed block overlaps another and nothing in the Ship To block is cut off."
+   ]
+  },
+  "area": "Ship To on printed documents"
+ },
+ {
+  "id": "10008376",
+  "item": "786879",
+  "title": "A modern Internal work order document prints the Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off).",
+   "Have a customer created for this test, \"ST-V43-7 Fleet\", whose Edit Customer window has \"Internal customer\" ticked (the last field), whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-V43-7 Yard\" at 4307 Water Street, Kelowna, British Columbia V1Y 4A7, Contact Phone 250-555-0143.",
+   "Have a closed Internal work order for \"ST-V43-7 Fleet\" created for this test whose Ship To is \"ST-V43-7 Yard\" (work order ST-V43-7). To make it: create a work order for that customer (it is Internal by itself) with one line; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed."
+  ],
+  "steps": [
+   "Open work order ST-V43-7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The work order is Closed and its Internal document shows."
+   ],
+   "2": [
+    "The document is headed \"Internal Work Order\" and its number.",
+    "A block headed \"Ship To\" prints \"ST-V43-7 Yard\", \"4307 Water Street\", a city line with \"Kelowna\", \"British Columbia\" and \"V1Y 4A7\", and the phone \"250-555-0143\".",
+    "No printed block overlaps another and nothing in the Ship To block is cut off."
+   ]
+  },
+  "area": "Ship To on printed documents"
+ },
+ {
+  "id": "10008377",
+  "item": "786880",
+  "title": "A legacy Internal work order document prints the Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off).",
+   "Have a customer created for this test, \"ST-V43-8 Fleet\", whose Edit Customer window has \"Internal customer\" ticked (the last field), whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-V43-8 Yard\" at 4308 Water Street, Kelowna, British Columbia V1Y 4A8, Contact Phone 250-555-0143.",
+   "Have a closed Internal work order for \"ST-V43-8 Fleet\" created for this test whose Ship To is \"ST-V43-8 Yard\" (work order ST-V43-8). To make it: create a work order for that customer (it is Internal by itself) with one line; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed."
+  ],
+  "steps": [
+   "Open work order ST-V43-8's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The work order is Closed and its Internal document shows."
+   ],
+   "2": [
+    "The document is headed \"Internal Work Order\" and its number.",
+    "A block headed \"Ship To\" prints \"ST-V43-8 Yard\", \"4308 Water Street\", a city line with \"Kelowna\", \"British Columbia\" and \"V1Y 4A8\", and the phone \"250-555-0143\".",
+    "No printed block overlaps another and nothing in the Ship To block is cut off."
+   ]
+  },
+  "area": "Ship To on printed documents"
+ },
+ {
+  "id": "10008378",
+  "item": "786874",
+  "title": "Reopening a closed work order whose Ship To tax was deleted shows no message",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'App Settings' (to reach Settings → Taxes).",
+   "That user can also open the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.",
+   "Have a tax created for this test, \"ST-V43-9 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-9 Shop\", with a saved Ship To address \"ST-V43-9 Yard\" at 4309 Gordon Drive, Kelowna, British Columbia V1Y 4A9, with Taxes \"ST-V43-9 HST\".",
+   "Have a closed No Charge work order for \"ST-V43-9 Shop\" created for this test whose Ship To is \"ST-V43-9 Yard\" (work order ST-V43-9). To make it: create a work order with one line; click its three dots, then \"Convert to No Charge\", pick a category and click \"Convert to No Charge\"; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed.",
+   "No other work order or part sale uses \"ST-V43-9 HST\"."
+  ],
+  "steps": [
+   "Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).",
+   "Click \"ST-V43-9 HST\".",
+   "Click \"Delete\", then \"Delete\" again in the window that asks \"Are you sure you want to delete this tax?\".",
+   "Open work order ST-V43-9's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the three dots at the top right of the Finance tab, then \"Reopen Work Order\", then \"Reopen Work Order\" in the window that asks.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "\"ST-V43-9 HST\" is listed."
+   ],
+   "2": [
+    "The \"Edit Tax\" window opens."
+   ],
+   "3": [
+    "The tax is deleted and is no longer listed."
+   ],
+   "4": [
+    "The work order is Closed and its No Charge document shows."
+   ],
+   "5": [
+    "The work order is back to Complete.",
+    "The only message is the green one that the work order was reopened: no \"Tax changed\" message shows."
+   ],
+   "6": [
+    "The \"Ship To\" field still reads \"ST-V43-9 Yard\"."
+   ],
+   "7": [
+    "The log has no tax change entry from the reopening and no other entry about the deleted tax. (The older entry \"Tax overridden\", from making the work order, is still there.)"
+   ]
+  },
+  "area": "Which Ship To a new document starts with"
+ },
+ {
+  "id": "10008379",
+  "item": "786877",
+  "title": "Deleting a saved address leaves a closed work order's Ship To unchanged",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-V43-10 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-V43-10 Yard\" at 4310 Pandosy Street, Kelowna, British Columbia V1Y 4B1.",
+   "Have a closed No Charge work order for \"ST-V43-10 Shop\" created for this test whose Ship To is \"ST-V43-10 Yard\" (work order ST-V43-10). To make it: create a work order with one line; click its three dots, then \"Convert to No Charge\", pick a category and click \"Convert to No Charge\"; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed.",
+   "No other work order or part sale uses \"ST-V43-10 Yard\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-10 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V43-10 Yard\".",
+   "Click \"Delete\".",
+   "Click \"Delete\" in the Delete Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Open work order ST-V43-10 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the Finance tab.",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The list shows \"ST-V43-10 Yard\" with an edit icon."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with a red \"Delete\" at the bottom left."
+   ],
+   "5": [
+    "The confirmation reads \"Are you sure you want to delete the Ship To address \"ST-V43-10 Yard\"? Documents that already use it keep it.\""
+   ],
+   "6": [
+    "\"ST-V43-10 Yard\" leaves the list."
+   ],
+   "7": [
+    "The window closes."
+   ],
+   "8": [
+    "Work order ST-V43-10 opens, still Closed.",
+    "Its \"Ship To\" field still reads \"ST-V43-10 Yard\" with \"4310 Pandosy Street, Kelowna\" under it."
+   ],
+   "9": [
+    "The Finance tab shows the No Charge document."
+   ],
+   "10": [
+    "The Ship To block prints \"ST-V43-10 Yard\" and \"4310 Pandosy Street\"."
+   ]
+  },
+  "area": "Editing or deleting a saved address that documents use"
+ },
+ {
+  "id": "10008380",
+  "item": "786860",
+  "title": "Keep This Address saves the customer's own address on a work order",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-11 Shop\", whose own address is 4311 Bernard Avenue, Kelowna, British Columbia V1Y 4B2, Canada, with no Address 2 and no saved Ship To addresses.",
+   "Have an Estimate work order for \"ST-V43-11 Shop\" created for this test (work order ST-V43-11)."
+  ],
+  "steps": [
+   "Open work order ST-V43-11 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-11 Front Gate\" in Name.",
+   "Type \"4311 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 4B2\" in ZIP/Postal Code.",
+   "Make sure \"Save to this customer's Ship To addresses\" is ticked.",
+   "Click \"Save\".",
+   "Click \"Keep This Address\".",
+   "Reload the page.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-11 opens and its \"Ship To\" field reads \"This customer\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The \"Add Address\" window opens."
+   ],
+   "4": [
+    "Name shows \"ST-V43-11 Front Gate\"."
+   ],
+   "5": [
+    "Address 1 shows \"4311 Bernard Avenue\"."
+   ],
+   "6": [
+    "City shows \"Kelowna\"."
+   ],
+   "7": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 4B2\"."
+   ],
+   "9": [
+    "The box is ticked."
+   ],
+   "10": [
+    "The question \"This is the customer's own address. Use This customer instead?\" shows, with \"Keep This Address\" and \"Use This Customer\"."
+   ],
+   "11": [
+    "The window closes and the \"Ship To\" field reads \"ST-V43-11 Front Gate\"."
+   ],
+   "12": [
+    "The \"Ship To\" field still reads \"ST-V43-11 Front Gate\"."
+   ],
+   "13": [
+    "\"ST-V43-11 Front Gate\" is in the list as a saved address of the customer."
+   ]
+  },
+  "area": "Add Address and Edit Address window"
+ },
+ {
+  "id": "10008381",
+  "item": "786861",
+  "title": "Editing a one-off Ship To into the customer's own address asks first",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-12 Shop\", whose own address is 4312 Bernard Avenue, Kelowna, British Columbia V1Y 4B3, Canada, with no Address 2.",
+   "Have an Estimate work order for \"ST-V43-12 Shop\" created for this test with a one-off Ship To (not saved to the customer) \"ST-V43-12 Site\" at 5312 Bernard Avenue, Kelowna, British Columbia V1Y 4B3 (work order ST-V43-12)."
+  ],
+  "steps": [
+   "Open work order ST-V43-12 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V43-12 Site\".",
+   "Change Address 1 to \"4312 Bernard Avenue\".",
+   "Click \"Save\".",
+   "Click \"Use This Customer\".",
+   "Reload the page."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-12 opens and its \"Ship To\" field reads \"ST-V43-12 Site\"."
+   ],
+   "2": [
+    "The one-off row \"ST-V43-12 Site\" shows an edit icon."
+   ],
+   "3": [
+    "The \"Edit Address\" window opens."
+   ],
+   "4": [
+    "Address 1 reads \"4312 Bernard Avenue\"."
+   ],
+   "5": [
+    "The question \"This is the customer's own address. Use This customer instead?\" shows, with \"Keep This Address\" and \"Use This Customer\"."
+   ],
+   "6": [
+    "The window closes and the \"Ship To\" field reads \"This customer\"."
+   ],
+   "7": [
+    "The \"Ship To\" field still reads \"This customer\"."
+   ]
+  },
+  "area": "Add Address and Edit Address window"
+ },
+ {
+  "id": "10008382",
+  "item": "786862",
+  "title": "On a part sale, adding the customer's own address asks to use This customer",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Part sales → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-13 Shop\", whose own address is 4313 Bernard Avenue, Kelowna, British Columbia V1Y 4B4, Canada, with no Address 2, and a saved Ship To address \"ST-V43-13 Yard\" at 5313 Bernard Avenue, Kelowna, British Columbia V1Y 5B4.",
+   "Have an open part sale for \"ST-V43-13 Shop\" created for this test whose Ship To is \"ST-V43-13 Yard\" (part sale ST-V43-13)."
+  ],
+  "steps": [
+   "Open part sale ST-V43-13 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-13 Same\" in Name.",
+   "Type \"4313 Bernard Avenue\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Y 4B4\" in ZIP/Postal Code.",
+   "Click \"Save\".",
+   "Click \"Use This Customer\".",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Part sale ST-V43-13 opens and its \"Ship To\" field reads \"ST-V43-13 Yard\"."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The \"Add Address\" window opens."
+   ],
+   "4": [
+    "Name shows \"ST-V43-13 Same\"."
+   ],
+   "5": [
+    "Address 1 shows \"4313 Bernard Avenue\"."
+   ],
+   "6": [
+    "City shows \"Kelowna\"."
+   ],
+   "7": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1Y 4B4\"."
+   ],
+   "9": [
+    "The question \"This is the customer's own address. Use This customer instead?\" shows, with \"Keep This Address\" and \"Use This Customer\"."
+   ],
+   "10": [
+    "The window closes and the \"Ship To\" field reads \"This customer\"."
+   ],
+   "11": [
+    "\"ST-V43-13 Same\" was not added to the list."
+   ]
+  },
+  "area": "Add Address and Edit Address window"
+ },
+ {
+  "id": "10008383",
+  "item": "786870",
+  "title": "On an invoiced part sale the Ship To says why it cannot change",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Part sales → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-V43-14 Shop\", with a saved Ship To address \"ST-V43-14 Yard\" at 4314 Ellis Street, Kelowna, British Columbia V1Y 4B5.",
+   "Have a part sale for \"ST-V43-14 Shop\" created for this test whose Ship To is \"ST-V43-14 Yard\", invoiced and not paid (part sale ST-V43-14)."
+  ],
+  "steps": [
+   "Open part sale ST-V43-14 (Parts in the top menu, then Part Sales in the left menu; clear the Status filter if it is not listed).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Hover over the \"Ship To\" field.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Part sale ST-V43-14 opens as invoiced."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"ST-V43-14 Yard\", read-only."
+   ],
+   "3": [
+    "A tooltip reads \"This document is invoiced, so its Ship To can no longer change.\""
+   ],
+   "4": [
+    "A red error toast reads \"This document is invoiced, so its Ship To can no longer change.\"",
+    "No list opens and the field still reads \"ST-V43-14 Yard\"."
+   ]
+  },
+  "area": "Ship To on the work order and part sale Customer card"
+ },
+ {
+  "id": "10008384",
+  "item": "786871",
+  "title": "Saved addresses are listed A to Z by name",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-15 Shop\", in Canada, with three saved Ship To addresses added in this order: \"ST-V43-15 Cedar Yard\" (4315 Main Street, Vernon, British Columbia V1T 4B6), \"ST-V43-15 Aspen Yard\" (5315 Main Street, Vernon, British Columbia V1T 5B6) and \"ST-V43-15 Birch Yard\" (6315 Main Street, Vernon, British Columbia V1T 6B6).",
+   "Have an Estimate work order for \"ST-V43-15 Shop\" created for this test (work order ST-V43-15)."
+  ],
+  "steps": [
+   "Open work order ST-V43-15 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-15 opens."
+   ],
+   "2": [
+    "The list shows, from top to bottom: \"ST-V43-15 Shop\" with \"This customer\" under it, \"ST-V43-15 Aspen Yard\", \"ST-V43-15 Birch Yard\", \"ST-V43-15 Cedar Yard\", then a divider and \"Add Address\".",
+    "The saved addresses are in A to Z order, not in the order they were added."
+   ]
+  },
+  "area": "The Ship To list and copying another customer's address"
+ },
+ {
+  "id": "10008385",
+  "item": "786872",
+  "title": "A new address not saved yet is listed after the saved ones",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-16 Shop\", in Canada, with two saved Ship To addresses: \"ST-V43-16 Birch Yard\" (4316 Main Street, Vernon, British Columbia V1T 4B7) and \"ST-V43-16 Cedar Yard\" (5316 Main Street, Vernon, British Columbia V1T 5B7)."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-16 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-16 Aspen Yard\" in Name.",
+   "Type \"6316 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 6B7\" in ZIP/Postal Code.",
+   "Click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card again.",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-16 Aspen Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"6316 Main Street\"."
+   ],
+   "7": [
+    "City shows \"Vernon\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "ZIP/Postal Code shows \"V1T 6B7\"."
+   ],
+   "10": [
+    "The Add Address window closes. The Edit Customer window is still open, so the new address is not saved yet."
+   ],
+   "11": [
+    "The addresses are listed in this order: \"ST-V43-16 Birch Yard\", \"ST-V43-16 Cedar Yard\", then the new \"ST-V43-16 Aspen Yard\", with \"Add Address\" last."
+   ],
+   "12": [
+    "The window closes."
+   ],
+   "13": [
+    "The Edit Customer window opens."
+   ],
+   "14": [
+    "Now that it is saved, \"ST-V43-16 Aspen Yard\" is listed first, then \"ST-V43-16 Birch Yard\" and \"ST-V43-16 Cedar Yard\"."
+   ]
+  },
+  "area": "The Ship To list and copying another customer's address"
+ },
+ {
+  "id": "10008386",
+  "item": "786864",
+  "title": "A tax the app filled in changes when the address matches another job",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have two taxes created for this test: \"ST-V43-17 First\" at 5% and \"ST-V43-17 Second\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-17 Owner\", with two Estimate work orders, each with a one-off Ship To: work order ST-V43-17-1 at 4317 Quarry Lane, Kelowna, British Columbia V1Z 4B8 with Taxes \"ST-V43-17 First\", and work order ST-V43-17-2 at 5317 Quarry Lane, Kelowna, British Columbia V1Z 4B8 with Taxes \"ST-V43-17 Second\". No other document ships to those streets.",
+   "Have another customer created for this test, \"ST-V43-17 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-17 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-17 Yard\" in Name.",
+   "Type \"4317 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 4B8\" in ZIP/Postal Code.",
+   "Change Address 1 to \"5317 Quarry Lane\", then click the City field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-17 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"4317 Quarry Lane\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"ST-V43-17 First (5%)\", filled in by the app."
+   ],
+   "10": [
+    "Taxes now reads \"ST-V43-17 Second (12%)\": the app changed it to the tax used at that address."
+   ]
+  },
+  "area": "Tax on a Ship To address"
+ },
+ {
+  "id": "10008387",
+  "item": "786865",
+  "title": "A tax the app filled in is cleared when the address matches no job",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a tax created for this test, \"ST-V43-18 HST\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-18 Owner\", with an Estimate work order whose one-off Ship To is 4318 Quarry Lane, Kelowna, British Columbia V1Z 4B9 with Taxes \"ST-V43-18 HST\"; it is the only document with a Ship To in V1Z 4B9.",
+   "Have another customer created for this test, \"ST-V43-18 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-18 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-18 Yard\" in Name.",
+   "Type \"4318 Quarry Lane\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 4B9\" in ZIP/Postal Code.",
+   "Change Address 1 to \"5318 Quarry Lane\", then click the City field."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-18 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"4318 Quarry Lane\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"ST-V43-18 HST (12%)\", filled in by the app."
+   ],
+   "10": [
+    "Taxes reads \"Default Tax Settings\" again: no document was shipped to that street.",
+    "A gray line under Taxes reads \"Used before in V1Z 4B9: ST-V43-18 HST (12%)\", because the postal code is the same."
+   ]
+  },
+  "area": "Tax on a Ship To address"
+ },
+ {
+  "id": "10008388",
+  "item": "786866",
+  "title": "The Used before line names the tax of the most recently updated job",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have two taxes created for this test: \"ST-V43-19 Older\" at 5% and \"ST-V43-19 Latest\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-19 Owner\", with two Estimate work orders, ST-V43-19-1 created first and ST-V43-19-2 after it. Then give them their one-off Ship To in this order: first work order ST-V43-19-2, at 4319 Quarry Lane, Kelowna, British Columbia V1Z 5B1 with Taxes \"ST-V43-19 Older\"; last work order ST-V43-19-1, at 5319 Quarry Lane, Kelowna, British Columbia V1Z 5B1 with Taxes \"ST-V43-19 Latest\". Do not change either work order after that. No other document has a Ship To in V1Z 5B1.",
+   "Have another customer created for this test, \"ST-V43-19 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-19 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-19 Yard\" in Name.",
+   "Type \"6319 Water Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 5B1\" in ZIP/Postal Code."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-19 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"6319 Water Street\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"Default Tax Settings\".",
+    "A gray line under Taxes reads \"Used before in V1Z 5B1: ST-V43-19 Latest (12%)\", the tax of work order ST-V43-19-1, which was updated last; it does not name \"ST-V43-19 Older\"."
+   ]
+  },
+  "area": "Tax on a Ship To address"
+ },
+ {
+  "id": "10008389",
+  "item": "786867",
+  "title": "The Used before line skips a deleted tax and names one that still exists",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'App Settings' (to reach Settings → Taxes).",
+   "Have two taxes created for this test: \"ST-V43-20 Kept\" at 5% and \"ST-V43-20 Gone\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-20 Owner\", with two work orders, set up in this order: work order ST-V43-20-1 (an Estimate) with a one-off Ship To at 4320 Quarry Lane, Kelowna, British Columbia V1Z 5B2 with Taxes \"ST-V43-20 Kept\"; then work order ST-V43-20-2 with a one-off Ship To at 5320 Quarry Lane, Kelowna, British Columbia V1Z 5B2 with Taxes \"ST-V43-20 Gone\", invoiced. No other document has a Ship To in V1Z 5B2.",
+   "Delete the tax \"ST-V43-20 Gone\" in Settings → Taxes after work order ST-V43-20-2 is invoiced (while it was open, the tax could not be deleted).",
+   "Have another customer created for this test, \"ST-V43-20 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-V43-20 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-20 Yard\" in Name.",
+   "Type \"6320 Water Street\" in Address 1.",
+   "Type \"Kelowna\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1Z 5B2\" in ZIP/Postal Code."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-V43-20 Yard\"."
+   ],
+   "6": [
+    "Address 1 shows \"6320 Water Street\"."
+   ],
+   "7": [
+    "City shows \"Kelowna\"."
+   ],
+   "8": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "9": [
+    "Taxes reads \"Default Tax Settings\".",
+    "A gray line under Taxes reads \"Used before in V1Z 5B2: ST-V43-20 Kept (5%)\". The later work order's tax, \"ST-V43-20 Gone\", was deleted, so it is not named."
+   ]
+  },
+  "area": "Tax on a Ship To address"
+ },
+ {
+  "id": "10008390",
+  "item": "786863",
+  "title": "On a work order, an address someone else just saved is refused with a message",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-21 Shop\", in Canada, with no saved Ship To addresses.",
+   "Have an Estimate work order for \"ST-V43-21 Shop\" created for this test (work order ST-V43-21).",
+   "The second browser tab plays the other user."
+  ],
+  "steps": [
+   "Open work order ST-V43-21 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-V43-21 Mine\" in Name.",
+   "Type \"4321 Main Street\" in Address 1.",
+   "Type \"Vernon\" in City.",
+   "Pick \"British Columbia\" in State/Province.",
+   "Type \"V1T 5B3\" in ZIP/Postal Code.",
+   "Make sure \"Save to this customer's Ship To addresses\" is ticked, and leave the window open.",
+   "In a second browser tab, open the customer page of \"ST-V43-21 Shop\" and click the edit icon at the top right of the customer card.",
+   "In the second tab, click the \"Ship To\" field, then \"Add Address\".",
+   "In the second tab, type \"ST-V43-21 Theirs\" in Name.",
+   "In the second tab, type \"4321 Main Street\" in Address 1.",
+   "In the second tab, type \"Vernon\" in City.",
+   "In the second tab, pick \"British Columbia\" in State/Province.",
+   "In the second tab, type \"V1T 5B3\" in ZIP/Postal Code.",
+   "In the second tab, click \"Save\" in the Add Address window.",
+   "In the second tab, click \"Save\" in the Edit Customer window.",
+   "Back in the first tab, without reloading, click \"Save\" in the Add Address window.",
+   "Change Address 1 to \"5321 Main Street\".",
+   "Click \"Save\".",
+   "Click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-21 opens."
+   ],
+   "2": [
+    "The Ship To list opens."
+   ],
+   "3": [
+    "The \"Add Address\" window opens."
+   ],
+   "4": [
+    "Name shows \"ST-V43-21 Mine\"."
+   ],
+   "5": [
+    "Address 1 shows \"4321 Main Street\"."
+   ],
+   "6": [
+    "City shows \"Vernon\"."
+   ],
+   "7": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "8": [
+    "ZIP/Postal Code shows \"V1T 5B3\"."
+   ],
+   "9": [
+    "The box is ticked."
+   ],
+   "10": [
+    "The Edit Customer window opens in the second tab."
+   ],
+   "11": [
+    "The \"Add Address\" window opens in the second tab."
+   ],
+   "12": [
+    "Name shows \"ST-V43-21 Theirs\"."
+   ],
+   "13": [
+    "Address 1 shows \"4321 Main Street\"."
+   ],
+   "14": [
+    "City shows \"Vernon\"."
+   ],
+   "15": [
+    "State/Province shows \"British Columbia\"."
+   ],
+   "16": [
+    "ZIP/Postal Code shows \"V1T 5B3\"."
+   ],
+   "17": [
+    "The Add Address window closes."
+   ],
+   "18": [
+    "The window closes: \"ST-V43-21 Theirs\" is saved."
+   ],
+   "19": [
+    "A red message at the bottom right reads \"Already saved as ST-V43-21 Theirs\".",
+    "The same words show in red in the Add Address window, which stays open."
+   ],
+   "20": [
+    "Address 1 reads \"5321 Main Street\"."
+   ],
+   "21": [
+    "The window closes and the \"Ship To\" field reads \"ST-V43-21 Mine\"."
+   ],
+   "22": [
+    "The list shows both \"ST-V43-21 Mine\" and \"ST-V43-21 Theirs\"."
+   ]
+  },
+  "area": "Add Address and Edit Address window"
+ },
+ {
+  "id": "10008391",
+  "item": "786881",
+  "title": "A legacy invoice's Ship To banner prints Address 2 after the street",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Have a customer created for this test, \"ST-V43-22 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-V43-22 Yard\" at 4322 Water Street, Address 2 \"Dock 4\", Kelowna, British Columbia V1Y 5B4, Contact Phone 250-555-0122.",
+   "Have another customer created for this test, \"ST-V43-22 Payer\", with a full address.",
+   "Have a work order for \"ST-V43-22 Shop\" created for this test billed to \"ST-V43-22 Payer\", whose Ship To is \"ST-V43-22 Yard\", invoiced (work order ST-V43-22)."
+  ],
+  "steps": [
+   "Open work order ST-V43-22's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "A full-width Ship To banner under the address row reads, in this order: \"ST-V43-22 Yard\" · \"4322 Water Street, Dock 4\" · the city line with \"Kelowna\", \"British Columbia\" and \"V1Y 5B4\" · \"250-555-0122\"."
+   ]
+  },
+  "area": "Ship To on printed documents"
+ },
+ {
+  "id": "10008392",
+  "item": "786882",
+  "title": "Print Work Order prints the Ship To's Address 2 and no phone",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-V43-23 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address \"ST-V43-23 Yard\" at 4323 Water Street, Address 2 \"Dock 5\", Kelowna, British Columbia V1Y 5B5, Contact Phone 250-555-0123.",
+   "Have an Estimate work order for \"ST-V43-23 Shop\" created for this test whose Ship To is \"ST-V43-23 Yard\" (work order ST-V43-23)."
+  ],
+  "steps": [
+   "Open work order ST-V43-23 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Print Work Order\"."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-23 opens and its \"Ship To\" field reads \"ST-V43-23 Yard\"."
+   ],
+   "2": [
+    "The \"Ship To\" row right after Company prints one line with the name \"ST-V43-23 Yard\", then \"4323 Water Street\", \"Dock 5\", \"Kelowna\", \"British Columbia\" and \"V1Y 5B5\".",
+    "The Ship To phone \"250-555-0123\" is not printed in that row."
+   ]
+  },
+  "area": "Ship To on printed documents"
+ },
+ {
+  "id": "10008393",
+  "item": "786883",
+  "title": "Changing only the Ship To's phone writes a Ship To changed entry",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.",
+   "That user can also open the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Have a customer created for this test, \"ST-V43-24 Shop\", in Canada.",
+   "Have an Estimate work order for \"ST-V43-24 Shop\" created for this test with a one-off Ship To (not saved to the customer) \"ST-V43-24 Site\" at 4324 Cawston Avenue, Kelowna, British Columbia V1Y 5B6, Contact Phone 250-555-0124 (work order ST-V43-24)."
+  ],
+  "steps": [
+   "Open work order ST-V43-24 (type its number in the search box at the top of the page and click its row in the results).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-V43-24 Site\".",
+   "Change Contact Phone to \"250-555-0199\".",
+   "Click \"Save\".",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-V43-24 opens and its \"Ship To\" field reads \"ST-V43-24 Site\"."
+   ],
+   "2": [
+    "The one-off row \"ST-V43-24 Site\" shows an edit icon."
+   ],
+   "3": [
+    "The \"Edit Address\" window opens."
+   ],
+   "4": [
+    "Contact Phone shows the new number."
+   ],
+   "5": [
+    "The window closes."
+   ],
+   "6": [
+    "The newest entry is \"Ship To changed\".",
+    "Its details show the same address on both sides: \"ST-V43-24 Site · 4324 Cawston Avenue · Kelowna, British Columbia V1Y 5B6 → ST-V43-24 Site · 4324 Cawston Avenue · Kelowna, British Columbia V1Y 5B6\"."
+   ]
+  },
+  "area": "Work Order Log and Sales Tax report"
+ }
+]

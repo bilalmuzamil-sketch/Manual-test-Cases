@@ -836,3 +836,93 @@ Step 4:
  - Beside it a Ship To block prints "ST-V35-7 Own Site" and "3507 Ellis Street": it differs from Credit To, and a credit prints no Customer block.
 Last checked against build v26.50.4-8e20e02 (QA site sv13430) on 12/23/2026.
 AUTOMATION: READY
+
+### item 786878 · case 10008375 · A modern No Charge work order document prints the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Make sure "Internal Work Orders" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.
+ - Have a customer created for this test, "ST-V43-6 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address "ST-V43-6 Yard" at 4306 Water Street, Kelowna, British Columbia V1Y 4A6, Contact Phone 250-555-0143.
+ - Have a closed No Charge work order for "ST-V43-6 Shop" created for this test whose Ship To is "ST-V43-6 Yard" (work order ST-V43-6). To make it: create a work order with one line; click its three dots, then "Convert to No Charge", pick a category and click "Convert to No Charge"; pick the Ship To; mark the line Complete; then click "Close Work Order". Its status reads Closed.
+STEPS:
+- Open work order ST-V43-6's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The work order is Closed and its No Charge document shows.
+Step 2:
+ - The document is headed "No Charge Work Order" and its number.
+ - A block headed "Ship To" prints "ST-V43-6 Yard", "4306 Water Street", a city line with "Kelowna", "British Columbia" and "V1Y 4A6", and the phone "250-555-0143".
+ - No printed block overlaps another and nothing in the Ship To block is cut off.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786879 · case 10008376 · A modern Internal work order document prints the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is off in Settings → Invoice tab (it applies to the whole organization).
+ - Make sure "Internal Work Orders" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off).
+ - Have a customer created for this test, "ST-V43-7 Fleet", whose Edit Customer window has "Internal customer" ticked (the last field), whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address "ST-V43-7 Yard" at 4307 Water Street, Kelowna, British Columbia V1Y 4A7, Contact Phone 250-555-0143.
+ - Have a closed Internal work order for "ST-V43-7 Fleet" created for this test whose Ship To is "ST-V43-7 Yard" (work order ST-V43-7). To make it: create a work order for that customer (it is Internal by itself) with one line; pick the Ship To; mark the line Complete; then click "Close Work Order". Its status reads Closed.
+STEPS:
+- Open work order ST-V43-7's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The work order is Closed and its Internal document shows.
+Step 2:
+ - The document is headed "Internal Work Order" and its number.
+ - A block headed "Ship To" prints "ST-V43-7 Yard", "4307 Water Street", a city line with "Kelowna", "British Columbia" and "V1Y 4A7", and the phone "250-555-0143".
+ - No printed block overlaps another and nothing in the Ship To block is cut off.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786880 · case 10008377 · A legacy Internal work order document prints the Ship To
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
+ - Make sure "Internal Work Orders" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off).
+ - Have a customer created for this test, "ST-V43-8 Fleet", whose Edit Customer window has "Internal customer" ticked (the last field), whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address "ST-V43-8 Yard" at 4308 Water Street, Kelowna, British Columbia V1Y 4A8, Contact Phone 250-555-0143.
+ - Have a closed Internal work order for "ST-V43-8 Fleet" created for this test whose Ship To is "ST-V43-8 Yard" (work order ST-V43-8). To make it: create a work order for that customer (it is Internal by itself) with one line; pick the Ship To; mark the line Complete; then click "Close Work Order". Its status reads Closed.
+STEPS:
+- Open work order ST-V43-8's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The work order is Closed and its Internal document shows.
+Step 2:
+ - The document is headed "Internal Work Order" and its number.
+ - A block headed "Ship To" prints "ST-V43-8 Yard", "4308 Water Street", a city line with "Kelowna", "British Columbia" and "V1Y 4A8", and the phone "250-555-0143".
+ - No printed block overlaps another and nothing in the Ship To block is cut off.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786881 · case 10008391 · A legacy invoice's Ship To banner prints Address 2 after the street
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure the switch "Legacy invoice layout" is on in Settings → Invoice tab (it applies to the whole organization).
+ - Have a customer created for this test, "ST-V43-22 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address "ST-V43-22 Yard" at 4322 Water Street, Address 2 "Dock 4", Kelowna, British Columbia V1Y 5B4, Contact Phone 250-555-0122.
+ - Have another customer created for this test, "ST-V43-22 Payer", with a full address.
+ - Have a work order for "ST-V43-22 Shop" created for this test billed to "ST-V43-22 Payer", whose Ship To is "ST-V43-22 Yard", invoiced (work order ST-V43-22).
+STEPS:
+- Open work order ST-V43-22's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the print icon ("Print") on the Finance tab; the PDF opens in a new tab.
+EXPECTED:
+Step 1:
+ - The invoice shows.
+Step 2:
+ - A full-width Ship To banner under the address row reads, in this order: "ST-V43-22 Yard" · "4322 Water Street, Dock 4" · the city line with "Kelowna", "British Columbia" and "V1Y 5B4" · "250-555-0122".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786882 · case 10008392 · Print Work Order prints the Ship To's Address 2 and no phone
+PRE:
+- Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.
+ - Have a customer created for this test, "ST-V43-23 Shop", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada, with a saved Ship To address "ST-V43-23 Yard" at 4323 Water Street, Address 2 "Dock 5", Kelowna, British Columbia V1Y 5B5, Contact Phone 250-555-0123.
+ - Have an Estimate work order for "ST-V43-23 Shop" created for this test whose Ship To is "ST-V43-23 Yard" (work order ST-V43-23).
+STEPS:
+- Open work order ST-V43-23 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Print Work Order".
+EXPECTED:
+Step 1:
+ - Work order ST-V43-23 opens and its "Ship To" field reads "ST-V43-23 Yard".
+Step 2:
+ - The "Ship To" row right after Company prints one line with the name "ST-V43-23 Yard", then "4323 Water Street", "Dock 5", "Kelowna", "British Columbia" and "V1Y 5B5".
+ - The Ship To phone "250-555-0123" is not printed in that row.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build

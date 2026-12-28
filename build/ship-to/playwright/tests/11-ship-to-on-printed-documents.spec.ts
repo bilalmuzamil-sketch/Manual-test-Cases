@@ -1,4 +1,4 @@
-// Ship To on printed documents — 34 tests. The written set-up, steps and expected results are in ../cases/11-ship-to-on-printed-documents.json; each sentence is carried out by its step definition in ../steps.
+// Ship To on printed documents — 39 tests. The written set-up, steps and expected results are in ../cases/11-ship-to-on-printed-documents.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('11-ship-to-on-printed-documents');
 
@@ -36,3 +36,8 @@ test('10006553 · Print Work Order can\'t be used until a Ship To change has sav
 test('10007813 · The History version of an emailed invoice shows the Ship To it printed @c10007813', tms(C['10007813']), written(C['10007813']));
 test('10007822 · A credit whose Ship To equals its Credit To address prints no Ship To @c10007822', tms(C['10007822']), written(C['10007822']));
 test('10007823 · A credit billed to another payer still prints the shop\'s own Ship To address @c10007823', tms(C['10007823']), written(C['10007823']));
+test('10008375 · A modern No Charge work order document prints the Ship To @c10008375', tms(C['10008375']), written(C['10008375']));
+test('10008376 · A modern Internal work order document prints the Ship To @c10008376', tms(C['10008376']), written(C['10008376']));
+test('10008377 · A legacy Internal work order document prints the Ship To @c10008377 @alone', tms(C['10008377']), written(C['10008377']));
+test('10008391 · A legacy invoice\'s Ship To banner prints Address 2 after the street @c10008391 @alone', tms(C['10008391']), written(C['10008391']));
+test('10008392 · Print Work Order prints the Ship To\'s Address 2 and no phone @c10008392', tms(C['10008392']), written(C['10008392']));

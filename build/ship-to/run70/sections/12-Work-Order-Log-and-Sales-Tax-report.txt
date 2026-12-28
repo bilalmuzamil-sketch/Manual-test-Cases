@@ -451,3 +451,32 @@ Step 6:
  - If no other invoice matches, the list reads "No record matches the search "Summerland"."
 Last checked against build v26.52.2-9d4c7d0 (QA site sv13430) on 12/24/2026.
 AUTOMATION: READY
+
+### item 786883 · case 10008393 · Changing only the Ship To's phone writes a Ship To changed entry
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit' and 'Work orders → Create & Edit'.
+ - That user can also open the Work Order Log (the Roles screen shows no separate switch for it).
+ - Have a customer created for this test, "ST-V43-24 Shop", in Canada.
+ - Have an Estimate work order for "ST-V43-24 Shop" created for this test with a one-off Ship To (not saved to the customer) "ST-V43-24 Site" at 4324 Cawston Avenue, Kelowna, British Columbia V1Y 5B6, Contact Phone 250-555-0124 (work order ST-V43-24).
+STEPS:
+- Open work order ST-V43-24 (type its number in the search box at the top of the page and click its row in the results).
+ - Click the "Ship To" field.
+ - Click the edit icon of "ST-V43-24 Site".
+ - Change Contact Phone to "250-555-0199".
+ - Click "Save".
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Audit Log" (the "Work Order Log" window opens).
+EXPECTED:
+Step 1:
+ - Work order ST-V43-24 opens and its "Ship To" field reads "ST-V43-24 Site".
+Step 2:
+ - The one-off row "ST-V43-24 Site" shows an edit icon.
+Step 3:
+ - The "Edit Address" window opens.
+Step 4:
+ - Contact Phone shows the new number.
+Step 5:
+ - The window closes.
+Step 6:
+ - The newest entry is "Ship To changed".
+ - Its details show the same address on both sides: "ST-V43-24 Site · 4324 Cawston Avenue · Kelowna, British Columbia V1Y 5B6 → ST-V43-24 Site · 4324 Cawston Avenue · Kelowna, British Columbia V1Y 5B6".
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build

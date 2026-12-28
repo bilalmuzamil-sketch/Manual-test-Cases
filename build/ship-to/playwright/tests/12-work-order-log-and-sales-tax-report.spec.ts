@@ -1,4 +1,4 @@
-// Work Order Log and Sales Tax report — 16 tests. The written set-up, steps and expected results are in ../cases/12-work-order-log-and-sales-tax-report.json; each sentence is carried out by its step definition in ../steps.
+// Work Order Log and Sales Tax report — 17 tests. The written set-up, steps and expected results are in ../cases/12-work-order-log-and-sales-tax-report.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('12-work-order-log-and-sales-tax-report');
 
@@ -18,3 +18,4 @@ test('10005915 · A credit reversed today on an earlier invoice shows a blank Sh
 test('10006543 · Change Customer to a customer with own tax writes one tax change entry @c10006543', tms(C['10006543']), written(C['10006543']));
 test('10006544 · Change Customer that leaves the Ship To unchanged writes no tax entry @c10006544', tms(C['10006544']), written(C['10006544']));
 test('10006561 · The Sales Tax report search does not find an invoice by its Ship To city @c10006561', tms(C['10006561']), written(C['10006561']));
+test('10008393 · Changing only the Ship To\'s phone writes a Ship To changed entry @c10008393', tms(C['10008393']), written(C['10008393']));

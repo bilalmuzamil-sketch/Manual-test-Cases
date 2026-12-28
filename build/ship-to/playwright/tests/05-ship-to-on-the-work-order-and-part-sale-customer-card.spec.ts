@@ -1,4 +1,4 @@
-// Ship To on the work order and part sale Customer card — 45 tests. The written set-up, steps and expected results are in ../cases/05-ship-to-on-the-work-order-and-part-sale-customer-card.json; each sentence is carried out by its step definition in ../steps.
+// Ship To on the work order and part sale Customer card — 48 tests. The written set-up, steps and expected results are in ../cases/05-ship-to-on-the-work-order-and-part-sale-customer-card.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('05-ship-to-on-the-work-order-and-part-sale-customer-card');
 
@@ -47,3 +47,6 @@ test('10007885 · In history an older version shows a Ship To at another place, 
 test('10007891 · A one-off address in another suite is accepted on a work order @c10007891', tms(C['10007891']), written(C['10007891']));
 test('10008138 · Deleting an address another user already deleted shows a message @c10008138', tms(C['10008138']), written(C['10008138']));
 test('10008143 · A reversed part sale keeps its Ship To and prints it when invoiced again @c10008143', tms(C['10008143']), written(C['10008143']));
+test('10008370 · A reopened No Charge work order\'s Ship To can be changed again @c10008370', tms(C['10008370']), written(C['10008370']));
+test('10008371 · A reopened Internal work order\'s Ship To can be changed again @c10008371', tms(C['10008371']), written(C['10008371']));
+test('10008383 · On an invoiced part sale the Ship To says why it cannot change @c10008383', tms(C['10008383']), written(C['10008383']));

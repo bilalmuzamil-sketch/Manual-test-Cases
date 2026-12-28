@@ -1323,5 +1323,38 @@
     "The tax is deleted and is no longer listed."
    ]
   }
+ },
+ {
+  "id": "10008373",
+  "item": "786875",
+  "title": "A closed work order's Ship To no longer blocks deleting its tax",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'App Settings' (to reach Settings → Taxes).",
+   "Make sure \"Internal Work Orders\" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.",
+   "Have a tax created for this test, \"ST-V43-4 Used\" at 12%.",
+   "Have a customer created for this test, \"ST-V43-4 Shop\", with a saved Ship To address \"ST-V43-4 Yard\" at 4304 Gordon Drive, Kelowna, British Columbia V1Y 4A4, with Taxes \"ST-V43-4 Used\".",
+   "Have a closed No Charge work order for \"ST-V43-4 Shop\" created for this test whose Ship To is \"ST-V43-4 Yard\" (work order ST-V43-4). To make it: create a work order with one line; click its three dots, then \"Convert to No Charge\", pick a category and click \"Convert to No Charge\"; pick the Ship To; mark the line Complete; then click \"Close Work Order\". Its status reads Closed.",
+   "No other work order or part sale uses \"ST-V43-4 Used\"."
+  ],
+  "steps": [
+   "Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).",
+   "Click \"ST-V43-4 Used\".",
+   "Click \"Delete\", then \"Delete\" again in the window that asks \"Are you sure you want to delete this tax?\".",
+   "Open work order ST-V43-4 (type its number in the search box at the top of the page and click its row in the results)."
+  ],
+  "exp": {
+   "1": [
+    "\"ST-V43-4 Used\" is listed."
+   ],
+   "2": [
+    "The \"Edit Tax\" window opens and its \"Delete\" button can be clicked (it is not greyed out)."
+   ],
+   "3": [
+    "The tax is deleted and is no longer listed."
+   ],
+   "4": [
+    "Work order ST-V43-4 opens, still Closed, and its \"Ship To\" field still reads \"ST-V43-4 Yard\"."
+   ]
+  }
  }
 ]

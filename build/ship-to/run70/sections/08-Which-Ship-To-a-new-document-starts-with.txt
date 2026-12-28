@@ -686,3 +686,71 @@ Step 5:
  - The first part sale also has tax $12.00 on $100.00, total $112.00.
 Last checked against build v26.52.3-96e24f7 (staging) on 12/26/2026.
 AUTOMATION: READY
+
+### item 786873 · case 10008374 · A closed work order allows no Change Customer until it is reopened
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.
+ - Make sure "Internal Work Orders" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.
+ - Have two customers created for this test: "ST-V43-5 Old", with a saved Ship To address "ST-V43-5 Old Yard" (4305 Harvey Avenue, Kelowna, British Columbia V1Y 4A5), and "ST-V43-5 New", with a saved Ship To address "ST-V43-5 New Yard" (5305 Harvey Avenue, Kelowna, British Columbia V1Y 5A5), its default Ship To, and with a contact (the "Change Customer" window lists only customers that have a contact).
+ - Have a closed No Charge work order for "ST-V43-5 Old" created for this test whose Ship To is "ST-V43-5 Old Yard" (work order ST-V43-5). To make it: create a work order with one line; click its three dots, then "Convert to No Charge", pick a category and click "Convert to No Charge"; pick the Ship To; mark the line Complete; then click "Close Work Order". Its status reads Closed.
+STEPS:
+- Open work order ST-V43-5 (type its number in the search box at the top of the page and click its row in the results).
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click the Finance tab.
+ - Click the three dots at the top right of the Finance tab, then "Reopen Work Order", then "Reopen Work Order" in the window that asks.
+ - Click "Change Customer" (the two arrows at the top right of the Customer card).
+ - Pick "ST-V43-5 New" in the Customer field of the "Change Customer" window.
+ - Click "Update Customer".
+EXPECTED:
+Step 1:
+ - Work order ST-V43-5 opens as Closed.
+Step 2:
+ - "Change Customer" (the two arrows at the top right of the card) is missing, or is greyed out and does nothing when clicked.
+ - The "Ship To" field reads "ST-V43-5 Old Yard".
+Step 3:
+ - The Finance tab shows the No Charge document.
+Step 4:
+ - The work order is back to Complete.
+Step 5:
+ - The "Change Customer" window opens.
+Step 6:
+ - "ST-V43-5 New" is picked.
+Step 7:
+ - The customer reads "ST-V43-5 New".
+ - The "Ship To" field reads "ST-V43-5 New Yard", the new customer's default.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
+
+### item 786874 · case 10008378 · Reopening a closed work order whose Ship To tax was deleted shows no message
+PRE:
+- Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Work orders → Delete', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and 'App Settings' (to reach Settings → Taxes).
+ - That user can also open the Work Order Log (the Roles screen shows no separate switch for it).
+ - Make sure "Internal Work Orders" is on in Settings → Work Orders (it applies to the whole organization; turn it off again after the test if it was off), and that Settings → Internal Work Orders has at least one No Charge category that does not ask for the original work order.
+ - Have a tax created for this test, "ST-V43-9 HST" at 12%.
+ - Have a customer created for this test, "ST-V43-9 Shop", with a saved Ship To address "ST-V43-9 Yard" at 4309 Gordon Drive, Kelowna, British Columbia V1Y 4A9, with Taxes "ST-V43-9 HST".
+ - Have a closed No Charge work order for "ST-V43-9 Shop" created for this test whose Ship To is "ST-V43-9 Yard" (work order ST-V43-9). To make it: create a work order with one line; click its three dots, then "Convert to No Charge", pick a category and click "Convert to No Charge"; pick the Ship To; mark the line Complete; then click "Close Work Order". Its status reads Closed.
+ - No other work order or part sale uses "ST-V43-9 HST".
+STEPS:
+- Open Settings → Taxes (click your location name and initials at the top right, then Settings, then Taxes in the left menu).
+ - Click "ST-V43-9 HST".
+ - Click "Delete", then "Delete" again in the window that asks "Are you sure you want to delete this tax?".
+ - Open work order ST-V43-9's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).
+ - Click the three dots at the top right of the Finance tab, then "Reopen Work Order", then "Reopen Work Order" in the window that asks.
+ - Look at the Customer card at the left of the page (on a computer it is already open).
+ - Click the three dots at the top right of the work order (on its Lines tab), then "Audit Log" (the "Work Order Log" window opens).
+EXPECTED:
+Step 1:
+ - "ST-V43-9 HST" is listed.
+Step 2:
+ - The "Edit Tax" window opens.
+Step 3:
+ - The tax is deleted and is no longer listed.
+Step 4:
+ - The work order is Closed and its No Charge document shows.
+Step 5:
+ - The work order is back to Complete.
+ - The only message is the green one that the work order was reopened: no "Tax changed" message shows.
+Step 6:
+ - The "Ship To" field still reads "ST-V43-9 Yard".
+Step 7:
+ - The log has no tax change entry from the reopening and no entry about the deleted tax.
+AUTOMATION: Not available on Build to test Yet - Not yet checked against a build
