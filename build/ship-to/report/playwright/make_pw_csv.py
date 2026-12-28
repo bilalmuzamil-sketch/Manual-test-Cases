@@ -25,7 +25,7 @@ for m in M:
         if v in ('Passed', 'Failed'):
             newest = (v, f"Run {r['k']}"); bad += v == 'Failed'
             ok.update((r['mode'], e[i]) for t, e in r['each'] if e.get(i) in ('Passed', 'Failed') and (not c or (t and iso(t) >= c)))
-    for k in range(len(R) + 1, 6): o[f'run{k}'] = 'Not run'
+    for k in range(len(R) + 1, 8): o[f'run{k}'] = 'Not run'
     f = sum(n for (_, v), n in ok.items() if v == 'Failed'); h = ok[('Without a screen', 'Passed')]; s = ok[('With the browser on screen', 'Passed')]
     o.update(newest=newest[0], newest_run=newest[1], runs_failed=bad, ready='Failed on the current tests' if f else 'Ready to hand over' if h >= 2 and s >= 2 else 'Partly proved' if h + s else 'Not yet run on the current tests', code_changed=c); T.append(o)
 A = collections.OrderedDict((area(m), m['area']) for m in M); parts = []

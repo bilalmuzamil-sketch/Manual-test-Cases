@@ -105,7 +105,7 @@
       <span class="hof">of <span data-draw="head-total" data-source="total">—</span> tests are proved ready for the nightly run</span>
       <span class="hpct" data-draw="head-pct" data-source="readyPct">—</span>
     </div>
-    <p class="now">What the percentage means: <b>this share of the tests is proved steady.</b> A test counts only when it passed two runs without a screen and two whole runs with the browser on screen, all four after its last change, and never failed since. Run 3 goes only through the tests that were added or repaired since Run 1, twice, so that they too get two runs without a screen. A test that failed once is not counted until its cause is found, fixed, and it passes all four again.</p>
+    <p class="now">What the percentage means: <b>this share of the tests is proved steady.</b> A test counts only when it passed two runs without a screen and two whole runs with the browser on screen, all four after its last change, and never failed since. Run 3 goes only through the tests that were added or repaired since Run 1, twice, so that they too get two runs without a screen. Runs 6 and 7 do the same at the end, without a screen and on screen, for every test repaired after that. A test that failed once is not counted until its cause is found, fixed, and it passes all four again.</p>
     <div class="ov" data-draw="overall" data-source="readyCounts" role="img" aria-label="Share of automated tests by how far they are proved ready"></div>
     <div class="kpis">
       <div class="kpi k-pass"><div class="n" data-draw="kpi-ready" data-source="readyCounts" data-field="n" data-where="state=Ready to hand over">—</div><div class="l">Ready to hand over</div><div class="s">Passed two runs without a screen and two with the browser on screen since its last change, and never failed since.</div></div>
@@ -159,7 +159,7 @@
     <h2>Tests that failed in at least one run</h2>
     <p class="sub"><b data-draw="ever-n" data-source="everFailedCount">—</b> tests failed at least once. The columns show each run's result, so you can see whether a test passed again after its fix.</p>
     <div class="tw"><table data-source="everFailed" data-row-key="test">
-      <thead><tr><th data-field="section">Area</th><th data-field="title">Test</th><th data-field="run1">Run 1</th><th data-field="run2">Run 2</th><th data-field="run3">Run 3</th><th data-field="run4">Run 4</th><th data-field="run5">Run 5</th></tr></thead>
+      <thead><tr><th data-field="section">Area</th><th data-field="title">Test</th><th data-field="run1">Run 1</th><th data-field="run2">Run 2</th><th data-field="run3">Run 3</th><th data-field="run4">Run 4</th><th data-field="run5">Run 5</th><th data-field="run6">Run 6</th><th data-field="run7">Run 7</th></tr></thead>
       <tbody data-draw="problems"></tbody>
     </table></div>
   </section>
@@ -211,7 +211,7 @@
       const k = 'run' + o; const p = parts.find((r) => String(r.run_order) === String(o)) || {};
       const passed = tests.filter((t) => t[k] === 'Passed').length, failed = tests.filter((t) => t[k] === 'Failed').length;
       const running = parts.some((r) => String(r.run_order) === String(o) && r.status === 'Running now'); const waiting = parts.filter((r) => String(r.run_order) === String(o)).every((r) => r.status === 'Waiting');
-      return {run_order: String(o), run: p.run || 'Run ' + o, mode: p.mode || '', passed, failed, notrun: tests.length - passed - failed, state: running ? 'Running now' : waiting ? 'Waiting' : passed + failed === tests.length ? 'Complete' : passed + failed ? 'In progress' : 'Waiting'};
+      return {run_order: String(o), run: p.run || 'Run ' + o, mode: p.mode || '', passed, failed, notrun: tests.length - passed - failed, state: running ? 'Running now' : waiting ? 'Waiting' : parts.filter((r) => String(r.run_order) === String(o)).every((r) => r.status === 'Finished') ? 'Complete' : passed + failed ? 'In progress' : 'Waiting'};
     })});
 
 
@@ -290,7 +290,7 @@
   num('left-n', 'leftCount', (v) => v);
   table('fixes', 'fixes', 5, (tr, r) => { tr.dataset.key = r.what_happened; cell(tr, r.found); cell(tr, r.tests); cell(tr, r.what_happened); cell(tr, r.what_changed); cell(tr, r.shown_working); });
   table('ready-list', 'readyList', 4, (tr, r) => { tr.dataset.key = r.test; cell(tr, r.test); cell(tr, r.section); cell(tr, r.title); cell(tr, r.file_no); });
-  table('problems', 'everFailed', 7, (tr, r) => { tr.dataset.key = r.test; cell(tr, r.section); cell(tr, r.test + ' · ' + r.title); for (const k of ['run1', 'run2', 'run3', 'run4', 'run5']) cell(tr, pill(r[k], window.atCls[r[k]])); });
+  table('problems', 'everFailed', 9, (tr, r) => { tr.dataset.key = r.test; cell(tr, r.section); cell(tr, r.test + ' · ' + r.title); for (const k of ['run1', 'run2', 'run3', 'run4', 'run5', 'run6', 'run7']) cell(tr, pill(r[k], window.atCls[r[k]])); });
   dash.draw('all', (el) => {
     const d = dash.data('tests'); el.replaceChildren(); if (d.status !== 'ok') return;
     const qi = document.getElementById('q'); const q = (qi && qi.value || '').trim().toLowerCase();
