@@ -1,0 +1,44 @@
+Compared without table layout. ADDED OR CHANGED:
++ PRD: Technician Production Report, Confluence page version 43
++ Confluence page version 43, published 2026-12-28
++ Page version 43
++ Page version 43, 2026-12-28. Every numbered rule is listed in Section 1 and mapped in Section 10.
++ 2026-12-28
++ Brought to PRD version 43. Two rules need a build change: a manager can take a deleted technician off a reopened line (S4-E5c, FR-069c), and the My Timesheets card says when too many hours are loading at once (FR-233a). The card’s own request limit is now written down (S11-N5, FR-227a). Other rules reworded, no code change.
++ The 242 numbered rules of PRD version 43 and its unnumbered error-handling rules are listed below as FR-001 to FR-233a, with a letter on the ones added in versions 38 to 43; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
++ FR-068 (SV-13757; S4-E4): A line clocked by a deleted and a living technician splits by clocked time as usual; the deleted technician's share goes to "Deleted technician".
++ FR-069 (SV-13757; S4-E5): A line nobody clocked that is assigned to a technician deleted while the line was finished goes to "Deleted technician", not Unassigned, until a manager takes them off (S4-E5c). For these deletion rules, a line is finished when it is Complete, or its work order is Complete, Invoiced or Paid.
++ FR-069a (SV-13757; S4-E5a): Deleting a technician takes them off every line that is not finished. If nobody clocks such a line, the technicians still assigned share it evenly (S4-R2); with nobody left, it goes to Unassigned (S4-R3).
++ FR-069b (SV-13757; S4-E5b): S4-E5, S4-E5a, S4-E5c and S4-E6 apply to technicians deleted once this report is released. For a technician deleted before then, a line nobody clocked goes to the technicians still assigned, shared evenly (S4-R2), finished or not. If only the deleted technician is still recorded on the line, it goes to "Deleted technician"; if nobody is, it goes to Unassigned. Clocked time always follows S4-R1 and S4-E4.
++ FR-069c (SV-13757; S4-E5c): Reopening a finished line does not take its deleted technicians off. While it is reopened, Edit Line shows each one as "Deleted technician" with an X. Selecting the X and saving takes that technician off the line and its even split; with nobody left, a line nobody clocked goes to Unassigned (S4-R3). Clocked time always follows S4-R1 and S4-E4.
++ FR-070 (SV-13757; S4-E6): On a line nobody clocked, each deleted technician still on it counts as one technician in the even split, and their shares then add up on the "Deleted technician" row. A 3.00-hour line nobody clocked, assigned to Ana and two technicians deleted after it was finished, gives Ana 1.00 and Deleted technician 2.00.
++ FR-106 (SV-13758; S5-E1): When the Technician filter is narrowed, a technician who was not listed when the user last changed that filter comes in deselected after a date, Location, tab, Hours or Lines change, even if listed earlier. A technician the user left selected stays selected when listed again. Unassigned and Deleted technician follow the same rule.
++ FR-168 (SV-13761; S8-R3): An export carries the screen's tab, filters, sort and shown columns, and the same figures for the same data. If the data changed after the report was loaded, the export has the newer rows and figures, and the screen shows them once it loads fresh data (S9-E1).
++ FR-199a (SV-13762; S9-N3): One user can have 4 requests of this report running at once, and one organization 8. Loading the report, each load of lines and each export count as one request. A request over either limit is refused with "Too many reports are running at once. Please wait for one to finish and try again.". The My Timesheets card has its own limit (S11-N5).
++ FR-227a (SV-14146; S11-N5): Completed and Invoiced Hours load together, as one request. One user can have 2 of these running at once, and one organization 6. If it is refused over either limit, the card tries again by itself, 2 to 3 seconds apart, until it loads or has tried three more times.
++ FR-233a (SV-14146; S11 error handling): If Completed and Invoiced Hours are still refused after those tries (S11-N5), the card shows "Too many production hours are loading at once. Please try again in a moment." in place of those sections, and Clocked Hours still shows.
++ FR-069c
++ S4-E5c
++ Not chosen yet
++ Not written yet
++ Not built: the report still keeps the share after a manager takes the technician off
++ FR-227a
++ S11-N5
++ concurrency_limit.yaml; MyTimesheetsSummaryCard.vue
++ TechnicianProductionConcurrencyGroupsTest; MyTimesheetsSummaryCard.spec.ts
++ FR-233a
++ Not written yet
++ Not built: the card still shows the general message
+
+REMOVED OR CHANGED FROM:
+- Date: 2026-12-26PRD: Technician Production Report, Confluence page version 42Jira epic: SV-12778Design: Technician Production canvasTech stack: Symfony/PHP, Doctrine DBAL/MySQL, WeasyPrint PDF; Vue/Quasar/TypeScript/TanStack QueryEstimated complexity: High. The report is read only, but its labor and parts must equal Sales By Customer to the cent.
+- Confluence page version 42, published 2026-12-27
+- Page version 42
+- Page version 42, 2026-12-27. Every numbered rule is listed in Section 1 and mapped in Section 10.
+- The 240 numbered rules of PRD version 42 and its unnumbered error-handling rules are listed below as FR-001 to FR-233, with a letter on the ones added in versions 38 to 40; each error-handling rule follows its own story. The PRD's column definition table (Story 2), worked scenarios (Story 4), permission decision (section 4) and terminology (section 5) apply as written there. The split floor is 0.01 hours (36 seconds). Any clock record makes a line clocked, also a running clock that counts 0.00 hours.
+- FR-068 (SV-13757; S4-E4): A line shared by a deleted and a living technician splits by clocked time as usual; the deleted technician's share goes to "Deleted technician".
+- FR-069 (SV-13757; S4-E5): A line nobody clocked that is assigned to a technician deleted after the line was finished goes to "Deleted technician", not Unassigned.
+- FR-069a (SV-13757; S4-E5a): Deleting a technician takes them off every line that is not finished. If nobody clocks such a line, the technicians still assigned share it evenly; with nobody left, it goes to Unassigned.
+- FR-069b (SV-13757; S4-E5b): FR-069, FR-069a and FR-070 apply to technicians deleted once the report is released. For a technician deleted before then, an unclocked line, finished or not, goes to the technicians still assigned, shared evenly. If the deleted technician was the only one assigned, it goes to the Deleted technician row, through the lead technician saved on the line.
+- FR-070 (SV-13757; S4-E6): In an even split, each deleted technician counts as one technician, and their shares then add up on the "Deleted technician" row. A 3.00-hour line nobody clocked, assigned to Ana and two technicians deleted after it was finished, gives Ana 1.00 and Deleted technician 2.00.
+- FR-199a (SV-13762; S9-N3): One user can have 4 requests of this report running at once, and one organization 8. The report, each load of lines and each export count as one. A request over either limit is refused with the too-many-reports message.

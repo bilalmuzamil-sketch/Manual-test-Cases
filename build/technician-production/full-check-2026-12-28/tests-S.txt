@@ -1,0 +1,849 @@
+### 10006237 [S3-13] Only a work order's latest invoice counts
+folder: To be Run On Staging | refs: SV-13756, S3-R11
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', at the test location.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Have a technician "TP-S3-13 Ana": active staff member at this location with Time Clock on.
+Have a customer named "TP-S3-13 Customer".
+Have work order 1 for "TP-S3-13 Customer" at this location with one approved line, "TP-S3-13 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+TP-S3-13 Ana clocked into "TP-S3-13 Line 1" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+"TP-S3-13 Line 1" is marked Complete today.
+Work order 1 was invoiced, then reopened, its line labor changed to $260.00, then invoiced again today, so it has two invoices that are not void: the first for $200.00 labor and the latest for $260.00.
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Invoiced tab.
+Click the chevron on the TP-S3-13 Ana row.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+On Completed, TP-S3-13 Ana's Labor Earned reads $260.00.
+Step 3:
+On Invoiced, TP-S3-13 Ana's Labor Invoiced reads $260.00 (the latest invoice only, not $460.00).
+Step 4:
+"TP-S3-13 Line 1" is listed once, with the latest invoice's number and date.
+AUTOMATION: HOLD - covered by automated tests, no hand test (Chris Ward, answer 14, 24 Dec 2026)
+
+### 10006263 [S4-20] A reopened work order leaves Invoiced until it is invoiced again
+folder: To be Run On Staging | refs: SV-13757, S4-R20
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', at the test location.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Have a technician "TP-S4-20 Ana": active staff member at this location with Time Clock on.
+Have a customer named "TP-S4-20 Customer".
+Have work order 1 for "TP-S4-20 Customer" at this location with one approved line, "TP-S4-20 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+TP-S4-20 Ana clocked into "TP-S4-20 Line 1" for exactly 2.00 hours today (clock in and out on the line with Clock In in the top bar, then in Reports → Timesheet Activities edit that record so it runs exactly the time given).
+"TP-S4-20 Line 1" is marked Complete today.
+Work order 1 is invoiced today (status Invoiced).
+Have work order 1 open in a second browser tab.
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Invoiced tab.
+In the second tab, reopen work order 1.
+Wait 30 seconds.
+Go back to the report tab.
+Reload the page.
+In the second tab, invoice work order 1 again.
+Wait 30 seconds.
+Go back to the report tab.
+Reload the page.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+TP-S4-20 Ana reads Labor Invoiced $200.00.
+Step 4:
+Work order 1 is reopened.
+Step 5:
+30 seconds have passed.
+Step 6:
+The report shows.
+Step 7:
+TP-S4-20 Ana has no row from work order 1 on Invoiced.
+Step 8:
+Work order 1 is invoiced again.
+Step 9:
+30 seconds have passed.
+Step 10:
+The report shows.
+Step 11:
+TP-S4-20 Ana reads Labor Invoiced $200.00 again.
+AUTOMATION: HOLD - covered by automated tests, no hand test (Chris Ward, answer 14, 24 Dec 2026)
+
+### 10006416 [INV-02] Technician Efficiency shows the same figures once the feature is on staging
+folder: To be Run On Staging | refs: SV-12778, NO-OTHER, RO
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+The attached pictures show Technician Efficiency on staging on 14 Dec 2026, before this feature was deployed there (read again on 25 Dec 2026: the same figures): location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.
+Attached pictures
+INV-02-before-Technician-Efficiency-part01.png
+[picture]
+INV-02-before-Technician-Efficiency-part02.png
+[picture]
+STEPS:
+Click Reports in the top menu.
+Click Technician Efficiency.
+Set its date to November 1, 2026 to November 30, 2026.
+Open the attached pictures side by side with the report.
+Take a screenshot of the report.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+Technician Efficiency opens.
+Step 3:
+Technician Efficiency shows November 1, 2026 to November 30, 2026.
+Step 4:
+Its rows, figures and totals match the attached pictures, row for row.
+Step 5:
+The screenshot is saved for the record.
+Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.
+AUTOMATION: READY
+
+### 10006417 [INV-03] Sales By Customer shows the same figures once the feature is on staging
+folder: To be Run On Staging | refs: SV-12778, NO-OTHER, RO
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+The attached pictures show Sales By Customer on staging on 14 Dec 2026, before this feature was deployed there (read again on 25 Dec 2026: the same figures): location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.
+Attached pictures
+INV-03-before-Sales-By-Customer-part01.png
+[picture]
+INV-03-before-Sales-By-Customer-part02.png
+[picture]
+INV-03-before-Sales-By-Customer-part03.png
+[picture]
+STEPS:
+Click Reports in the top menu.
+Click Sales By Customer.
+Set its date to November 1, 2026 to November 30, 2026.
+Open the attached pictures side by side with the report.
+Take a screenshot of the report.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+Sales By Customer opens.
+Step 3:
+Sales By Customer shows November 1, 2026 to November 30, 2026.
+Step 4:
+Its rows, figures and totals match the attached pictures, row for row.
+Step 5:
+The screenshot is saved for the record.
+Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.
+AUTOMATION: READY
+
+### 10006418 [INV-04] Technician Utilization shows the same figures once the feature is on staging
+folder: To be Run On Staging | refs: SV-12778, NO-OTHER, RO
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+The attached pictures show Technician Utilization on staging on 14 Dec 2026, before this feature was deployed there (read again on 25 Dec 2026: the same figures): location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.
+Attached pictures
+INV-04-before-Technician-Utilization-part01.png
+[picture]
+INV-04-before-Technician-Utilization-part02.png
+[picture]
+STEPS:
+Click Reports in the top menu.
+Click Technician Utilization.
+Set its date to November 1, 2026 to November 30, 2026.
+Open the attached pictures side by side with the report.
+Take a screenshot of the report.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+Technician Utilization opens.
+Step 3:
+Technician Utilization shows November 1, 2026 to November 30, 2026.
+Step 4:
+Its rows, figures and totals match the attached pictures, row for row.
+Step 5:
+The screenshot is saved for the record.
+Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.
+AUTOMATION: READY
+
+### 10006419 [INV-05] Sales By Representative shows the same figures once the feature is on staging
+folder: To be Run On Staging | refs: SV-12778, NO-OTHER, RO
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+The attached pictures show Sales By Representative on staging on 14 Dec 2026, before this feature was deployed there (read again on 25 Dec 2026: the same figures): location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.
+Attached pictures
+INV-05-before-Sales-By-Representative-part01.png
+[picture]
+INV-05-before-Sales-By-Representative-part02.png
+[picture]
+STEPS:
+Click Reports in the top menu.
+Click Sales By Representative.
+Set its date to November 1, 2026 to November 30, 2026.
+Open the attached pictures side by side with the report.
+Take a screenshot of the report.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+Sales By Representative opens.
+Step 3:
+Sales By Representative shows November 1, 2026 to November 30, 2026.
+Step 4:
+Its rows, figures and totals match the attached pictures, row for row.
+Step 5:
+The screenshot is saved for the record.
+Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.
+AUTOMATION: READY
+
+### 10006420 [INV-06] Timesheet Activities shows the same records once the feature is on staging
+folder: To be Run On Staging | refs: SV-12778, NO-OTHER, RO
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'See Financial Data', 'Work Orders → View' and 'Customers → View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+The attached pictures show Reports → Timesheet Activities on staging on 25 Dec 2026, before this feature was deployed there: location Staging Heavy Duty - 9919, dates November 1, 2026 to November 30, 2026, every other filter as the report opens. Read them top to bottom; together they show every row and the totals.
+A clock record that somebody adds or edits in these dates after 25 Dec 2026 does not count (Modified By and Modified Date show it): the totals then differ by exactly the hours of those records.
+Attached pictures
+INV-06-before-Timesheet-Activities-2026-12-25-part01.png
+[picture]
+INV-06-before-Timesheet-Activities-2026-12-25-part02.png
+[picture]
+INV-06-before-Timesheet-Activities-2026-12-25-part03.png
+[picture]
+INV-06-before-Timesheet-Activities-2026-12-25-part04.png
+[picture]
+INV-06-before-Timesheet-Activities-2026-12-25-part05.png
+[picture]
+INV-06-before-Timesheet-Activities-2026-12-25-part06.png
+[picture]
+INV-06-before-Timesheet-Activities-2026-12-25-part07.png
+[picture]
+STEPS:
+Click Reports in the top menu.
+Click Timesheet Activities.
+Set its Date Range to November 1, 2026 to November 30, 2026.
+Open the attached pictures side by side with the report.
+Take a screenshot of the report.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+Timesheet Activities opens.
+Step 3:
+Timesheet Activities shows November 1, 2026 to November 30, 2026.
+Step 4:
+Its rows and totals match the attached pictures, row for row.
+Step 5:
+The screenshot is saved for the record.
+Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.
+AUTOMATION: READY
+
+### 10008099 [S4-34] A long entry from before ShopView kept the Forgotten mark shows no tag
+folder: To be Run On Staging | refs: SV-13757, SV-13759, S4-E2, S6-R14a
+PRE:
+Sign in as a user whose role has 'Page Access → Reports' and 'Work Orders → Create & Edit', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+Use work order S2-15119 (Villa Park Diesel & Fleet Repair) and its line "Diagnose - Engine". Admin Shopview clocked into that line on Sep 18, 2026 at 12:40 PM and out on Sep 20, 2026 at 7:06 PM, 54.43 hours, before ShopView started to keep the "Forgotten" mark.
+Do not edit that clock entry: it cannot be made again.
+Mark the line "Diagnose - Engine" Complete today (the line's green Complete button), if it is not Complete yet. A finished line shows "Closed" and its date under its status.
+Note the day the line was completed; the report must show that day (by default it shows this month).
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the chevron on the Admin Shopview row.
+Find the line with Work Order "S2-15119".
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The lines of Admin Shopview show.
+Step 4:
+It reads Clocked Hrs 54.43.
+Its Technician cell shows no tag.
+Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) and v26.50.1-9c5014a (QA site sv13755, the report itself) on 12/25/2026.
+AUTOMATION: READY
+
+### 10008100 [S11-26] My Timesheets counts a long entry from before the Forgotten mark existed
+folder: To be Run On Staging | refs: SV-13757, SV-14146, S4-E2, S11-E1, S11-R5
+PRE:
+Sign in as Admin Shopview, whose role has 'Work Orders → View mode → Full View', at Staging Heavy Duty - 9919, on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Set your computer's time zone to Mountain Time (America/Edmonton), the time zone of Staging Heavy Duty - 9919.
+Admin Shopview clocked into line "1" of work order S2-33016 (4 Star Truck Repair) on Sep 10, 2026 at 5:17 AM and out on Sep 14, 2026 at 4:04 AM, 94.79 hours, before ShopView started to keep the "Forgotten" mark. It is the only entry of Admin Shopview from Sep 8 to Sep 15, 2026.
+Do not edit that clock entry: it cannot be made again.
+STEPS:
+Click your name at the top right.
+Click My Timesheets.
+Click the Date Range chip.
+On the calendar, go back to September 2026 with the arrow beside the month and click September 8, 2026.
+Click September 15, 2026.
+Click Apply.
+EXPECTED:
+Step 1:
+The profile menu opens.
+Step 2:
+My Timesheets opens.
+Step 3:
+The date panel opens.
+Step 4:
+September 8 is marked.
+Step 5:
+September 8 to September 15 is marked.
+Step 6:
+The entry on work order S2-33016 is listed with no "Forgotten" tag. Its hours are not struck through and there is no "Not counted".
+WO Hours on the card and in the Totals row read 94.79.
+Last checked against build v26.52.3-1bd91f7 (staging, before this feature arrived there) on 12/25/2026.
+AUTOMATION: READY
+
+### 10008149 [S6-42] When a technician's lines cannot load, Retry loads them
+folder: To be Run On Staging | refs: SV-13759, SV-13762, S6-R1, S9
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Pick a location and a technician with many lines last year, so the lines take a moment to load (for example the technician with the most Jobs; turn on Jobs in Column Selection).
+Be ready to turn off your computer's internet connection quickly (for example the Wi-Fi switch).
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Date chip.
+Click "Last year".
+Press Escape to close the panel.
+Click the chevron on the row of the technician you picked.
+Turn off your internet connection before the lines show.
+Turn the internet connection on again.
+Click "Retry" under the technician.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The Date panel opens.
+Step 4:
+"Last year" is picked.
+Step 5:
+The table shows last year.
+Step 6:
+The lines start to load.
+Step 7:
+Under that technician, "Something went wrong loading these lines." shows with a "Retry" button.
+The technician rows and the Totals row still show their figures.
+Step 8:
+The connection is back.
+Step 9:
+The message goes away and the lines of that technician show.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026
+
+### 10008150 [S9-11] When the report cannot load, it says so and Retry loads it
+folder: To be Run On Staging | refs: SV-13762, S9
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Use a location with a year of finished work, so the report takes a few seconds to load (for example Staging Heavy Duty - 9919).
+Be ready to turn off your computer's internet connection quickly (for example the Wi-Fi switch).
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Date chip.
+Click "Last year".
+Press Escape to close the panel.
+Turn off your internet connection before the figures show.
+Turn the internet connection on again.
+Click "Retry".
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The Date panel opens.
+Step 4:
+"Last year" is picked.
+Step 5:
+The report starts to load last year.
+Step 6:
+Above the table, "Something went wrong loading this report. Please try again." shows with a "Retry" button.
+The table does not say "No record matches these filters".
+Step 7:
+The connection is back.
+Step 8:
+The message goes away and the technicians and the Totals row of last year show.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/26/2026
+
+### 10008158 [S6-43] Expand all shows every line within 10 seconds, up to 10,000 lines
+folder: To be Run On Staging | refs: SV-13759, S6-R18a, S6-R2b, S6-R18, S6-R18c
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Pick a location and a range of dates of not more than one year with 8,000 to 10,000 lines in all. To check: "Download Expanded View (CSV)" for that range and count the line rows. If there are more than 10,000, pick an earlier end date.
+Have a stopwatch or a clock with seconds.
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Date chip.
+In the calendar, click the first day of your range.
+In the calendar, click the last day of your range.
+Click "Apply".
+Click the double chevron in the column header row and start the stopwatch.
+Scroll down to the last technician.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The Date panel opens.
+Step 4:
+The day is picked.
+Step 5:
+The range is picked.
+Step 6:
+The table shows that range.
+Step 7:
+Every technician opens, with a loading indicator under each one until its lines show.
+Within 10 seconds every technician shows its lines.
+Step 8:
+No loading indicator is left under any technician.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+### 10008160 [S6-45] When more lines cannot load while scrolling, the lines already shown stay
+folder: To be Run On Staging | refs: SV-13759, SV-13762, S6-R2a, S9
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Pick a location and a technician with more than 500 lines last year (turn on Jobs in Column Selection and pick a technician whose Jobs is above 500).
+Be ready to turn off your computer's internet connection (for example the Wi-Fi switch).
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Date chip.
+Click "Last year".
+Press Escape to close the panel.
+Click the chevron on the row of the technician you picked.
+Turn off your internet connection.
+Scroll down through the lines until no more come.
+Turn the internet connection on again.
+Click "Retry" under the technician.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The Date panel opens.
+Step 4:
+"Last year" is picked.
+Step 5:
+The table shows last year.
+Step 6:
+The first lines show.
+Step 7:
+The connection is off. The lines still show.
+Step 8:
+The lines that were already there stay.
+After them, "Something went wrong loading these lines." shows with a "Retry" button.
+Step 9:
+The connection is back.
+Step 10:
+The message goes away and the next lines show below the earlier ones.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+### 10008164 [S6-46] Expand all above 10,000 lines shows the technicians on screen in 10 seconds
+folder: To be Run On Staging | refs: SV-13759, S6-R18b, S6-R18c
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Pick a range of dates of not more than one year, and one or more locations, with more than 10,000 lines in all. To check: "Download Expanded View (CSV)" and count the line rows.
+Have that range and those locations picked in the report, with every technician closed and the list scrolled to the top.
+Have a stopwatch or a clock with seconds, and be ready to take a screenshot.
+STEPS:
+Click the double chevron in the column header row and start the stopwatch.
+Take a screenshot right away, before any lines show.
+When the stopwatch reads 10 seconds, scroll down to the last technician in your screenshot.
+EXPECTED:
+Step 1:
+Every technician opens, with a loading indicator under each one until its lines show.
+Step 2:
+The screenshot shows which technicians are on screen.
+Step 3:
+Every technician in the screenshot shows its lines.
+None of them still has a loading indicator.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+### 10008165 [S4-40] A technician deleted before the release leaves a shared line to the others
+folder: To be Run On Staging | refs: SV-13757, S4-E5b
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging.
+Switch to the location "Staging Heavy Duty - 9919".
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Work order S2-54998 is already on staging. Do not make it again: it had to be made before the release. It has one approved line, "TP-S4-40 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+"TP-S4-40 Line 1" was assigned to TP-S4-40 Ana first and then TP-S4-40 Dan. The staff record of TP-S4-40 Dan was deleted on 12/27/2026, before the release (see the two attached pictures, before and after the delete).
+Do not edit the line or clock into it before you start: nobody may clock this line.
+The test uses the work order up. To run it once more, use work order S2-54999 with "TP-S4-40 Spare Line 1" and read that name in the steps below.
+Attached pictures
+before-S2-54998-work-order.png
+[picture]
+after-S2-54998-work-order.png
+[picture]
+STEPS:
+In Work Orders, open work order S2-54998.
+Click Complete on "TP-S4-40 Line 1".
+Type a short text in Tech Story.
+Click Complete Line.
+Wait 30 seconds.
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the chevron on the TP-S4-40 Ana row.
+If there is a "Deleted technician" row, click its chevron.
+EXPECTED:
+Step 1:
+The work order of "TP-S4-40 Customer" opens with one line, "TP-S4-40 Line 1".
+Step 2:
+The "Tech stories" window opens.
+Step 3:
+The text shows.
+Step 4:
+The window closes and the line reads Complete.
+Step 5:
+30 seconds have passed.
+Step 6:
+The Reports menu opens.
+Step 7:
+TP-S4-40 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it.
+Step 8:
+"TP-S4-40 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+Step 9:
+"TP-S4-40 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+### 10008166 [S4-41] A line only a technician deleted before the release had stays with them
+folder: To be Run On Staging | refs: SV-13757, S4-E5b
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', 'Work Orders → View mode → Full View', 'Work Orders → Create & Edit' and 'Work order lines → Create & Edit', on staging, after this feature is deployed to staging.
+Switch to the location "Staging Heavy Duty - 9919".
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Work order S2-55000 is already on staging. Do not make it again: it had to be made before the release. It has one approved line, "TP-S4-41 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+"TP-S4-41 Line 1" was assigned to TP-S4-41 Dan only. The staff record of TP-S4-41 Dan was deleted on 12/27/2026, before the release (see the two attached pictures, before and after the delete).
+Do not edit the line or clock into it before you start: nobody may clock this line.
+The test uses the work order up. To run it once more, use work order S2-55001 with "TP-S4-41 Spare Line 1" and read that name in the steps below.
+Attached pictures
+before-S2-55000-work-order.png
+[picture]
+after-S2-55000-work-order.png
+[picture]
+STEPS:
+In Work Orders, open work order S2-55000.
+Click Complete on "TP-S4-41 Line 1".
+Type a short text in Tech Story.
+Click Complete Line.
+Wait 30 seconds.
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the chevron on the "Deleted technician" row.
+If there is an "Unassigned" row, click its chevron.
+EXPECTED:
+Step 1:
+The work order of "TP-S4-41 Customer" opens with one line, "TP-S4-41 Line 1".
+Step 2:
+The "Tech stories" window opens.
+Step 3:
+The text shows.
+Step 4:
+The window closes and the line reads Complete.
+Step 5:
+30 seconds have passed.
+Step 6:
+The Reports menu opens.
+Step 7:
+There is a "Deleted technician" row.
+Step 8:
+"TP-S4-41 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+Step 9:
+"TP-S4-41 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+### 10008167 [S4-42] A finished shared line goes to the others when one was deleted before release
+folder: To be Run On Staging | refs: SV-13757, S4-E5b
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.
+Switch to the location "Staging Heavy Duty - 9919".
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Work order S2-55003 is already on staging. Do not make it again: it had to be made while staging did not have this feature. It has one approved line, "TP-S4-42 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+"TP-S4-42 Line 1" was assigned to TP-S4-42 Ana first and then TP-S4-42 Dan. Nobody clocked into it. It was marked Complete on 12/27/2026 (the date at this location, time zone America/Edmonton, Mountain Time).
+Later on 12/27/2026, when staging did not have this feature yet, the staff record of TP-S4-42 Dan was deleted. The two attached pictures show the work order with him and without him.
+Do not edit, reopen or invoice work order S2-55003, and do not clock into its line.
+Attached pictures
+before-S2-55003-work-order.png
+[picture]
+after-S2-55003-work-order.png
+[picture]
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Date chip.
+With the arrows beside the month and the year, show December 2026 in the calendar.
+In the calendar, click December 26.
+In the calendar, click December 27.
+Click "Apply".
+Click the chevron on the TP-S4-42 Ana row.
+If there is a "Deleted technician" row, click its chevron.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The Date panel opens.
+Step 4:
+The calendar shows December 2026.
+Step 5:
+The start date is set.
+Step 6:
+The end date is set.
+Step 7:
+TP-S4-42 Ana reads Estimated Hrs 2.00 and Labor Earned $200.00: the whole line, not half of it.
+Step 8:
+"TP-S4-42 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+Step 9:
+"TP-S4-42 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+### 10008168 [S4-43] A finished line only a technician deleted before release had stays with them
+folder: To be Run On Staging | refs: SV-13757, S4-E5b
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.
+Switch to the location "Staging Heavy Duty - 9919".
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Work order S2-55004 is already on staging. Do not make it again: it had to be made while staging did not have this feature. It has one approved line, "TP-S4-43 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+"TP-S4-43 Line 1" was assigned to TP-S4-43 Dan only. Nobody clocked into it. It was marked Complete on 12/27/2026 (the date at this location, time zone America/Edmonton, Mountain Time).
+Later on 12/27/2026, when staging did not have this feature yet, the staff record of TP-S4-43 Dan was deleted. The two attached pictures show the work order with him and without him.
+Do not edit, reopen or invoice work order S2-55004, and do not clock into its line.
+Attached pictures
+before-S2-55004-work-order.png
+[picture]
+after-S2-55004-work-order.png
+[picture]
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Date chip.
+With the arrows beside the month and the year, show December 2026 in the calendar.
+In the calendar, click December 26.
+In the calendar, click December 27.
+Click "Apply".
+Click the chevron on the "Deleted technician" row.
+If there is an "Unassigned" row, click its chevron.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The Date panel opens.
+Step 4:
+The calendar shows December 2026.
+Step 5:
+The start date is set.
+Step 6:
+The end date is set.
+Step 7:
+There is a "Deleted technician" row.
+Step 8:
+"TP-S4-43 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+Step 9:
+"TP-S4-43 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/27/2026
+
+### 10008396 [S11-29] When Completed and Invoiced Hours cannot load, My Timesheets says so
+folder: To be Run On Staging | refs: SV-14146, S11-R2, S11-R13
+PRE:
+Sign in as a user whose role has 'Page Access → Reports' and 'Work orders → View mode → Full View', and whose staff record has Time Clock on, on staging, after this feature is deployed to staging.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Use a location with a year of finished work, so a download takes several seconds (for example Staging Heavy Duty - 9919).
+Have a customer named "TP-S11-29 Customer" and a work order for it with one approved line, "TP-S11-29 Line 1". You clocked into that line for 0.50 hours today and clocked out.
+The Date Range of My Timesheets is "Today": open My Timesheets, pick "Today" and leave the page. ShopView remembers it.
+Be ready to turn off your computer's internet connection quickly (for example the Wi-Fi switch).
+The hours on My Timesheets wait until a running download of the report is finished. Steps 9 to 11 use that time, so do them quickly. If Completed Hours already shows figures in step 10, start again from step 1.
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Date chip.
+Click "Last year".
+Press Escape to close the panel.
+Reload the page.
+Click the three dots at the top right of the report.
+Click "Download Expanded View (CSV)".
+Right away, click your name at the top right.
+Click My Timesheets.
+Turn off your internet connection.
+Turn the internet connection on again.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The Date panel opens.
+Step 4:
+"Last year" is picked.
+Step 5:
+The table shows last year.
+Step 6:
+The report shows last year again.
+Step 7:
+The menu opens.
+Step 8:
+The download starts.
+Step 9:
+The menu opens.
+Step 10:
+The card shows Clocked Hours with WO Hours 0.50 or more.
+Completed Hours and Invoiced Hours are still loading: no figures yet.
+Step 11:
+The card shows "Something went wrong loading this report. Please try again."
+Completed Hours and Invoiced Hours are not on the card.
+Clocked Hours still shows, with the same WO Hours.
+Step 12:
+The connection is back.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+### 10008403 [S4-46] A line only a deleted technician had from the Schedule goes to Unassigned
+folder: To be Run On Staging | refs: SV-13757, S4-E5b, S4-R3
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', on staging, after this feature is deployed to staging.
+Switch to the location "Staging Heavy Duty - 9919".
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Work order S2-69830 is already on staging. Do not make it again: it had to be made while staging did not have this feature. It has one approved line, "TP-S4-46 Line 1": Estimated time 2.00 hours, labor $200.00 and no parts.
+TP-S4-46 Dan was put on "TP-S4-46 Line 1" only by a shift on the Schedule, never in Edit Line. Nobody clocked into it. It was marked Complete on 12/28/2026 (the date at this location, time zone America/Edmonton, Mountain Time).
+Later on 12/28/2026, when staging did not have this feature yet, the staff record of TP-S4-46 Dan was deleted. The two attached pictures show the work order before and after that.
+Do not edit, reopen or invoice work order S2-69830, and do not clock into its line.
+Attached pictures
+before-S2-69830-work-order.png
+[picture]
+after-S2-69830-work-order.png
+[picture]
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Date chip.
+With the arrows beside the month and the year, show December 2026 in the calendar.
+In the calendar, click December 27.
+In the calendar, click December 28.
+Click "Apply".
+Click the chevron on the "Unassigned" row.
+If there is a "Deleted technician" row, click its chevron.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The Date panel opens.
+Step 4:
+The calendar shows December 2026.
+Step 5:
+The start date is set.
+Step 6:
+The end date is set.
+Step 7:
+There is an "Unassigned" row.
+Step 8:
+"TP-S4-46 Line 1" is listed with Estimated Hrs 2.00, Labor Earned $200.00 and the "Not clocked" tag.
+Step 9:
+"TP-S4-46 Line 1" is not listed under it.
+AUTOMATION: Not available on Build to test Yet - Last checked 12/28/2026
+
+### 10008098 [S5-47] An organization-wide labor rate that no counted line uses is not listed
+folder: Skipped - retired, covered by another test | refs: SV-13758, S5-R12, S5-R14
+PRE:
+Sign in as a user whose role has 'Page Access → Reports', at the test location.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Have two organization-wide labor rates, "TP-S5-47 Rate-Used" and "TP-S5-47 Rate-Unused".
+Have a technician "TP-S5-47 Ana": active staff member at this location with Time Clock on.
+Have a customer named "TP-S5-47 Customer".
+Have work order 1 for "TP-S5-47 Customer" at this location with one approved line, "TP-S5-47 Line 1", on labor rate TP-S5-47 Rate-Used: Estimated time 1.00 hours, labor $100.00 and no parts, assigned to TP-S5-47 Ana and marked Complete today.
+No line is on TP-S5-47 Rate-Unused.
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Labor Rate chip.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+TP-S5-47 Rate-Used is listed.
+TP-S5-47 Rate-Unused is not listed.
+Last checked against build v26.50.1-9c5014a (QA site sv13755) on 12/25/2026.
+AUTOMATION: HOLD - retired on 12/25/2026 (QA lead): no screen can make a labor rate for the whole organization, and C10006290 checks the same rule
+
+### 10006320 [S6-17] Expand all on a year opens every technician within 1 second
+folder: Run at the end - discuss with Bilal first | refs: SV-13759, S6-R18
+PRE:
+Automated check only, not for a manual tester: one second is too short to judge by eye or with a stopwatch.
+Sign in as a user whose role has 'Page Access → Reports', at the test location.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+Use a location with about a year of work (about 8,600 lines). On the QA site, South Dallas Service Center has 12,326 lines last year.
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the Date chip.
+Click "Last year".
+Click the double chevron in the column header row.
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The Date panel opens.
+Step 4:
+The report shows last year.
+Step 5:
+Every technician opens within 1 second of the click.
+A loading indicator shows under each technician until its lines arrive.
+Last checked against build v26.52.3-5a5b6fa (QA site sv13755) on 12/27/2026.
+AUTOMATION: HOLD - not manually testable (developer/automated check only); measured with a script on 12/27/2026, five times: all 22 technicians open within 0.1 second
+
+### 10006378 [S8-22] A CSV over 50,000 rows is refused
+folder: Run at the end - discuss with Bilal first | refs: SV-13761, S8-N3, MSG-5
+PRE:
+RUN THIS TEST AT THE END. Before you run it, discuss with Bilal what is needed to run it.
+Sign in as a user whose role has 'Page Access → Reports'.
+Work at the location "Test-SV-13755 Location C": click the name at the top right → the button under "Change Location:" → Test-SV-13755 Location C.
+Use a desktop browser window about 1,700 px wide with the sidebar open, in light mode.
+The data is already on the test site: over 50,000 rows on the Completed tab for the year 2026 with every location chosen (50,613 on 12/26/2026). Do not add or delete any of it.
+After step 2, click the Date chip and pick This year (Last year if you run this in 2027). Then click the Location chip and choose every location, so that it reads All locations. Then go on with step 3.
+What the data is, in case the test site is ever emptied
+One row is one technician on one finished work order line, so a line shared by two technicians makes two rows.
+About 20,400 rows are the site's own. The other 30,000 are about 1,000 finished lines at Test-SV-13755 Location C, each shared by the 30 technicians Test-SV-13755 Load 01 to Test-SV-13755 Load 30.
+The build verification session added them in bulk; it takes about 6 minutes.
+STEPS:
+Click Reports in the top menu.
+Click Technician Production in the Performance group.
+Click the three dots at the top right of the report.
+Click "Download Expanded View (CSV)".
+EXPECTED:
+Step 1:
+The Reports menu opens.
+Step 2:
+The "Technician Production" report opens on the Completed tab.
+Step 3:
+The menu opens.
+Step 4:
+No file downloads. The message "This report is too large to export. Narrow the date range or filters, then try again." shows.
+Last checked against build v26.52.3-c7d8395 (QA site sv13755) on 12/26/2026.
+AUTOMATION: READY
