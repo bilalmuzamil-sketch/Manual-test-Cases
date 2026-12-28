@@ -1,0 +1,8 @@
+Passed - Staging (app.staging.shopview.com), build v26.52.4-8ce4030, 28 Dec 2026, 15:23 UTC. The steps were followed on the screen and every expected result was checked.
+- What the test checks holds: On an invoiced part sale the Ship To says why it cannot change. → Passed
+- Step 1: Part sale ST-V43-14 opens as invoiced. → Verified (Screenshot 1)
+- Step 2: The "Ship To" field reads "ST-V43-14 Yard", read-only. → Verified (Screenshot 2)
+- Step 3: A tooltip reads "This document is invoiced, so its Ship To can no longer change.". → Verified (Screenshot 3)
+- Step 4: A red error toast reads "This document is invoiced, so its Ship To can no longer change.". → Verified (Screenshot 4)
+- Step 4: No list opens and the field still reads "ST-V43-14 Yard". → Verified (Screenshot 4)
+- Names on the screenshots carry "x904115" after the number, because every run makes its own records.

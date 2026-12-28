@@ -24,6 +24,9 @@ def one(d):
     if cid in HOLD: return ('held', cid, [HOLD[cid]])
     if j.get('stopped') or cid in posted and '--force' not in sys.argv: return
     if STG and any('a New Line window opened by itself' in n for n in j.get('notes', [])) and not os.path.exists(f'{H}/newline-ok-staging.json'): return ('waits for his word on the New Line window', cid, [])   # Rules 171, 176: the text does not say to close it; his answer is asked once for all
+    BX = json.load(open(f'{H}/boxes-{sec}.json')).get(cid, {}) if os.path.exists(f'{H}/boxes-{sec}.json') else {}   # places marked by hand (shares of the picture's width): what the line speaks of, where the runner found no text to point at
+    for l in j['lines']:
+        if (b := BX.get(f"{l['step']}.{l['k']}")): W = int(subprocess.run(['identify', '-format', '%w', f"{d}/step-{l['step']}.png"], capture_output=True, text=True).stdout or 3200); l['box'] = [round(v * W) for v in b]; l['mark'] = True
     J = judged.get(cid, {}); L = j['lines']; bad = [f"{l['step']}.{l['k']}" for l in L if l['st'] != 'ok' and f"{l['step']}.{l['k']}" not in J]
     if bad: return ('open', cid, bad)
     case = json.load(open(glob.glob(f'{ROOT}/build/ship-to/e2e/cases/{sec}.json')[0])); cs = next(k for k in case if k['id'] == cid); want = sum(len(v) for v in cs['exp'].values())
@@ -46,10 +49,10 @@ def one(d):
             if not alt: return ('no picture', cid, [s])
             f = alt[0]
         after = sorted(glob.glob(f'{d}/step-{s}[b-z].png'))   # 24 Dec 2026: "it is deleted / saved" is shown by the picture AFTER the confirm window, not by the window itself
-        if after and any(re.search(r'is deleted|are deleted|no longer listed|change is saved and|become one|moves to', l['was']) for l in L if l['step'] == s): f = after[-1]
+        if after and any(re.search(r'is deleted|are deleted|no longer listed|change is saved and|become one|moves to|back to Complete', l['was']) for l in L if l['step'] == s): f = after[-1]
         k += 1; pic[s] = k; ls = [l for l in L if share[l['step']] == s]; marks = []
         for l in ls:
-            if ABS.search(l['was'].replace('No Tax Agency', '')): continue   # nothing to point at: the line says something is NOT there
+            if ABS.search(l['was'].replace('No Tax Agency', '')) and not l.get('mark'): continue   # nothing to point at: the line says something is NOT there
             if l.get('box') and l['step'] == s or (l.get('box') and TYPED.match(l['was'])): b = l['box']; marks += ['--mark', f"{b[0]},{b[1]},{b[2]},{b[3]}:good:Step {l['step']}: {cut(l['was'], 170)}"]
         ttl = f"Screenshot {k} · Step {ls[0]['step'] if ls[0]['step'] == s else str(ls[0]['step']) + '–' + str(s)} · " + ('Staging' if STG else 'Ship To test site') + ': ' + cut(' '.join(l['was'] for l in (ls[:2] if ls[0]['step'] == s else ls[-1:])), 150)
         out = f'{PICS}/{cid}-Screenshot-{k}.png'; jobs.append((f, out, ttl, marks[:12]))
