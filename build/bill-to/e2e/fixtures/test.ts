@@ -51,6 +51,7 @@ export { expect };
  *  (Rules 130/148). Saved as step-<n>.png in the test's output folder (a repeat of the same step becomes step-<n>b.png …). Never fails a test. */
 import fs from 'fs';
 export async function stepShot(page: import('playwright/test').Page, n: number | string) {
+  if (process.env.BT_STEPSHOTS === '0') return; // 28 Dec 2026: the hand-over package takes no picture of every step (faster); a failure still gets one
   if (!/staging/.test(process.env.BT_APP || '') && !process.env.BT_STEPSHOTS) return;
   try {
     let f = test.info().outputPath(`step-${n}.png`); let k = 0;

@@ -107,7 +107,7 @@ export async function runCase(s: Session, page: Page, c: Case, outDir: string) {
         lines.push(L); }
       // 24 Dec 2026: a line about a tax or a total on the Finance tab is proved by a picture that shows the figures: scroll to the document's Total first
       if (!x.vars.shot && x.vars.wasEarly !== i && /finance/.test(x.page.url()) && !(await x.page.locator('.q-dialog:visible').count()) && lines.some((l) => l.step === i && /\$\s?\d|\btotals?\b|\btax(?:ed|es)?\b/i.test(l.was))) { const tot = x.page.locator('main').getByText(/^\s*Total\s*$/).filter({ visible: true }).last(); if (await tot.count()) { await tot.evaluate((e) => e.scrollIntoView({ block: 'end' })).catch(() => {}); await x.page.waitForTimeout(400); } }
-      if (!x.vars.shot) { const mk = await marks(x, lines.filter((l) => l.step === i)); for (const l of lines) if (l.step === i && mk[l.k]) l.box = mk[l.k]; }
+      if (!x.vars.shot && process.env.BT_STEPSHOTS !== '0') { const mk = await marks(x, lines.filter((l) => l.step === i)); for (const l of lines) if (l.step === i && mk[l.k]) l.box = mk[l.k]; }
       if (x.vars.shot && x.vars.pdf) for (const l of lines) if (l.step === i) { const b = pdfBox(x.vars.pdf.items, l.was, x.vars.pdfScale || 1.8056, x.vars.pdfH || 792); if (b) l.box = b; }
       if (x.vars.shot) fs.copyFileSync(x.vars.shot, path.join(outDir, `step-${i}.png`)); else if (x.vars.wasEarly !== i) await H.stepShot(x.page, i); save(); }
     if (u.after) await u.after(x); const bad = lines.filter((l) => l.st === 'fail'); const look = lines.filter((l) => l.st !== 'ok' && l.st !== 'fail');
