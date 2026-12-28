@@ -40,3 +40,9 @@ Answers of Chris Ward, 25 Dec 2026, on the PRD Review page (q1-q11, t1-t9) and o
 | question 26 | (a) | The spelling decides, so one customer's lines stay together | S7-19 confirmed; S7-28, S7-29 new. |
 
 New test numbers, 25 Dec 2026: S4-33 = C10008090, S6-35 = C10008091, S6-36 = C10008092, S8-28 = C10008093, S11-24 = C10008094, S11-25 = C10008095, S7-28 = C10008096, S7-29 = C10008097, S5-47 = C10008098
+
+## 28 Dec 2026, questions 13 and 14
+| Question | Answer | Tests |
+|---|---|---|
+| 13 | neither A nor B (note) | six new tests proposed, wait for the PRD text and the build change; 10008153 and 10006388 confirmed |
+| 14 | A | one new test for the limit message (waits), one for the general message (can be written now) |
