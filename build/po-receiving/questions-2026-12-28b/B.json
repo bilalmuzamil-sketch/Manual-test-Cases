@@ -1,0 +1,194 @@
+[
+ {
+  "title": "When a vendor credits part of the freight on an invoice that covers several jobs, how much comes off each job's Freight line?",
+  "story": "Story 11: Charge freight to customers",
+  "where": "Parts › Vendor Invoices › open the vendor invoice › Create Credit › Freight row, then the Freight line on each work order",
+  "context": "Napa charges $30.00 freight on one vendor invoice for four parts. Three are on work order S2-1057 and one is on S2-1060. Charge freight to customers was ticked, so S2-1057 has a Freight line of $22.50 and S2-1060 has one of $7.50. Neither job is invoiced. Napa later credits $10.00 of the freight, and staff enter it on the one Freight row in Create Credit.\n\nThe PRD says a freight credit \"takes the credited amount off it\", meaning off the job's Freight line (S11-R20). That works for one job. With two jobs, nothing says how the $10.00 is divided. The same rule is needed when part of the freight belongs to a stock line, and when one of the jobs is already invoiced, because Needs Freight Review shows the difference for that job (S11-R17).",
+  "options": [
+   {
+    "k": "a",
+    "t": "Divide the credit in the same proportion as the freight shares: $7.50 comes off S2-1057 and $2.50 comes off S2-1060. A stock line's part of the credit changes no job. The first line takes any leftover cent, as when the freight was split. On an invoiced job, Needs Freight Review shows that job's part.",
+    "rec": true,
+    "why": "Each customer gets back the part of the freight they were charged, and staff have nothing extra to fill in."
+   },
+   {
+    "k": "b",
+    "t": "Staff choose in Create Credit which job the freight credit belongs to, and the full $10.00 comes off that job.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "The credit changes no job when the freight covers more than one. Staff lower each Freight line by hand with Edit Freight.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "sources": [
+   "PRD v146 line 792, S11-R20: \"On a job not yet invoiced, a vendor credit for freight takes the credited amount off it, and the line is removed when nothing is left.\"",
+   "PRD v146 line 815, S11-E3: \"With the box ticked, S2-1057 gets a $22.50 Freight line and S2-1060 gets $7.50.\" No line continues this example with a credit.",
+   "PRD v146 line 816, S11-E4: a stock line carries a share too.",
+   "PRD v146 line 804, S11-R17, and line 814, S11-E2: the $10 credit example has one customer invoice only.",
+   "Question page answer 55 (ANSWERS.txt line 344): \"Freight is its own row in the table, called Freight, with the vendor freight not yet credited filled in as its price.\" One row, no job on it.",
+   "PRD Review answer 34 (ANSWERS.txt line 1084): \"If the vendor invoice is deleted or its freight is credited later, the share comes off the original job\". This settles which job after a split work order, not how a part credit is divided."
+  ],
+  "searched": "PRD, answers, the 27 Dec comment, older comments, open questions, tech plan and review decisions for: freight credit, credited amount, credit against freight, share, split, re-split, proportion, allocation, Needs Freight Review. Every example and test has one job. The tech plan only says each receipt's freight keeps its own shares.",
+  "tests": [
+   "PR-S11-08",
+   "PR-S11-42",
+   "PR-F5-4-04",
+   "PR-F5-4-06"
+  ],
+  "size": "big"
+ },
+ {
+  "title": "When staff change the freight on a saved vendor invoice, do the part shares and the job's Freight line change too?",
+  "story": "Stories 10 and 11: Freight on a vendor invoice, and charging it to customers",
+  "where": "Parts › Vendor Invoices › open the vendor invoice › Edit Vendor Invoice › Freight",
+  "context": "A Napa vendor invoice is saved with $30.00 freight over two parts on work order S2-1057, $15.00 each. Charge freight to customers was ticked, so the job has a Freight line of $30.00. The invoice is unpaid and the job is not invoiced. Staff see that the freight should have been $20.00 and correct it in Edit Vendor Invoice.\n\nYour comment of 27 December says staff correct saved freight there. The PRD says \"An edit doesn't re-split\" (S10-R6), but also that \"the shares add up to the supplier freight cost\" (S10-R7). After this edit both can't be true: the shares still add up to $30.00 and the freight is $20.00. Nothing says whether the customer's Freight line stays at $30.00 or goes down to $20.00.\n\nIt also matters for paid invoices. There the same correction is saved as a linked credit, and a freight credit does come off the job's Freight line (S11-R20).",
+  "options": [
+   {
+    "k": "a",
+    "t": "Both follow the change. The $10.00 difference is divided over the same parts in the same proportion, so each share is $10.00 and the job's Freight line goes down to $20.00. An increase works the same way. An invoiced job keeps its Freight line, and Needs Freight Review shows if the vendor's freight is now lower. Freight added to an invoice that had none is not split and not charged to customers.",
+    "rec": true,
+    "why": "The shares always match the vendor's freight, and the customer pays the same whether the vendor invoice was paid before the correction or not."
+   },
+   {
+    "k": "b",
+    "t": "Only the vendor invoice's freight and total change. The shares and the job's Freight line stay as they were first saved, and staff correct the job with Edit Freight.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "The shares follow the change, but the job's Freight line stays until staff correct it with Edit Freight.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "sources": [
+   "PRD v146 line 752, S10-R6: \"The split is set when the receipt is first saved.\" and \"An edit doesn't re-split.\"",
+   "PRD v146 line 754, S10-R7: \"With Split evenly, the shares add up to the supplier freight cost.\"",
+   "PRD v146 line 792, S11-R20: \"The line equals the sum of that job's line shares\". It covers a later receipt and a vendor credit, not an edit.",
+   "PRD v146 line 804, S11-R17: Needs Freight Review is raised by a supplier credit or a deleted vendor invoice. An edit is not named.",
+   "Comment of 27 Dec, item 40: \"Continue Receiving shows saved freight but can't change or remove it; staff use Edit Vendor Invoice.\"",
+   "Question page answer 48 (ANSWERS.txt line 696): \"Staff correct saved freight with Edit Vendor Invoice.\" and answer 66 (line 414): freight is changed as a correction on a paid vendor invoice."
+  ],
+  "searched": "PRD, answers, comments, open questions, tech plan and review decisions for: re-split, edit freight, change freight, saved freight, shares add up, freight correction, Edit Vendor Invoice with freight. The only test of an edit (PR-S10-17) changes a quantity, not the freight.",
+  "tests": [
+   "PR-S10-17"
+  ],
+  "size": "big"
+ },
+ {
+  "title": "How do staff record a vendor's credit for a vendor charge, such as a handling fee?",
+  "story": "Stories 7, 13 and 18: Vendor credits and vendor charges",
+  "where": "Parts › Vendor Invoices › open the vendor invoice › Create Credit",
+  "context": "A Napa vendor invoice has parts for $200.00 and a vendor charge called Handling for $15.00. Napa later sends a credit memo for the $15.00.\n\nFor freight, you answered that Create Credit has its own Freight row, filled in with the freight not yet credited. Nothing says the same for vendor charges. The PRD lists only the inventory lines there (S7-R8). It also sends staff to Create Credit for the rest of a vendor discount that would take the invoice below $0.00, and a discount is a vendor charge too.",
+  "options": [
+   {
+    "k": "a",
+    "t": "Create Credit has a row for each vendor charge, under its own name, that works like the Freight row: the amount not yet credited is filled in, staff enter quantity 1 and can lower the price, and no part row is needed. A discount's remaining amount is entered as a lower price on a part, freight or charge row.",
+    "rec": true,
+    "why": "Staff handle freight and charges the same way, and the credit goes to the same account as the charge."
+   },
+   {
+    "k": "b",
+    "t": "Vendor charges aren't in Create Credit. Staff lower or remove the charge with Edit Vendor Invoice, which saves a linked credit when the vendor invoice is paid.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "sources": [
+   "Question page answer 55 (ANSWERS.txt line 344) and comment of 27 Dec, item 43: \"freight is its own row called Freight\". Vendor charges are not mentioned.",
+   "PRD v146 line 600, S7-R8: \"Its inventory lines are listed, and only those lines can be chosen.\" and \"A vendor credit starts the same way on today's Create Credit page.\"",
+   "PRD v146 line 1187, S18-R9: \"A supplier credit posts to the same accounts as the vendor invoice lines it credits.\"",
+   "PRD v146 line 1183, S18-R13: \"Every vendor charge posts to it\" (Other Vendor Charges).",
+   "Agreed message (developer question Q16, in the tech plan): \"Record the rest with Create Credit once the vendor invoice is saved.\""
+  ],
+  "searched": "PRD, answers, comments, open questions, tech plan and design texts for: Create Credit, vendor charge with credit, handling, environmental, named charge. Only parts and freight are described. No test credits a vendor charge.",
+  "tests": [
+   "PR-S18-22",
+   "PR-S18-23",
+   "PR-TP-B-08",
+   "PR-TP-C-08"
+  ],
+  "size": "small"
+ },
+ {
+  "title": "When a vendor credit can't be sent to QuickBooks, where do staff see it and try again?",
+  "story": "Story 17: QuickBooks bills",
+  "where": "Parts › Returns › Credits, and Reports › QB Unexported",
+  "context": "Staff lower the cost on a paid Napa vendor invoice, 88421, by $12.00. ShopView saves linked credit 88421-C1 and shows \"Correction 88421-C1 saved.\" QuickBooks doesn't accept the credit. Sending these credits is new; today only return credits are sent.\n\nThe PRD says such a failure follows the same rule as a vendor invoice (S17-R1). That rule puts the QB Unexported badge, the reason and Retry in the Status cell on Vendor Invoices (S17-R4). But a credit has no row on Vendor Invoices. It is listed on Returns › Credits, and nothing says that list shows the problem.",
+  "options": [
+   {
+    "k": "a",
+    "t": "The credit's row on Returns › Credits shows the QB Unexported badge with the reason and Retry, beside its Unapplied or Applied marker. It is also listed on Reports › QB Unexported, with the same rights as for a vendor invoice.",
+    "rec": true,
+    "why": "Staff see the problem where they work with the credit, as they do for a vendor invoice."
+   },
+   {
+    "k": "b",
+    "t": "Only Reports › QB Unexported lists the credit, with the reason and its buttons. Returns › Credits shows nothing.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "The original vendor invoice's row on Vendor Invoices shows the badge, reason and Retry for its credit.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "sources": [
+   "PRD v146 line 1132, S17-R1: \"A linked vendor credit or additional vendor invoice (S13-R16) exports to QuickBooks with the original vendor invoice's number in its memo, whether or not it comes from a return; a failure follows S17-R4.\"",
+   "PRD v146 line 1135, S17-R4: \"show the vendor invoice in QB Unexported. On Vendor Invoices, its Status cell shows a QB Unexported badge, with the reason and a Retry button under it.\"",
+   "PRD v146 line 878, S13-R16: \"A linked credit is a vendor credit: it is listed on Returns › Credits\"; only an additional vendor invoice \"is its own row on Vendor Invoices\".",
+   "Comment of 27 Dec, item 43: the only marker named for Returns › Credits is Unapplied or Applied.",
+   "PRD Review answer 30 (ANSWERS.txt lines 1068 to 1072): Export and Mark as Exported rights are given for \"a vendor invoice\" only."
+  ],
+  "searched": "PRD, answers, comments, open questions and tech plan for: QB Unexported with credit, correction or linked; Retry; export fails. Every rule and test is about a vendor invoice. No test covers a credit that fails to send.",
+  "tests": [
+   "PR-S17-14"
+  ],
+  "size": "small"
+ },
+ {
+  "title": "After staff choose Mark as Exported, does the vendor invoice show Posted, and what happens when they later edit or delete it?",
+  "story": "Stories 13 and 17: Vendor invoices sent to QuickBooks",
+  "where": "Reports › QB Unexported › Mark as Exported, then Parts › Vendor Invoices",
+  "context": "Napa vendor invoice 88421 for $120.00 couldn't be sent to QuickBooks. Staff typed the bill into QuickBooks themselves and chose Mark as Exported, so it leaves the report. It is unpaid.\n\nThe PRD shows Posted \"once the vendor invoice has been sent to QuickBooks\" (S13-R62). This one is in QuickBooks, but ShopView didn't send it and can't tell which bill it is. So it is unclear whether the row shows Posted, whether Edit Vendor Invoice says \"Saving sends the updated vendor invoice to QuickBooks.\", and what a later edit or delete does to the bill staff typed.",
+  "options": [
+   {
+    "k": "a",
+    "t": "It shows no Posted. ShopView doesn't check QuickBooks or send anything for it, so a later edit or delete changes only ShopView, the blue message doesn't show, and no second bill is made. Staff change the bill in QuickBooks themselves.",
+    "rec": true,
+    "why": "It follows the PRD's words, since ShopView never sent it, and it can't create a second bill in QuickBooks."
+   },
+   {
+    "k": "b",
+    "t": "It shows Posted, because the bill is in QuickBooks. The rest is as in a: later edits and deletes change only ShopView.",
+    "rec": false,
+    "why": ""
+   },
+   {
+    "k": "c",
+    "t": "It shows Posted, and Edit Vendor Invoice and Delete Vendor Invoice also tell staff to make the same change in QuickBooks. Please give the words.",
+    "rec": false,
+    "why": ""
+   }
+  ],
+  "sources": [
+   "PRD v146 line 899, S13-R62: \"show Posted once the vendor invoice has been sent to QuickBooks or Accounting Hub\"",
+   "PRD v146 line 900, S13-R67: \"On a vendor invoice already sent to QuickBooks or Accounting Hub, Edit Vendor Invoice says what saving sends\"",
+   "PRD v146 line 880, S13-R64: the QuickBooks check runs on a vendor invoice \"already exported to QuickBooks\"; \"A vendor invoice not yet exported isn't checked.\"",
+   "PRD v146 line 903, S13-R57: \"If the vendor invoice was sent to QuickBooks, it is deleted there.\"",
+   "PRD Review answer 30 (ANSWERS.txt lines 1068 to 1072) and question page answer 124 (line 885): these name who may use Mark as Exported, not what the vendor invoice shows afterwards."
+  ],
+  "searched": "PRD, answers, comments, open questions and tech plan for: Mark as Exported, marked as exported, Posted, already sent, already exported, by hand. The PRD never names Mark as Exported. The tech plan only sets the posted date when QuickBooks accepts a bill. Test PR-A2-23 uses the button but checks no status afterwards.",
+  "tests": [
+   "PR-A2-23"
+  ],
+  "size": "small"
+ }
+]

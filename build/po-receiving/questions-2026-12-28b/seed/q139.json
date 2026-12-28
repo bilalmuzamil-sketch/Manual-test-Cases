@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Correct preparation and resolve actual commitments",
+ "title": "Delete PO with a partly received line",
+ "stem": "When staff delete a PO that has a partly received line, what happens to the units of that line that have not arrived?",
+ "options": [
+  {
+   "k": "a",
+   "t": "It works like Cancel on that line. The line counts as 1 in the message. The 6 received and their vendor invoice stay, and the PO shows Ordered 10, Received 6, Cancelled 4. The 4 go to Auth To Order for a job (to Receive with Require Ordering Parts off), and just come off a stock PO.",
+   "rec": true,
+   "why": "S5-R23 already says that deleting a partly received line means Cancel, and the design's Delete PO does the same for these lines. PO history then stays complete."
+  },
+  {
+   "k": "b",
+   "t": "The 4 come off Ordered instead of showing as cancelled: the PO shows Ordered 6, Received 6. The 4 go to Auth To Order as in (a).",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "The line stays as it is, with 4 still to come, and is not counted. Staff use Cancel on it if they want.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Work order S2-1057's PO has one Napa line: 10 filters ordered, 6 received on vendor invoice 88290, 4 still to come. Delete PO is offered, because the PO is not fully received. The PRD says received lines stay and \"only the unreceived lines are removed\". This line is neither. A tester cannot tell whether the confirmation counts it in \"[N] unreceived lines will be removed\", whether the 4 go back to Auth To Order, and whether the PO that stays shows Ordered 10 with 4 cancelled, or Ordered 6.",
+ "where": "In the app: Parts > Purchase Orders > a PO > ⋮ > Delete PO",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 139
+}

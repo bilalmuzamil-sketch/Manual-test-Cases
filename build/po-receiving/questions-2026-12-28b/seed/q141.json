@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Show work-order freight and vendor extras",
+ "title": "A freight credit on a vendor invoice that covers several jobs",
+ "stem": "When a vendor credits part of the freight on an invoice that covers several jobs, how much comes off each job's Freight line?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Divide the credit in the same proportion as the freight shares: $7.50 comes off S2-1057 and $2.50 comes off S2-1060. A stock line's part of the credit changes no job. The first line takes any leftover cent, as when the freight was split. On an invoiced job, Needs Freight Review shows that job's part.",
+   "rec": true,
+   "why": "Each customer gets back the part of the freight they were charged, and staff have nothing extra to fill in."
+  },
+  {
+   "k": "b",
+   "t": "Staff choose in Create Credit which job the freight credit belongs to, and the full $10.00 comes off that job.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "The credit changes no job when the freight covers more than one. Staff lower each Freight line by hand with Edit Freight.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Napa charges $30.00 freight on one vendor invoice for four parts. Three are on work order S2-1057 and one is on S2-1060. Charge freight to customers was ticked, so S2-1057 has a Freight line of $22.50 and S2-1060 has one of $7.50. Neither job is invoiced. Napa later credits $10.00 of the freight, and staff enter it on the one Freight row in Create Credit.\n\nThe PRD says a freight credit \"takes the credited amount off it\", meaning off the job's Freight line (S11-R20). That works for one job. With two jobs, nothing says how the $10.00 is divided. The same rule is needed when part of the freight belongs to a stock line, and when one of the jobs is already invoiced, because Needs Freight Review shows the difference for that job (S11-R17).",
+ "where": "In the app: Parts › Vendor Invoices › open the vendor invoice › Create Credit › Freight row, then the Freight line on each work order",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 141
+}

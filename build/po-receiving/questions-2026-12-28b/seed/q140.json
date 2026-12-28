@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Gather and follow parts needs",
+ "title": "Changing cost, sell price or vendor on the Receive tab after the job is invoiced",
+ "stem": "Once a job is invoiced or paid, can staff still change its part's cost, sell price or vendor on the Tasks Receive tab?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Same locks as Receive Parts. On an invoiced or paid work order, Sell Price is read-only, and so is a cost that is already filled in, with the same note, \"Read-only: its work order is invoiced or paid.\" A missing cost can still be typed. On an invoiced or paid part sale, Cost can be edited and Sell Price is read-only. Vendor can be changed on both until the part is received.",
+   "rec": true,
+   "why": "The same part then follows the same rule on both screens, and the customer's invoice cannot drift away from the job."
+  },
+  {
+   "k": "b",
+   "t": "Cost, Sell Price and Vendor are all read-only on that row once the job is invoiced or paid. Staff change them only while receiving.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "All three can still be edited on Tasks. The change goes to the job's part, and the issued invoice stays as it is.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Work order S2-1057 was invoiced for $80.00 while one hose, cost $25.00 and sell price $40.00, was still on order. The hose stays on the Receive tab. There, staff can edit cost and sell price on the row, and a new cost also changes the sell price. If someone types $44.00 as the sell price and saves, the work order's part would no longer match the invoice the customer already has. In Receive Parts, the cost of such a part is read-only and its sell price never changes. The PRD gives no such lock for the row on Tasks; it only locks the part number.",
+ "where": "In the app: Parts > Tasks > Receive tab, on the part's row",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 140
+}

@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "Hold estimates and confirm actual placement",
+ "title": "A phone order made on an earlier day",
+ "stem": "Can staff record a phone order that was made on an earlier day, or does \"Phoned in at\" take only a time?",
+ "options": [
+  {
+   "k": "a",
+   "t": "\"Phoned in at\" takes a date and a time. It starts on now, and a moment in the future can't be saved. When the call was on another day, the PO and its history show the date too.",
+   "rec": true,
+   "why": "S4-E1 allows recording a phone order afterwards and wants the real time kept, which a time alone cannot do across days."
+  },
+  {
+   "k": "b",
+   "t": "It takes only a time, and always means today. A call from an earlier day can't be recorded with its real date.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Dana phones Napa on Friday at 4:00 PM and records the order on Monday at 8:15 AM. The field and its examples show only a time. With a time only, the PO would read \"Phoned in at 16:00, recorded 08:15 by Dana Wells\", which looks as if the call came after it was recorded. The PRD wants history to show the real time of the call, but does not say whether the field also takes a date, or whether a time later than now is accepted.",
+ "where": "In the app: Parts > Purchase Orders > a Draft PO > Phoned in at",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 146
+}

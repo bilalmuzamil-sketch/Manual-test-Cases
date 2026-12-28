@@ -1,0 +1,292 @@
+[
+ {
+  "title": "When staff choose Cancel on a short line inside Receive Parts, is the rest cancelled right away, or only when the receipt is saved?",
+  "story": "Story 6 / Story 5: Cancel on Receive Parts",
+  "where": "Parts > Purchase Orders > a PO > Receive (also Parts > Tasks > Receive tab > Receive)",
+  "context": "PO S2-1057 has 10 filters on order from Napa at $5.00, none received yet. 6 arrive. Staff open Receive Parts, type 6 in Qty Received, choose Cancel on that line for the 4 that will not come, and confirm. The 6 are not saved yet, because Receive Parts (1) has not been clicked. Staff may now close the window with X, or the save may fail. Is the line then 4 cancelled and 6 still to come, or still 10 to come? The PRD says Receive Parts offers Cancel \"for the quantity not received\" (S6-R40) and that Cancel is recorded in the PO's History with who and when (S5-R5). It never says what happens to that Cancel when the receipt itself is not saved. The confirmation also says \"What was received stays\", although nothing has been received yet at that moment.",
+  "options": [
+   {
+    "k": "a",
+    "t": "Right away. Once staff confirm, the 4 are cancelled and recorded in the PO's History, even if they then close Receive Parts without saving. The 6 typed are not received, so the line shows 4 cancelled and 6 still to come.",
+    "rec": true,
+    "why": "It is the same Cancel, with the same confirmation, as on PO detail and on the Receive tab, where it takes effect at once. The design works this way too."
+   },
+   {
+    "k": "b",
+    "t": "Only when the receipt is saved. Until then the line just shows that 4 will be cancelled. Closing the window or a failed save cancels nothing, and all 10 are still to come."
+   }
+  ],
+  "sources": [
+   "PRD S6-R40 (line 521): \"When staff receive fewer than were ordered on a line, Receive Parts offers Cancel on that line for the quantity not received (S5-R5). Left alone, the rest stays on order\"",
+   "PRD S5-R5 (line 457): \"The unreceived [N] of [part] will be cancelled on the order. What was received stays. It is recorded in the PO history.\" No word on when, if the receipt is not saved",
+   "PRD S6-R11 (line 578): a failed receipt keeps \"entered quantities, matches and invoice details\"; it does not mention a confirmed Cancel",
+   "Design, main prototype: the Cancel on Receive Parts counts the quantity as outstanding minus the typed Qty Received and applies at once"
+  ],
+  "searched": "PRD, all answers, both comment files, open questions, tech plan and tests for S6-R40, S5-R5, \"cancel\" near \"Receive Parts\", \"receipt\", \"before saving\", \"discard\". Found only that Cancel is offered there and its confirmation words. No test clicks Cancel on a line inside an unsaved Receive Parts window; PR-S6-10 only checks that it is offered.",
+  "tests": [
+   "PR-S6-10",
+   "PR-S5-09",
+   "PR-S5-11"
+  ],
+  "size": "big"
+ },
+ {
+  "title": "If staff change the vendor on Receive Parts and receive only some of the units, which vendor are the rest on order with?",
+  "story": "Story 6: Vendor on Receive Parts",
+  "where": "Parts > Purchase Orders > a work order's PO > Receive > Vendor",
+  "context": "Work order S2-1057 has 10 hoses on order from Napa. The parts came from Kenworth instead, so staff choose Kenworth in Vendor on Receive Parts and the line shows \"Moves to Kenworth when received.\" Only 6 arrived, so they type 6 and save. The 6 and the vendor invoice go under Kenworth. The other 4 could still be expected from Napa, or could now be expected from Kenworth. This decides which vendor's group shows them on the Receive tab, what each vendor order shows as Ordered on PO detail, and who gets them on the vendor copy. The PRD says \"The parts being received move to that vendor\" (S6-R37). Your answer about a stock part covers a different case: there, the vendor is changed on the Tasks Receive tab, and the units still to come move.",
+  "options": [
+   {
+    "k": "a",
+    "t": "The 4 stay with Napa. The PO shows Kenworth with Ordered 6 and Received 6, and Napa with Ordered 4 and 4 still to come. Staff can move the 4 later on the Receive tab.",
+    "rec": true,
+    "why": "S6-R37 says only the parts being received move, and the note on the line says \"when received\". ShopView should not assume the order for the rest changed vendor."
+   },
+   {
+    "k": "b",
+    "t": "The 4 move to Kenworth with the 6. The PO shows only Kenworth, with Ordered 10, Received 6 and 4 still to come, and Napa's order on that PO is gone."
+   }
+  ],
+  "sources": [
+   "PRD S6-R37 (line 518): \"The parts being received move to that vendor, each showing “Moves to [vendor] when received.”, and the vendor invoice is saved under it.\"",
+   "PRD Review page no. 42 (answer of 27 Dec) and comment item 35: changing Vendor moves the parts only on a job's PO with one vendor; nothing about a short receipt",
+   "PRD Review page no. 80 and comment item 30: \"only the units still to come move\", but only for a stock line changed on the Tasks Receive tab",
+   "PRD S6-R40 (line 521): \"Left alone, the rest stays on order\", without saying with which vendor"
+  ],
+  "searched": "PRD, answers, comments, open questions and tests for \"Moves to\", \"move to that vendor\", \"new vendor\", \"partly received\", \"units still to come\", \"rest\". Only the stock case on Tasks is settled. The tests that change the vendor on Receive Parts receive the full quantity or close the window.",
+  "tests": [
+   "PR-F5-3-07",
+   "PR-F5-3-02"
+  ],
+  "size": "big"
+ },
+ {
+  "title": "When staff confirm receiving more than was ordered for a job, does the job get the extra units and does the customer pay for them?",
+  "story": "Story 6: receiving more than is on the order",
+  "where": "Parts > Purchase Orders > a work order's PO > Receive, then Work Orders > the work order > Parts tab",
+  "context": "Work order S2-1057 has 4 filters approved and ordered from Napa, cost $5.00, sell price $8.00, so the customer's price is $32.00. Napa delivers and bills 5. Staff type 5, ShopView asks \"Receive more than is on the order?\", and they confirm. Your answer says that on the PO, Ordered stays 4 and Received shows 5. Nothing says what the work order shows: 5 filters at $40.00, or still 4 at $32.00 with one filter that belongs to no job and is not in stock either.",
+  "options": [
+   {
+    "k": "a",
+    "t": "The job takes all 5. Its quantity becomes 5 and its price follows at the unit price: 5 × $8.00 = $40.00. Staff can lower it on the work order before invoicing. On an invoiced or paid job the invoice does not change.",
+    "rec": true,
+    "why": "The shop has paid for 5 for this job, and job parts never go into stock by themselves (S6-R4), so no unit is lost. It also matches Cancel, where the job's quantity and price follow what was received (S5-R6)."
+   },
+   {
+    "k": "b",
+    "t": "The job keeps 4 at $32.00, and the job's cost covers all 5 (5 × $5.00 = $25.00)."
+   },
+   {
+    "k": "c",
+    "t": "The job keeps 4 at $32.00, and the extra filter goes into stock at $5.00."
+   }
+  ],
+  "sources": [
+   "PRD S6-R9 (line 545): \"Saving asks “Receive more than is on the order?”, so staff confirm the quantity the client accepts. Preserve the original ordered quantity in history.\" Nothing about the job",
+   "Question page no. 40 (24 Dec): \"Qty Ordered stays at the original figure, and the extra shows as received.\" PO only",
+   "PRD S6-R4 (line 541): \"Work-order and part-sale lines do not add to inventory bins.\"",
+   "PRD S2-R18 (line 289): \"Staff can’t order more than the line still needs; to buy extra for stock, they add it to the vendor’s inventory PO\". This is about ordering, not receiving"
+  ],
+  "searched": "PRD, answers, comments, tech plan and tests for \"more than ordered\", \"Receive more than is on the order\", \"excess\", \"extra\", \"over-receipt\", \"job's quantity\". The tests for this question use stock POs only, or stop before saving (PR-TP-B-18). No test receives extra units on a job's part and reads the work order.",
+  "tests": [
+   "PR-INV-087",
+   "PR-S6-45",
+   "PR-TP-B-18"
+  ],
+  "size": "big"
+ },
+ {
+  "title": "When staff delete a PO that has a partly received line, what happens to the units of that line that have not arrived?",
+  "story": "Story 5: Delete PO",
+  "where": "Parts > Purchase Orders > a PO > ⋮ > Delete PO",
+  "context": "Work order S2-1057's PO has one Napa line: 10 filters ordered, 6 received on vendor invoice 88290, 4 still to come. Delete PO is offered, because the PO is not fully received. The PRD says received lines stay and \"only the unreceived lines are removed\". This line is neither. A tester cannot tell whether the confirmation counts it in \"[N] unreceived lines will be removed\", whether the 4 go back to Auth To Order, and whether the PO that stays shows Ordered 10 with 4 cancelled, or Ordered 6.",
+  "options": [
+   {
+    "k": "a",
+    "t": "It works like Cancel on that line. The line counts as 1 in the message. The 6 received and their vendor invoice stay, and the PO shows Ordered 10, Received 6, Cancelled 4. The 4 go to Auth To Order for a job (to Receive with Require Ordering Parts off), and just come off a stock PO.",
+    "rec": true,
+    "why": "S5-R23 already says that deleting a partly received line means Cancel, and the design's Delete PO does the same for these lines. PO history then stays complete."
+   },
+   {
+    "k": "b",
+    "t": "The 4 come off Ordered instead of showing as cancelled: the PO shows Ordered 6, Received 6. The 4 go to Auth To Order as in (a)."
+   },
+   {
+    "k": "c",
+    "t": "The line stays as it is, with 4 still to come, and is not counted. Staff use Cancel on it if they want."
+   }
+  ],
+  "sources": [
+   "PRD S5-R14 (line 469): \"Received lines and their vendor invoices stay. Only the unreceived lines are removed\"; its example has only fully received and fully unreceived lines",
+   "PRD S5-R13 (line 468): the confirmation \"says how many unreceived lines will be removed\"; Delete PO \"isn’t shown on a fully received PO\"",
+   "PRD S5-R23 (line 459): \"Deleting a partly received PO line offers Cancel instead of Delete\". This is about one line, not Delete PO",
+   "Design, main prototype: Delete PO counts partly received lines and cancels their remaining units"
+  ],
+  "searched": "PRD, answers, comments, open questions and tests for \"Delete PO\", \"unreceived lines\", \"partly received\", S5-R13, S5-R14, S15-R31. Every Delete PO test uses lines that are fully received or not received at all.",
+  "tests": [
+   "PR-S5-36",
+   "PR-S5-37",
+   "PR-S5-42"
+  ],
+  "size": "big"
+ },
+ {
+  "title": "Once a job is invoiced or paid, can staff still change its part's cost, sell price or vendor on the Tasks Receive tab?",
+  "story": "Story 1: editing on the Receive tab",
+  "where": "Parts > Tasks > Receive tab, on the part's row",
+  "context": "Work order S2-1057 was invoiced for $80.00 while one hose, cost $25.00 and sell price $40.00, was still on order. The hose stays on the Receive tab. There, staff can edit cost and sell price on the row, and a new cost also changes the sell price. If someone types $44.00 as the sell price and saves, the work order's part would no longer match the invoice the customer already has. In Receive Parts, the cost of such a part is read-only and its sell price never changes. The PRD gives no such lock for the row on Tasks; it only locks the part number.",
+  "options": [
+   {
+    "k": "a",
+    "t": "Same locks as Receive Parts. On an invoiced or paid work order, Sell Price is read-only, and so is a cost that is already filled in, with the same note, \"Read-only: its work order is invoiced or paid.\" A missing cost can still be typed. On an invoiced or paid part sale, Cost can be edited and Sell Price is read-only. Vendor can be changed on both until the part is received.",
+    "rec": true,
+    "why": "The same part then follows the same rule on both screens, and the customer's invoice cannot drift away from the job."
+   },
+   {
+    "k": "b",
+    "t": "Cost, Sell Price and Vendor are all read-only on that row once the job is invoiced or paid. Staff change them only while receiving."
+   },
+   {
+    "k": "c",
+    "t": "All three can still be edited on Tasks. The change goes to the job's part, and the issued invoice stays as it is."
+   }
+  ],
+  "sources": [
+   "PRD S1-R43 (line 230): \"On the Receive tab, staff edit a part’s part number, description, vendor, cost and sell price in place … The part number follows the locks in S14-R1. Cost and Sell Price follow S1-R35.\"",
+   "PRD S1-R35 (line 228): only names the permissions, no lock for an invoiced job",
+   "PRD S9-R30 (line 690): \"On an invoiced or paid service work order, a receipt can’t change a part’s filled cost … Receive shows that cost read-only\". This is about the receipt",
+   "PRD S9-R36 (line 691): on an invoiced or paid part sale the cost takes the received cost and \"Its sell prices never change\"",
+   "PRD Story 1 (line 203): the Receive tab lists every ordered part \"whatever the work order’s status\"",
+   "Comment item 29: \"On Receive, a cost edit changes the sell price as Receive Parts does (S9-R1)\", with no exception for an invoiced job"
+  ],
+  "searched": "PRD, answers, comments, tech plan and tests for \"invoiced\", \"paid\", \"read-only\", \"lock\" together with \"Receive tab\", S1-R43, S1-R35. PR-S1-14 proves the part stays on the tab after invoicing; no test edits it there.",
+  "tests": [
+   "PR-S1-14",
+   "PR-S1-97",
+   "PR-F5-1-14"
+  ],
+  "size": "big"
+ },
+ {
+  "title": "In Quick Receive, what does a Sell Price typed on an Inventory row do?",
+  "story": "Story 6: Quick Receive",
+  "where": "Parts > Tasks > Quick Receive (also Parts > Inventory > Quick Receive)",
+  "context": "Staff receive a filter for stock with Quick Receive. They type a cost of $10.00, and the pricing matrix fills in a Sell Price of $15.00. They change it to $18.00 and save. In Quick Receive, every row starts with Destination Inventory and has a Sell Price box staff can change. On Receive Parts, a stock line shows no sell price at all, and a stock part's price always follows the matrix. So after saving, Inventory could show $15.00 or $18.00 for that filter.",
+  "options": [
+   {
+    "k": "a",
+    "t": "Sell Price is only for a job's part. While Destination is Inventory, the box is empty and read-only, and the stock part's price follows the matrix ($15.00), or stays as it is when the part has a Fixed Sell Price.",
+    "rec": true,
+    "why": "It keeps one rule for stock prices on every receiving screen (S9-R32, S6-R29), and nobody types a price that is then ignored."
+   },
+   {
+    "k": "b",
+    "t": "The typed price becomes the stock part's sell price ($18.00), until its price is next worked out from the matrix."
+   },
+   {
+    "k": "c",
+    "t": "The typed price is ignored on an Inventory row: the box can be typed in, and the part still gets the matrix price ($15.00)."
+   }
+  ],
+  "sources": [
+   "PRD S6-R44 (line 525): \"Typing a cost fills in the Sell Price from the pricing matrix … Staff can change it.\" No exception for an Inventory row",
+   "PRD S6-R29 (line 533): \"Inventory lines show no Sell, as today.\" (Receive Parts)",
+   "PRD S9-R32 (line 693): \"The sell price follows the part category’s pricing matrix … with no prompt. A part with a Fixed Sell Price keeps its sell price.\"",
+   "Question page no. 33 (27 Dec): \"Inventory lines never need a sell price.\" Says it is not required, not what a typed one does"
+  ],
+  "searched": "PRD, answers, comments and tests for \"Sell Price\" near \"Inventory\" and \"stock\", and for \"Quick Receive\". PR-S6-71 types 18.00 on an Inventory row but stops before saving; PR-S6-75 leaves it blank.",
+  "tests": [
+   "PR-S6-71",
+   "PR-S6-75"
+  ],
+  "size": "small"
+ },
+ {
+  "title": "On Receive Parts, what happens when a ticked part has Qty Received 0 or empty?",
+  "story": "Story 6: the Receive Parts button",
+  "where": "Parts > Purchase Orders > a PO > Receive",
+  "context": "Napa's PO has a radiator and 2 filters, both ticked when Receive Parts opens. Only the radiator arrived. Instead of unticking the filters, staff type 0 in their Qty Received and enter the invoice number. ShopView could refuse to save until the 0 is fixed, or save the radiator and leave the filters waiting. The PRD lists the greyed-out button's messages in order, and none is about a quantity. Quick Receive has one: \"Quantity must be above 0.\"",
+  "options": [
+   {
+    "k": "a",
+    "t": "The button is disabled with \"Quantity must be above 0.\", after the other messages. Staff untick the part or type a quantity.",
+    "rec": true,
+    "why": "A ticked part with 0 is refused today too, and the words already exist in Quick Receive."
+   },
+   {
+    "k": "b",
+    "t": "A ticked part with 0 or an empty quantity counts as not arrived. The button counts only the others, \"Receive Parts (1)\", and saves them. If no part has a quantity, it shows \"Tick the parts you received.\"",
+    "why": "This is how the design behaves."
+   }
+  ],
+  "sources": [
+   "PRD S6-R38 (line 519): the tooltip \"says the first thing missing, in this order\": tick, invoice number, 100 characters, blocked number, date. Nothing about the quantity; \"N being the ticked lines\"",
+   "Question page no. 33 (27 Dec): \"Quantity must be above 0.\" is listed for Quick Receive only",
+   "Question page no. 32 (27 Dec): a part left unticked \"counts as not arrived\"; a ticked part with 0 is not mentioned",
+   "Design, main prototype: rows with quantity 0 are left out, and with none left the tooltip is \"Tick the parts you received.\""
+  ],
+  "searched": "PRD, answers, comments and tests for \"quantity\" or \"Qty\" with \"0\", \"zero\", \"blank\", \"empty\", \"above 0\", \"not arrived\". The rule for 0 is written for Quick Receive, Add Part, the Inventory tab's order quantity and Edit Vendor Invoice, but not for Receive Parts. No test covers it.",
+  "tests": [],
+  "size": "small"
+ },
+ {
+  "title": "Which bin does stock go into when it is received with Quick Receive and the part has more than one bin?",
+  "story": "Story 6: Quick Receive",
+  "where": "Parts > Tasks > Quick Receive (also Parts > Inventory > Quick Receive)",
+  "context": "Oil filter 332.34 is kept in Bin A (its default bin) and Bin B. Staff receive 4 with Quick Receive for Inventory. On Receive Parts, staff choose the bin for such a part. On the bulk receive page they can't, and the stock goes to the default bin. Quick Receive is \"like Receive Parts\", but its list of fields has no bin.",
+  "options": [
+   {
+    "k": "a",
+    "t": "Staff choose the bin, as on Receive Parts. The choice shows under the row when the part has more than one bin, and starts on the default bin.",
+    "rec": true,
+    "why": "Quick Receive opens \"like Receive Parts\", and it is where stock with no PO arrives, so the bin matters most there."
+   },
+   {
+    "k": "b",
+    "t": "The part's default bin, with no choice, as on the bulk receive page."
+   }
+  ],
+  "sources": [
+   "PRD S6-R4 (line 541): \"When an Inventory part has more than one bin at the active location, staff choose the bin on Receive Parts, not on the bulk receive page.\" Quick Receive is not named",
+   "PRD S6-R43 (line 524): \"Quick Receive opens an empty receive window like Receive Parts\"",
+   "PRD S6-R44 (line 525): the row has \"Part Number, Description, Destination, Cost, Sell Price, Qty and Total\"; no bin",
+   "Question page no. 41 (24 Dec): the default bin, for the bulk page only"
+  ],
+  "searched": "PRD, answers, comments, open questions and tests for \"bin\". Found only Receive Parts and the bulk page (S6-R4, question 41, PRD Review T6). No Quick Receive test mentions a bin.",
+  "tests": [
+   "PR-S6-40"
+  ],
+  "size": "small"
+ },
+ {
+  "title": "Can staff record a phone order that was made on an earlier day, or does \"Phoned in at\" take only a time?",
+  "story": "Story 4: phone orders",
+  "where": "Parts > Purchase Orders > a Draft PO > Phoned in at",
+  "context": "Dana phones Napa on Friday at 4:00 PM and records the order on Monday at 8:15 AM. The field and its examples show only a time. With a time only, the PO would read \"Phoned in at 16:00, recorded 08:15 by Dana Wells\", which looks as if the call came after it was recorded. The PRD wants history to show the real time of the call, but does not say whether the field also takes a date, or whether a time later than now is accepted.",
+  "options": [
+   {
+    "k": "a",
+    "t": "\"Phoned in at\" takes a date and a time. It starts on now, and a moment in the future can't be saved. When the call was on another day, the PO and its history show the date too.",
+    "rec": true,
+    "why": "S4-E1 allows recording a phone order afterwards and wants the real time kept, which a time alone cannot do across days."
+   },
+   {
+    "k": "b",
+    "t": "It takes only a time, and always means today. A call from an earlier day can't be recorded with its real date."
+   }
+  ],
+  "sources": [
+   "PRD S4-E1 (line 427): \"A phone order can be recorded afterwards … Staff enter the time the order was phoned in; history shows both that time and when it was recorded.\"",
+   "PRD S4-R17 (line 415): example \"Phoned in at 09:00, recorded 12:14 by Dana Wells\", no date",
+   "PRD S4-R13 (line 412): \"PO detail shows Vendor, Phoned in at and Order\", no format",
+   "Design, main prototype: a small box with a time only"
+  ],
+  "searched": "PRD, answers, comments, open questions, tech plan and tests for \"phoned in\", \"phone order\", \"future\". The answers cover how such a PO is labelled and how later parts join it, never the date. The tests type 09:00 or one hour ago, on the same day.",
+  "tests": [
+   "PR-S4-12",
+   "PR-S3-50",
+   "PR-S15-16"
+  ],
+  "size": "small"
+ }
+]

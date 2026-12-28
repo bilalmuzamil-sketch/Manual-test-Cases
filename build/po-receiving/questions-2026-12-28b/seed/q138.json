@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "Receive actual quantities in one flow",
+ "title": "Receiving more than was ordered for a job",
+ "stem": "When staff confirm receiving more than was ordered for a job, does the job get the extra units and does the customer pay for them?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The job takes all 5. Its quantity becomes 5 and its price follows at the unit price: 5 × $8.00 = $40.00. Staff can lower it on the work order before invoicing. On an invoiced or paid job the invoice does not change.",
+   "rec": true,
+   "why": "The shop has paid for 5 for this job, and job parts never go into stock by themselves (S6-R4), so no unit is lost. It also matches Cancel, where the job's quantity and price follow what was received (S5-R6)."
+  },
+  {
+   "k": "b",
+   "t": "The job keeps 4 at $32.00, and the job's cost covers all 5 (5 × $5.00 = $25.00).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Work order S2-1057 has 4 filters approved and ordered from Napa, cost $5.00, sell price $8.00, so the customer's price is $32.00. Napa delivers and bills 5. Staff type 5, ShopView asks \"Receive more than is on the order?\", and they confirm. Your answer says that on the PO, Ordered stays 4 and Received shows 5. Nothing says what the work order shows: 5 filters at $40.00, or still 4 at $32.00 with one filter that belongs to no job and is not in stock either.",
+ "where": "In the app: Parts > Purchase Orders > a work order's PO > Receive, then Work Orders > the work order > Parts tab",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 138
+}

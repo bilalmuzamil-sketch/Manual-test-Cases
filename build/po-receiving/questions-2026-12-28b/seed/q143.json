@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Receive actual quantities in one flow",
+ "title": "Sell Price on an Inventory row in Quick Receive",
+ "stem": "In Quick Receive, what does a Sell Price typed on an Inventory row do?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Sell Price is only for a job's part. While Destination is Inventory, the box is empty and read-only, and the stock part's price follows the matrix ($15.00), or stays as it is when the part has a Fixed Sell Price.",
+   "rec": true,
+   "why": "It keeps one rule for stock prices on every receiving screen (S9-R32, S6-R29), and nobody types a price that is then ignored."
+  },
+  {
+   "k": "b",
+   "t": "The typed price becomes the stock part's sell price ($18.00), until its price is next worked out from the matrix.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "The typed price is ignored on an Inventory row: the box can be typed in, and the part still gets the matrix price ($15.00).",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Staff receive a filter for stock with Quick Receive. They type a cost of $10.00, and the pricing matrix fills in a Sell Price of $15.00. They change it to $18.00 and save. In Quick Receive, every row starts with Destination Inventory and has a Sell Price box staff can change. On Receive Parts, a stock line shows no sell price at all, and a stock part's price always follows the matrix. So after saving, Inventory could show $15.00 or $18.00 for that filter.",
+ "where": "In the app: Parts > Tasks > Quick Receive (also Parts > Inventory > Quick Receive)",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 143
+}

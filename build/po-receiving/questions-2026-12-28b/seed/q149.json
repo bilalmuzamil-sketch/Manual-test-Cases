@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Keep QuickBooks bills complete and recoverable",
+ "title": "A vendor invoice after Mark as Exported",
+ "stem": "After staff choose Mark as Exported, does the vendor invoice show Posted, and what happens when they later edit or delete it?",
+ "options": [
+  {
+   "k": "a",
+   "t": "It shows no Posted. ShopView doesn't check QuickBooks or send anything for it, so a later edit or delete changes only ShopView, the blue message doesn't show, and no second bill is made. Staff change the bill in QuickBooks themselves.",
+   "rec": true,
+   "why": "It follows the PRD's words, since ShopView never sent it, and it can't create a second bill in QuickBooks."
+  },
+  {
+   "k": "b",
+   "t": "It shows Posted, because the bill is in QuickBooks. The rest is as in a: later edits and deletes change only ShopView.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "It shows Posted, and Edit Vendor Invoice and Delete Vendor Invoice also tell staff to make the same change in QuickBooks. Please give the words.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Napa vendor invoice 88421 for $120.00 couldn't be sent to QuickBooks. Staff typed the bill into QuickBooks themselves and chose Mark as Exported, so it leaves the report. It is unpaid.\n\nThe PRD shows Posted \"once the vendor invoice has been sent to QuickBooks\" (S13-R62). This one is in QuickBooks, but ShopView didn't send it and can't tell which bill it is. So it is unclear whether the row shows Posted, whether Edit Vendor Invoice says \"Saving sends the updated vendor invoice to QuickBooks.\", and what a later edit or delete does to the bill staff typed.",
+ "where": "In the app: Reports › QB Unexported › Mark as Exported, then Parts › Vendor Invoices",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 149
+}

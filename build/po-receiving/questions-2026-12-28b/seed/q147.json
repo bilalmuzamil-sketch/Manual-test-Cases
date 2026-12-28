@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "Track delivery problems and corrections",
+ "title": "A vendor's credit for a vendor charge, such as a handling fee",
+ "stem": "How do staff record a vendor's credit for a vendor charge, such as a handling fee?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Create Credit has a row for each vendor charge, under its own name, that works like the Freight row: the amount not yet credited is filled in, staff enter quantity 1 and can lower the price, and no part row is needed. A discount's remaining amount is entered as a lower price on a part, freight or charge row.",
+   "rec": true,
+   "why": "Staff handle freight and charges the same way, and the credit goes to the same account as the charge."
+  },
+  {
+   "k": "b",
+   "t": "Vendor charges aren't in Create Credit. Staff lower or remove the charge with Edit Vendor Invoice, which saves a linked credit when the vendor invoice is paid.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "A Napa vendor invoice has parts for $200.00 and a vendor charge called Handling for $15.00. Napa later sends a credit memo for the $15.00.\n\nFor freight, you answered that Create Credit has its own Freight row, filled in with the freight not yet credited. Nothing says the same for vendor charges. The PRD lists only the inventory lines there (S7-R8). It also sends staff to Create Credit for the rest of a vendor discount that would take the invoice below $0.00, and a discount is a vendor charge too.",
+ "where": "In the app: Parts › Vendor Invoices › open the vendor invoice › Create Credit",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 147
+}

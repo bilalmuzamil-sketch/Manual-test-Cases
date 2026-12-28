@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "Receive actual quantities in one flow",
+ "title": "Cancel on a short line inside Receive Parts: when it takes effect",
+ "stem": "When staff choose Cancel on a short line inside Receive Parts, is the rest cancelled right away, or only when the receipt is saved?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Right away. Once staff confirm, the 4 are cancelled and recorded in the PO's History, even if they then close Receive Parts without saving. The 6 typed are not received, so the line shows 4 cancelled and 6 still to come.",
+   "rec": true,
+   "why": "It is the same Cancel, with the same confirmation, as on PO detail and on the Receive tab, where it takes effect at once. The design works this way too."
+  },
+  {
+   "k": "b",
+   "t": "Only when the receipt is saved. Until then the line just shows that 4 will be cancelled. Closing the window or a failed save cancels nothing, and all 10 are still to come.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "PO S2-1057 has 10 filters on order from Napa at $5.00, none received yet. 6 arrive. Staff open Receive Parts, type 6 in Qty Received, choose Cancel on that line for the 4 that will not come, and confirm. The 6 are not saved yet, because Receive Parts (1) has not been clicked. Staff may now close the window with X, or the save may fail. Is the line then 4 cancelled and 6 still to come, or still 10 to come? The PRD says Receive Parts offers Cancel \"for the quantity not received\" (S6-R40) and that Cancel is recorded in the PO's History with who and when (S5-R5). It never says what happens to that Cancel when the receipt itself is not saved. The confirmation also says \"What was received stays\", although nothing has been received yet at that moment.",
+ "where": "In the app: Parts > Purchase Orders > a PO > Receive (also Parts > Tasks > Receive tab > Receive)",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 136
+}

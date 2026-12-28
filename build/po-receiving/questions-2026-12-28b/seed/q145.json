@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "Receive actual quantities in one flow",
+ "title": "Quick Receive when a stock part has more than one bin",
+ "stem": "Which bin does stock go into when it is received with Quick Receive and the part has more than one bin?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Staff choose the bin, as on Receive Parts. The choice shows under the row when the part has more than one bin, and starts on the default bin.",
+   "rec": true,
+   "why": "Quick Receive opens \"like Receive Parts\", and it is where stock with no PO arrives, so the bin matters most there."
+  },
+  {
+   "k": "b",
+   "t": "The part's default bin, with no choice, as on the bulk receive page.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Oil filter 332.34 is kept in Bin A (its default bin) and Bin B. Staff receive 4 with Quick Receive for Inventory. On Receive Parts, staff choose the bin for such a part. On the bulk receive page they can't, and the stock goes to the default bin. Quick Receive is \"like Receive Parts\", but its list of fields has no bin.",
+ "where": "In the app: Parts > Tasks > Quick Receive (also Parts > Inventory > Quick Receive)",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 145
+}

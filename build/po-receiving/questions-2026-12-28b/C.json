@@ -1,0 +1,135 @@
+[
+ {
+  "title": "When staff delete a whole PO, what happens to a part that has only partly arrived?",
+  "story": "Story 5: Correct preparation and resolve actual commitments",
+  "where": "Parts › Purchase Orders › open the PO › ⋮ › Delete PO",
+  "context": "Work order S2-1057 has one placed PO to Napa with two parts. Oil filter: 10 ordered, 6 received on Napa invoice 88200, 4 still to come. Hose: 1 ordered, nothing received. Staff choose Delete PO. The PRD says received lines and their vendor invoices stay and only the unreceived lines are removed (S5-R14), and the confirmation counts the unreceived lines (S5-R13). The oil filter line is neither received nor unreceived. Nothing says whether the 4 filters stop being expected, where they go, or whether the message says 1 line or 2. Deleting that one line on its own is settled: it offers Cancel instead (S5-R23), and Cancel asks if the job still needs the 4 (S5-R6). Delete PO has no such question.",
+  "options": [
+   {
+    "k": "a",
+    "t": "The 6 received filters and invoice 88200 stay. The 4 still to come are cancelled on the PO and go back to Auth To Order (to Receive with Require Ordering Parts off), the same as after Cancel with \"The job still needs these 4\" ticked. For a stock part, the 4 are cancelled and nothing goes back. The message counts the line: \"2 unreceived lines will be removed.\"",
+    "rec": true,
+    "why": "Staff who delete a PO don't expect anything more from it, and Delete PO already sends the job's other missing parts back to Auth To Order. The job doesn't lose 4 filters without anyone being told."
+   },
+   {
+    "k": "b",
+    "t": "The oil filter line stays as it is, with 4 still to come. Only the hose is removed, the message says 1 line, and staff use Cancel for the 4 filters."
+   },
+   {
+    "k": "c",
+    "t": "The 6 received filters stay, the 4 are cancelled, and the job's quantity drops to 6. Nothing goes back to Auth To Order."
+   }
+  ],
+  "sources": [
+   "PRD v146 line 469, S5-R14: \"Received lines and their vendor invoices stay. Only the unreceived lines are removed\". Its example has a fully received radiator and two unreceived filters.",
+   "PRD v146 line 468, S5-R13, and section 8 line 1309: \"[N] unreceived lines will be removed. Received lines and their vendor invoices stay.\"",
+   "PRD v146 line 459, S5-R23: \"Deleting a partly received PO line offers Cancel instead of Delete\". This covers one line, not the whole PO.",
+   "PRD v146 line 458, S5-R6: the tick box \"The job still needs these [N]\" is only on the Cancel confirmation.",
+   "PRD v146 line 481, S5-N4: a cancellation must not \"delete a still-required job need\". It supports option a, but it is about Cancel, not Delete PO.",
+   "ANSWERS.txt line 974 (PRD Review page, answer 18): deleting a partly received part from the job works like Cancel with the box unticked. It covers the job's delete, and it leaves nothing to order, so it points the other way from option a.",
+   "ANSWERS.txt line 1002 (PRD Review page, answer 20) settles only a PO whose invoice lines are all 0."
+  ],
+  "searched": "\"Delete PO\", \"partly received\", \"partial\", \"unreceived line\", \"remaining\", \"still to come\" in the PRD, ANSWERS.txt, the comment of 27 December, OPEN-QUESTIONS.md, the tech plan and all tests. No rule, answer or test has Delete PO on a partly received line.",
+  "tests": [
+   "10006889",
+   "10006895"
+  ],
+  "size": "big"
+ },
+ {
+  "title": "Can staff type a Sell price for a part on a Fixed Line Total line when they receive it?",
+  "story": "Stories 1, 6 and 9: Tasks, Receive Parts and Quick Receive prices",
+  "where": "Parts › Tasks › Receive tab, Receive Parts, and Quick Receive with a work order as the destination",
+  "context": "A work order line has a Fixed Line Total of $250.00 and one part, a sensor. Its sell price is its share of the $250.00. The answers make that price read-only on the Requested tab and say a new cost never replaces it. Nothing says what the Sell box does later. On the Receive tab and in Receive Parts, staff can change Sell and \"the saved value becomes that part's sell price\". Quick Receive goes further: when staff add a sensor to that line, it won't save until they type a Sell Price. If staff type $90.00, the $90.00 can't be the part's price while the part must always show its share of the $250.00.",
+  "options": [
+   {
+    "k": "a",
+    "t": "The Sell box is read-only and shows the part's share on the Receive tab and in Receive Parts, as on the Requested tab. In Quick Receive, no Sell Price is needed for a part on such a line.",
+    "rec": true,
+    "why": "It is the same rule Ammar gave for the Requested tab and the work order. Staff aren't asked for a price that is then ignored."
+   },
+   {
+    "k": "b",
+    "t": "Staff can type a Sell price there, and it is saved as the part's price. The line total stays $250.00."
+   },
+   {
+    "k": "c",
+    "t": "Quick Receive still asks for a Sell Price, but the part shows its share after saving. The box is read-only on the Receive tab and in Receive Parts."
+   }
+  ],
+  "sources": [
+   "ANSWERS.txt line 1396 (PRD Review page, answer 72) and item 27 of the comment: \"The box is read-only on the Requested tab, as on the work order.\" Only the Requested tab is named.",
+   "ANSWERS.txt line 297 (question page, answer 44): \"Each part shows its share of the fixed amount, never a blank and never a matrix or tier price\".",
+   "PRD v146 line 533, S6-R29: \"Staff who can edit the job part can change it; the saved value becomes that part's sell price.\"",
+   "PRD v146 line 230, S1-R43: sell price is edited in place on the Receive tab.",
+   "PRD v146 line 527, S6-R46: \"A work-order or part-sale line also needs a Sell Price, as today.\" The question page's answer 33 (ANSWERS.txt lines 213 to 230) lists its message, with no exception for a Fixed Line Total line."
+  ],
+  "searched": "\"Fixed Line Total\", \"share of the fixed\", \"read-only\" with \"Sell\", \"Quick Receive\" with \"Fixed\" in the PRD, ANSWERS.txt, the comment, OPEN-QUESTIONS.md, the tech plan and all tests. Five tests have a Fixed Line Total line; all of them change the cost or use the Requested tab, none types a Sell price while receiving.",
+  "tests": [],
+  "size": "small"
+ },
+ {
+  "title": "Can staff still choose Not A Separate Vendor Invoice after a part on that vendor invoice was returned or credited?",
+  "story": "Story 13: One vendor invoice for one actual invoice",
+  "where": "Parts › Vendor Invoices › open a vendor invoice held as \"Duplicate invoice number waiting for confirmation\"",
+  "context": "Edmonton receives 4 filters on Napa invoice 123. It is held because Calgary already used that number. Edmonton sends 1 filter back with Create Return on that vendor invoice. Later, staff see it was a duplicate and want Not A Separate Vendor Invoice, which cancels it and takes off the stock it added. That would take off 4 filters although only 3 are left, and the return would point to a cancelled vendor invoice. The rule blocks the action when a job is invoiced or stock was used or sold. It doesn't mention returned or credited parts. Delete Vendor Invoice is blocked by a return or credit, so the message that sends staff to delete it would send them to an action that isn't there.",
+  "options": [
+   {
+    "k": "a",
+    "t": "It is blocked by any linked return or credit, as Delete Vendor Invoice is, with its own message. Please give the words, because \"delete the duplicate vendor invoice\" isn't possible either.",
+    "rec": true,
+    "why": "Both actions take the same stock off. One rule for both avoids taking the returned filter off twice."
+   },
+   {
+    "k": "b",
+    "t": "It is allowed. Only the 3 filters still in stock come off, and the return and its credit stay."
+   },
+   {
+    "k": "c",
+    "t": "It is allowed. All 4 come off, so Total Qty can go below zero, and the return and its credit stay."
+   }
+  ],
+  "sources": [
+   "PRD v146 line 925, S13-N4: blocked \"when any work order or part sale on it is invoiced, or when any stock it added has since been used or sold\".",
+   "Item 48 of the comment and ANSWERS.txt line 1426 (PRD Review page, answer 77) repeat the same reasons: invoiced, used or sold.",
+   "Item 49 of the comment: \"Any linked return or credit blocks Delete Vendor Invoice\". It names only Delete.",
+   "PRD v146 line 601, S7-R19: Create Return and Create Credit are on the page of any original vendor invoice with part lines; a held one isn't excluded.",
+   "Section 8 line 1339, the S13-N4 message: \"Correct the invoice number, or delete the duplicate vendor invoice.\""
+  ],
+  "searched": "\"Not A Separate\", \"used or sold\", \"linked return\", \"return or credit\", \"cancelled\" in the PRD, ANSWERS.txt, the comment, OPEN-QUESTIONS.md, the tech plan and all tests. The tests cover an invoiced job and used stock only.",
+  "tests": [
+   "PR-F5-4-30",
+   "PR-S13-53"
+  ],
+  "size": "small"
+ },
+ {
+  "title": "With Require Ordering Parts off, does \"N Parts Waiting\" count a part that is on no PO?",
+  "story": "Story 12: Open Receive Parts from Waiting On Parts",
+  "where": "Work Orders list and Tech View › Waiting On Parts column",
+  "context": "Require Ordering Parts is off. Work order S2-1057 waits for one hose, and its PO is deleted. By Ammar's answer the hose stays on Tasks' Receive tab, on no PO, until it is received. The job is still waiting for it, but the work order now has no PO. One rule says the column shows \"—\" when the work order has no PO. The later answer says the link covers every part the work order is waiting for.",
+  "options": [
+   {
+    "k": "a",
+    "t": "It shows \"1 Part Waiting\" and opens Receive Parts with the hose. The dash shows only when nothing is waiting.",
+    "rec": true,
+    "why": "The job really is waiting, and Tasks lists the part. A dash would tell the technician that everything is there."
+   },
+   {
+    "k": "b",
+    "t": "It shows \"—\", because the work order has no PO. Staff receive the hose from Tasks or the work order."
+   }
+  ],
+  "sources": [
+   "PRD v146 line 838, S12-R9: \"or “—” when no parts are waiting or the work order has no PO, as today\".",
+   "Item 21 of the comment and ANSWERS.txt line 1031 (PRD Review page, answer 24): \"The link covers every part this work order is waiting for, whichever PO each one is on.\"",
+   "ANSWERS.txt line 143 (question page, answer 22) and item 13 of the comment: the part \"shows on the Receive tab but is on no PO until it is received\". This is new, so \"as today\" can't cover it, and neither answer mentions this column."
+  ],
+  "searched": "\"Parts Waiting\", \"Waiting On Parts\", \"on no PO\", \"has no PO\", \"dash\" in the PRD, ANSWERS.txt, the comment, OPEN-QUESTIONS.md, the tech plan and all tests. The tests check a work order with no PO and no waiting part, and parts on several POs, but not a waiting part on no PO.",
+  "tests": [
+   "10007023",
+   "PR-S12-05"
+  ],
+  "size": "small"
+ }
+]

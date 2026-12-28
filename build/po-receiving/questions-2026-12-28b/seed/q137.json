@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "Receive actual quantities in one flow",
+ "title": "Vendor changed on Receive Parts, but only some units arrived",
+ "stem": "If staff change the vendor on Receive Parts and receive only some of the units, which vendor are the rest on order with?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The 4 stay with Napa. The PO shows Kenworth with Ordered 6 and Received 6, and Napa with Ordered 4 and 4 still to come. Staff can move the 4 later on the Receive tab.",
+   "rec": true,
+   "why": "S6-R37 says only the parts being received move, and the note on the line says \"when received\". ShopView should not assume the order for the rest changed vendor."
+  },
+  {
+   "k": "b",
+   "t": "The 4 move to Kenworth with the 6. The PO shows only Kenworth, with Ordered 10, Received 6 and 4 still to come, and Napa's order on that PO is gone.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Work order S2-1057 has 10 hoses on order from Napa. The parts came from Kenworth instead, so staff choose Kenworth in Vendor on Receive Parts and the line shows \"Moves to Kenworth when received.\" Only 6 arrived, so they type 6 and save. The 6 and the vendor invoice go under Kenworth. The other 4 could still be expected from Napa, or could now be expected from Kenworth. This decides which vendor's group shows them on the Receive tab, what each vendor order shows as Ordered on PO detail, and who gets them on the vendor copy. The PRD says \"The parts being received move to that vendor\" (S6-R37). Your answer about a stock part covers a different case: there, the vendor is changed on the Tasks Receive tab, and the units still to come move.",
+ "where": "In the app: Parts > Purchase Orders > a work order's PO > Receive > Vendor",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 137
+}

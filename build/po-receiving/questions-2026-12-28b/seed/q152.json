@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "Open Receive Parts from Waiting On Parts",
+ "title": "\"N Parts Waiting\" with Require Ordering Parts off",
+ "stem": "With Require Ordering Parts off, does \"N Parts Waiting\" count a part that is on no PO?",
+ "options": [
+  {
+   "k": "a",
+   "t": "It shows \"1 Part Waiting\" and opens Receive Parts with the hose. The dash shows only when nothing is waiting.",
+   "rec": true,
+   "why": "The job really is waiting, and Tasks lists the part. A dash would tell the technician that everything is there."
+  },
+  {
+   "k": "b",
+   "t": "It shows \"—\", because the work order has no PO. Staff receive the hose from Tasks or the work order.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Require Ordering Parts is off. Work order S2-1057 waits for one hose, and its PO is deleted. By your answer the hose stays on Tasks' Receive tab, on no PO, until it is received. The job is still waiting for it, but the work order now has no PO. One rule says the column shows \"—\" when the work order has no PO. The later answer says the link covers every part the work order is waiting for.",
+ "where": "In the app: Work Orders list and Tech View › Waiting On Parts column",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 152
+}

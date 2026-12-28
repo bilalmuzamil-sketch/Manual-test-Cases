@@ -1,0 +1,26 @@
+{
+ "area": "PO and Receiving",
+ "story": "Receive actual quantities in one flow",
+ "title": "A ticked part with quantity 0 or empty on Receive Parts",
+ "stem": "On Receive Parts, what happens when a ticked part has Qty Received 0 or empty?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The button is disabled with \"Quantity must be above 0.\", after the other messages. Staff untick the part or type a quantity.",
+   "rec": true,
+   "why": "The part stays visible until staff decide, and the same words already exist in Quick Receive."
+  },
+  {
+   "k": "b",
+   "t": "A ticked part with 0 or an empty quantity counts as not arrived. The button counts only the others, \"Receive Parts (1)\", and saves them. If no part has a quantity, it shows \"Tick the parts you received.\"",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Napa's PO has a radiator and 2 filters, both ticked when Receive Parts opens. Only the radiator arrived. Instead of unticking the filters, staff type 0 in their Qty Received and enter the invoice number. ShopView could refuse to save until the 0 is fixed, or save the radiator and leave the filters waiting. The PRD lists the greyed-out button's messages in order, and none is about a quantity. Quick Receive has one: \"Quantity must be above 0.\"",
+ "where": "In the app: Parts > Purchase Orders > a PO > Receive",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 144
+}

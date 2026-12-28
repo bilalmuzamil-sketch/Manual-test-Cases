@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Price parts at receipt and complete missing costs",
+ "title": "Sell price of a part on a Fixed Line Total line while receiving",
+ "stem": "Can staff type a Sell price for a part on a Fixed Line Total line when they receive it?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The Sell box is read-only and shows the part's share on the Receive tab and in Receive Parts, as on the Requested tab. In Quick Receive, no Sell Price is needed for a part on such a line.",
+   "rec": true,
+   "why": "It is the same rule you gave for the Requested tab and the work order. Staff aren't asked for a price that is then ignored."
+  },
+  {
+   "k": "b",
+   "t": "Staff can type a Sell price there, and it is saved as the part's price. The line total stays $250.00.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "Quick Receive still asks for a Sell Price, but the part shows its share after saving. The box is read-only on the Receive tab and in Receive Parts.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "A work order line has a Fixed Line Total of $250.00 and one part, a sensor. Its sell price is its share of the $250.00. The answers make that price read-only on the Requested tab and say a new cost never replaces it. Nothing says what the Sell box does later. On the Receive tab and in Receive Parts, staff can change Sell and \"the saved value becomes that part's sell price\". Quick Receive goes further: when staff add a sensor to that line, it won't save until they type a Sell Price. If staff type $90.00, the $90.00 can't be the part's price while the part must always show its share of the $250.00.",
+ "where": "In the app: Parts › Tasks › Receive tab, Receive Parts, and Quick Receive with a work order as the destination",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 150
+}

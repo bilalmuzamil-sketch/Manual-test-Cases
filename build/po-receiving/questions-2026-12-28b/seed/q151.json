@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Keep one vendor invoice across POs",
+ "title": "Not A Separate Vendor Invoice after a return or credit",
+ "stem": "Can staff still choose Not A Separate Vendor Invoice after a part on that vendor invoice was returned or credited?",
+ "options": [
+  {
+   "k": "a",
+   "t": "It is blocked by any linked return or credit, as Delete Vendor Invoice is, with its own message. Please give the words, because \"delete the duplicate vendor invoice\" isn't possible either.",
+   "rec": true,
+   "why": "Both actions take the same stock off. One rule for both avoids taking the returned filter off twice."
+  },
+  {
+   "k": "b",
+   "t": "It is allowed. Only the 3 filters still in stock come off, and the return and its credit stay.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "It is allowed. All 4 come off, so Total Qty can go below zero, and the return and its credit stay.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Edmonton receives 4 filters on Napa invoice 123. It is held because Calgary already used that number. Edmonton sends 1 filter back with Create Return on that vendor invoice. Later, staff see it was a duplicate and want Not A Separate Vendor Invoice, which cancels it and takes off the stock it added. That would take off 4 filters although only 3 are left, and the return would point to a cancelled vendor invoice. The rule blocks the action when a job is invoiced or stock was used or sold. It doesn't mention returned or credited parts. Delete Vendor Invoice is blocked by a return or credit, so the message that sends staff to delete it would send them to an action that isn't there.",
+ "where": "In the app: Parts › Vendor Invoices › open a vendor invoice held as \"Duplicate invoice number waiting for confirmation\"",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 151
+}

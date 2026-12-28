@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Keep QuickBooks bills complete and recoverable",
+ "title": "A vendor credit that can't be sent to QuickBooks",
+ "stem": "When a vendor credit can't be sent to QuickBooks, where do staff see it and try again?",
+ "options": [
+  {
+   "k": "a",
+   "t": "The credit's row on Returns › Credits shows the QB Unexported badge with the reason and Retry, beside its Unapplied or Applied marker. It is also listed on Reports › QB Unexported, with the same rights as for a vendor invoice.",
+   "rec": true,
+   "why": "Staff see the problem where they work with the credit, as they do for a vendor invoice."
+  },
+  {
+   "k": "b",
+   "t": "Only Reports › QB Unexported lists the credit, with the reason and its buttons. Returns › Credits shows nothing.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "The original vendor invoice's row on Vendor Invoices shows the badge, reason and Retry for its credit.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "Staff lower the cost on a paid Napa vendor invoice, 88421, by $12.00. ShopView saves linked credit 88421-C1 and shows \"Correction 88421-C1 saved.\" QuickBooks doesn't accept the credit. Sending these credits is new; today only return credits are sent.\n\nThe PRD says such a failure follows the same rule as a vendor invoice (S17-R1). That rule puts the QB Unexported badge, the reason and Retry in the Status cell on Vendor Invoices (S17-R4). But a credit has no row on Vendor Invoices. It is listed on Returns › Credits, and nothing says that list shows the problem.",
+ "where": "In the app: Parts › Returns › Credits, and Reports › QB Unexported",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 148
+}

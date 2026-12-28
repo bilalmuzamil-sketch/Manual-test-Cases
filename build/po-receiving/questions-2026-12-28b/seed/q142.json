@@ -1,0 +1,32 @@
+{
+ "area": "PO and Receiving",
+ "story": "Enter vendor and carrier freight on Receive",
+ "title": "Freight changed on a saved vendor invoice",
+ "stem": "When staff change the freight on a saved vendor invoice, do the part shares and the job's Freight line change too?",
+ "options": [
+  {
+   "k": "a",
+   "t": "Both follow the change. The $10.00 difference is divided over the same parts in the same proportion, so each share is $10.00 and the job's Freight line goes down to $20.00. An increase works the same way. An invoiced job keeps its Freight line, and Needs Freight Review shows if the vendor's freight is now lower. Freight added to an invoice that had none is not split and not charged to customers.",
+   "rec": true,
+   "why": "The shares always match the vendor's freight, and the customer pays the same whether the vendor invoice was paid before the correction or not."
+  },
+  {
+   "k": "b",
+   "t": "Only the vendor invoice's freight and total change. The shares and the job's Freight line stay as they were first saved, and staff correct the job with Edit Freight.",
+   "rec": false,
+   "why": ""
+  },
+  {
+   "k": "c",
+   "t": "The shares follow the change, but the job's Freight line stays until staff correct it with Edit Freight.",
+   "rec": false,
+   "why": ""
+  }
+ ],
+ "context": "A Napa vendor invoice is saved with $30.00 freight over two parts on work order S2-1057, $15.00 each. Charge freight to customers was ticked, so the job has a Freight line of $30.00. The invoice is unpaid and the job is not invoiced. Staff see that the freight should have been $20.00 and correct it in Edit Vendor Invoice.\n\nYour comment of 27 December says staff correct saved freight there. The PRD says \"An edit doesn't re-split\" (S10-R6), but also that \"the shares add up to the supplier freight cost\" (S10-R7). After this edit both can't be true: the shares still add up to $30.00 and the freight is $20.00. Nothing says whether the customer's Freight line stays at $30.00 or goes down to $20.00.\n\nIt also matters for paid invoices. There the same correction is saved as a linked credit, and a freight credit does come off the job's Freight line (S11-R20).",
+ "where": "In the app: Parts › Vendor Invoices › open the vendor invoice › Edit Vendor Invoice › Freight",
+ "waiting": 0,
+ "pictures": [],
+ "held_cases": [],
+ "n": 142
+}
