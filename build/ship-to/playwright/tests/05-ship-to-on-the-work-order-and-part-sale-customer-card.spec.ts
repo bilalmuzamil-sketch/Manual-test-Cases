@@ -1,4 +1,4 @@
-// Ship To on the work order and part sale Customer card — 37 tests. The written set-up, steps and expected results are in ../cases/05-ship-to-on-the-work-order-and-part-sale-customer-card.json; each sentence is carried out by its step definition in ../steps.
+// Ship To on the work order and part sale Customer card — 45 tests. The written set-up, steps and expected results are in ../cases/05-ship-to-on-the-work-order-and-part-sale-customer-card.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('05-ship-to-on-the-work-order-and-part-sale-customer-card');
 
@@ -30,10 +30,18 @@ test('10005631 · A Declined work order\'s Ship To can still be changed @c100056
 test('10005632 · Part sales Create & Edit alone is enough to change a part sale\'s Ship To @c10005632', tms(C['10005632']), written(C['10005632']));
 test('10005633 · Work orders Create & Edit alone is enough to change a part sale\'s Ship To @c10005633', tms(C['10005633']), written(C['10005633']));
 test('10005634 · On a phone the Customer card\'s Ship To can be picked by tapping @c10005634', tms(C['10005634']), written(C['10005634']));
+test('10006550 · Create Invoice can\'t be used until a Ship To change has saved, then uses it @c10006550', tms(C['10006550']), written(C['10006550']));
+test('10006551 · A discount above the subtotal still invoices the Ship To just picked @c10006551', tms(C['10006551']), written(C['10006551']));
+test('10006552 · The Ship To field can\'t be used while a pick saves, then takes a second pick @c10006552', tms(C['10006552']), written(C['10006552']));
 test('10006555 · Double-clicking a Ship To address makes one change and one log entry @c10006555', tms(C['10006555']), written(C['10006555']));
 test('10006556 · A refused Ship To change keeps the old Ship To and tax without a reload @c10006556', tms(C['10006556']), written(C['10006556']));
+test('10006557 · Edit Address stays open until the edit has saved, then the new address is used @c10006557', tms(C['10006557']), written(C['10006557']));
 test('10007803 · In history mode a Ship To equal to the customer\'s own address is not shown @c10007803', tms(C['10007803']), written(C['10007803']));
+test('10007804 · On a part sale Create Invoice can\'t be used until a Ship To change has saved @c10007804', tms(C['10007804']), written(C['10007804']));
 test('10007808 · Picking a Ship To deleted in another tab is refused and keeps the old one @c10007808', tms(C['10007808']), written(C['10007808']));
+test('10007817 · Create Invoice at the top can\'t be used until a Ship To change has saved @c10007817', tms(C['10007817']), written(C['10007817']));
+test('10007818 · Create Invoice on the lines bar uses the Ship To just picked @c10007818 @alone', tms(C['10007818']), written(C['10007818']));
+test('10007828 · Create invoice in the work order\'s menu uses the Ship To just picked @c10007828 @alone', tms(C['10007828']), written(C['10007828']));
 test('10007830 · In history an older version with no customer address uses the current one @c10007830', tms(C['10007830']), written(C['10007830']));
 test('10007885 · In history an older version shows a Ship To at another place, read-only @c10007885', tms(C['10007885']), written(C['10007885']));
 test('10007891 · A one-off address in another suite is accepted on a work order @c10007891', tms(C['10007891']), written(C['10007891']));

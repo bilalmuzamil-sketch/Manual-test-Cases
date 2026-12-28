@@ -1,4 +1,4 @@
-// Work Order Log and Sales Tax report — 14 tests. The written set-up, steps and expected results are in ../cases/12-work-order-log-and-sales-tax-report.json; each sentence is carried out by its step definition in ../steps.
+// Work Order Log and Sales Tax report — 16 tests. The written set-up, steps and expected results are in ../cases/12-work-order-log-and-sales-tax-report.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('12-work-order-log-and-sales-tax-report');
 
@@ -12,7 +12,9 @@ test('10005756 · The Sales Tax report spells out a US state in Ship To @c100057
 test('10005757 · The Sales Tax report sorts by Ship To both ways @c10005757', tms(C['10005757']), written(C['10005757']));
 test('10005758 · The Sales Tax report export has Ship To after Customer, then Labor Total @c10005758', tms(C['10005758']), written(C['10005758']));
 test('10005759 · The Work Order Log search finds a Ship To changed entry @c10005759', tms(C['10005759']), written(C['10005759']));
+test('10005760 · An earlier invoice\'s credit row on the Sales Tax report has a blank Ship To @c10005760', tms(C['10005760']), written(C['10005760']));
 test('10005896 · A new work order that starts on the default Ship To logs no Ship To change @c10005896', tms(C['10005896']), written(C['10005896']));
+test('10005915 · A credit reversed today on an earlier invoice shows a blank Ship To row @c10005915', tms(C['10005915']), written(C['10005915']));
 test('10006543 · Change Customer to a customer with own tax writes one tax change entry @c10006543', tms(C['10006543']), written(C['10006543']));
 test('10006544 · Change Customer that leaves the Ship To unchanged writes no tax entry @c10006544', tms(C['10006544']), written(C['10006544']));
 test('10006561 · The Sales Tax report search does not find an invoice by its Ship To city @c10006561', tms(C['10006561']), written(C['10006561']));

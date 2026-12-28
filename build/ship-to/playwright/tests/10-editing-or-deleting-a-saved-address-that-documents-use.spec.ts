@@ -1,4 +1,4 @@
-// Editing or deleting a saved address that documents use — 25 tests. The written set-up, steps and expected results are in ../cases/10-editing-or-deleting-a-saved-address-that-documents-use.json; each sentence is carried out by its step definition in ../steps.
+// Editing or deleting a saved address that documents use — 26 tests. The written set-up, steps and expected results are in ../cases/10-editing-or-deleting-a-saved-address-that-documents-use.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('10-editing-or-deleting-a-saved-address-that-documents-use');
 
@@ -25,5 +25,6 @@ test('10007851 · Update All still works with exactly 500 documents @c10007851',
 test('10007883 · A document you can\'t edit is in the first 10 even when it was made last @c10007883', tms(C['10007883']), written(C['10007883']));
 test('10007884 · The update question starts with 10 documents again each time it opens @c10007884', tms(C['10007884']), written(C['10007884']));
 test('10007899 · The 500 limit shows at once from Edit Customer too @c10007899', tms(C['10007899']), written(C['10007899']));
+test('10007900 · Documents you can\'t edit do not count toward the 500 limit @c10007900', tms(C['10007900']), written(C['10007900']));
 test('10007901 · Two addresses saved together each have their own limit of 500 @c10007901', tms(C['10007901']), written(C['10007901']));
 test('10008140 · Update All brings the new tax when the address\'s old tax was deleted @c10008140', tms(C['10008140']), written(C['10008140']));

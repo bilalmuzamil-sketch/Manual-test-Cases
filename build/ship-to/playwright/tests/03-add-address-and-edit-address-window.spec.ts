@@ -1,4 +1,4 @@
-// Add Address and Edit Address window — 48 tests. The written set-up, steps and expected results are in ../cases/03-add-address-and-edit-address-window.json; each sentence is carried out by its step definition in ../steps.
+// Add Address and Edit Address window — 50 tests. The written set-up, steps and expected results are in ../cases/03-add-address-and-edit-address-window.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('03-add-address-and-edit-address-window');
 
@@ -47,6 +47,8 @@ test('10005931 · Add, delete, then rename to the freed Name in Edit Customer al
 test('10007889 · Two suites in the same building can both be saved @c10007889', tms(C['10007889']), written(C['10007889']));
 test('10007890 · The same suite in the same building is refused, however it is typed @c10007890', tms(C['10007890']), written(C['10007890']));
 test('10007893 · An address can\'t be edited onto another saved one, but another suite is fine @c10007893', tms(C['10007893']), written(C['10007893']));
+test('10008132 · Staging - Save clicked right after picking a Google address saves all of it @c10008132', tms(C['10008132']), written(C['10008132']));
+test('10008133 · Staging - Save right after a Google pick in Edit Address never mixes addresses @c10008133', tms(C['10008133']), written(C['10008133']));
 test('10008134 · Staging - A Quebec address picked from Google is saved with its province @c10008134', tms(C['10008134']), written(C['10008134']));
 test('10008135 · A Quebec address typed by hand is saved with its province @c10008135', tms(C['10008135']), written(C['10008135']));
 test('10008139 · Edit Customer shows a message when a deleted address was already gone @c10008139', tms(C['10008139']), written(C['10008139']));

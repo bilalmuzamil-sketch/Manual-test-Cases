@@ -475,6 +475,41 @@
   }
  },
  {
+  "id": "10005906",
+  "item": "371276",
+  "title": "With no customer or location tax the organization's default tax applies",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Work at a location that has no tax of its own. ShopView always asks for a tax, so ask a developer to empty the tax of a spare location; do not edit that location or make part sales there until the developer has put the tax back.",
+   "Have two taxes created for this test: \"ST-S9-15 HST\" at 12% and \"ST-S9-15 GST\" at 5%.",
+   "Make sure the organization-wide default tax is set to \"ST-S9-15 GST\". No screen sets it: ask the same developer, who also puts the old default back after the test.",
+   "Have a customer created for this test, \"ST-S9-15 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-S9-15 Yard\" (915 Gordon Drive, Kelowna, British Columbia V1Y 9H5) with Taxes \"ST-S9-15 HST\".",
+   "Have an Estimate work order for \"ST-S9-15 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S9-15 Yard\" (tax $12.00) (work order ST-S9-15)."
+  ],
+  "steps": [
+   "Open work order ST-S9-15 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick the \"ST-S9-15 Shop\" row (\"This customer\") in the \"Ship To\" field.",
+   "Click the Finance tab."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S9-15 opens."
+   ],
+   "2": [
+    "The Customer card's expanded section shows.",
+    "The \"Ship To\" field reads \"ST-S9-15 Yard\"."
+   ],
+   "3": [
+    "The field reads \"This customer\".",
+    "A success toast reads \"Tax changed back to your usual tax.\" and fades on its own."
+   ],
+   "4": [
+    "The tax is the organization's default \"ST-S9-15 GST\": $5.00 (5% of $100.00), and the total is $105.00 ($100.00 + $5.00)."
+   ]
+  }
+ },
+ {
   "id": "10005907",
   "item": "383937",
   "title": "Picking a Ship To with no tax when the tax does not move shows no toast",

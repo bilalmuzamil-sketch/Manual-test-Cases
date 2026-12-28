@@ -474,6 +474,33 @@
   }
  },
  {
+  "id": "10005698",
+  "item": "371073",
+  "title": "Reopening a paid work order copies its Ship To to the new work order",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a customer created for this test, \"ST-S8-19 Shop\", with two saved Ship To addresses: \"ST-S8-19 Default Yard\" (819 Harvey Avenue, Kelowna, British Columbia V1Y 8C1), its default Ship To, and \"ST-S8-19 Job Site\" (919 Harvey Avenue, Kelowna, British Columbia V1Y 8D1).",
+   "Have a work order for \"ST-S8-19 Shop\" created for this test whose Ship To is \"ST-S8-19 Job Site\", whose status is Complete while its invoice is Paid in full (work order ST-S8-19). Only work orders from before Create Invoice marked work orders Invoiced are like this (Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: \"The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it.\"). New work orders can never reach this state; on a QA site ask a developer to set a paid work order back to Complete keeping its invoice and payment.",
+   "Only a developer can prepare such a work order, and each one can be used once: ask for a new one before you start (the one on the QA site sv13430, S13430-20950, was used on 23 Dec 2026) and use its number in place of the one named here."
+  ],
+  "steps": [
+   "Open work order ST-S8-19.",
+   "On its Lines tab click \"New Line\", type a title (for example \"Added after paid\") and click \"Save & Close\". The app puts the new line on a new work order: open it (Work Orders in the top menu; it is the newest work order of \"ST-S8-19 Shop\" and holds the line you added).",
+   "Expand the Customer card."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-S8-19 opens as Complete."
+   ],
+   "2": [
+    "A new work order opens (work order ST-S8-19-2)."
+   ],
+   "3": [
+    "The \"Ship To\" field reads \"ST-S8-19 Job Site\", not the default."
+   ]
+  }
+ },
+ {
   "id": "10005699",
   "item": "371074",
   "title": "An invoiced work order has no Change Customer until its invoice is reversed",
@@ -549,6 +576,101 @@
    ],
    "5": [
     "The tax is the location's tax at 5%: $5.00 on $100.00, total $105.00, not 9%."
+   ]
+  }
+ },
+ {
+  "id": "10006539",
+  "item": "667266",
+  "title": "Reopening a paid work order whose Ship To tax was deleted falls back quietly",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data', 'View History Logs' and 'App Settings' (to reach Settings → Taxes).",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have a tax created for this test, \"ST-S8-27 Gone\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-S8-27 Shop\", with Taxes on \"Default Tax Settings\", no default Ship To, and a saved Ship To address \"ST-S8-27 Job Site\" (927 Harvey Avenue, Kelowna, British Columbia V1Y 7E8) with Taxes \"ST-S8-27 Gone\".",
+   "Have a work order for \"ST-S8-27 Shop\" created for this test with one line carrying one part sold at $100.00, and no labor, fees or shop supplies, whose Ship To is \"ST-S8-27 Job Site\", whose status is Complete while its invoice is Paid in full (work order ST-S8-27). Only work orders from before Create Invoice marked work orders Invoiced are like this (Chris Ward, Bill To question sheet, question 42, 10 Dec 2026: \"The action exists, but only on old data. Adding a line to a Complete work order whose invoice is Sent or Paid (from before Create Invoice marked work orders Invoiced) creates a new work order, and the Bill To is copied onto it.\"). New work orders can never reach this state; on a QA site ask a developer to set a paid work order back to Complete keeping its invoice and payment.",
+   "The tax \"ST-S8-27 Gone\" was deleted in Settings → Taxes while work order ST-S8-27 was still Paid, before the developer set it to Complete. A paid work order does not block the delete; a Complete one does.",
+   "Only a developer can prepare such a work order, and each one can be used once: ask for a new one before you start (the one on the QA site sv13430, S13430-21557, was used on 23 Dec 2026) and use its number in place of the one named here.",
+   "No other work order or part sale uses \"ST-S8-27 Gone\"."
+  ],
+  "steps": [
+   "Open Settings → Taxes.",
+   "Open work order ST-S8-27.",
+   "On its Lines tab click \"New Line\", type a title (for example \"Added after paid\") and click \"Save & Close\". The app puts the new line on a new work order: open it (Work Orders in the top menu; it is the newest work order of \"ST-S8-27 Shop\" and holds the line you added).",
+   "Expand the Customer card.",
+   "Open the Finance tab.",
+   "Open the Work Order Log from the work order's menu."
+  ],
+  "exp": {
+   "1": [
+    "Taxes opens and \"ST-S8-27 Gone\" is not listed."
+   ],
+   "2": [
+    "Work order ST-S8-27 opens as Complete."
+   ],
+   "3": [
+    "A new work order opens (work order ST-S8-27-2).",
+    "No message about the tax shows: no \"Tax changed\" toast and no other message."
+   ],
+   "4": [
+    "The \"Ship To\" field reads \"ST-S8-27 Job Site\", copied from the paid work order."
+   ],
+   "5": [
+    "The tax is the location's tax at 5%, not \"ST-S8-27 Gone\" at 12%: the tax amount is 5% of the subtotal shown."
+   ],
+   "6": [
+    "The log has only the usual entries of a reopened work order: no tax change entry and no other entry about the deleted tax."
+   ]
+  }
+ },
+ {
+  "id": "10006554",
+  "item": "667288",
+  "title": "Change Customer right after a Ship To change resets the Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit', 'See Financial Data' and access to the Work Order Log (the Roles screen shows no separate switch for it).",
+   "Work at a location whose own tax rate is 5%; below it is called the location's tax.",
+   "Have two taxes created for this test: \"ST-T5 HST\" at 12% and \"ST-T5 PST\" at 7%, each with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-T5 Old\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-T5 Old Yard\" (1805 Water Street, Kelowna, British Columbia V1Y 9P6) with Taxes \"ST-T5 HST\".",
+   "Have a second customer created for this test, \"ST-T5 New\", with Taxes \"ST-T5 PST\", no default Ship To and no saved Ship To addresses.",
+   "Have an Estimate work order for \"ST-T5 Old\" created for this test with one line carrying one part sold at $100.00, and no labor, fees, discounts or shop supplies, whose Ship To reads \"This customer\" (work order ST-T5).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-T5 (type its number in the search box at the top of the page and click its row in the results).",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-T5 Old Yard\" in the \"Ship To\" field.",
+   "Straight away, before the Ship To change finishes saving, click \"Change Customer\" (the two arrows at the top right of the Customer card).",
+   "Pick \"ST-T5 New\".",
+   "Click \"Update Customer\".",
+   "Click the Finance tab.",
+   "Click the three dots at the top right of the work order (on its Lines tab), then \"Audit Log\" (the \"Work Order Log\" window opens)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-T5 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-T5 Old Yard\"."
+   ],
+   "4": [
+    "The Change Customer window opens."
+   ],
+   "5": [
+    "\"ST-T5 New\" is picked."
+   ],
+   "6": [
+    "The customer reads \"ST-T5 New\" and the \"Ship To\" field reads \"This customer\": the Ship To reset to the new customer, who has no default."
+   ],
+   "7": [
+    "The tax is \"ST-T5 PST\": $7.00 on $100.00, total $107.00. It is not \"ST-T5 HST\"."
+   ],
+   "8": [
+    "A \"Ship To changed\" entry reads \"This customer → ST-T5 Old Yard · 1805 Water Street · Kelowna, British Columbia V1Y 9P6\".",
+    "A later \"Ship To changed\" entry reads \"ST-T5 Old Yard · 1805 Water Street · Kelowna, British Columbia V1Y 9P6 → This customer\", with the customer change entry."
    ]
   }
  },

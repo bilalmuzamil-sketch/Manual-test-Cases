@@ -1,4 +1,4 @@
-// The Ship To list and copying another customer's address — 30 tests. The written set-up, steps and expected results are in ../cases/06-the-ship-to-list-and-copying-another-customer-address.json; each sentence is carried out by its step definition in ../steps.
+// The Ship To list and copying another customer's address — 31 tests. The written set-up, steps and expected results are in ../cases/06-the-ship-to-list-and-copying-another-customer-address.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('06-the-ship-to-list-and-copying-another-customer-address');
 
@@ -23,6 +23,7 @@ test('10005653 · Escape closes the suggestions, not the Add Address window @c10
 test('10005654 · Another customer\'s address at this customer\'s own place is not suggested @c10005654', tms(C['10005654']), written(C['10005654']));
 test('10005655 · A customer whose main address has no postal code is not suggested @c10005655', tms(C['10005655']), written(C['10005655']));
 test('10005657 · Without Work orders Create & Edit a copied address brings no tax @c10005657', tms(C['10005657']), written(C['10005657']));
+test('10005659 · Another organization\'s customers are never suggested @c10005659', tms(C['10005659']), written(C['10005659']));
 test('10005660 · A saved address with no tax shows its city line in the list @c10005660', tms(C['10005660']), written(C['10005660']));
 test('10005800 · A deleted customer\'s saved addresses are never suggested @c10005800', tms(C['10005800']), written(C['10005800']));
 test('10005656 · A main address with a region outside its country\'s list is not suggested @c10005656', tms(C['10005656']), written(C['10005656']));

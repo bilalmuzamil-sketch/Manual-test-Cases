@@ -926,6 +926,41 @@
   }
  },
  {
+  "id": "10005659",
+  "item": "371245",
+  "title": "Another organization's customers are never suggested",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a second organization you can sign in to, with a customer named \"ST-S6-24 Wexmoral Other Org\" that has a full address.",
+   "In the organization under test, have a customer created for this test, \"ST-S6-24 Shop\", in Canada, and another customer \"ST-S6-24 Wexmoral Fleet\" with a full address."
+  ],
+  "steps": [
+   "In the organization under test, open the customer page of \"ST-S6-24 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"wexmor\" in Name and wait a moment."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens."
+   ],
+   "5": [
+    "\"ST-S6-24 Wexmoral Fleet\" is suggested.",
+    "\"ST-S6-24 Wexmoral Other Org\" is not suggested."
+   ]
+  }
+ },
+ {
   "id": "10005660",
   "item": "371246",
   "title": "A saved address with no tax shows its city line in the list",

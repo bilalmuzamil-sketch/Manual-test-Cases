@@ -1,4 +1,4 @@
-// Ship To in New Customer and Edit Customer — 27 tests. The written set-up, steps and expected results are in ../cases/01-ship-to-in-new-customer-and-edit-customer.json; each sentence is carried out by its step definition in ../steps.
+// Ship To in New Customer and Edit Customer — 28 tests. The written set-up, steps and expected results are in ../cases/01-ship-to-in-new-customer-and-edit-customer.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('01-ship-to-in-new-customer-and-edit-customer');
 
@@ -29,3 +29,4 @@ test('10005902 · New Customer from New Work Order hides Ship To without Custome
 test('10005903 · New Customer from a new part sale hides Ship To without Customers access @c10005903', tms(C['10005903']), written(C['10005903']));
 test('10007809 · The browser\'s Back button closes Edit Customer, as in every window today @c10007809', tms(C['10007809']), written(C['10007809']));
 test('10007810 · The browser\'s Back button closes New Work Order, as in every window today @c10007810', tms(C['10007810']), written(C['10007810']));
+test('10007812 · Edit Customer asks before closing after a change made right as it opens @c10007812', tms(C['10007812']), written(C['10007812']));

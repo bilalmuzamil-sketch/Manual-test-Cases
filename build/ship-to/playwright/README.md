@@ -1,6 +1,6 @@
 # Ship To: automated tests for Staging
 
-355 tests of the Ship To feature, one per manual test, each named with its case number (`10005730 · A long Ship To banner …`).
+381 tests of the Ship To feature, one per manual test, each named with its case number (`10005730 · A long Ship To banner …`).
 Manual tests: https://tms.shopview.com/runs/70 · Status page: https://claude.ai/artifact/52j1tUzkUM7ug4M6yp6tUR
 
 ## Start (once per computer)
@@ -52,7 +52,18 @@ No test is repeated: a pass is a pass at the first try.
 
 This folder is made by `../handover-src/make_handover.py` from `../e2e` and `../../bill-to/e2e/fixtures`. Change it there, not here.
 
+## Records that must stay on Staging
+
+Two tests use a record that was made once and stays there. Please do not delete or change them:
+
+- the location **ZZAUTOTEST No Tax Location**, which has no tax on purpose (test 10005906);
+- the customer of the second company **ZZAUTOTEST Second Org** (test 10005659; nobody has to sign in there).
+
+Two tests (10005760 and 10005915) are skipped on the first day of a month: they work with a payment dated yesterday, and the report shows a payment of another month differently.
+
+If ShopView itself ends the sign-in while a test is going (for example because somebody changed the rights of the Admin user), that one test signs in again and starts over once; the log says `SIGN-IN ENDED`. Any other failure stays a failure at the first try.
+
 ## Left out (still run by hand)
 
-Design, QuickBooks, customer portal, release-day tests, tests that needed values saved before the release or a developer's help, tests that need a
-special connection setting (offline, slowed, a made-up server failure), tests that depend on a click within a split second, and a few that are better by hand.
+Design, QuickBooks, customer portal, release-day tests, tests that needed values saved before the release, and tests that need a special connection
+setting (offline, slowed, or a made-up server failure).

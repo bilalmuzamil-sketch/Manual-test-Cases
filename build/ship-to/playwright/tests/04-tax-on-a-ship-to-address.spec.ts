@@ -1,4 +1,4 @@
-// Tax on a Ship To address — 19 tests. The written set-up, steps and expected results are in ../cases/04-tax-on-a-ship-to-address.json; each sentence is carried out by its step definition in ../steps.
+// Tax on a Ship To address — 21 tests. The written set-up, steps and expected results are in ../cases/04-tax-on-a-ship-to-address.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('04-tax-on-a-ship-to-address');
 
@@ -21,3 +21,5 @@ test('10007896 · A tax picked before typing the address stays, and the hint sho
 test('10007913 · The Used before line shows when it names another tax than the one filled in @c10007913', tms(C['10007913']), written(C['10007913']));
 test('10007914 · The Used before line goes away when you pick the tax it names @c10007914', tms(C['10007914']), written(C['10007914']));
 test('10007915 · Edit Address hides the Used before line while its own tax is the one named @c10007915', tms(C['10007915']), written(C['10007915']));
+test('10008136 · A pre-selected tax stays when Save follows a postal code in small letters @c10008136', tms(C['10008136']), written(C['10008136']));
+test('10008137 · A tax picked by hand stays when Save follows a postal code in small letters @c10008137', tms(C['10008137']), written(C['10008137']));

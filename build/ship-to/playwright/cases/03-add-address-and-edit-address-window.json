@@ -2405,6 +2405,117 @@
   }
  },
  {
+  "id": "10008132",
+  "item": "786612",
+  "title": "Staging - Save clicked right after picking a Google address saves all of it",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Use staging: Google address suggestions do not open on the QA sites.",
+   "Have a customer created for this test, \"ST-SM-6 Shop\", in Canada, with no saved Ship To addresses.",
+   "This test needs quick hands: do the step marked \"straight away\" without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-6 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "Type \"ST-SM-6 Yard\" in Name.",
+   "Type \"100 Queen Street West, Toronto\" in Address 1.",
+   "Pick the first suggestion in Toronto.",
+   "Straight away, before the fields fill, click \"Save\" in the Add Address window.",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-6 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Add Address\" window opens."
+   ],
+   "5": [
+    "Name shows \"ST-SM-6 Yard\"."
+   ],
+   "6": [
+    "Address suggestions open under Address 1."
+   ],
+   "7": [
+    "The suggestion is picked."
+   ],
+   "8": [
+    "The window closes once the address has loaded.",
+    "If the window stays open instead, nothing was saved yet: check that Address 1, City, State/Province and ZIP/Postal Code are all filled, then click \"Save\" again."
+   ],
+   "9": [
+    "Address 1 reads \"100 Queen Street West\" (Google may shorten the words), City \"Toronto\", State/Province \"Ontario\" and Country \"Canada\".",
+    "ZIP/Postal Code is filled with a Toronto code (it starts with M5).",
+    "No field is empty and Address 1 is not the text you typed with \"Toronto\" in it."
+   ]
+  }
+ },
+ {
+  "id": "10008133",
+  "item": "786613",
+  "title": "Staging - Save right after a Google pick in Edit Address never mixes addresses",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Use staging: Google address suggestions do not open on the QA sites.",
+   "Have a customer created for this test, \"ST-SM-7 Shop\", in Canada, with a saved Ship To address \"ST-SM-7 Yard\" at 5307 Bernard Avenue, Kelowna, British Columbia V1Y 6S7, used by no work order or part sale.",
+   "This test needs quick hands: do the step marked \"straight away\" without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-SM-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"ST-SM-7 Yard\".",
+   "Replace Address 1 with \"100 Queen Street West, Toronto\".",
+   "Pick the first suggestion in Toronto.",
+   "Straight away, before the other fields change, click \"Save\" in the Edit Address window.",
+   "Click \"Save\" in the Edit Customer window.",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field, then the edit icon of \"ST-SM-7 Yard\"."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The \"Edit Address\" window opens with City \"Kelowna\", State/Province \"British Columbia\" and ZIP/Postal Code \"V1Y 6S7\"."
+   ],
+   "5": [
+    "Address suggestions open under Address 1."
+   ],
+   "6": [
+    "The suggestion is picked."
+   ],
+   "7": [
+    "The window closes once the address has loaded.",
+    "If the window stays open instead, nothing was saved yet: check that City, State/Province and ZIP/Postal Code are Toronto's, then click \"Save\" again."
+   ],
+   "8": [
+    "The Edit Customer window closes."
+   ],
+   "9": [
+    "The Edit Customer window opens."
+   ],
+   "10": [
+    "City reads \"Toronto\", State/Province \"Ontario\" and ZIP/Postal Code a Toronto code (it starts with M5).",
+    "The new street is never saved with \"Kelowna\", \"British Columbia\" or \"V1Y 6S7\"."
+   ]
+  }
+ },
+ {
   "id": "10008134",
   "item": "786614",
   "title": "Staging - A Quebec address picked from Google is saved with its province",

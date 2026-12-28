@@ -1,4 +1,4 @@
-// Which Ship To a new document starts with — 23 tests. The written set-up, steps and expected results are in ../cases/08-which-ship-to-a-new-document-starts-with.json; each sentence is carried out by its step definition in ../steps.
+// Which Ship To a new document starts with — 26 tests. The written set-up, steps and expected results are in ../cases/08-which-ship-to-a-new-document-starts-with.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('08-which-ship-to-a-new-document-starts-with');
 
@@ -19,8 +19,11 @@ test('10005694 · Changing only the contact keeps the Ship To and its tax @c1000
 test('10005695 · Change Customer on a part sale moved to Counter Sale resets to This customer @c10005695', tms(C['10005695']), written(C['10005695']));
 test('10005696 · Splitting a work order copies its Ship To and tax to the new one @c10005696', tms(C['10005696']), written(C['10005696']));
 test('10005697 · Splitting a part sale copies its Ship To to the new part sale @c10005697', tms(C['10005697']), written(C['10005697']));
+test('10005698 · Reopening a paid work order copies its Ship To to the new work order @c10005698', tms(C['10005698']), written(C['10005698']));
 test('10005699 · An invoiced work order has no Change Customer until its invoice is reversed @c10005699', tms(C['10005699']), written(C['10005699']));
 test('10005700 · A default whose tax was deleted brings no tax @c10005700', tms(C['10005700']), written(C['10005700']));
+test('10006539 · Reopening a paid work order whose Ship To tax was deleted falls back quietly @c10006539', tms(C['10006539']), written(C['10006539']));
+test('10006554 · Change Customer right after a Ship To change resets the Ship To @c10006554', tms(C['10006554']), written(C['10006554']));
 test('10006560 · Splitting a work order with a hand-picked tax gives the new one the Ship To tax @c10006560', tms(C['10006560']), written(C['10006560']));
 test('10007904 · An invoiced part sale has no Change Customer @c10007904', tms(C['10007904']), written(C['10007904']));
 test('10008131 · Change Customer to a default Ship To whose tax was deleted uses the usual tax @c10008131', tms(C['10008131']), written(C['10008131']));

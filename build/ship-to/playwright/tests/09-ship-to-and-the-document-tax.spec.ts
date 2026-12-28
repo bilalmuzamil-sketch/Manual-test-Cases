@@ -1,4 +1,4 @@
-// Ship To and the document's tax — 33 tests. The written set-up, steps and expected results are in ../cases/09-ship-to-and-the-document-tax.json; each sentence is carried out by its step definition in ../steps.
+// Ship To and the document's tax — 34 tests. The written set-up, steps and expected results are in ../cases/09-ship-to-and-the-document-tax.json; each sentence is carried out by its step definition in ../steps.
 import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
 const C = cases('09-ship-to-and-the-document-tax');
 
@@ -15,6 +15,7 @@ test('10005711 · A part sale takes the tax of a Ship To picked by hand @c100057
 test('10005712 · A Ship To tax rounds to the cent the same way as a hand-set tax @c10005712', tms(C['10005712']), written(C['10005712']));
 test('10005713 · Switching to a Ship To with no tax brings back the location tax @c10005713', tms(C['10005713']), written(C['10005713']));
 test('10005892 · Switching to a Ship To with no tax brings back the customer\'s own tax @c10005892', tms(C['10005892']), written(C['10005892']));
+test('10005906 · With no customer or location tax the organization\'s default tax applies @c10005906 @alone', tms(C['10005906']), written(C['10005906']));
 test('10005907 · Picking a Ship To with no tax when the tax does not move shows no toast @c10005907', tms(C['10005907']), written(C['10005907']));
 test('10005916 · Picking a Ship To with the document\'s own tax shows no tax toast @c10005916', tms(C['10005916']), written(C['10005916']));
 test('10005917 · Going back to This customer from a Ship To with no tax shows no toast @c10005917', tms(C['10005917']), written(C['10005917']));

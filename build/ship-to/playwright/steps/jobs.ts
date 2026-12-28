@@ -6,8 +6,8 @@ import { addPart } from '../fixtures/parts.js';
 import { settleAfterCreateInvoice, clickCreateInvoice, counterSale } from '../fixtures/ui.js';
 import { X, pre, shipOn, custId, findTax, finals } from './engine.js';
 const Q = '["“]([^"”]+)["”]'; const ok = (r: any, w: string) => { if (r.status >= 300) throw new Error(`${w}: ${r.status} ${JSON.stringify(r.j).slice(0, 250)}`); return r; };
-let labourType = '';
-async function lt(s: any) { if (labourType) return labourType; const d = (await H.call(s, '/api/labour-types')).j?.data; const a = Array.isArray(d) ? d : d?.collection ?? []; labourType = a[0]?.id || 'a2296198-4fdd-4e99-8829-a3bef455939a'; return labourType; }
+const labourTypes: Record<string, string> = {}; /* each location has its own (28 Dec 2026: a test at another location got the first one's) */
+async function lt(s: any) { const at = process.env.BT_WORKPLACE_ID || ''; if (labourTypes[at]) return labourTypes[at]; const d = (await H.call(s, '/api/labour-types')).j?.data; const a = Array.isArray(d) ? d : d?.collection ?? []; return (labourTypes[at] = a[0]?.id || 'a2296198-4fdd-4e99-8829-a3bef455939a'); }
 /** An ordinary line (no labor time) carrying one part at a fixed sell price. */
 export async function partLine(x: X, id: string, price: number, name = 'Part line', o: { labor?: number; status?: string } = {}) {
   const n0 = ((await H.call(x.s, '/api/work-orders/lines/' + id)).j?.data?.collection || []).map((l: any) => l.line_id);
@@ -30,7 +30,7 @@ export async function buildJob(x: X, t: string, co: string, alias: string, ps: b
   const ht = t.match(/tax was (?:then )?changed by hand to ["“]([^"”]+)["”]/); if (ht) await handTax(x, j, ht[1]); const dep = t.match(/with a \$([\d.]+) deposit taken/); if (dep) await A.deposit(x.s, w.id, +dep[1]); const ctn = t.match(/contact ["“]([^"”]+)["”]/); if (ctn) await setContact(x, w.id, co, ctn[1]);
   if (/whose one line is Approved|in Approved status/.test(t)) { if (!price) await partLine(x, w.id, 100); ok(await H.call(x.s, '/api/work-orders/change-status', { id: w.id, status: 'approved' }), 'approve'); const L = (await H.call(x.s, '/api/work-orders/lines/' + w.id)).j?.data?.collection || []; for (const l of L) await H.call(x.s, '/api/work-orders/lines/change-story', { line_id: l.line_id, tech_story: 'Done as asked', work_order_id: w.id }); }
   if (/in Declined status/.test(t)) ok(await H.call(x.s, '/api/work-orders/change-status', { id: w.id, status: 'declined' }), 'decline');
-  if (comp && !/complete/i.test(String((await A.view(x.s, w.id)).status))) await complete(x, w.id); if (inv) { await invoiceUI(x, j); if (/paid in full|, paid/.test(t)) await A.payFull(x.s, w.id); else if (x.c.steps.some((l) => /Sales Tax Collected/.test(l))) { await A.payFull(x.s, w.id); x.notes.push('NOT IN THE TEST: paid, because Sales Tax Collected lists only paid and partially paid invoices'); } }
+  if (comp && !/complete/i.test(String((await A.view(x.s, w.id)).status))) await complete(x, w.id); if (inv) { await invoiceUI(x, j); if (/paid in full|, paid/.test(t)) await A.payFull(x.s, w.id); else if (!x.vars.noPay && x.c.steps.some((l) => /Sales Tax Collected/.test(l))) { await A.payFull(x.s, w.id); x.notes.push('NOT IN THE TEST: paid, because Sales Tax Collected lists only paid and partially paid invoices'); } }
   return j; }
 const alias = (t: string) => t.match(/\((?:work order|part sale) (ST-[\w-]+)\)/)?.[1];
 pre(new RegExp(`^Have an? (?:second )?(?:Estimate |open |No Charge |In Progress |Estimate |Paid )?(work order|part sale) for (?:${Q}|the Counter Sale customer|that customer)`), async (x, m) => { const a = alias(m.input!); if (!a) throw new Error('no alias'); const left = unread(m.input!); if (left) throw new Error('precondition words not read: ' + left); const co = m[2] ? await custId(x, m[2]) : /Counter Sale/.test(m.input!) ? (await counterSale(x.s)).id : x.custs[x.lastC].id; await buildJob(x, m.input!, co, a, m[1] === 'part sale'); });

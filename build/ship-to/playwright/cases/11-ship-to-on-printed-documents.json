@@ -1,5 +1,33 @@
 [
  {
+  "id": "10005727",
+  "item": "371101",
+  "title": "A modern invoice prints Bill To, Ship To and Remit Payment To boxes",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is off in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure the location you work at has another location picked in its \"Remit To\" field, not \"To this address\": click your location name and initials at the top right, then Settings, then Locations in the left menu, then the edit icon at the right of that location. Only then do printed documents show \"Remit Payment To\".",
+   "Have a customer created for this test, \"ST-S11-1 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-1 Shop\" has a saved Ship To address \"ST-S11-1 Yard\" at 1101 Water Street, Address 2 \"Gate 4\", Kelowna, British Columbia V1Y 1Z2, Contact Phone 250-555-0111.",
+   "Have a work order for \"ST-S11-1 Shop\" created for this test that bills itself, whose Ship To is \"ST-S11-1 Yard\", invoiced (work order ST-S11-1)."
+  ],
+  "steps": [
+   "Open work order ST-S11-1's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The address row holds three separate boxes, left to right: Bill To, Ship To, Remit Payment To; Bill To and Remit Payment To are no longer one joined box.",
+    "The Ship To box is headed \"Ship To\" and is a white box with rounded corners and a thin gray border, like the Bill To box.",
+    "The Ship To box prints, one per line: \"ST-S11-1 Yard\", \"1101 Water Street\", \"Gate 4\", the city line with \"Kelowna\", the province and \"V1Y 1Z2\", then \"250-555-0111\" in the app's phone format.",
+    "The city line either fits on one line as \"Kelowna, British Columbia V1Y 1Z2\" or breaks after \"Kelowna,\"; \"British Columbia V1Y 1Z2\" always stays together on one line and \"V1Y 1Z2\" is never split across two lines."
+   ]
+  }
+ },
+ {
   "id": "10005728",
   "item": "371102",
   "title": "The Ship To box leaves out an empty Address 2 and phone",
@@ -73,6 +101,41 @@
    ],
    "2": [
     "The Ship To banner under the address row wraps onto a second line and shows the whole name, street, city line and phone, with nothing cut off and no overlap with the table below."
+   ]
+  }
+ },
+ {
+  "id": "10005731",
+  "item": "371105",
+  "title": "A legacy invoice adds Ship To in the middle without moving other blocks",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Make sure the switch \"Legacy invoice layout\" is on in Settings → Invoice tab (it applies to the whole organization).",
+   "Make sure the location you work at has another location picked in its \"Remit To\" field, not \"To this address\": click your location name and initials at the top right, then Settings, then Locations in the left menu, then the edit icon at the right of that location. Only then do printed documents show \"Remit Payment To\".",
+   "Have a customer created for this test, \"ST-S11-5 Shop\", whose own address is 1100 Ellis Street, Kelowna, British Columbia V1Y 1Z1, Canada.",
+   "\"ST-S11-5 Shop\" has a saved Ship To address \"ST-S11-5 Yard\" at 1105 Water Street, Kelowna, British Columbia V1Y 1Z6.",
+   "Have a work order for \"ST-S11-5 Shop\" created for this test that bills itself, whose Ship To is \"ST-S11-5 Yard\", invoiced (work order ST-S11-5).",
+   "Have a second work order for \"ST-S11-5 Shop\" created for this test with Ship To \"This customer\", invoiced (work order ST-S11-5-2), to compare the blocks."
+  ],
+  "steps": [
+   "Open work order ST-S11-5-2's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab.",
+   "Open work order ST-S11-5's Finance tab (type its number in the search box at the top of the page and click its row in the results, then click the Finance tab).",
+   "Click the print icon (\"Print\") on the Finance tab; the PDF opens in a new tab."
+  ],
+  "exp": {
+   "1": [
+    "The invoice shows."
+   ],
+   "2": [
+    "The address row has the customer's block on the left and Remit Payment To on the right, with no Ship To."
+   ],
+   "3": [
+    "The invoice shows."
+   ],
+   "4": [
+    "A Ship To block with \"ST-S11-5 Yard\" sits in the middle of the row, its text centered.",
+    "The left and right blocks print in the same places, with the same headings and text as on work order ST-S11-5-2's invoice."
    ]
   }
  },
@@ -725,6 +788,41 @@
     "No \"Ship To\" row prints.",
     "Every label in the printout's header (such as \"Customer:\" and \"Company:\") stays on one line.",
     "The long customer name and the long address wrap beside their label, under themselves, with nothing cut off."
+   ]
+  }
+ },
+ {
+  "id": "10006553",
+  "item": "667289",
+  "title": "Print Work Order can't be used until a Ship To change has saved",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-T4 Shop\", whose own address is 104 Bernard Avenue, Kelowna, British Columbia V1Y 6N1, with a saved Ship To address \"ST-T4 Yard\" at 1804 Water Street, Kelowna, British Columbia V1Y 9P5.",
+   "Have an Estimate work order for \"ST-T4 Shop\" created for this test whose Ship To reads \"This customer\" (work order ST-T4).",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open work order ST-T4 (type its number in the search box at the top of the page and click its row in the results). If a \"New Line\" window opens by itself, close it with its X.",
+   "Look at the Customer card at the left of the page (on a computer it is already open).",
+   "Pick \"ST-T4 Yard\" in the \"Ship To\" field.",
+   "Straight away, before the Ship To change finishes saving, click the three dots at the top right of the work order (on its Lines tab).",
+   "When \"Print Work Order\" can be used, click it."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-T4 opens."
+   ],
+   "2": [
+    "The \"Ship To\" field reads \"This customer\"."
+   ],
+   "3": [
+    "The field reads \"ST-T4 Yard\"."
+   ],
+   "4": [
+    "While the change is saving, \"Print Work Order\" can't be used. If the change had already finished saving, it can be used; go on to step 5."
+   ],
+   "5": [
+    "The printout shows a \"Ship To\" row after Company with the address of \"ST-T4 Yard\" on one line: 1804 Water Street, Kelowna, British Columbia V1Y 9P5."
    ]
   }
  },

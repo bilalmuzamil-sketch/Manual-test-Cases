@@ -1072,5 +1072,36 @@
     "The New Work Order window closes and the page you were on before the work order list opens."
    ]
   }
+ },
+ {
+  "id": "10007812",
+  "item": "697857",
+  "title": "Edit Customer asks before closing after a change made right as it opens",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-TP-10 Shop\".",
+   "This test needs quick hands: do the steps marked \"straight away\" one after the other without pausing, within about a second."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-TP-10 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Straight away, as soon as the window shows, type \" Test\" at the end of the customer's name.",
+   "Click the close X of the Edit Customer window."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The name reads \"ST-TP-10 Shop Test\"."
+   ],
+   "4": [
+    "The \"Confirmation\" window asks \"Are you sure you want to close this dialog?\": the change made as the window opened counts as a change.",
+    "Edit Customer does not close at once."
+   ]
+  }
  }
 ]

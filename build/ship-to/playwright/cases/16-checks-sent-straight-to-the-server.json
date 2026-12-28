@@ -20,6 +20,36 @@
   }
  },
  {
+  "id": "10005594",
+  "item": "396652",
+  "title": "An address saved before the checks opens with State/Province empty",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer with a saved Ship To address named \"Old Canada Texas\" whose Country is Canada and whose State/Province is Texas. A developer must put it there, because ShopView refuses to save such an address.",
+   "Do not save this address with a new State/Province: it cannot be made again on the screen."
+  ],
+  "steps": [
+   "Open that customer's page (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click the edit icon of \"Old Canada Texas\", then click \"Save\" in the Edit Address window without picking a State/Province."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens with \"Old Canada Texas\" listed."
+   ],
+   "4": [
+    "State/Province is empty and must be picked again before Save."
+   ]
+  }
+ },
+ {
   "id": "10005595",
   "item": "396653",
   "title": "An address saved without a country opens in Canada or United States",
@@ -170,6 +200,29 @@
    ],
    "6": [
     "The list still shows only the customer row and \"ST-S7-18 Yard\": no address was added."
+   ]
+  }
+ },
+ {
+  "id": "10007825",
+  "item": "712485",
+  "title": "Continue in the discount window waits for a Ship To change still saving",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View', 'Work orders → Create & Edit', 'Invoicing & payments → View', 'Invoicing & payments → Create & Edit' and 'See Financial Data'.",
+   "Have a tax created for this test, \"ST-V35-9 HST\" at 12%, with Tax Labor, Tax Parts and Tax Shop Supplies all on.",
+   "Have a customer created for this test, \"ST-V35-9 Shop\", with Taxes on \"Default Tax Settings\" and a saved Ship To address \"ST-V35-9 Yard\" (3509 Water Street, Kelowna, British Columbia V1Y 9S9) with Taxes \"ST-V35-9 HST\".",
+   "Have a work order for \"ST-V35-9 Shop\" created for this test with one line carrying one part sold at $100.00, Complete and ready to invoice, whose Ship To reads \"This customer\" (work order ST-V35-9).",
+   "Work order ST-V35-9 has a work order discount of $150.00, larger than its $100.00 subtotal: from the work order's menu, \"Add Work Order Fee / Discount\", Type \"Discount\", Calculation type \"Flat Amount\", Amount 150.00, then \"Add Discount\".",
+   "This check needs a Ship To change that is still saving when \"Continue\" is clicked, which a tester cannot time by hand."
+  ],
+  "steps": [
+   "In work order ST-V35-9's \"Discount exceeds subtotal\" window, click \"Continue\" while a change of the Ship To to \"ST-V35-9 Yard\" is still saving."
+  ],
+  "exp": {
+   "1": [
+    "No invoice is created until the Ship To change has saved.",
+    "Then one invoice is created, with \"ST-V35-9 Yard\" and its tax \"ST-V35-9 HST\"."
    ]
   }
  }
