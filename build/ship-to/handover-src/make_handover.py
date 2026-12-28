@@ -45,7 +45,7 @@ for r in R:
     if not w: keep.append(r['case'])
 def solo(c):
     p = ' '.join(c['pre']); s = ' '.join(c['steps'])
-    return bool(re.search(r'Legacy invoice layout"? is on', p) or 'Legacy invoice layout' in s or re.search('Require Review', p) or 'Internal Work Orders' in p)
+    return bool(re.search(r'Legacy invoice layout"? is on', p) or 'Legacy invoice layout' in s or re.search('Require Review', p) or 'Internal Work Orders' in p or 'organization-wide default tax is set to' in p)
 # ---- copy
 keepdirs = {'node_modules', 'test-results', 'playwright-report', 'work', 'results', '.env'}
 if os.path.isdir(O):
