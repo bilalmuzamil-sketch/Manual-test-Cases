@@ -1665,3 +1665,4 @@ Board 2 TESTING QA (Bug/Story Defect, no accounting/QAcomplete): SV-12405 (ours,
 - **SV-12577 (24 Dec 2026): nothing outstanding.** Every check passed on staging (84792), Ready for Production. Separate tickets: SV-14855 (Code Review), SV-14883 (Open, new: can't add a card with one Stripe account per location).
 
 - **Cleared 28 Dec 2026:** the out-of-sight message was raised as SV-15087; the Powertools key is saved as a network secret (host powertools.shopview.com).
+- **28 Dec 2026, ShopCoach chat (Stefan's list):** raised to QA lead: (1) logins for shops Test 001 and AB to run check 5 there; (2) comment on Mudassir's SV-15092 with our two cases (S2-62660, S2-62662)? (3) reply in Stefan's Slack thread with the results?

@@ -1,0 +1,4 @@
+import sys; sys.argv=['x','staging']; exec(open('/tmp/sv14735/seed.py').read().split("N={'low'")[0]); import json,concurrent.futures as F
+for n,i in {'Service Advisor':'2c04abb3-f348-4349-81e2-f934afe33e91','Sales Rep':'224da903-6f11-4c79-98f2-d1bd3c4ea892','Office User':'6041aa21-4397-4a55-97ab-993b0b7751bb','Parts Tech':'7bcb00b6-38d6-4868-b770-ffd9fc4e2448','Parts Manager':'2f39dd36-49fb-4bcc-b0b3-107854c5a82c','Time Clock':'77acfeb4-3b1e-4fe6-b54c-0de5d60d02db','WO View Only':'8e20d1b6-83e5-4996-8d2b-54d2cd0c4e32','QA ShopCoach no prices':'31081ee9-6677-4939-9b64-62731119bdcc','Admin':'73f72525-3d67-436b-9c1d-12677cdf9883'}.items():
+    q=json.dumps(api('GET','/api/roles/'+i)[1]); import re; c=re.findall(r'"code": ?"(\w+)"',q) or re.findall(r'"(\w+)"',q); print(n,'| line builder',('shopCoachLineBuilder' in q),'| woView',('workOrdersView' in q),'| lines edit',('workOrderLinesCreateAndEdit' in q)); 
+print(q[:900])

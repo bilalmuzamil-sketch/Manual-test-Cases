@@ -6864,3 +6864,11 @@ QA lead, 9 Dec 2026: *"I want you to be fully equipped about staging sign in and
 - **Film a small field:** record at 1280x800, crop to 800x500 with ffmpeg and scale back, then `finish_recording.py`; move the caption into the crop.
 - **Post to Jira with the saved token:** `build/testing-tools/jira_post_token.py <KEY> <comment.txt> <staging build> <files...>` (build check, uploads, posts, reads back).
 - **Powertools test plans:** the key is an environment network secret, so plain `curl https://powertools.shopview.com/api/v1/test-plans/<uuid>` works with no header. Deposit on a work order by API: `POST /api/deposits {work_order_id, amount, payment_method:'CASH', deposit_date}` (locks Bill To).
+
+### §BY — New ShopCoach chat: open it, send, change the plan, Add, and test it as other people (proven 28 Dec 2026, staging)
+- Open: `/workorders/{id}/lines?chat={id}` or `button_shopcoach_chat`. Message box `input_shopcoach_composer_text` (Enter sends); an empty Lines tab has its own box behind the chat, so pick the VISIBLE one inside `shopcoach_chat_page`. Building carries on if you leave.
+- Plan ids: `shopcoach_plan_line_{n}_name|_tick|_hours|_tech_time|_approve_on_add|_remove`, `shopcoach_plan_add`, `shopcoach_plan_bar`. Hours and quantities are buttons that turn into boxes when clicked.
+- After Add, "Show on the work order" needs 4-8 s before parts and total hours show. Wait before calling anything missing.
+- Who has what: quick-login Tech can write but sees no prices (use for price checks). Sales Rep, Office and Time Clock lack the permission. Feature switches: `ShopCoach`, `ShopCoachStory`, `ShopCoachWOReview`, `ShopCoachLineBuilderChat` (list per shop: `GET /api/organization/feature-flags?organization_id=`).
+- Sign in on staging as a real person: `qa-session.mjs` `open({env:'staging', user, pw, cookies WITHOUT PHPSESSID})`. New user: `iam/create` + `forgot-password` + link from the plus-alias mailbox. Find a new role with `pagination[rowsPerPage]=1000` (the default list stops at 100).
+- Never `git grep origin/develop` on the ShopView clone: it downloads every file one by one. Use `git ls-tree` then `git show` one file.

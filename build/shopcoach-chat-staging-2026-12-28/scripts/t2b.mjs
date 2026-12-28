@@ -1,0 +1,3 @@
+import {start} from './lib.mjs'; import fs from 'fs'; const W=JSON.parse(fs.readFileSync('wo.json')).wo; const k=1; const s=await start('staging',{dpr:1,vp:{width:1440,height:950}}); const p=s.page; const T=t=>p.locator(`[data-test-id="${t}"]`);
+await s.goto(`/workorders/${W[k].id}/lines?chat=${W[k].id}`,3500,'[data-test-id="shopcoach_chat_thread"]'); await p.waitForTimeout(2500);
+console.log((await T('shopcoach_chat_page').innerText()).replace(/\s+/g,' ')); console.log((await p.$$eval('[data-test-id*="shopcoach"]',e=>e.filter(x=>x.offsetParent).map(x=>x.dataset.testId+(x.disabled?'(off)':''))).then(a=>a.filter(x=>/plan|add|guess|undo|review/.test(x)))).join(' ')); await p.screenshot({path:'t2b.png'}); await s.close();
