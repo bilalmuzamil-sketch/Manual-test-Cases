@@ -1,0 +1,35 @@
+// Ship To on printed documents — 31 tests. The written set-up, steps and expected results are in ../cases/11-ship-to-on-printed-documents.json; each sentence is carried out by its step definition in ../steps.
+import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
+const C = cases('11-ship-to-on-printed-documents');
+
+test('10005728 · The Ship To box leaves out an empty Address 2 and phone @c10005728', tms(C['10005728']), written(C['10005728']));
+test('10005729 · With a Bill To and a Ship To the modern invoice prints a Ship To banner @c10005729', tms(C['10005729']), written(C['10005729']));
+test('10005730 · A long Ship To banner wraps onto a second line @c10005730', tms(C['10005730']), written(C['10005730']));
+test('10005732 · With a Bill To and a Ship To the legacy invoice prints a banner @c10005732 @alone', tms(C['10005732']), written(C['10005732']));
+test('10005733 · A modern estimate prints the current Ship To @c10005733', tms(C['10005733']), written(C['10005733']));
+test('10005734 · A legacy estimate prints the Ship To in the middle @c10005734 @alone', tms(C['10005734']), written(C['10005734']));
+test('10005735 · A modern part sale invoice prints the Ship To @c10005735', tms(C['10005735']), written(C['10005735']));
+test('10005736 · A legacy part sale invoice prints the Ship To @c10005736 @alone', tms(C['10005736']), written(C['10005736']));
+test('10005737 · A batch invoice prints Ship To only on the invoice that has one @c10005737', tms(C['10005737']), written(C['10005737']));
+test('10005738 · A modern credit memo prints its original invoice\'s Ship To @c10005738', tms(C['10005738']), written(C['10005738']));
+test('10005739 · A legacy credit memo prints its original invoice\'s Ship To @c10005739 @alone', tms(C['10005739']), written(C['10005739']));
+test('10005740 · A part sale credit prints its original invoice\'s Ship To @c10005740', tms(C['10005740']), written(C['10005740']));
+test('10005741 · A re-invoiced work order prints the Ship To it had when invoiced again @c10005741', tms(C['10005741']), written(C['10005741']));
+test('10005742 · Print Work Order shows a Ship To row after Company @c10005742', tms(C['10005742']), written(C['10005742']));
+test('10005743 · Print Work Order has no Ship To row for This customer @c10005743', tms(C['10005743']), written(C['10005743']));
+test('10005744 · A Ship To equal to the customer\'s address prints no block @c10005744', tms(C['10005744']), written(C['10005744']));
+test('10005745 · A Ship To differing only in Address 2 still prints @c10005745', tms(C['10005745']), written(C['10005745']));
+test('10005746 · A Ship To equal to the Bill To\'s address prints no block @c10005746', tms(C['10005746']), written(C['10005746']));
+test('10005747 · A customer statement never prints a Ship To @c10005747', tms(C['10005747']), written(C['10005747']));
+test('10005748 · A purchase order never prints a Ship To @c10005748', tms(C['10005748']), written(C['10005748']));
+test('10005749 · A $0 invoice prints the Ship To like any invoice @c10005749', tms(C['10005749']), written(C['10005749']));
+test('10005893 · A legacy no-charge work order document prints the Ship To @c10005893 @alone', tms(C['10005893']), written(C['10005893']));
+test('10005894 · A credit memo not issued from an invoice prints no Ship To @c10005894', tms(C['10005894']), written(C['10005894']));
+test('10005895 · Invoices printed together each print their own Ship To @c10005895', tms(C['10005895']), written(C['10005895']));
+test('10005936 · A Ship To banner prints a long city and the phone whole, as typed @c10005936', tms(C['10005936']), written(C['10005936']));
+test('10006540 · Print Work Order has no Ship To row when it is the customer\'s own address @c10006540', tms(C['10006540']), written(C['10006540']));
+test('10006541 · Print Work Order still prints a Ship To that matches only the Bill To @c10006541', tms(C['10006541']), written(C['10006541']));
+test('10006542 · Print Work Order header labels stay on one line without a Ship To @c10006542', tms(C['10006542']), written(C['10006542']));
+test('10007813 · The History version of an emailed invoice shows the Ship To it printed @c10007813', tms(C['10007813']), written(C['10007813']));
+test('10007822 · A credit whose Ship To equals its Credit To address prints no Ship To @c10007822', tms(C['10007822']), written(C['10007822']));
+test('10007823 · A credit billed to another payer still prints the shop\'s own Ship To address @c10007823', tms(C['10007823']), written(C['10007823']));

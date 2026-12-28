@@ -1,0 +1,37 @@
+// Ship To and the document's tax — 33 tests. The written set-up, steps and expected results are in ../cases/09-ship-to-and-the-document-tax.json; each sentence is carried out by its step definition in ../steps.
+import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
+const C = cases('09-ship-to-and-the-document-tax');
+
+test('10005701 · Picking a saved address by hand applies its tax with a toast @c10005701', tms(C['10005701']), written(C['10005701']));
+test('10005702 · A one-off address applies the tax chosen with it @c10005702', tms(C['10005702']), written(C['10005702']));
+test('10005703 · A tax changed by hand on the work order stays when the Ship To changes @c10005703', tms(C['10005703']), written(C['10005703']));
+test('10005704 · An exempt customer stays exempt whatever the Ship To @c10005704', tms(C['10005704']), written(C['10005704']));
+test('10005705 · The Ship To\'s tax wins over the customer\'s own tax @c10005705', tms(C['10005705']), written(C['10005705']));
+test('10005706 · A Ship To with no tax picked over This customer keeps the customer\'s tax @c10005706', tms(C['10005706']), written(C['10005706']));
+test('10005707 · This customer removes the Ship To\'s tax and the tax falls back @c10005707', tms(C['10005707']), written(C['10005707']));
+test('10005709 · A Ship To tax change moves only the balance, not the deposit @c10005709', tms(C['10005709']), written(C['10005709']));
+test('10005710 · A tax used by an open document\'s Ship To cannot be deleted @c10005710', tms(C['10005710']), written(C['10005710']));
+test('10005711 · A part sale takes the tax of a Ship To picked by hand @c10005711', tms(C['10005711']), written(C['10005711']));
+test('10005712 · A Ship To tax rounds to the cent the same way as a hand-set tax @c10005712', tms(C['10005712']), written(C['10005712']));
+test('10005713 · Switching to a Ship To with no tax brings back the location tax @c10005713', tms(C['10005713']), written(C['10005713']));
+test('10005892 · Switching to a Ship To with no tax brings back the customer\'s own tax @c10005892', tms(C['10005892']), written(C['10005892']));
+test('10005907 · Picking a Ship To with no tax when the tax does not move shows no toast @c10005907', tms(C['10005907']), written(C['10005907']));
+test('10005916 · Picking a Ship To with the document\'s own tax shows no tax toast @c10005916', tms(C['10005916']), written(C['10005916']));
+test('10005917 · Going back to This customer from a Ship To with no tax shows no toast @c10005917', tms(C['10005917']), written(C['10005917']));
+test('10005918 · Change Customer shows no tax toast even when the tax changes @c10005918', tms(C['10005918']), written(C['10005918']));
+test('10005935 · Fixing the street of a one-off Ship To shows no tax toast @c10005935', tms(C['10005935']), written(C['10005935']));
+test('10006533 · A customer whose own tax is 0% keeps that tax whatever the Ship To @c10006533', tms(C['10006533']), written(C['10006533']));
+test('10006534 · A customer with all three tax settings off keeps their own tax at any Ship To @c10006534', tms(C['10006534']), written(C['10006534']));
+test('10006535 · Labor turned off for the customer stays untaxed under the Ship To\'s tax @c10006535', tms(C['10006535']), written(C['10006535']));
+test('10006536 · A tax setting off on both the customer and their tax follows the Ship To @c10006536', tms(C['10006536']), written(C['10006536']));
+test('10006537 · The Ship To\'s tax uses its own Tax Parts setting @c10006537', tms(C['10006537']), written(C['10006537']));
+test('10006538 · Once invoiced, a document\'s Ship To no longer blocks deleting the tax @c10006538', tms(C['10006538']), written(C['10006538']));
+test('10007801 · A taxable fee is still taxed at the customer\'s own tax when all settings are off @c10007801', tms(C['10007801']), written(C['10007801']));
+test('10007802 · At a taxed Ship To, fees keep their Taxable setting for an all-off customer @c10007802', tms(C['10007802']), written(C['10007802']));
+test('10007805 · A new work order that starts on a default Ship To puts that tax in use @c10007805', tms(C['10007805']), written(C['10007805']));
+test('10007806 · Reversing an invoice puts the work order\'s Ship To tax back in use @c10007806', tms(C['10007806']), written(C['10007806']));
+test('10007807 · A Ship To tax can be deleted straight after its only work order is deleted @c10007807', tms(C['10007807']), written(C['10007807']));
+test('10007819 · Reversing an invoice whose Ship To tax was deleted falls back quietly @c10007819', tms(C['10007819']), written(C['10007819']));
+test('10007820 · Deleting one of two work orders on a Ship To tax keeps the tax in use @c10007820', tms(C['10007820']), written(C['10007820']));
+test('10007821 · Picking This customer on the only work order frees its Ship To tax @c10007821', tms(C['10007821']), written(C['10007821']));
+test('10007829 · A Ship To tax can be deleted straight after its only part sale is deleted @c10007829', tms(C['10007829']), written(C['10007829']));

@@ -50,7 +50,7 @@ export { expect };
 /** 16 Dec 2026 (Staging): a picture of the screen at each numbered step, so every Staging result carries one screenshot per expected result
  *  (Rules 130/148). Saved as step-<n>.png in the test's output folder (a repeat of the same step becomes step-<n>b.png …). Never fails a test. */
 import fs from 'fs';
-export async function stepShot(page: import('playwright/test').Page, n: number) {
+export async function stepShot(page: import('playwright/test').Page, n: number | string) {
   if (!/staging/.test(process.env.BT_APP || '') && !process.env.BT_STEPSHOTS) return;
   try {
     let f = test.info().outputPath(`step-${n}.png`); let k = 0;

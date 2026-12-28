@@ -1,0 +1,28 @@
+# EXAMPLE, not active. Copy to .github/workflows/ of the repository that runs this suite.
+# Runs the Ship To suite on Staging, first headless, then headed (under Xvfb), never both at once.
+# Needs one repository secret: BT_SSO (the sv_sso_session cookie of a browser signed in to Staging; lasts about a day).
+name: Ship To e2e (Staging)
+on:
+  workflow_dispatch:
+concurrency: { group: ship-to-e2e, cancel-in-progress: false }
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: { max-parallel: 1, fail-fast: false, matrix: { mode: [headless, headed] } }
+    defaults: { run: { working-directory: build/ship-to/playwright } }
+    env: { BT_SSO: '${{ secrets.BT_SSO }}', ST_WORKERS: '3' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run check
+      - if: matrix.mode == 'headless'
+        run: npm run handover
+      - if: matrix.mode == 'headed'
+        run: xvfb-run -a npm run handover:headed
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'ship-to-${{ matrix.mode }}', path: 'build/ship-to/playwright/playwright-report/' }

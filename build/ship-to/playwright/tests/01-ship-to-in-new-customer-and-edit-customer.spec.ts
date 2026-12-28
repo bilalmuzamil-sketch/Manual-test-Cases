@@ -1,0 +1,31 @@
+// Ship To in New Customer and Edit Customer — 27 tests. The written set-up, steps and expected results are in ../cases/01-ship-to-in-new-customer-and-edit-customer.json; each sentence is carried out by its step definition in ../steps.
+import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
+const C = cases('01-ship-to-in-new-customer-and-edit-customer');
+
+test('10005526 · New Customer shows Ship To after Bill Invoices To with no help line @c10005526', tms(C['10005526']), written(C['10005526']));
+test('10005527 · Edit Customer shows the Ship To field with its help line @c10005527', tms(C['10005527']), written(C['10005527']));
+test('10005528 · The Ship To list in Edit Customer shows saved addresses and Add Address @c10005528', tms(C['10005528']), written(C['10005528']));
+test('10005529 · Picking a saved address in Edit Customer and saving makes it the default @c10005529', tms(C['10005529']), written(C['10005529']));
+test('10005530 · Picking This customer in Edit Customer and saving clears the default @c10005530', tms(C['10005530']), written(C['10005530']));
+test('10005531 · A new default changes only work orders created afterwards @c10005531', tms(C['10005531']), written(C['10005531']));
+test('10005532 · An address added in Edit Customer is lost when the window is closed unsaved @c10005532', tms(C['10005532']), written(C['10005532']));
+test('10005533 · An address added in Edit Customer is saved with Save, not as the default @c10005533', tms(C['10005533']), written(C['10005533']));
+test('10005534 · An address edited in Edit Customer keeps its old details when cancelled @c10005534', tms(C['10005534']), written(C['10005534']));
+test('10005535 · Deleting an address in Edit Customer and closing unsaved keeps the address @c10005535', tms(C['10005535']), written(C['10005535']));
+test('10005536 · Deleting an address in Edit Customer and saving removes it @c10005536', tms(C['10005536']), written(C['10005536']));
+test('10005537 · New Customer saves a new address and its default with the customer @c10005537', tms(C['10005537']), written(C['10005537']));
+test('10005538 · Update All in Edit Customer reaches open work orders only after Save @c10005538', tms(C['10005538']), written(C['10005538']));
+test('10005539 · Update All in Edit Customer is dropped when the window is closed unsaved @c10005539', tms(C['10005539']), written(C['10005539']));
+test('10005540 · New Customer closes at once when nothing changed @c10005540', tms(C['10005540']), written(C['10005540']));
+test('10005541 · New Customer asks before closing after a change @c10005541', tms(C['10005541']), written(C['10005541']));
+test('10005542 · Edit Customer closes at once when nothing changed @c10005542', tms(C['10005542']), written(C['10005542']));
+test('10005543 · Edit Customer asks before closing after a change @c10005543', tms(C['10005543']), written(C['10005543']));
+test('10005544 · New Work Order closes at once when nothing changed @c10005544', tms(C['10005544']), written(C['10005544']));
+test('10005545 · New Work Order asks before closing after a change @c10005545', tms(C['10005545']), written(C['10005545']));
+test('10005548 · Without Customers Create & Edit, New and Edit Customer do not open @c10005548', tms(C['10005548']), written(C['10005548']));
+test('10005549 · Counter Sale\'s Edit Customer shows no Ship To field @c10005549', tms(C['10005549']), written(C['10005549']));
+test('10005882 · Without AP/AR access Ship To sits right before Sales Representative @c10005882', tms(C['10005882']), written(C['10005882']));
+test('10005902 · New Customer from New Work Order hides Ship To without Customers access @c10005902', tms(C['10005902']), written(C['10005902']));
+test('10005903 · New Customer from a new part sale hides Ship To without Customers access @c10005903', tms(C['10005903']), written(C['10005903']));
+test('10007809 · The browser\'s Back button closes Edit Customer, as in every window today @c10007809', tms(C['10007809']), written(C['10007809']));
+test('10007810 · The browser\'s Back button closes New Work Order, as in every window today @c10007810', tms(C['10007810']), written(C['10007810']));

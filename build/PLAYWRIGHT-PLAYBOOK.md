@@ -30,6 +30,8 @@ Before writing or proving any hand-over scripts for a feature, put ONE question 
 | 10 | **Needs a special connection setting** (a slowed / throttled connection simulated in the test browser, e.g. 10006545 with `BT_SLOW_RACE=1`) | The result depends on a network setting a normal run doesn't have; it is a disclosed comparison, not a repeatable check | 1 | QA lead, 20 Dec |
 | 11 | **A timing race that cannot be proved steady** (the expected message appears only when a click falls in a short gap the app decides — e.g. 10006548, Create Invoice right after picking a payer on Credit Hold) | Failed 4 of 4 proof runs for timing, not product reasons; a hand-over test must pass every time | 1 | Mine, under the QA lead's "A" (added only once proved), 20 Dec |
 
+**🛑 SINCE 28 DEC 2026 ALL KINDS BELOW ARE OUT OF EVERY HAND-OVER WITHOUT ASKING (Rule 168 amendment, his words: "similar needs to be exckuded from every such playwright hand off for ever feature going forward"). Do not ask the question any more: build the set, and TELL him the kinds with this feature's counts. Ship To: 357 of 521 in, 164 out.**
+
 **ALWAYS OUT, no need to ask again (QA lead, 20 Dec 2026, verbatim):** *"mudassir's test should not include anything which requires before release snapshot or a soecial bamdwidth bandwidth setting."* — kinds 3 and 10 are left out of EVERY hand-over set without asking; still NAME them (with counts) in the question so he sees what was left out. Find them with `grep -ln "page.route\|context.route\|emulateNetworkConditions\|BT_SLOW" tests/` (a route that only blocks sign-out or hides a panel is not a connection setting) and the feature's `BEFORE-VALUES-*.md`.
 
 **The question template (copy, fill the counts, keep the plain words):**

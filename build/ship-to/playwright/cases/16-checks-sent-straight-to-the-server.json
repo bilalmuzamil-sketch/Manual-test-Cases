@@ -1,0 +1,176 @@
+[
+ {
+  "id": "10005550",
+  "item": "396649",
+  "title": "Saving a Ship To address on Counter Sale is refused",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Know which customer is the organization's Counter Sale customer.",
+   "This check needs a save request that the screens never send (Counter Sale's Edit Customer has no Ship To field)."
+  ],
+  "steps": [
+   "Send a request that saves a Ship To address on the Counter Sale customer."
+  ],
+  "exp": {
+   "1": [
+    "The save is refused with \"Counter Sale has no saved Ship To addresses. Type a one-off Ship To on the document instead.\"",
+    "Counter Sale still has no saved Ship To addresses."
+   ]
+  }
+ },
+ {
+  "id": "10005595",
+  "item": "396653",
+  "title": "An address saved without a country opens in Canada or United States",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "You have a Public API key for the organization: in Settings → Open API click \"Create API Key\", type a Name, leave Permissions on Full Access, click \"Save\" and copy the key. The requests are sent by hand from \"API Documentation\" on the same page: click the request's name in the list on the left, paste the key in \"Token\" and fill the boxes the step names, then click \"Send API Request\". The answer shows under \"Response Preview\".",
+   "Have a customer created for this test, \"ST-S3-31 Shop\", with Country \"United States\".",
+   "Have a second customer created for this test, \"ST-S3-31 Blank\", that has no country. New Customer always fills one in, so create it in API Documentation: open Customers → \"Create customer\", replace the text in the Body box with { \"name\": \"ST-S3-31 Blank\", \"address_1\": \"4595 Water Street\", \"city\": \"Kelowna\", \"postal_code\": \"V1Y 9T6\" } and click \"Send API Request\"."
+  ],
+  "steps": [
+   "Open the customer page of \"ST-S3-31 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Click \"Add Address\".",
+   "In Name, type \"ST-S3-31 Bl\" and wait for the list \"From other customers\".",
+   "Click \"ST-S3-31 Blank\" in the list."
+  ],
+  "exp": {
+   "1": [
+    "The customer page opens."
+   ],
+   "2": [
+    "The Edit Customer window opens."
+   ],
+   "3": [
+    "The Ship To list opens."
+   ],
+   "4": [
+    "The Add Address window opens with Country on \"United States\"."
+   ],
+   "5": [
+    "The list shows \"ST-S3-31 Blank\" with \"4595 Water Street, Kelowna\"."
+   ],
+   "6": [
+    "Country reads \"Canada\", the country its postal code shape shows."
+   ]
+  }
+ },
+ {
+  "id": "10005596",
+  "item": "396654",
+  "title": "The server refuses an incomplete address with its own messages",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "This check needs save requests that the window never sends, because the window checks the same rules first."
+  ],
+  "steps": [
+   "Send a Ship To address save with no Name.",
+   "Send a Ship To address save with no country.",
+   "Send a Canadian Ship To address with a State/Province that is not a Canadian province.",
+   "Send a United States address with ZIP \"9920\".",
+   "Send a Canadian address with postal code \"V1Y 4R\".",
+   "Send a second address at the street, city and ZIP/Postal of a saved one.",
+   "Send a second address of the same customer with the Name of a saved one and a different street."
+  ],
+  "exp": {
+   "1": [
+    "Refused with \"Enter the Ship To name, Address 1, City, State/Province and ZIP/Postal.\", shown in red in the window, which stays open."
+   ],
+   "2": [
+    "Refused with \"Choose a country.\""
+   ],
+   "3": [
+    "Refused with \"Choose a State/Province in the chosen country.\""
+   ],
+   "4": [
+    "Refused with \"Enter a valid ZIP code\"."
+   ],
+   "5": [
+    "Refused with \"Enter a valid postal code\"."
+   ],
+   "6": [
+    "Refused with \"Already saved as\" and the saved address's name."
+   ],
+   "7": [
+    "Refused with \"Name already used\"."
+   ]
+  }
+ },
+ {
+  "id": "10005605",
+  "item": "396655",
+  "title": "Setting a Ship To tax without the permission is refused",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit' but not 'Work orders → Create & Edit'.",
+   "This check needs a save request with a tax, which the window never sends for this user (Taxes is disabled)."
+  ],
+  "steps": [
+   "Send a Ship To address save that sets a tax."
+  ],
+  "exp": {
+   "1": [
+    "Refused with \"You need permission to change a work order's tax to set the tax on a Ship To.\""
+   ]
+  }
+ },
+ {
+  "id": "10005677",
+  "item": "396659",
+  "title": "Pointing an asset at another customer's address is refused",
+  "pre": [
+   "Automated check only, not for a manual tester: a person cannot do these steps by hand.",
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit', and can open New Asset and Edit Asset.",
+   "This check needs a save request naming another customer's address, which the asset window never offers."
+  ],
+  "steps": [
+   "Send an asset save whose Ship To is a saved address of a different customer."
+  ],
+  "exp": {
+   "1": [
+    "Refused with \"Choose one of this customer's saved Ship To addresses, or This customer.\""
+   ]
+  }
+ },
+ {
+  "id": "10005678",
+  "item": "396660",
+  "title": "Without Customers Create & Edit no address can be added from an asset",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', can open Edit Asset and does not have 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-S7-18 Shop\", with an asset \"ST-S7-18 Unit\" and a saved Ship To address \"ST-S7-18 Yard\" (718 Main Street, Vernon, British Columbia V1T 3B9)."
+  ],
+  "steps": [
+   "Open asset \"ST-S7-18 Unit\" (Customers in the top menu, open its owner's customer page, click the Assets tab, then click the asset's row).",
+   "Click the edit icon beside the asset's name (the \"Edit Asset\" window opens).",
+   "Click the \"Ship To\" field.",
+   "Pick \"ST-S7-18 Yard\".",
+   "Click \"Save\".",
+   "Click the edit icon beside the asset's name again, then click the \"Ship To\" field."
+  ],
+  "exp": {
+   "1": [
+    "The asset page opens."
+   ],
+   "2": [
+    "The \"Ship To\" field shows."
+   ],
+   "3": [
+    "The list shows the customer row and \"ST-S7-18 Yard\" only: no \"Add Address\" and no edit icon, so no new address can be typed."
+   ],
+   "4": [
+    "The field reads \"ST-S7-18 Yard\"."
+   ],
+   "5": [
+    "The asset details show \"Ship To: ST-S7-18 Yard\"."
+   ],
+   "6": [
+    "The list still shows only the customer row and \"ST-S7-18 Yard\": no address was added."
+   ]
+  }
+ }
+]

@@ -99,3 +99,5 @@ Worked example: Bill To, 19 Dec 2026 — page https://claude.ai/artifact/HYeViEx
 > **Hand-over scope (QA lead 2026-12-20):** an Automation Hand-over Build also leaves out every test that needed a before-release snapshot of the site (Rule 160) — not only release-day tests. Worked example: Bill To, 15 such tests taken out, 251 → 236 (`build/bill-to/report/handover_scope.py`, BEFORE set).
 
 > **Before any Playwright work (Rule 168 amendment, QA lead 2026-12-20):** read `build/PLAYWRIGHT-PLAYBOOK.md` — mistakes never to repeat, traps already solved, speed-ups, the hand-over checklist; and before building a hand-over set, ask the QA lead the exclusion question in its §A (the kinds left out of the Bill To hand-over to Mudassir, with this feature's counts and my recommendation).
+
+> **28 Dec 2026 (Rule 168 amendment):** a hand-over set leaves out the same kinds as Bill To for every feature, without asking; tell him the kinds with counts. Example and builder: `build/ship-to/handover-src/make_handover.py` → `build/ship-to/playwright/`.

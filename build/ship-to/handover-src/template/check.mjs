@@ -1,0 +1,12 @@
+// check.mjs — `npm run check`: is this computer ready? Prints one line per point and what to do about anything missing. Changes nothing.
+import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module'; import { execFileSync } from 'node:child_process';
+const ok = (b, t, fix) => { console.log(`${b ? 'OK  ' : 'FIX '} ${t}${b ? '' : ' → ' + fix}`); if (!b) process.exitCode = 1; }; const env = { ...process.env };
+if (fs.existsSync('.env')) for (const l of fs.readFileSync('.env', 'utf8').split(/\r?\n/)) { const m = l.match(/^\s*([A-Z][A-Z0-9_]*)\s*=\s*(.*?)\s*$/); if (m && m[2] && env[m[1]] === undefined) env[m[1]] = m[2]; }
+ok(+process.versions.node.split('.')[0] >= 20, `Node ${process.versions.node}`, 'install Node 20 or newer');
+let pw; try { pw = createRequire(path.resolve('package.json'))('playwright'); } catch { /* not installed */ } ok(!!pw, 'packages installed', 'run: npm ci');
+if (pw) { const p = env.CHROME_BIN || pw.chromium.executablePath(); let there = fs.existsSync(p); if (!there) { try { const b = await pw.chromium.launch(); await b.close(); there = true; } catch { /* */ } } ok(there, 'Chromium for Playwright', 'run: npx playwright install chromium   (Linux: npx playwright install --with-deps chromium)'); }
+const app = env.BT_APP || 'https://app.staging.shopview.com'; const api = env.BT_API || app.replace(/^https?:\/\//, '').replace(/^app\./, 'api.'); const sso = (env.BT_SSO || '').replace(/^sv_sso_session=/, '');
+ok(!!sso, 'sign-in value BT_SSO is set', 'copy .env.example to .env and fill BT_SSO');
+if (sso) { try { const r = await fetch(`https://${api}/api/auth/me/fe-permissions`, { headers: { Accept: 'application/json', Cookie: `sv_sso_session=${sso}` } }); const t = await r.text(); ok(/not_authenticated/.test(t) || r.status === 200, `sign-in accepted by ${app}`, `the value has ended; sign in at ${app} and copy a fresh one (it lasts about a day)`); } catch (e) { ok(false, `${app} can be reached`, `check the internet connection or VPN (${e.cause?.code || e.message})`); } }
+let pop = true; try { execFileSync('pdftoppm', ['-v'], { stdio: 'ignore' }); } catch { pop = false; } console.log(pop ? 'OK   pdftoppm (pictures of printed PDFs)' : 'note pdftoppm is not installed: fine, printed PDFs are still checked, only their pictures are missing');
+console.log(process.exitCode ? '\nNot ready yet: see the lines marked FIX.' : '\nReady. Start with: npm run handover');

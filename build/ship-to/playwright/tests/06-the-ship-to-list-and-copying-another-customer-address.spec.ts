@@ -1,0 +1,34 @@
+// The Ship To list and copying another customer's address — 30 tests. The written set-up, steps and expected results are in ../cases/06-the-ship-to-list-and-copying-another-customer-address.json; each sentence is carried out by its step definition in ../steps.
+import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
+const C = cases('06-the-ship-to-list-and-copying-another-customer-address');
+
+test('10005636 · The work order Ship To list shows every address with its tax @c10005636', tms(C['10005636']), written(C['10005636']));
+test('10005637 · A long saved address name ends in dots and its tax still shows @c10005637', tms(C['10005637']), written(C['10005637']));
+test('10005638 · Typing three letters in Name lists other customers\' addresses @c10005638', tms(C['10005638']), written(C['10005638']));
+test('10005639 · Fewer than three letters show no suggestions @c10005639', tms(C['10005639']), written(C['10005639']));
+test('10005640 · Name suggestions match the start of a word in a customer\'s name @c10005640', tms(C['10005640']), written(C['10005640']));
+test('10005641 · Name suggestions never search streets or cities, or this customer @c10005641', tms(C['10005641']), written(C['10005641']));
+test('10005642 · At most five suggestions, customers A to Z, main address first @c10005642', tms(C['10005642']), written(C['10005642']));
+test('10005643 · Each suggestion shows the customer in bold and the address in gray @c10005643', tms(C['10005643']), written(C['10005643']));
+test('10005644 · A long suggestion cuts line 1 with dots and wraps line 2 @c10005644', tms(C['10005644']), written(C['10005644']));
+test('10005645 · Picking a saved-address suggestion fills every field and its tax @c10005645', tms(C['10005645']), written(C['10005645']));
+test('10005646 · Picking a customer\'s main address uses its name and brings no tax @c10005646', tms(C['10005646']), written(C['10005646']));
+test('10005647 · A copied address on a work order is a one-off and takes its tax @c10005647', tms(C['10005647']), written(C['10005647']));
+test('10005648 · A copied address with the box ticked is saved to this customer @c10005648', tms(C['10005648']), written(C['10005648']));
+test('10005649 · A copy in Edit Customer is held and dropped when the window is closed unsaved @c10005649', tms(C['10005649']), written(C['10005649']));
+test('10005650 · Editing a copied address never changes the other customer @c10005650', tms(C['10005650']), written(C['10005650']));
+test('10005651 · Enter or Tab keeps the typed Name and closes the suggestions @c10005651', tms(C['10005651']), written(C['10005651']));
+test('10005652 · Arrow keys highlight a suggestion and Enter picks it @c10005652', tms(C['10005652']), written(C['10005652']));
+test('10005653 · Escape closes the suggestions, not the Add Address window @c10005653', tms(C['10005653']), written(C['10005653']));
+test('10005654 · Another customer\'s address at this customer\'s own place is not suggested @c10005654', tms(C['10005654']), written(C['10005654']));
+test('10005655 · A customer whose main address has no postal code is not suggested @c10005655', tms(C['10005655']), written(C['10005655']));
+test('10005657 · Without Work orders Create & Edit a copied address brings no tax @c10005657', tms(C['10005657']), written(C['10005657']));
+test('10005660 · A saved address with no tax shows its city line in the list @c10005660', tms(C['10005660']), written(C['10005660']));
+test('10005800 · A deleted customer\'s saved addresses are never suggested @c10005800', tms(C['10005800']), written(C['10005800']));
+test('10005656 · A main address with a region outside its country\'s list is not suggested @c10005656', tms(C['10005656']), written(C['10005656']));
+test('10005886 · The walk-in Counter Sale customer is never suggested @c10005886', tms(C['10005886']), written(C['10005886']));
+test('10005887 · A customer whose main address has no street is not suggested @c10005887', tms(C['10005887']), written(C['10005887']));
+test('10005888 · Left-out addresses do not use up the five suggestions @c10005888', tms(C['10005888']), written(C['10005888']));
+test('10005921 · A copied address whose Name this customer already uses is refused @c10005921', tms(C['10005921']), written(C['10005921']));
+test('10007882 · A tax that comes with a picked suggestion is not replaced by an earlier tax @c10007882', tms(C['10007882']), written(C['10007882']));
+test('10007892 · Another customer\'s address in a different suite is still suggested @c10007892', tms(C['10007892']), written(C['10007892']));

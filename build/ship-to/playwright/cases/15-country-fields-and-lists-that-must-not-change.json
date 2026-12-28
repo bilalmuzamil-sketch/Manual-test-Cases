@@ -1,0 +1,263 @@
+[
+ {
+  "id": "10005791",
+  "item": "371154",
+  "title": "In the Customer window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings'.",
+   "Have a customer created for this test, \"ST-REL-7 Shop\", in Canada."
+  ],
+  "steps": [
+   "Open the customer page of a customer created for this test, \"ST-REL-7 Shop\" (Customers in the top menu, then click the name; type it in Search if it is not listed).",
+   "Click the edit icon at the top right of the customer card (the \"Edit Customer\" window opens).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Close the window without saving."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "Edit Customer opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005792",
+  "item": "371155",
+  "title": "In the Vendor window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View', 'Customers → Create & Edit', 'Work orders → Create & Edit' and 'App Settings'.",
+   "Have a vendor created for this test, \"ST-REL-8 Vendor\", in Canada."
+  ],
+  "steps": [
+   "Click Parts in the top menu, then Vendors in the left menu.",
+   "Click the row of the vendor created for this test, \"ST-REL-8 Vendor\", then the edit icon on its page (the \"Edit Vendor\" window opens).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Close the window without saving."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "Edit Vendor opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005793",
+  "item": "371156",
+  "title": "In the Location window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'App Settings' and can edit locations, the organization and IBS settings."
+  ],
+  "steps": [
+   "Open Settings → Locations (click your location name and initials at the top right, then Settings, then Locations in the left menu).",
+   "Click the edit icon at the right of a location's row (the \"Edit Location\" window opens).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Close the window without saving."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "The location window opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005794",
+  "item": "371157",
+  "title": "In the Remit To address window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'App Settings' and can edit locations, the organization and IBS settings."
+  ],
+  "steps": [
+   "Open Settings → Locations (click your location name and initials at the top right, then Settings, then Locations in the left menu) and click the edit icon at the right of a location's row (the \"Edit Location\" window opens).",
+   "Pick \"Custom Address\" in the Remit To field (a \"Remit To Address\" block with its own fields opens in the window).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Close the window without saving."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "The Remit To address window opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005795",
+  "item": "371158",
+  "title": "In the Organization window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'App Settings' and can edit locations, the organization and IBS settings."
+  ],
+  "steps": [
+   "Open Settings → Settings (click your location name and initials at the top right, then Settings, then Settings in the left menu).",
+   "Stay on the Organization tab; its fields are open for editing.",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Leave the page without clicking \"Save Details\"."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "The organization window opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005796",
+  "item": "371159",
+  "title": "In the IBS Remit To window typing after a country pick starts a new search",
+  "pre": [
+   "Sign in as a user whose role has 'App Settings' and can edit locations, the organization and IBS settings.",
+   "The organization uses IBS, so the IBS Remit To window can be opened."
+  ],
+  "steps": [
+   "Open Settings → IBS (click your location name and initials at the top right, then Settings, then IBS in the left menu, under INTEGRATIONS).",
+   "Click the edit icon beside \"IBS Remit To Address\" (its fields open for editing).",
+   "Click the Country field, which reads \"Canada\".",
+   "Type \"mex\".",
+   "Click \"Cancel\" (nothing is saved)."
+  ],
+  "exp": {
+   "1": [
+    "The page opens."
+   ],
+   "2": [
+    "The IBS Remit To window opens."
+   ],
+   "3": [
+    "The country list opens."
+   ],
+   "4": [
+    "The list shows countries matching \"mex\" (\"Mexico\"): the typing started a new search instead of adding to \"Canada\"."
+   ],
+   "5": [
+    "The window closes; nothing was changed."
+   ]
+  }
+ },
+ {
+  "id": "10005798",
+  "item": "371161",
+  "title": "The Work Orders list shows no Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit'.",
+   "Have a customer created for this test, \"ST-REL-14 Shop\", with a saved Ship To address \"ST-REL-14 Yard\" at 1714 Ellis Street, Kelowna, British Columbia V1Y 9M4.",
+   "Have an Estimate work order for \"ST-REL-14 Shop\" created for this test with Ship To \"ST-REL-14 Yard\" (work order ST-REL-14)."
+  ],
+  "steps": [
+   "Click Work Orders in the top menu, click the \"All\" tab, clear the filters if any is set (for example \"Status: Invoiced\"), then click \"Search\" and type the number of work order ST-REL-14 (the list shows one page at a time)."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-REL-14 is listed with \"ST-REL-14 Shop\".",
+    "No column or line shows \"ST-REL-14 Yard\" or a Ship To."
+   ]
+  }
+ },
+ {
+  "id": "10005799",
+  "item": "371162",
+  "title": "Board View and Tech View show no Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Work orders → Create & Edit', and can open Board View and Tech View.",
+   "Have a customer created for this test, \"ST-REL-15 Shop\", with a saved Ship To address \"ST-REL-15 Yard\" at 1715 Ellis Street, Kelowna, British Columbia V1Y 9M5.",
+   "Have an In Progress work order for \"ST-REL-15 Shop\" created for this test with Ship To \"ST-REL-15 Yard\", assigned to a technician (work order ST-REL-15)."
+  ],
+  "steps": [
+   "Click Work Orders in the top menu, then the \"Board View\" icon button at the top right, then the \"All\" tab; clear the filters if any is set (for example \"Status: Invoiced\") and type the number of work order ST-REL-15 in Search.",
+   "Click the \"Tech View\" icon button at the top right of the Work Orders page , then the \"All\" tab; type the number of work order ST-REL-15 in Search and find the assigned technician."
+  ],
+  "exp": {
+   "1": [
+    "Work order ST-REL-15's card shows \"ST-REL-15 Shop\" and no Ship To or \"ST-REL-15 Yard\"."
+   ],
+   "2": [
+    "Work order ST-REL-15 shows with no Ship To or \"ST-REL-15 Yard\"."
+   ]
+  }
+ },
+ {
+  "id": "10005934",
+  "item": "396628",
+  "title": "The Customers list opens and searches with a customer that has a default Ship To",
+  "pre": [
+   "Sign in as a user whose role has 'Customers → View' and 'Customers → Create & Edit'.",
+   "Have a customer created for this test, \"ST-REL-16 Shop\", whose default Ship To is its saved address \"ST-REL-16 Yard\" (1016 Water Street, Kelowna, British Columbia V1Y 1Z6)."
+  ],
+  "steps": [
+   "Click Customers in the top menu.",
+   "Type \"ST-REL-16\" in the search box.",
+   "Click \"ST-REL-16 Shop\"."
+  ],
+  "exp": {
+   "1": [
+    "The Customers list loads and shows customers, with no error message."
+   ],
+   "2": [
+    "The list shows \"ST-REL-16 Shop\", with no error message."
+   ],
+   "3": [
+    "The customer page of \"ST-REL-16 Shop\" opens and its left card shows \"Ship To\" with \"ST-REL-16 Yard\"."
+   ]
+  }
+ }
+]

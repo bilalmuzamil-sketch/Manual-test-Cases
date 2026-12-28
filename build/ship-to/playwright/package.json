@@ -1,0 +1,18 @@
+{
+  "name": "shopview-ship-to-e2e",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ship To end-to-end suite (TMS run 70). One named test per manual case, case id first. Makes its own data on every run.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "check": "node check.mjs",
+    "handover": "node run.mjs",
+    "handover:headed": "node run.mjs --headed",
+    "list": "playwright test --list",
+    "report": "playwright show-report",
+    "types": "tsc --noEmit"
+  },
+  "devDependencies": { "@types/node": "^22.0.0", "playwright": "1.56.1", "typescript": "^5.6.0" },
+  "dependencies": { "pdf-parse": "1.1.1" }
+}

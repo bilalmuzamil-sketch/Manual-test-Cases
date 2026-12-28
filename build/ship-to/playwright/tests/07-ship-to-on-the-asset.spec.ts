@@ -1,0 +1,33 @@
+// Ship To on the asset — 29 tests. The written set-up, steps and expected results are in ../cases/07-ship-to-on-the-asset.json; each sentence is carried out by its step definition in ../steps.
+import { test } from '../fixtures/test.js'; import { cases, tms, written } from '../steps/suite.js';
+const C = cases('07-ship-to-on-the-asset');
+
+test('10005661 · Edit Asset shows Ship To reading This customer with its help line @c10005661', tms(C['10005661']), written(C['10005661']));
+test('10005662 · New Asset shows Ship To reading This customer with its help line @c10005662', tms(C['10005662']), written(C['10005662']));
+test('10005663 · The asset list names the customer\'s default beside This customer @c10005663', tms(C['10005663']), written(C['10005663']));
+test('10005664 · Saving an asset\'s Ship To shows it on the asset page after Drivetrain @c10005664', tms(C['10005664']), written(C['10005664']));
+test('10005665 · Add Address in Edit Asset is saved to the customer with the asset\'s Save @c10005665', tms(C['10005665']), written(C['10005665']));
+test('10005666 · Add Address in Edit Asset is dropped when the asset is not saved @c10005666', tms(C['10005666']), written(C['10005666']));
+test('10005667 · A held address in Edit Asset opens Edit Address with Delete from its edit icon @c10005667', tms(C['10005667']), written(C['10005667']));
+test('10005668 · A copied address in Edit Asset becomes the asset\'s Ship To @c10005668', tms(C['10005668']), written(C['10005668']));
+test('10005669 · Without Customers Create & Edit an asset\'s Ship To can only be picked @c10005669', tms(C['10005669']), written(C['10005669']));
+test('10005670 · The asset\'s Ship To field is hidden when there is nothing to pick @c10005670', tms(C['10005670']), written(C['10005670']));
+test('10005671 · An asset moved to another customer has no Ship To for the new customer @c10005671', tms(C['10005671']), written(C['10005671']));
+test('10005672 · Changing an asset\'s Ship To never changes an existing work order @c10005672', tms(C['10005672']), written(C['10005672']));
+test('10005673 · Deleting a saved address puts its assets back on This customer @c10005673', tms(C['10005673']), written(C['10005673']));
+test('10005674 · The asset page offers no Merge @c10005674', tms(C['10005674']), written(C['10005674']));
+test('10005675 · A VIN merge gives the kept asset the edited asset\'s Ship To when it has none @c10005675', tms(C['10005675']), written(C['10005675']));
+test('10005679 · Changing an asset\'s VIN keeps its Ship To @c10005679', tms(C['10005679']), written(C['10005679']));
+test('10005889 · Editing an asset\'s VIN to another asset\'s VIN keeps the Ship To @c10005889', tms(C['10005889']), written(C['10005889']));
+test('10005891 · Editing a VIN onto another asset\'s keeps the kept asset\'s own Ship To @c10005891', tms(C['10005891']), written(C['10005891']));
+test('10005932 · An address added and then edited in Edit Asset is saved once, as edited @c10005932', tms(C['10005932']), written(C['10005932']));
+test('10005933 · An address added and then deleted in Edit Asset is not saved @c10005933', tms(C['10005933']), written(C['10005933']));
+test('10007811 · Edit Asset is refused when Edit Customer saved the same new Name first @c10007811', tms(C['10007811']), written(C['10007811']));
+test('10007903 · Completing a work order with another asset\'s VIN does not merge the two assets @c10007903 @alone', tms(C['10007903']), written(C['10007903']));
+test('10007907 · Completing a work order with another customer\'s VIN merges the two assets @c10007907 @alone', tms(C['10007907']), written(C['10007907']));
+test('10007908 · Add To Customer in Edit Asset keeps the edited asset\'s Ship To @c10007908', tms(C['10007908']), written(C['10007908']));
+test('10007909 · Add To Customer never brings the other customer\'s Ship To @c10007909', tms(C['10007909']), written(C['10007909']));
+test('10007917 · After "Name already used", renaming the address in Edit Customer and saving again works @c10007917', tms(C['10007917']), written(C['10007917']));
+test('10007918 · After "Already saved as", correcting the street in Edit Customer and saving again works @c10007918', tms(C['10007918']), written(C['10007918']));
+test('10008141 · Counter Sale\'s New Asset and Edit Asset show no Ship To field @c10008141', tms(C['10008141']), written(C['10008141']));
+test('10008142 · Giving a shared asset its own VIN keeps each customer\'s Ship To @c10008142', tms(C['10008142']), written(C['10008142']));
