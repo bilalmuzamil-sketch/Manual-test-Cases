@@ -6,6 +6,8 @@ import { block, readPdf, type PdfItem } from '../../bill-to/e2e/fixtures/pdf.js'
 const { expect } = H; const Q = '["“]([^"”]+)["”]'; const norm = H.norm; const LOCK = '/tmp/claude-0/shipto/design.lock';
 const items = (x: X) => x.vars.pdf.items as PdfItem[];
 // ---- the organization-wide layout switch: a legacy test holds the lock and puts the switch back when it ends
+/** 28 Dec 2026 (W79): the banner and "Remit Payment To" need a location that sends its payments to ANOTHER location ("To this address" prints neither). */
+pre(/^Make sure the location you work at has another location picked in its ["“]Remit To["”] field/, async (x) => { const l = (await H.call(x.s, '/api/workplaces')).j?.data; const a: any[] = Array.isArray(l) ? l : l?.collection ?? []; const w = a.find((y) => y.id === process.env.BT_WORKPLACE_ID); if (!w || !w.remit_to || w.remit_to === w.id) throw new Error('this location has "To this address" in Remit To: run with ST_WORKPLACE="Heavy Duty"'); });
 pre(/^Make sure the switch ["“]Legacy invoice layout["”] is (on|off)/, async (x, m) => { if (m[1] === 'off') { for (let i = 0; i < 240 && fs.existsSync(LOCK); i++) await new Promise((f) => setTimeout(f, 1000)); expect(await design(x.s)).toBe('modern'); return; }
   for (let i = 0; i < 240 && fs.existsSync(LOCK); i++) await new Promise((f) => setTimeout(f, 1000)); fs.writeFileSync(LOCK, x.c.id); x.vars.legacy = true; });
 export const legacyOn = async (x: X) => { if (x.vars.legacy && !x.vars.legacySet) { await setDesign(x.s, 'legacy'); x.vars.legacySet = true; x.notes.push('Legacy invoice layout switched on for this test and off again after it'); } };
