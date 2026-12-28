@@ -6,6 +6,7 @@ Each line: the fact · since when · where it is written up. Keep a line short; 
 
 
 ## sv13755 — https://sv13755.qa.shopview.com (Technician Production, epic SV-12778)
+- **28 Dec 2026 ~16:00 UTC:** v26.52.3-86f0bef = Nikola's reviewed version (pull request 5336, branch SV-13755-technician-production-hardening) in place of Chris's v26.52.3-bf6f0e9: no on/off switch any more, every shop has the report and the My Timesheets card. The label after the dash is the develop commit it was built on, not the feature's own commit. Not in it yet: Chris's two changes of 28 Dec 14:55 UTC (reopened lines, S4-E5c; message on the refused My Timesheets card).
 - **27 Dec 2026 (L0987):** v26.52.3-5a5b6fa since 00:00 UTC 27 Dec (before: -c7d8395). Same organization copy as the other sites (Iron Ridge Truck & Trailer Repair); sign-in cookie is the Staging one, quick login works. API host sv13755api.qa.shopview.com.
 - **Every new version sets the Shop Id of ALL locations to 13755** (locations made later keep their own), so new work orders read S13755-nnnnn at every location. A test that needs two different prefixes: put them back first (`build/technician-production-run/e2e/tests/21-shopids.spec.ts` with FIX=…).
 - **Every test site (`*.qa.shopview.com`): when a request fails because the connection is lost, the browser jumps after ~3 s to the "Environment Sleeping" page (sleep.qa.shopview.com).** So "lost connection" messages cannot be tested there by hand; by script block that jump (27 Dec 2026, `technician-production-run/e2e/tests/29-offline`).
