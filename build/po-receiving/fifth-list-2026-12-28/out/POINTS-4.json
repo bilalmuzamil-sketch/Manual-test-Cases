@@ -1,0 +1,478 @@
+[
+ {
+  "id": "C3",
+  "statement_in_force": "A line that already has a core keeps its Core charge field in Edit Vendor Invoice, as today, with the same correction rules as cost. A core return or a core marked Ok doesn't lock the field.",
+  "where": "PRD comment item 3, 27 Dec 2026 21:59 UTC",
+  "replaces": "PRD v146 S13-R16: \"A line's core can't be changed after receipt, as today\"",
+  "tests": [
+   "PR-S13-127",
+   "PR-F5-4-14",
+   "PR-F5-4-15",
+   "PR-F5-4-16",
+   "PR-F5-4-17",
+   "PR-INV-058",
+   "PR-INV-058-2",
+   "PR-S13-136"
+  ],
+  "verdict": "NEW",
+  "note": "Unpaid edit and \"no core, no box\" were covered already. New: paid down, paid up, after Ok, after a core return."
+ },
+ {
+  "id": "C22",
+  "statement_in_force": "New PO, Add Part on PO detail, and + Add Part under a PO with no parts yet offer Approved lines only. Quick Receive offers Approved and Complete lines, and a Complete line stays Complete. On these screens, a work order with no such line isn't offered, nor is a part sale that isn't authorized",
+  "where": "PRD comment item 22, 27 Dec 2026 21:59 UTC",
+  "replaces": "PRD v146 S13-R9: open jobs offered with no word on lines; PRD Review answer 60 (approved lines on Add Part)",
+  "tests": [
+   "PR-S13-80",
+   "PR-F5-4-38",
+   "PR-F5-4-39",
+   "PR-F5-4-40",
+   "PR-F5-4-41",
+   "PR-F5-4-42",
+   "PR-F5-4-43",
+   "PR-F5-4-44",
+   "PR-F5-4-45",
+   "PR-F5-4-49",
+   "PR-A2-31",
+   "PR-A2-19",
+   "PR-A2-29",
+   "PR-S1-108",
+   "PR-S1-112",
+   "PR-S1-113"
+  ],
+  "verdict": "NEW",
+  "note": "PR-S13-80 rewritten. PR-S3-07 and PR-S3-08 (group 2) can be released on \"opens when staff choose Add\". Closed No Charge covered in the finished-jobs test; a closed Internal one behaves by the same words."
+ },
+ {
+  "id": "C42",
+  "statement_in_force": "If a job's lines are split or moved, its Freight line stays on the original job, and a later delete or freight credit comes off that line. A part received after the move puts its freight on the job it is on then.",
+  "where": "PRD comment item 42, 27 Dec 2026 21:59 UTC",
+  "replaces": "PRD v146 S11-R21 silent on Subtotal and on splits",
+  "tests": [
+   "PR-S11-15",
+   "PR-S11-18",
+   "PR-S11-19",
+   "PR-S11-20",
+   "PR-F5-4-02",
+   "PR-F5-4-03",
+   "PR-F5-4-04",
+   "PR-F5-4-05",
+   "PR-F5-4-06",
+   "PR-F5-4-07",
+   "PR-F5-4-08",
+   "PR-F5-4-09",
+   "PR-F5-4-10",
+   "PR-F5-4-11",
+   "PR-F5-4-12"
+  ],
+  "verdict": "NEW",
+  "note": "Splits, five reports and Sales Tax Collected had no test; Subtotal added to three tests. \"Percentage discounts don't reduce it\" was confirmed in the live tests of story 11."
+ },
+ {
+  "id": "C44",
+  "statement_in_force": "Before the receipt is saved, a 0.00 typed by staff with See Financial Data counts as confirmed, on Tasks, the work order, Quick Receive, Receive Parts and the bulk receive page.",
+  "where": "PRD comment item 44, 27 Dec 2026 21:59 UTC",
+  "replaces": "PRD v146 S13-R70: outline \"gives only to a blank cost\"; first answer 63 asked for Vendor and order management › Create & Edit as well",
+  "tests": [
+   "PR-F5-4-18",
+   "PR-F5-4-19",
+   "PR-F5-4-20",
+   "PR-F5-4-21",
+   "PR-F5-4-22",
+   "PR-F5-4-23",
+   "PR-S13-139",
+   "PR-S13-58",
+   "PR-S9-59",
+   "PR-S13-56",
+   "PR-S13-57",
+   "PR-S6-77",
+   "PR-S13-54"
+  ],
+  "verdict": "NEW",
+  "note": "Receive Parts was covered. New: Tasks, work order, Quick Receive, bulk page, clearing a held $0.00, part sale line."
+ },
+ {
+  "id": "C47",
+  "statement_in_force": "Changing a saved vendor invoice's number or vendor to a match, at this location or another one on the same company books, is blocked, and the two are never merged.",
+  "where": "PRD comment item 47, 27 Dec 2026 21:59 UTC",
+  "replaces": "PRD v146 S13-R63 and section 8 leave out Confirm Location Share; first answer 65 covered only Correct Number",
+  "tests": [
+   "PR-S13-44",
+   "PR-S13-32",
+   "PR-S13-33",
+   "PR-S13-35",
+   "PR-S13-37",
+   "PR-S13-40",
+   "PR-F5-4-24",
+   "PR-F5-4-25",
+   "PR-S13-18",
+   "PR-A2-16",
+   "PR-S13-50",
+   "PR-S13-46"
+  ],
+  "verdict": "NEW",
+  "note": "Same location was covered; the other location was covered only for a held invoice."
+ },
+ {
+  "id": "C48",
+  "statement_in_force": "Lines that Quick Receive created come off, also from the job, and other lines go back to Receive. A PO left with no lines stays and shows Parts Missing.",
+  "where": "PRD comment item 48, 27 Dec 2026 21:59 UTC",
+  "replaces": "PRD v146 S13-R49 sends all lines back to Receive",
+  "tests": [
+   "PR-S13-51",
+   "PR-S13-52",
+   "PR-S13-53",
+   "PR-A2-17",
+   "PR-F5-4-26",
+   "PR-F5-4-27",
+   "PR-F5-4-28",
+   "PR-F5-4-29",
+   "PR-F5-4-30"
+  ],
+  "verdict": "NEW",
+  "note": "See NOTES-4.md (a) 2: the section 8 table says the message shows in place of the button."
+ },
+ {
+  "id": "C49",
+  "statement_in_force": "If someone else pays, returns or credits the vendor invoice while its delete confirmation is open, nothing is deleted: the confirmation closes and S13-R11's alert (\"This invoice changed...\") shows instead of the failed delete message.",
+  "where": "PRD comment item 49, 27 Dec 2026 21:59 UTC",
+  "replaces": "The failed delete message of PRD section 8 for this situation",
+  "tests": [
+   "PR-S13-73",
+   "PR-TP-C-24",
+   "PR-TP-C-25",
+   "PR-F5-4-31",
+   "PR-A2-26",
+   "PR-A2-27",
+   "PR-S13-121",
+   "PR-S13-108"
+  ],
+  "verdict": "NEW",
+  "note": "Payment and return rewritten with the alert; credit is new."
+ },
+ {
+  "id": "C50",
+  "statement_in_force": "They are fixed with Edit Vendor Invoice (carrier, number, date, Subtotal and Tax) and can't be deleted. Once one is paid, partly paid or in a closed period, only Subtotal and Tax can change.",
+  "where": "PRD comment item 50, 27 Dec 2026 21:59 UTC",
+  "replaces": "First answer 37: \"under the same rules as other vendor invoices\" with no field list",
+  "tests": [
+   "PR-A2-08",
+   "PR-F5-4-34",
+   "PR-F5-4-35",
+   "PR-F5-4-36",
+   "PR-F5-4-48",
+   "PR-S13-22"
+  ],
+  "verdict": "NEW",
+  "note": "In a closed period a change of money waits for Confirm Correction (answer 37): covered for vendor invoices in general by PR-S13-108."
+ },
+ {
+  "id": "C55",
+  "statement_in_force": "The same check, with the same messages, also runs before Add to Vendor Invoice (S13-R4) and Continue Receiving (S13-N3). A delete QuickBooks refuses after the check shows on QB Unexported",
+  "where": "PRD comment item 55, 27 Dec 2026 21:59 UTC",
+  "replaces": "PRD v146 S13-R64 names edits and deletes only",
+  "tests": [
+   "PR-S13-137",
+   "PR-S13-138",
+   "PR-A2-23",
+   "PR-A2-24"
+  ],
+  "verdict": "COVERED",
+  "note": "The refused delete is NOT-BY-HAND, see Q124. US and Canada: the check reads only the bill's payment and the closing date, and no tax, so the country cannot change it."
+ },
+ {
+  "id": "C62",
+  "statement_in_force": "We understand SV-14244 keeps an ordered part Awaiting when its line loses approval. Is that right?",
+  "where": "PRD comment item 62, 27 Dec 2026 21:59 UTC",
+  "replaces": "",
+  "tests": [],
+  "verdict": "OPEN",
+  "note": "Question to engineering (Milan), not a decision. No test depends on it in this group."
+ },
+ {
+  "id": "Q8",
+  "statement_in_force": "On Tasks, a work order needs Work order lines › Create & Edit and a part sale needs Part sales › Create & Edit, as adding a part there does today. Order parts isn't needed, because adding a part here doesn't order it.",
+  "where": "Question page answer 8, 27 Dec 2026 19:07 UTC",
+  "replaces": "Earlier answer 8: same choice, no word on rights or lines",
+  "tests": [
+   "PR-F5-4-42",
+   "PR-F5-4-46",
+   "PR-F5-4-47",
+   "PR-S1-122",
+   "PR-S1-151",
+   "PR-S1-148",
+   "PR-A2-29"
+  ],
+  "verdict": "NEW",
+  "note": "No test proved \"Order parts isn't needed\" or that the wrong right is not enough."
+ },
+ {
+  "id": "Q46",
+  "statement_in_force": "A job whose shares add up to $0.00 or less gets no Freight line, because a Freight line must be more than $0.00 (S11-R25). A total below zero can happen when a very small freight amount is split over many lines, because the first line takes the difference",
+  "where": "Question page answer 46, 27 Dec 2026 00:26 UTC",
+  "replaces": "Earlier answer 46: only a share of $0.00",
+  "tests": [
+   "PR-S11-09",
+   "PR-F5-4-01"
+  ],
+  "verdict": "NEW",
+  "note": "A total below $0.00 had no test."
+ },
+ {
+  "id": "Q50",
+  "statement_in_force": "Internal and No Charge jobs get no Freight line and no message.",
+  "where": "Question page answer 50, 26 Dec 2026 18:21 UTC",
+  "replaces": "Earlier answer 50 did not say \"no message\"",
+  "tests": [
+   "PR-S9-33",
+   "PR-S9-35",
+   "PR-S9-36",
+   "PR-S11-06",
+   "PR-S11-50",
+   "PR-S11-07"
+  ],
+  "verdict": "COVERED",
+  "note": "Group 5 owns the three PR-S9 tests; \"no message\" is worth checking there."
+ },
+ {
+  "id": "Q55",
+  "statement_in_force": "Freight is its own row in the table, called Freight, with the vendor freight not yet credited filled in as its price. Staff enter quantity 1 and can lower the price. A credit for freight only needs no part row.",
+  "where": "Question page answer 55, 27 Dec 2026 00:26 UTC",
+  "replaces": "Earlier answer 55: \"with a freight amount\"",
+  "tests": [
+   "PR-S11-08",
+   "PR-S11-42",
+   "PR-F5-4-04",
+   "PR-F5-4-06",
+   "PR-F5-4-13",
+   "PR-S11-41",
+   "PR-S11-48",
+   "PR-S11-49",
+   "PR-TP-C-20"
+  ],
+  "verdict": "NEW",
+  "note": "Two tests rewritten; pressing Mark Reviewed in the deletion message is new."
+ },
+ {
+  "id": "Q58",
+  "statement_in_force": "The address is /accept-delivery/ followed by the PO's internal ID, and it opens Receive Parts for that PO (S13-R51). We found no link to it in the app, so type it in the browser. To find the ID, open the PO and copy it from the address, after /order/.",
+  "where": "Question page answer 58, 26 Dec 2026 18:21 UTC",
+  "replaces": "",
+  "tests": [
+   "PR-S13-06"
+  ],
+  "verdict": "CHANGED",
+  "note": "PR-S13-06 released from its hold."
+ },
+ {
+  "id": "Q63",
+  "statement_in_force": "A $0.00 cost that nobody has confirmed shows the amber \"Cost missing\" outline. Typing 0.00 confirms it, and the outline goes.",
+  "where": "Question page answer 63, 27 Dec 2026 19:07 UTC",
+  "replaces": "Earlier answer 63: \"Confirming needs See Financial Data and Vendor and order management › Create & Edit\"",
+  "tests": [
+   "PR-F5-4-18",
+   "PR-F5-4-19",
+   "PR-F5-4-20",
+   "PR-F5-4-21",
+   "PR-F5-4-22",
+   "PR-F5-4-23",
+   "PR-S13-139",
+   "PR-S13-58",
+   "PR-S9-59"
+  ],
+  "verdict": "NEW",
+  "note": "Same content as C44."
+ },
+ {
+  "id": "Q65",
+  "statement_in_force": "This applies to every change of a saved vendor invoice's number or vendor, held or not (S13-R72).",
+  "where": "Question page answer 65, 27 Dec 2026 00:26 UTC",
+  "replaces": "Earlier answer 65: only a corrected number on a held invoice",
+  "tests": [
+   "PR-F5-4-24",
+   "PR-F5-4-25",
+   "PR-S13-50",
+   "PR-S13-18",
+   "PR-A2-16"
+  ],
+  "verdict": "NEW",
+  "note": "Same content as C47."
+ },
+ {
+  "id": "Q66",
+  "statement_in_force": "On a paid vendor invoice, only the line description can be changed this way. The invoice number, date and vendor stay disabled (S13-R16). Money changes (quantity, cost, core charge, tax, freight and vendor charges) and an inventory line's part number are changed as corrections.",
+  "where": "Question page answer 66, 27 Dec 2026 19:07 UTC",
+  "replaces": "Earlier answer 66 did not list core charge",
+  "tests": [
+   "PR-F5-4-14",
+   "PR-F5-4-15",
+   "PR-S13-92",
+   "PR-S13-94",
+   "PR-S13-84",
+   "PR-S13-85"
+  ],
+  "verdict": "NEW",
+  "note": "The core charge on a paid invoice is the new part."
+ },
+ {
+  "id": "Q67",
+  "statement_in_force": "If the total stays the same, it is saved in place, with the old and new part numbers in the history (S13-R16). [...] QuickBooks shops get no such hold (S9-R13).",
+  "where": "Question page answer 67, 27 Dec 2026 19:07 UTC",
+  "replaces": "Earlier answer 67: held in a closed period for everyone",
+  "tests": [
+   "PR-S13-95",
+   "PR-S9-63",
+   "PR-S9-45"
+  ],
+  "verdict": "COVERED",
+  "note": "PR-S9-45 proves \"no hold\" with a money correction. A part number change at a QuickBooks shop has no test of its own; same hold rule."
+ },
+ {
+  "id": "Q124",
+  "statement_in_force": "Staff see it on Reports › QB Unexported, with the reason \"QuickBooks couldn't delete this bill.\" and a Retry button.",
+  "where": "Question page answer 124, 27 Dec 2026 00:26 UTC",
+  "replaces": "",
+  "tests": [
+   "PR-A2-23",
+   "PR-A2-24"
+  ],
+  "verdict": "NOT-BY-HAND",
+  "note": "It needs QuickBooks to refuse in the moment between a passed check and the delete. A tester cannot cause that, in a US or a Canadian company. Mark as Exported staying and the rights are covered."
+ },
+ {
+  "id": "Q126",
+  "statement_in_force": "If someone else pays, returns or credits the vendor invoice while its delete confirmation is open, nothing is deleted: the confirmation closes and S13-R11's alert (\"This invoice changed...\") shows instead of the failed delete message.",
+  "where": "Question page answer 126, 27 Dec 2026 00:26 UTC",
+  "replaces": "",
+  "tests": [
+   "PR-TP-C-24",
+   "PR-TP-C-25",
+   "PR-F5-4-31"
+  ],
+  "verdict": "CHANGED",
+  "note": "Same content as C49; the credit case is new."
+ },
+ {
+  "id": "R5",
+  "statement_in_force": "The field can still be edited after a core return or after the core is marked Ok. A return or credit already recorded doesn't change.",
+  "where": "PRD Review page answer 5, 27 Dec 2026 00:25 UTC",
+  "replaces": "Earlier answer 5 and PRD v146 S13-R16",
+  "tests": [
+   "PR-F5-4-14",
+   "PR-F5-4-15",
+   "PR-F5-4-16",
+   "PR-F5-4-17",
+   "PR-INV-058"
+  ],
+  "verdict": "NEW",
+  "note": "Same content as C3."
+ },
+ {
+  "id": "R10",
+  "statement_in_force": "Total stays the amount owed, as it is today. Freight and each vendor charge are returned too, matching S13-R7 and the QuickBooks bill.",
+  "where": "PRD Review page answer 10, 27 Dec 2026 19:06 UTC",
+  "replaces": "Earlier answer 10: no word on US companies",
+  "tests": [
+   "PR-S19-12"
+  ],
+  "verdict": "COVERED",
+  "note": "PR-S19-12 stays held (Open API tool). The US difference is a fact about the QuickBooks bill; group 5 owns the bill totals."
+ },
+ {
+  "id": "R19",
+  "statement_in_force": "New PO, Add Part on PO detail, and + Add Part under a PO with no parts yet offer Approved lines only. Quick Receive offers Approved and Complete lines, and a Complete line stays Complete. On these screens, a work order with no such line isn't offered, nor is a part sale that isn't authorized",
+  "where": "PRD Review page answer 19, 27 Dec 2026 19:06 UTC",
+  "replaces": "Earlier answer 19: no word on jobs that are not offered",
+  "tests": [
+   "PR-S13-80",
+   "PR-A2-19"
+  ],
+  "verdict": "CHANGED",
+  "note": "Same content as C22."
+ },
+ {
+  "id": "R34",
+  "statement_in_force": "If a job's lines are split or moved, its Freight line stays on the original job, and a later delete or freight credit comes off that line. A part received after the move puts its freight on the job it is on then.",
+  "where": "PRD Review page answer 34, 27 Dec 2026 00:25 UTC",
+  "replaces": "",
+  "tests": [
+   "PR-F5-4-02",
+   "PR-F5-4-03",
+   "PR-F5-4-04",
+   "PR-F5-4-05",
+   "PR-F5-4-06"
+  ],
+  "verdict": "NEW",
+  "note": "Every sentence has a test. The deletion on an invoiced original job is as PR-S11-39 and PR-S11-49."
+ },
+ {
+  "id": "R37",
+  "statement_in_force": "They are fixed with Edit Vendor Invoice (carrier, number, date, Subtotal and Tax) and can't be deleted. Once one is paid, partly paid or in a closed period, only Subtotal and Tax can change.",
+  "where": "PRD Review page answer 37, 27 Dec 2026 19:06 UTC",
+  "replaces": "Earlier answer 37",
+  "tests": [
+   "PR-A2-08",
+   "PR-F5-4-34",
+   "PR-F5-4-35",
+   "PR-F5-4-36",
+   "PR-F5-4-48",
+   "PR-S13-22"
+  ],
+  "verdict": "NEW",
+  "note": "Same content as C50."
+ },
+ {
+  "id": "R43",
+  "statement_in_force": "Confirm Location Share is one of the buttons on a vendor invoice held for a duplicate number",
+  "where": "PRD Review page answer 43, 25 Dec 2026 15:30 UTC",
+  "replaces": "PRD v146 S13-R63",
+  "tests": [
+   "PR-S13-44",
+   "PR-S13-46"
+  ],
+  "verdict": "CHANGED",
+  "note": ""
+ },
+ {
+  "id": "R44",
+  "statement_in_force": "It is offered on any unpaid vendor invoice in an open period with no payment, credit or return recorded against it, including a held duplicate at all times (S13-R57). It isn't offered on a linked additional invoice (S13-R56) or a carrier invoice (S13-R57).",
+  "where": "PRD Review page answer 44, 25 Dec 2026 15:30 UTC",
+  "replaces": "",
+  "tests": [
+   "PR-F5-4-32",
+   "PR-F5-4-33",
+   "PR-S13-53",
+   "PR-S13-22",
+   "PR-S13-119",
+   "PR-S13-120",
+   "PR-S13-121"
+  ],
+  "verdict": "NEW",
+  "note": "New: linked additional invoice, closed period."
+ },
+ {
+  "id": "R46",
+  "statement_in_force": "On both lists, Total Cost is the full amount owed: received parts, tax, freight and vendor charges (S13-R7).",
+  "where": "PRD Review page answer 46, 25 Dec 2026 15:30 UTC",
+  "replaces": "",
+  "tests": [
+   "PR-F5-4-37"
+  ],
+  "verdict": "NEW",
+  "note": ""
+ },
+ {
+  "id": "R77",
+  "statement_in_force": "If any job on the receipt is invoiced, or stock it added was used or sold, Not A Separate Vendor Invoice is blocked for the whole receipt (S13-N4).",
+  "where": "PRD Review page answer 77, 27 Dec 2026 00:25 UTC",
+  "replaces": "PRD v146 S13-R49",
+  "tests": [
+   "PR-S13-53",
+   "PR-F5-4-26",
+   "PR-F5-4-27",
+   "PR-F5-4-30"
+  ],
+  "verdict": "NEW",
+  "note": "Same content as C48."
+ }
+]
