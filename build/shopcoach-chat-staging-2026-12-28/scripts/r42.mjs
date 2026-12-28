@@ -1,0 +1,1 @@
+import {boot} from './cl.mjs'; const s=await boot(); const j=(await s.api('/api/organizations?limit=5000')).json.data; console.log(j.organizations.length,JSON.stringify(j.pagination)); console.log(j.organizations.filter(o=>/^(test ?001|ab)$|test 001|foothills/i.test(o.name)).map(o=>JSON.stringify(o).replace(/[\w.+-]+@/g,'***@')).join('\n')); await s.browser.close();

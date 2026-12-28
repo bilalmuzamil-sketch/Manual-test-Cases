@@ -1,0 +1,1 @@
+import {boot} from './cl.mjs'; const s=await boot(); for(const u of ['/api/auth/me','/api/staff/my-workplaces','/api/organizations','/api/organizations/current']){ const r=await s.api(u); console.log(u,r.status,JSON.stringify(r.json||r.text).slice(0,500)); } await s.browser.close();

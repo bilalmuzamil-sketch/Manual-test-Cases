@@ -1,0 +1,1 @@
+import {boot} from './cl.mjs'; const s=await boot(); for(const id of ['021db5e9-d9fe-4b65-9943-1ef012e68ead','72d4e6ca-49e4-492f-a1fa-a95bcd4fa948']) for(const u of ['/api/organizations/'+id,'/api/organizations/view/'+id]){ const r=await s.api(u); console.log(u,r.status,JSON.stringify(r.json||r.text).replace(/[\w.+-]+@/g,'***@').slice(0,900)); } await s.browser.close();

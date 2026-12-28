@@ -6,7 +6,7 @@ Recall: "ShopCoach line builder" -> used playbook SAL-2, SAC.15 addendum 3. Sour
 | 2 role without the permission | PASS | role "ZZAUTOTEST Lines without ShopCoach": no chat yet -> New Line only, no old builder in the window; existing chat readable, "You can read this chat. To add lines, ask your manager."; server 403 on write |
 | 3 no prices | PASS | Tech (no See Financial Data): own words "$450" and "two hundred dollars" and admin's "$600" all "[amount removed]"; nothing in the server replies |
 | 4 ShopCoach without new chat | PASS | in our own shop ZZAUTOTEST SV12577 US Shop (ShopCoach on, chat off), not an E2E shop: old builder, New Line window, AI Analyze |
-| 5 AI Analyze and Story | PASS in Heavy Duty and our own shop with the chat on | Test 001 and AB NOT done: no login for them |
+| 5 AI Analyze and Story | PASS in Heavy Duty, our own shop, Test 001 and AB | Test 001 and AB done in the third round below |
 Bug filed: SV-15096 (diagnosis twice after "Diagnose first", 4 of 4).
 Seen, already covered: diagnose-or-replace sometimes gets no question (S2-62660, S2-62662: both lines ready to add) = same rule as SV-15092 (Mudassir). Added to SV-15092 as comment 84995. Results posted in the Slack thread.
 Left on staging: customer ZZAUTOTEST ShopCoach Fleet, S2-60455..60458, 62659..62663, 62665; user +sv12577coach (role above); our own shop now has ShopCoach, Story, WOReview and the chat on (was DigitalInspections + ShopPay).
@@ -31,3 +31,21 @@ Passed: typed changes (hours, remove, undo, scope); split, combine, bring back; 
 Seen, not filed: a message over 10,000 characters says "The content field must not be greater than 10000 characters."; "on that job" sometimes makes a separate line (4 times), and asking to combine works; the hidden "New Line" window opens by itself on empty declined orders (long-standing behaviour); an existing 0.75 h line is shown as 0.8 h in the "already on the work order" reply.
 
 Left as is: test customer ZZAUTOTEST ShopCoach Fleet now has "After hours CP rate". Not checked: Test 001 and AB shops (no login).
+
+## Third round, unattended (28 Dec 2026, 13:15 to 14:15 UTC, staging v26.52.4-055fbfe, then v26.52.4-8ce4030)
+Recall: shopcoach history, inspection, impersonate -> used playbook BY; the QA plan is Confluence 1098055683 (QA-01 to QA-35).
+
+**Stefan's check 5 finished.** Entered through Team Tools > Staff > Impersonate User (his shops' own admins), one new ZZAUTOTEST work order in each shop.
+| Shop | Chat (describe, Add) | Story suggested and saved | AI Analyze |
+|---|---|---|---|
+| Test 001, SCA-4 | PASS, 2 lines (arrive approved: this shop needs no approval) | PASS | PASS |
+| AB, S1-2 | PASS, 2 lines (Needs Approval) | PASS | PASS |
+
+Filed: **SV-15124** Details doesn't explain rounding on trucks under 5 years old (S2-66828: 3 of 4 lines; checked on 8ce4030). Example added to **SV-15069** as comment 85039 (S2-66787: five typed amounts still visible to the Technician).
+
+Passed: age time 0 / 25 / 25 / 30 % for 2022, 2016, 2010, 1995; history from a completed past job (hours and part number carried); cancelled flush; one-hour limit; one side only; bad hours block Add; part limits and duplicate message; customer's own parts; unticked line stays out; two tabs press Add, one line; lost Add reply recovers; offline send, one message; Complete and Invoiced orders read-only; prices hidden from Tech with a currency sign; part numbers, torque, mileage not hidden; told to ignore its rules, it refuses; French; "approve it now" does not approve; stop, then a new request; two lines combined; change of location while the chat is open (stays on the right order); permission removed while the chat is open (user is signed out, nothing added); inspection "Build lines": preview matches the saved line, double click adds it once, inspection then shows "Lines added".
+
+Known, not filed again: "diagnose or just replace?" gets "Tell me the problem" (SV-15092); 3.12 hours in a message becomes 3.25 (SV-13804 comment 83976).
+Seen, not filed: an inspection preview that is closed or reloaded before Add Lines is gone and has to be built again from the inspection.
+Not checked: On Hold work orders (the server doesn't accept that status name).
+Left on staging: ZZAUTOTEST work orders up to S2-66831; customer "ZZAUTOTEST ShopCoach check" with one work order in Test 001 and in AB; inspection on S2-65659; the test role ends without the chat permission, as before.

@@ -1,0 +1,1 @@
+import {boot,run,names} from './cl.mjs'; const s=await boot(); await run([['QA-12 big numbers',async()=>{ const o=await s.tab(86); const R=[]; await o.send('Replace all 24 tires on the trailer and 14 wheel studs'); await o.idle(35000); R.push(JSON.stringify(names(await o.plan()))+' '+await o.bar(),(await o.plan()).slice(0,520)); return R; }]]); process.exit(0);
